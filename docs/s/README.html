@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Canlı Portal: Ana Portal (TR) · English Portal · Dokümanlar (108 Sayfa) · Dilekçe Stüdyosu · İklim Lab · Süre Hesaplayıcı · Karar Ağacı · Bilgi Sınavı · Çevrimdışı Günlük">
+  <meta name="description" content="Canlı Portal: Ana Portal (TR) · English Portal · Doküman Arşivi (108 Sayfa) · Dilekçe Stüdyosu · İklim Lab · Süre Hesaplayıcı (.ics) · Karar Ağacı · Bilgi Sınavı · Çevrimdışı Günlük">
   <meta name="color-scheme" content="light dark">
   <title>akademik-ayna — akademik-ayna</title>
   <script>(function(){try{var s=localStorage.getItem("akademik-ayna-theme");var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=(s==="dark"||s==="light")?s:(d?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(_e){}})();</script>
@@ -969,54 +969,66 @@ a:hover {
             <span class="source-pill">README.md</span>
           </div>
           <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
-<li class="toc-h2"><a href="#nereden-başlamalı-hızlı-yönlendirme">Nereden Başlamalı? (Hızlı Yönlendirme)</a></li>
+<li class="toc-h2"><a href="#nereden-başlamalı-rol-ve-ihtiyaca-göre-8-senaryo">Nereden Başlamalı? (Rol ve İhtiyaca Göre 8 Senaryo)</a></li>
 <li class="toc-h2"><a href="#içindekiler">İçindekiler</a></li>
-<li class="toc-h2"><a href="#rakamlarla-sorun-ve-platform">Rakamlarla Sorun ve Platform</a></li>
-<li class="toc-h3"><a href="#doğrulanmış-saha-göstergeleri">Doğrulanmış Saha Göstergeleri</a></li>
+<li class="toc-h2"><a href="#rakamlarla-sorun-saha-bulguları-ve-platform-envanteri">Rakamlarla Sorun, Saha Bulguları ve Platform Envanteri</a></li>
+<li class="toc-h3"><a href="#doğrulanmış-resmî-ve-ampirik-göstergeler">Doğrulanmış Resmî ve Ampirik Göstergeler</a></li>
 <li class="toc-h3"><a href="#platform-envanteri-v41">Platform Envanteri (v4.1)</a></li>
-<li class="toc-h2"><a href="#projenin-amacı-ve-kapsamı">Projenin Amacı ve Kapsamı</a></li>
+<li class="toc-h2"><a href="#projenin-amacı-felsefesi-ve-tasarım-ilkeleri">Projenin Amacı, Felsefesi ve Tasarım İlkeleri</a></li>
+<li class="toc-h3"><a href="#5-temel-mimari-ilke">5 Temel Mimari İlke</a></li>
 <li class="toc-h2"><a href="#kavramsal-çerçeve-mobbing-nedir-ne-değildir">Kavramsal Çerçeve: Mobbing Nedir, Ne Değildir?</a></li>
-<li class="toc-h2"><a href="#kapsanan-ilişki-eksenleri">Kapsanan İlişki Eksenleri</a></li>
-<li class="toc-h2"><a href="#kök-neden-analizi-makro-ve-mikro-katmanlar">Kök Neden Analizi (Makro ve Mikro Katmanlar)</a></li>
-<li class="toc-h2"><a href="#kök-nedenden-çözüme-dönüşüm-matrisi">Kök Nedenden Çözüme Dönüşüm Matrisi</a></li>
-<li class="toc-h2"><a href="#kapsamlı-araştırma-raporları">Kapsamlı Araştırma Raporları</a></li>
-<li class="toc-h2"><a href="#saha-istihbaratı-ve-doğrulanmış-veri-setleri">Saha İstihbaratı ve Doğrulanmış Veri Setleri</a></li>
-<li class="toc-h2"><a href="#interaktif-araçlar-rehberler-ve-uygulama-kitleri">İnteraktif Araçlar, Rehberler ve Uygulama Kitleri</a></li>
-<li class="toc-h2"><a href="#hukuki-ve-idari-başvuru-çerçevesi">Hukuki ve İdari Başvuru Çerçevesi</a></li>
+<li class="toc-h2"><a href="#kapsanan-4-ilişki-ekseni-ve-30-kodluk-vaka-taksonomisi">Kapsanan 4 İlişki Ekseni ve 30 Kodluk Vaka Taksonomisi</a></li>
+<li class="toc-h2"><a href="#kök-neden-analizi-makro-mikro-ve-sistem-döngüleri">Kök Neden Analizi (Makro, Mikro ve Sistem Döngüleri)</a></li>
+<li class="toc-h2"><a href="#kök-nedenden-çözüme-dönüşüm-matrisi-ve-7-yapısal-çözüm-protokolü">Kök Nedenden Çözüme Dönüşüm Matrisi ve 7 Yapısal Çözüm Protokolü</a></li>
+<li class="toc-h2"><a href="#interaktif-web-portalı-ve-100-çevrimdışı-stüdyolar">İnteraktif Web Portalı ve %100 Çevrimdışı Stüdyolar</a></li>
+<li class="toc-h2"><a href="#kapsamlı-araştırma-raporları-15-rapor">Kapsamlı Araştırma Raporları (15 Rapor)</a></li>
+<li class="toc-h2"><a href="#saha-istihbaratı-açık-veri-setleri-ve-başvuru-otopsisi">Saha İstihbaratı, Açık Veri Setleri ve Başvuru Otopsisi</a></li>
+<li class="toc-h2"><a href="#saha-rehberleri-örnek-vakalar-a4-kartlar-atölyeler-ve-uygulama-kitleri">Saha Rehberleri, Örnek Vakalar, A4 Kartlar, Atölyeler ve Uygulama Kitleri</a></li>
+<li class="toc-h2"><a href="#hukuki-ve-idari-başvuru-çerçevesi-mevzuat-yargı-yolu-ve-kritik-süreler">Hukuki ve İdari Başvuru Çerçevesi (Mevzuat, Yargı Yolu ve Kritik Süreler)</a></li>
+<li class="toc-h3"><a href="#temel-ulusal-mevzuat-ekseni">Temel Ulusal Mevzuat Ekseni</a></li>
+<li class="toc-h3"><a href="#statüye-göre-yargı-yolu-ve-dış-denetim-matrisi">Statüye Göre Yargı Yolu ve Dış Denetim Matrisi</a></li>
+<li class="toc-h3"><a href="#kritik-süreler-özeti">Kritik Süreler Özeti</a></li>
+<li class="toc-h2"><a href="#uluslararası-standartlar-ve-karşılaştırmalı-çerçeve">Uluslararası Standartlar ve Karşılaştırmalı Çerçeve</a></li>
+<li class="toc-h2"><a href="#editoryal-görsel-galerisi-20-illüstrasyon">Editoryal Görsel Galerisi (20 İllüstrasyon)</a></li>
+<li class="toc-h2"><a href="#komut-satırı-cli-kullanım-rehberi-ve-yerel-doğrulama">Komut Satırı (CLI) Kullanım Rehberi ve Yerel Doğrulama</a></li>
+<li class="toc-h3"><a href="#1-web-portalını-yerelde-önizleme">1. Web Portalını Yerelde Önizleme</a></li>
+<li class="toc-h3"><a href="#2-günlük-kullanım-araçları-dilekçe-iklim-anketi-şeffaflık-doğrulama-veri">2. Günlük Kullanım Araçları (Dilekçe, İklim Anketi, Şeffaflık Doğrulama, Veri)</a></li>
+<li class="toc-h3"><a href="#3-pull-request-öncesi-tam-doğrulama-ve-test-paketi">3. Pull Request Öncesi Tam Doğrulama ve Test Paketi</a></li>
 <li class="toc-h2"><a href="#depo-yapısı">Depo Yapısı</a></li>
-<li class="toc-h2"><a href="#yerel-önizleme-ve-doğrulama">Yerel Önizleme ve Doğrulama</a></li>
 <li class="toc-h2"><a href="#yol-haritası">Yol Haritası</a></li>
-<li class="toc-h2"><a href="#katkı-gizlilik-güvenlik-ve-akademik-atıf">Katkı, Gizlilik, Güvenlik ve Akademik Atıf</a></li>
+<li class="toc-h2"><a href="#katkı-gizlilik-güvenlik-akademik-atıf-ve-lisans">Katkı, Gizlilik, Güvenlik, Akademik Atıf ve Lisans</a></li>
 <li class="toc-h3"><a href="#akademik-atıf">Akademik Atıf</a></li>
-<li class="toc-h2"><a href="#lisans">Lisans</a></li>
+<li class="toc-h3"><a href="#lisans">Lisans</a></li>
 </ul></details>
           <h1 id="akademik-ayna">akademik-ayna <a class="heading-anchor" href="#akademik-ayna" aria-label="Bu başlığa bağlantı">#</a></h1>
 
 <p><strong>Dil:</strong> <a href="README.html">Türkçe</a> | <a href="README.en.html">English</a></p>
 
 <blockquote>
-<p><strong>Kurumların kendi yapısal boşluklarına bakabilmesi için:</strong> Türkiye'deki yükseköğretim kurumlarında görülen psikolojik taciz (mobbing), yıldırma ve güç kötüye kullanımını kişi odaklı tartışmalardan çıkarıp <strong>yapısal, kurumsal ve davranışsal kök nedenlerine</strong> indirgemeyi ve uygulanabilir çözüm modelleri üretmeyi amaçlayan açık kaynak platform.</p>
+<p><strong>Kurumların kendi yapısal boşluklarına bakabilmesi için:</strong> Türkiye'deki yükseköğretim kurumlarında görülen psikolojik taciz (mobbing), yıldırma ve güç kötüye kullanımını kişi odaklı tartışmalardan çıkarıp <strong>yapısal, kurumsal ve davranışsal kök nedenlerine</strong> indirgemeyi; doğrulanmış kanıt tabanını <strong>uygulanabilir çözüm protokolleri, %100 çevrimdışı web stüdyoları ve açık veri araçlarıyla</strong> birleştirmeyi amaçlayan açık kaynak platform.</p>
 </blockquote>
 
-<p><a href="#lisans"><span class="md-badge">İçerik Lisansı: CC BY-SA 4.0</span></a> <a href="#lisans"><span class="md-badge">Araç Lisansı: MIT</span></a> <a href="#yol-haritası"><span class="md-badge">Durum: v4.1</span></a> <a href="https://bahattinyunus.github.io/akademik-ayna/" target="_blank" rel="noopener noreferrer"><span class="md-badge">Web Portalı: Canlı</span></a> <a href="#kök-nedenden-çözüme-dönüşüm-matrisi"><span class="md-badge">Odak: Kök Neden ve Çözüm</span></a></p>
+<p><a href="#lisans"><span class="md-badge">İçerik Lisansı: CC BY-SA 4.0</span></a> <a href="#lisans"><span class="md-badge">Araç Lisansı: MIT</span></a> <a href="#yol-haritası"><span class="md-badge">Durum: v4.1</span></a> <a href="https://bahattinyunus.github.io/akademik-ayna/" target="_blank" rel="noopener noreferrer"><span class="md-badge">Web Portalı: Canlı</span></a> <a href="#komut-satırı-cli-kullanım-rehberi-ve-yerel-doğrulama"><span class="md-badge">Testler: 49/49 OK</span></a> <a href="#interaktif-web-portalı-ve-100-çevrimdışı-stüdyolar"><span class="md-badge">Gizlilik: Sıfır Bağımlılık &amp; Sıfır Takip</span></a></p>
 
-<p><strong>Canlı Portal:</strong> <a href="https://bahattinyunus.github.io/akademik-ayna/" target="_blank" rel="noopener noreferrer">Ana Portal (TR)</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/en.html" target="_blank" rel="noopener noreferrer">English Portal</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/s/index.html" target="_blank" rel="noopener noreferrer">Dokümanlar (108 Sayfa)</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html" target="_blank" rel="noopener noreferrer">Dilekçe Stüdyosu</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html" target="_blank" rel="noopener noreferrer">İklim Lab</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/sure-hesaplayici.html" target="_blank" rel="noopener noreferrer">Süre Hesaplayıcı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html" target="_blank" rel="noopener noreferrer">Karar Ağacı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/quiz.html" target="_blank" rel="noopener noreferrer">Bilgi Sınavı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/arac.html" target="_blank" rel="noopener noreferrer">Çevrimdışı Günlük</a></p>
+<p><strong>Canlı Portal:</strong> <a href="https://bahattinyunus.github.io/akademik-ayna/" target="_blank" rel="noopener noreferrer">Ana Portal (TR)</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/en.html" target="_blank" rel="noopener noreferrer">English Portal</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/s/index.html" target="_blank" rel="noopener noreferrer">Doküman Arşivi (108 Sayfa)</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html" target="_blank" rel="noopener noreferrer">Dilekçe Stüdyosu</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html" target="_blank" rel="noopener noreferrer">İklim Lab</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/sure-hesaplayici.html" target="_blank" rel="noopener noreferrer">Süre Hesaplayıcı (<code>.ics</code>)</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html" target="_blank" rel="noopener noreferrer">Karar Ağacı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/quiz.html" target="_blank" rel="noopener noreferrer">Bilgi Sınavı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/arac.html" target="_blank" rel="noopener noreferrer">Çevrimdışı Günlük</a></p>
 
 <figure class="content-figure"><img src="../assets/gorseller/hero-akademik-ayna.jpg" alt="akademik-ayna hero illüstrasyonu" loading="lazy"></figure>
 
 <hr>
 
-<h2 id="nereden-başlamalı-hızlı-yönlendirme">Nereden Başlamalı? (Hızlı Yönlendirme) <a class="heading-anchor" href="#nereden-başlamalı-hızlı-yönlendirme" aria-label="Bu başlığa bağlantı">#</a></h2>
+<h2 id="nereden-başlamalı-rol-ve-ihtiyaca-göre-8-senaryo">Nereden Başlamalı? (Rol ve İhtiyaca Göre 8 Senaryo) <a class="heading-anchor" href="#nereden-başlamalı-rol-ve-ihtiyaca-göre-8-senaryo" aria-label="Bu başlığa bağlantı">#</a></h2>
 
 <div class="table-wrap"><table>
 <thead><tr><th style="text-align:left">İhtiyacınız / Rolünüz</th><th style="text-align:left">Doğrudan Başlangıç Noktası</th></tr></thead>
 <tbody>
-<tr><td style="text-align:left"><strong>İlk 48 saat / Şu an süreç yaşıyorum</strong></td><td style="text-align:left"><a href="https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html" target="_blank" rel="noopener noreferrer">Hangi Yol? Karar Ağacı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/arac.html" target="_blank" rel="noopener noreferrer">Çevrimdışı Olay Günlüğü</a> · <a href="hizli-basvuru-kartlari/README.html">Hızlı Başvuru Kartları</a> · <a href="rol-rehberleri/README.html">Rol Rehberleri</a></td></tr>
-<tr><td style="text-align:left"><strong>Hukuki/idari yol ve dilekçe arıyorum</strong></td><td style="text-align:left"><a href="https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html" target="_blank" rel="noopener noreferrer">Dilekçe &amp; Teyit Stüdyosu</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/sure-hesaplayici.html" target="_blank" rel="noopener noreferrer">Süre Hesaplayıcı (<code>.ics</code>)</a> · <a href="hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a> · <a href="hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a></td></tr>
-<tr><td style="text-align:left"><strong>Tanık veya destekçiyim</strong></td><td style="text-align:left"><a href="rol-rehberleri/tanik-ve-destekci-rehberi.html">Tanık ve Destekçi Rehberi</a> · <a href="egitim-ve-atolye/seyirci-mudahale-atolyesi.html">5D Seyirci Müdahalesi Atölyesi</a></td></tr>
-<tr><td style="text-align:left"><strong>Bölüm, enstitü, kulüp veya senato yöneticisiyim</strong></td><td style="text-align:left"><a href="araclar-ve-sablonlar/ornek-universite-yonergesi.html">Örnek Senato Yönergesi</a> · <a href="uygulama-rehberleri/README.html">Uygulama Kitleri</a> · <a href="rol-rehberleri/yonetici-ve-bolum-baskani-rehberi.html">Yönetici 30/60/90 Gün Planı</a></td></tr>
-<tr><td style="text-align:left"><strong>Eğitim veya atölye düzenlemek istiyorum</strong></td><td style="text-align:left"><a href="egitim-ve-atolye/README.html">Eğitim ve Atölye Müfredatı</a> · <a href="ornek-vaka-calismalari/README.html">8 Örnek Vaka Çalışması</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/quiz.html" target="_blank" rel="noopener noreferrer">Bilgi Sınavı (24 Soru)</a></td></tr>
-<tr><td style="text-align:left"><strong>Araştırmacı, veri analisti veya geliştiriciyim</strong></td><td style="text-align:left"><a href="arastirmalar/README.html">15 Araştırma Raporu</a> · <a href="saha-istihbarati/README.html">8 Saha İstihbaratı Raporu</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html" target="_blank" rel="noopener noreferrer">İklim &amp; k-Anonimlik Lab</a> · <a href="veri-setleri/README.html">Doğrulanmış CSV Veri Setleri</a></td></tr>
+<tr><td style="text-align:left"><strong>İlk 48 saat / Şu an bir süreç yaşıyorum</strong></td><td style="text-align:left"><a href="https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html" target="_blank" rel="noopener noreferrer">Hangi Yol? Karar Ağacı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/arac.html" target="_blank" rel="noopener noreferrer">Çevrimdışı Olay Günlüğü</a> · <a href="hizli-basvuru-kartlari/README.html">Hızlı Başvuru Kartları (<code>1–12</code>)</a> · <a href="hizli-basvuru-kartlari/kaynak-haritasi.html">60 Soruluk Kaynak Haritası</a></td></tr>
+<tr><td style="text-align:left"><strong>Hukuki/idari yol, dilekçe veya süre takibi arıyorum</strong></td><td style="text-align:left"><a href="https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html" target="_blank" rel="noopener noreferrer">Dilekçe &amp; Teyit Stüdyosu</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/sure-hesaplayici.html" target="_blank" rel="noopener noreferrer">Süre Hesaplayıcı (<code>.ics</code>)</a> · <a href="hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a> · <a href="hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a></td></tr>
+<tr><td style="text-align:left"><strong>Tıp/sağlık asistanı, stajyer veya proje bursiyeriyim</strong></td><td style="text-align:left"><a href="hizli-basvuru-kartlari/kart-11-tip-ve-saglik-asistani.html">Kart 11: Tıp/Sağlık Asistanı</a> · <a href="hizli-basvuru-kartlari/kart-07-bursiyer-ve-kismi-zamanli.html">Kart 07: Bursiyer</a> · <a href="ornek-vaka-calismalari/vaka-09-tip-asistani-nobet-ve-kidem-baskisi.html">Vaka 09</a> · <a href="ornek-vaka-calismalari/vaka-10-bursiyer-proje-angaryasi-ve-erisim-kesintisi.html">Vaka 10</a> · <a href="arastirmalar/staj-klinik-ve-saha-uygulamalari-mobbing-raporu.html">Rapor #15</a></td></tr>
+<tr><td style="text-align:left"><strong>Uluslararası öğrenci veya akademisyenim</strong></td><td style="text-align:left"><a href="https://bahattinyunus.github.io/akademik-ayna/en.html" target="_blank" rel="noopener noreferrer">English Portal (<code>en.html</code>)</a> · <a href="rol-rehberleri/uluslararasi-ogrenci-ve-akademisyen-rehberi.html">Uluslararası Öğrenci &amp; Akademisyen Rehberi</a> · <a href="hizli-basvuru-kartlari/kart-10-uluslararasi-ogrenci-ve-akademisyen.html">Kart 10 (TR+EN)</a> · <a href="ornek-vaka-calismalari/vaka-11-uluslararasi-ogrenci-dil-ve-idari-dislama.html">Vaka 11</a></td></tr>
+<tr><td style="text-align:left"><strong>Tanık, akran veya destekçiyim</strong></td><td style="text-align:left"><a href="rol-rehberleri/tanik-ve-destekci-rehberi.html">Tanık ve Destekçi Rehberi</a> · <a href="hizli-basvuru-kartlari/kart-08-tanik-ve-destekci.html">Kart 08</a> · <a href="hizli-basvuru-kartlari/kart-12-dijital-zorbalik-ve-ifsa-acil-eylem.html">Kart 12: Dijital İfşa Acil Eylem</a> · <a href="egitim-ve-atolye/seyirci-mudahale-atolyesi.html">5D Seyirci Müdahalesi Atölyesi</a></td></tr>
+<tr><td style="text-align:left"><strong>Bölüm, enstitü, kulüp veya senato yöneticisiyim</strong></td><td style="text-align:left"><a href="araclar-ve-sablonlar/ornek-universite-yonergesi.html">Örnek Senato Yönergesi (<code>32+1</code> madde)</a> · <a href="uygulama-rehberleri/README.html">5 Uygulama Kiti</a> · <a href="rol-rehberleri/yonetici-ve-bolum-baskani-rehberi.html">Yönetici 30/60/90 Gün Planı</a> · <a href="cozum-tasarimlari/misilleme-karsiti-izleme-ve-koruma-protokolu.html">Misilleme Karşıtı Koruma Protokolü</a></td></tr>
+<tr><td style="text-align:left"><strong>Eğitim, çalıştay veya atölye düzenlemek istiyorum</strong></td><td style="text-align:left"><a href="egitim-ve-atolye/README.html">5 Eğitim ve Atölye Modülü</a> · <a href="ornek-vaka-calismalari/README.html">12 Örnek Vaka Çalışması</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/quiz.html" target="_blank" rel="noopener noreferrer">Bilgi Sınavı (24 Soru)</a></td></tr>
+<tr><td style="text-align:left"><strong>Araştırmacı, veri analisti veya geliştiriciyim</strong></td><td style="text-align:left"><a href="arastirmalar/README.html">15 Araştırma Raporu</a> · <a href="saha-istihbarati/README.html">8 Saha İstihbaratı Raporu</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html" target="_blank" rel="noopener noreferrer">İklim &amp; k-Anonimlik Lab</a> · <a href="veri-setleri/README.html">Doğrulanmış CSV Veri Setleri</a> · <a href="#komut-satırı-cli-kullanım-rehberi-ve-yerel-doğrulama">CLI Araçları</a></td></tr>
 </tbody>
 </table></div>
 
@@ -1025,110 +1037,140 @@ a:hover {
 <h2 id="içindekiler">İçindekiler <a class="heading-anchor" href="#içindekiler" aria-label="Bu başlığa bağlantı">#</a></h2>
 
 <ul>
-<li><a href="#nereden-başlamalı-hızlı-yönlendirme">Nereden Başlamalı? (Hızlı Yönlendirme)</a></li>
-<li><a href="#rakamlarla-sorun-ve-platform">Rakamlarla Sorun ve Platform</a></li>
-<li><a href="#projenin-amacı-ve-kapsamı">Projenin Amacı ve Kapsamı</a></li>
+<li><a href="#nereden-başlamalı-rol-ve-ihtiyaca-göre-8-senaryo">Nereden Başlamalı? (Rol ve İhtiyaca Göre 8 Senaryo)</a></li>
+<li><a href="#rakamlarla-sorun-saha-bulguları-ve-platform-envanteri">Rakamlarla Sorun, Saha Bulguları ve Platform Envanteri</a></li>
+<li><a href="#projenin-amacı-felsefesi-ve-tasarım-ilkeleri">Projenin Amacı, Felsefesi ve Tasarım İlkeleri</a></li>
 <li><a href="#kavramsal-çerçeve-mobbing-nedir-ne-değildir">Kavramsal Çerçeve: Mobbing Nedir, Ne Değildir?</a></li>
-<li><a href="#kapsanan-ilişki-eksenleri">Kapsanan İlişki Eksenleri</a></li>
-<li><a href="#kök-neden-analizi-makro-ve-mikro-katmanlar">Kök Neden Analizi (Makro ve Mikro Katmanlar)</a></li>
-<li><a href="#kök-nedenden-çözüme-dönüşüm-matrisi">Kök Nedenden Çözüme Dönüşüm Matrisi</a></li>
-<li><a href="#kapsamlı-araştırma-raporları">Kapsamlı Araştırma Raporları</a></li>
-<li><a href="#saha-istihbaratı-ve-doğrulanmış-veri-setleri">Saha İstihbaratı ve Doğrulanmış Veri Setleri</a></li>
-<li><a href="#interaktif-araçlar-rehberler-ve-uygulama-kitleri">İnteraktif Araçlar, Rehberler ve Uygulama Kitleri</a></li>
-<li><a href="#hukuki-ve-idari-başvuru-çerçevesi">Hukuki ve İdari Başvuru Çerçevesi</a></li>
+<li><a href="#kapsanan-4-ilişki-ekseni-ve-30-kodluk-vaka-taksonomisi">Kapsanan 4 İlişki Ekseni ve 30 Kodluk Vaka Taksonomisi</a></li>
+<li><a href="#kök-neden-analizi-makro-mikro-ve-sistem-döngüleri">Kök Neden Analizi (Makro, Mikro ve Sistem Döngüleri)</a></li>
+<li><a href="#kök-nedenden-çözüme-dönüşüm-matrisi-ve-7-yapısal-çözüm-protokolü">Kök Nedenden Çözüme Dönüşüm Matrisi ve 7 Yapısal Çözüm Protokolü</a></li>
+<li><a href="#interaktif-web-portalı-ve-100-çevrimdışı-stüdyolar">İnteraktif Web Portalı ve %100 Çevrimdışı Stüdyolar</a></li>
+<li><a href="#kapsamlı-araştırma-raporları-15-rapor">Kapsamlı Araştırma Raporları (15 Rapor)</a></li>
+<li><a href="#saha-istihbaratı-açık-veri-setleri-ve-başvuru-otopsisi">Saha İstihbaratı, Açık Veri Setleri ve Başvuru Otopsisi</a></li>
+<li><a href="#saha-rehberleri-örnek-vakalar-a4-kartlar-atölyeler-ve-uygulama-kitleri">Saha Rehberleri, Örnek Vakalar, A4 Kartlar, Atölyeler ve Uygulama Kitleri</a></li>
+<li><a href="#hukuki-ve-idari-başvuru-çerçevesi-mevzuat-yargı-yolu-ve-kritik-süreler">Hukuki ve İdari Başvuru Çerçevesi (Mevzuat, Yargı Yolu ve Kritik Süreler)</a></li>
+<li><a href="#uluslararası-standartlar-ve-karşılaştırmalı-çerçeve">Uluslararası Standartlar ve Karşılaştırmalı Çerçeve</a></li>
+<li><a href="#editoryal-görsel-galerisi-20-illüstrasyon">Editoryal Görsel Galerisi (20 İllüstrasyon)</a></li>
+<li><a href="#komut-satırı-cli-kullanım-rehberi-ve-yerel-doğrulama">Komut Satırı (CLI) Kullanım Rehberi ve Yerel Doğrulama</a></li>
 <li><a href="#depo-yapısı">Depo Yapısı</a></li>
-<li><a href="#yerel-önizleme-ve-doğrulama">Yerel Önizleme ve Doğrulama</a></li>
 <li><a href="#yol-haritası">Yol Haritası</a></li>
-<li><a href="#katkı-gizlilik-güvenlik-ve-akademik-atıf">Katkı, Gizlilik, Güvenlik ve Akademik Atıf</a></li>
-<li><a href="#lisans">Lisans</a></li>
+<li><a href="#katkı-gizlilik-güvenlik-akademik-atıf-ve-lisans">Katkı, Gizlilik, Güvenlik, Akademik Atıf ve Lisans</a></li>
 </ul>
 
 <hr>
 
-<h2 id="rakamlarla-sorun-ve-platform">Rakamlarla Sorun ve Platform <a class="heading-anchor" href="#rakamlarla-sorun-ve-platform" aria-label="Bu başlığa bağlantı">#</a></h2>
+<h2 id="rakamlarla-sorun-saha-bulguları-ve-platform-envanteri">Rakamlarla Sorun, Saha Bulguları ve Platform Envanteri <a class="heading-anchor" href="#rakamlarla-sorun-saha-bulguları-ve-platform-envanteri" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<h3 id="doğrulanmış-saha-göstergeleri">Doğrulanmış Saha Göstergeleri <a class="heading-anchor" href="#doğrulanmış-saha-göstergeleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+<h3 id="doğrulanmış-resmî-ve-ampirik-göstergeler">Doğrulanmış Resmî ve Ampirik Göstergeler <a class="heading-anchor" href="#doğrulanmış-resmî-ve-ampirik-göstergeler" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<blockquote>
+<p><strong>Metodolojik İlke:</strong> Aşağıdaki tablodaki tüm sayılar depodaki birincil resmî portallar, TBMM/kurum raporları ve hakemli yayınlara dayanan raporlardan birebir alınmıştır; tahminî veya doğrulanmamış hiçbir oran eklenmemiştir.</p>
+</blockquote>
 
 <div class="table-wrap"><table>
-<thead><tr><th style="text-align:left">Gösterge</th><th style="text-align:left">Doğrulanmış Bulgu</th><th style="text-align:left">Kaynak Rapor</th></tr></thead>
+<thead><tr><th style="text-align:left">Gösterge / Dönem</th><th style="text-align:left">Doğrulanmış Bulgu</th><th style="text-align:left">Kaynak Rapor</th></tr></thead>
 <tbody>
-<tr><td style="text-align:left"><strong>ALO 170 (2011–Ağustos 2025)</strong></td><td style="text-align:left"><strong>164.355</strong> kümülatif mobbing çağrısı/başvurusu; kamu içi payda üniversiteler <strong>~%6,85</strong> ile 3. sırada</td><td style="text-align:left"><a href="saha-istihbarati/resmi-sikayet-istatistikleri.html">resmi-sikayet-istatistikleri.md</a></td></tr>
-<tr><td style="text-align:left"><strong>KDK (Ombudsmanlık)</strong></td><td style="text-align:left">Üniversiteler <strong>2022</strong> (<code>1.185</code>, <code>%6,65</code>) ve <strong>2024</strong> (<code>987</code>, <code>%6,69</code>) yıllarında en çok şikâyet edilen <strong>3. idare grubu</strong>; <strong>2025</strong> toplam yeni başvuru <strong>21.034</strong></td><td style="text-align:left"><a href="saha-istihbarati/resmi-sikayet-istatistikleri.html">resmi-sikayet-istatistikleri.md</a></td></tr>
-<tr><td style="text-align:left"><strong>TİHEK (2025)</strong></td><td style="text-align:left"><strong>4.191</strong> başvuru ve <strong>61</strong> ihlal kararı <em>(15 ayrımcılık temeli kapsamında)</em></td><td style="text-align:left"><a href="saha-istihbarati/resmi-sikayet-istatistikleri.html">resmi-sikayet-istatistikleri.md</a></td></tr>
-<tr><td style="text-align:left"><strong>EBSAM <code>50/d</code> Anketi (2021)</strong></td><td style="text-align:left"><code>n = 1.122</code> araştırma görevlisinin <strong>%91,8</strong>'i doktora sonrası işsizlik kaygısı, <strong>%86,1</strong>'i odaklanma güçlüğü bildirdi</td><td style="text-align:left"><a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">lisansustu-ve-arastirma-gorevlisi-raporu.md</a></td></tr>
-<tr><td style="text-align:left"><em><strong>Nature</em> Doktora Anketi (2019)</strong></td><td style="text-align:left"><code>n = 6.320</code> katılımcının <strong>%21</strong>'i zorbalık (<em>bullying</em>) bildirdi <em>(faili bildirenlerde <strong>%48</strong> danışman/PI)</em></td><td style="text-align:left"><a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">lisansustu-ve-arastirma-gorevlisi-raporu.md</a></td></tr>
+<tr><td style="text-align:left"><strong>ALO 170 Kümülatif (Mart 2011–Ağustos 2025)</strong></td><td style="text-align:left"><strong>164.355</strong> mobbing çağrısı/başvurusu <em>(14 yıllık dönemde günde ortalama ~31 çalışan)</em></td><td style="text-align:left"><a href="saha-istihbarati/resmi-sikayet-istatistikleri.html">resmi-sikayet-istatistikleri.md</a></td></tr>
+<tr><td style="text-align:left"><strong>ALO 170 Sektör &amp; Kamu İçi Sıralama (2011–Kasım 2024)</strong></td><td style="text-align:left"><strong>%81</strong> özel sektör / <strong>%19</strong> kamu; kamu içinde üniversite personeli <strong>~%6,85</strong> ile <strong>3. sırada</strong> <em>(hastaneler ~%16,64, MEB ~%12 ardından)</em></td><td style="text-align:left"><a href="saha-istihbarati/resmi-sikayet-istatistikleri.html">resmi-sikayet-istatistikleri.md</a></td></tr>
+<tr><td style="text-align:left"><strong>ALO 170 Şikâyet Dağılımı &amp; Destek</strong></td><td style="text-align:left">En sık başlıklar (istifaya zorlama, kötü muamele, görev yeri değişikliği) <strong>%50</strong>; psikolojik destek sağlanan oran <strong>%93+</strong></td><td style="text-align:left"><a href="saha-istihbarati/resmi-sikayet-istatistikleri.html">resmi-sikayet-istatistikleri.md</a></td></tr>
+<tr><td style="text-align:left"><strong>KDK — Ombudsmanlık (2022–2025)</strong></td><td style="text-align:left">Üniversiteler <strong>2022</strong> (<code>1.185</code>, <code>%6,65</code>) ve <strong>2024</strong> (<code>987</code>, <code>%6,69</code>) yıllarında en çok şikâyet edilen <strong>3. idare grubu</strong>; <strong>2025</strong> toplam yeni başvuru <strong>21.034</strong> (<code>+%42,49</code>)</td><td style="text-align:left"><a href="saha-istihbarati/resmi-sikayet-istatistikleri.html">resmi-sikayet-istatistikleri.md</a></td></tr>
+<tr><td style="text-align:left"><strong>TİHEK (2025)</strong></td><td style="text-align:left"><strong>4.191</strong> başvuru, <strong>61</strong> ayrımcılık ihlal kararı ve toplam <strong>9.807.830 TL</strong> idari para cezası <em>(15 ayrımcılık temeli kapsamında)</em></td><td style="text-align:left"><a href="saha-istihbarati/resmi-sikayet-istatistikleri.html">resmi-sikayet-istatistikleri.md</a></td></tr>
+<tr><td style="text-align:left"><strong>EBSAM <code>50/d</code> Anketi (2021)</strong></td><td style="text-align:left"><code>n = 1.122</code> araştırma görevlisinin <strong>%91,8</strong>'i doktora sonrası işsizlik kaygısı, <strong>%86,1</strong>'i odaklanma güçlüğü, <strong>%81,3</strong>'ü özlük haklarından memnuniyetsizlik bildirdi</td><td style="text-align:left"><a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">lisansustu-ve-arastirma-gorevlisi-raporu.md</a></td></tr>
+<tr><td style="text-align:left"><em><strong>Nature</em> Doktora Anketi (2019)</strong></td><td style="text-align:left"><code>n = 6.320</code> katılımcının <strong>%21</strong>'i zorbalık (<em>bullying</em>) bildirdi <em>(faili bildirenlerde <strong>%48</strong> danışman/PI)</em>; <strong>%36</strong> anksiyete/depresyon için yardım aradı</td><td style="text-align:left"><a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">lisansustu-ve-arastirma-gorevlisi-raporu.md</a></td></tr>
+<tr><td style="text-align:left"><strong>TÜİK Yükseköğretim Beyin Göçü</strong>*</td><td style="text-align:left">Lisans mezunları genel oranı <strong>%1,6</strong> (2015) → <strong>%2,2</strong> (2025); BİT <strong>%7,0</strong> (2025), MBG <strong>%15,0</strong> (2024)</td><td style="text-align:left"><a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">lisansustu-ve-arastirma-gorevlisi-raporu.md</a></td></tr>
 </tbody>
 </table></div>
+
+<p><em>\</em>Metodolojik not: TÜİK beyin göçü serisi doğrudan mobbing nedenselliği ölçmez; nitelikli insan kaynağının çıkış eğilimi bağlamı olarak sunulmaktadır.*</p>
 
 <h3 id="platform-envanteri-v41">Platform Envanteri (<code>v4.1</code>) <a class="heading-anchor" href="#platform-envanteri-v41" aria-label="Bu başlığa bağlantı">#</a></h3>
 
 <div class="table-wrap"><table>
-<thead><tr><th style="text-align:left">Boyut</th><th style="text-align:left">Kapsam</th></tr></thead>
+<thead><tr><th style="text-align:left">Boyut</th><th style="text-align:left">Kapsam ve Sayısal Özet</th></tr></thead>
 <tbody>
-<tr><td style="text-align:left"><strong>Örüntü Taksonomisi</strong></td><td style="text-align:left"><strong>30</strong> anonim kod (<code>OA-01..08</code>, <code>AA-01..08</code>, <code>AD-01..07</code>, <code>ID-01..07</code>)</td></tr>
-<tr><td style="text-align:left"><strong>Araştırma &amp; İstihbarat</strong></td><td style="text-align:left"><strong>15</strong> araştırma raporu + <strong>8** saha istihbaratı raporu + **30</strong> doğrulanmış CSV kaydı</td></tr>
-<tr><td style="text-align:left"><strong>Rehber, Çözüm &amp; Eğitim</strong></td><td style="text-align:left"><strong>7** rol rehberi · **7</strong> çözüm tasarımı · <strong>5** eğitim modülü · **5</strong> uygulama kiti · <strong>55</strong> kavram + <strong>35</strong> SSS</td></tr>
-<tr><td style="text-align:left"><strong>Şablon, Vaka &amp; Kart</strong></td><td style="text-align:left"><strong>11</strong> dilekçe iskeleti · <strong>12</strong> sınır koyma şablonu · <strong>12</strong> kurgusal vaka · <strong>12</strong> A4 hızlı kart + <strong>60</strong> soruluk kaynak haritası</td></tr>
-<tr><td style="text-align:left"><strong>Web Portalı &amp; Stüdyolar</strong></td><td style="text-align:left"><strong>108</strong> aranabilir statik sayfa (<code>docs/s/</code>, koyu/açık tema, PWA) · <strong>Dilekçe Stüdyosu</strong> · <strong>İklim &amp; k-Anonimlik Lab</strong> · <strong>Süre Hesaplayıcı (<code>.ics</code>)</strong> · <strong>English Portal</strong> · <strong>63</strong> sonuçlu karar ağacı · <strong>24</strong> soruluk sınav · <strong>20</strong> editoryal görsel</td></tr>
-<tr><td style="text-align:left"><strong>Kalite Güvencesi</strong></td><td style="text-align:left">Sıfır bağımlılıklı Python doğrulama, veri, şeffaflık raporu ve <code>unittest</code> test paketi + haftalık harici URL denetimi</td></tr>
+<tr><td style="text-align:left"><strong>Örüntü Taksonomisi</strong></td><td style="text-align:left"><strong>30</strong> anonim kod — <code>OA</code> (<code>8</code>), <code>AA</code> (<code>8</code>), <code>AD</code> (<code>7</code>), <code>ID</code> (<code>7</code>); Risk dağılımı: <code>12</code> kritik, <code>14</code> yüksek, <code>4</code> orta-yüksek</td></tr>
+<tr><td style="text-align:left"><strong>Araştırma &amp; Saha İstihbaratı</strong></td><td style="text-align:left"><strong>15</strong> doğrulanmış araştırma raporu + <strong>8** saha istihbaratı raporu + **30</strong> makinece okunabilir CSV kaydı</td></tr>
+<tr><td style="text-align:left"><strong>Rehber, Çözüm &amp; Eğitim</strong></td><td style="text-align:left"><strong>7** rol rehberi + **7</strong> yapısal çözüm protokolü + <strong>5** kolaylaştırıcı atölye modülü + **5</strong> kurumsal uygulama kiti</td></tr>
+<tr><td style="text-align:left"><strong>Şablon, Vaka &amp; Hızlı Kart</strong></td><td style="text-align:left"><strong>11</strong> dilekçe iskeleti + <strong>12</strong> yazılı teyit/sınır şablonu + <strong>12</strong> kurgusal vaka + <strong>12</strong> tek sayfalık A4 kart + <strong>60</strong> soruluk kaynak haritası</td></tr>
+<tr><td style="text-align:left"><strong>Başvuru &amp; Sözlük</strong></td><td style="text-align:left"><strong>55</strong> benzersiz kavramlık sözlük + <strong>35</strong> sık sorulan soru (<code>sozluk-ve-sss.md</code>) + <code>1981–2026</code> (<strong>32</strong> dönüm noktalı) zaman çizelgesi</td></tr>
+<tr><td style="text-align:left"><strong>Web Portalı &amp; Stüdyolar</strong></td><td style="text-align:left"><strong>108</strong> aranabilir statik sayfa (<code>docs/s/</code>, koyu/açık tema, PWA <code>v4</code>) + <strong>8** özel web sayfası/stüdyo + **20</strong> editoryal görsel (<code>17</code> <code>.jpg</code> + <code>3</code> <code>.svg</code>)</td></tr>
+<tr><td style="text-align:left"><strong>Kalite Güvencesi &amp; CI</strong></td><td style="text-align:left"><strong>49/49</strong> sıfır bağımlılıklı <code>unittest</code> testi + <code>kontroller.py</code> (6/6) + <code>seffaflik_raporu_dogrulayici.py</code> + haftalık harici URL sağlık denetimi</td></tr>
 </tbody>
 </table></div>
 
 <hr>
 
-<h2 id="projenin-amacı-ve-kapsamı">Projenin Amacı ve Kapsamı <a class="heading-anchor" href="#projenin-amacı-ve-kapsamı" aria-label="Bu başlığa bağlantı">#</a></h2>
+<h2 id="projenin-amacı-felsefesi-ve-tasarım-ilkeleri">Projenin Amacı, Felsefesi ve Tasarım İlkeleri <a class="heading-anchor" href="#projenin-amacı-felsefesi-ve-tasarım-ilkeleri" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<p><code>akademik-ayna</code>, bir şikâyet duvarı ya da kişi/kurum hedef gösterme platformu değildir. Sorunu üç temel soruya indirgeyerek kanıt temelli ve yeniden üretilebilir araçlar üretir:</p>
+<p><code>akademik-ayna</code>, bir şikâyet duvarı, kişi/kurum hedef gösterme forumu ya da hukuki danışmanlık hizmeti <strong>değildir</strong>. Sorunu üç temel soruya indirgeyerek yeniden üretilebilir, denetlenebilir ve uyarlanabilir araçlar sunar:</p>
 
 <ol>
 <li><strong>Neden oluyor?</strong> Mobbingi münferit "kötü insan" vakaları olarak açıklamak yerine, hangi güç dağılımlarının, teşvik bozukluklarının ve denetim boşluklarının bu davranışı ürettiğini veya sürdürdüğünü haritalamak.</li>
-<li><strong>Nasıl işliyor?</strong> Akademik, idari ve akran düzeyindeki örüntüleri anonimleştirilmiş biçimde sınıflandırarak gizli mekanizmaları görünür kılmak.</li>
-<li><strong>Nasıl çözülür?</strong> Tespit edilen her kök neden için öğrenci toplulukları, bölüm kurulları, üniversite yönetimleri ve politika yapıcılar tarafından uyarlanabilecek şeffaf protokoller, şablonlar ve izlenebilir göstergeler sunmak.</li>
+<li><strong>Nasıl işliyor?</strong> Akademik, idari, klinik/staj ve akran/dijital düzeydeki örüntüleri anonimleştirilmiş biçimde sınıflandırarak gizli mekanizmaları görünür kılmak.</li>
+<li><strong>Nasıl çözülür?</strong> Tespit edilen her kök neden için öğrenci toplulukları, bölüm kurulları, üniversite yönetimleri ve politika yapıcılar tarafından uyarlanabilecek şeffaf protokoller, şablonlar ve izlenebilir göstergeler üretmek.</li>
+</ol>
+
+<h3 id="5-temel-mimari-ilke">5 Temel Mimari İlke <a class="heading-anchor" href="#5-temel-mimari-ilke" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Kişi değil, mekanizma odaklılık:</strong> Gerçek kişi adları, tanımlayıcı bölüm/yıl/ders birleşimleri, ekran görüntüleri ve doğrulanmamış ithamlar kesinlikle kabul edilmez.</li>
+<li><strong>Sıfır PII ve sıkı KVKK disiplini:</strong> Her katkı, otomatik PII tarayıcısından (<code>kontroller.py</code>) geçer; gerçek e-posta, telefon ve sağlama toplamı geçerli 11 haneli TCKN desenleri CI aşamasında engellenir.</li>
+<li><strong>Birincil kaynak doğrulanabilirliği:</strong> Hukuki atıflar <code>mevzuat.gov.tr</code>, <code>resmigazete.gov.tr</code>, <code>ombudsman.gov.tr</code>, <code>tihek.gov.tr</code> ve yüksek yargı kararlarına; ampirik veriler hakemli makale, tez ve resmî kurum raporlarına dayanır.</li>
+<li><strong>%100 çevrimdışı ve sıfır takip:</strong> Web portalındaki hiçbir sayfa harici CDN, yazı tipi, izleyici, analitik veya çerez içermez; dilekçe/anket/süre hesaplama araçlarındaki kullanıcı girdileri yalnızca tarayıcı belleğinde (RAM) işlenir.</li>
+<li><strong>Ölçülebilir kurumsal dönüşüm:</strong> Her sorun alanı, yalnızca iyi niyet çağrısıyla değil; <code>S1–S4</code> olgunluk ölçütleri, <code>k &gt;= 10</code> anonim anket göstergeleri ve SLA dağılımları (medyan / IQR / P90) ile eşleştirilir.</li>
 </ol>
 
 <hr>
 
 <h2 id="kavramsal-çerçeve-mobbing-nedir-ne-değildir">Kavramsal Çerçeve: Mobbing Nedir, Ne Değildir? <a class="heading-anchor" href="#kavramsal-çerçeve-mobbing-nedir-ne-değildir" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<p>Analitik tutarlılık için mobbingin tekil çatışmalardan ve olağan akademik değerlendirmeden ayrılması gerekir.</p>
+<p>Analitik tutarlılık ve hukuki dayanıklılık için psikolojik tacizin tekil çatışmalardan ve olağan akademik değerlendirmeden açık biçimde ayrılması gerekir.</p>
 
 <div class="table-wrap"><table>
-<thead><tr><th style="text-align:left">Kategori</th><th style="text-align:left">Ayırt Edici Özellikler</th></tr></thead>
+<thead><tr><th style="text-align:left">Kategori</th><th style="text-align:left">Ayırt Edici Özellikler</th><th style="text-align:left">Uygun İlk Kanal</th></tr></thead>
 <tbody>
-<tr><td style="text-align:left"><strong>Mobbing (Psikolojik Taciz / Yıldırma)</strong></td><td style="text-align:left">Genellikle süreklilik gösteren, tekrarlayan, güç asimetrisine veya grup baskısına dayanan; hedef kişiyi dışlamayı, yıpratmayı, susturmayı veya ortamdan uzaklaştırmayı amaçlayan ya da bu sonucu doğuran sistematik davranışlar</td></tr>
-<tr><td style="text-align:left"><strong>Münferit Çatışma / Anlaşmazlık</strong></td><td style="text-align:left">Tekil veya sınırlı bir olay çevresinde gelişen, süreklilik arz etmeyen, taraflar arasında müzakere veya ara buluculukla çözülebilen gerginlikler</td></tr>
-<tr><td style="text-align:left"><strong>Meşru Akademik / İdari Değerlendirme</strong></td><td style="text-align:left">Önceden ilan edilmiş nesnel ölçütlere (rubrik, sınav yönergesi, iş tanımı) dayanan, gerekçelendirilebilir ve itiraza açık eleştiri veya performans geri bildirimi</td></tr>
+<tr><td style="text-align:left"><strong>Mobbing (Psikolojik Taciz / Yıldırma)</strong></td><td style="text-align:left">Genellikle süreklilik gösteren, tekrarlayan, güç asimetrisine veya grup baskısına dayanan; hedef kişiyi dışlamayı, yıpratmayı, susturmayı veya ortamdan uzaklaştırmayı amaçlayan ya da bu sonucu doğuran sistematik davranışlar</td><td style="text-align:left">Olay günlüğü + yazılı teyit → Kurumsal / bağımsız ombudsman → KDK / TİHEK / Yargı</td></tr>
+<tr><td style="text-align:left"><strong>Münferit Çatışma / Anlaşmazlık</strong></td><td style="text-align:left">Tekil veya sınırlı bir olay çevresinde gelişen, süreklilik arz etmeyen, taraflar arasında müzakere veya ara buluculukla çözülebilen gerginlikler</td><td style="text-align:left">Sakin yazılı netleştirme → Birim içi / tarafsız ara buluculuk</td></tr>
+<tr><td style="text-align:left"><strong>Meşru Akademik / İdari Değerlendirme</strong></td><td style="text-align:left">Önceden ilan edilmiş nesnel ölçütlere (rubrik, sınav yönergesi, iş tanımı) dayanan, gerekçelendirilebilir ve itiraza açık eleştiri veya performans geri bildirimi</td><td style="text-align:left">Gerekçeli geri bildirim talebi / yönetmelik içi maddi hata incelemesi</td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p><strong>İspat ve Değerlendirme İlkeleri (Yüksek Yargı Özeti):</strong> Anayasa Mahkemesi (<em>Zülküf Kılıç</em>, <code>2018/27032</code>) ve Yargıtay içtihadında vurgulandığı üzere mobbing değerlendirmesi, tekil olayları izole etmek yerine <strong>bütüncül ve kümülatif etki</strong> üzerinden yapılır; iş yargısında kesin ispat yerine güçlü olgu/tanık/yazışma zinciriyle kurulan <strong>yaklaşık ispat</strong> standardı uygulanabilir. Ayrıntılar: <a href="arastirmalar/yargi-kararlari-ve-ictihat-analizi.html">Yargı Kararları ve İçtihat Analizi</a>.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="kapsanan-4-ilişki-ekseni-ve-30-kodluk-vaka-taksonomisi">Kapsanan 4 İlişki Ekseni ve 30 Kodluk Vaka Taksonomisi <a class="heading-anchor" href="#kapsanan-4-ilişki-ekseni-ve-30-kodluk-vaka-taksonomisi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<figure class="content-figure"><img src="../assets/gorseller/dort-iliski-ekseni.jpg" alt="Dört ilişki ekseni izometrik kampüs illüstrasyonu" loading="lazy"></figure>
+
+<p>Üniversitelerde mobbing genellikle tek bir hiyerarşiyle sınırlı kalmaz; dört farklı eksende yeniden üretilebilir. Tüm kodların tanımları, tipik belirtileri ve eşleşen çözüm protokolleri <a href="vaka-taksonomisi/README.html">vaka-taksonomisi/README.md</a> ve <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/oruntu_frekans_ve_risk_haritasi.csv" target="_blank" rel="noopener noreferrer">oruntu_frekans_ve_risk_haritasi.csv</a> dosyalarındadır.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">Eksen Kodu</th><th style="text-align:left">İlişki Ekseni ve Kapsam</th><th style="text-align:center">Toplam</th><th style="text-align:center">Kritik</th><th style="text-align:center">Yüksek</th><th style="text-align:center">Orta-Yüksek</th><th style="text-align:left">Kaynak Belge</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center"><strong><code>OA</code></strong></td><td style="text-align:left"><strong>Akademisyen → Öğrenci (<code>OA-01</code>–<code>OA-08</code>):</strong> Keyfi notlandırma, tez kilidi, kapsam dışı angarya, kamusal aşağılama, burs/lab baskısı, haksız yazarlık, devam/mazeret baskısı, şikâyet temelli ayrımcılık</td><td style="text-align:center"><strong>8</strong></td><td style="text-align:center">3</td><td style="text-align:center">4</td><td style="text-align:center">1</td><td style="text-align:left"><a href="vaka-taksonomisi/ogrenci-akademisyen.html">ogrenci-akademisyen.md</a></td></tr>
+<tr><td style="text-align:center"><strong><code>AA</code></strong></td><td style="text-align:left"><strong>Akademisyen ↔ Akademisyen (<code>AA-01</code>–<code>AA-08</code>):</strong> Kadro engelleme, jüri manipülasyonu, haksız yazarlık, orantısız yük, idari dışlama, sözleşme/yükseltme baskısı, <code>2547 m. 13/b-4</code> cezalandırıcı geçici görevlendirme, izin sonrası marjinalleştirme</td><td style="text-align:center"><strong>8</strong></td><td style="text-align:center">6</td><td style="text-align:center">2</td><td style="text-align:center">0</td><td style="text-align:left"><a href="vaka-taksonomisi/akademisyen-akademisyen.html">akademisyen-akademisyen.md</a></td></tr>
+<tr><td style="text-align:center"><strong><code>AD</code></strong></td><td style="text-align:left"><strong>Öğrenci ↔ Öğrenci ve Dijital Ortamlar (<code>AD-01</code>–<code>AD-07</code>):</strong> Devrecilik, çıkmış soru/not tekeli, kulüp klikleşmesi, kapalı grup dışlaması, itiraf sayfası/ifşa ve dijital hedef gösterme, grup projesi sömürüsü, kampüs içi dijital kutuplaşma</td><td style="text-align:center"><strong>7</strong></td><td style="text-align:center">1</td><td style="text-align:center">4</td><td style="text-align:center">2</td><td style="text-align:left"><a href="vaka-taksonomisi/akran-ve-dijital-zorbalik.html">akran-ve-dijital-zorbalik.md</a></td></tr>
+<tr><td style="text-align:center"><strong><code>ID</code></strong></td><td style="text-align:left"><strong>İdari Süreçler ve Kurumsal Yapı (<code>ID-01</code>–<code>ID-07</code>):</strong> Güvencesiz sözleşmeli/bursiyer statü, belirsiz görev tanımı, bürokratik oyalama, cevapsız dilekçe, erişim/evrak geciktirme, süreç kör noktaları, engelli ve uluslararası öğrenci/personel erişilebilirlik açıkları</td><td style="text-align:center"><strong>7</strong></td><td style="text-align:center">2</td><td style="text-align:center">4</td><td style="text-align:center">1</td><td style="text-align:left"><a href="vaka-taksonomisi/idari-surecler.html">idari-surecler.md</a></td></tr>
+<tr><td style="text-align:center"><strong>Toplam</strong></td><td style="text-align:left"><strong>4 ilişki ekseninde tam sınıflandırma</strong></td><td style="text-align:center"><strong>30</strong></td><td style="text-align:center"><strong>12</strong></td><td style="text-align:center"><strong>14</strong></td><td style="text-align:center"><strong>4</strong></td><td style="text-align:left"><a href="vaka-taksonomisi/README.html">vaka-taksonomisi/README.md</a></td></tr>
 </tbody>
 </table></div>
 
 <hr>
 
-<h2 id="kapsanan-ilişki-eksenleri">Kapsanan İlişki Eksenleri <a class="heading-anchor" href="#kapsanan-ilişki-eksenleri" aria-label="Bu başlığa bağlantı">#</a></h2>
-
-<figure class="content-figure"><img src="../assets/gorseller/dort-iliski-ekseni.jpg" alt="Dört ilişki ekseni izometrik kampüs illüstrasyonu" loading="lazy"></figure>
-
-<p>Üniversitelerde mobbing genellikle tek bir hiyerarşiyle sınırlı kalmaz; dört farklı eksende yeniden üretilebilir. Ayrıntılı <strong>30</strong> örüntü kodu için <a href="vaka-taksonomisi/README.html">Vaka Taksonomisi</a> dizinine bakabilirsiniz.</p>
-
-<ol>
-<li><strong>Akademisyen → Öğrenci (<code>OA-01</code>–<code>OA-08</code>):</strong> Gerekçesiz veya tutarsız notlandırma, kamusal aşağılama, tez/danışmanlık süreçlerinde keyfi geciktirme, kapsam dışı angarya yükleme, burs/laboratuvar erişimini baskı aracı olarak kullanma. → <a href="vaka-taksonomisi/ogrenci-akademisyen.html">ogrenci-akademisyen.md</a></li>
-<li><strong>Akademisyen ↔ Akademisyen (<code>AA-01</code>–<code>AA-08</code>):</strong> Kadro, jüri ve görevlendirme süreçlerinde dışlama veya engelleme; yayın ve proje emeğinde haksız yazarlık; orantısız yük, <code>2547 m. 13/b-4</code> geçici görevlendirme ve idari pozisyon üzerinden yıldırma. → <a href="vaka-taksonomisi/akademisyen-akademisyen.html">akademisyen-akademisyen.md</a></li>
-<li><strong>Öğrenci ↔ Öğrenci ve Dijital Ortamlar (<code>AD-01</code>–<code>AD-07</code>):</strong> Devrecilik, çıkmış soru/ders notu/laboratuvar kaynağını tekelde tutma, öğrenci kulüpleri ve proje takımlarında klikleşme, kapalı mesajlaşma gruplarında dışlama ve çevrim içi hedef gösterme. → <a href="vaka-taksonomisi/akran-ve-dijital-zorbalik.html">akran-ve-dijital-zorbalik.md</a></li>
-<li><strong>İdari Süreçler ve Kurumsal Yapı (<code>ID-01</code>–<code>ID-07</code>):</strong> Sözleşmeli veya kısmi zamanlı statü kırılganlığı, belirsiz görev tanımları, bürokratik oyalama, başvuru kanallarında cevapsız bırakma ve erişilebilirlik/uyarlama eksiklikleri. → <a href="vaka-taksonomisi/idari-surecler.html">idari-surecler.md</a></li>
-</ol>
-
-<hr>
-
-<h2 id="kök-neden-analizi-makro-ve-mikro-katmanlar">Kök Neden Analizi (Makro ve Mikro Katmanlar) <a class="heading-anchor" href="#kök-neden-analizi-makro-ve-mikro-katmanlar" aria-label="Bu başlığa bağlantı">#</a></h2>
+<h2 id="kök-neden-analizi-makro-mikro-ve-sistem-döngüleri">Kök Neden Analizi (Makro, Mikro ve Sistem Döngüleri) <a class="heading-anchor" href="#kök-neden-analizi-makro-mikro-ve-sistem-döngüleri" aria-label="Bu başlığa bağlantı">#</a></h2>
 
 <figure class="content-figure"><img src="../assets/gorseller/kok-neden-buzdagi.jpg" alt="Kök neden buzdağı illüstrasyonu" loading="lazy"></figure>
 
 <p>Sorun genellikle yapısal teşvik bozuklukları (makro) ile kültürel ve grup içi dinamiklerin (mikro) birbirini beslemesi sonucu derinleşir. Ayrıntılı analizler ve sistem diyagramları:</p>
 
 <ul>
-<li><a href="kok-neden-analizi/makro-yapisal-faktorler.html">Makro ve Yapısal Faktörler</a></li>
-<li><a href="kok-neden-analizi/mikro-davranissal-faktorler.html">Mikro ve Davranışsal Faktörler</a></li>
-<li><a href="kok-neden-analizi/nedensellik-diyagramlari/ishikawa-balik-kilcigi.html">Ishikawa (Balık Kılçığı) Diyagramı</a></li>
-<li><a href="kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.html">Sistem Geri Bildirim Döngüleri</a></li>
+<li><a href="kok-neden-analizi/makro-yapisal-faktorler.html">Makro ve Yapısal Faktörler</a> — tekil bağımlılık, sözleşmeli kırılganlık (<code>50/d</code>, <code>4/B</code>, <code>5510 m. 5/b</code>), çıkar çatışmalı denetim ve şeffaflık açıkları.</li>
+<li><a href="kok-neden-analizi/mikro-davranissal-faktorler.html">Mikro ve Davranışsal Faktörler</a> — otorite kültürü, kuşaklararası aktarım, bilgi asimetrisi, seyirci etkisi ve klikleşme.</li>
+<li><a href="kok-neden-analizi/nedensellik-diyagramlari/ishikawa-balik-kilcigi.html">Ishikawa (Balık Kılçığı) Diyagramı</a> — 6 kategorili nedensellik haritası.</li>
+<li><a href="kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.html">Sistem Geri Bildirim Döngüleri</a> — pekiştirici <strong><code>R1–R3</code></strong> döngüleri (suskunluk sarmalı, kaynak tekeli, cezasızlık) ve dengeleyici <strong><code>B1–B2</code></strong> müdahale döngüleri (şeffaf ölçüt, bağımsız denetim).</li>
 </ul>
 
 <figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart TD
@@ -1155,11 +1197,11 @@ a:hover {
     K3 --&gt; D
     K4 --&gt; D
     D --&gt; C[&quot;Çıktı: Suskunluk, akademik verim kaybı, nitelikli insan gücü göçü ve psikolojik yıpranma&quot;]
-    C -. &quot;Şikâyet edilmediğinde döngüyü besler&quot; .-&gt; M3</code></pre></figure>
+    C -. &quot;Şikâyet edilmediğinde döngüyü besler (R1)&quot; .-&gt; M3</code></pre></figure>
 
 <hr>
 
-<h2 id="kök-nedenden-çözüme-dönüşüm-matrisi">Kök Nedenden Çözüme Dönüşüm Matrisi <a class="heading-anchor" href="#kök-nedenden-çözüme-dönüşüm-matrisi" aria-label="Bu başlığa bağlantı">#</a></h2>
+<h2 id="kök-nedenden-çözüme-dönüşüm-matrisi-ve-7-yapısal-çözüm-protokolü">Kök Nedenden Çözüme Dönüşüm Matrisi ve 7 Yapısal Çözüm Protokolü <a class="heading-anchor" href="#kök-nedenden-çözüme-dönüşüm-matrisi-ve-7-yapısal-çözüm-protokolü" aria-label="Bu başlığa bağlantı">#</a></h2>
 
 <figure class="content-figure"><img src="../assets/gorseller/cozum-mimarisi-ombudsman.jpg" alt="Bağımsız kampüs ombudsmanlığı pavyonu illüstrasyonu" loading="lazy"></figure>
 
@@ -1168,112 +1210,249 @@ a:hover {
 <div class="table-wrap"><table>
 <thead><tr><th style="text-align:left">Kök Neden</th><th style="text-align:left">Tipik Belirti / Örüntü</th><th style="text-align:left">Yapısal Çözüm Mekanizması</th><th style="text-align:left">Ölçülebilir Takip Göstergesi</th></tr></thead>
 <tbody>
-<tr><td style="text-align:left"><strong>Tekelci bağımlılık</strong></td><td style="text-align:left">Danışman/hoca onayına sıkışma, çıkış maliyetinin yüksekliği</td><td style="text-align:left"><a href="cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-danışmanlık ve değişiklik protokolü</a>, ikinci okuyucu uygulaması</td><td style="text-align:left">Danışman değişikliği taleplerinin sonuçlanma süresi ve misillemesiz tamamlanma oranı</td></tr>
-<tr><td style="text-align:left"><strong>Şeffaflık eksikliği</strong></td><td style="text-align:left">Keyfi notlandırma, gerekçesiz jüri veya kulüp kararları</td><td style="text-align:left"><a href="cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf değerlendirme rubriği</a>, uygun derslerde kör okuma, yazılı itiraz arşivi</td><td style="text-align:left">Rubrik yayımlanan ders oranı, gerekçeli yanıt verilen itiraz oranı</td></tr>
-<tr><td style="text-align:left"><strong>Çıkar çatışmalı denetim</strong></td><td style="text-align:left">Başvurunun aynı hiyerarşik çevrede sonuçsuz kalması</td><td style="text-align:left">Hiyerarşiden bağımsız <a href="cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlık modeli</a> ve dış gözlemcili etik kurullar</td><td style="text-align:left">Başvuru inceleme süresi, gizlilik ihlali sayısı, yıllık anonim şeffaflık raporu</td></tr>
-<tr><td style="text-align:left"><strong>Kuşaklararası aktarım ve devrecilik</strong></td><td style="text-align:left">Kaynak saklama, yeni öğrencileri dışlama, klikleşme</td><td style="text-align:left"><a href="cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">Açık kaynak arşiv protokolü</a>, oryantasyonda hak eğitimi, <a href="cozum-tasarimlari/topluluk-davranis-kurallari.html">topluluk davranış kuralları</a></td><td style="text-align:left">Açık arşive erişen dönem oranı, yazılı davranış kuralına sahip topluluk oranı</td></tr>
-<tr><td style="text-align:left"><strong>İspat güçlüğü ve bilgi asimetrisi</strong></td><td style="text-align:left">Dağınık sözlü baskı, geç başvuru, kanıt kaybı</td><td style="text-align:left"><a href="araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay günlüğü şablonu</a>, <a href="araclar-ve-sablonlar/dilekce-iskeletleri.html">dilekçe iskeletleri</a>, <a href="hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">delil ve KVKK rehberi</a>, <a href="hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">başvuru yol haritası</a></td><td style="text-align:left">Rehber/şablon güncelliği, usulüne uygun hazırlanan başvuru oranı</td></tr>
-<tr><td style="text-align:left"><strong>Misilleme ve seyirci etkisi</strong></td><td style="text-align:left">Sessizlik kültürü, tanıkların çekinmesi</td><td style="text-align:left">Tekil ihbar yerine birim bazlı risk sinyali üreten <a href="araclar-ve-sablonlar/kampus-iklim-anketi.html">kampüs iklim anketi</a>, misilleme karşıtı izleme maddesi</td><td style="text-align:left">Yıllık iklim anketi katılım oranı ve birim bazlı risk skoru değişimi</td></tr>
+<tr><td style="text-align:left"><strong>Tekelci danışman/hoca bağımlılığı</strong></td><td style="text-align:left">Tez kilidi, çıkış maliyetinin yüksekliği</td><td style="text-align:left"><a href="cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-danışmanlık ve değişiklik protokolü</a>, ikinci okuyucu uygulaması</td><td style="text-align:left">Danışman değişikliği sonuçlanma süresi ve misillemesiz tamamlanma oranı</td></tr>
+<tr><td style="text-align:left"><strong>Şeffaflık ve ölçüt eksikliği</strong></td><td style="text-align:left">Keyfi notlandırma, gerekçesiz jüri veya kulüp kararları</td><td style="text-align:left"><a href="cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf değerlendirme rubriği</a>, uygun derslerde kör okuma, yazılı itiraz arşivi</td><td style="text-align:left">Rubrik yayımlanan ders oranı, gerekçeli yanıt verilen itiraz oranı</td></tr>
+<tr><td style="text-align:left"><strong>Çıkar çatışmalı denetim</strong></td><td style="text-align:left">Başvurunun aynı hiyerarşik çevrede sonuçsuz kalması</td><td style="text-align:left">Hiyerarşiden bağımsız <a href="cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlık modeli</a> ve dış gözlemcili etik kurullar</td><td style="text-align:left">Başvuru inceleme süresi (<code>medyan/IQR/P90</code>), gizlilik ihlali sayısı, yıllık anonim rapor</td></tr>
+<tr><td style="text-align:left"><strong>Kuşaklararası aktarım ve devrecilik</strong></td><td style="text-align:left">Kaynak saklama, yeni öğrencileri dışlama, klikleşme</td><td style="text-align:left"><a href="cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">Açık kaynak arşiv protokolü</a>, <a href="cozum-tasarimlari/topluluk-davranis-kurallari.html">topluluk davranış kuralları</a></td><td style="text-align:left">Açık arşive erişen dönem oranı, yazılı davranış kuralına sahip topluluk oranı</td></tr>
+<tr><td style="text-align:left"><strong>Başvuru sonrası misilleme korkusu</strong></td><td style="text-align:left">Suskunluk sarmalı (<code>R1</code>), karar/erişim cezalandırması</td><td style="text-align:left"><a href="cozum-tasarimlari/misilleme-karsiti-izleme-ve-koruma-protokolu.html">Misilleme karşıtı izleme ve koruma protokolü</a> (<em>koruyucu dondurma kalkanı</em>, 30/60/180 gün izleme)</td><td style="text-align:left"><code>izleme_60_gun_tamamlanan</code>, <code>izleme_180_gun_tamamlanan</code>, <code>misilleme_bildirimi_sayisi</code></td></tr>
+<tr><td style="text-align:left"><strong>Staj, klinik ve lab yetki boşluğu</strong></td><td style="text-align:left">Kıdem/nöbet angaryası, yürütücüye bağlı erişim kesintisi</td><td style="text-align:left"><a href="cozum-tasarimlari/staj-ve-laboratuvar-guvenli-calisma-protokolu.html">Staj ve laboratuvar güvenli çalışma protokolü</a> (yazılı sınır + ikili kanal + misillemesiz rotasyon)</td><td style="text-align:left">Yazılı görev/mesai belgesi oranı, yazılı gerekçesiz erişim kesintisi sayısı</td></tr>
+<tr><td style="text-align:left"><strong>İspat güçlüğü ve bilgi asimetrisi</strong></td><td style="text-align:left">Dağınık sözlü baskı, geç başvuru, kanıt kaybı</td><td style="text-align:left"><a href="araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay günlüğü</a>, <a href="araclar-ve-sablonlar/dilekce-iskeletleri.html">11 dilekçe</a>, <a href="hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">delil/KVKK rehberi</a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/sure-hesaplayici.html" target="_blank" rel="noopener noreferrer">Süre Hesaplayıcı</a></td><td style="text-align:left">Rehber/şablon güncelliği, usulüne uygun tamamlanan başvuru oranı</td></tr>
+<tr><td style="text-align:left"><strong>Seyirci etkisi ve sessizlik kültürü</strong></td><td style="text-align:left">Tanıkların çekinmesi, tekil ihbar eşiğinin aşılması</td><td style="text-align:left">Birim bazlı erken uyarı üreten <a href="araclar-ve-sablonlar/kampus-iklim-anketi.html">kampüs iklim anketi</a> (<code>k &gt;= 10</code>) ve 5D eğitimleri</td><td style="text-align:left">Yıllık iklim anketi katılım oranı, Boyut D güven skoru ve Bottom-2-Box değişimi</td></tr>
 </tbody>
 </table></div>
 
-<hr>
-
-<h2 id="kapsamlı-araştırma-raporları">Kapsamlı Araştırma Raporları <a class="heading-anchor" href="#kapsamlı-araştırma-raporları" aria-label="Bu başlığa bağlantı">#</a></h2>
-
-<p>Projenin kanıt tabanını oluşturan <strong>15 doğrulanmış araştırma raporunun</strong> tamamına <a href="arastirmalar/README.html">arastirmalar/README.md</a> indeksinden ulaşabilirsiniz:</p>
-
-<ol>
-<li><a href="arastirmalar/turkiye-akademik-literatur-taramasi.html">Türkiye Akademik Literatür Taraması</a> (20 doğrulanmış makale ve tez)</li>
-<li><a href="arastirmalar/yargi-kararlari-ve-ictihat-analizi.html">Yargı Kararları ve İçtihat Analizi</a> (22 yüksek yargı kararı: AYM, Danıştay, Yargıtay, Uyuşmazlık Mahkemesi)</li>
-<li><a href="arastirmalar/kdk-ve-tihek-emsal-kararlari.html">KDK ve TİHEK Emsal Kararları</a> (kabul şartları, ispat yükü ve emsaller)</li>
-<li><a href="arastirmalar/turkiye-universite-politika-ve-birimleri.html">Türkiye Üniversite Politika ve Birimleri</a> (17 devlet/vakıf üniversitesi kıyaslaması)</li>
-<li><a href="arastirmalar/uluslararasi-modeller-ve-kiyaslama.html">Uluslararası Modeller ve Kıyaslama</a> (IOA, İngiltere OIA/OfS E6, ABD/AAMC, AB/ALLEA, ILO C190)</li>
-<li><a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a> (<em>Nature</em> anketleri, <code>50/d</code>–<code>33/a</code>, bursiyer, beyin göçü)</li>
-<li><a href="arastirmalar/akran-ve-dijital-zorbalik-raporu.html">Akran ve Dijital Zorbalık Raporu</a> (<code>AD-01</code>–<code>AD-07</code>, KVKK/TCK/<code>5651</code>, seyirci müdahalesi)</li>
-<li><a href="arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.html">Psikolojik Etki ve Kurumsal Maliyet</a> (LIPT, NAQ-R, MBI, makroekonomik maliyet ve ROI çerçevesi)</li>
-<li><a href="arastirmalar/politika-ve-mevzuat-reform-onerileri.html">Politika ve Mevzuat Reform Önerileri</a> (<code>2025/3</code> analizi ve aktör bazlı yol haritası)</li>
-<li><a href="arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.html">Ölçüm Metodolojisi ve Açık Veri Standardı</a> (psikometrik rehber, <code>k &gt;= 10</code> bastırma, JSON/CSV şeması, depo denetim notu)</li>
-<li><a href="arastirmalar/disiplin-bazli-risk-analizleri.html">Disiplin Bazlı Risk Analizleri</a> (Tıp/Sağlık, Mühendislik/Lab, Sosyal/Beşeri, Mimarlık/Sanat, Hukuk/İİBF)</li>
-<li><a href="arastirmalar/zaman-cizelgesi-ve-donum-noktalari.html">Zaman Çizelgesi ve Dönüm Noktaları (1981–2026)</a> (32 doğrulanmış mevzuat, yargı ve kurul dönüm noktası)</li>
-<li><a href="arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.html">Akademik Etik, Haksız Yazarlık ve Proje Şiddeti Raporu</a> (<code>2547 m. 53/A</code>, YÖK/TÜBİTAK AYEK, ICMJE, NISO CRediT, ALLEA 2023, COPE)</li>
-<li><a href="arastirmalar/uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.html">Uzaktan Eğitim, Yapay Zekâ Tespit Araçları ve Dijital Gözetim Mobbingi</a> (<em>Bağlantıyı Kesme Hakkı</em>, KVKK/TCK gözetim sınırları, <em>AI detector</em> itiraz protokolü)</li>
-<li><a href="arastirmalar/staj-klinik-ve-saha-uygulamalari-mobbing-raporu.html">Staj, Klinik Rotasyon ve Saha Uygulamalarında Mobbing</a> (yetki boşluğu, <code>3308</code>/<code>5510</code>/<code>6331</code>, ikili başvuru kanalı ve misillemesiz rotasyon)</li>
-</ol>
-
-<p>Editoryal görsel galerisi: <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/gorseller/README.md" target="_blank" rel="noopener noreferrer">gorseller/README.md</a> (20 görsel: 17 Nano Banana <code>.jpg</code> + 3 vektör <code>.svg</code>, <code>CC BY-SA 4.0</code>).</p>
+<figure class="content-figure"><img src="../assets/gorseller/misilleme-karsiti-koruma-kalkani.jpg" alt="Misilleme karşıtı koruma kalkanı illüstrasyonu" loading="lazy"></figure>
 
 <hr>
 
-<h2 id="saha-istihbaratı-ve-doğrulanmış-veri-setleri">Saha İstihbaratı ve Doğrulanmış Veri Setleri <a class="heading-anchor" href="#saha-istihbaratı-ve-doğrulanmış-veri-setleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+<h2 id="interaktif-web-portalı-ve-100-çevrimdışı-stüdyolar">İnteraktif Web Portalı ve %100 Çevrimdışı Stüdyolar <a class="heading-anchor" href="#interaktif-web-portalı-ve-100-çevrimdışı-stüdyolar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<figure class="content-figure"><img src="../assets/gorseller/yillik-seffaflik-ve-saha-verisi.jpg" alt="Yıllık şeffaflık ve saha verisi illüstrasyonu" loading="lazy"></figure>
+
+<p><code>docs/</code> dizini altında GitHub Pages üzerinden canlı yayımlanan portal (<strong>PWA <code>v4</code></strong>, manuel koyu/açık tema, <code>@media print</code>, <code>skip-link</code>, <code>0</code> harici CDN, <code>0</code> izleyici):</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Sayfa / Stüdyo</th><th style="text-align:left">Dosya</th><th style="text-align:left">Öne Çıkan Özellikler</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Ana Portal (TR)</strong></td><td style="text-align:left"><a href="../index.html">docs/index.html</a></td><td style="text-align:left">Doğrulanmış inline SVG istatistik panosu (ALO 170, KDK, TİHEK), 30 örüntü kodu gezgini, 12 soruluk <code>S1–S4</code> birim olgunluk ölçeri</td></tr>
+<tr><td style="text-align:left"><strong>English Portal</strong></td><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/en.html" target="_blank" rel="noopener noreferrer">docs/en.html</a></td><td style="text-align:left">Uluslararası araştırmacılar ve IOA/ENOHE/ENRIO/ALLEA ağları için dinamik KPI kartlı, yargı kolu ve kıyas özetli İngilizce portal</td></tr>
+<tr><td style="text-align:left"><strong>Aranabilir Doküman Arşivi</strong></td><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/s/index.html" target="_blank" rel="noopener noreferrer">docs/s/index.html</a></td><td style="text-align:left"><code>site_uret.py</code> ile üretilen <strong>108 sayfa</strong>, Türkçe karakter duyarsız tam metin arama (<code>arama-indeksi.js</code>), <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>, koyu/açık tema</td></tr>
+<tr><td style="text-align:left"><strong>Dilekçe &amp; Teyit Stüdyosu</strong></td><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/dilekce-araci.html" target="_blank" rel="noopener noreferrer">docs/dilekce-araci.html</a></td><td style="text-align:left">Yalnızca <strong>RAM içinde</strong> çalışan <strong>11 kurumsal dilekçe + 12 yazılı teyit/sınır e-postası</strong> üreticisi, canlı KVKK/PII ve EBYS ön kontrolü (<code>.txt</code>/<code>.md</code>/PDF)</td></tr>
+<tr><td style="text-align:left"><strong>İklim Anketi &amp; k-Anonimlik Lab</strong></td><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/iklim-analiz.html" target="_blank" rel="noopener noreferrer">docs/iklim-analiz.html</a></td><td style="text-align:left"><code>iklim_analiz.py</code> ile sayısal eşdeğer CSV analiz motoru (<code>k &gt;= 10</code>, <code>SUPPRESSED_SECONDARY</code>, Cronbach α, R-7 IQR, SVG grafik) + JSON şeffaflık doğrulayıcısı</td></tr>
+<tr><td style="text-align:left"><strong>Süre &amp; Zamanaşımı Hesaplayıcı</strong></td><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/sure-hesaplayici.html" target="_blank" rel="noopener noreferrer">docs/sure-hesaplayici.html</a></td><td style="text-align:left"><code>2577 İYUK</code> (adli tatil <code>7 Eylül</code> / hafta sonu kaydırması), <code>6328 KDK</code>, <code>6701 TİHEK</code>, <code>4982</code>, <code>2547 m. 53/C</code> ve sınav/iş hukuku; <strong>RFC 5545 <code>.ics</code></strong> indirme</td></tr>
+<tr><td style="text-align:left"><strong>Hangi Yol? Karar Ağacı</strong></td><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/karar-agaci.html" target="_blank" rel="noopener noreferrer">docs/karar-agaci.html</a></td><td style="text-align:left">7 statü × 9 olay = <strong>63 benzersiz sonuç</strong>, adım adım merci yönlendirmesi, <code>.md</code> indirme ve yazdırma</td></tr>
+<tr><td style="text-align:left"><strong>Bilgi Sınavı</strong></td><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/quiz.html" target="_blank" rel="noopener noreferrer">docs/quiz.html</a></td><td style="text-align:left">3 bölüm × 8 soru = <strong>24 soruluk</strong> çevrimdışı farkındalık ve pekiştirme sınavı</td></tr>
+<tr><td style="text-align:left"><strong>Çevrimdışı Olay Günlüğü &amp; Tanı</strong></td><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/arac.html" target="_blank" rel="noopener noreferrer">docs/arac.html</a></td><td style="text-align:left">3 sekmeli gizlilik odaklı günlük oluşturucu, 30 kodlu örüntü eşleştirici ve anonimlik/PII ön kontrol aracı</td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p><strong>Gizlilik Mimarisi Notu:</strong> <code>localStorage</code> yalnızca tema tercihi (<code>akademik-ayna-theme</code>) için kullanılır. Dilekçe metinleri, anket CSV/JSON dosyaları ve hesaplama tarihleri sunucuya veya kalıcı tarayıcı deposuna <strong>kesinlikle yazılmaz</strong>. Kurulum ve Pages dağıtım rehberi için <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer">docs/README.md</a> dosyasına bakın.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="kapsamlı-araştırma-raporları-15-rapor">Kapsamlı Araştırma Raporları (15 Rapor) <a class="heading-anchor" href="#kapsamlı-araştırma-raporları-15-rapor" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<figure class="content-figure"><img src="../assets/gorseller/akademik-etik-ve-adil-yazarlik.jpg" alt="Akademik etik ve adil yazarlık illüstrasyonu" loading="lazy"></figure>
+
+<p>Projenin doğrulanmış kanıt tabanını oluşturan <strong>15 araştırma raporunun</strong> tamamına <a href="arastirmalar/README.html">arastirmalar/README.md</a> indeksinden erişebilirsiniz:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">#</th><th style="text-align:left">Rapor</th><th style="text-align:left">Kapsam ve Doğrulanmış Çıktılar</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center">1</td><td style="text-align:left"><a href="arastirmalar/turkiye-akademik-literatur-taramasi.html">Türkiye Akademik Literatür Taraması</a></td><td style="text-align:left">DergiPark, TR Dizin ve YÖK Ulusal Tez Merkezi'nden <strong>20 çalışma</strong> (17 makale + 3 tez)</td></tr>
+<tr><td style="text-align:center">2</td><td style="text-align:left"><a href="arastirmalar/yargi-kararlari-ve-ictihat-analizi.html">Yargı Kararları ve İçtihat Analizi</a></td><td style="text-align:left"><strong>22 yüksek yargı kararı</strong> (AYM, Danıştay/İDDK, Yargıtay, Uyuşmazlık Mahkemesi)</td></tr>
+<tr><td style="text-align:center">3</td><td style="text-align:left"><a href="arastirmalar/kdk-ve-tihek-emsal-kararlari.html">KDK ve TİHEK Emsal Kararları</a></td><td style="text-align:left">Kabul şartları, paylaştırılmış ispat yükü (<code>6701 m. 21/1</code>), 15 ayrımcılık temeli ve emsaller</td></tr>
+<tr><td style="text-align:center">4</td><td style="text-align:left"><a href="arastirmalar/turkiye-universite-politika-ve-birimleri.html">Türkiye Üniversite Politika ve Birimleri</a></td><td style="text-align:left"><strong>17 devlet/vakıf üniversitesi</strong> açık <code>.edu.tr</code> politika kıyaslaması ve <code>S1–S4</code> ölçeği</td></tr>
+<tr><td style="text-align:center">5</td><td style="text-align:left"><a href="arastirmalar/uluslararasi-modeller-ve-kiyaslama.html">Uluslararası Modeller ve Kıyaslama</a></td><td style="text-align:left">IOA (2022), İngiltere OIA/OfS E6, ABD/AAMC, AB Horizon Europe GEP, ALLEA, ILO C190</td></tr>
+<tr><td style="text-align:center">6</td><td style="text-align:left"><a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a></td><td style="text-align:left"><em>Nature</em> (2019/2022), <code>50/d</code>–<code>33/a</code>, EBSAM 2021, bursiyer (<code>5510 m. 5/b</code>), TÜİK beyin göçü</td></tr>
+<tr><td style="text-align:center">7</td><td style="text-align:left"><a href="arastirmalar/akran-ve-dijital-zorbalik-raporu.html">Akran ve Dijital Zorbalık Raporu</a></td><td style="text-align:left"><code>AD-01</code>–<code>AD-07</code>, <em>Stop Campus Hazing Act</em>, KVKK/TCK/<code>5651</code> ve seyirci müdahalesi</td></tr>
+<tr><td style="text-align:center">8</td><td style="text-align:left"><a href="arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.html">Psikolojik Etki ve Kurumsal Maliyet</a></td><td style="text-align:left">LIPT, NAQ-R, MBI, GHQ-12, sağlık meta-analizleri ve önleyici ombudsman ROI çerçevesi</td></tr>
+<tr><td style="text-align:center">9</td><td style="text-align:left"><a href="arastirmalar/politika-ve-mevzuat-reform-onerileri.html">Politika ve Mevzuat Reform Önerileri</a></td><td style="text-align:left"><code>2025/3</code> analizi, <code>2547</code> ve vakıf üni. mevzuat boşlukları, aktör bazlı reform yol haritası</td></tr>
+<tr><td style="text-align:center">10</td><td style="text-align:left"><a href="arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.html">Ölçüm Metodolojisi ve Açık Veri Standardı</a></td><td style="text-align:left">Psikometrik doğrulama, <code>k &gt;= 10</code> ikincil bastırma ve JSON/CSV açık veri şeması</td></tr>
+<tr><td style="text-align:center">11</td><td style="text-align:left"><a href="arastirmalar/disiplin-bazli-risk-analizleri.html">Disiplin Bazlı Risk Analizleri</a></td><td style="text-align:left">Tıp/Sağlık, Mühendislik/Lab, Sosyal/Beşeri, Mimarlık/Sanat ve Hukuk/İİBF risk matrisi</td></tr>
+<tr><td style="text-align:center">12</td><td style="text-align:left"><a href="arastirmalar/zaman-cizelgesi-ve-donum-noktalari.html">Zaman Çizelgesi ve Dönüm Noktaları (1981–2026)</a></td><td style="text-align:left"><strong>32 doğrulanmış</strong> mevzuat, yüksek yargı, kurul ve politika dönüm noktası</td></tr>
+<tr><td style="text-align:center">13</td><td style="text-align:left"><a href="arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.html">Akademik Etik, Haksız Yazarlık ve Proje Şiddeti</a></td><td style="text-align:left"><code>2547 m. 53/A</code>, YÖK/TÜBİTAK AYEK, <code>5846</code> FSEK, ICMJE, CRediT (14 rol), ALLEA 2023, COPE</td></tr>
+<tr><td style="text-align:center">14</td><td style="text-align:left"><a href="arastirmalar/uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.html">Uzaktan Eğitim, Yapay Zekâ ve Dijital Gözetim</a></td><td style="text-align:left"><em>Bağlantıyı Kesme Hakkı</em>, KVKK/TCK gözetim sınırları, <em>AI detector</em> itiraz protokolü</td></tr>
+<tr><td style="text-align:center">15</td><td style="text-align:left"><a href="arastirmalar/staj-klinik-ve-saha-uygulamalari-mobbing-raporu.html">Staj, Klinik Rotasyon ve Saha Uygulamaları</a></td><td style="text-align:left">Yetki boşluğu, <code>3308</code>/<code>5510</code>/<code>6331</code>, ikili başvuru kanalı ve misillemesiz rotasyon</td></tr>
+</tbody>
+</table></div>
+
+<figure class="content-figure"><img src="../assets/gorseller/dijital-sinirlar-ve-yapay-zeka-seffafligi.jpg" alt="Dijital sınırlar ve yapay zekâ şeffaflığı illüstrasyonu" loading="lazy"></figure>
+
+<hr>
+
+<h2 id="saha-istihbaratı-açık-veri-setleri-ve-başvuru-otopsisi">Saha İstihbaratı, Açık Veri Setleri ve Başvuru Otopsisi <a class="heading-anchor" href="#saha-istihbaratı-açık-veri-setleri-ve-başvuru-otopsisi" aria-label="Bu başlığa bağlantı">#</a></h2>
 
 <p>Gerçek şikâyet istatistikleri, basına yansımış vakalar ve açık platform analizleri <a href="saha-istihbarati/README.html">saha-istihbarati/README.md</a> altında sentezlenmiş; makinece okunabilir açık veriler <a href="veri-setleri/README.html">veri-setleri/README.md</a> içine aktarılmıştır:</p>
 
 <ol>
-<li><a href="saha-istihbarati/resmi-sikayet-istatistikleri.html">Resmî Şikâyet İstatistikleri</a> (ALO 170 <code>2011–2025</code>, KDK, TİHEK, CİMER, TBMM — 61 veri satırı)</li>
-<li><a href="saha-istihbarati/basina-yansimis-vakalar-analizi.html">Basına Yansımış Vakalar Analizi</a> (21 anonim yapısal vaka dosyası)</li>
-<li><a href="saha-istihbarati/ogrenci-sikayet-ve-yorum-analizi.html">Öğrenci Şikâyet ve Yorum Analizi</a> (7 şikâyet kümesi ve kör nokta tespiti)</li>
-<li><a href="saha-istihbarati/akademisyen-ve-asistan-tanikliklari.html">Akademisyen ve Asistan Tanıklıkları</a> (sendika/TTB raporları ve 7 yıldırma taktiği)</li>
-<li><a href="saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.html">İdari Personel ve Kırılgan Gruplar</a> (8 kırılgan grup ve korunma açıkları)</li>
-<li><a href="saha-istihbarati/saha-anketleri-ve-nicel-bulgular.html">Nicel Saha Anketleri ve Yaygınlık Bulguları</a> (20 geniş örneklemli çalışma, <code>2009–2026</code>)</li>
-<li><a href="saha-istihbarati/dijital-sikayet-ve-kampus-dinamikleri.html">Dijital Şikâyet ve Kampüs Dinamikleri</a> (itiraf sayfaları, KVKK/TCK/<code>5651</code> analizi)</li>
-<li><a href="saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.html">Başvuru Başarı ve Başarısızlık Otopsisi</a> (10 ret nedeni ve 8 kazanma özelliği)</li>
+<li><a href="saha-istihbarati/resmi-sikayet-istatistikleri.html">Resmî Şikâyet İstatistikleri</a> — ALO 170 (<code>2011–2025</code>), KDK (<code>2020–2025</code>), TİHEK (<code>2021–2025</code>), CİMER, TBMM (<strong>61 veri satırı</strong>)</li>
+<li><a href="saha-istihbarati/basina-yansimis-vakalar-analizi.html">Basına Yansımış Vakalar Analizi</a> — <strong>21 anonim yapısal vaka dosyası</strong> (<code>VAKA-01</code>–<code>VAKA-21</code>)</li>
+<li><a href="saha-istihbarati/ogrenci-sikayet-ve-yorum-analizi.html">Öğrenci Şikâyet ve Yorum Analizi</a> — <strong>7 şikâyet kümesi</strong> ve kurumsal kör nokta tespiti</li>
+<li><a href="saha-istihbarati/akademisyen-ve-asistan-tanikliklari.html">Akademisyen ve Asistan Tanıklıkları</a> — sendika/TTB raporları ve 7 yıldırma taktiği</li>
+<li><a href="saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.html">İdari Personel ve Kırılgan Gruplar</a> — <strong>8 kırılgan grup</strong> ve korunma açıkları</li>
+<li><a href="saha-istihbarati/saha-anketleri-ve-nicel-bulgular.html">Nicel Saha Anketleri ve Yaygınlık Bulguları</a> — <strong>20 geniş örneklemli çalışma</strong> (<code>2009–2026</code>)</li>
+<li><a href="saha-istihbarati/dijital-sikayet-ve-kampus-dinamikleri.html">Dijital Şikâyet ve Kampüs Dinamikleri</a> — itiraf sayfaları, KVKK/TCK/<code>5651</code> analizi</li>
+<li><a href="saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.html">Başvuru Başarı ve Başarısızlık Otopsisi</a> — <strong>10 tipik ret nedeni</strong> ve <strong>8 kazanma özelliği</strong></li>
 </ol>
 
-<p>Açık veri setleri: <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/dogrulanmis_saha_calismalari.csv" target="_blank" rel="noopener noreferrer">dogrulanmis_saha_calismalari.csv</a> · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/oruntu_frekans_ve_risk_haritasi.csv" target="_blank" rel="noopener noreferrer">oruntu_frekans_ve_risk_haritasi.csv</a> · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/veri_ozetleyici.py" target="_blank" rel="noopener noreferrer">veri_ozetleyici.py</a></p>
+<blockquote>
+<p><strong>Başvuru Otopsisi Altın Özeti:</strong> Dosyaların reddedilmesindeki en yaygın yapısal nedenler; <em>evrak kayıt/EBYS izi olmaması</em>, <em>yanlış yargı kolu/merci seçimi</em>, <em>hak düşürücü sürenin kaçırılması</em>, <em>soyut niyet beyanıyla yetinilip tarih–olgu zinciri kurulmaması</em> ve <em>hukuka aykırı/izinsiz kayıt kullanımıdır</em>. Başarılı başvurularda ise kronolojik olay günlüğü, yazılı teyit e-postaları, somut mevzuat/ayrımcılık temeli ve süreli takip ortak paydadır.</p>
+</blockquote>
+
+<p><strong>Açık Veri Dosyaları:</strong> <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/dogrulanmis_saha_calismalari.csv" target="_blank" rel="noopener noreferrer">dogrulanmis_saha_calismalari.csv</a> (30 kayıt) · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/oruntu_frekans_ve_risk_haritasi.csv" target="_blank" rel="noopener noreferrer">oruntu_frekans_ve_risk_haritasi.csv</a> (30 örüntü) · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_sema.json" target="_blank" rel="noopener noreferrer">seffaflik_raporu_sema.json</a> (Draft 2020-12) · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json" target="_blank" rel="noopener noreferrer">ornek_seffaflik_raporu.json</a> · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv" target="_blank" rel="noopener noreferrer">ornek_iklim_anketi_ozet.csv</a> · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_ombudsmanlik_ozet.csv" target="_blank" rel="noopener noreferrer">ornek_ombudsmanlik_ozet.csv</a></p>
 
 <hr>
 
-<h2 id="interaktif-araçlar-rehberler-ve-uygulama-kitleri">İnteraktif Araçlar, Rehberler ve Uygulama Kitleri <a class="heading-anchor" href="#interaktif-araçlar-rehberler-ve-uygulama-kitleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+<h2 id="saha-rehberleri-örnek-vakalar-a4-kartlar-atölyeler-ve-uygulama-kitleri">Saha Rehberleri, Örnek Vakalar, A4 Kartlar, Atölyeler ve Uygulama Kitleri <a class="heading-anchor" href="#saha-rehberleri-örnek-vakalar-a4-kartlar-atölyeler-ve-uygulama-kitleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<figure class="content-figure"><img src="../assets/gorseller/kuresel-kampus-ve-cok-dilli-erisim.jpg" alt="Küresel kampüs ve çok dilli erişim illüstrasyonu" loading="lazy"></figure>
 
 <div class="table-wrap"><table>
-<thead><tr><th style="text-align:left">Modül</th><th style="text-align:left">İçerik ve Hızlı Erişim</th></tr></thead>
+<thead><tr><th style="text-align:left">Modül Grubu</th><th style="text-align:center">Sayı</th><th style="text-align:left">İçerik Özeti ve Doğrudan Bağlantılar</th></tr></thead>
 <tbody>
-<tr><td style="text-align:left"><strong>İnteraktif Web Portalı (<code>docs/</code>, PWA)</strong></td><td style="text-align:left"><a href="../index.html">docs/index.html</a> (<a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/en.html" target="_blank" rel="noopener noreferrer">EN Portal</a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer">kurulum</a>) — Koyu/açık tema, PWA <code>v4</code> (<code>sw.js</code>), SVG istatistik panosu, 30 örüntü kodu gezgini, <code>S1–S4</code> ölçeri, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/s/index.html" target="_blank" rel="noopener noreferrer">aranabilir 108 sayfalık doküman sitesi</a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/dilekce-araci.html" target="_blank" rel="noopener noreferrer">Dilekçe &amp; Teyit Stüdyosu</a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/iklim-analiz.html" target="_blank" rel="noopener noreferrer">İklim Anketi &amp; k-Anonimlik Lab</a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/sure-hesaplayici.html" target="_blank" rel="noopener noreferrer">Süre Hesaplayıcı (<code>.ics</code>)</a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/karar-agaci.html" target="_blank" rel="noopener noreferrer">Karar Ağacı</a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/quiz.html" target="_blank" rel="noopener noreferrer">Bilgi Sınavı</a> ve <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/arac.html" target="_blank" rel="noopener noreferrer">çevrimdışı günlük</a></td></tr>
-<tr><td style="text-align:left"><strong>Örnek Vaka Çalışmaları (<code>ornek-vaka-calismalari/</code>)</strong></td><td style="text-align:left"><a href="ornek-vaka-calismalari/README.html">ornek-vaka-calismalari/README.md</a> — 12 tamamen kurgusal, anonim, uçtan uca vaka (<code>OA</code>, <code>AA</code>, <code>AD</code>, <code>ID</code>, tıp asistanı, bursiyer, uluslararası öğrenci, itiraf sayfası) ve atölye tartışma soruları</td></tr>
-<tr><td style="text-align:left"><strong>Hızlı Başvuru Kartları (<code>hizli-basvuru-kartlari/</code>)</strong></td><td style="text-align:left"><a href="hizli-basvuru-kartlari/README.html">hizli-basvuru-kartlari/README.md</a> — 12 tek sayfalık A4 PDF uyumlu kart + <a href="hizli-basvuru-kartlari/kaynak-haritasi.html">60 soruluk Kaynak Haritası</a></td></tr>
-<tr><td style="text-align:left"><strong>Uygulama Kitleri (<code>uygulama-rehberleri/</code>)</strong></td><td style="text-align:left"><a href="uygulama-rehberleri/README.html">uygulama-rehberleri/README.md</a> — 12 slaytlık Senato sunum paketi, 14 haftalık bölüm/enstitü pilot kılavuzu, 7 günlük kulüp kurulum kiti, 0–180. gün kriz/başvuru SOP'u ve yıllık şeffaflık raporu hazırlama kılavuzu</td></tr>
-<tr><td style="text-align:left"><strong>Rol Bazlı Saha Rehberleri</strong></td><td style="text-align:left"><a href="rol-rehberleri/README.html">rol-rehberleri/README.md</a> — 7 rehber: lisans, lisansüstü/Arş. Gör., akademisyen/idari, özel idari/destek (<code>4/A</code>, <code>4/B</code>, <code>4/D</code>, vakıf), uluslararası öğrenci/akademisyen (TR+EN), tanık/destekçi ve yönetici (30/60/90 gün)</td></tr>
-<tr><td style="text-align:left"><strong>Eğitim ve Atölye Müfredatı</strong></td><td style="text-align:left"><a href="egitim-ve-atolye/README.html">egitim-ve-atolye/README.md</a> — 5 modül: oryantasyon (60 dk), 5D seyirci müdahalesi (75–90 dk), etik mentorluk/CRediT (90 dk), yönetici/kurul tarafsız inceleme (90 dk) ve dijital güvenlik/KVKK (75 dk)</td></tr>
-<tr><td style="text-align:left"><strong>Kurumsal Yönerge ve Mutabakatlar</strong></td><td style="text-align:left"><a href="araclar-ve-sablonlar/ornek-universite-yonergesi.html">Örnek Senato Yönergesi</a> (32+1 madde) · <a href="araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.html">Danışman–Öğrenci Mutabakatı</a> · <a href="araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.html">CRediT/ICMJE Yazarlık Protokolü</a></td></tr>
-<tr><td style="text-align:left"><strong>İletişim ve Başvuru Araçları</strong></td><td style="text-align:left"><a href="araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.html">12 Sınır Koyma/Teyit Şablonu</a> · <a href="araclar-ve-sablonlar/dilekce-iskeletleri.html">11 Dilekçe İskeleti</a> · <code>dilekce_uretici.py</code> CLI · <a href="araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü</a></td></tr>
-<tr><td style="text-align:left"><strong>Çevrimdışı İnteraktif Araç &amp; Açık Veri</strong></td><td style="text-align:left"><a href="araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html">acik-veri-ve-hesaplayicilar/README.md</a> — JSON Schema, örnek rapor/anket setleri, <code>iklim_analiz.py</code>, <code>seffaflik_raporu_dogrulayici.py</code> CLI (<code>k &gt;= 10</code>, ikincil bastırma sızıntı denetimi) ve <a href="../arac.html">%100 çevrimdışı HTML/JS araçları</a></td></tr>
-<tr><td style="text-align:left"><strong>Sözlük, SSS, Yönetişim ve İngilizce Sürüm</strong></td><td style="text-align:left"><a href="sozluk-ve-sss.html">55 Kavramlık Sözlük + 35 SSS</a> · <a href="SECURITY.html">SECURITY.md</a> · <a href="SUPPORT.html">SUPPORT.md</a> · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff</a> · <a href="CHANGELOG.html">CHANGELOG.md</a> · <a href="README.en.html">English Overview</a> · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.en.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.en.md</a></td></tr>
+<tr><td style="text-align:left"><strong>Rol Bazlı Saha Rehberleri</strong></td><td style="text-align:center"><strong>7</strong></td><td style="text-align:left"><a href="rol-rehberleri/lisans-ogrencisi-rehberi.html">Lisans</a> · <a href="rol-rehberleri/lisansustu-ve-arastirma-gorevlisi-rehberi.html">Lisansüstü/Arş. Gör.</a> · <a href="rol-rehberleri/akademisyen-ve-idari-personel-rehberi.html">Akademisyen/İdari</a> · <a href="rol-rehberleri/idari-ve-destek-personeli-ozel-rehberi.html">İdari/Destek Özel (<code>4/A</code>, <code>4/B</code>, <code>4/D</code>, Vakıf)</a> · <a href="rol-rehberleri/uluslararasi-ogrenci-ve-akademisyen-rehberi.html">Uluslararası Öğr./Akad. (TR+EN)</a> · <a href="rol-rehberleri/tanik-ve-destekci-rehberi.html">Tanık/Destekçi</a> · <a href="rol-rehberleri/yonetici-ve-bolum-baskani-rehberi.html">Yönetici (30/60/90 Gün)</a></td></tr>
+<tr><td style="text-align:left"><strong>Örnek Vaka Çalışmaları</strong></td><td style="text-align:center"><strong>12</strong></td><td style="text-align:left"><a href="ornek-vaka-calismalari/README.html">İndeks</a> — <code>01</code> Not itirazı · <code>02</code> Doktora tez kilidi · <code>03</code> <code>13/b-4</code> · <code>04</code> Vakıf üni. sözleşme · <code>05</code> Doğum izni sonrası dışlama · <code>06</code> Kulüp/dijital hedef gösterme · <code>07</code> Engelli öğrenci sınav uyarlaması · <code>08</code> Haksız yazarlık · <code>09</code> Tıp asistanı nöbet/kıdem · <code>10</code> Bursiyer angaryası/Git kilidi · <code>11</code> Uluslararası öğrenci dil/idari dışlama · <code>12</code> Grup projesi sömürüsü/itiraf sayfası</td></tr>
+<tr><td style="text-align:left"><strong>A4 Hızlı Başvuru Kartları</strong></td><td style="text-align:center"><strong>12 + 60</strong></td><td style="text-align:left"><a href="hizli-basvuru-kartlari/README.html">İndeks</a> — Tek sayfaya sığan yazdırılabilir <code>kart-01</code>..<code>kart-12</code> (yeni: Uluslararası <code>TR+EN</code>, Tıp/Sağlık Asistanı, Dijital İfşa Acil Eylem) + <a href="hizli-basvuru-kartlari/kaynak-haritasi.html">60 soruluk Kaynak Haritası</a></td></tr>
+<tr><td style="text-align:left"><strong>Eğitim ve Atölye Müfredatı</strong></td><td style="text-align:center"><strong>5</strong></td><td style="text-align:left"><a href="egitim-ve-atolye/README.html">İndeks</a> — Oryantasyon Hak/Sınır (60 dk) · 5D Seyirci Müdahalesi (75–90 dk) · Etik Mentorluk/CRediT (90 dk) · <a href="egitim-ve-atolye/yonetici-ve-kurul-uyesi-tarafsiz-inceleme-modulu.html">Yönetici/Kurul Tarafsız İnceleme (90 dk)</a> · <a href="egitim-ve-atolye/dijital-kampus-guvenligi-ve-kvkk-atolyesi.html">Dijital Kampüs Güvenliği/KVKK (75 dk)</a></td></tr>
+<tr><td style="text-align:left"><strong>Kurumsal Uygulama Kitleri</strong></td><td style="text-align:center"><strong>5</strong></td><td style="text-align:left"><a href="uygulama-rehberleri/README.html">İndeks</a> — 12 slaytlık Senato sunum paketi · 14 haftalık bölüm/enstitü pilotu · 7 günlük kulüp kurulum kiti · 0–180. gün kriz/başvuru SOP'u · <a href="uygulama-rehberleri/yillik-seffaflik-raporu-hazirlama-kilavuzu.html">Yıllık Anonim Şeffaflık Raporu Hazırlama Kılavuzu</a></td></tr>
+<tr><td style="text-align:left"><strong>Yönerge, Mutabakat &amp; Şablonlar</strong></td><td style="text-align:center"><strong>3 + 23</strong></td><td style="text-align:left"><a href="araclar-ve-sablonlar/ornek-universite-yonergesi.html">Örnek Senato Yönergesi (<code>32+1</code> madde)</a> · <a href="araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.html">Danışman–Öğrenci Mutabakatı</a> · <a href="araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.html">CRediT/ICMJE Yazarlık Protokolü</a> · <a href="araclar-ve-sablonlar/dilekce-iskeletleri.html">11 Dilekçe İskeleti</a> · <a href="araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.html">12 İletişim/Sınır Şablonu</a> · <a href="araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü</a></td></tr>
+</tbody>
+</table></div>
+
+<figure class="content-figure"><img src="../assets/gorseller/staj-klinik-ve-saha-koprusu.jpg" alt="Staj, klinik ve saha köprüsü illüstrasyonu" loading="lazy"></figure>
+
+<hr>
+
+<h2 id="hukuki-ve-idari-başvuru-çerçevesi-mevzuat-yargı-yolu-ve-kritik-süreler">Hukuki ve İdari Başvuru Çerçevesi (Mevzuat, Yargı Yolu ve Kritik Süreler) <a class="heading-anchor" href="#hukuki-ve-idari-başvuru-çerçevesi-mevzuat-yargı-yolu-ve-kritik-süreler" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><strong>Uyarı:</strong> Bu bölüm ve ilgili rehber dosyaları genel süreç haritalama amacı taşır; somut uyuşmazlıklarda bir avukatın veya yetkili kurumun değerlendirmesinin yerini tutmaz. Uygulanabilir hükümler, resmî tatiller ve hak düşürücü süreler kişinin statüsüne ve yürürlükteki mevzuata göre değişiklik gösterebilir; başvuru öncesi <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> ve <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a> üzerinden teyit edin.</p>
+</blockquote>
+
+<figure class="content-figure"><img src="../assets/gorseller/hukuki-yol-haritasi.jpg" alt="Dört teraslı hukuki başvuru yol haritası illüstrasyonu" loading="lazy"></figure>
+
+<h3 id="temel-ulusal-mevzuat-ekseni">Temel Ulusal Mevzuat Ekseni <a class="heading-anchor" href="#temel-ulusal-mevzuat-ekseni" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><em>T.C. Anayasası</em> (eşitlik ilkesi, insan onurunun korunması, eğitim ve öğretim hakkı, m. 17 ve m. 129)</li>
+<li><em>2025/3 sayılı Cumhurbaşkanlığı Genelgesi</em> (6 Mart 2025 tarihli ve 32833 sayılı Resmî Gazete; <code>2011/2</code> sayılı genelgeyi yürürlükten kaldıran güncel çerçeve)</li>
+<li><em>2547 sayılı Yükseköğretim Kanunu</em> (<code>m. 13/b-4</code>, <code>m. 33/a</code>, <code>m. 46</code>, <code>m. 50/d</code>, <code>m. 53/A–C</code> personel ve etik, <code>m. 54</code> öğrenci disiplin hükümleri)</li>
+<li><em>657 sayılı Devlet Memurları Kanunu</em> (<code>m. 21</code> müracaat/şikâyet, <code>m. 104/108</code> izin ve <code>m. 125</code> disiplin hükümleri)</li>
+<li><em>4857 sayılı İş Kanunu</em>, <em>7036 sayılı İş Mahkemeleri Kanunu</em> ve <em>6098 sayılı Türk Borçlar Kanunu m. 417</em></li>
+<li><em>5237 sayılı Türk Ceza Kanunu</em> (fiile göre <code>m. 96, 106, 107, 112, 125</code> ve kayıt/gizlilik sınırları bakımından <code>m. 132–134, 136</code>)</li>
+<li><em>6701 sayılı TİHEK Kanunu</em> (15 ayrımcılık temeline dayalı işyerinde yıldırma, paylaştırılmış ispat yükü <code>m. 21/1</code>)</li>
+<li><em>6328 sayılı Kamu Denetçiliği Kurumu (KDK) Kanunu</em> (yalnızca kamu idareleri; ayrımcılık şartı aranmaz)</li>
+<li><em>4982 sayılı Bilgi Edinme Hakkı Kanunu</em> (resmî evrak ve başvuru akıbeti sorgulama)</li>
+<li><em>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK)</em> ve <em>5651 sayılı Kanun</em> (<code>m. 9</code> iptali sonrası <code>m. 9/A</code>, <code>TMK m. 24–25</code> çerçevesi)</li>
+<li><em>3308</em>, <em>5510 m. 5/b</em>, <em>6331</em>, <em>5378</em>, <em>5846 FSEK</em> ve <em>TUEY</em> (<code>RG 31942</code>) — staj, bursiyer, İSG, engellilik, manevi yazarlık ve tıpta uzmanlık bağlamları</li>
+</ul>
+
+<h3 id="statüye-göre-yargı-yolu-ve-dış-denetim-matrisi">Statüye Göre Yargı Yolu ve Dış Denetim Matrisi <a class="heading-anchor" href="#statüye-göre-yargı-yolu-ve-dış-denetim-matrisi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Statü / Kurum Türü</th><th style="text-align:left">Görevli Yargı Kolu</th><th style="text-align:center">KDK (<code>6328</code>)</th><th style="text-align:center">TİHEK (<code>6701</code>)</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Devlet üni. — Öğrenci / Akademik / <code>4/A</code>–<code>4/B</code></strong></td><td style="text-align:left"><strong>İdare Mahkemesi</strong></td><td style="text-align:center">Evet</td><td style="text-align:center">Ayrımcılık temeli varsa</td></tr>
+<tr><td style="text-align:left"><strong>Devlet üni. — Sürekli İşçi (<code>4/D</code>)</strong></td><td style="text-align:left"><strong>Arabuluculuk + İş Mahkemesi</strong></td><td style="text-align:center">İşleme göre sınırlı</td><td style="text-align:center">Ayrımcılık temeli varsa</td></tr>
+<tr><td style="text-align:left"><strong>Vakıf üni. — Akademik Personel</strong></td><td style="text-align:left"><strong>İdare Mahkemesi</strong> <em>(kamu hizmeti görevi)</em></td><td style="text-align:center">Hayır</td><td style="text-align:center">Ayrımcılık temeli varsa</td></tr>
+<tr><td style="text-align:left"><strong>Vakıf üni. — İdari / Destek Personeli</strong></td><td style="text-align:left"><strong>Arabuluculuk + İş Mahkemesi</strong></td><td style="text-align:center">Hayır</td><td style="text-align:center">Ayrımcılık temeli varsa</td></tr>
+<tr><td style="text-align:left"><strong>Vakıf üni. — Öğrenci</strong></td><td style="text-align:left"><strong>İdare Mahkemesi</strong> <em>(yükseköğretim işlemi)</em></td><td style="text-align:center">Hayır</td><td style="text-align:center">Ayrımcılık temeli varsa</td></tr>
+<tr><td style="text-align:left"><strong>Proje Bursiyeri (<code>5510 m. 5/b</code>) / Stajyer</strong></td><td style="text-align:left">Sözleşme ve işlem niteliğine göre teyit</td><td style="text-align:center">Devlet ise Evet</td><td style="text-align:center">Ayrımcılık temeli varsa</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="kritik-süreler-özeti">Kritik Süreler Özeti <a class="heading-anchor" href="#kritik-süreler-özeti" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Süre / Usul</th><th style="text-align:left">Yasal Dayanak</th><th style="text-align:left">Süre ve Önemli Not</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>İdari yargıda dava açma</strong></td><td style="text-align:left"><code>2577 İYUK m. 7 &amp; 8/3</code></td><td style="text-align:left">Tebliğden itibaren <strong>60 gün</strong> <em>(son gün <code>20 Temmuz–31 Ağustos</code> adli tatile düşerse <code>7 Eylül</code>'e uzar)</em></td></tr>
+<tr><td style="text-align:left"><strong>İdari başvuru ve zımni ret</strong></td><td style="text-align:left"><code>2577 İYUK m. 10/11</code></td><td style="text-align:left"><strong>30 gün</strong> yanıt bekleme + akabinde <strong>60 günlük</strong> dava penceresi</td></tr>
+<tr><td style="text-align:left"><strong>KDK (Ombudsmanlık)</strong></td><td style="text-align:left"><code>6328 s. K.</code></td><td style="text-align:left">Nihai idari cevap/süre sonrası <strong>6 ay</strong> <em>(süresinde başvuru dava açma süresini durdurur)</em></td></tr>
+<tr><td style="text-align:left"><strong>TİHEK ön başvurusu</strong></td><td style="text-align:left"><code>6701 s. K. m. 17/2</code></td><td style="text-align:left">İlgili kuruma düzeltme ön başvurusu + <strong>30 gün</strong> yanıt bekleme</td></tr>
+<tr><td style="text-align:left"><strong>Bilgi edinme hakkı</strong></td><td style="text-align:left"><code>4982 s. K.</code></td><td style="text-align:left"><strong>15 iş günü</strong> <em>(birden fazla birimi ilgilendiriyorsa <strong>30 iş günü</strong>)</em></td></tr>
+<tr><td style="text-align:left"><strong>Disiplin zamanaşımı</strong></td><td style="text-align:left"><code>2547 m. 53/C</code></td><td style="text-align:left">Öğrenmeden itibaren <strong>1 ay</strong> soruşturmaya başlama <em>(çıkarma: 6 ay)</em>; fiilden <strong>2 yıl</strong> ceza <em>(çıkarma: 6 yıl)</em></td></tr>
+</tbody>
+</table></div>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart LR
+    A[&quot;1. Belgeleme (Olay günlüğü, yazılı teyit, KVKK uyumu)&quot;] --&gt; B[&quot;2. Kurum İçi (EBYS dilekçe, etik kurul, ombudsman)&quot;]
+    B --&gt; C[&quot;3. Bağımsız Dış Denetim (KDK 6328, TİHEK 6701, 4982)&quot;]
+    C --&gt; D[&quot;4. Yargı Kolu (İdare Mah. veya Arabuluculuk + İş Mah.)&quot;]</code></pre></figure>
+
+<p>Ayrıntılı rehberler: <a href="hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a> · <a href="hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Mevzuat Özeti</a> · <a href="hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a></p>
+
+<hr>
+
+<h2 id="uluslararası-standartlar-ve-karşılaştırmalı-çerçeve">Uluslararası Standartlar ve Karşılaştırmalı Çerçeve <a class="heading-anchor" href="#uluslararası-standartlar-ve-karşılaştırmalı-çerçeve" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Model / Standart</th><th style="text-align:left">Temel İlke veya Uygulama</th><th style="text-align:left">Depodaki Karşılığı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>IOA (2022)</strong></td><td style="text-align:left">Bağımsızlık, tarafsızlık, gayriresmîlik ve gizlilik (4 çekirdek standart)</td><td style="text-align:left"><a href="cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlik-modeli.md</a></td></tr>
+<tr><td style="text-align:left"><strong>İngiltere OIA &amp; OfS Condition E6</strong></td><td style="text-align:left">İyi uygulama çerçevesi ve taciz önleme düzenleyici yükümlülüğü (1 Ağustos 2025)</td><td style="text-align:left"><a href="arastirmalar/uluslararasi-modeller-ve-kiyaslama.html">uluslararasi-modeller-ve-kiyaslama.md</a></td></tr>
+<tr><td style="text-align:left"><strong>ABD / AAMC</strong></td><td style="text-align:left">İmzalanabilir lisansüstü danışmanlık ve karşılıklı beklenti sözleşmesi</td><td style="text-align:left"><a href="araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.html">danisman-ogrenci-mutabakat-metni.md</a></td></tr>
+<tr><td style="text-align:left"><strong>AB Horizon Europe GEP &amp; ALLEA (2023)</strong></td><td style="text-align:left">Kurumsal toplumsal cinsiyet eşitliği planı şartı ve araştırma dürüstlüğü kodu</td><td style="text-align:left"><a href="araclar-ve-sablonlar/ornek-universite-yonergesi.html">ornek-universite-yonergesi.md</a></td></tr>
+<tr><td style="text-align:left"><strong>ICMJE, NISO CRediT &amp; COPE</strong></td><td style="text-align:left">4 zorunlu yazarlık ölçütü, 14 katkı rolü ve yayın anlaşmazlığı akışı</td><td style="text-align:left"><a href="araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.html">proje-yazarlik-ve-katki-protokolu.md</a> · <a href="arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.html">Rapor #13</a></td></tr>
+<tr><td style="text-align:left"><strong>ILO C190 / R206</strong></td><td style="text-align:left">Çalışma yaşamında şiddet ve tacizin önlenmesi <em>(Türkiye C190'ı onaylamamıştır)</em></td><td style="text-align:left"><a href="arastirmalar/politika-ve-mevzuat-reform-onerileri.html">politika-ve-mevzuat-reform-onerileri.md</a></td></tr>
+<tr><td style="text-align:left"><strong>Bağlantıyı Kesme Hakkı (FR / AU)</strong></td><td style="text-align:left">Mesai dışı iletişim sınırı (<em>Loi El Khomri</em>, <em>Closing Loopholes No. 2 Act 2024</em>)</td><td style="text-align:left"><a href="arastirmalar/uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.html">Rapor #14</a></td></tr>
 </tbody>
 </table></div>
 
 <hr>
 
-<h2 id="hukuki-ve-idari-başvuru-çerçevesi">Hukuki ve İdari Başvuru Çerçevesi <a class="heading-anchor" href="#hukuki-ve-idari-başvuru-çerçevesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+<h2 id="editoryal-görsel-galerisi-20-illüstrasyon">Editoryal Görsel Galerisi (20 İllüstrasyon) <a class="heading-anchor" href="#editoryal-görsel-galerisi-20-illüstrasyon" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Depodaki tüm görseller <strong>derin lacivert (<code>#0F172A</code>), deniz yeşili/teal (<code>#0D9488</code>), sıcak fildişi (<code>#F8FAFC</code>) ve kehribar (<code>#D97706</code>)</strong> paletiyle, <code>16:9</code> geniş ekran ve <strong>metin/logo içermeyen</strong> mimari editoryal vektör tarzında <code>CC BY-SA 4.0</code> lisansıyla sunulmaktadır:</p>
+
+<ul>
+<li><strong>17 Nano Banana (<code>.jpg</code>):</strong> Hero, kök neden buzdağı, dört ilişki ekseni, suskunluk sarmalı, ombudsman pavyonu, şeffaf değerlendirme &amp; eş-danışmanlık, 4 teraslı hukuki yol haritası, açık arşiv &amp; kampüs iklimi, danışmanlık mutabakat köprüsü, açık veri &amp; <code>k</code>-anonimlik, mevzuat &amp; reform mimarisi, akademik etik &amp; adil yazarlık, dijital sınırlar &amp; YZ şeffaflığı, staj/klinik/saha köprüsü, misilleme karşıtı koruma kalkanı, küresel kampüs &amp; çok dilli erişim, yıllık şeffaflık &amp; saha verisi.</li>
+<li><strong>3 Özel Vektör (<code>.svg</code>):</strong> Rol rehberleri pusulası, 5D seyirci müdahalesi &amp; dayanışma, disiplinler arası kampüs kesiti.</li>
+</ul>
+
+<p>Tam önizleme ve eşleşme tablosu: <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/gorseller/README.md" target="_blank" rel="noopener noreferrer">gorseller/README.md</a></p>
+
+<hr>
+
+<h2 id="komut-satırı-cli-kullanım-rehberi-ve-yerel-doğrulama">Komut Satırı (CLI) Kullanım Rehberi ve Yerel Doğrulama <a class="heading-anchor" href="#komut-satırı-cli-kullanım-rehberi-ve-yerel-doğrulama" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Tüm Python araçları <strong>sıfır dış bağımlılıkla</strong> (yalnızca Python 3.10+ standart kütüphanesi) çalışır.</p>
+
+<h3 id="1-web-portalını-yerelde-önizleme">1. Web Portalını Yerelde Önizleme <a class="heading-anchor" href="#1-web-portalını-yerelde-önizleme" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash">python -m http.server -d docs 8000</code></pre>
+
+<h3 id="2-günlük-kullanım-araçları-dilekçe-iklim-anketi-şeffaflık-doğrulama-veri">2. Günlük Kullanım Araçları (Dilekçe, İklim Anketi, Şeffaflık Doğrulama, Veri) <a class="heading-anchor" href="#2-günlük-kullanım-araçları-dilekçe-iklim-anketi-şeffaflık-doğrulama-veri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash"># 11 şablonu listele ve örnek yer tutucularla yerel dilekçe üret
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --list
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --template 1 --sample
+
+# İklim anketi CSV analizi (k&gt;=10 birincil + ikincil bastırma, Cronbach alpha, IQR)
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv --format markdown
+
+# Yıllık şeffaflık raporu JSON şema ve çapraz tablo sızıntı doğrulaması
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_dogrulayici.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json
+
+# Doğrulanmış CSV veri setlerini özetle ve tutarlılık denetimi yap
+python veri-setleri/veri_ozetleyici.py</code></pre>
+
+<h3 id="3-pull-request-öncesi-tam-doğrulama-ve-test-paketi">3. Pull Request Öncesi Tam Doğrulama ve Test Paketi <a class="heading-anchor" href="#3-pull-request-öncesi-tam-doğrulama-ve-test-paketi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py --check
+python araclar-ve-sablonlar/dogrulama-araclari/site_uret.py --check
+python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py
+python veri-setleri/veri_ozetleyici.py
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_dogrulayici.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json
+python araclar-ve-sablonlar/dogrulama-araclari/harici_link_kontrol.py --list-only
+python -m unittest discover -s tests -v</code></pre>
 
 <blockquote>
-<p><strong>Uyarı:</strong> Bu bölüm ve ilgili rehber dosyaları genel süreç haritalama amacı taşır; somut uyuşmazlıklarda bir avukatın veya yetkili kurumun değerlendirmesinin yerini tutmaz. Uygulanabilir hükümler ve süreler kişinin statüsüne ve yürürlükteki mevzuata göre değişiklik gösterebilir.</p>
+<p><strong>Not:</strong> İçerik veya veri dosyaları güncellendiğinde <code>docs/</code> çıktısını yenilemek için önce <code>site_senkronize.py</code>, ardından <code>site_uret.py</code> çalıştırın. Ayrıntılar: <a href="araclar-ve-sablonlar/dogrulama-araclari/README.html">Doğrulama Araçları README</a>.</p>
 </blockquote>
-
-<p>Türkiye'de başvurular genel olarak aşağıdaki güncel mevzuat ekseninde değerlendirilir:</p>
-
-<ul>
-<li><em>T.C. Anayasası</em> (eşitlik ilkesi, insan onurunun korunması, eğitim ve öğretim hakkı, m. 129)</li>
-<li><em>2025/3 sayılı Cumhurbaşkanlığı Genelgesi</em> (6 Mart 2025 tarihli ve 32833 sayılı Resmî Gazete; <code>2011/2</code> sayılı genelgeyi yürürlükten kaldıran güncel çerçeve)</li>
-<li><em>2547 sayılı Yükseköğretim Kanunu</em> (m. 53 personel ve m. 54 öğrenci disiplin hükümleri)</li>
-<li><em>657 sayılı Devlet Memurları Kanunu</em> (m. 21 müracaat/şikâyet ve m. 125 disiplin hükümleri)</li>
-<li><em>4857 sayılı İş Kanunu</em> ve <em>6098 sayılı Türk Borçlar Kanunu m. 417</em> (işverenin çalışan kişiliğini koruma yükümlülüğü)</li>
-<li><em>5237 sayılı Türk Ceza Kanunu</em> (somut fiile göre m. 96, 106, 107, 112, 125 ve kayıt sınırları bakımından m. 132–134)</li>
-<li><em>6701 sayılı TİHEK Kanunu</em> (15 ayrımcılık temeline dayalı işyerinde yıldırma)</li>
-<li><em>6328 sayılı Kamu Denetçiliği Kurumu (KDK) Kanunu</em> (idari işlem, eylem ve ihmaller)</li>
-<li><em>4982 sayılı Bilgi Edinme Hakkı Kanunu</em> (resmi evrak ve başvuru akıbeti sorgulama)</li>
-<li><em>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK)</em> (kayıt, işleme ve gizlilik sınırları)</li>
-</ul>
-
-<p><strong>Devlet vs. Vakıf Üniversitesi Yargı Yolu Ayrımı (Özet):</strong></p>
-
-<ul>
-<li><strong>Devlet üniversiteleri</strong> (öğrenci, akademik ve idari personel): Genel olarak <strong>İdare Mahkemesi</strong> ve <strong>KDK</strong> (bağlayıcı olmayan dış inceleme).</li>
-<li><strong>Vakıf üniversiteleri — akademik personel:</strong> Sözleşmeli statüye rağmen kamu hizmeti niteliğindeki akademik görev uyuşmazlıklarında kural olarak <strong>İdare Mahkemesi</strong>.</li>
-<li><strong>Vakıf üniversiteleri — idari/destek personeli:</strong> <code>4857</code> sayılı İş Kanunu ve <code>TBK m. 417</code> kapsamında zorunlu arabuluculuk ve <strong>İş Mahkemesi</strong>.</li>
-</ul>
-
-<p>Ayrıntılı rehberler: <a href="hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a> | <a href="hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Mevzuat Özeti</a> | <a href="hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a></p>
 
 <hr>
 
@@ -1292,7 +1471,7 @@ a:hover {
 <tr><td style="text-align:left"><a href="cozum-tasarimlari/ombudsmanlik-modeli.html">cozum-tasarimlari/</a></td><td style="text-align:left">7 çözüm tasarımı: ombudsmanlık, eş-danışmanlık, rubrik, açık arşiv, topluluk kuralları, misilleme izleme ve staj/lab protokolü</td></tr>
 <tr><td style="text-align:left"><a href="araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html">araclar-ve-sablonlar/</a></td><td style="text-align:left">Yönerge, mutabakatlar, 11 dilekçe, 12 şablon, CLI ve doğrulama araçları</td></tr>
 <tr><td style="text-align:left"><a href="rol-rehberleri/README.html">rol-rehberleri/</a></td><td style="text-align:left">7 rol bazlı saha rehberi (uluslararası ve özel idari/destek dahil) ve ilk 48 saat matrisi</td></tr>
-<tr><td style="text-align:left"><a href="uygulama-rehberleri/README.html">uygulama-rehberleri/</a></td><td style="text-align:left">Senato sunumu, 14 haftalık pilot, kulüp kiti, 0–180 gün kriz SOP'u ve yıllık şeffaflık raporu kılavuzu</td></tr>
+<tr><td style="text-align:left"><a href="uygulama-rehberleri/README.html">uygulama-rehberleri/</a></td><td style="text-align:left">5 uygulama kiti: Senato sunumu, 14 haftalık pilot, kulüp kiti, 0–180 gün kriz SOP'u ve yıllık şeffaflık raporu kılavuzu</td></tr>
 <tr><td style="text-align:left"><a href="egitim-ve-atolye/README.html">egitim-ve-atolye/</a></td><td style="text-align:left">5 kolaylaştırıcı atölye modülü (oryantasyon, 5D, mentorluk, tarafsız inceleme, dijital güvenlik/KVKK)</td></tr>
 <tr><td style="text-align:left"><a href="ornek-vaka-calismalari/README.html">ornek-vaka-calismalari/</a></td><td style="text-align:left">12 kurgusal, anonim, uçtan uca örnek vaka çalışması</td></tr>
 <tr><td style="text-align:left"><a href="hizli-basvuru-kartlari/README.html">hizli-basvuru-kartlari/</a></td><td style="text-align:left">12 yazdırılabilir A4 hızlı kart ve 60 soruluk kaynak haritası</td></tr>
@@ -1301,20 +1480,21 @@ a:hover {
 </table></div>
 
 <details class="md-details">
-<summary>Ayrıntılı Depo Ağacını Göster (tüm dizin ve dosyalar)</summary>
+<summary>Ayrıntılı Depo Ağacını Göster (tüm dizin ve dosyalar — v4.1)</summary>
 <div class="md-details-body">
 <pre class="code-block" data-lang="text"><code class="language-text">akademik-ayna/
-├── README.md                                          # [hazır] Genel çerçeve ve vitrin (TR)
+├── README.md                                          # [hazır] Kapsamlı vitrin ve başvuru rehberi (TR)
 ├── README.en.md                                       # [hazır] Uluslararası özet ve rehber (EN)
-├── CITATION.cff                                       # [hazır] Akademik atıf dosyası (CFF 1.2.0)
-├── CHANGELOG.md                                       # [hazır] Sürüm tarihçesi
-├── sozluk-ve-sss.md                                   # [hazır] 41 kavramlık sözlük ve 25 SSS
+├── CITATION.cff                                       # [hazır] Akademik atıf dosyası (CFF 1.2.0, v4.1.0)
+├── CHANGELOG.md                                       # [hazır] Sürüm tarihçesi (v0.1 – v4.1)
+├── sozluk-ve-sss.md                                   # [hazır] 55 kavramlık sözlük ve 35 SSS
 ├── CONTRIBUTING.md                                    # [hazır] Katkı ve anonimleştirme kuralları (TR)
 ├── CONTRIBUTING.en.md                                 # [hazır] Katkı ve anonimleştirme kuralları (EN)
 ├── CODE_OF_CONDUCT.md                                 # [hazır] Katılımcı davranış kuralları
 ├── SECURITY.md                                        # [hazır] KVKK/PII sorumlu bildirim politikası
 ├── SUPPORT.md                                         # [hazır] Yardım ve resmî kanal yönlendirmesi
 ├── LICENSE                                            # [hazır] Çift lisans (CC BY-SA 4.0 &amp; MIT)
+├── .gitattributes                                     # [hazır] Çapraz platform LF satır sonu standardı
 ├── .gitignore                                         # [hazır] Özel günlük ve geçici dosya koruması
 ├── .github/
 │   ├── CODEOWNERS                                     # [hazır] Kod sahipliği (* @bahattinyunus)
@@ -1327,46 +1507,56 @@ a:hover {
 │   │   ├── cozum-onerisi.yml                          # [hazır] Çözüm protokolü öneri formu
 │   │   └── veri-duzeltme.yml                          # [hazır] Veri/mevzuat/URL düzeltme formu
 │   └── workflows/
-│       ├── kalite-ve-gizlilik-kontrol.yml             # [hazır] Tam CI, PII, CLI ve unittest kontrolü
+│       ├── kalite-ve-gizlilik-kontrol.yml             # [hazır] Tam CI, PII, CLI ve 49 unittest kontrolü
 │       ├── harici-link-kontrol.yml                    # [hazır] Haftalık harici bağlantı denetimi
 │       └── pages.yml                                  # [hazır] GitHub Pages otomatik dağıtım iş akışı
 ├── docs/
 │   ├── README.md                                      # [hazır] Portal önizleme ve Pages kurulum rehberi
 │   ├── .nojekyll                                      # [hazır] Jekyll devre dışı
-│   ├── index.html                                     # [hazır] PWA destekli interaktif web portalı
+│   ├── index.html                                     # [hazır] PWA v4 destekli interaktif ana portal (TR)
+│   ├── en.html                                        # [hazır] Uluslararası İngilizce web portalı (EN)
+│   ├── dilekce-araci.html                             # [hazır] RAM içi 11 dilekçe + 12 teyit stüdyosu
+│   ├── iklim-analiz.html                              # [hazır] k&gt;=10 CSV anket analizi + JSON doğrulayıcı
+│   ├── sure-hesaplayici.html                          # [hazır] 7 süre/zamanaşımı yolu + RFC 5545 .ics
 │   ├── karar-agaci.html                               # [hazır] Hangi Yol? Karar Ağacı (63 sonuç)
 │   ├── quiz.html                                      # [hazır] 3 bölüm × 8 soru Bilgi Sınavı
 │   ├── arac.html                                      # [hazır] Senkronize çevrimdışı günlük/tanı aracı
-│   ├── s/                                             # [hazır] Aranabilir 91 sayfalık statik doküman sitesi
+│   ├── s/                                             # [hazır] Aranabilir 108 sayfalık koyu/açık temalı site
 │   ├── data.js                                        # [hazır] Deterministik doğrulanmış veri paketi
-│   ├── manifest.webmanifest / icon.svg / sw.js        # [hazır] PWA çevrimdışı ve ikon dosyaları
+│   ├── sablon-verisi.js                               # [hazır] 11 dilekçe + 12 e-posta + örnek veri paketi
+│   ├── manifest.webmanifest / icon.svg / sw.js        # [hazır] PWA v4, shortcuts, çevrimdışı ve ikon
 │   ├── offline.html / 404.html / robots.txt / sitemap.xml
-│   └── assets/                                        # [hazır] Seçilmiş ve kopyalanmış görseller
+│   └── assets/                                        # [hazır] Seçilmiş ve kopyalanmış tüm görseller
 ├── ornek-vaka-calismalari/
-│   ├── README.md                                      # [hazır] 8 kurgusal uçtan uca vaka indeksi
-│   └── vaka-01 .. vaka-08                             # [hazır] OA, AA, AD, ID uygulama senaryoları
+│   ├── README.md                                      # [hazır] 12 kurgusal uçtan uca vaka indeksi
+│   └── vaka-01 .. vaka-12                             # [hazır] OA, AA, AD, ID, tıp, bursiyer, uluslararası, ifşa
 ├── hizli-basvuru-kartlari/
-│   ├── README.md                                      # [hazır] 9 yazdırılabilir A4 kart indeksi
-│   ├── kart-01 .. kart-09                             # [hazır] Rol/statü bazlı hızlı başvuru kartları
-│   └── kaynak-haritasi.md                             # [hazır] 46 soruluk kaynak eşleme tablosu
+│   ├── README.md                                      # [hazır] 12 yazdırılabilir A4 kart indeksi
+│   ├── kart-01 .. kart-12                             # [hazır] Rol/statü bazlı hızlı başvuru kartları
+│   └── kaynak-haritasi.md                             # [hazır] 60 soruluk kaynak eşleme tablosu
 ├── uygulama-rehberleri/
-│   ├── README.md                                      # [hazır] Uygulama kitleri indeksi
+│   ├── README.md                                      # [hazır] 5 uygulama kiti indeksi
 │   ├── senato-sunum-ve-ikna-paketi.md                 # [hazır] 12 slaytlık senato sunum iskeleti
 │   ├── bolum-ve-enstitu-pilot-uygulama-kilavuzu.md    # [hazır] 14 haftalık pilot kılavuzu
 │   ├── ogrenci-kulubu-kurulum-kiti.md                 # [hazır] 7 günlük kulüp kurulum planı
-│   └── kriz-ve-basvuru-akisi-protokolu.md             # [hazır] 0–180. gün ombudsman kriz SOP&#x27;u
+│   ├── kriz-ve-basvuru-akisi-protokolu.md             # [hazır] 0–180. gün ombudsman kriz SOP&#x27;u
+│   └── yillik-seffaflik-raporu-hazirlama-kilavuzu.md  # [hazır] 6 aşamalı yıllık rapor SOP&#x27;u
 ├── rol-rehberleri/
-│   ├── README.md                                      # [hazır] Rol seçici ve ilk 48 saat matrisi
+│   ├── README.md                                      # [hazır] 7 rol seçici ve ilk 48 saat matrisi
 │   ├── lisans-ogrencisi-rehberi.md                    # [hazır] Lisans öğrencisi saha rehberi
 │   ├── lisansustu-ve-arastirma-gorevlisi-rehberi.md   # [hazır] Tez, 50/d-33/a, bursiyer rehberi
 │   ├── akademisyen-ve-idari-personel-rehberi.md       # [hazır] Kadro, disiplin ve mahkeme rehberi
+│   ├── idari-ve-destek-personeli-ozel-rehberi.md      # [hazır] 4/A, 4/B, 4/D ve vakıf idari rehberi
+│   ├── uluslararasi-ogrenci-ve-akademisyen-rehberi.md # [hazır] Vize/dil/6701 + English Quick Reference
 │   ├── tanik-ve-destekci-rehberi.md                   # [hazır] Güvenli destek ve tanık notu rehberi
 │   └── yonetici-ve-bolum-baskani-rehberi.md           # [hazır] 30/60/90 günlük dönüşüm planı
 ├── egitim-ve-atolye/
-│   ├── README.md                                      # [hazır] Kolaylaştırıcı indeksi
+│   ├── README.md                                      # [hazır] 5 modüllü kolaylaştırıcı indeksi
 │   ├── oryantasyon-hak-ve-sinir-modulu.md             # [hazır] 60 dk oryantasyon modülü
 │   ├── seyirci-mudahale-atolyesi.md                   # [hazır] 5D ve 8 rol yapma senaryosu
-│   └── etik-mentorluk-ve-danismanlik-modulu.md        # [hazır] 90 dk mentorluk/CRediT atölyesi
+│   ├── etik-mentorluk-ve-danismanlik-modulu.md        # [hazır] 90 dk mentorluk/CRediT atölyesi
+│   ├── yonetici-ve-kurul-uyesi-tarafsiz-inceleme-modulu.md # [hazır] 90 dk COI/2547/5 simülasyon
+│   └── dijital-kampus-guvenligi-ve-kvkk-atolyesi.md   # [hazır] 75 dk itiraf/doxxing/KVKK atölyesi
 ├── kok-neden-analizi/
 │   ├── makro-yapisal-faktorler.md                     # [hazır] Güç asimetrisi ve teşvik analizi
 │   ├── mikro-davranissal-faktorler.md                 # [hazır] Otorite kültürü ve devrecilik analizi
@@ -1388,7 +1578,9 @@ a:hover {
 │   ├── seffaf-degerlendirme-rubrigi.md                # [hazır] Kör okuma ve itiraz edilebilir rubrik
 │   ├── acik-kaynak-arsiv-protokolu.md                 # [hazır] Devreciliği kıran şeffaf arşiv modeli
 │   ├── topluluk-davranis-kurallari.md                 # [hazır] Kulüp ve proje takımları için örnek metin
-│   └── es-danismanlik-ve-degisiklik-protokolu.md      # [hazır] Eş-danışmanlık ve sürtünmesiz değişiklik
+│   ├── es-danismanlik-ve-degisiklik-protokolu.md      # [hazır] Eş-danışmanlık ve sürtünmesiz değişiklik
+│   ├── misilleme-karsiti-izleme-ve-koruma-protokolu.md # [hazır] 30/60/180 gün izleme + standstill
+│   └── staj-ve-laboratuvar-guvenli-calisma-protokolu.md # [hazır] Lab/klinik/staj güvenli çalışma protokolü
 ├── araclar-ve-sablonlar/
 │   ├── olay-gunlugu-sablonu.md                        # [hazır] Standart olay kayıt şablonu ve örnek
 │   ├── dilekce-iskeletleri.md                         # [hazır] 11 kurumsal başvuru dilekçe iskeleti
@@ -1404,23 +1596,25 @@ a:hover {
 │   │   ├── ornek_ombudsmanlik_ozet.csv                # [hazır] Kurgusal eksen özeti CSV
 │   │   ├── ornek_iklim_anketi_ozet.csv                # [hazır] Kurgusal 3 birimli anket CSV
 │   │   ├── iklim_analiz.py                            # [hazır] k&gt;=10 bastırma + Cronbach α + IQR CLI
+│   │   ├── seffaflik_raporu_dogrulayici.py            # [hazır] Şema + sızıntı doğrulayıcı CLI
 │   │   ├── dilekce_uretici.py                         # [hazır] 11 şablonlu yerel dilekçe üretici CLI
 │   │   └── cevrimdisi-olay-gunlugu-ve-tani-araci.html # [hazır] %100 çevrimdışı 3 sekmeli web aracı
 │   └── dogrulama-araclari/
 │       ├── README.md                                  # [hazır] Doğrulama aracı kullanım rehberi
-│       ├── kontroller.py                              # [hazır] Dosya adı, UTF-8, PII, link, YAML, JSON, HTML, JS
-│       ├── site_senkronize.py                         # [hazır] docs/ veri ve araç senkronizasyon betiği
-│       ├── site_uret.py                               # [hazır] docs/s/ aranabilir statik site üreticisi
+│       ├── kontroller.py                              # [hazır] Dosya adı, UTF-8, PII, link, YAML, JSON, HTML
+│       ├── site_senkronize.py                         # [hazır] data.js + sablon-verisi.js senkronizasyonu
+│       ├── site_uret.py                               # [hazır] docs/s/ (108 sayfa) statik site üreticisi
 │       └── harici_link_kontrol.py                     # [hazır] Harici URL sağlık denetim aracı
 ├── tests/
-│   ├── __init__.py                                    # [hazır] Test paketi
+│   ├── __init__.py                                    # [hazır] Test paketi (49 birim testi)
 │   ├── test_kontroller.py                             # [hazır] kontroller.py birim testleri
 │   ├── test_iklim_ve_veri.py                          # [hazır] iklim_analiz ve veri_ozetleyici testleri
-│   ├── test_araclar_v2.py                             # [hazır] dilekce_uretici ve site_senkronize testleri
-│   ├── test_site_uret.py                              # [hazır] site_uret.py dönüştürücü ve --check testleri
+│   ├── test_araclar_v2.py                             # [hazır] dilekce_uretici, site_senkronize, sablon-verisi
+│   ├── test_seffaflik_dogrulayici.py                  # [hazır] seffaflik_raporu_dogrulayici testleri
+│   ├── test_site_uret.py                              # [hazır] site_uret.py tema, details, CRLF ve --check
 │   └── test_harici_link.py                            # [hazır] harici_link_kontrol.py ağsız testleri
 ├── arastirmalar/
-│   ├── README.md                                      # [hazır] 12 araştırma raporu indeksi
+│   ├── README.md                                      # [hazır] 15 araştırma raporu indeksi
 │   ├── turkiye-akademik-literatur-taramasi.md         # [hazır] 20 doğrulanmış makale ve tez
 │   ├── yargi-kararlari-ve-ictihat-analizi.md          # [hazır] 22 yüksek yargı kararı analizi
 │   ├── kdk-ve-tihek-emsal-kararlari.md                # [hazır] KDK ve TİHEK emsalleri
@@ -1432,7 +1626,10 @@ a:hover {
 │   ├── politika-ve-mevzuat-reform-onerileri.md        # [hazır] 2025/3 analizi ve reform yol haritası
 │   ├── olcum-metodolojisi-ve-acik-veri-standardi.md   # [hazır] k&gt;=10, JSON/CSV şema ve denetim
 │   ├── disiplin-bazli-risk-analizleri.md              # [hazır] 5 akademik disiplin risk analizi
-│   └── zaman-cizelgesi-ve-donum-noktalari.md          # [hazır] 1981–2026 doğrulanmış zaman çizelgesi
+│   ├── zaman-cizelgesi-ve-donum-noktalari.md          # [hazır] 1981–2026 doğrulanmış zaman çizelgesi
+│   ├── akademik-etik-yazarlik-ve-proje-siddeti-raporu.md # [hazır] 2547 m. 53/A, ICMJE, CRediT, ALLEA, COPE
+│   ├── uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.md # [hazır] Right to Disconnect, KVKK, AI detector
+│   └── staj-klinik-ve-saha-uygulamalari-mobbing-raporu.md # [hazır] Staj/klinik yetki boşluğu ve 3308/6331
 ├── saha-istihbarati/
 │   ├── README.md                                      # [hazır] 8 istihbarat raporu ve boşluk sentezi
 │   ├── resmi-sikayet-istatistikleri.md                # [hazır] ALO 170, KDK, TİHEK, CİMER, TBMM
@@ -1449,7 +1646,7 @@ a:hover {
 │   ├── oruntu_frekans_ve_risk_haritasi.csv            # [hazır] 30 örüntü kodu risk haritası
 │   └── veri_ozetleyici.py                             # [hazır] Doğrulama ve özet CLI aracı
 ├── kaynakca/
-│   └── resmi-raporlar-ve-makaleler.md                 # [hazır] Resmi kurum, mevzuat ve tarama kaynakçası
+│   └── resmi-raporlar-ve-makaleler.md                 # [hazır] Resmî kurum, mevzuat ve tarama kaynakçası
 └── gorseller/
     ├── README.md                                      # [hazır] 20 görsel galerisi ve lisans notu
     ├── *.jpg                                          # [hazır] 17 Nano Banana editoryal illüstrasyon
@@ -1459,33 +1656,9 @@ a:hover {
 
 <hr>
 
-<h2 id="yerel-önizleme-ve-doğrulama">Yerel Önizleme ve Doğrulama <a class="heading-anchor" href="#yerel-önizleme-ve-doğrulama" aria-label="Bu başlığa bağlantı">#</a></h2>
-
-<p>Web portalını ve aranabilir dokümantasyon sitesini yerel olarak önizlemek için:</p>
-
-<pre class="code-block" data-lang="bash"><code class="language-bash">python -m http.server -d docs 8000</code></pre>
-
-<p>Pull Request açmadan önce sıfır bağımlılıklı doğrulama, veri ve <code>unittest</code> test paketini çalıştırın:</p>
-
-<pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py --check
-python araclar-ve-sablonlar/dogrulama-araclari/site_uret.py --check
-python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py
-python veri-setleri/veri_ozetleyici.py
-python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_dogrulayici.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json
-python araclar-ve-sablonlar/dogrulama-araclari/harici_link_kontrol.py --list-only
-python -m unittest discover -s tests -v</code></pre>
-
-<blockquote>
-<p><code>README.md</code> veya herhangi bir içerik Markdown dosyası güncellendiğinde <code>docs/s/</code> çıktısını yenilemek için <code>python araclar-ve-sablonlar/dogrulama-araclari/site_uret.py</code> komutunu çalıştırın.</p>
-</blockquote>
-
-<p>Ayrıntılar için <a href="araclar-ve-sablonlar/dogrulama-araclari/README.html">Doğrulama Araçları README</a> dosyasına bakın.</p>
-
-<hr>
-
 <h2 id="yol-haritası">Yol Haritası <a class="heading-anchor" href="#yol-haritası" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<p><strong>Güncel Sürüm: <code>v4.1</code></strong> — 15 araştırma raporu, 12 kurgusal vaka, 12 A4 hızlı kart + 60 soruluk kaynak haritası, 7 rol rehberi, 7 çözüm tasarımı, 5 eğitim modülü, 55 kavram + 35 SSS, 108 sayfalık koyu/açık temalı <code>docs/s/</code> sitesi ve 3 yeni web stüdyosu + English Portal canlıdır. Sürüm notları: <a href="CHANGELOG.html">CHANGELOG.md</a>.</p>
+<p><strong>Güncel Sürüm: <code>v4.1</code></strong> — <strong>15</strong> araştırma raporu, <strong>8** saha istihbaratı raporu, **12</strong> kurgusal vaka, <strong>12</strong> A4 hızlı kart + <strong>60</strong> soruluk kaynak haritası, <strong>7** rol rehberi, **7</strong> çözüm tasarımı, <strong>5** eğitim modülü, **5</strong> uygulama kiti, <strong>55</strong> kavram + <strong>35</strong> SSS, <strong>108</strong> sayfalık koyu/açık temalı <code>docs/s/</code> sitesi, <strong>3 yeni web stüdyosu + English Portal</strong>, <strong>20</strong> editoryal görsel ve <strong>49/49</strong> birim testi canlıdır. Sürüm notları: <a href="CHANGELOG.html">CHANGELOG.md</a>.</p>
 
 <details class="md-details">
 <summary>Tamamlanan Fazlar (v0.1 – v4.1)</summary>
@@ -1493,21 +1666,21 @@ python -m unittest discover -s tests -v</code></pre>
 <ul class="contains-task-list">
 <li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 0 — Çekirdek Mimari (<code>v0.1</code>):</strong> Depo kimliği, kök neden dosyaları, temel çözüm protokolleri, olay günlüğü şablonu ve anonimleştirme kuralları.</li>
 <li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 1 — Taksonomi ve Mevzuat Derinleştirmesi (<code>v0.2</code>):</strong> Dört ilişki ekseninin kodlanmış örüntü dosyaları, statü bazlı güncel mevzuat özeti (<code>2025/3</code> Genelgesi dahil) ve KVKK kayıt sınırları rehberi.</li>
-<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 2 — Ölçüm Araçları, Şablonlar ve Otomatik Doğrulama (<code>v0.3</code>):</strong> Birincil resmi kaynakça, kampüs iklim anketi, dilekçe iskeletleri, eş-danışmanlık protokolü, şeffaf değerlendirme rubriği, sistem diyagramları ve CI gizlilik/link kontrol betiği.</li>
+<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 2 — Ölçüm Araçları, Şablonlar ve Otomatik Doğrulama (<code>v0.3</code>):</strong> Birincil resmî kaynakça, kampüs iklim anketi, dilekçe iskeletleri, eş-danışmanlık protokolü, şeffaf değerlendirme rubriği, sistem diyagramları ve CI gizlilik/link kontrol betiği.</li>
 <li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 3 — Kapsamlı Araştırma Sentezi ve Görsel Kimlik (<code>v0.4</code>):</strong> 10 doğrulanmış araştırma raporu (<code>arastirmalar/</code>), 8 tutarlı editoryal illüstrasyon (<code>gorseller/</code>) ve açık veri/psikometri standardı.</li>
-<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 4 — Tam Donanımlı Platform (<code>v1.0</code>):</strong> 5 rol rehberi, 3 eğitim/atölye modülü, 32+1 maddelik örnek senato yönergesi, danışman–öğrenci mutabakatı, CRediT/ICMJE yazarlık protokolü, 12 iletişim şablonu, 8 dilekçe iskeleti, 11. araştırma raporu (disiplin bazlı analiz), 41 kavramlık sözlük + 25 SSS, İngilizce rehber (<code>README.en.md</code>), JSON Schema &amp; <code>iklim_analiz.py</code> CLI, %100 çevrimdışı interaktif HTML/JS aracı ve 14 görsel (<code>11</code> Nano Banana + <code>3</code> vektör SVG).</li>
-<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 5 — Saha İstihbaratı ve Veri Odaklı Güncelleme (<code>v1.1</code>):</strong> 8 saha istihbaratı raporu (<code>saha-istihbarati/</code>), 2 doğrulanmış CSV veri seti + <code>veri_ozetleyici.py</code> (<code>veri-setleri/</code>), <code>22 → 30</code> örüntü kodu genişletmesi, 9. dilekçe iskeleti (<code>2547 m. 13/b-4</code>), başvuru otopsisi kontrol listesi ve çevrimdışı HTML aracının 30 kodla senkronizasyonu.</li>
-<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 6 — İnteraktif Web Portalı, Uygulama Kitleri, CLI &amp; Test Paketi (<code>v2.0</code>):</strong> Sıfır bağımlılıklı GitHub Pages portalı (<code>docs/</code>), <code>site_senkronize.py</code>, 4 uygulama kiti (<code>uygulama-rehberleri/</code>), 11 şablonlu <code>dilekce_uretici.py</code>, P1 mevzuat ve <code>1981–2026</code> zaman çizelgesi, <code>CITATION.cff</code>, <code>CHANGELOG.md</code>, <code>CONTRIBUTING.en.md</code> ve <code>unittest</code> test paketi (<code>tests/</code>).</li>
-<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 7 — Aranabilir Doküman Sitesi, PWA, Karar Ağacı, Sınav, Vakalar &amp; Yönetişim (<code>v3.0</code>):</strong> <code>site_uret.py</code> ile 91 sayfalık Türkçe tam metin aranabilir <code>docs/s/</code> sitesi, PWA + koyu/açık tema anahtarı, <code>karar-agaci.html</code> (63 sonuç), <code>quiz.html</code> (24 soru), 8 kurgusal uçtan uca vaka (<code>ornek-vaka-calismalari/</code>), 9 tek sayfalık A4 hızlı başvuru kartı + kaynak haritası (<code>hizli-basvuru-kartlari/</code>), <code>SECURITY.md</code>, <code>SUPPORT.md</code>, <code>CODEOWNERS</code>, <code>dependabot.yml</code>, <code>release.yml</code>, <code>veri-duzeltme.yml</code> ve <code>harici_link_kontrol.py</code> haftalık CI denetimi.</li>
-<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 8 — Web Stüdyoları, EN Portal, Şeffaflık Doğrulayıcı &amp; Etik Yazarlık Raporu (<code>v4.0</code>):</strong> <code>site_senkronize.py</code> <code>docs/sablon-verisi.js</code> paketi, <code>docs/dilekce-araci.html</code> (11 dilekçe + 12 yazılı teyit), <code>docs/iklim-analiz.html</code> (<code>k &gt;= 10</code> CSV + JSON doğrulayıcı), <code>docs/sure-hesaplayici.html</code> (7 süre yolu + <code>.ics</code>), <code>docs/en.html</code>, <code>seffaflik_raporu_dogrulayici.py</code>, <code>arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md</code> (#13), <code>uygulama-rehberleri/yillik-seffaflik-raporu-hazirlama-kilavuzu.md</code> (#5), <code>docs/s/</code> koyu/açık tema anahtarı ve <code>.gitattributes</code> LF standardizasyonu.</li>
-<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 9 — Kapsamlı İçerik Genişletmesi (<code>v4.1</code>):</strong> +15 yeni doküman (<code>arastirmalar</code> 13 → 15, <code>ornek-vaka-calismalari</code> 8 → 12, <code>rol-rehberleri</code> 5 → 7, <code>hizli-basvuru-kartlari</code> 9 → 12 + <code>60</code> soruluk kaynak haritası, <code>egitim-ve-atolye</code> 3 → 5, <code>cozum-tasarimlari</code> 5 → 7), <code>sozluk-ve-sss.md</code> (<code>55</code> kavram + <code>35</code> SSS) ve <code>docs/s/</code> (<strong>108</strong> sayfa).</li>
+<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 4 — Tam Donanımlı Platform (<code>v1.0</code>):</strong> 5 rol rehberi, 3 eğitim/atölye modülü, 32+1 maddelik örnek senato yönergesi, danışman–öğrenci mutabakatı, CRediT/ICMJE yazarlık protokolü, 12 iletişim şablonu, 8 dilekçe iskeleti, 11. araştırma raporu, 41 kavramlık sözlük + 25 SSS, İngilizce rehber (<code>README.en.md</code>), JSON Schema &amp; <code>iklim_analiz.py</code> CLI, %100 çevrimdışı HTML/JS aracı ve 14 görsel.</li>
+<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 5 — Saha İstihbaratı ve Veri Odaklı Güncelleme (<code>v1.1</code>):</strong> 8 saha istihbaratı raporu (<code>saha-istihbarati/</code>), 2 doğrulanmış CSV veri seti + <code>veri_ozetleyici.py</code>, <code>22 → 30</code> örüntü kodu, 9. dilekçe iskeleti (<code>2547 m. 13/b-4</code>), başvuru otopsisi kontrol listesi ve çevrimdışı HTML aracının 30 kodla senkronizasyonu.</li>
+<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 6 — İnteraktif Web Portalı, Uygulama Kitleri, CLI &amp; Test Paketi (<code>v2.0</code>):</strong> Sıfır bağımlılıklı GitHub Pages portalı (<code>docs/</code>), <code>site_senkronize.py</code>, 4 uygulama kiti, 11 şablonlu <code>dilekce_uretici.py</code>, P1 mevzuat ve <code>1981–2026</code> zaman çizelgesi, <code>CITATION.cff</code>, <code>CHANGELOG.md</code>, <code>CONTRIBUTING.en.md</code> ve <code>unittest</code> test paketi.</li>
+<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 7 — Aranabilir Doküman Sitesi, PWA, Karar Ağacı, Sınav, Vakalar &amp; Yönetişim (<code>v3.0</code>):</strong> <code>site_uret.py</code> ile 91 sayfalık aranabilir <code>docs/s/</code> sitesi, PWA + koyu/açık tema, <code>karar-agaci.html</code> (63 sonuç), <code>quiz.html</code> (24 soru), 8 kurgusal vaka, 9 A4 hızlı başvuru kartı, <code>SECURITY.md</code>, <code>SUPPORT.md</code>, <code>CODEOWNERS</code>, <code>dependabot.yml</code>, <code>release.yml</code>, <code>veri-duzeltme.yml</code> ve haftalık harici bağlantı denetimi.</li>
+<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 8 — Web Stüdyoları, EN Portal, Şeffaflık Doğrulayıcı &amp; Etik Yazarlık Raporu (<code>v4.0</code>):</strong> <code>docs/sablon-verisi.js</code>, <code>docs/dilekce-araci.html</code>, <code>docs/iklim-analiz.html</code>, <code>docs/sure-hesaplayici.html</code> (<code>.ics</code>), <code>docs/en.html</code>, <code>seffaflik_raporu_dogrulayici.py</code>, Rapor #13, Uygulama Kiti #5, <code>docs/s/</code> koyu/açık tema anahtarı ve <code>.gitattributes</code> LF standardizasyonu.</li>
+<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 9 — Kapsamlı İçerik ve Görsel Genişletmesi (<code>v4.1</code>):</strong> +15 yeni doküman (<code>arastirmalar</code> 13 → 15, <code>ornek-vaka-calismalari</code> 8 → 12, <code>rol-rehberleri</code> 5 → 7, <code>hizli-basvuru-kartlari</code> 9 → 12 + <code>60</code> soruluk kaynak haritası, <code>egitim-ve-atolye</code> 3 → 5, <code>cozum-tasarimlari</code> 5 → 7), <code>sozluk-ve-sss.md</code> (<code>55</code> kavram + <code>35</code> SSS), <code>docs/s/</code> (<strong>108</strong> sayfa) ve <strong>+6 yeni Nano Banana editoryal görseli</strong> (<code>14 → 20</code> görsel).</li>
 </ul>
 </div>
 </details>
 
 <hr>
 
-<h2 id="katkı-gizlilik-güvenlik-ve-akademik-atıf">Katkı, Gizlilik, Güvenlik ve Akademik Atıf <a class="heading-anchor" href="#katkı-gizlilik-güvenlik-ve-akademik-atıf" aria-label="Bu başlığa bağlantı">#</a></h2>
+<h2 id="katkı-gizlilik-güvenlik-akademik-atıf-ve-lisans">Katkı, Gizlilik, Güvenlik, Akademik Atıf ve Lisans <a class="heading-anchor" href="#katkı-gizlilik-güvenlik-akademik-atıf-ve-lisans" aria-label="Bu başlığa bağlantı">#</a></h2>
 
 <p>Bu deponun güvenilirliği ve hukuki dayanıklılığı sıkı anonimleştirme ilkelerine bağlıdır. Katkı öncesi <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a> (<a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.en.md" target="_blank" rel="noopener noreferrer">English</a>), <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">CODE_OF_CONDUCT.md</a>, <a href="SECURITY.html">SECURITY.md</a> (yanlışlıkla paylaşılan PII/KVKK ihlallerinin sorumlu bildirimi) ve <a href="SUPPORT.html">SUPPORT.md</a> dosyalarına bakın.</p>
 
@@ -1531,15 +1704,13 @@ python -m unittest discover -s tests -v</code></pre>
   license      = {CC-BY-SA-4.0}
 }</code></pre>
 
-<hr>
-
-<h2 id="lisans">Lisans <a class="heading-anchor" href="#lisans" aria-label="Bu başlığa bağlantı">#</a></h2>
+<h3 id="lisans">Lisans <a class="heading-anchor" href="#lisans" aria-label="Bu başlığa bağlantı">#</a></h3>
 
 <p>Bu depo çift lisanslıdır. Ayrıntılı metinler için <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a> dosyasına bakın:</p>
 
 <ul>
 <li><strong>Dokümanlar, rehberler, araştırma raporları, veri setleri, şablonlar ve görseller:</strong> <strong>CC BY-SA 4.0</strong> (Atıf–AynıLisanslaPaylaş 4.0 Uluslararası)</li>
-<li><strong>Kod araçları, betikler ve testler</strong> (<code>araclar-ve-sablonlar/dogrulama-araclari/</code>, <code>iklim_analiz.py</code>, <code>dilekce_uretici.py</code>, <code>veri-setleri/veri_ozetleyici.py</code>, <code>tests/</code>, portal ve çevrimdışı HTML/JS araç kodları): <strong>MIT Lisansı</strong></li>
+<li><strong>Kod araçları, betikler ve testler</strong> (<code>araclar-ve-sablonlar/dogrulama-araclari/</code>, <code>iklim_analiz.py</code>, <code>seffaflik_raporu_dogrulayici.py</code>, <code>dilekce_uretici.py</code>, <code>veri-setleri/veri_ozetleyici.py</code>, <code>tests/</code>, portal ve çevrimdışı HTML/JS araç kodları): <strong>MIT Lisansı</strong></li>
 </ul>
 
 <hr>
@@ -1551,26 +1722,36 @@ python -m unittest discover -s tests -v</code></pre>
         </nav>
       </main>
       <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
-<li class="toc-h2"><a href="#nereden-başlamalı-hızlı-yönlendirme">Nereden Başlamalı? (Hızlı Yönlendirme)</a></li>
+<li class="toc-h2"><a href="#nereden-başlamalı-rol-ve-ihtiyaca-göre-8-senaryo">Nereden Başlamalı? (Rol ve İhtiyaca Göre 8 Senaryo)</a></li>
 <li class="toc-h2"><a href="#içindekiler">İçindekiler</a></li>
-<li class="toc-h2"><a href="#rakamlarla-sorun-ve-platform">Rakamlarla Sorun ve Platform</a></li>
-<li class="toc-h3"><a href="#doğrulanmış-saha-göstergeleri">Doğrulanmış Saha Göstergeleri</a></li>
+<li class="toc-h2"><a href="#rakamlarla-sorun-saha-bulguları-ve-platform-envanteri">Rakamlarla Sorun, Saha Bulguları ve Platform Envanteri</a></li>
+<li class="toc-h3"><a href="#doğrulanmış-resmî-ve-ampirik-göstergeler">Doğrulanmış Resmî ve Ampirik Göstergeler</a></li>
 <li class="toc-h3"><a href="#platform-envanteri-v41">Platform Envanteri (v4.1)</a></li>
-<li class="toc-h2"><a href="#projenin-amacı-ve-kapsamı">Projenin Amacı ve Kapsamı</a></li>
+<li class="toc-h2"><a href="#projenin-amacı-felsefesi-ve-tasarım-ilkeleri">Projenin Amacı, Felsefesi ve Tasarım İlkeleri</a></li>
+<li class="toc-h3"><a href="#5-temel-mimari-ilke">5 Temel Mimari İlke</a></li>
 <li class="toc-h2"><a href="#kavramsal-çerçeve-mobbing-nedir-ne-değildir">Kavramsal Çerçeve: Mobbing Nedir, Ne Değildir?</a></li>
-<li class="toc-h2"><a href="#kapsanan-ilişki-eksenleri">Kapsanan İlişki Eksenleri</a></li>
-<li class="toc-h2"><a href="#kök-neden-analizi-makro-ve-mikro-katmanlar">Kök Neden Analizi (Makro ve Mikro Katmanlar)</a></li>
-<li class="toc-h2"><a href="#kök-nedenden-çözüme-dönüşüm-matrisi">Kök Nedenden Çözüme Dönüşüm Matrisi</a></li>
-<li class="toc-h2"><a href="#kapsamlı-araştırma-raporları">Kapsamlı Araştırma Raporları</a></li>
-<li class="toc-h2"><a href="#saha-istihbaratı-ve-doğrulanmış-veri-setleri">Saha İstihbaratı ve Doğrulanmış Veri Setleri</a></li>
-<li class="toc-h2"><a href="#interaktif-araçlar-rehberler-ve-uygulama-kitleri">İnteraktif Araçlar, Rehberler ve Uygulama Kitleri</a></li>
-<li class="toc-h2"><a href="#hukuki-ve-idari-başvuru-çerçevesi">Hukuki ve İdari Başvuru Çerçevesi</a></li>
+<li class="toc-h2"><a href="#kapsanan-4-ilişki-ekseni-ve-30-kodluk-vaka-taksonomisi">Kapsanan 4 İlişki Ekseni ve 30 Kodluk Vaka Taksonomisi</a></li>
+<li class="toc-h2"><a href="#kök-neden-analizi-makro-mikro-ve-sistem-döngüleri">Kök Neden Analizi (Makro, Mikro ve Sistem Döngüleri)</a></li>
+<li class="toc-h2"><a href="#kök-nedenden-çözüme-dönüşüm-matrisi-ve-7-yapısal-çözüm-protokolü">Kök Nedenden Çözüme Dönüşüm Matrisi ve 7 Yapısal Çözüm Protokolü</a></li>
+<li class="toc-h2"><a href="#interaktif-web-portalı-ve-100-çevrimdışı-stüdyolar">İnteraktif Web Portalı ve %100 Çevrimdışı Stüdyolar</a></li>
+<li class="toc-h2"><a href="#kapsamlı-araştırma-raporları-15-rapor">Kapsamlı Araştırma Raporları (15 Rapor)</a></li>
+<li class="toc-h2"><a href="#saha-istihbaratı-açık-veri-setleri-ve-başvuru-otopsisi">Saha İstihbaratı, Açık Veri Setleri ve Başvuru Otopsisi</a></li>
+<li class="toc-h2"><a href="#saha-rehberleri-örnek-vakalar-a4-kartlar-atölyeler-ve-uygulama-kitleri">Saha Rehberleri, Örnek Vakalar, A4 Kartlar, Atölyeler ve Uygulama Kitleri</a></li>
+<li class="toc-h2"><a href="#hukuki-ve-idari-başvuru-çerçevesi-mevzuat-yargı-yolu-ve-kritik-süreler">Hukuki ve İdari Başvuru Çerçevesi (Mevzuat, Yargı Yolu ve Kritik Süreler)</a></li>
+<li class="toc-h3"><a href="#temel-ulusal-mevzuat-ekseni">Temel Ulusal Mevzuat Ekseni</a></li>
+<li class="toc-h3"><a href="#statüye-göre-yargı-yolu-ve-dış-denetim-matrisi">Statüye Göre Yargı Yolu ve Dış Denetim Matrisi</a></li>
+<li class="toc-h3"><a href="#kritik-süreler-özeti">Kritik Süreler Özeti</a></li>
+<li class="toc-h2"><a href="#uluslararası-standartlar-ve-karşılaştırmalı-çerçeve">Uluslararası Standartlar ve Karşılaştırmalı Çerçeve</a></li>
+<li class="toc-h2"><a href="#editoryal-görsel-galerisi-20-illüstrasyon">Editoryal Görsel Galerisi (20 İllüstrasyon)</a></li>
+<li class="toc-h2"><a href="#komut-satırı-cli-kullanım-rehberi-ve-yerel-doğrulama">Komut Satırı (CLI) Kullanım Rehberi ve Yerel Doğrulama</a></li>
+<li class="toc-h3"><a href="#1-web-portalını-yerelde-önizleme">1. Web Portalını Yerelde Önizleme</a></li>
+<li class="toc-h3"><a href="#2-günlük-kullanım-araçları-dilekçe-iklim-anketi-şeffaflık-doğrulama-veri">2. Günlük Kullanım Araçları (Dilekçe, İklim Anketi, Şeffaflık Doğrulama, Veri)</a></li>
+<li class="toc-h3"><a href="#3-pull-request-öncesi-tam-doğrulama-ve-test-paketi">3. Pull Request Öncesi Tam Doğrulama ve Test Paketi</a></li>
 <li class="toc-h2"><a href="#depo-yapısı">Depo Yapısı</a></li>
-<li class="toc-h2"><a href="#yerel-önizleme-ve-doğrulama">Yerel Önizleme ve Doğrulama</a></li>
 <li class="toc-h2"><a href="#yol-haritası">Yol Haritası</a></li>
-<li class="toc-h2"><a href="#katkı-gizlilik-güvenlik-ve-akademik-atıf">Katkı, Gizlilik, Güvenlik ve Akademik Atıf</a></li>
+<li class="toc-h2"><a href="#katkı-gizlilik-güvenlik-akademik-atıf-ve-lisans">Katkı, Gizlilik, Güvenlik, Akademik Atıf ve Lisans</a></li>
 <li class="toc-h3"><a href="#akademik-atıf">Akademik Atıf</a></li>
-<li class="toc-h2"><a href="#lisans">Lisans</a></li>
+<li class="toc-h3"><a href="#lisans">Lisans</a></li>
 </ul></aside>
     </div>
   </div>
