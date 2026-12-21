@@ -1,5 +1,7 @@
 # Misilleme Karşıtı İzleme ve Koruma Protokolü
 
+![Misilleme karşıtı koruma kalkanı illüstrasyonu](../gorseller/misilleme-karsiti-koruma-kalkani.jpg)
+
 Üniversitelerde psikolojik taciz, ayrımcılık veya etik ihlal bildirimlerinin önündeki en büyük engel *"sonuç alınamaması"* kadar **başvuru sonrası misilleme korkusudur** (`R1` suskunluk sarmalı ve cezasızlık algısı). Bu protokol; başvuranı ve tanıkları yalnızca şikâyet anında değil, **izleyen iki dönem boyunca yapısal ve ölçülebilir biçimde korumak** için tasarlanmıştır.
 
 | Bilgi | Detay |

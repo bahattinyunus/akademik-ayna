@@ -70,7 +70,7 @@
 | **Araştırma & İstihbarat** | **15** araştırma raporu + **8** saha istihbaratı raporu + **30** doğrulanmış CSV kaydı |
 | **Rehber, Çözüm & Eğitim** | **7** rol rehberi · **7** çözüm tasarımı · **5** eğitim modülü · **5** uygulama kiti · **55** kavram + **35** SSS |
 | **Şablon, Vaka & Kart** | **11** dilekçe iskeleti · **12** sınır koyma şablonu · **12** kurgusal vaka · **12** A4 hızlı kart + **60** soruluk kaynak haritası |
-| **Web Portalı & Stüdyolar** | **108** aranabilir statik sayfa (`docs/s/`, koyu/açık tema, PWA) · **Dilekçe Stüdyosu** · **İklim & k-Anonimlik Lab** · **Süre Hesaplayıcı (`.ics`)** · **English Portal** · **63** sonuçlu karar ağacı · **24** soruluk sınav · **14** editoryal görsel |
+| **Web Portalı & Stüdyolar** | **108** aranabilir statik sayfa (`docs/s/`, koyu/açık tema, PWA) · **Dilekçe Stüdyosu** · **İklim & k-Anonimlik Lab** · **Süre Hesaplayıcı (`.ics`)** · **English Portal** · **63** sonuçlu karar ağacı · **24** soruluk sınav · **20** editoryal görsel |
 | **Kalite Güvencesi** | Sıfır bağımlılıklı Python doğrulama, veri, şeffaflık raporu ve `unittest` test paketi + haftalık harici URL denetimi |
 
 ---
@@ -188,7 +188,7 @@ Projenin kanıt tabanını oluşturan **15 doğrulanmış araştırma raporunun*
 14. [Uzaktan Eğitim, Yapay Zekâ Tespit Araçları ve Dijital Gözetim Mobbingi](./arastirmalar/uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.md) (*Bağlantıyı Kesme Hakkı*, KVKK/TCK gözetim sınırları, *AI detector* itiraz protokolü)
 15. [Staj, Klinik Rotasyon ve Saha Uygulamalarında Mobbing](./arastirmalar/staj-klinik-ve-saha-uygulamalari-mobbing-raporu.md) (yetki boşluğu, `3308`/`5510`/`6331`, ikili başvuru kanalı ve misillemesiz rotasyon)
 
-Editoryal görsel galerisi: [gorseller/README.md](./gorseller/README.md) (14 görsel: 11 Nano Banana `.jpg` + 3 vektör `.svg`, `CC BY-SA 4.0`).
+Editoryal görsel galerisi: [gorseller/README.md](./gorseller/README.md) (20 görsel: 17 Nano Banana `.jpg` + 3 vektör `.svg`, `CC BY-SA 4.0`).
 
 ---
 
@@ -270,7 +270,7 @@ Ayrıntılı rehberler: [Başvuru Yol Haritası](./hukuki-ve-idari-rehber/basvur
 | [egitim-ve-atolye/](./egitim-ve-atolye/README.md) | 5 kolaylaştırıcı atölye modülü (oryantasyon, 5D, mentorluk, tarafsız inceleme, dijital güvenlik/KVKK) |
 | [ornek-vaka-calismalari/](./ornek-vaka-calismalari/README.md) | 12 kurgusal, anonim, uçtan uca örnek vaka çalışması |
 | [hizli-basvuru-kartlari/](./hizli-basvuru-kartlari/README.md) | 12 yazdırılabilir A4 hızlı kart ve 60 soruluk kaynak haritası |
-| [kaynakca/](./kaynakca/resmi-raporlar-ve-makaleler.md) · [gorseller/](./gorseller/README.md) | Birincil resmî/akademik kaynakça ve 14 editoryal görsel (`11` `.jpg` + `3` `.svg`) |
+| [kaynakca/](./kaynakca/resmi-raporlar-ve-makaleler.md) · [gorseller/](./gorseller/README.md) | Birincil resmî/akademik kaynakça ve 20 editoryal görsel (`17` `.jpg` + `3` `.svg`) |
 
 <details>
 <summary>Ayrıntılı Depo Ağacını Göster (tüm dizin ve dosyalar)</summary>
@@ -424,8 +424,8 @@ akademik-ayna/
 ├── kaynakca/
 │   └── resmi-raporlar-ve-makaleler.md                 # [hazır] Resmi kurum, mevzuat ve tarama kaynakçası
 └── gorseller/
-    ├── README.md                                      # [hazır] 14 görsel galerisi ve lisans notu
-    ├── *.jpg                                          # [hazır] 11 Nano Banana editoryal illüstrasyon
+    ├── README.md                                      # [hazır] 20 görsel galerisi ve lisans notu
+    ├── *.jpg                                          # [hazır] 17 Nano Banana editoryal illüstrasyon
     └── *.svg                                          # [hazır] 3 özel vektör illüstrasyon
 ```
 

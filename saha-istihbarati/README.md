@@ -1,5 +1,7 @@
 # Saha İstihbaratı, Şikâyet Analizi ve Veri Değerlendirme Sentezi (`saha-istihbarati/`)
 
+![Yıllık şeffaflık ve saha verisi illüstrasyonu](../gorseller/yillik-seffaflik-ve-saha-verisi.jpg)
+
 Bu dizin, Türkiye'deki üniversitelerde mobbing üzerine kamuya açık **resmî şikâyet istatistiklerini, basına ve TBMM/yargı kayıtlarına yansımış yaşanmış vakaları, anonimleştirilmiş öğrenci/akademisyen/idari personel şikâyet kümelerini, nicel saha anketlerini, dijital itiraf/linç dinamiklerini ve başvuru başarı–başarısızlık otopsisini** bir araya getiren **8 saha istihbaratı raporunu** içerir.
 
 > **KVKK, Anonimlik ve Doğruluk İlkesi:** Tüm raporlarda sıfır PII (`@handle`, şahıs adı, e-posta, telefon, TCKN yok) ve sıfır uydurma veri kuralı uygulanmıştır. Açık platformlardaki şikâyetler kullanıcı kimliği ifşa edilmeden tematik kümeler hâlinde sentezlenmiş; basına yansımış vakalar kişi hedef göstermeden yapısal vaka dosyaları (`VAKA-01`–`VAKA-21`) olarak modellenmiştir.

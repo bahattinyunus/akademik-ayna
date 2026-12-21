@@ -1,5 +1,7 @@
 # Staj, Klinik Rotasyon ve Saha Uygulamalarında Mobbing ve Yetki Boşluğu Raporu
 
+![Staj, klinik ve saha köprüsü illüstrasyonu](../gorseller/staj-klinik-ve-saha-koprusu.jpg)
+
 > [!NOTE]
 > **Kapsam, Yöntem ve Hukuki Uyarı:** Bu rapor; tıp ve sağlık klinik rotasyonları, tıpta uzmanlık eğitimi, öğretmenlik uygulaması ve mühendislik/mimarlık işletme ve şantiye stajlarında ortaya çıkan **çift otorite (yetki boşluğu)**, imza bağımlılığı, kıdem baskısı ve misilleme risklerini doğrulanmış birincil mevzuat ışığında inceleyen yapısal bir analizdir. Doğrulanmamış hiçbir istatistik, yüzde, karar numarası veya kişisel veri (PII) içermez. Hukuki açıklamalar genel bilgilendirme amaçlıdır ve avukat değerlendirmesinin yerini tutmaz.
 

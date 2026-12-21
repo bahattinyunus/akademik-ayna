@@ -214,7 +214,7 @@ akademik-ayna/
 ├── saha-istihbarati/                                  # 8 field-intelligence & complaint analysis reports
 ├── veri-setleri/                                      # Verified CSV datasets & veri_ozetleyici.py
 ├── kaynakca/resmi-raporlar-ve-makaleler.md            # Primary official & academic bibliography
-└── gorseller/                                         # 14 editorial illustrations (11 JPG + 3 SVG)
+└── gorseller/                                         # 20 editorial illustrations (17 JPG + 3 SVG)
 ```
 
 ---

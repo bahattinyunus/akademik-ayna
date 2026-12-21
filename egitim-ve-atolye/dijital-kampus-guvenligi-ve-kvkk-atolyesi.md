@@ -1,5 +1,7 @@
 # Dijital Kampüs Güvenliği, İfşa Sarmalı ve KVKK Atölyesi (75 Dakika)
 
+![Dijital sınırlar ve yapay zekâ şeffaflığı illüstrasyonu](../gorseller/dijital-sinirlar-ve-yapay-zeka-seffafligi.jpg)
+
 Bu atölye; lisans/lisansüstü öğrencilerin, öğrenci kulübü yöneticilerinin, sınıf temsilcilerinin ve iletişim sorumlularının **anonim itiraf sayfaları, kapalı mesajlaşma gruplarında linç/doxxing, izinsiz kayıt paylaşımı ve karşı-ifşa tuzaklarından** korunurken haklarını hukuka uygun ve etkili biçimde aramalarını sağlamak için tasarlanmıştır.
 
 | Bilgi | Detay |

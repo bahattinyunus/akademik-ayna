@@ -1,5 +1,7 @@
 # Akademik Etik, Haksız Yazarlık ve Proje Şiddeti Risk Raporu
 
+![Akademik etik ve adil yazarlık illüstrasyonu](../gorseller/akademik-etik-ve-adil-yazarlik.jpg)
+
 > [!NOTE]
 > **Kapsam, Yöntem ve Hukuki Uyarı:** Bu rapor; yalnızca doğrulanmış birincil mevzuat, resmî etik yönergeler ve uluslararası araştırma dürüstlüğü standartlarına dayanan yapısal bir incelemedir. Doğrulanmamış hiçbir istatistik, yüzde, tahmini vaka sayısı veya hayali kurul/yargı karar numarası içermez. Hiçbir gerçek kişi, ekip, proje veya üniversite hedef alınmamış; kişisel veri (PII) kullanılmamıştır. Belgedeki hukuki ve usule ilişkin açıklamalar genel bilgilendirme amaçlıdır ve avukat değerlendirmesinin yerini tutmaz.
 

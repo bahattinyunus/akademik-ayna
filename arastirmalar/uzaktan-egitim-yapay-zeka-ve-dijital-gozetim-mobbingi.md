@@ -1,5 +1,7 @@
 # Uzaktan Eğitim, Yapay Zekâ ve Dijital Gözetim Kaynaklı Mobbing Araştırma Raporu
 
+![Dijital sınırlar ve yapay zekâ şeffaflığı illüstrasyonu](../gorseller/dijital-sinirlar-ve-yapay-zeka-seffafligi.jpg)
+
 > [!NOTE]
 > **Kapsam, Yöntem ve Hukuki Uyarı:** Bu rapor; yükseköğretimde uzaktan/hibrit eğitim, dijital iletişim araçları, çevrim içi sınav gözetimi (*proctoring*) ve üretken yapay zekâ tespit araçları (*AI detectors*) üzerinden ortaya çıkan psikolojik taciz, mahremiyet ihlali ve haksız disiplin/değerlendirme risklerini yalnızca doğrulanmış birincil mevzuat ve uluslararası çerçeveler ışığında inceler. Doğrulanmamış hiçbir istatistik, yüzde, tahmini hata oranı, sahte DOI veya gerçek kişi verisi (PII) içermez. Hukuki açıklamalar genel bilgilendirme amaçlıdır ve avukat değerlendirmesinin yerini tutmaz.
 

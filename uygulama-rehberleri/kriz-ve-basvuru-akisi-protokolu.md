@@ -1,5 +1,7 @@
 # Kampüs Ombudsmanlığı ve Destek Birimi Kriz ve Başvuru Akışı Protokolü (0–180. Gün SOP)
 
+![Misilleme karşıtı koruma kalkanı illüstrasyonu](../gorseller/misilleme-karsiti-koruma-kalkani.jpg)
+
 Bu Standart İşletim Prosedürü (SOP); bağımsız kampüs ombudsmanı veya destek birimi görevlilerinin bir başvuruyu aldığı ilk günden (`Gün 0`) 180. gün misilleme kontrol takibi ve yıllık anonim şeffaflık raporu aktarımına kadar izleyeceği operasyonel adımları tanımlar. Çerçeve, [Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli](../cozum-tasarimlari/ombudsmanlik-modeli.md) ve [Örnek Üniversite Yönergesi](../araclar-ve-sablonlar/ornek-universite-yonergesi.md) ile uyumlu olarak kurgulanmıştır.
 
 > **Hukuki Bilgilendirme Uyarısı:** Bu belge yalnızca kurum içi operasyonel süreç tasarımı ve bilgilendirme amacıyla hazırlanmış **örnek SOP metnidir**; bağlayıcı mevzuat, hukuki danışmanlık veya avukatlık görüşü yerine geçmez. Kurum tarafından yürürlüğe alınmadan önce; **Hukuk Müşavirliği**, ilgili kurullar ve güncel resmî mevzuat metinleri (`mevzuat.gov.tr`, `resmigazete.gov.tr`) üzerinden devlet veya vakıf üniversitesi statüsüne göre teyit ve uyarlanması zorunludur. Metinde herhangi bir gerçek kişiye veya kuruma ait kişisel veri (PII) bulunmamaktadır; köşeli parantezli alanlar (`[...]`) kurumsal uyarlama yer tutucusudur.

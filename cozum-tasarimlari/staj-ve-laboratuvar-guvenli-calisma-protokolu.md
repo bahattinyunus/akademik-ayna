@@ -1,5 +1,7 @@
 # Staj, Laboratuvar ve Klinik Güvenli Çalışma Protokolü
 
+![Staj, klinik ve saha köprüsü illüstrasyonu](../gorseller/staj-klinik-ve-saha-koprusu.jpg)
+
 Üniversite laboratuvarları, klinik uygulama alanları ve dış kurum stajları; **sözlü görev tanımları, mesai/nöbet belirsizliği, güvencesiz sigorta/burs statüsü ve üniversite ile ev sahibi kurum arasındaki yetki boşluğu** nedeniyle yüksek güç asimetrisi üretir. Bu protokol, dönem veya rotasyon başında yazılı sınırlar koyarak emeği, güvenliği ve şikâyet hakkını korumayı amaçlar.
 
 | Bilgi | Detay |

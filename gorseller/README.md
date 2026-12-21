@@ -1,8 +1,8 @@
 # `akademik-ayna` Görsel Galerisi
 
-Bu dizindeki tüm **14 görsel**, `akademik-ayna` için tutarlı bir editoryal tasarım diliyle (**derin lacivert `#0F172A`, deniz yeşili/teal `#0D9488`, sıcak fildişi `#F8FAFC` ve kehribar `#D97706`**; `16:9` geniş ekran, **metin/logo içermeyen** mimari editoryal vektör stil) hazırlanmıştır:
-- **11 görsel (`.jpg`):** **Nano Banana** ile üretilmiştir.
-- **3 görsel (`.svg`):** Görsel üretim kotası dolduğu için aynı renk paleti ve tasarım dilinde ölçeklenebilir **özel vektör illüstrasyon** olarak üretilmiştir.
+Bu dizindeki tüm **20 görsel**, `akademik-ayna` için tutarlı bir editoryal tasarım diliyle (**derin lacivert `#0F172A`, deniz yeşili/teal `#0D9488`, sıcak fildişi `#F8FAFC` ve kehribar `#D97706`**; `16:9` geniş ekran, **metin/logo içermeyen** mimari editoryal vektör stil) hazırlanmıştır:
+- **17 görsel (`.jpg`):** **Nano Banana** ile üretilmiştir.
+- **3 görsel (`.svg`):** Görsel üretim kotası geçici olarak dolduğunda aynı renk paleti ve tasarım dilinde ölçeklenebilir **özel vektör illüstrasyon** olarak üretilmiştir.
 
 Tüm görseller depo içeriğiyle aynı şekilde **CC BY-SA 4.0** lisansı altındadır (bkz. [LICENSE](../LICENSE)).
 
@@ -22,6 +22,12 @@ Tüm görseller depo içeriğiyle aynı şekilde **CC BY-SA 4.0** lisansı altı
 | 12 | [rol-rehberleri-pusula.svg](./rol-rehberleri-pusula.svg) | Vektör SVG | Merkezdeki pusuladan 5 farklı kampüs rol patikasına açılan yönlendirici şema | [rol-rehberleri/README.md](../rol-rehberleri/README.md) |
 | 13 | [seyirci-mudahalesi-dayanisma.svg](./seyirci-mudahalesi-dayanisma.svg) | Vektör SVG | 5D seyirci müdahalesi ve koruyucu dayanışma kemeri | [egitim-ve-atolye/README.md](../egitim-ve-atolye/README.md), [tanik-ve-destekci-rehberi.md](../rol-rehberleri/tanik-ve-destekci-rehberi.md) |
 | 14 | [disiplinler-arasi-kampus.svg](./disiplinler-arasi-kampus.svg) | Vektör SVG | Tıp, mühendislik/lab, sosyal bilimler, mimarlık/sanat ve hukuk/İİBF kesiti | [disiplin-bazli-risk-analizleri.md](../arastirmalar/disiplin-bazli-risk-analizleri.md) |
+| 15 | [akademik-etik-ve-adil-yazarlik.jpg](./akademik-etik-ve-adil-yazarlik.jpg) | Nano Banana | Şeffaf prizma ışıklarının araştırmacıların katkısını dengeli ortak masada birleştirmesi | [akademik-etik-yazarlik-ve-proje-siddeti-raporu.md](../arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md) |
+| 16 | [dijital-sinirlar-ve-yapay-zeka-seffafligi.jpg](./dijital-sinirlar-ve-yapay-zeka-seffafligi.jpg) | Nano Banana | Ay ışıklı dinlenme terası (bağlantıyı kesme hakkı) ve şeffaf değerlendirme stüdyosu | [uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.md](../arastirmalar/uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.md), [dijital-kampus-guvenligi-ve-kvkk-atolyesi.md](../egitim-ve-atolye/dijital-kampus-guvenligi-ve-kvkk-atolyesi.md) |
+| 17 | [staj-klinik-ve-saha-koprusu.jpg](./staj-klinik-ve-saha-koprusu.jpg) | Nano Banana | Eğitim hastanesi, derslik terası ve mühendislik laboratuvarını bağlayan koruyucu köprü | [staj-klinik-ve-saha-uygulamalari-mobbing-raporu.md](../arastirmalar/staj-klinik-ve-saha-uygulamalari-mobbing-raporu.md), [staj-ve-laboratuvar-guvenli-calisma-protokolu.md](../cozum-tasarimlari/staj-ve-laboratuvar-guvenli-calisma-protokolu.md) |
+| 18 | [misilleme-karsiti-koruma-kalkani.jpg](./misilleme-karsiti-koruma-kalkani.jpg) | Nano Banana | Dalgalara karşı akademik yolu koruyan teal kubbe ve 3 kademeli (30/60/180 gün) kehribar kaideler | [misilleme-karsiti-izleme-ve-koruma-protokolu.md](../cozum-tasarimlari/misilleme-karsiti-izleme-ve-koruma-protokolu.md), [kriz-ve-basvuru-akisi-protokolu.md](../uygulama-rehberleri/kriz-ve-basvuru-akisi-protokolu.md) |
+| 19 | [kuresel-kampus-ve-cok-dilli-erisim.jpg](./kuresel-kampus-ve-cok-dilli-erisim.jpg) | Nano Banana | Farklı yönlerden gelen yolların merkezdeki cam bilgi pavyonu ve pusula avlusunda buluşması | [uluslararasi-ogrenci-ve-akademisyen-rehberi.md](../rol-rehberleri/uluslararasi-ogrenci-ve-akademisyen-rehberi.md), [ornek-vaka-calismalari/README.md](../ornek-vaka-calismalari/README.md) |
+| 20 | [yillik-seffaflik-ve-saha-verisi.jpg](./yillik-seffaflik-ve-saha-verisi.jpg) | Nano Banana | Gizlilik merceğinden geçerek yükselen anonim teal ve kehribar sütunlara dönüşen ışık noktaları | [yillik-seffaflik-raporu-hazirlama-kilavuzu.md](../uygulama-rehberleri/yillik-seffaflik-raporu-hazirlama-kilavuzu.md), [saha-istihbarati/README.md](../saha-istihbarati/README.md) |
 
 ## Önizleme
 
@@ -66,3 +72,21 @@ Tüm görseller depo içeriğiyle aynı şekilde **CC BY-SA 4.0** lisansı altı
 
 ### 14. Disiplinler Arası Kampüs Kesiti (SVG)
 ![Disiplinler arası kampüs kesiti illüstrasyonu](./disiplinler-arasi-kampus.svg)
+
+### 15. Akademik Etik ve Adil Yazarlık
+![Akademik etik ve adil yazarlık illüstrasyonu](./akademik-etik-ve-adil-yazarlik.jpg)
+
+### 16. Dijital Sınırlar ve Yapay Zekâ Şeffaflığı
+![Dijital sınırlar ve yapay zekâ şeffaflığı illüstrasyonu](./dijital-sinirlar-ve-yapay-zeka-seffafligi.jpg)
+
+### 17. Staj, Klinik ve Saha Köprüsü
+![Staj, klinik ve saha köprüsü illüstrasyonu](./staj-klinik-ve-saha-koprusu.jpg)
+
+### 18. Misilleme Karşıtı Koruma Kalkanı
+![Misilleme karşıtı koruma kalkanı illüstrasyonu](./misilleme-karsiti-koruma-kalkani.jpg)
+
+### 19. Küresel Kampüs ve Çok Dilli Erişim
+![Küresel kampüs ve çok dilli erişim illüstrasyonu](./kuresel-kampus-ve-cok-dilli-erisim.jpg)
+
+### 20. Yıllık Şeffaflık ve Saha Verisi
+![Yıllık şeffaflık ve saha verisi illüstrasyonu](./yillik-seffaflik-ve-saha-verisi.jpg)

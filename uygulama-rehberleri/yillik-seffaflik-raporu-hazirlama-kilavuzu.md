@@ -1,5 +1,7 @@
 # Yıllık Anonim Şeffaflık Raporu Hazırlama Kılavuzu (SOP)
 
+![Yıllık şeffaflık ve saha verisi illüstrasyonu](../gorseller/yillik-seffaflik-ve-saha-verisi.jpg)
+
 > [!NOTE]
 > **Kapsam ve Hedef Kitle:** Bu uygulama kiti; **üniversite ombudsmanlık ofisleri**, **eşitlik / psikolojik tacizle mücadele birimleri** ve **kurumsal kalite komisyonları** için **6 aşamalı, tekrarlanabilir ve PII'sız yıllık şeffaflık raporu hazırlama prosedürüdür (SOP)**. Tüm sayısal ve kurumsal örnekler eğitim amaçlı kurgusal yer tutuculardır (`KURUM_ORNEK_01`, `ad.soyad@ornek.edu.tr`); gerçek kişisel veri (PII) içermez ve bağlayıcı hukuki mütalaa yerine geçmez.
 

@@ -1,5 +1,7 @@
 # Uluslararası Öğrenci ve Akademisyen Saha Rehberi
 
+![Küresel kampüs ve çok dilli erişim illüstrasyonu](../gorseller/kuresel-kampus-ve-cok-dilli-erisim.jpg)
+
 *(English Quick Reference is available at the bottom of this page · Kısa İngilizce özet sayfanın sonundadır.)*
 
 Türkiye'deki yükseköğretim kurumlarında öğrenim gören veya görev yapan uluslararası öğrenci, araştırmacı ve akademisyenler; **vize/ikamet ve çalışma izni bağımlılığı, burs/barınma koşulları, dil erişim engelleri ve yüksek çıkış maliyeti** nedeniyle psikolojik taciz (mobbing), keyfi değerlendirme, kapsam dışı iş yükü ve ayrımcılık karşısında çoklu kırılganlığa sahip olabilir. Bu rehber, hak arama sürecini **ikamet ve hukuki güvenliğinizi riske atmadan** yönetmeniz için hazırlanmıştır.

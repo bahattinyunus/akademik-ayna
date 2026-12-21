@@ -1,5 +1,7 @@
 # Örnek Vaka Çalışmaları (Kurgusal ve Anonim Uçtan Uca Rehberler)
 
+![Küresel kampüs ve çok dilli erişim illüstrasyonu](../gorseller/kuresel-kampus-ve-cok-dilli-erisim.jpg)
+
 > **Açık Kurgusal ve Anonimlik Uyarısı:** Bu dizindeki **12 vaka çalışmasının tamamı tamamen kurgusal ve anonimdir.** Hiçbir gerçek öğrenciyi, akademisyeni, idari personeli, topluluğu, üniversiteyi, mahkeme dosyasını veya olayı temsil etmez. Kullanılan tarihler, roller ve e-posta adresleri (`ad.soyad@ornek.edu.tr` vb.) yalnızca depodaki araçların, dilekçe iskeletlerinin ve çözüm tasarımlarının **gerçek bir süreçte birlikte nasıl kullanılabileceğini** göstermek için oluşturulmuş yer tutuculardır.
 >
 > **Hukuki Bilgilendirme:** Bu metinler yalnızca eğitim, araştırma ve süreç farkındalığı amacı taşır; **hukuki danışmanlık veya avukatlık hizmeti yerine geçmez.** Herhangi bir resmî başvuru veya dava öncesinde yürürlükteki mevzuatı [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [resmigazete.gov.tr](https://www.resmigazete.gov.tr) üzerinden teyit edin ve gerekiyorsa bir avukattan destek alın.
