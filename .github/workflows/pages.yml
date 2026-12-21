@@ -39,7 +39,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: GitHub Pages yapilandir
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Pages artifact yukle
         uses: actions/upload-pages-artifact@v3
