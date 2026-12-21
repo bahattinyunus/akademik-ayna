@@ -6,11 +6,11 @@
 
 [![İçerik Lisansı: CC BY-SA 4.0](https://img.shields.io/badge/Icerik-CC%20BY--SA%204.0-lightgrey.svg)](#lisans)
 [![Araç Lisansı: MIT](https://img.shields.io/badge/Araclar-MIT-blue.svg)](#lisans)
-[![Durum: v4.0](https://img.shields.io/badge/Durum-v4.0%20Web%20St%C3%BCdyolar%C4%B1%20%26%20EN%20Portal-success.svg)](#yol-haritası)
+[![Durum: v4.1](https://img.shields.io/badge/Durum-v4.1%20108%20Sayfa%20%26%20Web%20St%C3%BCdyolar%C4%B1-success.svg)](#yol-haritası)
 [![Web Portalı: Canlı](https://img.shields.io/badge/Web%20Portali-GitHub%20Pages-0D9488.svg)](https://bahattinyunus.github.io/akademik-ayna/)
 [![Odak: Kök Neden ve Çözüm](https://img.shields.io/badge/Odak-Kok%20Neden%20%26%20Cozum-0e8a16.svg)](#kök-nedenden-çözüme-dönüşüm-matrisi)
 
-**Canlı Portal:** [Ana Portal (TR)](https://bahattinyunus.github.io/akademik-ayna/) · [English Portal](https://bahattinyunus.github.io/akademik-ayna/en.html) · [Dokümanlar (93 Sayfa)](https://bahattinyunus.github.io/akademik-ayna/s/index.html) · [Dilekçe Stüdyosu](https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html) · [İklim Lab](https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html) · [Süre Hesaplayıcı](https://bahattinyunus.github.io/akademik-ayna/sure-hesaplayici.html) · [Karar Ağacı](https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html) · [Bilgi Sınavı](https://bahattinyunus.github.io/akademik-ayna/quiz.html) · [Çevrimdışı Günlük](https://bahattinyunus.github.io/akademik-ayna/arac.html)
+**Canlı Portal:** [Ana Portal (TR)](https://bahattinyunus.github.io/akademik-ayna/) · [English Portal](https://bahattinyunus.github.io/akademik-ayna/en.html) · [Dokümanlar (108 Sayfa)](https://bahattinyunus.github.io/akademik-ayna/s/index.html) · [Dilekçe Stüdyosu](https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html) · [İklim Lab](https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html) · [Süre Hesaplayıcı](https://bahattinyunus.github.io/akademik-ayna/sure-hesaplayici.html) · [Karar Ağacı](https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html) · [Bilgi Sınavı](https://bahattinyunus.github.io/akademik-ayna/quiz.html) · [Çevrimdışı Günlük](https://bahattinyunus.github.io/akademik-ayna/arac.html)
 
 ![akademik-ayna hero illüstrasyonu](./gorseller/hero-akademik-ayna.jpg)
 
@@ -25,7 +25,7 @@
 | **Tanık veya destekçiyim** | [Tanık ve Destekçi Rehberi](./rol-rehberleri/tanik-ve-destekci-rehberi.md) · [5D Seyirci Müdahalesi Atölyesi](./egitim-ve-atolye/seyirci-mudahale-atolyesi.md) |
 | **Bölüm, enstitü, kulüp veya senato yöneticisiyim** | [Örnek Senato Yönergesi](./araclar-ve-sablonlar/ornek-universite-yonergesi.md) · [Uygulama Kitleri](./uygulama-rehberleri/README.md) · [Yönetici 30/60/90 Gün Planı](./rol-rehberleri/yonetici-ve-bolum-baskani-rehberi.md) |
 | **Eğitim veya atölye düzenlemek istiyorum** | [Eğitim ve Atölye Müfredatı](./egitim-ve-atolye/README.md) · [8 Örnek Vaka Çalışması](./ornek-vaka-calismalari/README.md) · [Bilgi Sınavı (24 Soru)](https://bahattinyunus.github.io/akademik-ayna/quiz.html) |
-| **Araştırmacı, veri analisti veya geliştiriciyim** | [13 Araştırma Raporu](./arastirmalar/README.md) · [8 Saha İstihbaratı Raporu](./saha-istihbarati/README.md) · [İklim & k-Anonimlik Lab](https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html) · [Doğrulanmış CSV Veri Setleri](./veri-setleri/README.md) |
+| **Araştırmacı, veri analisti veya geliştiriciyim** | [15 Araştırma Raporu](./arastirmalar/README.md) · [8 Saha İstihbaratı Raporu](./saha-istihbarati/README.md) · [İklim & k-Anonimlik Lab](https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html) · [Doğrulanmış CSV Veri Setleri](./veri-setleri/README.md) |
 
 ---
 
@@ -62,14 +62,15 @@
 | **EBSAM `50/d` Anketi (2021)** | `n = 1.122` araştırma görevlisinin **%91,8**'i doktora sonrası işsizlik kaygısı, **%86,1**'i odaklanma güçlüğü bildirdi | [lisansustu-ve-arastirma-gorevlisi-raporu.md](./arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md) |
 | ***Nature* Doktora Anketi (2019)** | `n = 6.320` katılımcının **%21**'i zorbalık (*bullying*) bildirdi *(faili bildirenlerde **%48** danışman/PI)* | [lisansustu-ve-arastirma-gorevlisi-raporu.md](./arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md) |
 
-### Platform Envanteri (`v4.0`)
+### Platform Envanteri (`v4.1`)
 
 | Boyut | Kapsam |
 | :--- | :--- |
 | **Örüntü Taksonomisi** | **30** anonim kod (`OA-01..08`, `AA-01..08`, `AD-01..07`, `ID-01..07`) |
-| **Araştırma & İstihbarat** | **13** araştırma raporu + **8** saha istihbaratı raporu + **30** doğrulanmış CSV kaydı |
-| **Şablon & Uygulama** | **11** dilekçe iskeleti · **12** sınır koyma şablonu · **5** uygulama kiti · **8** kurgusal vaka · **9** A4 hızlı kart + **46** soruluk kaynak haritası |
-| **Web Portalı & Stüdyolar** | **93** aranabilir statik sayfa (`docs/s/`, koyu/açık tema, PWA) · **Dilekçe Stüdyosu** · **İklim & k-Anonimlik Lab** · **Süre Hesaplayıcı (`.ics`)** · **English Portal** · **63** sonuçlu karar ağacı · **24** soruluk sınav · **14** editoryal görsel |
+| **Araştırma & İstihbarat** | **15** araştırma raporu + **8** saha istihbaratı raporu + **30** doğrulanmış CSV kaydı |
+| **Rehber, Çözüm & Eğitim** | **7** rol rehberi · **7** çözüm tasarımı · **5** eğitim modülü · **5** uygulama kiti · **55** kavram + **35** SSS |
+| **Şablon, Vaka & Kart** | **11** dilekçe iskeleti · **12** sınır koyma şablonu · **12** kurgusal vaka · **12** A4 hızlı kart + **60** soruluk kaynak haritası |
+| **Web Portalı & Stüdyolar** | **108** aranabilir statik sayfa (`docs/s/`, koyu/açık tema, PWA) · **Dilekçe Stüdyosu** · **İklim & k-Anonimlik Lab** · **Süre Hesaplayıcı (`.ics`)** · **English Portal** · **63** sonuçlu karar ağacı · **24** soruluk sınav · **14** editoryal görsel |
 | **Kalite Güvencesi** | Sıfır bağımlılıklı Python doğrulama, veri, şeffaflık raporu ve `unittest` test paketi + haftalık harici URL denetimi |
 
 ---
@@ -169,7 +170,7 @@ Bu depodaki her çözüm önerisi, doğrudan bir veya birden fazla kök nedene b
 
 ## Kapsamlı Araştırma Raporları
 
-Projenin kanıt tabanını oluşturan **13 doğrulanmış araştırma raporunun** tamamına [arastirmalar/README.md](./arastirmalar/README.md) indeksinden ulaşabilirsiniz:
+Projenin kanıt tabanını oluşturan **15 doğrulanmış araştırma raporunun** tamamına [arastirmalar/README.md](./arastirmalar/README.md) indeksinden ulaşabilirsiniz:
 
 1. [Türkiye Akademik Literatür Taraması](./arastirmalar/turkiye-akademik-literatur-taramasi.md) (20 doğrulanmış makale ve tez)
 2. [Yargı Kararları ve İçtihat Analizi](./arastirmalar/yargi-kararlari-ve-ictihat-analizi.md) (22 yüksek yargı kararı: AYM, Danıştay, Yargıtay, Uyuşmazlık Mahkemesi)
@@ -184,6 +185,8 @@ Projenin kanıt tabanını oluşturan **13 doğrulanmış araştırma raporunun*
 11. [Disiplin Bazlı Risk Analizleri](./arastirmalar/disiplin-bazli-risk-analizleri.md) (Tıp/Sağlık, Mühendislik/Lab, Sosyal/Beşeri, Mimarlık/Sanat, Hukuk/İİBF)
 12. [Zaman Çizelgesi ve Dönüm Noktaları (1981–2026)](./arastirmalar/zaman-cizelgesi-ve-donum-noktalari.md) (32 doğrulanmış mevzuat, yargı ve kurul dönüm noktası)
 13. [Akademik Etik, Haksız Yazarlık ve Proje Şiddeti Raporu](./arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md) (`2547 m. 53/A`, YÖK/TÜBİTAK AYEK, ICMJE, NISO CRediT, ALLEA 2023, COPE)
+14. [Uzaktan Eğitim, Yapay Zekâ Tespit Araçları ve Dijital Gözetim Mobbingi](./arastirmalar/uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.md) (*Bağlantıyı Kesme Hakkı*, KVKK/TCK gözetim sınırları, *AI detector* itiraz protokolü)
+15. [Staj, Klinik Rotasyon ve Saha Uygulamalarında Mobbing](./arastirmalar/staj-klinik-ve-saha-uygulamalari-mobbing-raporu.md) (yetki boşluğu, `3308`/`5510`/`6331`, ikili başvuru kanalı ve misillemesiz rotasyon)
 
 Editoryal görsel galerisi: [gorseller/README.md](./gorseller/README.md) (14 görsel: 11 Nano Banana `.jpg` + 3 vektör `.svg`, `CC BY-SA 4.0`).
 
@@ -210,16 +213,16 @@ Açık veri setleri: [dogrulanmis_saha_calismalari.csv](./veri-setleri/dogrulanm
 
 | Modül | İçerik ve Hızlı Erişim |
 | :--- | :--- |
-| **İnteraktif Web Portalı (`docs/`, PWA)** | [docs/index.html](./docs/index.html) ([EN Portal](./docs/en.html), [kurulum](./docs/README.md)) — Koyu/açık tema, PWA `v4` (`sw.js`), SVG istatistik panosu, 30 örüntü kodu gezgini, `S1–S4` ölçeri, [aranabilir 93 sayfalık doküman sitesi](./docs/s/index.html), [Dilekçe & Teyit Stüdyosu](./docs/dilekce-araci.html), [İklim Anketi & k-Anonimlik Lab](./docs/iklim-analiz.html), [Süre Hesaplayıcı (`.ics`)](./docs/sure-hesaplayici.html), [Karar Ağacı](./docs/karar-agaci.html), [Bilgi Sınavı](./docs/quiz.html) ve [çevrimdışı günlük](./docs/arac.html) |
-| **Örnek Vaka Çalışmaları (`ornek-vaka-calismalari/`)** | [ornek-vaka-calismalari/README.md](./ornek-vaka-calismalari/README.md) — 8 tamamen kurgusal, anonim, uçtan uca vaka (`OA`, `AA`, `AD`, `ID`) ve atölye tartışma soruları |
-| **Hızlı Başvuru Kartları (`hizli-basvuru-kartlari/`)** | [hizli-basvuru-kartlari/README.md](./hizli-basvuru-kartlari/README.md) — 9 tek sayfalık A4 PDF uyumlu kart + [46 soruluk Kaynak Haritası](./hizli-basvuru-kartlari/kaynak-haritasi.md) |
+| **İnteraktif Web Portalı (`docs/`, PWA)** | [docs/index.html](./docs/index.html) ([EN Portal](./docs/en.html), [kurulum](./docs/README.md)) — Koyu/açık tema, PWA `v4` (`sw.js`), SVG istatistik panosu, 30 örüntü kodu gezgini, `S1–S4` ölçeri, [aranabilir 108 sayfalık doküman sitesi](./docs/s/index.html), [Dilekçe & Teyit Stüdyosu](./docs/dilekce-araci.html), [İklim Anketi & k-Anonimlik Lab](./docs/iklim-analiz.html), [Süre Hesaplayıcı (`.ics`)](./docs/sure-hesaplayici.html), [Karar Ağacı](./docs/karar-agaci.html), [Bilgi Sınavı](./docs/quiz.html) ve [çevrimdışı günlük](./docs/arac.html) |
+| **Örnek Vaka Çalışmaları (`ornek-vaka-calismalari/`)** | [ornek-vaka-calismalari/README.md](./ornek-vaka-calismalari/README.md) — 12 tamamen kurgusal, anonim, uçtan uca vaka (`OA`, `AA`, `AD`, `ID`, tıp asistanı, bursiyer, uluslararası öğrenci, itiraf sayfası) ve atölye tartışma soruları |
+| **Hızlı Başvuru Kartları (`hizli-basvuru-kartlari/`)** | [hizli-basvuru-kartlari/README.md](./hizli-basvuru-kartlari/README.md) — 12 tek sayfalık A4 PDF uyumlu kart + [60 soruluk Kaynak Haritası](./hizli-basvuru-kartlari/kaynak-haritasi.md) |
 | **Uygulama Kitleri (`uygulama-rehberleri/`)** | [uygulama-rehberleri/README.md](./uygulama-rehberleri/README.md) — 12 slaytlık Senato sunum paketi, 14 haftalık bölüm/enstitü pilot kılavuzu, 7 günlük kulüp kurulum kiti, 0–180. gün kriz/başvuru SOP'u ve yıllık şeffaflık raporu hazırlama kılavuzu |
-| **Rol Bazlı Saha Rehberleri** | [rol-rehberleri/README.md](./rol-rehberleri/README.md) — Lisans öğrencisi, lisansüstü/Arş. Gör., akademisyen/idari personel, tanık/destekçi ve yönetici (30/60/90 günlük plan) rehberleri |
-| **Eğitim ve Atölye Müfredatı** | [egitim-ve-atolye/README.md](./egitim-ve-atolye/README.md) — 60 dk oryantasyon, 5D seyirci müdahalesi (8 senaryo) ve 90 dk etik mentorluk/CRediT atölyesi |
+| **Rol Bazlı Saha Rehberleri** | [rol-rehberleri/README.md](./rol-rehberleri/README.md) — 7 rehber: lisans, lisansüstü/Arş. Gör., akademisyen/idari, özel idari/destek (`4/A`, `4/B`, `4/D`, vakıf), uluslararası öğrenci/akademisyen (TR+EN), tanık/destekçi ve yönetici (30/60/90 gün) |
+| **Eğitim ve Atölye Müfredatı** | [egitim-ve-atolye/README.md](./egitim-ve-atolye/README.md) — 5 modül: oryantasyon (60 dk), 5D seyirci müdahalesi (75–90 dk), etik mentorluk/CRediT (90 dk), yönetici/kurul tarafsız inceleme (90 dk) ve dijital güvenlik/KVKK (75 dk) |
 | **Kurumsal Yönerge ve Mutabakatlar** | [Örnek Senato Yönergesi](./araclar-ve-sablonlar/ornek-universite-yonergesi.md) (32+1 madde) · [Danışman–Öğrenci Mutabakatı](./araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.md) · [CRediT/ICMJE Yazarlık Protokolü](./araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md) |
 | **İletişim ve Başvuru Araçları** | [12 Sınır Koyma/Teyit Şablonu](./araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.md) · [11 Dilekçe İskeleti](./araclar-ve-sablonlar/dilekce-iskeletleri.md) · `dilekce_uretici.py` CLI · [Olay Günlüğü](./araclar-ve-sablonlar/olay-gunlugu-sablonu.md) |
 | **Çevrimdışı İnteraktif Araç & Açık Veri** | [acik-veri-ve-hesaplayicilar/README.md](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.md) — JSON Schema, örnek rapor/anket setleri, `iklim_analiz.py`, `seffaflik_raporu_dogrulayici.py` CLI (`k >= 10`, ikincil bastırma sızıntı denetimi) ve [%100 çevrimdışı HTML/JS araçları](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/cevrimdisi-olay-gunlugu-ve-tani-araci.html) |
-| **Sözlük, SSS, Yönetişim ve İngilizce Sürüm** | [41 Kavramlık Sözlük + 25 SSS](./sozluk-ve-sss.md) · [SECURITY.md](./SECURITY.md) · [SUPPORT.md](./SUPPORT.md) · [CITATION.cff](./CITATION.cff) · [CHANGELOG.md](./CHANGELOG.md) · [English Overview](./README.en.md) · [CONTRIBUTING.en.md](./CONTRIBUTING.en.md) |
+| **Sözlük, SSS, Yönetişim ve İngilizce Sürüm** | [55 Kavramlık Sözlük + 35 SSS](./sozluk-ve-sss.md) · [SECURITY.md](./SECURITY.md) · [SUPPORT.md](./SUPPORT.md) · [CITATION.cff](./CITATION.cff) · [CHANGELOG.md](./CHANGELOG.md) · [English Overview](./README.en.md) · [CONTRIBUTING.en.md](./CONTRIBUTING.en.md) |
 
 ---
 
@@ -253,20 +256,20 @@ Ayrıntılı rehberler: [Başvuru Yol Haritası](./hukuki-ve-idari-rehber/basvur
 
 | Dizin | Özet |
 | :--- | :--- |
-| [docs/](./docs/README.md) | PWA `v4` web portalı, EN portal, dilekçe/iklim/süre stüdyoları, aranabilir 93 sayfalık `docs/s/` sitesi, karar ağacı, sınav ve çevrimdışı araç |
-| [arastirmalar/](./arastirmalar/README.md) | 13 doğrulanmış araştırma raporu ve `1981–2026` zaman çizelgesi |
+| [docs/](./docs/README.md) | PWA `v4` web portalı, EN portal, dilekçe/iklim/süre stüdyoları, aranabilir 108 sayfalık `docs/s/` sitesi, karar ağacı, sınav ve çevrimdışı araç |
+| [arastirmalar/](./arastirmalar/README.md) | 15 doğrulanmış araştırma raporu ve `1981–2026` zaman çizelgesi |
 | [saha-istihbarati/](./saha-istihbarati/README.md) | 8 saha istihbaratı, resmî istatistik ve başvuru otopsisi raporu |
 | [veri-setleri/](./veri-setleri/README.md) | 2 doğrulanmış CSV veri seti ve `veri_ozetleyici.py` |
 | [vaka-taksonomisi/](./vaka-taksonomisi/README.md) | 4 ilişki ekseninde 30 anonim örüntü kodu (`OA`, `AA`, `AD`, `ID`) |
 | [kok-neden-analizi/](./kok-neden-analizi/makro-yapisal-faktorler.md) | Makro/mikro analizler, Ishikawa ve `R1–R3`/`B1–B2` sistem döngüleri |
 | [hukuki-ve-idari-rehber/](./hukuki-ve-idari-rehber/basvuru-yol-haritasi.md) | Başvuru yol haritası, statü bazlı mevzuat özeti ve delil/KVKK rehberi |
-| [cozum-tasarimlari/](./cozum-tasarimlari/ombudsmanlik-modeli.md) | Ombudsmanlık, eş-danışmanlık, rubrik, açık arşiv ve topluluk kuralları |
+| [cozum-tasarimlari/](./cozum-tasarimlari/ombudsmanlik-modeli.md) | 7 çözüm tasarımı: ombudsmanlık, eş-danışmanlık, rubrik, açık arşiv, topluluk kuralları, misilleme izleme ve staj/lab protokolü |
 | [araclar-ve-sablonlar/](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.md) | Yönerge, mutabakatlar, 11 dilekçe, 12 şablon, CLI ve doğrulama araçları |
-| [rol-rehberleri/](./rol-rehberleri/README.md) | 5 rol bazlı saha rehberi ve ilk 48 saat matrisi |
+| [rol-rehberleri/](./rol-rehberleri/README.md) | 7 rol bazlı saha rehberi (uluslararası ve özel idari/destek dahil) ve ilk 48 saat matrisi |
 | [uygulama-rehberleri/](./uygulama-rehberleri/README.md) | Senato sunumu, 14 haftalık pilot, kulüp kiti, 0–180 gün kriz SOP'u ve yıllık şeffaflık raporu kılavuzu |
-| [egitim-ve-atolye/](./egitim-ve-atolye/README.md) | 3 kolaylaştırıcı atölye modülü (oryantasyon, 5D, etik mentorluk) |
-| [ornek-vaka-calismalari/](./ornek-vaka-calismalari/README.md) | 8 kurgusal, anonim, uçtan uca örnek vaka çalışması |
-| [hizli-basvuru-kartlari/](./hizli-basvuru-kartlari/README.md) | 9 yazdırılabilir A4 hızlı kart ve 46 soruluk kaynak haritası |
+| [egitim-ve-atolye/](./egitim-ve-atolye/README.md) | 5 kolaylaştırıcı atölye modülü (oryantasyon, 5D, mentorluk, tarafsız inceleme, dijital güvenlik/KVKK) |
+| [ornek-vaka-calismalari/](./ornek-vaka-calismalari/README.md) | 12 kurgusal, anonim, uçtan uca örnek vaka çalışması |
+| [hizli-basvuru-kartlari/](./hizli-basvuru-kartlari/README.md) | 12 yazdırılabilir A4 hızlı kart ve 60 soruluk kaynak haritası |
 | [kaynakca/](./kaynakca/resmi-raporlar-ve-makaleler.md) · [gorseller/](./gorseller/README.md) | Birincil resmî/akademik kaynakça ve 14 editoryal görsel (`11` `.jpg` + `3` `.svg`) |
 
 <details>
@@ -458,10 +461,10 @@ Ayrıntılar için [Doğrulama Araçları README](./araclar-ve-sablonlar/dogrula
 
 ## Yol Haritası
 
-**Güncel Sürüm: `v4.0`** — Dilekçe & Teyit Stüdyosu, İklim Anketi & k-Anonimlik Lab, Süre/Zamanaşımı Hesaplayıcı (`.ics`), English Portal (`docs/en.html`), şeffaflık raporu doğrulayıcı CLI, 13. araştırma raporu, 5. uygulama kiti, 93 sayfalık koyu/açık temalı `docs/s/` sitesi ve `.gitattributes` LF standardizasyonu canlıdır. Sürüm notları: [CHANGELOG.md](./CHANGELOG.md).
+**Güncel Sürüm: `v4.1`** — 15 araştırma raporu, 12 kurgusal vaka, 12 A4 hızlı kart + 60 soruluk kaynak haritası, 7 rol rehberi, 7 çözüm tasarımı, 5 eğitim modülü, 55 kavram + 35 SSS, 108 sayfalık koyu/açık temalı `docs/s/` sitesi ve 3 yeni web stüdyosu + English Portal canlıdır. Sürüm notları: [CHANGELOG.md](./CHANGELOG.md).
 
 <details>
-<summary>Tamamlanan Fazlar (v0.1 – v4.0)</summary>
+<summary>Tamamlanan Fazlar (v0.1 – v4.1)</summary>
 
 - [x] **Faz 0 — Çekirdek Mimari (`v0.1`):** Depo kimliği, kök neden dosyaları, temel çözüm protokolleri, olay günlüğü şablonu ve anonimleştirme kuralları.
 - [x] **Faz 1 — Taksonomi ve Mevzuat Derinleştirmesi (`v0.2`):** Dört ilişki ekseninin kodlanmış örüntü dosyaları, statü bazlı güncel mevzuat özeti (`2025/3` Genelgesi dahil) ve KVKK kayıt sınırları rehberi.
@@ -472,6 +475,7 @@ Ayrıntılar için [Doğrulama Araçları README](./araclar-ve-sablonlar/dogrula
 - [x] **Faz 6 — İnteraktif Web Portalı, Uygulama Kitleri, CLI & Test Paketi (`v2.0`):** Sıfır bağımlılıklı GitHub Pages portalı (`docs/`), `site_senkronize.py`, 4 uygulama kiti (`uygulama-rehberleri/`), 11 şablonlu `dilekce_uretici.py`, P1 mevzuat ve `1981–2026` zaman çizelgesi, `CITATION.cff`, `CHANGELOG.md`, `CONTRIBUTING.en.md` ve `unittest` test paketi (`tests/`).
 - [x] **Faz 7 — Aranabilir Doküman Sitesi, PWA, Karar Ağacı, Sınav, Vakalar & Yönetişim (`v3.0`):** `site_uret.py` ile 91 sayfalık Türkçe tam metin aranabilir `docs/s/` sitesi, PWA + koyu/açık tema anahtarı, `karar-agaci.html` (63 sonuç), `quiz.html` (24 soru), 8 kurgusal uçtan uca vaka (`ornek-vaka-calismalari/`), 9 tek sayfalık A4 hızlı başvuru kartı + kaynak haritası (`hizli-basvuru-kartlari/`), `SECURITY.md`, `SUPPORT.md`, `CODEOWNERS`, `dependabot.yml`, `release.yml`, `veri-duzeltme.yml` ve `harici_link_kontrol.py` haftalık CI denetimi.
 - [x] **Faz 8 — Web Stüdyoları, EN Portal, Şeffaflık Doğrulayıcı & Etik Yazarlık Raporu (`v4.0`):** `site_senkronize.py` `docs/sablon-verisi.js` paketi, `docs/dilekce-araci.html` (11 dilekçe + 12 yazılı teyit), `docs/iklim-analiz.html` (`k >= 10` CSV + JSON doğrulayıcı), `docs/sure-hesaplayici.html` (7 süre yolu + `.ics`), `docs/en.html`, `seffaflik_raporu_dogrulayici.py`, `arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md` (#13), `uygulama-rehberleri/yillik-seffaflik-raporu-hazirlama-kilavuzu.md` (#5), `docs/s/` koyu/açık tema anahtarı ve `.gitattributes` LF standardizasyonu.
+- [x] **Faz 9 — Kapsamlı İçerik Genişletmesi (`v4.1`):** +15 yeni doküman (`arastirmalar` 13 → 15, `ornek-vaka-calismalari` 8 → 12, `rol-rehberleri` 5 → 7, `hizli-basvuru-kartlari` 9 → 12 + `60` soruluk kaynak haritası, `egitim-ve-atolye` 3 → 5, `cozum-tasarimlari` 5 → 7), `sozluk-ve-sss.md` (`55` kavram + `35` SSS) ve `docs/s/` (**108** sayfa).
 
 </details>
 
@@ -495,7 +499,7 @@ Makinece okunabilir atıf metaverisi için [CITATION.cff](./CITATION.cff) dosyas
   author       = {Çetin, Bahattin Yunus},
   title        = {akademik-ayna: Root Cause Analysis, Field Intelligence, and Structural Solutions for Mobbing in Turkish Higher Education},
   year         = {2026},
-  version      = {4.0.0},
+  version      = {4.1.0},
   url          = {https://github.com/bahattinyunus/akademik-ayna},
   license      = {CC-BY-SA-4.0}
 }

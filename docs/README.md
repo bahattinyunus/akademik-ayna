@@ -20,7 +20,7 @@ Bu klasör, **akademik-ayna** projesinin GitHub Pages üzerinden yayınlanan PWA
 - `docs/dilekce-araci.html` — `docs/sablon-verisi.js` tabanlı, %100 yerel (RAM içi) 11 kurumsal dilekçe + 12 yazılı teyit e-postası üretici ve KVKK/EBYS ön kontrol stüdyosu.
 - `docs/iklim-analiz.html` — Tarayıcı içi CSV kampüs iklim anketi analiz aracı (`k >= 10` birincil/ikincil bastırma, Cronbach α, R-7 IQR, SVG grafik) ve yıllık şeffaflık raporu JSON şema/sızıntı doğrulayıcısı.
 - `docs/sure-hesaplayici.html` — İYUK, KDK, TİHEK, 4982 ve 2547 m. 53/C için süre/zamanaşımı hesaplayıcısı ve RFC 5545 `.ics` takvim hatırlatıcısı üreticisi.
-- `docs/s/` — `site_uret.py` ile üretilen **93 doküman sayfası** (koyu/açık tema anahtarı dahil) ve Türkçe karakter duyarsız tam metin arama (`docs/s/arama-indeksi.js`).
+- `docs/s/` — `site_uret.py` ile üretilen **108 doküman sayfası** (koyu/açık tema anahtarı dahil) ve Türkçe karakter duyarsız tam metin arama (`docs/s/arama-indeksi.js`).
 - `docs/sablon-verisi.js` — `site_senkronize.py` ile deterministik üretilen 11 dilekçe, 12 iletişim şablonu, örnek iklim CSV'si ve örnek şeffaflık raporu JSON paketi.
 - `docs/karar-agaci.html` — 7 statü × 9 olay = **63 benzersiz sonuç** içeren çevrimdışı karar ağacı (`.md` indirme ve yazdırma destekli).
 - `docs/quiz.html` — 3 bölüm × 8 soru = **24 soruluk** çevrimdışı bilgi sınavı.

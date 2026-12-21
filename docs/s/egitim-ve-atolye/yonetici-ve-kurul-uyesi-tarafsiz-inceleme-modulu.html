@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bu atölye; bölüm başkanları, dekan yardımcıları, enstitü müdürleri, disiplin/etik kurul üyeleri ve öğrenci dekanlıkları için çıkar çatışması yönetimi, travmaya duyarlı/yargısız dinleme,…">
+  <meta name="color-scheme" content="light dark">
+  <title>Yönetici ve Kurul Üyesi için Tarafsız İnceleme ve Önleme Modülü (90 Dakika) — akademik-ayna</title>
+  <script>(function(){try{var s=localStorage.getItem("akademik-ayna-theme");var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=(s==="dark"||s==="light")?s:(d?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(_e){}})();</script>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+[data-theme="dark"] {
+  --ivory: #0B1220;
+  --surface: #111A2E;
+  --surface-alt: #182338;
+  --border: #2C3B57;
+  --border-soft: #22304A;
+  --teal-soft: #134E4A;
+  --teal-tint: #0E2F31;
+  --teal-dark: #2DD4BF;
+  --amber-soft: #452907;
+  --amber-tint: #291B07;
+  --text: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --code-bg: #070C17;
+  --code-fg: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose details.md-details {
+  margin: 1.1em 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.prose details.md-details > summary {
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-alt);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prose details.md-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose details.md-details > summary::before {
+  content: "▸";
+  color: var(--teal-dark);
+  font-size: 0.9em;
+  transition: transform 0.15s ease;
+}
+
+.prose details.md-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.prose details.md-details[open] > summary {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose details.md-details > summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+
+.prose .md-details-body {
+  padding: 14px 16px;
+}
+
+.prose .md-details-body > :first-child { margin-top: 0; }
+.prose .md-details-body > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+.theme-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer, .theme-btn {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../dilekce-araci.html">Dilekçe Stüdyosu</a><a href="../../iklim-analiz.html">İklim Lab</a><a href="../../sure-hesaplayici.html">Süre Hesaplayıcı</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Koyu temaya geç">☾ Koyu</button></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Eğitim ve Atölye</span><span aria-hidden="true">/</span><span>Yönetici ve Kurul Üyesi için Tarafsız İnceleme ve Önleme Modülü (90 Dakika)</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Eğitim ve Atölye</span>
+            <span class="source-pill">egitim-ve-atolye/yonetici-ve-kurul-uyesi-tarafsiz-inceleme-modulu.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-neden-şimdi-kısa-kanıt-ve-yükümlülük-temeli">1. Neden Şimdi? (Kısa Kanıt ve Yükümlülük Temeli)</a></li>
+<li class="toc-h2"><a href="#2-dakika-dakika-kolaylaştırıcı-akış-planı-90-dakika">2. Dakika Dakika Kolaylaştırıcı Akış Planı (90 Dakika)</a></li>
+<li class="toc-h2"><a href="#3-bölüm-1-çıkar-çatışması-beyanı-coi-protokolü-0822-dk">3. Bölüm 1: Çıkar Çatışması Beyanı (COI) Protokolü (08–22 dk)</a></li>
+<li class="toc-h3"><a href="#31-otomatik-çekilme-tetikleyicileri">3.1. Otomatik Çekilme Tetikleyicileri</a></li>
+<li class="toc-h3"><a href="#32-kurgusal-örnek-çıkar-çatışması-beyanı-coi-formu">3.2. Kurgusal Örnek Çıkar Çatışması Beyanı (COI) Formu</a></li>
+<li class="toc-h2"><a href="#4-bölüm-2-travmaya-duyarlı-ve-yargısız-dinleme-2238-dk">4. Bölüm 2: Travmaya Duyarlı ve Yargısız Dinleme (22–38 dk)</a></li>
+<li class="toc-h3"><a href="#41-temel-ilkeler">4.1. Temel İlkeler</a></li>
+<li class="toc-h3"><a href="#42-kaçınılması-gereken-vs-travmaya-duyarlı-soru-tablosu">4.2. Kaçınılması Gereken vs. Travmaya Duyarlı Soru Tablosu</a></li>
+<li class="toc-h3"><a href="#43-hızlı-ikili-pratik-6-dk">4.3. Hızlı İkili Pratik (6 dk)</a></li>
+<li class="toc-h2"><a href="#5-bölüm-3-2547-m-53c-süre-yönetimi-ve-20253-yükümlülükleri-3850-dk">5. Bölüm 3: 2547 m. 53/C Süre Yönetimi ve 2025/3 Yükümlülükleri (38–50 dk)</a></li>
+<li class="toc-h3"><a href="#51-2547-sayılı-kanun-m-53c-kritik-süre-kartı">5.1. 2547 Sayılı Kanun m. 53/C Kritik Süre Kartı</a></li>
+<li class="toc-h3"><a href="#52-ilk-72-saat-ilk-15-iş-günü-kontrol-zinciri">5.2. İlk 72 Saat — İlk 15 İş Günü Kontrol Zinciri</a></li>
+<li class="toc-h2"><a href="#6-bölüm-4-5-kurgusal-kurul-simülasyonu-5080-dk">6. Bölüm 4: 5 Kurgusal Kurul Simülasyonu (50–80 dk)</a></li>
+<li class="toc-h3"><a href="#simülasyon-1-bölüm-başkanının-eski-danışmanı-ortak-yayın-ikilemi">Simülasyon 1 — Bölüm Başkanının Eski Danışmanı / Ortak Yayın İkilemi</a></li>
+<li class="toc-h3"><a href="#simülasyon-2-önce-kendi-aramızda-yumuşatalım-ve-2547-m-53c-tuzağı">Simülasyon 2 — &quot;Önce Kendi Aramızda Yumuşatalım&quot; ve 2547 m. 53/C Tuzağı</a></li>
+<li class="toc-h3"><a href="#simülasyon-3-yargılayıcı-soru-ve-kurul-içi-sızıntı-riski">Simülasyon 3 — Yargılayıcı Soru ve Kurul İçi Sızıntı Riski</a></li>
+<li class="toc-h3"><a href="#simülasyon-4-başvuru-sonrası-ani-jüri-değişikliği-ve-13b-4-görevlendirme-talebi">Simülasyon 4 — Başvuru Sonrası Ani Jüri Değişikliği ve 13/b-4 Görevlendirme Talebi</a></li>
+<li class="toc-h3"><a href="#simülasyon-5-küçük-birim-anketinde-n-10-kim-yazdı-baskısı">Simülasyon 5 — Küçük Birim Anketinde (n &lt; 10) &quot;Kim Yazdı?&quot; Baskısı</a></li>
+<li class="toc-h2"><a href="#7-bölüm-5-oturum-sonrası-öz-değerlendirme-rubriği-8090-dk">7. Bölüm 5: Oturum Sonrası Öz-Değerlendirme Rubriği (80–90 dk)</a></li>
+<li class="toc-h2"><a href="#8-kolaylaştırıcı-ipuçları-ve-sık-sorulan-itirazlar">8. Kolaylaştırıcı İpuçları ve Sık Sorulan İtirazlar</a></li>
+</ul></details>
+          <h1 id="yönetici-ve-kurul-üyesi-için-tarafsız-inceleme-ve-önleme-modülü-90-dakika">Yönetici ve Kurul Üyesi için Tarafsız İnceleme ve Önleme Modülü (90 Dakika) <a class="heading-anchor" href="#yönetici-ve-kurul-üyesi-için-tarafsız-inceleme-ve-önleme-modülü-90-dakika" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<p>Bu atölye; bölüm başkanları, dekan yardımcıları, enstitü müdürleri, disiplin/etik kurul üyeleri ve öğrenci dekanlıkları için <strong>çıkar çatışması yönetimi, travmaya duyarlı/yargısız dinleme, yasal süre disiplini (<code>2547 m. 53/C</code>) ve önleyici yönetim yükümlülüğü (<code>2025/3</code>)</strong> becerilerini uygulamalı olarak geliştirmek üzere tasarlanmıştır.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Bilgi</th><th style="text-align:left">Detay</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Hedef Kitle</strong></td><td style="text-align:left">Bölüm başkanları, dekan yardımcıları, enstitü müdürleri, disiplin ve etik kurul üyeleri, öğrenci dekanlıkları</td></tr>
+<tr><td style="text-align:left"><strong>Süre</strong></td><td style="text-align:left"><strong>90 dakika</strong> (yüz yüze çalıştay veya etkileşimli çevrim içi oturum)</td></tr>
+<tr><td style="text-align:left"><strong>Önerilen Grup</strong></td><td style="text-align:left">8–20 katılımcı (kurul simülasyonları için 3–4 kişilik karma olmayan karar masaları)</td></tr>
+<tr><td style="text-align:left"><strong>Gerekli Materyaller</strong></td><td style="text-align:left">Aşağıdaki <em>Çıkar Çatışması Beyanı (COI) Örnek Formu</em>, 5 kurgusal kurul simülasyon kartı, <code>2547 m. 53/C</code> süre kartı ve oturum sonu öz-değerlendirme rubriği</td></tr>
+<tr><td style="text-align:left"><strong>Dayanak Belgeler</strong></td><td style="text-align:left"><a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Mevzuat Özeti</a> · <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a> · <a href="../cozum-tasarimlari/misilleme-karsiti-izleme-ve-koruma-protokolu.html">Misilleme Karşıtı İzleme ve Koruma Protokolü</a> · <a href="../saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.html">Başvuru Başarı ve Başarısızlık Otopsisi</a></td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p>[!NOTE] <strong>Kapsam Notu:</strong> Bu modül genel süreç okuryazarlığı ve iyi yönetişim pratiği için hazırlanmıştır; hukuki mütalaa yerine geçmez. Somut soruşturmalarda yürürlükteki mevzuat metinleri (<code>mevzuat.gov.tr</code>) ve kurum hukuk müşavirliği görüşü esas alınır.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-neden-şimdi-kısa-kanıt-ve-yükümlülük-temeli">1. Neden Şimdi? (Kısa Kanıt ve Yükümlülük Temeli) <a class="heading-anchor" href="#1-neden-şimdi-kısa-kanıt-ve-yükümlülük-temeli" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Önleme Yükümlülüğü (<code>2025/3</code> Sayılı Cumhurbaşkanlığı Genelgesi):</strong> 6 Mart 2025 tarihli ve <code>32833</code> sayılı Resmî Gazete'de yayımlanan Genelge, işyerlerinde psikolojik tacizin (mobbing) önlenmesinde birincil sorumluluğun <strong>yöneticilerde</strong> olduğunu; incelemelerde <strong>gizlilik ve itibar hassasiyetinin</strong> gözetilmesi gerektiğini ve farkındalık eğitimlerinin önemini vurgular.</li>
+<li><strong>Suskunluk Sarmalı (<code>R1</code>):</strong> Çıkar çatışmalı denetim ve belirsiz inceleme süreçleri, başvuru yapılmamasına ve yönetimin sorunu <em>"münferit"</em> saymasına yol açar (<a href="../kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.html">Geri Bildirim Döngüleri</a>).</li>
+<li><strong>Saha Göstergeleri:</strong> Kamu Denetçiliği Kurumu (KDK) verilerinde üniversiteler <strong>2022</strong> (<code>1.185</code>, <code>%6,65</code>) ve <strong>2024</strong> (<code>987</code>, <code>%6,69</code>) yıllarında en çok şikâyet edilen <strong>3. idare grubu</strong> olmuştur (<a href="../saha-istihbarati/resmi-sikayet-istatistikleri.html">Resmî Şikâyet İstatistikleri</a>). Usul hataları (süre aşımı, kayıtsız dilekçe, çıkar çatışmalı heyet) başvuruların esasa girilmeden düşmesine veya idari yargı iptallerine zemin hazırlar.</li>
+</ul>
+
+<blockquote>
+<p><strong>Ana Mesaj:</strong> Tarafsız inceleme, kurumsal itibarı <em>"dosyayı kapatarak"</em> değil; <strong>usule uygun, gizli, zamanında ve çıkar çatışmasından arınmış biçimde yöneterek</strong> korur.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="2-dakika-dakika-kolaylaştırıcı-akış-planı-90-dakika">2. Dakika Dakika Kolaylaştırıcı Akış Planı (90 Dakika) <a class="heading-anchor" href="#2-dakika-dakika-kolaylaştırıcı-akış-planı-90-dakika" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">Zaman</th><th style="text-align:center">Süre</th><th style="text-align:left">Modül Bölümü</th><th style="text-align:left">Yöntem</th><th style="text-align:left">Somut Çıktı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center"><strong>00–08</strong></td><td style="text-align:center">8 dk</td><td style="text-align:left"><strong>Açılış, Güvenli Alan ve <code>2025/3</code> Çerçevesi</strong></td><td style="text-align:left">Mini sunum + sözlü mutabakat</td><td style="text-align:left">Yöneticinin önleme, gizlilik ve itibar koruma sorumluluğunun netleşmesi</td></tr>
+<tr><td style="text-align:center"><strong>08–22</strong></td><td style="text-align:center">14 dk</td><td style="text-align:left"><strong>Çıkar Çatışması Beyanı (COI) ve Çekilme Protokolü</strong></td><td style="text-align:left">Form inceleme + ikili hızlı değerlendirme</td><td style="text-align:left">"Ne zaman çekilmeliyim?" karar eşiği ve imzalı kurgusal COI pratiği</td></tr>
+<tr><td style="text-align:center"><strong>22–38</strong></td><td style="text-align:center">16 dk</td><td style="text-align:left"><strong>Travmaya Duyarlı ve Yargısız Dinleme Teknikleri</strong></td><td style="text-align:left">Karşılaştırmalı soru dönüşümü + role-play (2 tur)</td><td style="text-align:left">Yönlendirici/yargılayıcı soruların açık uçlu ve güvenli sorulara çevrilmesi</td></tr>
+<tr><td style="text-align:center"><strong>38–50</strong></td><td style="text-align:center">12 dk</td><td style="text-align:left"><strong><code>2547 m. 53/C</code> Süre Disiplini ve EBYS İzlenebilirliği</strong></td><td style="text-align:left">Zaman çizelgesi alıştırması</td><td style="text-align:left">1 ay / 6 ay başlama ve 2 yıl / 6 yıl zamanaşımı kontrol kartı</td></tr>
+<tr><td style="text-align:center"><strong>50–80</strong></td><td style="text-align:center">30 dk</td><td style="text-align:left"><strong>5 Kurgusal Kurul Simülasyonu</strong></td><td style="text-align:left">Küçük grup müzakeresi (18 dk) + ortak çözümleme (12 dk)</td><td style="text-align:left">Her simülasyon için usul, COI, süre ve koruma adımlarının çıkarılması</td></tr>
+<tr><td style="text-align:center"><strong>80–90</strong></td><td style="text-align:center">10 dk</td><td style="text-align:left"><strong>Öz-Değerlendirme Rubriği ve Kapanış</strong></td><td style="text-align:left">Bireysel rubrik + anonim değerlendirme</td><td style="text-align:left">Birimde 30 gün içinde uygulanacak 2 somut yönetişim adımı</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="3-bölüm-1-çıkar-çatışması-beyanı-coi-protokolü-0822-dk">3. Bölüm 1: Çıkar Çatışması Beyanı (COI) Protokolü (08–22 dk) <a class="heading-anchor" href="#3-bölüm-1-çıkar-çatışması-beyanı-coi-protokolü-0822-dk" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Tarafsızlık yalnızca <em>"ben adil karar veririm"</em> niyetine bırakılamaz; <strong>dışarıdan makul bir gözlemcinin tarafsızlık şüphesi duyabileceği</strong> her ilişki, çıkar çatışması (<em>conflict of interest — COI</em>) olarak ele alınır.</p>
+
+<h3 id="31-otomatik-çekilme-tetikleyicileri">3.1. Otomatik Çekilme Tetikleyicileri <a class="heading-anchor" href="#31-otomatik-çekilme-tetikleyicileri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Kurul üyesi, ön inceleyici, soruşturmacı veya karar mercii aşağıdaki durumlardan <strong>herhangi biri</strong> mevcutsa dosyayı gördüğü anda yazılı olarak bildirir ve incelemeden çekilir:</p>
+
+<ol>
+<li><strong>Doğrudan taraf olma:</strong> Şikâyet edilen, şikâyet eden veya kritik tanık arasında kendisinin ya da yakınlarının yer alması.</li>
+<li><strong>Ortak akademik çıkar / bağımlılık:</strong> Son 3–5 yıl içinde ortak proje yürütücülüğü, ortak yayın, tez danışmanlığı/eş-danışmanlığı veya kadro/jüri bağlantısı bulunması.</li>
+<li><strong>Doğrudan hiyerarşik veya mali bağ:</strong> Aynı dar birim/laboratuvarda ast–üst ilişkisi, burs/ek ders/sözleşme yenileme onayı yetkisi veya ortak dış kurum/ticari ilişki.</li>
+<li><strong>Önceden görüş belirtmiş olma:</strong> Dosya gelmeden önce resmî veya gayriresmî kanallarda taraflardan biri hakkında kanaat açıklamış, arabuluculuk dışında <em>"uyarı"</em> veya <em>"taraf tutan"</em> mesaj paylaşmış olma.</li>
+</ol>
+
+<h3 id="32-kurgusal-örnek-çıkar-çatışması-beyanı-coi-formu">3.2. Kurgusal Örnek Çıkar Çatışması Beyanı (COI) Formu <a class="heading-anchor" href="#32-kurgusal-örnek-çıkar-çatışması-beyanı-coi-formu" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<blockquote>
+<p><em>(Aşağıdaki form şablon olarak tasarlanmıştır; gerçek kişi adı, e-posta, telefon veya kimlik numarası içermez. Uygulamada kurumun EBYS sistemi üzerinden gizli kayıt numarasıyla saklanır.)</em></p>
+</blockquote>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Alan</th><th style="text-align:left">Kurgusal Doldurma Örneği / Yer Tutucu</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Dosya / İnceleme Takip Kodu</strong></td><td style="text-align:left"><code>[INCELEME-2026-ORNEK-01]</code> <em>(tarafların adı kapak dışında yer almaz)</em></td></tr>
+<tr><td style="text-align:left"><strong>Rol / Görev</strong></td><td style="text-align:left"><code>☐ Ön İnceleyici   ☐ Soruşturmacı   ☑ Kurul Üyesi   ☐ Karar Mercii</code></td></tr>
+<tr><td style="text-align:left"><strong>İlişki / Bağlantı Beyanı</strong></td><td style="text-align:left"><code>☐ Doğrudan kişisel/ailevi bağ yok</code><br><code>☑ Son 3 yıl içinde şikâyet edilenle ortak proje / yayın veya tez ilişkisi var</code><br><code>☐ Doğrudan hiyerarşik / sözleşme / jüri bağı var</code><br><code>☐ Dosyaya ilişkin önceden açıklanmış kanaat var</code></td></tr>
+<tr><td style="text-align:left"><strong>Kısa Nesnel Açıklama</strong></td><td style="text-align:left"><em>"İlgili taraf ile tamamlanmış bir araştırma projesinde son iki yıl içinde birlikte görev alınmıştır; kişisel husumet bulunmamakla birlikte dışarıdan tarafsızlık algısını korumak amacıyla beyanda bulunulmaktadır."</em></td></tr>
+<tr><td style="text-align:left"><strong>Beyan Sonucu / Talep</strong></td><td style="text-align:left"><code>☐ Görevde kalmamda sakınca yoktur</code><br><code>☑ İnceleme ve oylama sürecinden çekilmeyi talep ediyorum</code></td></tr>
+<tr><td style="text-align:left"><strong>Alternatif / Devir Notu</strong></td><td style="text-align:left"><em>"Yedek üye veya çıkar çatışması olmayan başka fakülte/enstitü temsilcisinin görevlendirilmesi uygundur."</em></td></tr>
+<tr><td style="text-align:left"><strong>Tarih / Evrak Kayıt No (EBYS)</strong></td><td style="text-align:left"><code>[GG.AA.YYYY]</code> / <code>[EBYS-KAYIT-NO]</code></td></tr>
+<tr><td style="text-align:left"><strong>İmza / Kurumsal Onay</strong></td><td style="text-align:left"><code>[Kurumsal Rol ve Elektronik Onay]</code></td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p><strong>Kolaylaştırıcı Vurgusu:</strong> Çekilmek bir <em>"güvenilmezlik"</em> veya <em>"suçluluk"</em> itirafı değil; <strong>kurumsal kararın idari yargıda ve kamuoyu nezdinde sağlam kalmasını sağlayan profesyonel standarttır.</strong></p>
+</blockquote>
+
+<hr>
+
+<h2 id="4-bölüm-2-travmaya-duyarlı-ve-yargısız-dinleme-2238-dk">4. Bölüm 2: Travmaya Duyarlı ve Yargısız Dinleme (22–38 dk) <a class="heading-anchor" href="#4-bölüm-2-travmaya-duyarlı-ve-yargısız-dinleme-2238-dk" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Psikolojik taciz, yıldırma veya ayrımcılık iddialarını dinlerken kurumsal heyetlerin en sık yaptığı hata, <strong>erken çapraz sorgu, suçlayıcı ton ve ikincil travmatizasyona</strong> yol açan sorular sormaktır. Amaç iddiayı <em>"kanıtsız kabul etmek"</em> değil; <strong>kişiyi dağıtmadan en temiz, somut ve kronolojik veriyi toplamaktır.</strong></p>
+
+<h3 id="41-temel-ilkeler">4.1. Temel İlkeler <a class="heading-anchor" href="#41-temel-ilkeler" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Çerçeveyi baştan kurmak:</strong> Görüşmenin amacını, gizlilik sınırlarını (yasal bildirim/savunma istisnaları dâhil), süresini ve kayıt/tutanak yöntemini ilk 2 dakikada açıklayın.</li>
+<li><strong>Güvenlik ve kontrol duygusu:</strong> Görüşme odasını ses yalıtımlı seçin; katılımcının gerekiyorsa su/kısa mola alabileceğini ve yalnızca emin olduğu soruları yanıtlayabileceğini belirtin.</li>
+<li><strong>Niyet yerine davranış ve olgu:</strong> <em>"Neden sizce bunu yaptı?"</em> yerine tarih, yer, ifade, belge ve etki zincirine odaklanın.</li>
+<li><strong>Sözel olmayan saygı ve not alma şeffaflığı:</strong> Ekran/telefon kontrolü yapmayın; tutanağı görüşme sonunda katılımcıya okutun/gösterin ve düzeltme hakkı tanıyın.</li>
+<li><strong>İtibar ve gizlilik dengesi (<code>2025/3</code>):</strong> Dinleme aşamasında <em>"suçlu bulundu"</em> dili kullanmayın; hem başvuranın hem de hakkında iddia yöneltilen kişinin lekelenmeme hakkını koruyun.</li>
+</ol>
+
+<h3 id="42-kaçınılması-gereken-vs-travmaya-duyarlı-soru-tablosu">4.2. Kaçınılması Gereken vs. Travmaya Duyarlı Soru Tablosu <a class="heading-anchor" href="#42-kaçınılması-gereken-vs-travmaya-duyarlı-soru-tablosu" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kaçınılması Gereken (Yönlendirici / Yargılayıcı)</th><th style="text-align:left">Travmaya Duyarlı ve Tarafsız Alternatif</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><em>"Neden o gün değil de üç ay sonra geldiniz?"</em></td><td style="text-align:left"><em>"Bu süreci ne zaman ve hangi aşamada paylaşmaya karar verdiğinizi kısaca anlatabilir misiniz?"</em></td></tr>
+<tr><td style="text-align:left"><em>"Hocanızın / arkadaşınızın kötü niyeti yoktur, belki yanlış anladınız."</em></td><td style="text-align:left"><em>"O görüşmede hangi ifadeler kullanıldı ve bu ifadeler size o an nasıl yansıdı?"</em></td></tr>
+<tr><td style="text-align:left"><em>"Abartıyorsunuz, akademide herkes sert eleştiri duyar."</em></td><td style="text-align:left"><em>"Yaşanan durumun ders, araştırma veya çalışma düzeninizde yarattığı somut etkiler neler oldu?"</em></td></tr>
+<tr><td style="text-align:left"><em>"O zaman neden karşılık vermediniz?"</em></td><td style="text-align:left"><em>"O anda kendinizi güvende veya yanıt verebilir hissettiğiniz koşullar nasıldı?"</em></td></tr>
+<tr><td style="text-align:left"><em>"Kanıtınız yoksa zaten bir şey çıkmaz."</em></td><td style="text-align:left"><em>"Bu olaya ilişkin elinizde tuttuğunuz tarihli not, e-posta, teslim kaydı veya tanık bilgisi var mı?"</em></td></tr>
+<tr><td style="text-align:left"><em>"Kendi aranızda konuşup halletseniz daha iyi olmaz mı?"</em></td><td style="text-align:left"><em>"Bu aşamada hangi güvenli kanalların ve geçici koruma tedbirlerinin sizin için uygun olduğunu değerlendirelim."</em></td></tr>
+</tbody>
+</table></div>
+
+<h3 id="43-hızlı-ikili-pratik-6-dk">4.3. Hızlı İkili Pratik (6 dk) <a class="heading-anchor" href="#43-hızlı-ikili-pratik-6-dk" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Bir katılımcı <strong>dinleyici</strong>, diğeri <strong>çekingen başvuran</strong> rolünü alır. Dinleyici yalnızca <strong>3 dakika</strong> içinde: (a) çerçeve kurma cümlesini söyler, (b) 2 açık uçlu soru sorar, (c) sözü kesmeden 1 cümlelik özet yansıtması yapar (<em>"Anladığım kadarıyla..."</em>).</p>
+
+<hr>
+
+<h2 id="5-bölüm-3-2547-m-53c-süre-yönetimi-ve-20253-yükümlülükleri-3850-dk">5. Bölüm 3: <code>2547 m. 53/C</code> Süre Yönetimi ve <code>2025/3</code> Yükümlülükleri (38–50 dk) <a class="heading-anchor" href="#5-bölüm-3-2547-m-53c-süre-yönetimi-ve-20253-yükümlülükleri-3850-dk" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Disiplin veya ön inceleme süreçlerinde <em>"biraz bekleyelim, ortam yumuşasın"</em> refleksi, telafisi güç zamanaşımı ve görev ihmali riskleri üretir (<a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Mevzuat Özeti</a>).</p>
+
+<h3 id="51-2547-sayılı-kanun-m-53c-kritik-süre-kartı">5.1. <code>2547</code> Sayılı Kanun <code>m. 53/C</code> Kritik Süre Kartı <a class="heading-anchor" href="#51-2547-sayılı-kanun-m-53c-kritik-süre-kartı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Ceza Kategorisi</th><th style="text-align:center">Soruşturmaya Başlama Zamanaşımı <em>(öğrenmeden itibaren)</em></th><th style="text-align:center">Ceza Verme Zamanaşımı <em>(fiil tarihinden itibaren)</em></th><th style="text-align:left">Yönetici Açısından Kritik Uyarı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Uyarma, kınama, aylıktan/ücretten kesme, kademe ilerlemesinin durdurulması</strong></td><td style="text-align:center"><strong>1 ay</strong></td><td style="text-align:center"><strong>2 yıl</strong></td><td style="text-align:left">Gayriresmî <em>"bekletme"</em> ve <em>"sözlü konuşma"</em> süresi <strong>1 ayı aşarsa</strong> soruşturma açma yetkisi zamanaşımına uğrayabilir.</td></tr>
+<tr><td style="text-align:left"><strong>Üniversite öğretim mesleğinden çıkarma / kamu görevinden çıkarma</strong></td><td style="text-align:center"><strong>6 ay</strong></td><td style="text-align:center"><strong>6 yıl</strong></td><td style="text-align:left">Ağır iddia veya tekrarlayan örüntüde ön inceleme ve kanıt koruma geciktirilmemelidir.</td></tr>
+</tbody>
+</table></div>
+
+<p><em>(Bilimsel araştırma ve yayın etiği iddialarında <code>2547 m. 53/A</code> kapsamında Bilimsel Araştırma ve Yayın Etiği Kurullarının ön incelemesi gerektiği ayrıca kontrol edilir. Öğrenci disiplin işleri <code>2547 m. 54</code> kapsamında ayrı süre ve savunma güvencelerine tabidir.)</em></p>
+
+<h3 id="52-ilk-72-saat-ilk-15-iş-günü-kontrol-zinciri">5.2. İlk 72 Saat — İlk 15 İş Günü Kontrol Zinciri <a class="heading-anchor" href="#52-ilk-72-saat-ilk-15-iş-günü-kontrol-zinciri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>EBYS Kayıt ve Zaman Damgası (Gün 0):</strong> Başvuru asla <em>"elden / çekmecede"</em> bekletilmez; gizlilik derecesiyle evrak kayıt numarası verilir.</li>
+<li><strong>COI Taraması (İlk 48 Saat):</strong> Ön inceleyici ve kurul üyelerinden yazılı COI beyanı alınır; çatışma varsa yedek üye/üst birim devreye alınır.</li>
+<li><strong>Süre Takvimi ve Koruma Değerlendirmesi (İlk 5 İş Günü):</strong> <code>2547 m. 53/C</code> tarihleri takvime işlenir. Misilleme riski varsa <a href="../cozum-tasarimlari/misilleme-karsiti-izleme-ve-koruma-protokolu.html">Koruyucu Dondurma Kalkanı (<em>standstill</em>)</a> değerlendirilir.</li>
+<li><strong>Gizlilik ve Bilgi Sınırı (<code>2025/3</code>):</strong> Dosya içeriği ilgisiz bölüm üyeleriyle, kapalı mesaj gruplarıyla veya medya ile paylaşılmaz; <em>"bilmesi gereken"</em> ilkesi uygulanır.</li>
+</ol>
+
+<hr>
+
+<h2 id="6-bölüm-4-5-kurgusal-kurul-simülasyonu-5080-dk">6. Bölüm 4: 5 Kurgusal Kurul Simülasyonu (50–80 dk) <a class="heading-anchor" href="#6-bölüm-4-5-kurgusal-kurul-simülasyonu-5080-dk" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><strong>Uyarı:</strong> Tüm senaryolar yapısal ikilemleri çalışmak üzere <strong>tamamen kurgusal</strong> olarak hazırlanmıştır.</p>
+</blockquote>
+
+<p>Her grup kendisine atanan 1–2 senaryoyu <strong>18 dk</strong> müzakere ederek üç soruyu yanıtlar: <strong>(1)</strong> İlk usul/COI adımı nedir? <strong>(2)</strong> Hangi süre veya gizlilik riski vardır? <strong>(3)</strong> Hangi koruyucu/düzeltici karar yazılmalıdır? Ardından <strong>12 dk</strong> ortak çözümleme yapılır.</p>
+
+<hr>
+
+<h3 id="simülasyon-1-bölüm-başkanının-eski-danışmanı-ortak-yayın-ikilemi">Simülasyon 1 — Bölüm Başkanının Eski Danışmanı / Ortak Yayın İkilemi <a class="heading-anchor" href="#simülasyon-1-bölüm-başkanının-eski-danışmanı-ortak-yayın-ikilemi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Kurgusal Bağlam:</strong> Bir araştırma görevlisi, kıdemli bir öğretim üyesi hakkında sistematik aşağılama (<code>OA-04</code> / <code>AA</code>) iddiasıyla yazılı başvuru verir. Bölüm başkanı, üç yıl önce o öğretim üyesiyle iki ortak makale yayımlamış ve geçmişte aynı projede eş-yürütücü olmuştur. Bölüm başkanı <em>"Ben profesyonel davranırım, dışarıya giderse bölümün adı çıkar"</em> diyerek ön incelemeyi kendi yürütmek istemektedir.</li>
+<li><strong>Mevzuat/İlke Odağı:</strong> COI çekilme yükümlülüğü, dışarıdan tarafsızlık algısı, <code>2025/3</code> önleme sorumluluğu.</li>
+<li><strong>Kolaylaştırıcı Çözüm İpucu:</strong> Bölüm başkanı iyi niyetli olsa dahi ortak yayın/proje bağı nedeniyle yazılı <strong>COI beyanı</strong> verip incelemeden <strong>çekilmelidir</strong>. Dosya dekanlık/rektörlük düzeyinde çıkar çatışması olmayan bir inceleyiciye (varsa <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlık ofisine</a>) devredilir; bölüm başkanı yalnızca genel gizlilik ve misilleme önleme talimatına uyar.</li>
+</ul>
+
+<h3 id="simülasyon-2-önce-kendi-aramızda-yumuşatalım-ve-2547-m-53c-tuzağı">Simülasyon 2 — "Önce Kendi Aramızda Yumuşatalım" ve <code>2547 m. 53/C</code> Tuzağı <a class="heading-anchor" href="#simülasyon-2-önce-kendi-aramızda-yumuşatalım-ve-2547-m-53c-tuzağı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Kurgusal Bağlam:</strong> Bir öğrencinin yazılı dilekçesi sekreterliğe elden bırakılmış ancak EBYS'ye işlenmemiştir. İlgili yönetici, <em>"sınav dönemi bitsin, tarafları ayrı ayrı çağırıp uzlaştıralım"</em> diyerek <strong>5 hafta</strong> beklemiştir. Sonrasında tarafların anlaşamadığı görülünce disiplin soruşturması açılması gündeme gelir.</li>
+<li><strong>Mevzuat/İlke Odağı:</strong> <code>2547 m. 53/C</code> (<strong>1 aylık</strong> soruşturmaya başlama zamanaşımı), <code>ID-03</code> (evrak kayıtsızlığı).</li>
+<li><strong>Kolaylaştırıcı Çözüm İpucu:</strong> Dilekçenin öğrenme tarihi itibarıyla <strong>1 aylık</strong> süre aşıldığında uyarma/kınama/kesme/kademe ilerlemesi durdurma cezaları bakımından zamanaşımı riski doğar. Ayrıca evrakın EBYS'ye kaydedilmemesi başlı başına idari kusur üretir. Doğru yol: başvuruyu <strong>aynı gün</strong> gizli kayıtla EBYS'ye almak, önleyici/arabuluculuk kanalının yasal süreleri <strong>durdurmadığını</strong> bilmek ve süre takvimini işletmektir.</li>
+</ul>
+
+<h3 id="simülasyon-3-yargılayıcı-soru-ve-kurul-içi-sızıntı-riski">Simülasyon 3 — Yargılayıcı Soru ve Kurul İçi Sızıntı Riski <a class="heading-anchor" href="#simülasyon-3-yargılayıcı-soru-ve-kurul-içi-sızıntı-riski" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Kurgusal Bağlam:</strong> Kurul görüşmesinde bir üye başvuran öğrenciye <em>"Eğer bu kadar hassassan bu alanda akademisyen olamazsın, ayrıca elinde ses kaydı da yok"</em> der. Toplantıdan iki gün sonra bölümün ortak kahve alanında <em>"Biri hoca hakkında dilekçe vermiş, kurulda zorlanmış"</em> söylentisi yayılır.</li>
+<li><strong>Mevzuat/İlke Odağı:</strong> Travmaya duyarlı dinleme, <code>2025/3</code> gizlilik ve itibar hassasiyeti, <code>TCK m. 132–134</code> (gizli kayıt beklememe ilkesi!).</li>
+<li><strong>Kolaylaştırıcı Çözüm İpucu:</strong> Kurul başkanı yönlendirici/yargılayıcı soruyu anında durdurup tutanağa neutral düzeltme geçirmelidir. Üyelerden <strong>gizli ses kaydı talep etmek</strong> veya <em>"kayıt yok"</em> diye iddiayı baştan düşürmek hem hukuki hem etik hatadır (<a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a>). Sızıntı şüphesinde gizlilik ihlali ayrıca kayıt altına alınır ve bilgi erişimi daraltılır.</li>
+</ul>
+
+<h3 id="simülasyon-4-başvuru-sonrası-ani-jüri-değişikliği-ve-13b-4-görevlendirme-talebi">Simülasyon 4 — Başvuru Sonrası Ani Jüri Değişikliği ve <code>13/b-4</code> Görevlendirme Talebi <a class="heading-anchor" href="#simülasyon-4-başvuru-sonrası-ani-jüri-değişikliği-ve-13b-4-görevlendirme-talebi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Kurgusal Bağlam:</strong> Lisansüstü bir araştırma görevlisi danışman değişikliği ve kapsam dışı angarya (<code>OA-03</code>) bildirimi yaptıktan 10 gün sonra, hakkında bildirim yapılan birim yöneticisi hem öğrencinin tez jürisinin değiştirilmesini hem de başka bir yerleşkedeki arşive <code>2547 m. 13/b-4</code> kapsamında <strong>geçici görevlendirilmesini</strong> talep eder.</li>
+<li><strong>Mevzuat/İlke Odağı:</strong> Misilleme örüntüsü, <code>2547 m. 13/b-4</code>'ün sınırları (somut kamu yararı, hizmet gereği, geçicilik), <em>standstill</em> ilkesi.</li>
+<li><strong>Kolaylaştırıcı Çözüm İpucu:</strong> Yönetici bu iki talebi <em>"rutin idari işlem"</em> gibi onaylamamalıdır. <a href="../cozum-tasarimlari/misilleme-karsiti-izleme-ve-koruma-protokolu.html">Koruyucu Dondurma Kalkanı (<em>standstill</em>)</a> gereği jüri değişikliği ve <code>13/b-4</code> görevlendirme talepleri bağımsız inceleme onayı olmadan <strong>durdurulur</strong> ve yazılı/nesnel hizmet gereği denetimine tabi tutulur.</li>
+</ul>
+
+<h3 id="simülasyon-5-küçük-birim-anketinde-n-10-kim-yazdı-baskısı">Simülasyon 5 — Küçük Birim Anketinde (<code>n &lt; 10</code>) "Kim Yazdı?" Baskısı <a class="heading-anchor" href="#simülasyon-5-küçük-birim-anketinde-n-10-kim-yazdı-baskısı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Kurgusal Bağlam:</strong> Anonim kampüs iklim anketinin ham sonuçları dekanlık önüne gelir. 7 yanıt gelen bir anabilim dalında güven skoru çok düşüktür. İlgili anabilim dalı başkanı, <em>"Sorunu çözmem için kimlerin ve hangi dersin öğrencilerinin bu puanı verdiğini görmem şart"</em> diyerek ham listeyi talep eder.</li>
+<li><strong>Mevzuat/İlke Odağı:</strong> <code>k &gt;= 10</code> k-anonimlik eşiği (<code>SUPPRESSED_K10</code>), misilleme ve fişleme önleme (<code>OA-08</code>), <code>KVKK (6698)</code>.</li>
+<li><strong>Kolaylaştırıcı Çözüm İpucu:</strong> <code>n &lt; 10</code> olan birimlerin skorları <strong>kesinlikle paylaşılmaz ve bastırılır</strong> (<code>SUPPRESSED_K10</code>, toplamdan sızıntı varsa <code>SUPPRESSED_SECONDARY</code>). Yöneticiye yalnızca üst birim/fakülte düzeyi toplulaştırılmış risk özeti iletilir; küçük birimde <em>"kimin yazdığını bulmak"</em> yerine tüm birimi kapsayan şeffaf rubrik, görev tanımı ve ortak eğitim adımları başlatılır.</li>
+</ul>
+
+<hr>
+
+<h2 id="7-bölüm-5-oturum-sonrası-öz-değerlendirme-rubriği-8090-dk">7. Bölüm 5: Oturum Sonrası Öz-Değerlendirme Rubriği (80–90 dk) <a class="heading-anchor" href="#7-bölüm-5-oturum-sonrası-öz-değerlendirme-rubriği-8090-dk" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Katılımcılar kendi birim/kurul pratiklerini sessizce puanlar (<code>1</code> = Geliştirilmeli, <code>4</code> = Kurumsallaşmış Standart):</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Boyut</th><th style="text-align:left">1 — Riskli / Belirsiz</th><th style="text-align:left">2 — Kısmi / Kişiye Bağlı</th><th style="text-align:left">3 — Tanımlı / Uygulanan</th><th style="text-align:left">4 — Kurumsallaşmış ve Denetlenebilir</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>1. Çıkar Çatışması (COI)</strong></td><td style="text-align:left">COI kavramı konuşulmaz; <em>"biz adiliz"</em> denir</td><td style="text-align:left">Sadece akrabalık varsa çekilme düşünülür</td><td style="text-align:left">Sözlü beyan alınır ve bazen devir yapılır</td><td style="text-align:left">Her dosyada yazılı COI formu EBYS'ye girilir; ortak yayın/jüri/hiyerarşi otomatik çekilme üretir</td></tr>
+<tr><td style="text-align:left"><strong>2. Gizlilik ve İtibar (<code>2025/3</code>)</strong></td><td style="text-align:left">Dosya içeriği kurul dışı sohbetlere taşınır</td><td style="text-align:left">Yalnızca sonuç aşamasında gizlilik hatırlatılır</td><td style="text-align:left">Dosyaya erişim sınırlandırılır</td><td style="text-align:left"><em>"Bilmesi gereken"</em> ilkesi, güvenli saklama ve gizlilik ihlali takip kaydı tam işler</td></tr>
+<tr><td style="text-align:left"><strong>3. Dinleme ve Tutanağa Geçirme</strong></td><td style="text-align:left">Yönlendirici/yargılayıcı sorular ve suçlama dili baskındır</td><td style="text-align:left">İyi niyetli ama plansız dinleme yapılır</td><td style="text-align:left">Açık uçlu sorular kullanılır; tutanak tutulur</td><td style="text-align:left">Çerçeve kurma, mola/güvenlik hakkı, yargısız dil ve tutanağı okutup onaylatma standarttır</td></tr>
+<tr><td style="text-align:left"><strong>4. Süre ve Kayıt Disiplini (<code>53/C</code>)</strong></td><td style="text-align:left">Dilekçeler elden alınır; <em>"yumuşasın"</em> diye beklenir</td><td style="text-align:left">EBYS kaydı gecikmeli yapılır; süre takibi sözlüdür</td><td style="text-align:left">Başvurular kaydedilir; <code>53/C</code> tarihleri not edilir</td><td style="text-align:left">Gün-0 EBYS kaydı, <code>1 ay / 6 ay / 2 yıl / 6 yıl</code> takvim uyarısı ve yedek inceleyici hazırdır</td></tr>
+<tr><td style="text-align:left"><strong>5. Misilleme Önleme ve <code>k &gt;= 10</code></strong></td><td style="text-align:left">Başvuru sonrası işlemler olağan akışta sürer; küçük anket açılır</td><td style="text-align:left">Misilleme şikâyet edilirse bakılır</td><td style="text-align:left">Sözlü <em>"dokunmayın"</em> uyarısı yapılır</td><td style="text-align:left"><em>Standstill</em> dondurma kalkanı, 30/60/180 gün izleme ve <code>k &gt;= 10</code> bastırma kuralı yazılı yürür</td></tr>
+</tbody>
+</table></div>
+
+<p><strong>Kapanış Egzersizi (Son 5 dk):</strong></p>
+
+<ol>
+<li>Her katılımcı yukarıdaki rubrikte en düşük puan verdiği <strong>tek bir boyutu</strong> seçer ve 30 gün içinde atacağı somut bir adımı not eder (ör. <em>"Kurul toplantı açılışına 1 dakikalık yazılı COI kontrolü eklemek"</em>).</li>
+<li><a href="README.html">Eğitim README</a> içindeki anonim 5 maddelik Likert formu doldurulur (<code>n &gt;= 10</code> olmadan grup bazlı özet paylaşılmaz).</li>
+</ol>
+
+<hr>
+
+<h2 id="8-kolaylaştırıcı-ipuçları-ve-sık-sorulan-itirazlar">8. Kolaylaştırıcı İpuçları ve Sık Sorulan İtirazlar <a class="heading-anchor" href="#8-kolaylaştırıcı-ipuçları-ve-sık-sorulan-itirazlar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>"Bu kadar usul bizi yavaşlatıyor, zaten iş yükümüz çok."</strong> → <em>"Tam tersine; COI eksikliği veya <code>2547 m. 53/C</code> süre kaçırması yüzünden bozulan tek bir dosya, kurulun tüm emeğini aylarca tekrarlatır ve yargı/KDK maliyetini büyütür."</em></li>
+<li><strong>"Bölümdeki herkes birbirini tanıyor; çekilirsek kim inceleyecek?"</strong> → <em>"Küçük birimlerde başka bölüm/fakülte temsilcilerinden veya doğrudan rektörlük/enstitü havuzundan görevlendirme yapmak tam da bu yüzden vardır."</em></li>
+<li><strong>Uyarlama:</strong> Yönetici ve kurul üyelerini aynı masada astlarıyla (ör. kendi bölümündeki yeni araştırma görevlisiyle) oturtmayın; eşit akran grupları daha dürüst tartışma sağlar.</li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="seyirci-mudahale-atolyesi.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Seyirci Müdahale Atölyesi: 5D Modeli ve 8 Rol Yapma Senaryosu</span></a><a class="pager-next" href="../uygulama-rehberleri/README.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">akademik-ayna Kurumsal ve Akademik Uygulama Rehberleri</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-neden-şimdi-kısa-kanıt-ve-yükümlülük-temeli">1. Neden Şimdi? (Kısa Kanıt ve Yükümlülük Temeli)</a></li>
+<li class="toc-h2"><a href="#2-dakika-dakika-kolaylaştırıcı-akış-planı-90-dakika">2. Dakika Dakika Kolaylaştırıcı Akış Planı (90 Dakika)</a></li>
+<li class="toc-h2"><a href="#3-bölüm-1-çıkar-çatışması-beyanı-coi-protokolü-0822-dk">3. Bölüm 1: Çıkar Çatışması Beyanı (COI) Protokolü (08–22 dk)</a></li>
+<li class="toc-h3"><a href="#31-otomatik-çekilme-tetikleyicileri">3.1. Otomatik Çekilme Tetikleyicileri</a></li>
+<li class="toc-h3"><a href="#32-kurgusal-örnek-çıkar-çatışması-beyanı-coi-formu">3.2. Kurgusal Örnek Çıkar Çatışması Beyanı (COI) Formu</a></li>
+<li class="toc-h2"><a href="#4-bölüm-2-travmaya-duyarlı-ve-yargısız-dinleme-2238-dk">4. Bölüm 2: Travmaya Duyarlı ve Yargısız Dinleme (22–38 dk)</a></li>
+<li class="toc-h3"><a href="#41-temel-ilkeler">4.1. Temel İlkeler</a></li>
+<li class="toc-h3"><a href="#42-kaçınılması-gereken-vs-travmaya-duyarlı-soru-tablosu">4.2. Kaçınılması Gereken vs. Travmaya Duyarlı Soru Tablosu</a></li>
+<li class="toc-h3"><a href="#43-hızlı-ikili-pratik-6-dk">4.3. Hızlı İkili Pratik (6 dk)</a></li>
+<li class="toc-h2"><a href="#5-bölüm-3-2547-m-53c-süre-yönetimi-ve-20253-yükümlülükleri-3850-dk">5. Bölüm 3: 2547 m. 53/C Süre Yönetimi ve 2025/3 Yükümlülükleri (38–50 dk)</a></li>
+<li class="toc-h3"><a href="#51-2547-sayılı-kanun-m-53c-kritik-süre-kartı">5.1. 2547 Sayılı Kanun m. 53/C Kritik Süre Kartı</a></li>
+<li class="toc-h3"><a href="#52-ilk-72-saat-ilk-15-iş-günü-kontrol-zinciri">5.2. İlk 72 Saat — İlk 15 İş Günü Kontrol Zinciri</a></li>
+<li class="toc-h2"><a href="#6-bölüm-4-5-kurgusal-kurul-simülasyonu-5080-dk">6. Bölüm 4: 5 Kurgusal Kurul Simülasyonu (50–80 dk)</a></li>
+<li class="toc-h3"><a href="#simülasyon-1-bölüm-başkanının-eski-danışmanı-ortak-yayın-ikilemi">Simülasyon 1 — Bölüm Başkanının Eski Danışmanı / Ortak Yayın İkilemi</a></li>
+<li class="toc-h3"><a href="#simülasyon-2-önce-kendi-aramızda-yumuşatalım-ve-2547-m-53c-tuzağı">Simülasyon 2 — &quot;Önce Kendi Aramızda Yumuşatalım&quot; ve 2547 m. 53/C Tuzağı</a></li>
+<li class="toc-h3"><a href="#simülasyon-3-yargılayıcı-soru-ve-kurul-içi-sızıntı-riski">Simülasyon 3 — Yargılayıcı Soru ve Kurul İçi Sızıntı Riski</a></li>
+<li class="toc-h3"><a href="#simülasyon-4-başvuru-sonrası-ani-jüri-değişikliği-ve-13b-4-görevlendirme-talebi">Simülasyon 4 — Başvuru Sonrası Ani Jüri Değişikliği ve 13/b-4 Görevlendirme Talebi</a></li>
+<li class="toc-h3"><a href="#simülasyon-5-küçük-birim-anketinde-n-10-kim-yazdı-baskısı">Simülasyon 5 — Küçük Birim Anketinde (n &lt; 10) &quot;Kim Yazdı?&quot; Baskısı</a></li>
+<li class="toc-h2"><a href="#7-bölüm-5-oturum-sonrası-öz-değerlendirme-rubriği-8090-dk">7. Bölüm 5: Oturum Sonrası Öz-Değerlendirme Rubriği (80–90 dk)</a></li>
+<li class="toc-h2"><a href="#8-kolaylaştırıcı-ipuçları-ve-sık-sorulan-itirazlar">8. Kolaylaştırıcı İpuçları ve Sık Sorulan İtirazlar</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+  <script>(function(){var b=document.getElementById("theme-toggle");if(!b)return;function sync(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";b.setAttribute("aria-pressed",t==="dark"?"true":"false");b.setAttribute("aria-label",t==="dark"?"Açık temaya geç":"Koyu temaya geç");b.textContent=t==="dark"?"☀ Açık":"☾ Koyu";}sync();b.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";var next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("akademik-ayna-theme",next);}catch(_e){}sync();});})();</script>
+</body>
+</html>

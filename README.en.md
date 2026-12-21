@@ -6,11 +6,11 @@
 
 [![Content License: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC%20BY--SA%204.0-lightgrey.svg)](#dual-license)
 [![Tools License: MIT](https://img.shields.io/badge/Tools-MIT-blue.svg)](#dual-license)
-[![Status: v4.0](https://img.shields.io/badge/Status-v4.0%20Web%20Studios%20%26%20EN%20Portal-success.svg)](#repository-map)
+[![Status: v4.1](https://img.shields.io/badge/Status-v4.1%20108%20Pages%20%26%20Web%20Studios-success.svg)](#repository-map)
 [![Live Portal: GitHub Pages](https://img.shields.io/badge/Web%20Portal-GitHub%20Pages-0D9488.svg)](https://bahattinyunus.github.io/akademik-ayna/)
 [![Focus: Root Causes & Solutions](https://img.shields.io/badge/Focus-Root%20Causes%20%26%20Solutions-0e8a16.svg)](#conceptual-framework-and-4-relationship-axes)
 
-**Live Portal:** [English Portal](https://bahattinyunus.github.io/akademik-ayna/en.html) · [Turkish Portal](https://bahattinyunus.github.io/akademik-ayna/) · [Searchable Docs (93 pages)](https://bahattinyunus.github.io/akademik-ayna/s/index.html) · [Petition Studio](https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html) · [Climate Lab](https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html) · [Deadline Calculator](https://bahattinyunus.github.io/akademik-ayna/sure-hesaplayici.html) · [Decision Tree](https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html) · [Quiz](https://bahattinyunus.github.io/akademik-ayna/quiz.html) · [Offline Log Tool](https://bahattinyunus.github.io/akademik-ayna/arac.html)
+**Live Portal:** [English Portal](https://bahattinyunus.github.io/akademik-ayna/en.html) · [Turkish Portal](https://bahattinyunus.github.io/akademik-ayna/) · [Searchable Docs (108 pages)](https://bahattinyunus.github.io/akademik-ayna/s/index.html) · [Petition Studio](https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html) · [Climate Lab](https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html) · [Deadline Calculator](https://bahattinyunus.github.io/akademik-ayna/sure-hesaplayici.html) · [Decision Tree](https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html) · [Quiz](https://bahattinyunus.github.io/akademik-ayna/quiz.html) · [Offline Log Tool](https://bahattinyunus.github.io/akademik-ayna/arac.html)
 
 ![akademik-ayna hero illustration](./gorseller/hero-akademik-ayna.jpg)
 
@@ -112,7 +112,7 @@ flowchart TD
 
 ## Key Research Highlights
 
-The repository includes **13 verified research reports** indexed in [arastirmalar/README.md](./arastirmalar/README.md), **8 field-intelligence reports** in [saha-istihbarati/README.md](./saha-istihbarati/README.md), and **machine-readable verified CSV datasets** in [veri-setleri/README.md](./veri-setleri/README.md). Selected highlights:
+The repository includes **15 verified research reports** indexed in [arastirmalar/README.md](./arastirmalar/README.md), **8 field-intelligence reports** in [saha-istihbarati/README.md](./saha-istihbarati/README.md), and **machine-readable verified CSV datasets** in [veri-setleri/README.md](./veri-setleri/README.md). Selected highlights:
 
 1. **Turkish Academic Literature Synthesis** ([turkiye-akademik-literatur-taramasi.md](./arastirmalar/turkiye-akademik-literatur-taramasi.md)) — Synthesizes **20 verified works** (17 peer-reviewed articles + 3 YÖK theses). Recurring patterns include the dominance of vertical (supervisor-to-subordinate) mobbing, elevated vulnerability among doctoral students, research assistants, and administrative staff, and strong positive correlations between mobbing exposure and burnout, organizational silence, and quiet quitting.
 2. **Higher Court Jurisprudence** ([yargi-kararlari-ve-ictihat-analizi.md](./arastirmalar/yargi-kararlari-ve-ictihat-analizi.md)) — Examines **22 high-court rulings** (Constitutional Court / AYM, Council of State / Danıştay & İDDK, Court of Cassation / Yargıtay, and Court of Jurisdictional Disputes / Uyuşmazlık Mahkemesi). Highlights cumulative/holistic assessment (*Zülküf Kılıç*, `2018/27032`), *prima facie* proof (*yaklaşık ispat*) in labor courts, and the critical jurisdiction split for foundation universities.
@@ -127,6 +127,8 @@ The repository includes **13 verified research reports** indexed in [arastirmala
 11. **Discipline-Specific Risk Analyses** ([disiplin-bazli-risk-analizleri.md](./arastirmalar/disiplin-bazli-risk-analizleri.md)) — Compares structural risk profiles and targeted preventive interventions across Medicine/Health, Engineering/Labs, Social Sciences & Humanities, Architecture/Fine Arts/Conservatory, and Law/Economics.
 12. **Timeline and Milestones (1981–2026)** ([zaman-cizelgesi-ve-donum-noktalari.md](./arastirmalar/zaman-cizelgesi-ve-donum-noktalari.md)) — Tracks **32 verified legislative, judicial, and institutional board milestones** shaping higher-education anti-mobbing governance in Türkiye.
 13. **Research Ethics, Unfair Authorship, and Project Abuse** ([akademik-etik-yazarlik-ve-proje-siddeti-raporu.md](./arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md)) — Maps Law `2547` Art. `53/A`, YÖK/TÜBİTAK AYEK rules, **ICMJE** 4 criteria, **NISO CRediT** 14 roles, **ALLEA (2023)**, and **COPE** authorship-dispute workflows.
+14. **Remote Education, AI Detectors, and Digital Surveillance** ([uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.md](./arastirmalar/uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.md)) — Analyzes *Right to Disconnect* frameworks, KVKK/TCK camera and proctoring boundaries, and process-evidence safeguards against probabilistic AI-detector accusations.
+15. **Internships, Clinical Rotations, and Field Placements** ([staj-klinik-ve-saha-uygulamalari-mobbing-raporu.md](./arastirmalar/staj-klinik-ve-saha-uygulamalari-mobbing-raporu.md)) — Maps university vs. host-institution accountability gaps across medicine, teaching practicum, and engineering placements (`3308`/`5510`/`6331`).
 
 ### Field Intelligence & Open Data (`v1.1`)
 
@@ -171,7 +173,7 @@ akademik-ayna/
 ├── README.en.md                                       # This English overview
 ├── CITATION.cff                                       # Academic citation metadata (CFF 1.2.0)
 ├── CHANGELOG.md                                       # Release changelog
-├── sozluk-ve-sss.md                                   # Turkish Glossary (41 terms) & FAQ (25 Q&As)
+├── sozluk-ve-sss.md                                   # Turkish Glossary (55 terms) & FAQ (35 Q&As)
 ├── CONTRIBUTING.md                                    # Contribution & anonymization rules (TR)
 ├── CONTRIBUTING.en.md                                 # Contribution & anonymization rules (EN)
 ├── CODE_OF_CONDUCT.md                                 # Participant code of conduct
@@ -179,24 +181,26 @@ akademik-ayna/
 ├── SUPPORT.md                                         # Help & official channel guidance
 ├── LICENSE                                            # Dual license (CC BY-SA 4.0 & MIT)
 ├── .github/                                           # Issue/PR templates, CODEOWNERS, dependabot, CI & Pages
-├── docs/                                              # PWA v4 portal, EN portal, petition/climate/deadline studios, docs/s/ (93 pages)
-├── ornek-vaka-calismalari/                            # 8 anonymized fictional end-to-end case studies
-├── hizli-basvuru-kartlari/                            # 9 printable A4 quick-reference cards & 46-item resource map
+├── docs/                                              # PWA v4 portal, EN portal, petition/climate/deadline studios, docs/s/ (108 pages)
+├── ornek-vaka-calismalari/                            # 12 anonymized fictional end-to-end case studies
+├── hizli-basvuru-kartlari/                            # 12 printable A4 quick-reference cards & 60-item resource map
 ├── uygulama-rehberleri/                               # Senate deck, 14-week pilot, 7-day club, crisis SOP & annual report guide
-├── rol-rehberleri/                                    # 5 role-based field guides & 48-hour action matrix
-├── egitim-ve-atolye/                                  # 3 facilitation modules (orientation, 5D, ethics)
+├── rol-rehberleri/                                    # 7 role-based field guides & 48-hour action matrix
+├── egitim-ve-atolye/                                  # 5 facilitation modules (orientation, 5D, ethics, unbiased review, digital safety)
 ├── kok-neden-analizi/                                 # Macro/micro root causes & diagrams
 │   ├── makro-yapisal-faktorler.md
 │   ├── mikro-davranissal-faktorler.md
 │   └── nedensellik-diyagramlari/                      # Ishikawa & R1-R3/B1-B2 feedback loops
 ├── vaka-taksonomisi/                                  # 30 anonymized pattern codes (OA, AA, AD, ID)
 ├── hukuki-ve-idari-rehber/                            # Roadmap, legislation matrix, evidence/KVKK
-├── cozum-tasarimlari/                                 # Prevention & governance protocols
+├── cozum-tasarimlari/                                 # 7 prevention & governance protocols
 │   ├── ombudsmanlik-modeli.md                         # Independent campus ombuds blueprint
 │   ├── es-danismanlik-ve-degisiklik-protokolu.md      # Co-supervision & frictionless switching
 │   ├── seffaf-degerlendirme-rubrigi.md                # Blind grading & appealable rubrics
 │   ├── acik-kaynak-arsiv-protokolu.md                 # Open archive against resource hoarding
-│   └── topluluk-davranis-kurallari.md                 # Club & project team code of conduct
+│   ├── topluluk-davranis-kurallari.md                 # Club & project team code of conduct
+│   ├── misilleme-karsiti-izleme-ve-koruma-protokolu.md # 30/60/180-day anti-retaliation & standstill
+│   └── staj-ve-laboratuvar-guvenli-calisma-protokolu.md # Lab/clinical/internship safety protocol
 ├── araclar-ve-sablonlar/                              # Templates, CLI tools & offline web tool
 │   ├── olay-gunlugu-sablonu.md                        # Incident log template (private use)
 │   ├── dilekce-iskeletleri.md                         # 11 institutional petition skeletons
@@ -206,7 +210,7 @@ akademik-ayna/
 │   ├── acik-veri-ve-hesaplayicilar/                   # JSON Schema, iklim_analiz.py, seffaflik_raporu_dogrulayici.py, dilekce_uretici.py, offline HTML
 │   └── dogrulama-araclari/                            # kontroller.py, site_senkronize.py, site_uret.py & harici_link_kontrol.py
 ├── tests/                                             # Zero-dependency Python unittest suite
-├── arastirmalar/                                      # 13 verified research reports & timeline
+├── arastirmalar/                                      # 15 verified research reports & timeline
 ├── saha-istihbarati/                                  # 8 field-intelligence & complaint analysis reports
 ├── veri-setleri/                                      # Verified CSV datasets & veri_ozetleyici.py
 ├── kaynakca/resmi-raporlar-ve-makaleler.md            # Primary official & academic bibliography

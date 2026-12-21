@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Yükseköğretimde dijitalleşme; ders materyallerine erişimi, esnek çalışma düzenini ve uluslararası iş birliğini kolaylaştırmıştır. Buna karşılık mesai dışı sürekli erişilebilirlik…">
+  <meta name="color-scheme" content="light dark">
+  <title>Uzaktan Eğitim, Yapay Zekâ ve Dijital Gözetim Kaynaklı Mobbing Araştırma Raporu — akademik-ayna</title>
+  <script>(function(){try{var s=localStorage.getItem("akademik-ayna-theme");var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=(s==="dark"||s==="light")?s:(d?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(_e){}})();</script>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+[data-theme="dark"] {
+  --ivory: #0B1220;
+  --surface: #111A2E;
+  --surface-alt: #182338;
+  --border: #2C3B57;
+  --border-soft: #22304A;
+  --teal-soft: #134E4A;
+  --teal-tint: #0E2F31;
+  --teal-dark: #2DD4BF;
+  --amber-soft: #452907;
+  --amber-tint: #291B07;
+  --text: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --code-bg: #070C17;
+  --code-fg: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose details.md-details {
+  margin: 1.1em 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.prose details.md-details > summary {
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-alt);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prose details.md-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose details.md-details > summary::before {
+  content: "▸";
+  color: var(--teal-dark);
+  font-size: 0.9em;
+  transition: transform 0.15s ease;
+}
+
+.prose details.md-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.prose details.md-details[open] > summary {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose details.md-details > summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+
+.prose .md-details-body {
+  padding: 14px 16px;
+}
+
+.prose .md-details-body > :first-child { margin-top: 0; }
+.prose .md-details-body > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+.theme-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer, .theme-btn {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../dilekce-araci.html">Dilekçe Stüdyosu</a><a href="../../iklim-analiz.html">İklim Lab</a><a href="../../sure-hesaplayici.html">Süre Hesaplayıcı</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Koyu temaya geç">☾ Koyu</button></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araştırmalar ve Analizler</span><span aria-hidden="true">/</span><span>Uzaktan Eğitim, Yapay Zekâ ve Dijital Gözetim Kaynaklı Mobbing Araştırma Raporu</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araştırmalar ve Analizler</span>
+            <span class="source-pill">arastirmalar/uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-yönetici-özeti-ve-taksonomi-eşleştirmesi">1. Yönetici Özeti ve Taksonomi Eşleştirmesi</a></li>
+<li class="toc-h3"><a href="#11-depo-vaka-taksonomisi-eşleştirmesi">1.1. Depo Vaka Taksonomisi Eşleştirmesi</a></li>
+<li class="toc-h2"><a href="#2-mesai-dışı-mesaj-baskısı-ve-bağlantıyı-kesme-hakkı-right-to-disconnect">2. Mesai Dışı Mesaj Baskısı ve Bağlantıyı Kesme Hakkı (Right to Disconnect)</a></li>
+<li class="toc-h3"><a href="#21-karşılaştırmalı-uluslararası-çerçeve">2.1. Karşılaştırmalı Uluslararası Çerçeve</a></li>
+<li class="toc-h3"><a href="#22-türkiye-mevzuatı-bağlamında-değerlendirme">2.2. Türkiye Mevzuatı Bağlamında Değerlendirme</a></li>
+<li class="toc-h3"><a href="#23-uygulanabilir-bölüm-ve-laboratuvar-iletişim-saatleri-standardı">2.3. Uygulanabilir Bölüm ve Laboratuvar İletişim Saatleri Standardı</a></li>
+<li class="toc-h2"><a href="#3-çevrim-içi-eğitimde-kamera-ekran-kaydı-ve-dijital-gözetim-sınırları">3. Çevrim İçi Eğitimde Kamera, Ekran Kaydı ve Dijital Gözetim Sınırları</a></li>
+<li class="toc-h3"><a href="#31-6698-sayılı-kvkk-ve-tck-m-132134-çerçevesi">3.1. 6698 Sayılı KVKK ve TCK m. 132–134 Çerçevesi</a></li>
+<li class="toc-h3"><a href="#32-çevrim-içi-sınav-gözetim-proctoring-orantılılık-ilkeleri-ve-riskleri">3.2. Çevrim İçi Sınav Gözetim (Proctoring) Orantılılık İlkeleri ve Riskleri</a></li>
+<li class="toc-h2"><a href="#4-yapay-zekâ-tespit-araçları-ai-detectors-ve-haksız-intihaldisiplin-suçlamaları">4. Yapay Zekâ Tespit Araçları (AI Detectors) ve Haksız İntihal/Disiplin Suçlamaları</a></li>
+<li class="toc-h3"><a href="#41-olasılıksal-skorların-tek-başına-kesin-delil-sayılamaması">4.1. Olasılıksal Skorların Tek Başına Kesin Delil Sayılamaması</a></li>
+<li class="toc-h3"><a href="#42-hukuki-çerçeve-2547-m-54-ve-ispat-güvenceleri">4.2. Hukuki Çerçeve: 2547 m. 54 ve İspat Güvenceleri</a></li>
+<li class="toc-h3"><a href="#43-süreç-kanıtı-process-evidence-matrisi">4.3. Süreç Kanıtı (Process Evidence) Matrisi</a></li>
+<li class="toc-h3"><a href="#44-haksız-yapay-zekâ-intihal-suçlamasına-karşı-adım-adım-itiraz-protokolü">4.4. Haksız Yapay Zekâ / İntihal Suçlamasına Karşı Adım Adım İtiraz Protokolü</a></li>
+<li class="toc-h2"><a href="#5-önleyici-üniversite-politikası-ve-değerlendirme-tasarımı">5. Önleyici Üniversite Politikası ve Değerlendirme Tasarımı</a></li>
+<li class="toc-h3"><a href="#51-depo-içi-önleyici-uygulama-bağlantıları">5.1. Depo İçi Önleyici Uygulama Bağlantıları</a></li>
+</ul></details>
+          <h1 id="uzaktan-eğitim-yapay-zekâ-ve-dijital-gözetim-kaynaklı-mobbing-araştırma-raporu">Uzaktan Eğitim, Yapay Zekâ ve Dijital Gözetim Kaynaklı Mobbing Araştırma Raporu <a class="heading-anchor" href="#uzaktan-eğitim-yapay-zekâ-ve-dijital-gözetim-kaynaklı-mobbing-araştırma-raporu" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p>[!NOTE] <strong>Kapsam, Yöntem ve Hukuki Uyarı:</strong> Bu rapor; yükseköğretimde uzaktan/hibrit eğitim, dijital iletişim araçları, çevrim içi sınav gözetimi (<em>proctoring</em>) ve üretken yapay zekâ tespit araçları (<em>AI detectors</em>) üzerinden ortaya çıkan psikolojik taciz, mahremiyet ihlali ve haksız disiplin/değerlendirme risklerini yalnızca doğrulanmış birincil mevzuat ve uluslararası çerçeveler ışığında inceler. Doğrulanmamış hiçbir istatistik, yüzde, tahmini hata oranı, sahte DOI veya gerçek kişi verisi (PII) içermez. Hukuki açıklamalar genel bilgilendirme amaçlıdır ve avukat değerlendirmesinin yerini tutmaz.</p>
+</blockquote>
+
+<p><strong>İlişkili Depo Belgeleri:</strong></p>
+
+<ul>
+<li>Vaka taksonomisi: <a href="../vaka-taksonomisi/ogrenci-akademisyen.html">Öğrenci–Akademisyen (<code>OA</code>)</a> · <a href="../vaka-taksonomisi/akran-ve-dijital-zorbalik.html">Akran ve Dijital Zorbalık (<code>AD</code>)</a> · <a href="../vaka-taksonomisi/idari-surecler.html">İdari Süreçler (<code>ID</code>)</a></li>
+<li>Hukuk ve gizlilik: <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a> · <a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Mevzuat Özeti</a> · <a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a></li>
+<li>Çözüm ve şablonlar: <a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a> · <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Modeli</a> · <a href="../araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.html">İletişim ve Sınır Koyma Şablonları</a> · <a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a> · <a href="../araclar-ve-sablonlar/dilekce-iskeletleri.html">Dilekçe İskeletleri</a></li>
+</ul>
+
+<hr>
+
+<h2 id="1-yönetici-özeti-ve-taksonomi-eşleştirmesi">1. Yönetici Özeti ve Taksonomi Eşleştirmesi <a class="heading-anchor" href="#1-yönetici-özeti-ve-taksonomi-eşleştirmesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Yükseköğretimde dijitalleşme; ders materyallerine erişimi, esnek çalışma düzenini ve uluslararası iş birliğini kolaylaştırmıştır. Buna karşılık <strong>mesai dışı sürekli erişilebilirlik beklentisi</strong>, <strong>orantısız kamera/ekran gözetimi</strong> ve <strong>kanıt değeri tartışmalı yapay zekâ tespit skorlarına dayalı disiplin suçlamaları</strong>, klasik kampüs hiyerarşisini zaman ve mekân sınırlarından koparan yeni psikolojik taciz ve hak ihlali kanalları üretmiştir.</p>
+
+<p>Bu raporun temel çıkarımı üç ilkeye dayanır:</p>
+
+<ol>
+<li><strong>Dijital Sınır Hakkı:</strong> Resmî eğitim ve araştırma iletişimi, belirli saatlere ve kurumsal kanallara bağlanmalıdır; mesai dışı anlık yanıt vermemek değerlendirme, burs veya görevlendirme dezavantajına dönüştürülemez.</li>
+<li><strong>Ölçülü Gözetim ve Veri Minimizasyonu:</strong> Çevrim içi ders ve sınavlarda kamera, mikrofon, ekran kaydı veya üçüncü taraf gözetim yazılımlarının kullanımı <code>6698</code> sayılı KVKK ile <code>TCK m. 132–134</code> sınırları içinde kalmalı; her zaman daha az müdahaleci alternatifler (açık kitap sınavı, aşamalı proje, sözlü değerlendirme) önceliklendirilmelidir.</li>
+<li><strong>Olasılıksal Skora Karşı Usul Güvencesi:</strong> Üretken yapay zekâ tespit araçlarının ürettiği yüzdelik/olasılıksal skorlar tek başına disiplin cezası veya not sıfırlama gerekçesi yapılamaz; süreç kanıtları ve <code>2547</code> sayılı Kanun <code>m. 54</code> kapsamındaki savunma hakkı zorunlu güvencedir.</li>
+</ol>
+
+<h3 id="11-depo-vaka-taksonomisi-eşleştirmesi">1.1. Depo Vaka Taksonomisi Eşleştirmesi <a class="heading-anchor" href="#11-depo-vaka-taksonomisi-eşleştirmesi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Taksonomi Kodu</th><th style="text-align:left">Eksen / Resmî Başlık</th><th style="text-align:left">Dijital / Uzaktan Eğitim ve Yapay Zekâ Bağlamındaki Görünümü</th><th style="text-align:left">Başlıca Önleyici / Çözüm Aracı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-01</code></a></td><td style="text-align:left"><strong>Keyfi ve Gerekçesiz Notlandırma</strong></td><td style="text-align:left">Şeffaf rubrik veya süreç doğrulaması olmadan yalnızca otomatik yapay zekâ tespit skoru gerekçesiyle ödev/sınav notunun düşürülmesi veya sıfırlanması.</td><td style="text-align:left"><a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a>, süreç kanıtı ve gerekçeli yazılı itiraz.</td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-03</code></a></td><td style="text-align:left"><strong>Kapsam Dışı Angarya</strong></td><td style="text-align:left">Akşam, gece, hafta sonu veya tatil günlerinde kapalı mesajlaşma gruplarından acil olmayan görev/revizyon talebi iletilmesi ve "her an çevrim içi olma" baskısı.</td><td style="text-align:left">Bölüm/lab iletişim saatleri standardı, <a href="../araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.html">İletişim ve Sınır Koyma Şablonları</a>.</td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-04</code></a></td><td style="text-align:left"><strong>Kamusal Aşağılama ve Hedef Alma</strong></td><td style="text-align:left">Çevrim içi ders kayıtlarında veya canlı oturumlarda kamerası kapalı öğrencinin azarlanması; doğrulanmamış kopya/yapay zekâ ithamlarının sınıf önünde dillendirilmesi.</td><td style="text-align:left">Canlı/kayıtlı oturum davranış standardı, <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a>.</td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/akran-ve-dijital-zorbalik.html"><code>AD-04</code></a></td><td style="text-align:left"><strong>Kapalı Mesajlaşma Gruplarında Dışlama ve Hedef Gösterme</strong></td><td style="text-align:left">Resmî duyuru, ders bağlantısı veya proje kararlarının LMS/e-posta yerine gayriresmî sohbet gruplarında döndürülerek belirli öğrencilerin dışlanması ve hedef alınması.</td><td style="text-align:left">Resmî iletişim kanalının zorunlu kılınması, <a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları</a>.</td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/akran-ve-dijital-zorbalik.html"><code>AD-05</code></a></td><td style="text-align:left"><strong>Çevrim İçi İfşa ve Linç Sarmalı</strong></td><td style="text-align:left">Çevrim içi ders ekran görüntülerinin, sınav anı kayıtlarının veya doğrulanmamış kopya/yapay zekâ suçlamalarının sosyal medya ve anonim itiraf sayfalarında yayılması.</td><td style="text-align:left"><code>KVKK</code> ve <code>TCK</code> farkındalığı, <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a>, platform uyar-kaldır yolları.</td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/idari-surecler.html"><code>ID-01</code></a></td><td style="text-align:left"><strong>Geçici ve Sözleşmeli Statü Kırılganlığı</strong></td><td style="text-align:left">Uzaktan/hibrit çalışan bursiyer, asistan ve sözleşmeli personelin mesai dışı erişilebilirlik baskısına veya dijital performans gözetimine güvencesiz statü nedeniyle itiraz edememesi.</td><td style="text-align:left">Yazılı çalışma saatleri, nesnel çıktı ölçütleri ve <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Ombudsmanlık</a>.</td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/idari-surecler.html"><code>ID-04</code></a></td><td style="text-align:left"><strong>Başvuruların Cevapsız Bırakılması</strong></td><td style="text-align:left">Haksız yapay zekâ/intihal ithamı, sınav gözetim arızası veya veri silme (<code>KVKK m. 11</code>) başvurularına süresinde gerekçeli yazılı yanıt verilmemesi.</td><td style="text-align:left">EBYS/kayıtlı başvuru takibi, <code>4982</code> sayılı Kanun akıbet sorgusu ve SLA ölçümü.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="2-mesai-dışı-mesaj-baskısı-ve-bağlantıyı-kesme-hakkı-right-to-disconnect">2. Mesai Dışı Mesaj Baskısı ve Bağlantıyı Kesme Hakkı (<em>Right to Disconnect</em>) <a class="heading-anchor" href="#2-mesai-dışı-mesaj-baskısı-ve-bağlantıyı-kesme-hakkı-right-to-disconnect" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Süreklilik kazanan anlık mesajlaşma grupları (WhatsApp, Telegram, Discord vb.), e-posta ve çevrim içi proje panoları; araştırma görevlileri, proje bursiyerleri, öğrenciler ve idari personel açısından <strong>"her an ulaşılabilir olma" (<em>always-on culture</em>)</strong> beklentisi doğurmuştur. Akademik danışmanlık ve laboratuvar ortamında bu baskı; yanıtlama hızının "bağlılık" veya "çalışkanlık" göstergesi sayılması, gece geç saatte revizyon istenmesi ve yanıt geciktiğinde soğuk/cezalandırıcı tutum (<code>OA-03</code>, <code>ID-01</code>) şeklinde belirginleşir.</p>
+
+<h3 id="21-karşılaştırmalı-uluslararası-çerçeve">2.1. Karşılaştırmalı Uluslararası Çerçeve <a class="heading-anchor" href="#21-karşılaştırmalı-uluslararası-çerçeve" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Ülke / Çerçeve</th><th style="text-align:left">Temel Düzenleme ve Tarih</th><th style="text-align:left">Düzenlemenin Özü</th><th style="text-align:left">Yükseköğretim İçin Çıkarım</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Fransa</strong></td><td style="text-align:left"><strong><em>Loi n° 2016-1088</em></strong> (<em>Loi Travail / Loi El Khomri</em>, 8 Ağustos 2016; yürürlük <strong>1 Ocak 2017</strong>; <em>Code du travail</em> <strong><code>L2242-17</code></strong>)</td><td style="text-align:left">Bağlantıyı kesme hakkı (<em>droit à la déconnexion</em>), yıllık toplu pazarlık başlıkları arasına alınmıştır. Uzlaşma sağlanamayan işyerlerinde işveren, çalışan temsilcisi görüşüyle dijital araç kullanımını düzenleyen bir <strong>tüzük/şart</strong> (<em>charte</em>) yayımlamak ve yönetici/çalışan farkındalık eğitimi sunmakla yükümlüdür.</td><td style="text-align:left">Üniversite ve fakültelerde salt "iyi niyet" çağrısı yerine <strong>yazılı dijital iletişim şartı</strong> ve yönetici eğitimi gerekir.</td></tr>
+<tr><td style="text-align:left"><strong>Avustralya</strong></td><td style="text-align:left"><strong><em>Fair Work Legislation Amendment (Closing Loopholes No. 2) Act 2024</em></strong> (yürürlük: büyük/orta işverenlerde <strong>26 Ağustos 2024</strong>, 15'ten az çalışanlı küçük işverenlerde <strong>26 Ağustos 2025</strong>)</td><td style="text-align:left">Çalışanlara, makul olmayan hâller saklı kalmak üzere, çalışma saatleri dışında işveren veya üçüncü kişilerden gelen iş amaçlı iletişimleri <strong>izlemeyi, okumayı veya yanıtlamayı reddetme hakkı</strong> tanınmıştır. Makullük değerlendirmesinde iletişimin amacı, yönteminin rahatsızlık düzeyi, ek ödeme/görev niteliği ve kişisel/ailevi koşullar gözetilir.</td><td style="text-align:left">"Aciliyet" iddiası soyut bırakılmamalı; mesai dışı iletişim hakkının istisnası <strong>dar ve ölçülebilir</strong> tanımlanmalıdır.</td></tr>
+<tr><td style="text-align:left"><strong>Avrupa Birliği (AB)</strong></td><td style="text-align:left"><strong><code>2003/88/EC</code></strong> sayılı Çalışma Süresi Direktifi ve Avrupa Parlamentosu <strong><code>2019/2181(INL)</code></strong> sayılı Kararı (<strong>21 Ocak 2021</strong>)</td><td style="text-align:left"><code>2003/88/EC</code> asgari günlük ve haftalık dinlenme sürelerini güvenceye alır. Avrupa Parlamentosu'nun <code>2019/2181(INL)</code> sayılı yasama girişimi kararı; dijital araçlar üzerinden mesai dışı çalışmanın önlenmesi, çalışma süresinin nesnel ölçümü ve bağlantıyı kesme hakkının olumsuz yaptırıma konu edilmemesi için AB düzeyinde direktif çağrısı yapmıştır.</td><td style="text-align:left">Dinlenme hakkı ve iş sağlığı güvenliği, dijital iletişim politikasının ayrılmaz temelidir.</td></tr>
+<tr><td style="text-align:left"><strong>ILO Çerçevesi</strong></td><td style="text-align:left"><strong><code>C190</code> Sözleşmesi ve <code>R206</code> Tavsiye Kararı</strong></td><td style="text-align:left">Çalışma yaşamında şiddet ve taciz yasağını yalnızca fiziksel işyeriyle sınırlamaz; işle bağlantılı <strong>dijital iletişim araçları</strong> üzerinden gerçekleşen psikolojik şiddet ve taciz davranışlarını da koruma kapsamına alır.</td><td style="text-align:left">Çevrim içi mesajlaşma kanalları, kurumsal şiddet ve taciz önleme politikasının <strong>doğrudan kapsamı</strong> içinde yer almalıdır.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="22-türkiye-mevzuatı-bağlamında-değerlendirme">2.2. Türkiye Mevzuatı Bağlamında Değerlendirme <a class="heading-anchor" href="#22-türkiye-mevzuatı-bağlamında-değerlendirme" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Türkiye'de doğrudan "Bağlantıyı Kesme Hakkı" başlıklı müstakil bir kanun maddesi henüz yürürlükte değildir; ancak yürürlükteki normlar, mesai dışı sistematik baskıyı sınırlandıran güçlü bir hukuki zemin oluşturur:</p>
+
+<ul>
+<li><strong><code>4857</code> sayılı İş Kanunu ve <code>6098</code> sayılı TBK <code>m. 417</code>:</strong> Özellikle vakıf üniversitelerinde çalışan idari/destek personeli ve <code>4/D</code> sürekli işçiler bakımından çalışma süresi sınırları ile işverenin çalışanı <strong>psikolojik tacize ve kişilik hakkı ihlallerine karşı koruma yükümlülüğü</strong> birlikte uygulanır. Sürekli mesai dışı erişilebilirlik dayatması, somut olayın sürekliliği ve ağırlığına göre <code>TBK m. 417</code> kapsamında koruma yükümlülüğünün ihlali tartışmasına konu olabilir.</li>
+<li><strong><code>657</code> sayılı Devlet Memurları Kanunu:</strong> Kamu çalışanlarının çalışma saatleri ve izin hakları kanunla tanımlıdır; müracaat ve şikâyet hakkı (<code>m. 21</code>) çerçevesinde ölçüsüz görev talepleri idari denetime açılabilir.</li>
+<li><strong><code>2025/3</code> sayılı Cumhurbaşkanlığı Genelgesi</strong> (<strong>6 Mart 2025</strong>, RG <strong><code>32833</code></strong>): Önleme sorumluluğunun öncelikle <strong>işveren ve yöneticilerde</strong> olduğunu ve eğitim/farkındalık faaliyetlerinin kurumsal yükümlülük niteliği taşıdığını vurgular. Bu genelge, üniversitelerin dijital iletişim saatleri politikası yayımlaması için güçlü bir idari dayanak sağlar.</li>
+<li><strong>Öğrenci ve Bursiyer Boyutu:</strong> <code>2547</code> sayılı Kanun <code>m. 46</code> kapsamındaki kısmi zamanlı öğrenciler ve <code>5510 m. 5/b</code> kapsamındaki proje bursiyerleri <code>4857</code> sayılı İş Kanunu iş güvencesi dışında olduğundan en yüksek kırılganlığı taşır; bu nedenle yazılı <strong>danışman–öğrenci / laboratuvar mutabakat metinleri</strong> kritik önleyici araçtır (bkz. <a href="../araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.html">Danışman–Öğrenci Mutabakat Metni</a>).</li>
+</ul>
+
+<h3 id="23-uygulanabilir-bölüm-ve-laboratuvar-iletişim-saatleri-standardı">2.3. Uygulanabilir Bölüm ve Laboratuvar İletişim Saatleri Standardı <a class="heading-anchor" href="#23-uygulanabilir-bölüm-ve-laboratuvar-iletişim-saatleri-standardı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Bölüm kurulları, araştırma grupları ve enstitüler aşağıdaki <strong>7 maddelik asgari standardı</strong> dönem başında ilan ederek uygulayabilir:</p>
+
+<ol>
+<li><strong>Tek Resmî Kanal:</strong> Ders duyurusu, ödev revizyonu, toplantı ve görev dağılımları yalnızca kurumsal <strong>LMS</strong> veya <strong>kurumsal e-posta</strong> üzerinden yapılır. Özel telefon numaralarına dayalı gayriresmî mesajlaşma gruplarında resmî karar veya son tarih ilan edilmez.</li>
+<li><strong>Çekirdek İletişim Penceresi:</strong> Acil güvenlik/can sağlığı durumu haricinde kurumsal iletişim <strong>hafta içi mesai saatleri</strong> (ör. <code>09:00–17:30</code>) içinde yürütülür; akşam, hafta sonu ve resmî tatillerde gönderilen iletiler <strong>zamanlanmış gönderim</strong> (<em>scheduled send</em>) ile ilk iş gününe planlanır.</li>
+<li><strong>Asimetrik Yanıt Beklentisi Yasağı:</strong> Çekirdek saatler dışında gönderilen e-posta veya mesajlara <strong>aynı akşam veya hafta sonu yanıt verme zorunluluğu yoktur</strong>. Yanıt süresi kural olarak <strong>2 iş günü</strong> olarak tanımlanır.</li>
+<li><strong>Dar "Acil Durum" Tanımı:</strong> Mesai dışı telefon/anlık mesaj yalnızca <strong>laboratuvar/cihaz güvenliği, insan/hayvan denek güvenliği, veri kaybı tehlikesi</strong> veya önceden yazılı planlanmış deney takvimi aksaması gibi somut hâllerle sınırlıdır.</li>
+<li><strong>Olumsuz Değerlendirme Yasağı:</strong> Mesai dışı mesajlara yanıt vermemek ders notu, tez değerlendirmesi, burs yenileme veya performans puanı açısından olumsuz ölçüt olarak kullanılamaz.</li>
+<li><strong>Bildirim Sınırlandırma Hakkı:</strong> Öğrenci ve personel, mesai dışı saatlerde iş/ders grubu bildirimlerini sessize alma hakkına sahiptir; bu durum "ilgisizlik" veya "iletişim kopukluğu" sayılmaz.</li>
+<li><strong>Klinik/Saha İstisnası:</strong> Tıp/sağlık nöbetleri veya vardiyalı laboratuvar deneyleri, yazılı nöbet/vardiya çizelgesi ve dinlenme hakkı güvenceleriyle ayrıca düzenlenir (bkz. <a href="staj-klinik-ve-saha-uygulamalari-mobbing-raporu.html">Rapor #15: Staj, Klinik ve Saha Uygulamaları</a>).</li>
+</ol>
+
+<hr>
+
+<h2 id="3-çevrim-içi-eğitimde-kamera-ekran-kaydı-ve-dijital-gözetim-sınırları">3. Çevrim İçi Eğitimde Kamera, Ekran Kaydı ve Dijital Gözetim Sınırları <a class="heading-anchor" href="#3-çevrim-içi-eğitimde-kamera-ekran-kaydı-ve-dijital-gözetim-sınırları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Uzaktan ve hibrit eğitimde canlı derslere zorunlu kamera açtırma, arka planın veya ev ortamının izlenmesi, otomatik dikkat/yüz takibi eklentileri ve yoğun üçüncü taraf çevrim içi sınav gözetim (<em>proctoring</em>) yazılımları; <strong>özel hayatın gizliliği</strong>, <strong>kişisel verilerin korunması</strong> ve <strong>eğitimde fırsat eşitliği</strong> bakımından ciddi riskler yaratır.</p>
+
+<h3 id="31-6698-sayılı-kvkk-ve-tck-m-132134-çerçevesi">3.1. <code>6698</code> Sayılı KVKK ve <code>TCK m. 132–134</code> Çerçevesi <a class="heading-anchor" href="#31-6698-sayılı-kvkk-ve-tck-m-132134-çerçevesi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Hukuki Dayanak</th><th style="text-align:left">Temel Kural / İlke</th><th style="text-align:left">Çevrim İçi Eğitim ve Gözetimdeki Doğrudan Sınırı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong><code>KVKK m. 4</code></strong> <em>(Genel İlkeler)</em></td><td style="text-align:left">Hukuka ve dürüstlük kurallarına uygunluk; belirli, açık ve meşru amaç; <strong>amaçla bağlantılı, sınırlı ve ölçülü olma</strong> (<em>veri minimizasyonu</em>); gerektiği kadar muhafaza.</td><td style="text-align:left">Bir dersin işlenmesi için öğrencinin ev içi ortamının sürekli kaydedilmesi, kimlik kartının bulut tabanlı üçüncü taraf sunucularda süresiz tutulması veya biyometrik yüz/göz hareketi profillemesi <strong>ölçüsüzlük riski</strong> taşır.</td></tr>
+<tr><td style="text-align:left"><strong><code>KVKK m. 5</code> ve <code>m. 6</code></strong> <em>(İşleme Şartları ve Özel Nitelikli Veri)</em></td><td style="text-align:left">Kişisel veri işleme kanuni bir işleme şartına dayanmalı; biyometrik veriler gibi özel nitelikli veriler için daha sıkı güvenceler aranmalıdır.</td><td style="text-align:left">"Sınava girebilmek için kabul etmek zorundasın" baskısı altında alınan onay, <strong>özgür iradeyle verilmiş açık rıza</strong> niteliğini kaybeder; mümkün olan her durumda açık rıza yerine daha az veri toplayan alternatif ölçme yöntemi sunulmalıdır.</td></tr>
+<tr><td style="text-align:left"><strong><code>KVKK m. 10</code> ve <code>m. 11</code></strong> <em>(Aydınlatma ve İlgili Kişi Hakları)</em></td><td style="text-align:left">Veri sorumlusu; veri işleme amacını, aktarım alıcılarını, toplama yöntemini/hukuki sebebini ve hakları önceden bildirir.</td><td style="text-align:left">Ders veya sınav kaydı alınacaksa kayıt <strong>başlamadan önce</strong> açık aydınlatma yapılmalı; kayıtların kimlerle paylaşılacağı, yurt dışına aktarılıp aktarılmadığı ve <strong>ne zaman silineceği/imha edileceği</strong> yazılı ilan edilmelidir.</td></tr>
+<tr><td style="text-align:left"><strong><code>TCK m. 132–134</code></strong> <em>(Haberleşme ve Özel Hayatın Gizliliği)</em></td><td style="text-align:left">Kişiler arasındaki haberleşmenin ve özel hayatın gizliliğinin hukuka aykırı ihlali ile ses/görüntü kayıtlarının izinsiz alınması/ifşası suç teşkil edebilir.</td><td style="text-align:left">Canlı ders ekran görüntülerinin veya öğrenci kamerasından alınan kesitlerin alay/ifşa amacıyla ders dışı platformlarda paylaşılması (<code>AD-05</code>) cezai ve idari sorumluluk riski doğurur. Aynı şekilde öğrencilerin de kendilerini korumak amacıyla <strong>izinsiz gizli kayıt</strong> almaması gerekir (bkz. <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a>).</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="32-çevrim-içi-sınav-gözetim-proctoring-orantılılık-ilkeleri-ve-riskleri">3.2. Çevrim İçi Sınav Gözetim (<em>Proctoring</em>) Orantılılık İlkeleri ve Riskleri <a class="heading-anchor" href="#32-çevrim-içi-sınav-gözetim-proctoring-orantılılık-ilkeleri-ve-riskleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Sınav güvenliği meşru bir amaç olmakla birlikte, kullanılan dijital gözetim araçlarının <strong>gereklilik, elverişlilik ve orantılılık</strong> süzgecinden geçirilmesi gerekir:</p>
+
+<ul>
+<li><strong>Sosyoteknik ve Erişilebilirlik Eşitsizliği:</strong> Kalabalık veya paylaşımlı ev ortamı, düşük bant genişliği, eski donanım, engellilik durumu (<code>ID-07</code> / <code>5378</code> sayılı Kanun ve <code>27672</code> RG Yönetmeliği) ya da nöroçeşitlilik özellikleri (ör. ekrana uzun süre sabit bakamama, yüksek ses hassasiyeti) otomatik "şüpheli davranış" algoritmaları tarafından <strong>yanlış biçimde kopya emaresi</strong> olarak işaretlenebilmektedir.</li>
+<li><strong>Psikolojik Baskı ve Sınav Performansına Etki:</strong> Sürekli ekran/kamera kaydı ve otomatik "bakış yönü/oda tarama" uyarıları; test kaygısını artırarak öğrencinin adil değerlendirme hakkını zedeleyebilir.</li>
+<li><strong>Otomatik Karar ve Yaptırım Yasağı:</strong> Otomatik gözetim yazılımlarının ürettiği "risk bayrağı" hiçbir koşulda tek başına kopya tespiti veya disiplin cezası dayanağı olamaz; her iddia somut, insan tarafından doğrulanmış inceleme ve öğrenci savunmasını gerektirir.</li>
+<li><strong>Önerilen Kademeli Tasarım:</strong>
+<ol>
+<li><strong>Birincil Tercih (En Az Müdahaleci):</strong> Açık kitap/açık kaynaklı uygulama sınavları, kişiselleştirilmiş problem setleri, aşamalı taslak teslimleri, vaka analizi ve kısa sözlü doğrulama.</li>
+<li><strong>İkincil Tercih (Orta Düzey):</strong> Süre sınırlı LMS sınavı, karıştırılmış soru havuzu ve beyana dayalı akademik dürüstlük taahhüdü.</li>
+<li><strong>Son Çare (Yüksek Gözetim):</strong> Yalnızca zorunlu ve yüksek riskli yeterlilik sınavlarında, önceden <strong>yazılı KVKK aydınlatması</strong>, <strong>yurt içi/güvenli saklama</strong>, <strong>sınırlı imha süresi</strong>, <strong>alternatif yüz yüze sınav seçeneği</strong> ve <strong>makul düzenleme (engellilik/teknik sorun)</strong> güvenceleri sağlanarak uygulanabilir.</li>
+</ol></li>
+</ul>
+
+<hr>
+
+<h2 id="4-yapay-zekâ-tespit-araçları-ai-detectors-ve-haksız-intihaldisiplin-suçlamaları">4. Yapay Zekâ Tespit Araçları (<em>AI Detectors</em>) ve Haksız İntihal/Disiplin Suçlamaları <a class="heading-anchor" href="#4-yapay-zekâ-tespit-araçları-ai-detectors-ve-haksız-intihaldisiplin-suçlamaları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Üretken yapay zekâ araçlarının yaygınlaşmasıyla birlikte, bazı öğretim elemanları ve kurumlar ödev, tez bölümü veya makale taslaklarını ticari <strong>"yapay zekâ tespit araçlarından"</strong> geçirmekte ve çıkan yüzdelik skorları doğrudan kopya, intihal veya disiplin suçu kanıtı gibi kullanmaktadır. Bu uygulama, bilimsel geçerlik ve hukuki ispat standardı açısından <strong>ağır hata ve haksızlık riski</strong> taşır.</p>
+
+<h3 id="41-olasılıksal-skorların-tek-başına-kesin-delil-sayılamaması">4.1. Olasılıksal Skorların Tek Başına Kesin Delil Sayılamaması <a class="heading-anchor" href="#41-olasılıksal-skorların-tek-başına-kesin-delil-sayılamaması" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>İstatistiksel Tahmin vs. Doğrulanmış İntihal:</strong> Klasik benzerlik tarama yazılımları belirli bir metin parçasının mevcut bir kaynakla örtüşmesini gösterir (bunun dahi insan değerlendirmesi gerekir; kaynakça, doğrudan alıntı veya kalıp metodoloji ifadeleri elenmelidir). Buna karşılık <em>AI detector</em> araçları <strong>metnin kökenini bulmaz</strong>; kelime dizilimlerinin öngörülebilirlik (<em>perplexity</em>) ve cümle yapısı değişkenliği (<em>burstiness</em>) gibi istatistiksel özelliklerine bakarak <strong>olasılıksal bir tahmin</strong> üretir.</li>
+<li><strong>Yanlış Pozitif (<em>False Positive</em>) Riski:</strong> Düzenli, resmi, akademik kalıplara uygun veya özenle düzeltilmiş insan metinleri bu araçlar tarafından hatalı biçimde "yapay zekâ üretimi" olarak etiketlenebilmektedir. Özellikle:
+<ul>
+<li><strong>Ana dili İngilizce (veya eğitim dili) olmayan öğrenciler ve araştırmacılar</strong>, daha sınırlı kelime çeşitliliği ve standart akademik bağlaç kalıpları kullandıkları için orantısız biçimde yanlış pozitif riskiyle karşılaşırlar.</li>
+<li><strong>Teknik, hukuki ve metodolojik metinler</strong> (yöntem bölümleri, mevzuat atıfları, standart tanımlamalar, formül açıklamaları) doğası gereği düşük değişkenlik gösterdiğinden hatalı işaretlemeye açıktır.</li>
+<li><strong>Dilbilgisi ve yazım denetimi desteği alan</strong> ya da erişilebilirlik/makul düzenleme kapsamında yardımcı araç kullanan engelli öğrenciler haksız suçlama riski altındadır.</li>
+</ul></li>
+<li><strong>Kapalı Kutu (<em>Black-Box</em>) ve Tekrarlanabilirlik Sorunu:</strong> Ticari tespit araçlarının modelleri ve eğitim verileri şeffaf değildir; aynı metin farklı araçlarda veya aynı aracın farklı sürümlerinde tamamen çelişkili skorlar üretebilir. Denetlenemeyen bir algoritma çıktısına dayanarak öğrenci hakkında yaptırım uygulanması <strong>adil yargılanma ve gerekçeli karar ilkeleriyle bağdaşmaz</strong>.</li>
+</ol>
+
+<h3 id="42-hukuki-çerçeve-2547-m-54-ve-ispat-güvenceleri">4.2. Hukuki Çerçeve: <code>2547 m. 54</code> ve İspat Güvenceleri <a class="heading-anchor" href="#42-hukuki-çerçeve-2547-m-54-ve-ispat-güvenceleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><code>2547</code> sayılı Yükseköğretim Kanunu <strong><code>m. 54</code></strong> (öğrenci disiplin işleri) ve genel idare hukuku ilkeleri çerçevesinde, haksız bir intihal veya yapay zekâ kullanım suçlamasına karşı şu güvenceler geçerlidir:</p>
+
+<ul>
+<li><strong>Soruşturma ve Somut Delil Zorunluluğu:</strong> Disiplin cezası (kınama, uzaklaştırma veya yükseköğretim kurumundan çıkarma) ancak somut, denetlenebilir ve hukuka uygun delillerle sabit fiil için verilebilir; varsayım, sezgi veya tek başına olasılıksal yazılım skoru disiplin yaptırımına esas teşkil edemez.</li>
+<li><strong>Savunma Hakkı:</strong> <code>2547 m. 54</code> uyarınca öğrenciye isnat edilen fiil ve dayanağı açıkça bildirilmeden, <strong>sözlü veya yazılı savunma hakkı</strong> tanınmadan ceza verilemez. Savunma hazırlayabilmek için ilgili tespit raporunun tamamının (yalnızca tek bir yüzde sayısının değil) paylaşılması gerekir.</li>
+<li><strong>Gerekçeli Karar ve İtiraz/Yargı Yolu:</strong> Verilen not sıfırlama veya disiplin kararı somut gerekçeye dayanmalıdır. Öğrenci; kurum içi itiraz, idari başvuru (<code>4982</code> sayılı Kanun kapsamında dayanak belge/rubrik talebi), devlet üniversitelerinde <strong>KDK (<code>6328</code>)</strong>, ayrımcılık temeli varsa <strong>TİHEK (<code>6701</code>)</strong> ve <strong>İdare Mahkemesi</strong> nezdinde iptal davası yollarına başvurabilir (süreler hak düşürücü olduğundan tebliğ tarihi kaydedilmeli ve hukuki destek alınmalıdır).</li>
+<li><strong>Bilimsel Yayın / Lisansüstü Tez Boyutu:</strong> Akademik personel ve lisansüstü yayınlarda ise bilimsel araştırma ve yayın etiği iddiaları için <strong><code>2547 m. 53/A</code></strong> kapsamında <strong>Bilimsel Araştırma ve Yayın Etiği Kurulu</strong> ön incelemesi zorunludur (bkz. <a href="akademik-etik-yazarlik-ve-proje-siddeti-raporu.html">Rapor #13: Akademik Etik, Yazarlık ve Proje Şiddeti</a>).</li>
+</ul>
+
+<h3 id="43-süreç-kanıtı-process-evidence-matrisi">4.3. Süreç Kanıtı (<em>Process Evidence</em>) Matrisi <a class="heading-anchor" href="#43-süreç-kanıtı-process-evidence-matrisi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Bir metnin özgün ve öğrenci/araştırmacı tarafından üretildiğini göstermenin en güvenilir yolu, <strong>son ürün skoruna değil üretim sürecine</strong> ait zaman damgalı kanıtların sunulmasıdır:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kanıt Türü</th><th style="text-align:left">Ne Gösterir?</th><th style="text-align:left">Pratik Saklama Önerisi</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Taslak Sürüm Geçmişi</strong></td><td style="text-align:left">Metnin tek seferde yapıştırılmayıp kademeli olarak yazıldığını, silindiğini ve geliştirildiğini.</td><td style="text-align:left">Google Docs / Word / LibreOffice "Sürüm Geçmişi" açık çalışın; ara taslakları tarihli adlarla (<code>taslak_v1</code>, <code>v2</code>, <code>final</code>) saklayın.</td></tr>
+<tr><td style="text-align:left"><strong>Git / Overleaf / LaTeX Geçmişi</strong></td><td style="text-align:left">Teknik ödev, kod ve tezlerde <em>commit</em> zaman damgalarını ve satır bazlı değişiklikleri.</td><td style="text-align:left">Düzenli ve anlamlı ara kayıtlar (<em>commit</em>) alın; yalnızca teslim gününde tek yükleme yapmayın.</td></tr>
+<tr><td style="text-align:left"><strong>Kaynak Okuma Notları ve Atıf Havuzu</strong></td><td style="text-align:left">Kullanılan kaynakların gerçekten okunduğunu ve alıntıların nasıl sentezlendiğini.</td><td style="text-align:left">Zotero/Mendeley kayıtları, altı çizili PDF notları ve el yazısı/dijital özetleri koruyun.</td></tr>
+<tr><td style="text-align:left"><strong>Araştırma/Analiz Çıktıları ve Ham Veri</strong></td><td style="text-align:left">Bulguların gerçek veri/kod çalıştırmasına dayandığını.</td><td style="text-align:left">Ham veri, analiz betikleri, deney günlüğü ve çizelge çıktılarının yedeğini tutun.</td></tr>
+<tr><td style="text-align:left"><strong>Sözlü Kavram Doğrulaması</strong></td><td style="text-align:left">Öğrencinin kendi argümanlarını, yöntem tercihlerini ve kaynak seçimini canlı olarak açıklayabildiğini.</td><td style="text-align:left">Savunma veya görüşmede temel karar gerekçelerinizi (neden bu yöntem, hangi kaynak neden dışlandı) özetlemeye hazır olun.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="44-haksız-yapay-zekâ-intihal-suçlamasına-karşı-adım-adım-itiraz-protokolü">4.4. Haksız Yapay Zekâ / İntihal Suçlamasına Karşı Adım Adım İtiraz Protokolü <a class="heading-anchor" href="#44-haksız-yapay-zekâ-intihal-suçlamasına-karşı-adım-adım-itiraz-protokolü" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<pre class="code-block"><code>[1. Sakin Kal &amp; Tebliğ Tarihini Kaydet]
+    → İthamın yazılı bildirilmesini, kullanılan aracın adını, sürümünü ve
+      ham raporun tamamını kurumsal e-postayla / EBYS üzerinden talep et.
+            │
+            ▼
+[2. Süreç Kanıtı Paketini Derle]
+    → Taslak sürüm geçmişi, Google Docs/Word/Git zaman damgaları,
+      okuma notları, ham veri/kod ve önceki ödev örneklerini tarih sırasıyla topla.
+            │
+            ▼
+[3. Yazılı Teknik İtiraz ve Sözlü Doğrulama Talebi]
+    → &quot;Olasılıksal skorun kesin delil olamayacağını&quot; nesnel ve sakin bir dille
+      açıkla; süreç kanıtlarını ekle ve açık uçlu sözlü kavram doğrulama
+      görüşmesi talep et (ders izlencesinde yapay zekâ kullanım politikası
+      ilan edilmemişse bunu da not et).
+            │
+            ▼
+[4. Resmî İnceleme ve Üst Başvuru Kanalları]
+    → Haksız not kırımı / sıfırlama sürerse: Dekanlık/Enstitüye evrak kayıtlı
+      maddi hata ve yeniden değerlendirme dilekçesi ver (bkz. Dilekçe İskeletleri).
+    → Disiplin süreci başlatıldıysa: 2547 m. 54 kapsamında yazılı/sözlü savunma
+      hakkını kullan; gerekçeli karar ve tebliğ sonrası itiraz/idari yargı sürelerini
+      bir hukukçu ile kontrol et.</code></pre>
+
+<blockquote>
+<p>[!TIP] <strong>Akademisyenler İçin Sınır Çizgisi:</strong> Şüphe hâlinde öğrenciyi doğrudan sınıf önünde suçlamak (<code>OA-04</code>) veya otomatik skora dayanarak not sıfırlamak (<code>OA-01</code>) yerine; öğrenciyle <strong>birebir, önyargısız ve yapılandırılmış kısa bir sözlü kavram doğrulama görüşmesi</strong> yapmak ve yazılı ders izlencesinde hangi yapay zekâ kullanımına (ör. yazım denetimi, beyin fırtınası, kod hata ayıklama) izin verildiğini <strong>dönem başında açıkça duyurmak</strong> en yüksek koruyucu etkiyi sağlar.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="5-önleyici-üniversite-politikası-ve-değerlendirme-tasarımı">5. Önleyici Üniversite Politikası ve Değerlendirme Tasarımı <a class="heading-anchor" href="#5-önleyici-üniversite-politikası-ve-değerlendirme-tasarımı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Dijital gözetim ve yapay zekâ kaynaklı mobbing riskini azaltmak, bireysel uyuşmazlıkları çözmekten ziyade <strong>değerlendirme ve iletişim mimarisini yeniden tasarlamayı</strong> gerektirir. Aşağıdaki akış şeması, bir üniversitenin dönem başından itiraz aşamasına kadar kurması gereken önleyici güvence döngüsünü özetler:</p>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart TD
+    A[&quot;Dönem Başı: Yazılı Dijital Politika ve Şeffaf İzlence&quot;] --&gt; B[&quot;İletişim Saatleri Standardı (Çekirdek Saat + Tek Resmî Kanal)&quot;]
+    A --&gt; C[&quot;Açık Yapay Zekâ Kullanım Kılavuzu ve Rubrik İlânı&quot;]
+    A --&gt; D[&quot;Ölçülü Ölçme Tasarımı (Proje, Taslak, Açık Kitap, Sözlü Doğrulama)&quot;]
+    B --&gt; E[&quot;Mesai Dışı Baskı Koruması (Bağlantıyı Kesme Hakkı)&quot;]
+    D --&gt; F[&quot;KVKK m. 4 / m. 10 Uyumlu Aydınlatma ve Alternatif Sınav Hakkı&quot;]
+    C --&gt; G{&quot;Şüpheli Çıktı veya İtiraz Var mı?&quot;}
+    G -- &quot;Hayır&quot; --&gt; H[&quot;Rubriğe Dayalı Gerekçeli Değerlendirme&quot;]
+    G -- &quot;Evet&quot; --&gt; I[&quot;AI Detector Skoru Tek Başına Delil Sayılmaz&quot;]
+    I --&gt; J[&quot;Süreç Kanıtı İncelemesi ve Birebir Sözlü Doğrulama&quot;]
+    J --&gt; K{&quot;Uyuşmazlık Çözüldü mü?&quot;}
+    K -- &quot;Evet&quot; --&gt; H
+    K -- &quot;Hayır&quot; --&gt; L[&quot;2547 m. 54 Savunma Hakkı / Ombudsmanlık / İtiraz ve Yargı Yolu&quot;]</code></pre></figure>
+
+<h3 id="51-depo-içi-önleyici-uygulama-bağlantıları">5.1. Depo İçi Önleyici Uygulama Bağlantıları <a class="heading-anchor" href="#51-depo-içi-önleyici-uygulama-bağlantıları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Politika Katmanı</th><th style="text-align:left">Kullanılacak Hazır Depo Aracı</th><th style="text-align:left">Hedeflenen Risk</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>İletişim ve Sınır Yönetimi</strong></td><td style="text-align:left"><a href="../araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.html">İletişim ve Sınır Koyma Şablonları</a> · <a href="../araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.html">Danışman–Öğrenci Mutabakat Metni</a></td><td style="text-align:left"><code>OA-03</code>, <code>ID-01</code></td></tr>
+<tr><td style="text-align:left"><strong>Şeffaf Değerlendirme ve Süreç Kanıtı</strong></td><td style="text-align:left"><a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a> · <a href="../araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.html">Proje Yazarlık ve Katkı Protokolü</a></td><td style="text-align:left"><code>OA-01</code>, <code>OA-06</code></td></tr>
+<tr><td style="text-align:left"><strong>Dijital Grup ve İfşa Önleme</strong></td><td style="text-align:left"><a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları</a> · <a href="akran-ve-dijital-zorbalik-raporu.html">Akran ve Dijital Zorbalık Raporu</a></td><td style="text-align:left"><code>AD-04</code>, <code>AD-05</code></td></tr>
+<tr><td style="text-align:left"><strong>Hukuka Uygun Belgeleme ve KVKK</strong></td><td style="text-align:left"><a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a> · <a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a></td><td style="text-align:left"><code>OA-04</code>, <code>ID-04</code></td></tr>
+<tr><td style="text-align:left"><strong>Bağımsız İnceleme ve Başvuru</strong></td><td style="text-align:left"><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Modeli</a> · <a href="../araclar-ve-sablonlar/dilekce-iskeletleri.html">Dilekçe İskeletleri</a> · <a href="kdk-ve-tihek-emsal-kararlari.html">KDK ve TİHEK Emsal Kararları</a></td><td style="text-align:left"><code>OA-01</code>, <code>OA-04</code>, <code>ID-04</code></td></tr>
+</tbody>
+</table></div>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="uluslararasi-modeller-ve-kiyaslama.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Yükseköğretimde Mobbing Önleme ve Bağımsız Ombudsmanlık: Uluslararası Modeller ve Türkiye (2547 / YÖK) Uyarlama Raporu</span></a><a class="pager-next" href="yargi-kararlari-ve-ictihat-analizi.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Türkiye&#x27;de Yükseköğretim ve İşyerinde Mobbing: Doğrulanmış Yargı Kararları ve İçtihat Analizi</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-yönetici-özeti-ve-taksonomi-eşleştirmesi">1. Yönetici Özeti ve Taksonomi Eşleştirmesi</a></li>
+<li class="toc-h3"><a href="#11-depo-vaka-taksonomisi-eşleştirmesi">1.1. Depo Vaka Taksonomisi Eşleştirmesi</a></li>
+<li class="toc-h2"><a href="#2-mesai-dışı-mesaj-baskısı-ve-bağlantıyı-kesme-hakkı-right-to-disconnect">2. Mesai Dışı Mesaj Baskısı ve Bağlantıyı Kesme Hakkı (Right to Disconnect)</a></li>
+<li class="toc-h3"><a href="#21-karşılaştırmalı-uluslararası-çerçeve">2.1. Karşılaştırmalı Uluslararası Çerçeve</a></li>
+<li class="toc-h3"><a href="#22-türkiye-mevzuatı-bağlamında-değerlendirme">2.2. Türkiye Mevzuatı Bağlamında Değerlendirme</a></li>
+<li class="toc-h3"><a href="#23-uygulanabilir-bölüm-ve-laboratuvar-iletişim-saatleri-standardı">2.3. Uygulanabilir Bölüm ve Laboratuvar İletişim Saatleri Standardı</a></li>
+<li class="toc-h2"><a href="#3-çevrim-içi-eğitimde-kamera-ekran-kaydı-ve-dijital-gözetim-sınırları">3. Çevrim İçi Eğitimde Kamera, Ekran Kaydı ve Dijital Gözetim Sınırları</a></li>
+<li class="toc-h3"><a href="#31-6698-sayılı-kvkk-ve-tck-m-132134-çerçevesi">3.1. 6698 Sayılı KVKK ve TCK m. 132–134 Çerçevesi</a></li>
+<li class="toc-h3"><a href="#32-çevrim-içi-sınav-gözetim-proctoring-orantılılık-ilkeleri-ve-riskleri">3.2. Çevrim İçi Sınav Gözetim (Proctoring) Orantılılık İlkeleri ve Riskleri</a></li>
+<li class="toc-h2"><a href="#4-yapay-zekâ-tespit-araçları-ai-detectors-ve-haksız-intihaldisiplin-suçlamaları">4. Yapay Zekâ Tespit Araçları (AI Detectors) ve Haksız İntihal/Disiplin Suçlamaları</a></li>
+<li class="toc-h3"><a href="#41-olasılıksal-skorların-tek-başına-kesin-delil-sayılamaması">4.1. Olasılıksal Skorların Tek Başına Kesin Delil Sayılamaması</a></li>
+<li class="toc-h3"><a href="#42-hukuki-çerçeve-2547-m-54-ve-ispat-güvenceleri">4.2. Hukuki Çerçeve: 2547 m. 54 ve İspat Güvenceleri</a></li>
+<li class="toc-h3"><a href="#43-süreç-kanıtı-process-evidence-matrisi">4.3. Süreç Kanıtı (Process Evidence) Matrisi</a></li>
+<li class="toc-h3"><a href="#44-haksız-yapay-zekâ-intihal-suçlamasına-karşı-adım-adım-itiraz-protokolü">4.4. Haksız Yapay Zekâ / İntihal Suçlamasına Karşı Adım Adım İtiraz Protokolü</a></li>
+<li class="toc-h2"><a href="#5-önleyici-üniversite-politikası-ve-değerlendirme-tasarımı">5. Önleyici Üniversite Politikası ve Değerlendirme Tasarımı</a></li>
+<li class="toc-h3"><a href="#51-depo-içi-önleyici-uygulama-bağlantıları">5.1. Depo İçi Önleyici Uygulama Bağlantıları</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+  <script>(function(){var b=document.getElementById("theme-toggle");if(!b)return;function sync(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";b.setAttribute("aria-pressed",t==="dark"?"true":"false");b.setAttribute("aria-label",t==="dark"?"Açık temaya geç":"Koyu temaya geç");b.textContent=t==="dark"?"☀ Açık":"☾ Koyu";}sync();b.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";var next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("akademik-ayna-theme",next);}catch(_e){}sync();});})();</script>
+</body>
+</html>

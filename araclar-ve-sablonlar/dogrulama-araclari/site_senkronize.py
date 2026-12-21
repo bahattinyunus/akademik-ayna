@@ -342,7 +342,7 @@ def build_payload() -> dict[str, Any]:
             ],
             "lisans_icerik": "CC BY-SA 4.0",
             "lisans_kod": "MIT",
-            "surum": "v4.0",
+            "surum": "v4.1",
         },
         "oruntuler": oruntuler,
         "ozet_kpi": {
@@ -486,7 +486,7 @@ def build_templates_payload() -> dict[str, Any]:
                 ORNEK_IKLIM_CSV.relative_to(ROOT).as_posix(),
                 ORNEK_SEFFAFLIK_JSON.relative_to(ROOT).as_posix(),
             ],
-            "surum": "v4.0",
+            "surum": "v4.1",
         },
         "ornek_iklim_csv": ornek_iklim_csv,
         "ornek_seffaflik_json": ornek_seffaflik_json,

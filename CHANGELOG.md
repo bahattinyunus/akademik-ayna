@@ -2,7 +2,24 @@
 
 Bu dosya, `akademik-ayna` deposundaki sürümlerin [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzeninde özet tarihçesini sunar. Proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) yaklaşımını takip eder.
 
-> **Not:** `0.1.0`–`0.3.0` fazları depo kurulumunda tek başlangıç commit'i altında birlikte oluşturulmuş; `0.4.0`, `1.0.0`, `1.1.0`, `2.0.0`, `3.0.0` ve `4.0.0` sürümleri sonraki genişleme commit'lerinde yayınlanmıştır.
+> **Not:** `0.1.0`–`0.3.0` fazları depo kurulumunda tek başlangıç commit'i altında birlikte oluşturulmuş; `0.4.0`, `1.0.0`, `1.1.0`, `2.0.0`, `3.0.0`, `4.0.0` ve `4.1.0` sürümleri sonraki genişleme commit'lerinde yayınlanmıştır.
+
+## [4.1.0] - 2026-12-21
+
+### Eklendi
+- **+15 yeni derinlemesine doküman (`docs/s/` 93 → 108 sayfa):**
+  - **2 yeni araştırma raporu (#14–#15):** [`uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.md`](./arastirmalar/uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.md) (*Bağlantıyı Kesme Hakkı*, KVKK/TCK gözetim sınırları, yapay zekâ tespit aracı itiraz protokolü) ve [`staj-klinik-ve-saha-uygulamalari-mobbing-raporu.md`](./arastirmalar/staj-klinik-ve-saha-uygulamalari-mobbing-raporu.md) (tıp/klinik, öğretmenlik ve mühendislik stajlarında yetki boşluğu, `3308`/`5510`/`6331`).
+  - **4 yeni örnek vaka çalışması (`vaka-09`–`vaka-12`):** Tıp asistanı nöbet/kıdem baskısı, bursiyer angaryası ve erişim kesintisi, uluslararası öğrenci dil/idari dışlama ve akran grup projesi sömürüsü + itiraf sayfası.
+  - **2 yeni rol rehberi (#6–#7):** [`uluslararasi-ogrenci-ve-akademisyen-rehberi.md`](./rol-rehberleri/uluslararasi-ogrenci-ve-akademisyen-rehberi.md) (EN Quick Reference dahil) ve [`idari-ve-destek-personeli-ozel-rehberi.md`](./rol-rehberleri/idari-ve-destek-personeli-ozel-rehberi.md) (`4/A`, `4/B`, `4/D`, vakıf idari).
+  - **3 yeni A4 hızlı başvuru kartı (`kart-10`–`kart-12`):** Uluslararası öğrenci/akademisyen (TR+EN), tıp/sağlık asistanı ve dijital zorbalık/ifşa acil eylem.
+  - **2 yeni eğitim/atölye modülü (#4–#5):** [`yonetici-ve-kurul-uyesi-tarafsiz-inceleme-modulu.md`](./egitim-ve-atolye/yonetici-ve-kurul-uyesi-tarafsiz-inceleme-modulu.md) (90 dk) ve [`dijital-kampus-guvenligi-ve-kvkk-atolyesi.md`](./egitim-ve-atolye/dijital-kampus-guvenligi-ve-kvkk-atolyesi.md) (75 dk).
+  - **2 yeni çözüm tasarımı (#6–#7):** [`misilleme-karsiti-izleme-ve-koruma-protokolu.md`](./cozum-tasarimlari/misilleme-karsiti-izleme-ve-koruma-protokolu.md) (30/60/180 gün izleme + koruyucu dondurma kalkanı) ve [`staj-ve-laboratuvar-guvenli-calisma-protokolu.md`](./cozum-tasarimlari/staj-ve-laboratuvar-guvenli-calisma-protokolu.md).
+
+### Değiştirildi
+- [`sozluk-ve-sss.md`](./sozluk-ve-sss.md) **41 → 55 kavram** ve **25 → 35 SSS** olacak şekilde genişletildi (25. sorudaki MIT lisans kapsamı eşitlendi).
+- [`hizli-basvuru-kartlari/kaynak-haritasi.md`](./hizli-basvuru-kartlari/kaynak-haritasi.md) **46 → 60** soruya çıkarıldı ve Rol × Statü × Araç matrisine Kart 10–12 eklendi.
+- [`arastirmalar/README.md`](./arastirmalar/README.md) içinde 7. raporun `AD-01`–`AD-05` açıklaması `AD-01`–`AD-07` olarak düzeltildi.
+- Portal, indeksler, `README.md`, `README.en.md`, `CITATION.cff` ve `site_senkronize.py` (`v4.1`) senkronize edildi.
 
 ## [4.0.0] - 2026-12-21
 

@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kampüs dışındaki uygulamalı eğitim alanları (hastane klinikleri, uygulama okulları, işletmeler, şantiyeler, atölyeler ve saha istasyonları), yükseköğretimde psikolojik tacizin en düşük…">
+  <meta name="color-scheme" content="light dark">
+  <title>Staj, Klinik Rotasyon ve Saha Uygulamalarında Mobbing ve Yetki Boşluğu Raporu — akademik-ayna</title>
+  <script>(function(){try{var s=localStorage.getItem("akademik-ayna-theme");var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=(s==="dark"||s==="light")?s:(d?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(_e){}})();</script>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+[data-theme="dark"] {
+  --ivory: #0B1220;
+  --surface: #111A2E;
+  --surface-alt: #182338;
+  --border: #2C3B57;
+  --border-soft: #22304A;
+  --teal-soft: #134E4A;
+  --teal-tint: #0E2F31;
+  --teal-dark: #2DD4BF;
+  --amber-soft: #452907;
+  --amber-tint: #291B07;
+  --text: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --code-bg: #070C17;
+  --code-fg: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose details.md-details {
+  margin: 1.1em 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.prose details.md-details > summary {
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-alt);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prose details.md-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose details.md-details > summary::before {
+  content: "▸";
+  color: var(--teal-dark);
+  font-size: 0.9em;
+  transition: transform 0.15s ease;
+}
+
+.prose details.md-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.prose details.md-details[open] > summary {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose details.md-details > summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+
+.prose .md-details-body {
+  padding: 14px 16px;
+}
+
+.prose .md-details-body > :first-child { margin-top: 0; }
+.prose .md-details-body > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+.theme-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer, .theme-btn {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../dilekce-araci.html">Dilekçe Stüdyosu</a><a href="../../iklim-analiz.html">İklim Lab</a><a href="../../sure-hesaplayici.html">Süre Hesaplayıcı</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Koyu temaya geç">☾ Koyu</button></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araştırmalar ve Analizler</span><span aria-hidden="true">/</span><span>Staj, Klinik Rotasyon ve Saha Uygulamalarında Mobbing ve Yetki Boşluğu Raporu</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araştırmalar ve Analizler</span>
+            <span class="source-pill">arastirmalar/staj-klinik-ve-saha-uygulamalari-mobbing-raporu.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-yönetici-özeti-ve-taksonomi-eşleştirmesi">1. Yönetici Özeti ve Taksonomi Eşleştirmesi</a></li>
+<li class="toc-h3"><a href="#11-depo-vaka-taksonomisi-eşleştirmesi">1.1. Depo Vaka Taksonomisi Eşleştirmesi</a></li>
+<li class="toc-h2"><a href="#2-uygulamalı-eğitim-ekosistemleri-ve-yetki-boşluğu-haritası">2. Uygulamalı Eğitim Ekosistemleri ve Yetki Boşluğu Haritası</a></li>
+<li class="toc-h2"><a href="#3-ulusal-mevzuat-çerçevesi">3. Ulusal Mevzuat Çerçevesi</a></li>
+<li class="toc-h2"><a href="#4-tipik-risk-örüntüleri">4. Tipik Risk Örüntüleri</a></li>
+<li class="toc-h3"><a href="#41-imza-staj-defteri-onayı-üzerinden-bağımlılık-oa-05">4.1. &quot;İmza / Staj Defteri Onayı&quot; Üzerinden Bağımlılık (OA-05)</a></li>
+<li class="toc-h3"><a href="#42-kıdem-ve-aşırı-nöbet-baskısı-oa-03-oa-04">4.2. Kıdem ve Aşırı Nöbet Baskısı (OA-03, OA-04)</a></li>
+<li class="toc-h3"><a href="#43-kapsam-dışı-kişisel-angarya-oa-03">4.3. Kapsam Dışı Kişisel Angarya (OA-03)</a></li>
+<li class="toc-h3"><a href="#44-cinsiyet-dil-ve-engellilik-temelli-dışlama-id-07-6701">4.4. Cinsiyet, Dil ve Engellilik Temelli Dışlama (ID-07, 6701)</a></li>
+<li class="toc-h3"><a href="#45-taciz-bildirimi-sonrası-staj-iptali-dönem-uzaması-misillemesi-id-01-oa-05">4.5. Taciz Bildirimi Sonrası &quot;Staj İptali / Dönem Uzaması&quot; Misillemesi (ID-01, OA-05)</a></li>
+<li class="toc-h2"><a href="#5-ikili-başvuru-kanalı-ve-misillemesiz-stajrotasyon-değişikliği-mimarisi">5. İkili Başvuru Kanalı ve Misillemesiz Staj/Rotasyon Değişikliği Mimarisi</a></li>
+<li class="toc-h3"><a href="#51-üniversiteev-sahibi-kurum-protokolünde-yer-alması-gereken-zorunlu-maddeler">5.1. Üniversite–Ev Sahibi Kurum Protokolünde Yer Alması Gereken Zorunlu Maddeler</a></li>
+<li class="toc-h2"><a href="#6-aktör-bazlı-eylem-kontrol-listesi">6. Aktör Bazlı Eylem Kontrol Listesi</a></li>
+</ul></details>
+          <h1 id="staj-klinik-rotasyon-ve-saha-uygulamalarında-mobbing-ve-yetki-boşluğu-raporu">Staj, Klinik Rotasyon ve Saha Uygulamalarında Mobbing ve Yetki Boşluğu Raporu <a class="heading-anchor" href="#staj-klinik-rotasyon-ve-saha-uygulamalarında-mobbing-ve-yetki-boşluğu-raporu" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p>[!NOTE] <strong>Kapsam, Yöntem ve Hukuki Uyarı:</strong> Bu rapor; tıp ve sağlık klinik rotasyonları, tıpta uzmanlık eğitimi, öğretmenlik uygulaması ve mühendislik/mimarlık işletme ve şantiye stajlarında ortaya çıkan <strong>çift otorite (yetki boşluğu)</strong>, imza bağımlılığı, kıdem baskısı ve misilleme risklerini doğrulanmış birincil mevzuat ışığında inceleyen yapısal bir analizdir. Doğrulanmamış hiçbir istatistik, yüzde, karar numarası veya kişisel veri (PII) içermez. Hukuki açıklamalar genel bilgilendirme amaçlıdır ve avukat değerlendirmesinin yerini tutmaz.</p>
+</blockquote>
+
+<p><strong>İlişkili Depo Belgeleri:</strong></p>
+
+<ul>
+<li>Vaka taksonomisi: <a href="../vaka-taksonomisi/ogrenci-akademisyen.html">Öğrenci–Akademisyen (<code>OA</code>)</a> · <a href="../vaka-taksonomisi/idari-surecler.html">İdari Süreçler (<code>ID</code>)</a></li>
+<li>Doğrudan uygulama ve vaka bağlantıları: <a href="../cozum-tasarimlari/staj-ve-laboratuvar-guvenli-calisma-protokolu.html">Staj ve Laboratuvar Güvenli Çalışma Protokolü</a> · <a href="../ornek-vaka-calismalari/vaka-09-tip-asistani-nobet-ve-kidem-baskisi.html">Vaka 09: Tıp Asistanı Nöbet ve Kıdem Baskısı</a></li>
+<li>İlgili raporlar: <a href="disiplin-bazli-risk-analizleri.html">Disiplin Bazlı Risk Analizleri</a> · <a href="kdk-ve-tihek-emsal-kararlari.html">KDK ve TİHEK Emsal Kararları</a> · <a href="politika-ve-mevzuat-reform-onerileri.html">Politika ve Mevzuat Reform Önerileri</a></li>
+<li>Hukuk ve destek araçları: <a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Mevzuat Özeti</a> · <a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a> · <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a> · <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Modeli</a></li>
+</ul>
+
+<hr>
+
+<h2 id="1-yönetici-özeti-ve-taksonomi-eşleştirmesi">1. Yönetici Özeti ve Taksonomi Eşleştirmesi <a class="heading-anchor" href="#1-yönetici-özeti-ve-taksonomi-eşleştirmesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Kampüs dışındaki uygulamalı eğitim alanları (hastane klinikleri, uygulama okulları, işletmeler, şantiyeler, atölyeler ve saha istasyonları), yükseköğretimde psikolojik tacizin <strong>en düşük görünürlüğe</strong> ve <strong>en yüksek çıkış maliyetine</strong> sahip olduğu bölgelerdir. Bunun temel nedeni, stajyerin veya uzmanlık öğrencisinin aynı anda iki farklı kurumun (üniversite ile ev sahibi kurum) yetki alanına girmesi ve bu iki yapı arasındaki <strong>sorumluluk boşluğunun</strong> mağduru korumasız bırakmasıdır.</p>
+
+<p>Staj defteri onayı, dönem geçme şartı, rotasyon karnesi veya kıdemli referansı tek bir kişinin imzasına bağlandığında; kapsam dışı angarya, aşağılayıcı hitap, aşırı nöbet veya taciz karşısında şikâyet etmek, öğrenci açısından doğrudan <strong>"staj yanması / dönem uzaması"</strong> riski doğurur.</p>
+
+<h3 id="11-depo-vaka-taksonomisi-eşleştirmesi">1.1. Depo Vaka Taksonomisi Eşleştirmesi <a class="heading-anchor" href="#11-depo-vaka-taksonomisi-eşleştirmesi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Taksonomi Kodu</th><th style="text-align:left">Eksen / Resmî Başlık</th><th style="text-align:left">Staj, Klinik ve Saha Uygulamalarındaki Görünümü</th><th style="text-align:left">Başlıca Önleyici / Çözüm Aracı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-03</code></a></td><td style="text-align:left"><strong>Kapsam Dışı Angarya</strong></td><td style="text-align:left">Staj/uygulama hedefleriyle ilgisiz özel işlerin, evrak/taşıma veya kişisel ayak işlerinin ve mevzuat üstü nöbet/mesai saatlerinin dayatılması.</td><td style="text-align:left">Yazılı staj/görev kapsamı, <a href="../cozum-tasarimlari/staj-ve-laboratuvar-guvenli-calisma-protokolu.html">Staj ve Laboratuvar Güvenli Çalışma Protokolü</a>.</td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-04</code></a></td><td style="text-align:left"><strong>Kamusal Aşağılama ve Hedef Alma</strong></td><td style="text-align:left">Klinik vizitlerde, ameliyathanede, öğretmenler odasında veya şantiyede hasta, öğrenci ya da ekip önünde küçük düşürülme ve alaycı/sert üslup.</td><td style="text-align:left">Ev sahibi kurum–üniversite davranış protokolü, güvenli bildirim hattı.</td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-05</code></a></td><td style="text-align:left"><strong>Burs, Laboratuvar ve Referans Baskısı</strong></td><td style="text-align:left">Staj defteri/karne imzasının, vaka/ameliyat erişiminin, devam onayının veya mezuniyet referansının kişisel uyum ve sessizliğe bağlanması.</td><td style="text-align:left">İkili değerlendirme rubriği, imza tekeli kırılması, misillemesiz rotasyon değişikliği.</td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/idari-surecler.html"><code>ID-01</code></a></td><td style="text-align:left"><strong>Geçici ve Sözleşmeli Statü Kırılganlığı</strong></td><td style="text-align:left">Stajyerin (<code>5510 m. 5/b</code> kısa vadeli sigortalı) işçi veya memur güvencesinden yoksun oluşu; asistan hekimin rotasyon ve kadro/eğitim bağımlılığı.</td><td style="text-align:left">İkili başvuru kanalı, sigorta/İSG denetimi ve üniversite koruma taahhüdü.</td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/idari-surecler.html"><code>ID-07</code></a></td><td style="text-align:left"><strong>Engelli ve Uluslararası Öğrenci/Personel Erişim ve Uyum İhmali</strong></td><td style="text-align:left">Şantiye, hastane veya uygulama okulunda engellilik için makul düzenleme yapılmaması; uluslararası öğrencilerin dil, iletişim ve ikamet/staj onayı kırılganlığının istismar edilmesi.</td><td style="text-align:left"><code>5378</code>/<code>6701</code> uyumlu erişilebilir saha yerleşimi, çok dilli acil destek protokolü.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="2-uygulamalı-eğitim-ekosistemleri-ve-yetki-boşluğu-haritası">2. Uygulamalı Eğitim Ekosistemleri ve Yetki Boşluğu Haritası <a class="heading-anchor" href="#2-uygulamalı-eğitim-ekosistemleri-ve-yetki-boşluğu-haritası" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Uygulamalı eğitimde yaşanan krizlerin ortak paydası, <strong>"sorunun hangi kurumun sorumluluğunda olduğu"</strong> sorusunun belirsiz bırakılmasıdır. Üniversite "olay kurum dışında gerçekleşti" diyerek geri çekilirken, ev sahibi kurum "stajyer bizim bordrolu personelimiz değil" yaklaşımıyla sorumluluktan kaçınabilir.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Ekosistem</th><th style="text-align:left">İkili Otorite Yapısı</th><th style="text-align:left">Özgül Kırılganlık ve Yetki Boşluğu</th><th style="text-align:left">Temel İkincil Mevzuat / Çerçeve</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>(a) Tıp/Sağlık Klinik Rotasyonları ve Tıpta Uzmanlık Eğitimi</strong></td><td style="text-align:left"><strong>Hastane / Başhekimlik / Klinik Sorumlusu</strong> ↔ <strong>Üniversite / Dekanlık / Anabilim Dalı</strong> <em>(sağlık hizmet sunumu ile uzmanlık eğitimi aynı mekânda iç içe)</em></td><td style="text-align:left">Hasta bakım baskısı ve akut kriz bahanesiyle nöbet sınırı aşımı; kıdemli asistan–çömez asistan (<em>devrecilik</em>) zinciri; vaka/cerrahi eğitimden dışlama; uzmanlık öğrencisi karnesinin 6 aylık onay baskısı.</td><td style="text-align:left"><em>Tıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliği</em> (<strong>3 Eylül 2022</strong>, RG <strong><code>31942</code></strong>; sonraki değişiklikler: 7 Ekim 2023 ve 16 Mayıs 2024) — en sık <strong>3 günde bir</strong> ve <strong>ayda en fazla 8 nöbet</strong>, gece nöbeti ertesi sağlık hizmeti sunumunda görev almama (izinli sayılma), 6 ayda bir eğitim karnesi kontrolü.</td></tr>
+<tr><td style="text-align:left"><strong>(b) Öğretmenlik Uygulaması ve Pedagojik Formasyon</strong></td><td style="text-align:left"><strong>MEB Uygulama Okulu / Uygulama Öğretmeni / Okul Yönetimi</strong> ↔ <strong>Eğitim Fakültesi / Uygulama Öğretim Elemanı</strong></td><td style="text-align:left">İki bakanlık/kurum ekseni (MEB–YÖK); sınıf yönetimi yerine angarya görevler (nöbet, evrak, fotokopi); gözlem puanı bağımlılığı; okul ikliminde rol belirsizliği.</td><td style="text-align:left"><em>Uygulama Öğrencilerinin Millî Eğitim Bakanlığına Bağlı Eğitim Öğretim Kurumlarında Yapacakları Öğretmenlik Uygulamasına İlişkin Yönerge</em> (ilk Makam Oluru <strong>14 Haziran 2018</strong>) — uygulama öğrencisi, uygulama öğretmeni, uygulama öğretim elemanı ve koordinatör görev dağılımı.</td></tr>
+<tr><td style="text-align:left"><strong>(c) Mühendislik/Mimarlık İşletme ve Şantiye Stajları</strong></td><td style="text-align:left"><strong>Özel Şirket / Şantiye Şefi / Birim Yöneticisi</strong> ↔ <strong>Üniversite Bölüm Staj Komisyonu</strong></td><td style="text-align:left">Özel sektör–kamu ayrımı nedeniyle <code>KDK (6328)</code> denetiminin ev sahibi özel şirkete doğrudan ulaşamaması; şantiyede İSG ve cinsiyet temelli ayrımcılık riski; staj defteri ve kaşe/imza onayı üzerinden sessizlik baskısı.</td><td style="text-align:left"><code>3308</code> sayılı Mesleki Eğitim Kanunu, <em>Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği</em> (<strong>17 Haziran 2021</strong>, RG <strong><code>31514</code></strong>), <code>6331</code> sayılı İSG Kanunu, <code>6701</code> sayılı TİHEK Kanunu.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="3-ulusal-mevzuat-çerçevesi">3. Ulusal Mevzuat Çerçevesi <a class="heading-anchor" href="#3-ulusal-mevzuat-çerçevesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Stajyerler, uygulamalı eğitim öğrencileri ve tıpta uzmanlık öğrencileri; bulundukları statüye ve ev sahibi kurumun kamu ya da özel nitelikte olmasına göre kesişen bir mevzuat ağına tabidir:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kanun / Düzenleme</th><th style="text-align:left">Kapsam ve Temel Hüküm</th><th style="text-align:left">Staj / Klinik / Saha Korumasındaki İşlevi</th><th style="text-align:left">Kritik Sınır</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong><code>3308</code> sayılı Mesleki Eğitim Kanunu</strong></td><td style="text-align:left">İşletmelerde mesleki eğitim ve staj süreçleri (<code>m. 18</code>, <code>m. 20</code>, <code>m. 25</code>) ile bu kanunun <code>m. 20</code> maddesine dayanılarak çıkarılan <em>Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği</em> (<strong>17 Haziran 2021</strong>, RG <strong><code>31514</code></strong>).</td><td style="text-align:left">Uygulamalı eğitim türlerini (işletmede mesleki eğitim, staj, uygulamalı ders), eğitici personel ve yükseköğretim kurumu/işletme sorumluluklarını ve ücret alt sınır çerçevesini (<code>m. 25</code>) düzenler.</td><td style="text-align:left">Disiplin ve psikolojik taciz için müstakil bir misilleme koruma maddesi içermez; korumanın <strong>kurumsal protokollerle</strong> somutlaştırılması gerekir.</td></tr>
+<tr><td style="text-align:left"><strong><code>5510</code> sayılı SSGSSK (<code>m. 5/b</code>)</strong></td><td style="text-align:left">Zorunlu staja tabi tutulan yükseköğretim öğrencileri ve işletmelerde mesleki eğitim gören öğrenciler.</td><td style="text-align:left"><strong>Kısa vadeli sigorta kolları</strong> (iş kazası ve meslek hastalığı; bakmakla yükümlü olunmayanlarda genel sağlık sigortası) güvencesini sağlar; prim/bildirim kural olarak eğitim kurumu tarafından yürütülür.</td><td style="text-align:left">Uzun vadeli sigorta kolları (emeklilik) ve klasik iş hukuku fesih güvenceleri kapsam dışıdır; <strong>"statü kırılganlığı"</strong> (<code>ID-01</code>) yaratır.</td></tr>
+<tr><td style="text-align:left"><strong><code>6331</code> sayılı İş Sağlığı ve Güvenliği Kanunu</strong></td><td style="text-align:left"><strong><code>m. 2</code></strong> uyarınca kamu ve özel sektör ayrımı olmaksızın <strong>çırak ve stajyerler dâhil tüm çalışanlara</strong> uygulanır.</td><td style="text-align:left">Ev sahibi kurum/işveren; stajyere <strong>İSG eğitimi</strong>, risk değerlendirmesi, kişisel koruyucu donanım (KKD) ve güvenli gözetim sağlamakla, iş kazasını yasal süre içinde SGK'ya bildirmekle yükümlüdür.</td><td style="text-align:left">Fiziksel güvenlik güçlüdür; psikososyal riskler ve yıldırma pratikte çoğunlukla denetim dışında kalmaktadır.</td></tr>
+<tr><td style="text-align:left"><strong><code>2547</code> / <code>657</code> / <code>4857</code> ve <code>TBK m. 417</code></strong></td><td style="text-align:left">Üniversite personelinde <code>2547</code> (disiplin <code>m. 53</code>, öğrenci disiplin <code>m. 54</code>) ve <code>657</code> (<code>m. 21</code>, <code>m. 125</code>); özel sektör ve işçi statüsündeki çalışanlarda <code>4857</code> sayılı İş Kanunu ve <code>6098</code> sayılı <strong><code>TBK m. 417</code></strong>.</td><td style="text-align:left"><code>TBK m. 417</code>, işverenin çalışanın kişiliğini koruma ve psikolojik tacizi önleme yükümlülüğünü kurar; <strong><code>2025/3</code> Genelgesi</strong> (<strong>6 Mart 2025</strong>, RG <strong><code>32833</code></strong>) önleme sorumluluğunu yönetici ve işverene yükler.</td><td style="text-align:left">Öğrenci/stajyer bordrolu işçi olmadığında doğrudan <code>4857</code> iş güvencesinden yararlanamaz; ancak <strong>kişilik hakkı ihlali</strong> ve <strong>haksız fiil</strong> genel hükümleri ile <code>TCK</code> (somut suç varsa) saklıdır.</td></tr>
+<tr><td style="text-align:left"><strong><code>6701</code> sayılı TİHEK Kanunu</strong></td><td style="text-align:left">Eşitlik ilkesi ve ayrımcılık yasağı; <strong>hem kamu hem özel sektör</strong> kurumlarını kapsar.</td><td style="text-align:left">Cinsiyet, ırk, renk, dil, din, inanç, mezhep, felsefi ve siyasi görüş, etnik köken, servet, doğum, medeni hâl, sağlık durumu, engellilik ve yaş temellerine bağlı dışlama, taciz, yıldırma ve <strong>makul düzenleme reddi (<code>m. 5</code>)</strong> hâlinde başvuru imkânı sunar.</td><td style="text-align:left">Başvuru için olayın kanundaki <strong>ayrımcılık temellerinden biriyle</strong> bağlantılı olması aranır.</td></tr>
+<tr><td style="text-align:left"><strong><code>6328</code> sayılı KDK Kanunu</strong></td><td style="text-align:left">Kamu idaresi niteliğindeki kurumların işlem, eylem ve tutumları.</td><td style="text-align:left">Devlet üniversitesi, kamu hastanesi veya MEB okulu gibi <strong>kamu kurumlarına</strong> karşı (kural olarak idari başvuru tüketildikten sonra) ücretsiz inceleme ve tavsiye kararı yolu sunar.</td><td style="text-align:left"><strong>Özel şirketler ve vakıf/özel sektör ev sahibi işletmeleri kapsamaz.</strong> Bu ayrım, mühendislik/mimarlık özel sektör stajlarında kritik denetim boşluğudur.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="4-tipik-risk-örüntüleri">4. Tipik Risk Örüntüleri <a class="heading-anchor" href="#4-tipik-risk-örüntüleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Saha deneyimlerinde ve depo taksonomisinde staj, klinik ve saha uygulamalarına özgü beş tekrarlayan risk örüntüsü öne çıkmaktadır:</p>
+
+<h3 id="41-imza-staj-defteri-onayı-üzerinden-bağımlılık-oa-05">4.1. "İmza / Staj Defteri Onayı" Üzerinden Bağımlılık (<code>OA-05</code>) <a class="heading-anchor" href="#41-imza-staj-defteri-onayı-üzerinden-bağımlılık-oa-05" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Stajın veya rotasyonun geçerli sayılması çoğu zaman ev sahibi kurumdaki tek bir amirin/uygulama öğretmeninin/klinik sorumlusunun ıslak imzasına ve kaşesine bağlanır. Bu imza tekeli, öğrencinin haksız davranışları raporlamasını fiilen engeller; "imzanı atmam, stajın yanar" biçimindeki örtük veya açık imalar doğrudan güç istismarı doğurur.</p>
+
+<h3 id="42-kıdem-ve-aşırı-nöbet-baskısı-oa-03-oa-04">4.2. Kıdem ve Aşırı Nöbet Baskısı (<code>OA-03</code>, <code>OA-04</code>) <a class="heading-anchor" href="#42-kıdem-ve-aşırı-nöbet-baskısı-oa-03-oa-04" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Özellikle tıp/sağlık klinik rotasyonları ve uzmanlık eğitiminde; "bizim zamanımızda daha ağırdı" söylemiyle (<em>kuşaklararası aktarım</em>) mevzuat sınırlarını aşan nöbet çizelgeleri, nöbet ertesi izin hakkının kullandırılmaması ve alt kıdemdeki asistanlara/intörnlere yönelik sert, aşağılayıcı iletişim örüntüsü görülebilir. Ayrıntılı yapısal inceleme için bkz. <a href="../ornek-vaka-calismalari/vaka-09-tip-asistani-nobet-ve-kidem-baskisi.html">Vaka 09: Tıp Asistanı Nöbet ve Kıdem Baskısı</a>.</p>
+
+<h3 id="43-kapsam-dışı-kişisel-angarya-oa-03">4.3. Kapsam Dışı Kişisel Angarya (<code>OA-03</code>) <a class="heading-anchor" href="#43-kapsam-dışı-kişisel-angarya-oa-03" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Mühendislik/mimarlık stajlarında, işletme uygulamalarında veya okullarda öğrencinin mesleki öğrenme hedefleriyle hiçbir bağı olmayan kişisel/idari ayak işlerine (kargo, özel dosya taşıma, kesintisiz fotokopi, kişisel alışveriş, mesai dışı telefon yanıtlama) yönlendirilmesi; itiraz ettiğinde ise "ekip uyumu düşük" etiketiyle değerlendirilmesi.</p>
+
+<h3 id="44-cinsiyet-dil-ve-engellilik-temelli-dışlama-id-07-6701">4.4. Cinsiyet, Dil ve Engellilik Temelli Dışlama (<code>ID-07</code>, <code>6701</code>) <a class="heading-anchor" href="#44-cinsiyet-dil-ve-engellilik-temelli-dışlama-id-07-6701" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Erkek/kadın egemen şantiye, atölye veya cerrahi branşlarda öğrencinin cinsiyetçi ifadelerle teknik görevlerden dışlanması; engelli öğrenciler için erişilebilir çalışma/gözlem ortamı ve makul düzenlemenin sağlanmaması; uluslararası öğrencilerin dil bariyeri ve ikamet/staj belge bağımlılığı nedeniyle görmezden gelinmesi. Bu örüntüler <code>6701</code> sayılı Kanun kapsamında <strong>doğrudan ayrımcılık/yıldırma ve makul düzenleme ihlali</strong> bakımından incelenebilir.</p>
+
+<h3 id="45-taciz-bildirimi-sonrası-staj-iptali-dönem-uzaması-misillemesi-id-01-oa-05">4.5. Taciz Bildirimi Sonrası "Staj İptali / Dönem Uzaması" Misillemesi (<code>ID-01</code>, <code>OA-05</code>) <a class="heading-anchor" href="#45-taciz-bildirimi-sonrası-staj-iptali-dönem-uzaması-misillemesi-id-01-oa-05" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Mağdurun ev sahibi kurumda yaşadığı psikolojik taciz, İSG ihmali veya cinsel/sözel tacizi bildirmesi üzerine, kurumun tek taraflı biçimde ilişiği keserek "devamsız / yetersiz" raporu düzenlemesi ve üniversitenin hızlı yeniden yerleştirme mekanizması bulunmadığı için öğrencinin <strong>1 dönem veya 1 yıl kaybetmesi</strong>. Bu misilleme riski, sahadaki bildirim açığının en güçlü nedenidir.</p>
+
+<hr>
+
+<h2 id="5-ikili-başvuru-kanalı-ve-misillemesiz-stajrotasyon-değişikliği-mimarisi">5. İkili Başvuru Kanalı ve Misillemesiz Staj/Rotasyon Değişikliği Mimarisi <a class="heading-anchor" href="#5-ikili-başvuru-kanalı-ve-misillemesiz-stajrotasyon-değişikliği-mimarisi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Tek bir kuruma bağımlı şikâyet mekanizmaları yetki boşluğu karşısında işlevsiz kalır. Etkin koruma; öğrencinin <strong>ev sahibi kurumu atlayarak doğrudan üniversitedeki bağımsız kanala</strong> başvurabilmesine ve <strong>dönem kaybı yaşamadan güvenli kuruma aktarılmasına</strong> dayanmalıdır.</p>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart LR
+    A[&quot;Saha / Klinik / Stajda Risk veya Taciz Olayı&quot;] --&gt; B[&quot;Kayıt ve Güvenlik (Olay Günlüğü + İSG Durumu)&quot;]
+    B --&gt; C{&quot;Başvuru Kanalı (İkili Yapı)&quot;}
+    C --&gt; D[&quot;Kanal 1: Ev Sahibi Kurum (İK / Etik / Başhekimlik / Okul Md.)&quot;]
+    C --&gt; E[&quot;Kanal 2: Üniversite (Fakülte Staj Koord. / Ombudsmanlık / Dekanlık)&quot;]
+    D -. &quot;Çıkar çatışması veya yanıtsızlık varsa&quot; .-&gt; E
+    E --&gt; F[&quot;Acil Geçici Tedbir: İlişki Dondurma ve Misilleme Koruması&quot;]
+    F --&gt; G[&quot;Misillemesiz Alternatif Staj / Rotasyon Yerleşimi&quot;]
+    G --&gt; H[&quot;Kısmi Günlerin ve AKTS/Eğitim İlerlemesinin Korunması&quot;]
+    E --&gt; I[&quot;Paralel İnceleme: Protokol Denetimi / Gerekirse İSG, TİHEK, KDK&quot;]
+    I --&gt; J[&quot;Gelecek Dönem İçin Ev Sahibi Kurum Uygunluk Kararı&quot;]</code></pre></figure>
+
+<h3 id="51-üniversiteev-sahibi-kurum-protokolünde-yer-alması-gereken-zorunlu-maddeler">5.1. Üniversite–Ev Sahibi Kurum Protokolünde Yer Alması Gereken Zorunlu Maddeler <a class="heading-anchor" href="#51-üniversiteev-sahibi-kurum-protokolünde-yer-alması-gereken-zorunlu-maddeler" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Her staj, klinik rotasyon veya öğretmenlik uygulaması protokolü (sözleşmesi) aşağıdaki <strong>8 koruyucu maddeyi</strong> içermelidir (uygulama şablonu için bkz. <a href="../cozum-tasarimlari/staj-ve-laboratuvar-guvenli-calisma-protokolu.html">Staj ve Laboratuvar Güvenli Çalışma Protokolü</a>):</p>
+
+<ol>
+<li><strong>Sıfır Tolerans ve Kapsam Maddesi:</strong> Psikolojik taciz, sözel/fiziksel/cinsel taciz, ayrımcılık (<code>6701</code>) ve İSG ihlali (<code>6331</code>) yasağı stajyer ve uzmanlık öğrencilerini <strong>açıkça kapsar</strong>.</li>
+<li><strong>İmzalı Görev ve Öğrenme Çıktısı Ekleri:</strong> Stajyerin yapacağı ve <strong>yapmayacağı</strong> (kapsam dışı angarya yasağı) işler ile haftalık çalışma/nöbet sınırları protokol ekinde yazılıdır.</li>
+<li><strong>İmza Tekelinin Kırılması:</strong> Staj defteri veya karne onayı yalnızca ev sahibi kurumdaki tek bir kişiye bağlı değildir; anlaşmazlık veya bildirim hâlinde <strong>üniversite komisyonu</strong> mevcut süreç kanıtlarıyla alternatif değerlendirme yapabilir.</li>
+<li><strong>Dönem Kaybı Olmadan Yeniden Yerleştirme Taahhüdü:</strong> Haklı nedenle stajdan çekilen veya güvenli olmayan ortam bildirimi yapan öğrencinin <strong>tamamladığı geçerli günler korunur</strong>; üniversite kalan süreyi yedek kurum/uygulama havuzunda tamamlama olanağı sunar.</li>
+<li><strong>Çıkar Çatışması ve Misilleme Yasağı:</strong> Bildirim yapılan ev sahibi kurum yetkilisi, öğrencinin not, rapor veya devamsızlık kaydına ilişkin nihai kararı veremez.</li>
+<li><strong>Doğrudan İkili İletişim Bilgisi:</strong> Staj başlamadan önce öğrenciye hem ev sahibi kurumdaki yetkili iletişim kişisi hem de üniversitedeki <strong>bağımsız başvuru kanalı</strong> (fakülte koordinatörü + ombudsmanlık/etik birimi) yazılı olarak teslim edilir.</li>
+<li><strong>Anonim Çıkış Geri Bildirimi:</strong> Her dönem sonunda <code>k &gt;= 10</code> gizlilik eşiği gözetilerek toplanan staj/rotasyon iklim değerlendirmeleri, gelecek dönem öğrenci yerleşim havuzunu güncellemek için kullanılır.</li>
+<li><strong>Protokol Askıya Alma ve Çıkarma Yetkisi:</strong> Tekrarlayan ihlal, İSG ihmali veya inceleme sürecinde iş birliğinden kaçınma tespit edilen kurumlar üniversitenin onaylı staj/rotasyon havuzundan <strong>geçici veya kalıcı olarak</strong> çıkarılır.</li>
+</ol>
+
+<hr>
+
+<h2 id="6-aktör-bazlı-eylem-kontrol-listesi">6. Aktör Bazlı Eylem Kontrol Listesi <a class="heading-anchor" href="#6-aktör-bazlı-eylem-kontrol-listesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Aktör</th><th style="text-align:left">Staj / Rotasyon Öncesi</th><th style="text-align:left">Olay / Risk Anında</th><th style="text-align:left">Süreç Sonrası ve Sistemik Gelişim</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Stajyer / Klinik Asistanı</strong></td><td style="text-align:left">Görev kapsamını, nöbet/mesai sınırlarını, <code>5510 m. 5/b</code> sigorta başlangıcını ve <strong>üniversite koordinatör iletişimini</strong> yazılı edinin.</td><td style="text-align:left">Can/İSG güvenliği riskinde derhâl ortamdan çekilip durumu bildirin. İhlalleri <a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a> ile kaydedin; gizli ses/görüntü kaydı riskleri için <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a>'ni okuyun.</td><td style="text-align:left">Dönem sonunda anonim staj/rotasyon geri bildirim formunu doldurarak sonraki dönem öğrencilerinin güvenliğine katkı sunun.</td></tr>
+<tr><td style="text-align:left"><strong>Fakülte Staj / Uygulama Koordinatörü</strong></td><td style="text-align:left">Protokoldeki 8 zorunlu koruma maddesini denetleyin; yedek/havuz kurum kontenjanı ayırın; oryantasyonda hak ve İSG bilgilendirmesi yapın.</td><td style="text-align:left">Bildirim geldiğinde <strong>ev sahibi kurumu beklemeksizin</strong> öğrenciyi koruyucu ara görüşmeye alın; gün/AKTS kaybını önleyen alternatif yerleşimi devreye sokun ve yazışmaları EBYS ile kayıt altına alın.</td><td style="text-align:left">Yinelenen olumsuz bildirim alan kurumları risk matrisine işleyin; gerektiğinde senato/dekanlık kanalıyla havuzdan çıkarılmasını önerin.</td></tr>
+<tr><td style="text-align:left"><strong>Ev Sahibi Kurum Yöneticisi / Başhekim / Okul Müdürü</strong></td><td style="text-align:left">Stajyerlere ve uzmanlık öğrencilerine <strong>İSG eğitimi (<code>6331</code>)</strong> verin; eğitim sorumlularına kapsam dışı angarya ve taciz yasağını yazılı tebliğ edin.</td><td style="text-align:left">Şikâyeti örtbas etmek veya öğrenciyi "sorunlu" etiketleyip ilişik kesmek yerine <strong>tarafsız iç inceleme</strong> başlatın; bildirilen kişi ile stajyerin değerlendirme bağını derhâl ayırın.</td><td style="text-align:left">Nöbet/mesai ve görev uygunluğu denetimlerini periyodikleştirin; üniversiteyle şeffaf düzeltici eylem planı paylaşın.</td></tr>
+<tr><td style="text-align:left"><strong>YÖK / Bakanlıklar / Politika Yapıcı</strong></td><td style="text-align:left"><em>Uygulamalı Eğitimler Çerçeve Yönetmeliği</em> ve ilgili bakanlık yönergelerine açık <strong>misilleme yasağı</strong> ve <strong>alternatif yerleşim hakkı</strong> maddeleri ekleyin.</td><td style="text-align:left">Kamu hastaneleri, MEB okulları ve üniversiteler arasında ortak <strong>şikâyet devri ve bilgi paylaşım SLA'sı</strong> oluşturun; özel sektör staj ihlallerinde <code>6331</code> + <code>6701</code> kesişimini görünür kılın.</td><td style="text-align:left">Üniversite düzeyinde anonimleştirilmiş staj/rotasyon güvenliği göstergelerini yıllık şeffaflık ve kalite (<code>YÖKAK</code>) değerlendirmelerine entegre edin.</td></tr>
+</tbody>
+</table></div>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="psikolojik-etki-ve-kurumsal-maliyet.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Akademik Mobbing: Ölçüm Ölçekleri, Bireysel Etkiler ve Kurumsal/Makroekonomik Maliyetler</span></a><a class="pager-next" href="turkiye-akademik-literatur-taramasi.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Türkiye&#x27;deki Üniversitelerde Mobbing: Doğrulanmış Akademik Literatür Taraması</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-yönetici-özeti-ve-taksonomi-eşleştirmesi">1. Yönetici Özeti ve Taksonomi Eşleştirmesi</a></li>
+<li class="toc-h3"><a href="#11-depo-vaka-taksonomisi-eşleştirmesi">1.1. Depo Vaka Taksonomisi Eşleştirmesi</a></li>
+<li class="toc-h2"><a href="#2-uygulamalı-eğitim-ekosistemleri-ve-yetki-boşluğu-haritası">2. Uygulamalı Eğitim Ekosistemleri ve Yetki Boşluğu Haritası</a></li>
+<li class="toc-h2"><a href="#3-ulusal-mevzuat-çerçevesi">3. Ulusal Mevzuat Çerçevesi</a></li>
+<li class="toc-h2"><a href="#4-tipik-risk-örüntüleri">4. Tipik Risk Örüntüleri</a></li>
+<li class="toc-h3"><a href="#41-imza-staj-defteri-onayı-üzerinden-bağımlılık-oa-05">4.1. &quot;İmza / Staj Defteri Onayı&quot; Üzerinden Bağımlılık (OA-05)</a></li>
+<li class="toc-h3"><a href="#42-kıdem-ve-aşırı-nöbet-baskısı-oa-03-oa-04">4.2. Kıdem ve Aşırı Nöbet Baskısı (OA-03, OA-04)</a></li>
+<li class="toc-h3"><a href="#43-kapsam-dışı-kişisel-angarya-oa-03">4.3. Kapsam Dışı Kişisel Angarya (OA-03)</a></li>
+<li class="toc-h3"><a href="#44-cinsiyet-dil-ve-engellilik-temelli-dışlama-id-07-6701">4.4. Cinsiyet, Dil ve Engellilik Temelli Dışlama (ID-07, 6701)</a></li>
+<li class="toc-h3"><a href="#45-taciz-bildirimi-sonrası-staj-iptali-dönem-uzaması-misillemesi-id-01-oa-05">4.5. Taciz Bildirimi Sonrası &quot;Staj İptali / Dönem Uzaması&quot; Misillemesi (ID-01, OA-05)</a></li>
+<li class="toc-h2"><a href="#5-ikili-başvuru-kanalı-ve-misillemesiz-stajrotasyon-değişikliği-mimarisi">5. İkili Başvuru Kanalı ve Misillemesiz Staj/Rotasyon Değişikliği Mimarisi</a></li>
+<li class="toc-h3"><a href="#51-üniversiteev-sahibi-kurum-protokolünde-yer-alması-gereken-zorunlu-maddeler">5.1. Üniversite–Ev Sahibi Kurum Protokolünde Yer Alması Gereken Zorunlu Maddeler</a></li>
+<li class="toc-h2"><a href="#6-aktör-bazlı-eylem-kontrol-listesi">6. Aktör Bazlı Eylem Kontrol Listesi</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+  <script>(function(){var b=document.getElementById("theme-toggle");if(!b)return;function sync(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";b.setAttribute("aria-pressed",t==="dark"?"true":"false");b.setAttribute("aria-label",t==="dark"?"Açık temaya geç":"Koyu temaya geç");b.textContent=t==="dark"?"☀ Açık":"☾ Koyu";}sync();b.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";var next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("akademik-ayna-theme",next);}catch(_e){}sync();});})();</script>
+</body>
+</html>

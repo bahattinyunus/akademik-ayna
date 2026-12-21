@@ -1,12 +1,12 @@
 # Kaynak Haritası: "Ne Arıyorsan Oraya Git"
 
-Bu dosya, `akademik-ayna` deposundaki rehber, şablon, mevzuat, içtihat, araştırma ve yönetim belgelerine **46 somut soru/ihtiyaç** üzerinden tek tıkla ulaşmanızı sağlar. Sonda tüm roller için **Rol × Statü × Araç** çapraz matrisi yer alır.
+Bu dosya, `akademik-ayna` deposundaki rehber, şablon, mevzuat, içtihat, araştırma, etkileşimli web araçları ve yönetim belgelerine **60 somut soru/ihtiyaç** üzerinden tek tıkla ulaşmanızı sağlar. Sonda tüm roller için **Rol × Statü × Araç** çapraz matrisi yer alır.
 
 > **Bilgilendirme:** Depodaki tüm hukuki içerikler genel bilgilendirme amaçlıdır; hukuki danışmanlık yerine geçmez. Tüm bağlantılar sıfır PII ve doğrulanmış depo içi göreli yollardır.
 
 ---
 
-## 1. İhtiyaç / Soru → Doğrudan Depo Kaynağı (46 Giriş)
+## 1. İhtiyaç / Soru → Doğrudan Depo Kaynağı (60 Giriş)
 
 ### A. Acil Durum, Belgeleme ve Hukuka Uygun Delil
 
@@ -55,11 +55,11 @@ Bu dosya, `akademik-ayna` deposundaki rehber, şablon, mevzuat, içtihat, araşt
 
 | # | Aradığın Soru / İhtiyaç | Doğrudan Kaynak |
 | :---: | :--- | :--- |
-| 29 | `4/A`, `4/B` (`7433` 4 yıl kısıtı) ve `4/D` (`AYM E.2025/100`) farkları neler? | [İdari ve Kırılgan Gruplar Raporu](../saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.md) · [Kart 04](./kart-04-devlet-universitesi-idari-personel.md) |
+| 29 | `4/A`, `4/B` (`7433` 4 yıl kısıtı) ve `4/D` (`AYM E.2025/100`) farkları neler? | [İdari ve Destek Personeli Özel Rehberi](../rol-rehberleri/idari-ve-destek-personeli-ozel-rehberi.md) · [İdari ve Kırılgan Gruplar Raporu](../saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.md) · [Kart 04](./kart-04-devlet-universitesi-idari-personel.md) |
 | 30 | `2547` m. `13/b-4` geçici görevlendirmeye nasıl itiraz edilir? | [Dilekçe İskeletleri (`#9`)](../araclar-ve-sablonlar/dilekce-iskeletleri.md) · [Mevzuat Özeti](../hukuki-ve-idari-rehber/mevzuat-ozeti.md) |
 | 31 | Engelli öğrenci/personel makul düzenleme talebi nasıl yazılır? | [Dilekçe İskeletleri (`#10`)](../araclar-ve-sablonlar/dilekce-iskeletleri.md) · [Mevzuat Özeti](../hukuki-ve-idari-rehber/mevzuat-ozeti.md) |
 | 32 | Doğum, süt veya bakım izni sonrası hak iadesi nasıl istenir? | [Dilekçe İskeletleri (`#11`)](../araclar-ve-sablonlar/dilekce-iskeletleri.md) · [İdari ve Kırılgan Gruplar Raporu](../saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.md) |
-| 33 | Uluslararası öğrenci çalışma izni ve kırılganlıkları nelerdir? | [Mevzuat Özeti](../hukuki-ve-idari-rehber/mevzuat-ozeti.md) · [İdari ve Kırılgan Gruplar Raporu](../saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.md) |
+| 33 | Uluslararası öğrenci çalışma izni ve kırılganlıkları nelerdir? | [Uluslararası Öğrenci ve Akademisyen Rehberi](../rol-rehberleri/uluslararasi-ogrenci-ve-akademisyen-rehberi.md) · [Kart 10](./kart-10-uluslararasi-ogrenci-ve-akademisyen.md) · [Mevzuat Özeti](../hukuki-ve-idari-rehber/mevzuat-ozeti.md) |
 | 34 | Yaşadığım davranış örüntüsünün taksonomi kodu (`OA`/`AA`/`AD`/`ID`) nedir? | [Vaka Taksonomisi İndeksi](../vaka-taksonomisi/README.md) · [OA](../vaka-taksonomisi/ogrenci-akademisyen.md) · [AA](../vaka-taksonomisi/akademisyen-akademisyen.md) · [AD](../vaka-taksonomisi/akran-ve-dijital-zorbalik.md) · [ID](../vaka-taksonomisi/idari-surecler.md) |
 | 35 | Tanık veya arkadaş olarak güvenli biçimde nasıl destek olurum (`5D`)? | [Tanık ve Destekçi Rehberi](../rol-rehberleri/tanik-ve-destekci-rehberi.md) · [Seyirci Müdahale Atölyesi](../egitim-ve-atolye/seyirci-mudahale-atolyesi.md) |
 
@@ -79,6 +79,25 @@ Bu dosya, `akademik-ayna` deposundaki rehber, şablon, mevzuat, içtihat, araşt
 | 45 | Türkiye üniversite politikaları ve uluslararası modeller (IOA, OIA, ILO C190) neler? | [Türkiye Politikaları](../arastirmalar/turkiye-universite-politika-ve-birimleri.md) · [Uluslararası Modeller](../arastirmalar/uluslararasi-modeller-ve-kiyaslama.md) · [Kaynakça](../kaynakca/resmi-raporlar-ve-makaleler.md) |
 | 46 | Kavram tanımı veya sık sorulan soru (SSS) nerede? · Depo kontrol betiği nerede? | [Kavramlar Sözlüğü ve SSS](../sozluk-ve-sss.md) · [Doğrulama Araçları (`kontroller.py`)](../araclar-ve-sablonlar/dogrulama-araclari/README.md) |
 
+### F. Etkileşimli Web Araçları, İleri Protokoller ve `v4.1` Yeni Kaynaklar
+
+| # | Aradığın Soru / İhtiyaç | Doğrudan Kaynak |
+| :---: | :--- | :--- |
+| 47 | Dilekçe taslağını tarayıcıda çevrimdışı nasıl üretirim? | [Tarayıcı İçi Dilekçe Aracı](../docs/dilekce-araci.html) · [Dilekçe İskeletleri (`1–11`)](../araclar-ve-sablonlar/dilekce-iskeletleri.md) |
+| 48 | İklim anketi CSV çıktısını `k >= 10` kontrolüyle tarayıcıda nasıl analiz ederim? | [Tarayıcı İçi İklim Analiz Aracı](../docs/iklim-analiz.html) · [Kampüs İklim Anketi](../araclar-ve-sablonlar/kampus-iklim-anketi.md) |
+| 49 | İtiraz, KDK, TİHEK (`30 gün`), idari yargı (`60 gün`) ve zamanaşımı tarihlerini nasıl hesaplarım? | [Süre Hesaplayıcı](../docs/sure-hesaplayici.html) · [Başvuru Yol Haritası](../hukuki-ve-idari-rehber/basvuru-yol-haritasi.md) |
+| 50 | Uluslararası ziyaretçiler için İngilizce portal ve özet nerede? | [İngilizce Portal (`docs/en.html`)](../docs/en.html) · [README.en.md](../README.en.md) · [Uluslararası Rehber (EN blok)](../rol-rehberleri/uluslararasi-ogrenci-ve-akademisyen-rehberi.md) |
+| 51 | Akademik etik, yazarlık gaspı ve proje şiddeti analizi nerede? | [Akademik Etik, Yazarlık ve Proje Şiddeti Raporu](../arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md) · [Proje Yazarlık Protokolü](../araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md) |
+| 52 | Kurumsal yıllık şeffaflık raporu ve JSON şeması nasıl hazırlanır? | [Yıllık Şeffaflık Raporu Hazırlama Kılavuzu](../uygulama-rehberleri/yillik-seffaflik-raporu-hazirlama-kilavuzu.md) · [Doğrulayıcı Araç](../araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.md) |
+| 53 | Uzaktan eğitim, yapay zekâ ve dijital gözetim kaynaklı mobbing riskleri neler? | [Uzaktan Eğitim, Yapay Zekâ ve Dijital Gözetim Raporu](../arastirmalar/uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.md) |
+| 54 | Staj, klinik uygulama ve saha çalışmalarında mobbing ve çıkış maliyeti analizi nerede? | [Staj, Klinik ve Saha Uygulamaları Raporu](../arastirmalar/staj-klinik-ve-saha-uygulamalari-mobbing-raporu.md) · [Disiplin Bazlı Riskler](../arastirmalar/disiplin-bazli-risk-analizleri.md) |
+| 55 | Başvuru sonrası misillemeyi önleme ve izleme protokolü nasıl kurulur? | [Misilleme Karşıtı İzleme ve Koruma Protokolü](../cozum-tasarimlari/misilleme-karsiti-izleme-ve-koruma-protokolu.md) |
+| 56 | Staj, klinik ve laboratuvar için güvenli çalışma protokolü nerede? | [Staj ve Laboratuvar Güvenli Çalışma Protokolü](../cozum-tasarimlari/staj-ve-laboratuvar-guvenli-calisma-protokolu.md) |
+| 57 | Yönetici ve kurul üyeleri için tarafsız inceleme eğitim modülü nerede? | [Yönetici ve Kurul Üyesi Tarafsız İnceleme Modülü](../egitim-ve-atolye/yonetici-ve-kurul-uyesi-tarafsiz-inceleme-modulu.md) |
+| 58 | Dijital kampüs güvenliği ve KVKK farkındalık atölyesi nerede? | [Dijital Kampüs Güvenliği ve KVKK Atölyesi](../egitim-ve-atolye/dijital-kampus-guvenligi-ve-kvkk-atolyesi.md) · [Delil ve KVKK Rehberi](../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.md) |
+| 59 | Örnek vaka çalışmaları (`vaka-01`–`08` ve yeni `vaka-09`–`12`) nerede? | [Örnek Vaka Çalışmaları İndeksi (`vaka-01`–`12`)](../ornek-vaka-calismalari/README.md) |
+| 60 | Tıp asistanı (`TUEY` m. 11/5), uluslararası TR+EN ve dijital ifşa acil kartları nerede? | [Kart 10 (Uluslararası)](./kart-10-uluslararasi-ogrenci-ve-akademisyen.md) · [Kart 11 (Tıp/Sağlık)](./kart-11-tip-ve-saglik-asistani.md) · [Kart 12 (Dijital İfşa)](./kart-12-dijital-zorbalik-ve-ifsa-acil-eylem.md) |
+
 ---
 
 ## 2. Rol × Statü × Araç Çapraz Matrisi
@@ -96,6 +115,9 @@ Bu dosya, `akademik-ayna` deposundaki rehber, şablon, mevzuat, içtihat, araşt
 | **Proje bursiyeri / Kısmi zamanlı** | [Kart 07](./kart-07-bursiyer-ve-kismi-zamanli.md) | `5510` m. 5/b, `2547` m. 46, sözleşme | Devlet ise Evet | Ayrımcılık varsa | `3, 4*, 5*, 6, 7, 8, 10, 11` | `3, 5, 7, 8, 9, 10` |
 | **Tanık ve destekçi** | [Kart 08](./kart-08-tanik-ve-destekci.md) | `KVKK`, `TCK m. 132–134` / `136`, `5D` | — | — | Destek amaçlı yönlendirme | `11, 12` |
 | **Yönetici / Bölüm başkanı** | [Kart 09](./kart-09-yonetici-ve-bolum-baskani.md) | `2025/3`, Anayasa m. 129, `TBK m. 417`, `6701` m. 25/2 | Yanıt: 30 gün | Rücu riski | Önleme / iç inceleme / SOP | `6` (tutanak) + Kurumsal rehberler |
+| **Uluslararası öğrenci / akademisyen** | [Kart 10](./kart-10-uluslararasi-ogrenci-ve-akademisyen.md) | `6458` m. 41, `6735` m. 19, `6701`, `2547`, `4982` | Devlet ise Evet | Ayrımcılık varsa (`m. 3`) | `1, 2, 3, 4*, 5*, 6, 8, 10, 11` | `1, 2, 3, 4, 5, 10` |
+| **Tıp ve sağlık bilimleri asistanı** | [Kart 11](./kart-11-tip-ve-saglik-asistani.md) | `TUEY` m. 11/5 (8 nöbet / ertesi izin), `TUKMOS`, `2547`/`657`, `7437` | Devlet ise Evet | Ayrımcılık varsa | `2, 3, 4, 5*, 6, 7, 8, 10, 11` | `3, 4, 5, 6, 8, 9` |
+| **Dijital zorbalık / ifşa mağduru** | [Kart 12](./kart-12-dijital-zorbalik-ve-ifsa-acil-eylem.md) | `5651` m. `9/A`–`8`, `TMK m. 24–25`, `HMK m. 389`, `KVKK`, `TCK m. 125/132–136` | Kurum içi ihmalse (devlet) | Temel varsa | `3, 4*, 5*, 8` (+ adli/savcılık) | `5, 11, 12` |
 
 *\* Vakıf üniversitelerinde bireysel sözleşme veya işlem niteliğine göre görevli yargı ve `4982` kapsamı için mutlaka güncel mevzuattan ve bir avukattan teyit alın.*  
 *\*\* `4/D` sürekli işçilerin iş sözleşmesi uyuşmazlıkları adli yargı (arabuluculuk + İş Mahkemesi) alanındadır; kamu idaresinin idari işlem/eylem niteliğindeki uygulamaları yönünden KDK uygunluğu somut işleme göre değerlendirilir.*
