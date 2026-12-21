@@ -51,3 +51,19 @@ Bu dosya akademik personel (araştırma görevlileri, öğretim görevlileri ve 
 - **Besleyen Kök Nedenler:** Cezasızlık algısı ve çıkar çatışmalı denetim (Makro 3), misilleme kaygısı (Mikro 5).
 - **Yapısal Çözüm Bağlantısı:** Bağımsız inceleme kurulları, misilleme karşıtı izleme maddesi ([Ombudsmanlık Modeli](../cozum-tasarimlari/ombudsmanlik-modeli.md)).
 - **Bireysel Kayıt / Korunma Notu:** 2547 sayılı Kanun m. 53/C zamanaşımı ve savunma hakkı kurallarını takip edin; tebliğ edilen her yazıya süresi içinde yazılı yanıt verin ve hukuki destek alın ([Mevzuat Özeti](../hukuki-ve-idari-rehber/mevzuat-ozeti.md)).
+
+## `AA-07`: `2547` m. `13/b-4` Geçici Görevlendirme ve Sürgün Yoluyla Yıldırma
+
+- **Tanım:** Kamu yararı ve somut hizmet gereği ortaya konulmaksızın `2547` sayılı Kanun m. `13/b-4` kapsamında yapılan süresiz, tekrarlayan veya uzmanlık/birim dışı görevlendirmelerin cezalandırma veya yıldırma aracına dönüşmesi.
+- **Gözlemlenebilir Sinyaller:** Kısa süreli ve tekrarlayan yer değişiklikleri; önceki itiraz/sendikal faaliyet/şikâyetle zamansal örtüşme; görevlendirmeye ilişkin somut ihtiyaç gerekçesinin bulunmaması.
+- **Besleyen Kök Nedenler:** Tekelci bağımlılık (Makro 1), çıkar çatışmalı denetim (Makro 3), basına yansıyan vakalardaki en yaygın idari araç ([vaka analizi](../saha-istihbarati/basina-yansimis-vakalar-analizi.md)).
+- **Yapısal Çözüm Bağlantısı:** Görevlendirme işlemlerinde somut hizmet gereği tutanağı, üst sınır süresi ve idari yargı denetimi; [9. dilekçe iskeleti](../araclar-ve-sablonlar/dilekce-iskeletleri.md).
+- **Bireysel Kayıt / Korunma Notu:** Tebliğ tarihini derhâl not edin; idari yargı dava açma süresini kaçırmadan yazılı gerekçe talep edip hukuki/sendikal destek değerlendirin.
+
+## `AA-08`: Doğum, Hastalık veya Bakım İzni Sonrası Dışlama ve İstifaya Zorlama
+
+- **Tanım:** Analık, süt, hastalık veya ailevi bakım izni kullanan akademisyen ve çalışanların izin dönüşünde görev, ders, laboratuvar, ödenek veya yükseltme süreçlerinde sistematik olarak geri plana itilmesi.
+- **Gözlemlenebilir Sinyaller:** İzin dönüşü derslerin veya projelerin bilgisi dışında devredilmesi; süt izni veya esnek saat talebinin reddi; ödenek/teşvik kesintisi veya "performansın düştü" söylemi.
+- **Besleyen Kök Nedenler:** Nicel baskı ve güvencesizlik (Makro 4), cinsiyet/bakım emeği körlüğü, kurumsal destek politikalarının eksikliği ([kırılgan gruplar raporu](../saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.md)).
+- **Yapısal Çözüm Bağlantısı:** Atama/yükseltmede standart *stop-the-clock* süresi, izin dönüşü yazılı görev devir-teslim tutanağı ve `6701` sayılı Kanun kapsamında ayrımcılık yasağı güvencesi.
+- **Bireysel Kayıt / Korunma Notu:** İzin öncesi ve sonrası ders/görevlendirme yazılarını karşılaştırmalı saklayın; cinsiyet/sağlık temelli yıldırma şüphesinde [TİHEK başvuru iskeletini](../araclar-ve-sablonlar/dilekce-iskeletleri.md) inceleyin.

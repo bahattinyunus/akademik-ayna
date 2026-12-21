@@ -43,3 +43,19 @@ Bu dosya idari personel, sözleşmeli/kısmi zamanlı çalışanlar, bursiyerler
 - **Besleyen Kök Nedenler:** Örtük saldırganlık (Mikro 4), tekelci bağımlılık (Makro 1).
 - **Yapısal Çözüm Bağlantısı:** Rol temelli ve yazılı kaynak erişim politikaları, [Ombudsmanlık Modeli](../cozum-tasarimlari/ombudsmanlik-modeli.md) geçici izleme tedbiri.
 - **Bireysel Kayıt / Korunma Notu:** Kısıtlanan erişimin görev/eğitim üzerindeki somut etkisini olay günlüğüne işleyin ve resmi e-postayla gerekçeli erişim talebinde bulunun.
+
+## `ID-06`: Öğrenci İşleri ve Enstitü İletişimsizliği, Belge ve İntibak Gecikmesi
+
+- **Tanım:** Ders kaydı, yatay geçiş, intibak, transkript, mezuniyet veya tez teslim belgelerinde sistematik iletişimsizlik ve gecikmelerin dönem kaybı, burs kesintisi veya azami süre baskısına yol açması.
+- **Gözlemlenebilir Sinyaller:** Telefon/e-postaya ulaşılamaması; çelişkili sözlü bilgilendirme; takvim dışı belge talepleri ve evrak takip edilememesi.
+- **Besleyen Kök Nedenler:** İzlenebilirlik ve SLA eksikliği (Makro 2), açık öğrenci şikâyetlerinin en yoğun başlıklarından biri ([öğrenci şikâyet analizi](../saha-istihbarati/ogrenci-sikayet-ve-yorum-analizi.md)).
+- **Yapısal Çözüm Bağlantısı:** Dijital izlenebilir ticket/EBYS sistemi, açık işlem süresi taahhüdü (SLA) ve dönem başı tek sayfalık süreç rehberi ([Açık Kaynak Arşiv](../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.md)).
+- **Bireysel Kayıt / Korunma Notu:** Zaman kritik taleplerde yalnızca telefonla beklemek yerine mutlaka EBYS/kayıtlı e-posta ile başvurun ve `4982` sayılı Kanun kapsamında yazılı akıbet sorun.
+
+## `ID-07`: Engelli ve Uluslararası Öğrenci/Personel Erişim ve Uyum İhmali
+
+- **Tanım:** Engelli bireyler için gerekli makul düzenlemelerin (sınav, mimari, dijital erişilebilirlik) yapılmaması veya uluslararası öğrenci/personelin dil bariyeri, ikamet ve çalışma izni bağımlılığı nedeniyle dışlanması ve yönlendirilmemesi.
+- **Gözlemlenebilir Sinyaller:** Kritik yönetmelik/duyuruların yalnızca tek dilde veya erişilemez PDF olarak yayımlanması; engelli personel için destek birimi boşluğu; ikamet/burs süresine dair belirsiz bırakma.
+- **Besleyen Kök Nedenler:** Erişilebilirlik/çok dillilik eksikliği, sözleşmesel/hukuki bağımlılık kırılganlığı ([kırılgan gruplar raporu](../saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.md)).
+- **Yapısal Çözüm Bağlantısı:** Çok dilli ve erişilebilir başvuru kanalları ([Örnek Senato Yönergesi](../araclar-ve-sablonlar/ornek-universite-yonergesi.md)), `5378`/`27672` RG uyumlu makul düzenleme standartları ve engelli personel destek mekanizması.
+- **Bireysel Kayıt / Korunma Notu:** Makul düzenleme veya erişim talebinizi tarihli ve yazılı iletin; ayrımcılık veya makul düzenleme reddi hâlinde `6701` sayılı Kanun kapsamında TİHEK başvuru koşullarını inceleyin.

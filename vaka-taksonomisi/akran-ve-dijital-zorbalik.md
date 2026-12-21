@@ -43,3 +43,19 @@
 - **Besleyen Kök Nedenler:** Dijital denetimsizlik (Makro 5), çıkar çatışmalı/güvensiz resmi başvuru kanalları (Makro 3 — "resmi yoldan sonuç alamayız" algısı).
 - **Yapısal Çözüm Bağlantısı:** Güvenilir [Ombudsmanlık Modeli](../cozum-tasarimlari/ombudsmanlik-modeli.md) (resmi kanala güven artırıldıkça ifşa ihtiyacı azalır), KVKK ve dijital okuryazarlık farkındalığı.
 - **Bireysel Kayıt / Korunma Notu:** Kişisel verilerin izinsiz yayılması ve tehdit/hakaret fiilleri TCK ve KVKK kapsamında hukuki sorumluluk doğurabilir; somut vakalarda platform içi ihlal bildirimi ve hukuki danışmanlık değerlendirilir.
+
+## `AD-06`: Grup Ödevi, Proje Emeği Sömürüsü ve Sosyal İzolasyon
+
+- **Tanım:** Zorunlu takım ödevleri veya bitirme/yarışma projelerinde bazı üyelerin sorumluluktan kaçıp tüm yükü tek bir öğrenciye yıkması; itiraz edildiğinde o öğrencinin grup dışı bırakılması veya akran baskısına maruz kalması.
+- **Gözlemlenebilir Sinyaller:** Yazılı iş bölümü ve sürüm takibi olmaması; teslim öncesi katkısız üyelerin isim ekleme baskısı; itiraz eden öğrencinin mesajlaşma grubunda görünmezleştirilmesi.
+- **Besleyen Kök Nedenler:** Bireysel katkıyı ölçmeyen değerlendirme tasarımı (Makro 2), seyirci etkisi (Mikro 5), açık şikâyet analizi bulgusu ([öğrenci şikâyetleri](../saha-istihbarati/ogrenci-sikayet-ve-yorum-analizi.md)).
+- **Yapısal Çözüm Bağlantısı:** [Şeffaf Değerlendirme Rubriği](../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.md) (bireysel katkı beyanı, sürüm geçmişi/Git ve akran değerlendirmesi).
+- **Bireysel Kayıt / Korunma Notu:** Proje başında yazılı görev paylaşımı önerin; tüm taslak ve kod/dosya teslimlerini tarihli bulut/Git geçmişiyle saklayın.
+
+## `AD-07`: Yurt, Kampüs ve Sınav İthamı Kaynaklı Dijital Kutuplaşma
+
+- **Tanım:** Barınma/yurt krizleri, kopya veya hile ithamları ya da kulüp/etkinlik gerilimlerinin kapalı Discord/Telegram/WhatsApp ağları ve itiraf sayfalarında büyüyerek kutuplaşmaya ve kitlesel hedef göstermeye dönüşmesi.
+- **Gözlemlenebilir Sinyaller:** Doğrulanmamış kopya/suçlama duyurularının yayılması; toplu şikâyet veya "iptal" kampanyaları; resmi şeffaf bilgilendirme geciktikçe söylenti ve öfkenin tırmanması.
+- **Besleyen Kök Nedenler:** Dijital denetimsizlik (Makro 5), kurumsal sessizlik ve geç yanıt refleksi ([dijital şikâyet dinamikleri](../saha-istihbarati/dijital-sikayet-ve-kampus-dinamikleri.md)).
+- **Yapısal Çözüm Bağlantısı:** Şeffaf ve hızlı resmî dijital bilgilendirme protokolü, anonim güven kanalları ve dijital davranış kuralları.
+- **Bireysel Kayıt / Korunma Notu:** Doğrulanmamış ithamları yeniden paylaşmayın; kişisel veri veya hakaret içeren saldırılarda `TCK m. 125/134–136` ve platform şikâyet yollarını hukukçu görüşüyle değerlendirin.

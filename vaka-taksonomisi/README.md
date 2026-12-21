@@ -10,10 +10,12 @@ Her örüntü, ilişki eksenini ve sıra numarasını gösteren benzersiz bir ko
 
 | Önek | İlişki Ekseni | Örüntü Sayısı | Dosya |
 | :--- | :--- | :---: | :--- |
-| `OA` | Akademisyen → Öğrenci (Lisans ve Lisansüstü) | 6 (`OA-01`–`OA-06`) | [ogrenci-akademisyen.md](./ogrenci-akademisyen.md) |
-| `AA` | Akademisyen ↔ Akademisyen (Dikey ve Yatay) | 6 (`AA-01`–`AA-06`) | [akademisyen-akademisyen.md](./akademisyen-akademisyen.md) |
-| `AD` | Öğrenci ↔ Öğrenci ve Dijital Ortamlar | 5 (`AD-01`–`AD-05`) | [akran-ve-dijital-zorbalik.md](./akran-ve-dijital-zorbalik.md) |
-| `ID` | İdari Süreçler ve Kurumsal Yapı | 5 (`ID-01`–`ID-05`) | [idari-surecler.md](./idari-surecler.md) |
+| `OA` | Akademisyen → Öğrenci (Lisans ve Lisansüstü) | 8 (`OA-01`–`OA-08`) | [ogrenci-akademisyen.md](./ogrenci-akademisyen.md) |
+| `AA` | Akademisyen ↔ Akademisyen (Dikey ve Yatay) | 8 (`AA-01`–`AA-08`) | [akademisyen-akademisyen.md](./akademisyen-akademisyen.md) |
+| `AD` | Öğrenci ↔ Öğrenci ve Dijital Ortamlar | 7 (`AD-01`–`AD-07`) | [akran-ve-dijital-zorbalik.md](./akran-ve-dijital-zorbalik.md) |
+| `ID` | İdari Süreçler ve Kurumsal Yapı | 7 (`ID-01`–`ID-07`) | [idari-surecler.md](./idari-surecler.md) |
+
+*(v1.1 güncellemesi: Saha istihbaratı ve açık şikâyet kümeleri ışığında 22 örüntü kodu **30 örüntü koduna** genişletildi; bkz. [saha-istihbarati/README.md](../saha-istihbarati/README.md) ve [oruntu_frekans_ve_risk_haritasi.csv](../veri-setleri/oruntu_frekans_ve_risk_haritasi.csv).)*
 
 ## Münferit Çatışma ile Sistematik Örüntü Ayrımı
 

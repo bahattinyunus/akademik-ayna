@@ -51,3 +51,19 @@ Bu dosya lisans ve lisansüstü eğitimde akademik otorite ile değerlendirme g�
 - **Besleyen Kök Nedenler:** Nicel yayın baskısı (Makro 4), bilgi asimetrisi (Mikro 3), şeffaflık eksikliği (Makro 2).
 - **Yapısal Çözüm Bağlantısı:** Proje başında yazılı yazarlık ve katkı beyanı (ör. rol bazlı katkı tablosu), sürüm kontrollü ortak arşiv, Bilimsel Araştırma ve Yayın Etiği Kurulları.
 - **Bireysel Kayıt / Korunma Notu:** Ham veri, kod geçmişi (Git commit/tarihli bulut sürümü) ve taslak e-posta zincirlerini kişisel yedekte tutun.
+
+## `OA-07`: Yoklama, Devamsızlık ve Mazeret Sınavının Baskı Aracına Dönüşmesi
+
+- **Tanım:** Geçerli sağlık raporu veya belgeli mazeretlere rağmen yoklama/devamsızlık sınırlarının ve mazeret sınavı hakkının keyfi, tutarsız veya cezalandırıcı biçimde uygulanması.
+- **Gözlemlenebilir Sinyaller:** Yönetmelikte tanımlı mazeret/sağlık raporlarının gerekçesiz reddedilmesi; yoklama kurallarının kişiye göre değişmesi; mazeret sınavının orantısız zorlaştırılması.
+- **Besleyen Kök Nedenler:** Şeffaflık eksikliği (Makro 2), tekelci bağımlılık (Makro 1), öğrenci şikâyetlerinde tespit edilen saha kör noktası ([öğrenci şikâyet analizi](../saha-istihbarati/ogrenci-sikayet-ve-yorum-analizi.md)).
+- **Yapısal Çözüm Bağlantısı:** Dönem başında yazılı yoklama/mazeret kurallarının yayımlanması, [Şeffaf Değerlendirme Rubriği](../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.md) ve merkezi dijital mazeret kayıt sistemi.
+- **Bireysel Kayıt / Korunma Notu:** Sağlık raporu ve mazeret başvurularını son günü geçirmeden evrak kayıt numaralı (EBYS) veya resmî sistem üzerinden teslim edip kopyasını saklayın.
+
+## `OA-08`: Görüş, Kimlik veya Şikâyet Geçmişi Temelli Ayrımcılık ve Fişleme Kaygısı
+
+- **Tanım:** Öğrencinin anket/değerlendirme geri bildirimi, önceki itirazları, kimliği veya görüşleri nedeniyle notlandırma, ders içi söz hakkı, proje veya burs süreçlerinde sistematik olarak dezavantajlı konuma itilmesi.
+- **Gözlemlenebilir Sinyaller:** Ders değerlendirme anketi veya CİMER/bölüm başvurusu sonrasında tutum değişimi; "kimin yazdığı belli" söylemi; ayrımcılık temellerine dayanan dışlayıcı ifadeler.
+- **Besleyen Kök Nedenler:** Çıkar çatışmalı denetim (Makro 3), misilleme kaygısı (Mikro 5), teknik anonimlik güvencesinin zayıflığı.
+- **Yapısal Çözüm Bağlantısı:** `k >= 10` anonimlik garantili [Kampüs İklim Anketi](../araclar-ve-sablonlar/kampus-iklim-anketi.md), [Ombudsmanlık Modeli](../cozum-tasarimlari/ombudsmanlik-modeli.md) ve `6701` sayılı Kanun kapsamında TİHEK yolu.
+- **Bireysel Kayıt / Korunma Notu:** Tutum değişikliğinin başvuru/itiraz tarihiyle zamansal bağlantısını özel olay günlüğünüzde belgeleyin; ayrımcılık temeli varsa [TİHEK ve KDK raporunu](../arastirmalar/kdk-ve-tihek-emsal-kararlari.md) inceleyin.

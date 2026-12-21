@@ -1,0 +1,31 @@
+kod,eksen,baslik,saha_sinyal_kaynaklari,risk_seviyesi,birincil_kok_neden,cozum_dokumani
+OA-01,OA,Keyfi ve gerekcesiz notlandirma,"Forum/Sikayetvar;Literatur",yuksek,makro_seffaflik,cozum-tasarimlari/seffaf-degerlendirme-rubrigi.md
+OA-02,OA,Tez ve danismanlik kilidi,"KDK;Forum;Literatur;Nature",kritik,makro_tekelci_bagimlilik,cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.md
+OA-03,OA,Kapsam disi angarya,"TTB;Sendika;Forum",yuksek,mikro_otorite_kulturu,cozum-tasarimlari/ombudsmanlik-modeli.md
+OA-04,OA,Kamusal asagilama ve hedef alma,"Forum;TTB;Literatur",kritik,mikro_otorite_kulturu,cozum-tasarimlari/ombudsmanlik-modeli.md
+OA-05,OA,Burs laboratuvar ve referans baskisi,"Forum;Basin/TBMM;Bursiyer",yuksek,makro_guvencesizlik,cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.md
+OA-06,OA,Ogrenci emeginin haksiz sahiplenilmesi,"Literatur;Sendika;YAYEK",yuksek,makro_nicel_baski,araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md
+OA-07,OA,Yoklama devamsizlik ve mazeret sinavi baskisi,"Forum/Sikayetvar;Ogrenci",orta_yuksek,makro_seffaflik,cozum-tasarimlari/seffaf-degerlendirme-rubrigi.md
+OA-08,OA,Gorus kimlik veya sikayet gecmisi temelli ayrimcilik ve fisleme kaygisi,"Forum;TIHEK;CIMER",kritik,makro_denetim_catismasi,cozum-tasarimlari/ombudsmanlik-modeli.md
+AA-01,AA,Kadro ve ilan engelleme,"Basin/TBMM;Sayistay;Sendika",kritik,makro_tekelci_bagimlilik,hukuki-ve-idari-rehber/basvuru-yol-haritasi.md
+AA-02,AA,Juri ve degerlendirme manipulasyonu,"Danistay;Sayistay;Sendika",kritik,makro_denetim_catismasi,hukuki-ve-idari-rehber/basvuru-yol-haritasi.md
+AA-03,AA,Haksiz yazarlik ve proje emegi gaspi,"YAYEK;Literatur;Sendika",yuksek,makro_nicel_baski,araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md
+AA-04,AA,Orantisiz ders ve komisyon yuku ile yildirma,"TTB;Sendika;Basin/TBMM",kritik,makro_seffaflik,araclar-ve-sablonlar/kampus-iklim-anketi.md
+AA-05,AA,Akademik izolasyon ve karar disina itme,"Literatur;Yargitay;Sendika",yuksek,mikro_seyirci_etkisi,cozum-tasarimlari/ombudsmanlik-modeli.md
+AA-06,AA,Misilleme amacli disiplin sorusturmasi,"Sendika;Danistay;Basin/TBMM",kritik,makro_denetim_catismasi,araclar-ve-sablonlar/dilekce-iskeletleri.md
+AA-07,AA,2547 m. 13/b-4 gecici gorevlendirme ve surgun yoluyla yildirma,"Basin/TBMM;IdareMahk;Sendika",kritik,makro_tekelci_bagimlilik,araclar-ve-sablonlar/dilekce-iskeletleri.md
+AA-08,AA,Dogum hastalik veya bakim izni sonrasi dislama ve istifaya zorlama,"TIHEK;TTB;Sendika",kritik,makro_guvencesizlik,hukuki-ve-idari-rehber/mevzuat-ozeti.md
+AD-01,AD,Devrecilik ve kidem baskisi,"Forum;Literatur;TTB",yuksek,mikro_otorite_kulturu,cozum-tasarimlari/topluluk-davranis-kurallari.md
+AD-02,AD,Ders notu cikmis soru ve kaynak tekeli,"Forum;Ogrenci",orta_yuksek,mikro_devrecilik,cozum-tasarimlari/acik-kaynak-arsiv-protokolu.md
+AD-03,AD,Kulup ve proje takimlarinda kliklesme,"Forum;Basin/TBMM",yuksek,makro_seffaflik,cozum-tasarimlari/topluluk-davranis-kurallari.md
+AD-04,AD,Kapali mesajlasma gruplarinda dislama ve hedef gosterme,"Forum;Literatur",yuksek,makro_dijital_denetimsizlik,cozum-tasarimlari/topluluk-davranis-kurallari.md
+AD-05,AD,Cevrim ici ifsa ve linc sarmali,"Dijital;KVKK;Basin",kritik,makro_dijital_denetimsizlik,hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.md
+AD-06,AD,Grup odevi proje emegi somurusu ve sosyal izolasyon,"Forum/Sikayetvar;Ogrenci",orta_yuksek,makro_seffaflik,cozum-tasarimlari/seffaf-degerlendirme-rubrigi.md
+AD-07,AD,Yurt kampus ve sinav ithami kaynakli dijital kutuplasma,"Dijital;Basin;KVKK",yuksek,makro_dijital_denetimsizlik,saha-istihbarati/dijital-sikayet-ve-kampus-dinamikleri.md
+ID-01,ID,Gecici ve sozlesmeli statu kirilganligi,"Basin/TBMM;EBSAM;Sendika",kritik,makro_guvencesizlik,hukuki-ve-idari-rehber/mevzuat-ozeti.md
+ID-02,ID,Belirsiz gorev tanimi ve sinirsiz talep,"Sendika;ALO170;Literatur",yuksek,makro_seffaflik,araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.md
+ID-03,ID,Burokratik oyalama ve evrak kayitsizligi,"KDK;Otopsi;Forum",yuksek,makro_denetim_catismasi,hukuki-ve-idari-rehber/basvuru-yol-haritasi.md
+ID-04,ID,Basvurularin cevapsiz birakilmasi,"KDK;CIMER;Forum",yuksek,makro_denetim_catismasi,araclar-ve-sablonlar/dilekce-iskeletleri.md
+ID-05,ID,Calisma ve erisim imkanlarinin keyfi kisitlanmasi,"Basin/TBMM;Sendika;Idari",yuksek,mikro_ortuk_saldirganlik,cozum-tasarimlari/ombudsmanlik-modeli.md
+ID-06,ID,Ogrenci isleri ve enstitu iletisimsizligi belge ve intibak gecikmesi,"Forum/Sikayetvar;Ogrenci",orta_yuksek,makro_seffaflik,hukuki-ve-idari-rehber/basvuru-yol-haritasi.md
+ID-07,ID,Engelli ve uluslararasi ogrenci personel erisim ve uyum ihmali,"TIHEK;ILKE;Mevzuat",kritik,makro_guvencesizlik,araclar-ve-sablonlar/ornek-universite-yonergesi.md

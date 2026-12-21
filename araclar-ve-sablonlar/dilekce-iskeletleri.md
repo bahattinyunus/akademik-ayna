@@ -382,9 +382,58 @@ Eklenen Belgeler (varsa, PDF ve kişisel verilerden arındırılmış):
 
 ---
 
+## 9. `2547` Sayılı Kanun m. `13/b-4` Görevlendirme İşlemine İlişkin Yazılı Gerekçe ve Yeniden Değerlendirme Talebi
+
+> **Not:** İdari yargı dava açma süresi (`İYUK` kapsamında kural olarak tebliğden itibaren 60 gün) **hak düşürücüdür**. Kurum içi yeniden değerlendirme talebinin dava açma süresini nasıl etkilediğini (`İYUK m. 11`) bir avukat veya sendika hukuk birimiyle gecikmeden teyit edin.
+
+```text
+T.C.
+[Üniversite Adı]
+[Rektörlük Makamı]'na
+
+Konu: 2547 Sayılı Kanun m. 13/b-4 Kapsamındaki Görevlendirme İşlemine İlişkin
+      Somut Hizmet Gereği Gerekçesi ve Yeniden Değerlendirme Talebi
+
+[Tarih: GG.AA.YYYY]
+
+Kurumunuz [Kadro Birimi / Fakülte / Bölüm Adı] bünyesinde [Unvan / Görev] olarak
+görev yapmaktayım. Tarafıma [Tebliğ Tarihi: GG.AA.YYYY] tarihinde tebliğ edilen
+[Yazı Tarih ve EBYS Sayı No] sayılı yazı ile 2547 sayılı Yükseköğretim Kanunu'nun
+13/b-4 maddesi uyarınca [Görevlendirilen Birim]'de [Süre / Süresiz] görevlendirilmeme
+karar verildiği bildirilmiştir.
+
+İlgili görevlendirme yazısında;
+1. Mevcut birimimdeki [ders, araştırma, laboratuvar veya idari hizmet] ihtiyacı,
+2. Görevlendirildiğim birimde uzmanlık alanıma ve kadro görev tanımıma uygun
+   somut kamu yararı / hizmet gereği,
+3. Görevlendirmenin başlangıç–bitiş süresi ve ölçütleri
+
+açıkça ortaya konulmamıştır. [Varsa önceki itiraz/sendikal/etik başvuru tarih ve
+kayıt numarası ile zamansal bağlantı notu: ...]
+
+İdare hukukunun kamu yararı, hizmet gerekleri, ölçülülük ve gerekçeli işlem
+ilkeleri çerçevesinde; söz konusu görevlendirme işleminin yeniden değerlendirilerek
+iptalini/kaldırılmasını, aksi hâlde görevlendirmenin somut hizmet gereği ve
+süresinin tarafıma yazılı olarak bildirilmesini arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: [Ad Soyad]
+Unvan / Sicil No: [Unvan / Sicil No]
+Kurumsal E-posta: ad.soyad@ornek.edu.tr
+İmza:
+
+Ekler:
+1. [Tebliğ edilen 13/b-4 görevlendirme yazısı kopyası]
+2. [Varsa önceki görevlendirme yazıları veya yürütülen ders/proje belgeleri]
+```
+
+---
+
 ## İlgili Belgeler
 
 - [Pratik İletişim, Yazılı Teyit ve Sınır Koyma Şablonları](./iletisim-ve-sinir-koyma-sablonlari.md)
 - [Kademeli Başvuru Yol Haritası](../hukuki-ve-idari-rehber/basvuru-yol-haritasi.md)
 - [Hukuka Uygun Delil, Kayıt ve KVKK Rehberi](../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.md)
 - [KDK ve TİHEK Emsal Kararları Raporu](../arastirmalar/kdk-ve-tihek-emsal-kararlari.md)
+- [Başvuru Başarı ve Başarısızlık Otopsisi](../saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.md)

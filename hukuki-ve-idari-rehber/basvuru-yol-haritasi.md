@@ -60,6 +60,13 @@ Kurum içi başvurudan sonuç alınamadığında, cevapsız bırakıldığında 
 
 Bu aşamada hak ve süre kaybı yaşanmaması için bir avukattan destek alınması tavsiye edilir.
 
+## Başvuruların En Sık Reddedilme Nedenleri (Saha Otopsisi Özeti)
+
+Ayrıntılı inceleme için [Başvuru Başarı ve Başarısızlık Otopsisi](../saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.md) raporuna bakın:
+
+- **Usul hataları:** EBYS kayıt numarası almamak, `İYUK` / `2547 m. 53/C` / `KDK` / `AYM` sürelerini kaçırmak, KDK ve TİHEK'te zorunlu ön başvuruyu tüketmemek, vakıf üniversitesinde yanlış yargı koluna başvurmak (**akademik personel → İdare Mahkemesi**, **idari/destek personel → İş Mahkemesi**) ve TİHEK başvurularında `6701` kapsamındaki ayrımcılık temelini belirtmemek.
+- **Esas ve delil hataları:** Süreklilik göstermeyen tekil olayı mobbing olarak sunmak, kronolojik olay günlüğü ve e-posta/sağlık belgesi olmadan soyut iddia ile yetinmek, seri hukuka aykırı işlemleri zamanında iptal davasına taşımamak ve gizli/izinsiz ses veya görüntü kaydına güvenmek (`TCK m. 132–134` riski).
+
 ## Başvuru Öncesi Hızlı Kontrol
 
 - [ ] Tüm iddialar tarih, yer, kişi rolü ve varsa resmi belge/e-posta izleriyle desteklendi mi?
