@@ -24,6 +24,9 @@ jobs:
       - name: Tam YAML dogrulamasi icin PyYAML kur
         run: pip install --quiet pyyaml
 
+      - name: Statik web portali senkronizasyon kontrolu
+        run: python araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py --check
+
       - name: Dosya adlari, UTF-8, PII, Markdown baglantilari, YAML, JSON ve HTML kontrolleri
         run: python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py
 
@@ -34,3 +37,9 @@ jobs:
 
       - name: veri_ozetleyici.py CSV dogrulama smoke testi
         run: python veri-setleri/veri_ozetleyici.py
+
+      - name: dilekce_uretici.py listeleme smoke testi
+        run: python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --list > /dev/null
+
+      - name: Python unittest test paketi
+        run: python -m unittest discover -s tests -v

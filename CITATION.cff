@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this repository, research archive, dataset, or tooling in your work, please cite it using the metadata below."
+title: "akademik-ayna: Root Cause Analysis, Field Intelligence, and Structural Solutions for Mobbing in Turkish Higher Education"
+authors:
+  - family-names: "Çetin"
+    given-names: "Bahattin Yunus"
+version: "2.0.0"
+date-released: "2026-12-21"
+license: CC-BY-SA-4.0
+repository-code: "https://github.com/bahattinyunus/akademik-ayna"
+url: "https://github.com/bahattinyunus/akademik-ayna"
+keywords:
+  - "mobbing"
+  - "psychological harassment"
+  - "higher education"
+  - "turkish academia"
+  - "root cause analysis"
+  - "field intelligence"
+  - "campus ombudsman"
+  - "research integrity"
+  - "open data"
+  - "anonymization"
+  - "kvkk"
+abstract: "akademik-ayna is an open-source research archive, anonymized 30-code case taxonomy, field-intelligence synthesis, verified CSV dataset collection, and prevention toolkit examining psychological harassment (mobbing), bullying, and abuse of power in Turkish higher education. It pairs macro-structural and micro-behavioral root cause analyses with adaptable institutional protocols, legal process guides, role-based handbooks, training modules, and zero-dependency Python/HTML verification and k-anonymity tools. Content is licensed under CC BY-SA 4.0 and technical scripts under MIT."

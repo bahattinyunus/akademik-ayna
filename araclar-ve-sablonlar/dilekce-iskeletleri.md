@@ -430,6 +430,124 @@ Ekler:
 
 ---
 
+## 10. Engelli Öğrenci / Personel Makul Düzenleme ve Erişilebilirlik Talebi (`5378` / `27672` RG / `6701` Sayılı Kanun)
+
+> **Önemli Not:** Bu başvuru aynı zamanda `6701` sayılı TİHEK Kanunu `m. 17/2` uyarınca olası bir **makul düzenleme yapmama suretiyle ayrımcılık** başvurusu öncesinde **muhataba ön başvuru** (30 günlük bekleme süreci) işlevi görebilir. Öğrenciler için **`27672` RG *Yükseköğretim Kurumları Engelliler Danışma ve Koordinasyon Yönetmeliği***, kamu personeli için **`657` s.K. `m. 53`**, tüm statüler için **`5378` sayılı Kanun** ve **`6701` m. 5** esas alınır. Başvurunun **tarih ve EBYS kayıt numaralı** teslim edilmesi önerilir.
+
+```text
+T.C.
+[Üniversite Adı]
+[Rektörlük / Engelli Öğrenci Birimi / İlgili Fakülte veya Personel Daire Başkanlığı]'na
+
+Konu: 5378 Sayılı Kanun, 27672 RG Yönetmeliği ve 6701 Sayılı Kanun Kapsamında
+      Makul Düzenleme ve Erişilebilirlik Talebi
+
+[Tarih: GG.AA.YYYY]
+
+Kurumunuz [Fakülte / Enstitü / Bölüm / İdari Birim Adı] bünyesinde [Statü: Öğrenci /
+Akademik Personel / İdari Personel (`4/A`, `4/B`, `4/D`)] olarak [öğrenim görmekteyim /
+görev yapmaktayım]. [Ekte sunulan güncel engellilik / sağlık durumu raporu tarih ve
+özeti: ...] doğrultusunda, [eğitim-öğretim / sınav / çalışma] süreçlerine eşit
+koşullarda katılımımı sağlamak amacıyla makul düzenleme yapılmasına ihtiyaç
+duyulmaktadır.
+
+1. Mevcut Erişim / Uyarlama Engeli (Somut ve Tarihli):
+- [GG.AA.YYYY — Ders / Sınav / Laboratuvar / Çalışma Alanı / Dijital Portal]:
+  [Giderilmesi gereken somut engel — ör. okuyucu/işaretleyici/ek süre eksikliği,
+  ekran okuyucu uyumsuzluğu, erişilemeyen sınıf/asansör/çalışma alanı vb.]
+- [Varsa daha önce yapılan sözlü/yazılı taleplerin tarih ve kayıt numarası: ...]
+
+2. Talep Edilen Somut Makul Düzenlemeler:
+[5378 sayılı Engelliler Hakkında Kanun'un 14 ve 15. maddeleri / 14 Ağustos 2010
+tarihli ve 27672 sayılı Resmî Gazete Yönetmeliği (öğrenciler) / 657 sayılı Kanun
+m. 53 (engelli personel)] ve 6701 sayılı Kanun'un 5. maddesi kapsamında;
+1. [Örn. Sınavlarda ek süre, okuyucu/işaretleyici, büyük punto veya dijital uyumlu
+   soru kitapçığı sağlanması],
+2. [Örn. Ders materyalleri ve çevrim içi/EBYS platformlarının ekran okuyucu uyumlu
+   biçimde erişilebilir hâle getirilmesi],
+3. [Örn. Derslik / laboratuvar / çalışma yerinin fiziksel erişilebilirliğe uygun
+   olarak yeniden düzenlenmesi veya uygun birime geçici uyarlama yapılması],
+4. Düzenleme sürecinin ve alınan kararın tarafıma yazılı ve gerekçeli olarak
+   bildirilmesi
+
+hususunda gereğini arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: [Ad Soyad]
+Öğrenci / Sicil No: [Öğrenci veya Sicil No]
+Kurumsal E-posta: ad.soyad@ornek.edu.tr
+İmza:
+
+Ekler:
+1. [Güncel engellilik / sağlık kurulu raporu veya destek ihtiyacı belgesi]
+2. [Varsa önceki e-posta/dilekçe kayıtları ve ilgili sınav/görev programı]
+```
+
+---
+
+## 11. Doğum, Süt veya Bakım İzni Sonrası Görev, Ödenek veya Akademik Hak İadesi Talebi
+
+> **Önemli Not:** Statüye göre **`657` sayılı Kanun `m. 104` (analık/süt izni) ve `m. 108` (aylıksız izin)**, lisansüstü eğitimde doğum sonrası **ek süre** hükümleri, iş/sözleşme rejiminde **`4857` / `6098` TBK `m. 417`** ve cinsiyet/gebelik/annelik ayrımcılığı iddiasında **`6701` sayılı Kanun (`m. 3`, `m. 17/2`)** dayanak oluşturur. Bu dilekçe, olası bir TİHEK ön başvurusu (30 günlük süre) öncesinde yazılı kayıt üretmek için de kullanılabilir.
+
+```text
+T.C.
+[Üniversite Adı]
+[Rektörlük / İlgili Fakülte, Enstitü veya İnsan Kaynakları Birimi]'ne
+
+Konu: [Doğum / Analık / Süt / Bakım İzni] Sonrası Görev, Ödenek veya
+      Akademik Hak İadesi Talebi
+
+[Tarih: GG.AA.YYYY]
+
+Kurumunuz [Birim / Fakülte / Enstitü / Bölüm Adı] bünyesinde [Statü: Öğretim Elemanı /
+Araştırma Görevlisi / İdari Personel / Lisansüstü Öğrenci / Bursiyer] olarak
+[görev yapmaktayım / öğrenim görmekteyim].
+
+[Başlangıç – Bitiş Tarihleri: GG.AA.YYYY – GG.AA.YYYY] döneminde kullandığım
+[analık / doğum sonrası ücretsiz / süt / bakım izni] sonrasında [GG.AA.YYYY] tarihinde
+[göreve / öğrenime] dönüşüm gerçekleşmiştir. Ancak dönüş sonrasında aşağıdaki hak
+kayıpları / kısıtlamalarla karşılaşılmıştır:
+
+1. Somut Durum Özeti (Tarihli ve Belge Referanslı):
+- [GG.AA.YYYY]: [Örn. İzin öncesi kadro/ders/laboratuvar veya oda görevlendirmemin
+  gerekçesiz değiştirilmesi / uzak birime verilmesi]
+- [GG.AA.YYYY]: [Örn. Yasal süt izni saatlerinin uygulanmasına yönelik fiilî engel
+  veya ödenek/burs/sözleşme kesintisi]
+- [GG.AA.YYYY]: [Örn. İzin döneminin lisansüstü azami süre / proje teslim / atama
+  veya yükseltme faaliyet takviminden düşülmemesi]
+
+2. Hukuki Çerçeve ve Talep:
+Anayasa m. 10 (eşitlik ilkesi), [statüye göre: 657 sayılı Kanun m. 104 ve m. 108 /
+4857 sayılı İş Kanunu ve TBK m. 417 / ilgili Lisansüstü Yönetmelik] ve 6701 sayılı
+Kanun'un 3. maddesi kapsamında;
+1. İzin öncesindeki [görev tanımı, ders/araştırma sorumlulukları ve çalışma alanı]
+   haklarımın eski hâline iadesini (veya nesnel gerekçeli yazılı eşdeğer düzenleme
+   yapılmasını),
+2. [Süt izni kullanım takviminin / eksik ödenen ödenek veya bursun / sözleşme
+   haklarının] yasal çerçevede eksiksiz tanımlanmasını,
+3. İzin süresinin [lisansüstü azami süre / proje raporu / atama-yükseltme ve
+   performans değerlendirme takvimi] hesabında tarafıma dezavantaj oluşturmayacak
+   biçimde mahsup edilmesini (*ek süre / süre durdurma*),
+4. Yapılacak işlemin tarafıma yazılı ve gerekçeli olarak bildirilmesini
+
+arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: [Ad Soyad]
+Öğrenci / Sicil No: [Öğrenci veya Sicil No]
+Kurumsal E-posta: ad.soyad@ornek.edu.tr
+İmza:
+
+Ekler:
+1. [İzin onay yazısı ve işe/öğrenime dönüş dilekçesi / EBYS kayıt no]
+2. [İzin öncesi ders, görevlendirme, proje veya burs belgesi]
+3. [Varsa doğum/sağlık raporu veya ilgili yazışma özetleri]
+```
+
+---
+
 ## İlgili Belgeler
 
 - [Pratik İletişim, Yazılı Teyit ve Sınır Koyma Şablonları](./iletisim-ve-sinir-koyma-sablonlari.md)

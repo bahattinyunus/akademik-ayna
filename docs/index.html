@@ -1,0 +1,2710 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="akademik-ayna: Türkiye'de yükseköğretimde psikolojik taciz (mobbing) için doğrulanmış veriler, 30 anonim örüntü kodu, üniversite olgunluk ölçeri ve çevrimdışı tanı aracı.">
+  <meta name="color-scheme" content="light">
+  <title>akademik-ayna — Yükseköğretimde Yapısal Kök Nedenler ve Çözüm Portalı</title>
+  <style>
+    :root {
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --navy-muted: #334155;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --teal-tint: #F0FDFA;
+      --ivory: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --amber-tint: #FFFBEB;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --danger-tint: #FEF2F2;
+      --success: #047857;
+      --success-soft: #D1FAE5;
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--ivory);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--teal-dark);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: var(--navy);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      z-index: 1000;
+      font-weight: 700;
+      border-radius: 0 0 var(--radius-sm) 0;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 0;
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      color: #F8FAFC;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #F8FAFC;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      color: #CCFBF1;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+
+    .nav-links a.nav-cta {
+      background: var(--teal);
+      color: #FFFFFF;
+      padding: 7px 13px;
+    }
+
+    .nav-links a.nav-cta:hover {
+      background: #0F766E;
+      color: #FFFFFF;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #162238 55%, #123338 100%);
+      color: #F8FAFC;
+      border-bottom: 4px solid var(--teal);
+      padding: 48px 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(13, 148, 136, 0.22);
+      border: 1px solid rgba(94, 234, 212, 0.4);
+      color: #CCFBF1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2DD4BF;
+      display: inline-block;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      line-height: 1.14;
+      letter-spacing: -0.028em;
+      color: #FFFFFF;
+    }
+
+    .hero h1 span {
+      color: #5EEAD4;
+    }
+
+    .hero-lead {
+      margin: 0 0 26px;
+      color: #CBD5E1;
+      font-size: 1.03rem;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #0F766E;
+      color: #FFFFFF;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #FFFFFF;
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(226, 232, 240, 0.3);
+      color: #F8FAFC;
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--navy);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--teal);
+      color: var(--teal-dark);
+      background: var(--teal-tint);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: #94A3B8;
+    }
+
+    .hero-meta strong {
+      color: #E2E8F0;
+    }
+
+    .hero-visual {
+      margin: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: #0B1220;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .hero-visual figcaption {
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      background: rgba(15, 23, 42, 0.92);
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    /* KPI Strip */
+    .kpi-section {
+      margin-top: -28px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-card.accent-amber {
+      border-top-color: var(--amber);
+    }
+
+    .kpi-card.accent-navy {
+      border-top-color: var(--navy);
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy-muted);
+    }
+
+    .kpi-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    main {
+      flex: 1;
+    }
+
+    .section {
+      padding: 58px 0;
+    }
+
+    .section-alt {
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .section-head p {
+      margin: 6px 0 0;
+      color: var(--text-muted);
+      max-width: 68ch;
+      font-size: 0.96rem;
+    }
+
+    /* Notice Banner */
+    .note-bar {
+      background: var(--amber-tint);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.87rem;
+      color: #78350F;
+      margin-bottom: 22px;
+    }
+
+    .privacy-bar {
+      background: var(--teal-tint);
+      border: 1px solid #99F6E4;
+      border-left: 4px solid var(--teal);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.87rem;
+      color: #134E4A;
+      margin-bottom: 22px;
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px 20px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chart-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chart-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    .chart-card-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 3px 0 0;
+    }
+
+    .chart-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--ivory);
+      color: var(--navy-muted);
+      cursor: pointer;
+    }
+
+    .chart-toggle[aria-pressed="true"] {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-bar {
+      transition: opacity 0.14s ease, fill 0.14s ease;
+      cursor: pointer;
+    }
+
+    .chart-bar:hover,
+    .chart-bar:focus {
+      opacity: 0.86;
+      outline: none;
+    }
+
+    .chart-readout {
+      min-height: 22px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Visual Insights Strip */
+    .visual-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 22px;
+    }
+
+    .visual-card {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .visual-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .visual-card figcaption {
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Verified Studies Accordion */
+    .studies-details {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .studies-details summary {
+      padding: 15px 20px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+    }
+
+    .studies-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .studies-details summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      color: var(--teal-dark);
+    }
+
+    .studies-details[open] summary::after {
+      content: "−";
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--surface-alt);
+      color: var(--navy-muted);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    tbody tr:hover {
+      background: var(--ivory);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+    }
+
+    /* Pattern Explorer */
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      min-width: 58px;
+    }
+
+    .chip-btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--ivory);
+      color: var(--navy-muted);
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .chip-btn.chip-kritik[aria-pressed="true"] {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .chip-btn.chip-yuksek[aria-pressed="true"] {
+      background: var(--amber-dark);
+      border-color: var(--amber-dark);
+    }
+
+    .chip-btn.chip-orta[aria-pressed="true"] {
+      background: var(--teal-dark);
+      border-color: var(--teal-dark);
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: var(--ivory);
+      color: var(--text);
+    }
+
+    .search-input:focus {
+      background: #FFFFFF;
+      border-color: var(--teal);
+    }
+
+    .result-status {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .pattern-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    .pattern-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: #99F6E4;
+    }
+
+    .pattern-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .code-badge {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--navy);
+      color: #FFFFFF;
+      letter-spacing: 0.02em;
+    }
+
+    .risk-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .risk-kritik {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .risk-yuksek {
+      background: var(--amber-soft);
+      color: #92400E;
+    }
+
+    .risk-orta_yuksek {
+      background: var(--teal-soft);
+      color: #115E59;
+    }
+
+    .pattern-card h3 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.35;
+      color: var(--navy);
+    }
+
+    .pattern-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .signal-tag {
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--navy-muted);
+      border: 1px solid var(--border-soft);
+    }
+
+    .pattern-links {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Maturity Self-Assessment */
+    .maturity-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .q-group {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .q-group-title {
+      margin: 0 0 12px;
+      font-size: 0.96rem;
+      color: var(--teal-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .q-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .q-item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .q-item fieldset {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .q-item legend {
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 9px;
+      padding: 0;
+      line-height: 1.45;
+    }
+
+    .q-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      background: var(--teal-tint);
+      border: 1px solid #99F6E4;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-right: 6px;
+    }
+
+    .q-options {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-opt {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .q-opt input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .q-opt label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--ivory);
+      color: var(--navy-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .q-opt input:focus-visible + label {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .q-opt input[value="2"]:checked + label {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: #064E3B;
+    }
+
+    .q-opt input[value="1"]:checked + label {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: #78350F;
+    }
+
+    .q-opt input[value="0"]:checked + label {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #7F1D1D;
+    }
+
+    .maturity-sidebar {
+      position: sticky;
+      top: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .score-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-top: 5px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .score-card.level-S1 { border-top-color: var(--danger); }
+    .score-card.level-S2 { border-top-color: var(--amber); }
+    .score-card.level-S3 { border-top-color: var(--teal); }
+    .score-card.level-S4 { border-top-color: var(--success); }
+
+    .score-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .score-num {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-num span {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .level-pill {
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--navy);
+    }
+
+    .level-S1 .level-pill { background: var(--danger-soft); color: var(--danger); }
+    .level-S2 .level-pill { background: var(--amber-soft); color: #92400E; }
+    .level-S3 .level-pill { background: var(--teal-soft); color: #115E59; }
+    .level-S4 .level-pill { background: var(--success-soft); color: var(--success); }
+
+    .progress-segments {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin: 12px 0 8px;
+    }
+
+    .prog-track {
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 8px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--teal);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .seg-labels {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .score-desc {
+      margin: 0 0 12px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .score-progress-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .score-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .recs-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .recs-card h3 {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      color: var(--navy);
+    }
+
+    .recs-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .recs-list li {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--ivory);
+      border-left: 3px solid var(--amber);
+    }
+
+    .recs-list li.priority-high {
+      border-left-color: var(--danger);
+      background: var(--danger-tint);
+    }
+
+    .recs-list li.ok-item {
+      border-left-color: var(--success);
+      background: var(--teal-tint);
+      color: #064E3B;
+    }
+
+    .recs-list strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--navy);
+    }
+
+    /* Module Directory */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .module-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--teal);
+      box-shadow: var(--shadow);
+      color: inherit;
+    }
+
+    .module-path {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      word-break: break-word;
+    }
+
+    .module-card h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--navy);
+    }
+
+    .module-card p {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: #CBD5E1;
+      padding: 34px 0;
+      border-top: 4px solid var(--teal);
+      font-size: 0.86rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .site-footer h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: #FFFFFF;
+    }
+
+    .site-footer p {
+      margin: 0 0 8px;
+      line-height: 1.55;
+    }
+
+    .site-footer a {
+      color: #5EEAD4;
+    }
+
+    .site-footer a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 6px;
+    }
+
+    .disclaimer-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.82rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .pattern-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .module-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .maturity-layout {
+        grid-template-columns: 1fr;
+      }
+      .maturity-sidebar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .charts-grid,
+      .visual-strip,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 34px 0 46px;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .module-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 540px) {
+      .container {
+        padding: 0 14px;
+      }
+      .kpi-grid,
+      .pattern-grid,
+      .module-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-section {
+        margin-top: -18px;
+      }
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      .topbar, .hero-actions, .filter-panel, .score-actions {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">Ana içeriğe atla</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#ust">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/>
+            <path d="M5 9l7-6 7 6"/>
+            <rect x="4" y="13" width="6" height="6" rx="1"/>
+            <rect x="14" y="13" width="6" height="6" rx="1"/>
+          </svg>
+        </span>
+        <span>akademik-ayna</span>
+      </a>
+      <nav class="nav-links" aria-label="Ana gezinme">
+        <a href="#veri">Veri Panosu</a>
+        <a href="#oruntu">Örüntü Gezgini</a>
+        <a href="#olgunluk">Olgunluk Ölçeri</a>
+        <a href="#moduller">Modüller</a>
+        <a class="nav-cta" href="./arac.html">🔒 Çevrimdışı Araç</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <!-- HERO -->
+    <section id="ust" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="hero-dot" aria-hidden="true"></span>
+            Açık Kaynak Araştırma &amp; Çözüm Portalı · v1.1
+          </div>
+          <h1>Kurumların kendi <span>yapısal boşluklarına</span> bakabilmesi için.</h1>
+          <p class="hero-lead">
+            Türkiye yükseköğretiminde psikolojik taciz (mobbing), yıldırma ve güç kötüye kullanımını kişi odaklı tartışmalardan çıkarıp doğrulanmış resmî istatistikler, 30 anonim örüntü kodu ve uygulanabilir kurumsal protokollerle inceleyen %100 çevrimdışı çalışabilir web portalı.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./arac.html">🔒 Çevrimdışı Günlük &amp; Tanı Aracı</a>
+            <a class="btn btn-amber" href="#olgunluk">Olgunluk Ölçeri (S1–S4)</a>
+            <a class="btn btn-ghost-light" href="#oruntu">30 Örüntü Kodu</a>
+            <a class="btn btn-ghost-light" href="https://github.com/bahattinyunus/akademik-ayna" target="_blank" rel="noopener noreferrer">GitHub Deposu ↗</a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>0 Harici CDN:</strong> Tüm grafik ve araçlar tarayıcıda yerel çalışır</span>
+            <span><strong>Sıfır Takip:</strong> Sunucuya hiçbir veri gönderilmez</span>
+            <span><strong>Lisans:</strong> CC BY-SA 4.0 &amp; MIT</span>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <img src="./assets/hero-akademik-ayna.jpg" alt="akademik-ayna kampüs şeffaflık ve yapısal kök neden illüstrasyonu" width="1280" height="800">
+          <figcaption>Yapısal güç asimetrilerini görünür kılmak, kişi değil mekanizma odaklı çözüm tasarlamak için.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- KPI STRIP -->
+    <section class="kpi-section" aria-label="Öne çıkan doğrulanmış göstergeler">
+      <div class="container">
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-value" id="kpi-alo170">164.355</div>
+            <div class="kpi-label">ALO 170 Mobbing Başvurusu</div>
+            <div class="kpi-sub">Kümülatif toplam (Mart 2011–Ağustos 2025; günde ort. ~31 çalışan)</div>
+          </article>
+          <article class="kpi-card accent-amber">
+            <div class="kpi-value" id="kpi-univ">%6,85</div>
+            <div class="kpi-label">Üniversite Kamu İçi Payı</div>
+            <div class="kpi-sub">3. sıra — hastaneler (%16,64) ve MEB (%12) ardından (2011–Kasım 2024)</div>
+          </article>
+          <article class="kpi-card accent-navy">
+            <div class="kpi-value" id="kpi-oruntu">30</div>
+            <div class="kpi-label">Anonim Örüntü Kodu</div>
+            <div class="kpi-sub">4 ilişki ekseninde (OA, AA, AD, ID) sınıflandırılmış risk haritası</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-value" id="kpi-rapor">12 + 8</div>
+            <div class="kpi-label">Araştırma + İstihbarat Raporu</div>
+            <div class="kpi-sub"><span id="kpi-arastirma-sub">12</span> kapsamlı araştırma ve <span id="kpi-saha-sub">8</span> doğrulanmış saha istihbaratı raporu</div>
+          </article>
+          <article class="kpi-card accent-amber">
+            <div class="kpi-value" id="kpi-dilekce">11</div>
+            <div class="kpi-label">Dilekçe İskeleti</div>
+            <div class="kpi-sub">Kurum içi, KDK, TİHEK, etik kurul, 13/b-4, engellilik/izin + <span id="kpi-iletisim">12</span> iletişim şablonu</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFIED DATA DASHBOARD -->
+    <section id="veri" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Doğrulanmış Resmî İstatistikler</span>
+            <h2>Canlı Veri Panosu (Saf Inline SVG)</h2>
+            <p>
+              Aşağıdaki grafikler yalnızca depo içindeki doğrulanmış CSV ve resmî şikâyet raporu serilerinden (<code class="mono">docs/data.js</code>) tarayıcınızda anlık olarak çizilir; eksik yıllar tahminle doldurulmaz.
+            </p>
+          </div>
+          <a class="btn btn-outline" href="https://github.com/bahattinyunus/akademik-ayna/blob/main/saha-istihbarati/resmi-sikayet-istatistikleri.md" target="_blank" rel="noopener noreferrer">Kaynak Raporu Gör ↗</a>
+        </div>
+
+        <div class="note-bar">
+          <strong>Metodoloji notu:</strong> Kurumsal kaynaklarda kümülatif toplamların kesim tarihleri ve sayım birimleri (çağrı vs. tekil başvuru) farklılaşabilir. ALO 170 için 2021 ve 2023–2025 tekil yıllık sayıları kamuya açık özetlerde bulunmadığından grafikte boş bırakılmıştır.
+        </div>
+
+        <div class="charts-grid">
+          <!-- ALO 170 Chart -->
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h3>ALO 170 Yıllık Mobbing Başvuruları (2011–2020, 2022)</h3>
+                <p class="chart-card-sub">ÇSGB / Trakya Üniv. derlemesi (2011–2020) ve TİHEK/ÇSGB tekil yılı (2022)</p>
+              </div>
+            </div>
+            <div class="svg-wrap" id="chart-alo170"></div>
+            <div class="chart-readout" id="readout-alo170" aria-live="polite">
+              Detay görmek için bir sütunun üzerine gelin veya Tab ile odaklayın.
+            </div>
+          </article>
+
+          <!-- KDK Chart -->
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h3>KDK (Ombudsmanlık) Toplam Yeni Başvurular (2020–2025)</h3>
+                <p class="chart-card-sub">Üniversite/Fakülteler: 2022'de %6,65 (1.185) ve 2024'te %6,69 (987) ile 3. sıra</p>
+              </div>
+              <button type="button" class="chart-toggle" id="kdk-zoom-btn" aria-pressed="false">2020 Hariç Yakınlaştır</button>
+            </div>
+            <div class="svg-wrap" id="chart-kdk"></div>
+            <div class="chart-readout" id="readout-kdk" aria-live="polite">
+              Detay görmek için bir sütunun üzerine gelin veya Tab ile odaklayın.
+            </div>
+          </article>
+
+          <!-- TIHEK Chart -->
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h3>TİHEK Toplam Başvurular (2021–2025)</h3>
+                <p class="chart-card-sub">2025'te 4.191 başvuru (+%48), 61 ayrımcılık ihlal kararı ve 9.807.830 TL ceza</p>
+              </div>
+            </div>
+            <div class="svg-wrap" id="chart-tihek"></div>
+            <div class="chart-readout" id="readout-tihek" aria-live="polite">
+              Detay görmek için bir sütunun üzerine gelin veya Tab ile odaklayın.
+            </div>
+          </article>
+
+          <!-- Pattern Axis & Risk Chart -->
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h3>30 Örüntü Kodu: Eksen ve Risk Düzeyi Dağılımı</h3>
+                <p class="chart-card-sub"><code class="mono">oruntu_frekans_ve_risk_haritasi.csv</code> üzerinden otomatik hesaplandı</p>
+              </div>
+            </div>
+            <div class="svg-wrap" id="chart-patterns"></div>
+            <div class="chart-legend" aria-hidden="true">
+              <span class="legend-item"><span class="legend-swatch" style="background:#B91C1C"></span>Kritik</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#D97706"></span>Yüksek</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#0D9488"></span>Orta–Yüksek</span>
+            </div>
+            <div class="chart-readout" id="readout-patterns" aria-live="polite">
+              Her eksende kritik, yüksek ve orta–yüksek riskli örüntü sayılarını inceleyin.
+            </div>
+          </article>
+        </div>
+
+        <!-- Visual Insights -->
+        <div class="visual-strip">
+          <figure class="visual-card">
+            <img src="./assets/kok-neden-buzdagi.jpg" alt="Yükseköğretimde mobbingin görünür belirtileri ve alttaki yapısal kök neden buzdağı" loading="lazy" width="1280" height="720">
+            <figcaption>
+              <span><strong>Kök Neden Buzdağı:</strong> Görünür olayların altındaki makro teşvik ve denetim boşlukları.</span>
+              <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/kok-neden-analizi/makro-yapisal-faktorler.md" target="_blank" rel="noopener noreferrer">Analizi Oku ↗</a>
+            </figcaption>
+          </figure>
+          <figure class="visual-card">
+            <img src="./assets/cozum-mimarisi-ombudsman.jpg" alt="Bağımsız üniversite ombudsmanlığı ve şeffaf çözüm mimarisi" loading="lazy" width="1280" height="720">
+            <figcaption>
+              <span><strong>Çözüm Mimarisi:</strong> Bağımsız ombudsmanlık, eş-danışmanlık ve şeffaf rubrikler.</span>
+              <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/cozum-tasarimlari/ombudsmanlik-modeli.md" target="_blank" rel="noopener noreferrer">Modeli İncele ↗</a>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Collapsible Dataset Table -->
+        <details class="studies-details">
+          <summary>Doğrulanmış Saha Çalışmaları ve Resmî İstatistik Kayıtlarını Listele (<span id="studies-count">30</span> kayıt)</summary>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Tür</th>
+                  <th>Dönem</th>
+                  <th>Kurum / Yazar</th>
+                  <th>Örneklem / Hacim</th>
+                  <th>Raporlanan Metrik</th>
+                  <th>Durum</th>
+                </tr>
+              </thead>
+              <tbody id="studies-tbody"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PATTERN EXPLORER -->
+    <section id="oruntu" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Anonim Taksonomi · 4 İlişki Ekseni</span>
+            <h2>İnteraktif 30 Örüntü Kodu Gezgini</h2>
+            <p>
+              Kişi veya kurum adı içermez; sahada tekrarlayan yapısal örüntüleri eksen, risk düzeyi ve anahtar kelimeye göre filtreleyin ve doğrudan çözüm protokollerine ulaşın.
+            </p>
+          </div>
+          <a class="btn btn-outline" href="./arac.html">Bu Kodlarla Olay Günlüğü Tut →</a>
+        </div>
+
+        <div class="filter-panel" role="region" aria-label="Örüntü kodu filtreleri">
+          <div class="filter-row">
+            <span class="filter-label">Eksen</span>
+            <div role="group" aria-label="Eksen filtresi" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="chip-btn" data-filter-axis="ALL" aria-pressed="true">Tümü</button>
+              <button type="button" class="chip-btn" data-filter-axis="OA" aria-pressed="false">OA · Akademisyen → Öğrenci</button>
+              <button type="button" class="chip-btn" data-filter-axis="AA" aria-pressed="false">AA · Akademisyen ↔ Akademisyen</button>
+              <button type="button" class="chip-btn" data-filter-axis="AD" aria-pressed="false">AD · Akran &amp; Dijital</button>
+              <button type="button" class="chip-btn" data-filter-axis="ID" aria-pressed="false">ID · İdari Süreçler</button>
+            </div>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">Risk</span>
+            <div role="group" aria-label="Risk düzeyi filtresi" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="chip-btn" data-filter-risk="ALL" aria-pressed="true">Tümü</button>
+              <button type="button" class="chip-btn chip-kritik" data-filter-risk="kritik" aria-pressed="false">Kritik</button>
+              <button type="button" class="chip-btn chip-yuksek" data-filter-risk="yuksek" aria-pressed="false">Yüksek</button>
+              <button type="button" class="chip-btn chip-orta" data-filter-risk="orta_yuksek" aria-pressed="false">Orta–Yüksek</button>
+            </div>
+          </div>
+          <div class="search-bar">
+            <label for="pattern-search" class="filter-label">Ara</label>
+            <input type="search" id="pattern-search" class="search-input" placeholder="Kod, başlık, kök neden veya sinyal kaynağı ara (örn. OA-02, jüri, KDK, yazarlık)..." autocomplete="off">
+            <button type="button" class="btn btn-outline" id="pattern-reset">Filtreleri Temizle</button>
+          </div>
+        </div>
+
+        <div class="result-status" id="pattern-status" aria-live="polite">30 / 30 örüntü kodu listeleniyor.</div>
+        <div class="pattern-grid" id="pattern-grid"></div>
+      </div>
+    </section>
+
+    <!-- MATURITY SELF-ASSESSMENT -->
+    <section id="olgunluk" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Kurumsal Öz-Değerlendirme</span>
+            <h2>Üniversite / Birim Olgunluk Ölçeri (S1–S4)</h2>
+            <p>
+              Bir fakülte, enstitü, bölüm veya rektörlüğün psikolojik tacizi önleme ve şeffaf yönetişim olgunluğunu 12 somut ölçütle değerlendirin (Evet = 2, Kısmen = 1, Hayır = 0). Öncelikli eylem planınızı tek tıkla Markdown olarak indirin.
+            </p>
+          </div>
+        </div>
+
+        <div class="privacy-bar">
+          <strong>🔒 Tam gizlilik:</strong> İşaretlediğiniz yanıtlar ve indirilen Markdown dosyası yalnızca tarayıcınızın belleğinde işlenir; hiçbir sunucuya veya üçüncü tarafa aktarılmaz.
+        </div>
+
+        <div class="maturity-layout">
+          <form id="maturity-form" aria-label="12 soruluk kurumsal olgunluk öz-değerlendirme formu"></form>
+
+          <aside class="maturity-sidebar" aria-label="Olgunluk puanı ve öneriler">
+            <div class="score-card" id="score-card" aria-live="polite">
+              <div class="score-top">
+                <div class="score-num"><span id="score-value">0</span> <span>/ 24</span></div>
+                <div class="level-pill" id="level-badge">Henüz Başlanmadı</div>
+              </div>
+              <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="score-progressbar" aria-label="Olgunluk toplam puanı">
+                <div class="prog-fill" id="score-fill"></div>
+              </div>
+              <div class="seg-labels" aria-hidden="true">
+                <span>S1 (0–6)</span>
+                <span>S2 (7–12)</span>
+                <span>S3 (13–18)</span>
+                <span>S4 (19–24)</span>
+              </div>
+              <p class="score-desc" id="level-desc">
+                Seviye ve öncelikli eylem önerilerini görmek için 12 yönetişim sorusunu yanıtlayın.
+              </p>
+              <div class="score-progress-note" id="answered-note">Yanıtlanan: 0 / 12 soru</div>
+              <div class="score-actions">
+                <button type="button" class="btn btn-primary" id="download-plan-btn">📄 Markdown Eylem Planını İndir</button>
+                <button type="button" class="btn btn-outline" id="reset-maturity-btn">Yanıtları Sıfırla</button>
+              </div>
+            </div>
+
+            <div class="recs-card">
+              <h3>Öncelikli İyileştirme Önerileri</h3>
+              <ul class="recs-list" id="recs-list">
+                <li class="ok-item">Henüz düşük puanlı alan seçilmedi. Soruları yanıtladıkça somut çözüm bağlantıları burada belirecektir.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE DIRECTORY -->
+    <section id="moduller" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Açık Kaynak Depo Mimarisi</span>
+            <h2>Modül Rehberi</h2>
+            <p>
+              Tüm metinler, rehberler, şablonlar ve doğrulama betikleri GitHub üzerinde sürüm kontrollü ve katkıya açık olarak tutulmaktadır.
+            </p>
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <a class="module-card" href="https://github.com/bahattinyunus/akademik-ayna/tree/main/vaka-taksonomisi" target="_blank" rel="noopener noreferrer">
+            <span class="module-path">vaka-taksonomisi/</span>
+            <h3>Vaka Taksonomisi</h3>
+            <p>4 eksende 30 anonim örüntü kodu ve risk değerlendirme çerçevesi.</p>
+          </a>
+          <a class="module-card" href="https://github.com/bahattinyunus/akademik-ayna/tree/main/arastirmalar" target="_blank" rel="noopener noreferrer">
+            <span class="module-path">arastirmalar/</span>
+            <h3>Araştırma Raporları</h3>
+            <p><span id="mod-arastirma-count">12</span> kapsamlı rapor: literatür, KDK/TİHEK, yargı, zaman çizelgesi ve reform.</p>
+          </a>
+          <a class="module-card" href="https://github.com/bahattinyunus/akademik-ayna/tree/main/saha-istihbarati" target="_blank" rel="noopener noreferrer">
+            <span class="module-path">saha-istihbarati/</span>
+            <h3>Saha İstihbaratı</h3>
+            <p>8 rapor: resmî istatistikler, anketler, basın ve başvuru otopsisi.</p>
+          </a>
+          <a class="module-card" href="https://github.com/bahattinyunus/akademik-ayna/tree/main/veri-setleri" target="_blank" rel="noopener noreferrer">
+            <span class="module-path">veri-setleri/</span>
+            <h3>Açık Veri Setleri</h3>
+            <p>Doğrulanmış CSV veri tabloları ve sıfır bağımlılıklı özetleyici.</p>
+          </a>
+          <a class="module-card" href="https://github.com/bahattinyunus/akademik-ayna/tree/main/kok-neden-analizi" target="_blank" rel="noopener noreferrer">
+            <span class="module-path">kok-neden-analizi/</span>
+            <h3>Kök Neden Analizi</h3>
+            <p>Makro/mikro faktörler, Ishikawa ve sistem geri bildirim döngüleri.</p>
+          </a>
+          <a class="module-card" href="https://github.com/bahattinyunus/akademik-ayna/tree/main/cozum-tasarimlari" target="_blank" rel="noopener noreferrer">
+            <span class="module-path">cozum-tasarimlari/</span>
+            <h3>Çözüm Tasarımları</h3>
+            <p>Ombudsmanlık, şeffaf rubrik, eş-danışmanlık ve açık arşiv modelleri.</p>
+          </a>
+          <a class="module-card" href="https://github.com/bahattinyunus/akademik-ayna/tree/main/araclar-ve-sablonlar" target="_blank" rel="noopener noreferrer">
+            <span class="module-path">araclar-ve-sablonlar/</span>
+            <h3>Araçlar ve Şablonlar</h3>
+            <p><span id="mod-dilekce-count">11</span> dilekçe iskeleti, <span id="mod-iletisim-count">12</span> iletişim şablonu, yönerge, mutabakat ve CLI.</p>
+          </a>
+          <a class="module-card" href="https://github.com/bahattinyunus/akademik-ayna/tree/main/hukuki-ve-idari-rehber" target="_blank" rel="noopener noreferrer">
+            <span class="module-path">hukuki-ve-idari-rehber/</span>
+            <h3>Hukuki &amp; İdari Rehber</h3>
+            <p>Mevzuat özeti, başvuru yol haritası, delil yönetimi ve KVKK ilkeleri.</p>
+          </a>
+          <a class="module-card" href="https://github.com/bahattinyunus/akademik-ayna/tree/main/rol-rehberleri" target="_blank" rel="noopener noreferrer">
+            <span class="module-path">rol-rehberleri/</span>
+            <h3>Rol Rehberleri</h3>
+            <p>Lisans, lisansüstü/arş. gör., personel, tanık ve yöneticiler için 5 kılavuz.</p>
+          </a>
+          <a class="module-card" href="https://github.com/bahattinyunus/akademik-ayna/tree/main/egitim-ve-atolye" target="_blank" rel="noopener noreferrer">
+            <span class="module-path">egitim-ve-atolye/</span>
+            <h3>Eğitim ve Atölye</h3>
+            <p>Oryantasyon, etik mentorluk ve seyirci müdahale atölye modülleri.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>akademik-ayna — Çift Lisans &amp; Açık Bilgi</h2>
+        <p>
+          Dokümanlar, rehberler, taksonomi metinleri ve şablonlar <strong>CC BY-SA 4.0</strong>;
+          betikler, hesaplayıcılar ve bu web portalının kaynak kodları <strong>MIT Lisansı</strong> ile sunulmaktadır.
+        </p>
+        <div class="footer-links">
+          <a href="./arac.html">Çevrimdışı Günlük Aracı</a>
+          <a href="https://github.com/bahattinyunus/akademik-ayna" target="_blank" rel="noopener noreferrer">GitHub Deposu</a>
+          <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lisans (CC BY-SA 4.0 &amp; MIT)</a>
+          <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Katkı Rehberi</a>
+          <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/sozluk-ve-sss.md" target="_blank" rel="noopener noreferrer">Sözlük ve SSS</a>
+        </div>
+      </div>
+      <div class="disclaimer-box">
+        <strong>Açık Hukuki Bilgilendirme Notu:</strong> Bu portal ve bağlı depo içerikleri yalnızca yapısal analiz, farkındalık ve genel şablon sunumu amaçlıdır; <strong>hukuki veya tıbbi danışmanlık yerine geçmez</strong>. Gerçek kişi veya kurum hedef gösterilmez, kişisel veri (PII) toplanmaz veya saklanmaz. Somut uyuşmazlıklarda yetkili birime, baro adli yardımına veya uzman bir hukukçuya başvurunuz.
+      </div>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var DATA = window.AKADEMIK_AYNA_DATA;
+      if (!DATA) {
+        var grid = document.getElementById("pattern-grid");
+        if (grid) {
+          grid.textContent = "Veri dosyası (./data.js) yüklenemedi. Lütfen site_senkronize.py betiğini çalıştırın.";
+        }
+        return;
+      }
+
+      var BLOB_BASE = DATA.meta.blob_base || "https://github.com/bahattinyunus/akademik-ayna/blob/main/";
+      var SVG_NS = "http://www.w3.org/2000/svg";
+
+      var AXIS_LABELS = {
+        OA: "Akademisyen → Öğrenci",
+        AA: "Akademisyen ↔ Akademisyen",
+        AD: "Akran & Dijital",
+        ID: "İdari Süreçler"
+      };
+
+      var RISK_LABELS = {
+        kritik: "Kritik",
+        yuksek: "Yüksek",
+        orta_yuksek: "Orta–Yüksek"
+      };
+
+      var ROOT_LABELS = {
+        makro_seffaflik: "Şeffaflık ve ölçüt eksikliği",
+        makro_tekelci_bagimlilik: "Tekelci güç ve tekil bağımlılık",
+        makro_guvencesizlik: "Statü ve kaynak güvencesizliği",
+        makro_nicel_baski: "Nicel performans ve yayın baskısı",
+        makro_denetim_catismasi: "Denetim ve çıkar çatışması",
+        makro_dijital_denetimsizlik: "Dijital denetimsizlik ve ifşa",
+        mikro_otorite_kulturu: "Otorite kültürü ve hiyerarşi",
+        mikro_seyirci_etkisi: "Seyirci etkisi ve sessizlik",
+        mikro_devrecilik: "Devrecilik ve kaynak tekeli",
+        mikro_ortuk_saldirganlik: "Örtük saldırganlık ve dışlama"
+      };
+
+      function fmtInt(n) {
+        return Number(n).toLocaleString("tr-TR");
+      }
+
+      function el(tag, attrs, text) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            node.setAttribute(k, String(attrs[k]));
+          });
+        }
+        if (text !== undefined && text !== null) {
+          node.textContent = String(text);
+        }
+        return node;
+      }
+
+      function svgEl(tag, attrs, text) {
+        var node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            node.setAttribute(k, String(attrs[k]));
+          });
+        }
+        if (text !== undefined && text !== null) {
+          node.textContent = String(text);
+        }
+        return node;
+      }
+
+      function hydrateKPIs() {
+        var k = DATA.ozet_kpi;
+        document.getElementById("kpi-alo170").textContent = fmtInt(k.alo170_kumulatif);
+        document.getElementById("kpi-univ").textContent = "%" + String(k.universite_kamu_payi).replace(".", ",");
+        document.getElementById("kpi-oruntu").textContent = String(k.oruntu_sayisi);
+        document.getElementById("kpi-rapor").textContent = k.arastirma_rapor_sayisi + " + " + k.saha_rapor_sayisi;
+        document.getElementById("kpi-arastirma-sub").textContent = String(k.arastirma_rapor_sayisi);
+        document.getElementById("kpi-saha-sub").textContent = String(k.saha_rapor_sayisi);
+        document.getElementById("kpi-dilekce").textContent = String(k.dilekce_iskelet_sayisi);
+        document.getElementById("kpi-iletisim").textContent = String(k.iletisim_sablon_sayisi);
+        document.getElementById("mod-arastirma-count").textContent = String(k.arastirma_rapor_sayisi);
+        document.getElementById("mod-dilekce-count").textContent = String(k.dilekce_iskelet_sayisi);
+        document.getElementById("mod-iletisim-count").textContent = String(k.iletisim_sablon_sayisi);
+        document.getElementById("studies-count").textContent = String(DATA.saha_calismalari.length);
+      }
+
+      /* ---------------- INLINE SVG BAR CHARTS ---------------- */
+
+      function renderVerticalBarChart(opts) {
+        var container = document.getElementById(opts.containerId);
+        var readout = document.getElementById(opts.readoutId);
+        container.textContent = "";
+
+        var items = opts.items;
+        var W = 540;
+        var H = 250;
+        var padL = 56;
+        var padR = 16;
+        var padT = 26;
+        var padB = 38;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+
+        var maxVal = 0;
+        items.forEach(function (it) {
+          if (it.value !== null && it.value > maxVal) maxVal = it.value;
+        });
+        maxVal = maxVal > 0 ? maxVal * 1.14 : 10;
+
+        var svg = svgEl("svg", {
+          viewBox: "0 0 " + W + " " + H,
+          class: "chart-svg",
+          role: "img",
+          "aria-label": opts.ariaLabel
+        });
+        svg.appendChild(svgEl("title", null, opts.ariaLabel));
+
+        // Horizontal gridlines (4 steps)
+        var ticks = 4;
+        for (var t = 0; t <= ticks; t++) {
+          var ratio = t / ticks;
+          var y = padT + plotH - ratio * plotH;
+          var valLabel = Math.round(maxVal * ratio);
+          svg.appendChild(svgEl("line", {
+            x1: padL,
+            y1: y,
+            x2: W - padR,
+            y2: y,
+            stroke: t === 0 ? "#94A3B8" : "#E2E8F0",
+            "stroke-width": t === 0 ? 1.5 : 1
+          }));
+          svg.appendChild(svgEl("text", {
+            x: padL - 8,
+            y: y + 4,
+            "text-anchor": "end",
+            "font-size": 10.5,
+            fill: "#64748B",
+            "font-family": "system-ui, sans-serif"
+          }, fmtInt(valLabel)));
+        }
+
+        var step = plotW / items.length;
+        var barW = Math.min(48, Math.max(18, step * 0.62));
+
+        items.forEach(function (it, idx) {
+          var cx = padL + step * idx + step / 2;
+          var bx = cx - barW / 2;
+
+          if (it.value === null) {
+            // Missing verified year slot (do NOT fabricate value)
+            var missH = 26;
+            var my = padT + plotH - missH;
+            var mRect = svgEl("rect", {
+              x: bx,
+              y: my,
+              width: barW,
+              height: missH,
+              rx: 4,
+              fill: "#F1F5F9",
+              stroke: "#94A3B8",
+              "stroke-dasharray": "4 3",
+              "stroke-width": 1.2,
+              class: "chart-bar",
+              tabindex: "0",
+              role: "button",
+              "aria-label": it.detail
+            });
+            mRect.appendChild(svgEl("title", null, it.detail));
+            var showMiss = function () { readout.textContent = it.detail; };
+            mRect.addEventListener("mouseenter", showMiss);
+            mRect.addEventListener("focus", showMiss);
+            svg.appendChild(mRect);
+
+            svg.appendChild(svgEl("text", {
+              x: cx,
+              y: my - 5,
+              "text-anchor": "middle",
+              "font-size": 9.5,
+              fill: "#64748B",
+              "font-family": "system-ui, sans-serif"
+            }, "veri yok"));
+          } else {
+            var bh = Math.max(2, (it.value / maxVal) * plotH);
+            var by = padT + plotH - bh;
+            var rect = svgEl("rect", {
+              x: bx,
+              y: by,
+              width: barW,
+              height: bh,
+              rx: 4,
+              fill: it.color || opts.color,
+              class: "chart-bar",
+              tabindex: "0",
+              role: "button",
+              "aria-label": it.detail
+            });
+            rect.appendChild(svgEl("title", null, it.detail));
+            var showDetail = function () { readout.textContent = it.detail; };
+            rect.addEventListener("mouseenter", showDetail);
+            rect.addEventListener("focus", showDetail);
+            rect.addEventListener("click", showDetail);
+            svg.appendChild(rect);
+
+            svg.appendChild(svgEl("text", {
+              x: cx,
+              y: by - 5,
+              "text-anchor": "middle",
+              "font-size": 9.5,
+              "font-weight": 700,
+              fill: "#0F172A",
+              "font-family": "system-ui, sans-serif"
+            }, it.shortVal || fmtInt(it.value)));
+          }
+
+          svg.appendChild(svgEl("text", {
+            x: cx,
+            y: H - 14,
+            "text-anchor": "middle",
+            "font-size": 11,
+            "font-weight": 600,
+            fill: "#334155",
+            "font-family": "system-ui, sans-serif"
+          }, it.label));
+        });
+
+        container.appendChild(svg);
+      }
+
+      function renderCharts() {
+        // 1. ALO 170 (2011–2020 + gap 2021 + 2022)
+        var aloMap = {};
+        DATA.resmi_seriler.alo170_yillik.forEach(function (r) { aloMap[r.yil] = r; });
+        var aloItems = [];
+        for (var y = 2011; y <= 2022; y++) {
+          if (aloMap[y]) {
+            var r = aloMap[y];
+            aloItems.push({
+              label: String(y),
+              value: r.deger,
+              shortVal: (r.deger >= 1000 ? (r.deger / 1000).toFixed(1).replace(".", ",") + "b" : String(r.deger)),
+              color: y === 2018 ? "#D97706" : (y === 2022 ? "#0F172A" : "#0D9488"),
+              detail: y + ": " + fmtInt(r.deger) + " mobbing başvurusu — " + r.not
+            });
+          } else {
+            aloItems.push({
+              label: String(y),
+              value: null,
+              detail: y + ": Tekil yıllık ALO 170 mobbing sayısı kamuya açık özetlerde bulunamadı."
+            });
+          }
+        }
+        renderVerticalBarChart({
+          containerId: "chart-alo170",
+          readoutId: "readout-alo170",
+          ariaLabel: "ALO 170 yıllık mobbing başvuruları 2011-2020 ve 2022 çubuk grafiği",
+          items: aloItems,
+          color: "#0D9488"
+        });
+
+        // 2. KDK (2020–2025) with optional 2020 zoom toggle
+        var kdkZoomBtn = document.getElementById("kdk-zoom-btn");
+        function drawKdk(exclude2020) {
+          var src = exclude2020
+            ? DATA.resmi_seriler.kdk_yillik.filter(function (r) { return r.yil !== 2020; })
+            : DATA.resmi_seriler.kdk_yillik;
+          var kdkItems = src.map(function (r) {
+            return {
+              label: String(r.yil),
+              value: r.toplam,
+              shortVal: fmtInt(r.toplam),
+              color: r.yil === 2025 ? "#D97706" : (r.universite_pay ? "#0D9488" : "#0F172A"),
+              detail: r.yil + ": " + fmtInt(r.toplam) + " yeni başvuru" + (r.not ? " — " + r.not : "")
+            };
+          });
+          renderVerticalBarChart({
+            containerId: "chart-kdk",
+            readoutId: "readout-kdk",
+            ariaLabel: "KDK yıllık toplam yeni başvuru sayıları çubuk grafiği",
+            items: kdkItems,
+            color: "#0F172A"
+          });
+        }
+        drawKdk(false);
+        kdkZoomBtn.addEventListener("click", function () {
+          var pressed = kdkZoomBtn.getAttribute("aria-pressed") === "true";
+          var next = !pressed;
+          kdkZoomBtn.setAttribute("aria-pressed", String(next));
+          drawKdk(next);
+        });
+
+        // 3. TİHEK (2021–2025)
+        var tihekItems = DATA.resmi_seriler.tihek_yillik.map(function (r) {
+          return {
+            label: String(r.yil),
+            value: r.toplam,
+            shortVal: fmtInt(r.toplam),
+            color: r.yil === 2025 ? "#D97706" : "#0D9488",
+            detail: r.yil + ": " + fmtInt(r.toplam) + " başvuru" + (r.not ? " — " + r.not : "")
+          };
+        });
+        renderVerticalBarChart({
+          containerId: "chart-tihek",
+          readoutId: "readout-tihek",
+          ariaLabel: "TİHEK yıllık toplam başvurular 2021-2025 çubuk grafiği",
+          items: tihekItems,
+          color: "#0D9488"
+        });
+
+        // 4. Stacked horizontal bar chart for 30 patterns (Axis x Risk)
+        var pContainer = document.getElementById("chart-patterns");
+        var pReadout = document.getElementById("readout-patterns");
+        pContainer.textContent = "";
+
+        var axes = ["OA", "AA", "AD", "ID"];
+        var mat = DATA.eksen_risk_matrisi;
+        var maxAxisTotal = 0;
+        axes.forEach(function (a) {
+          if (mat[a] && mat[a].toplam > maxAxisTotal) maxAxisTotal = mat[a].toplam;
+        });
+        maxAxisTotal = Math.max(8, maxAxisTotal);
+
+        var W = 540;
+        var H = 222;
+        var padL = 175;
+        var padR = 54;
+        var padT = 18;
+        var rowH = 44;
+        var plotW = W - padL - padR;
+
+        var svg = svgEl("svg", {
+          viewBox: "0 0 " + W + " " + H,
+          class: "chart-svg",
+          role: "img",
+          "aria-label": "30 örüntü kodunun ilişki ekseni ve risk düzeyine göre dağılım grafiği"
+        });
+        svg.appendChild(svgEl("title", null, "30 örüntü kodunun ilişki ekseni ve risk düzeyi dağılımı"));
+
+        // Vertical gridlines
+        for (var g = 0; g <= maxAxisTotal; g += 2) {
+          var gx = padL + (g / maxAxisTotal) * plotW;
+          svg.appendChild(svgEl("line", {
+            x1: gx,
+            y1: padT,
+            x2: gx,
+            y2: padT + rowH * axes.length - 6,
+            stroke: "#E2E8F0",
+            "stroke-width": 1
+          }));
+          svg.appendChild(svgEl("text", {
+            x: gx,
+            y: H - 10,
+            "text-anchor": "middle",
+            "font-size": 10.5,
+            fill: "#64748B",
+            "font-family": "system-ui, sans-serif"
+          }, String(g)));
+        }
+
+        var stackDefs = [
+          { key: "kritik", label: "Kritik", color: "#B91C1C" },
+          { key: "yuksek", label: "Yüksek", color: "#D97706" },
+          { key: "orta_yuksek", label: "Orta–Yüksek", color: "#0D9488" }
+        ];
+
+        axes.forEach(function (axis, idx) {
+          var stats = mat[axis];
+          var ry = padT + idx * rowH + 6;
+          var bh = 26;
+
+          svg.appendChild(svgEl("text", {
+            x: padL - 10,
+            y: ry + 17,
+            "text-anchor": "end",
+            "font-size": 11.5,
+            "font-weight": 700,
+            fill: "#0F172A",
+            "font-family": "system-ui, sans-serif"
+          }, axis + " · " + AXIS_LABELS[axis]));
+
+          var curX = padL;
+          var detailSummary = axis + " (" + AXIS_LABELS[axis] + "): toplam " + stats.toplam +
+            " örüntü — " + stats.kritik + " kritik, " + stats.yuksek + " yüksek, " + stats.orta_yuksek + " orta–yüksek.";
+
+          stackDefs.forEach(function (sd) {
+            var count = stats[sd.key] || 0;
+            if (count <= 0) return;
+            var sw = (count / maxAxisTotal) * plotW;
+            var rect = svgEl("rect", {
+              x: curX,
+              y: ry,
+              width: Math.max(2, sw - 1.5),
+              height: bh,
+              rx: 4,
+              fill: sd.color,
+              class: "chart-bar",
+              tabindex: "0",
+              role: "button",
+              "aria-label": detailSummary
+            });
+            rect.appendChild(svgEl("title", null, detailSummary));
+            var onShow = function () { pReadout.textContent = detailSummary; };
+            rect.addEventListener("mouseenter", onShow);
+            rect.addEventListener("focus", onShow);
+            svg.appendChild(rect);
+
+            if (sw >= 22) {
+              svg.appendChild(svgEl("text", {
+                x: curX + sw / 2,
+                y: ry + 17,
+                "text-anchor": "middle",
+                "font-size": 11,
+                "font-weight": 800,
+                fill: "#FFFFFF",
+                "font-family": "system-ui, sans-serif"
+              }, String(count)));
+            }
+            curX += sw;
+          });
+
+          svg.appendChild(svgEl("text", {
+            x: curX + 8,
+            y: ry + 17,
+            "text-anchor": "start",
+            "font-size": 11,
+            "font-weight": 700,
+            fill: "#334155",
+            "font-family": "system-ui, sans-serif"
+          }, stats.toplam + " kod"));
+        });
+
+        pContainer.appendChild(svg);
+      }
+
+      /* ---------------- VERIFIED STUDIES TABLE ---------------- */
+
+      function renderStudiesTable() {
+        var tbody = document.getElementById("studies-tbody");
+        tbody.textContent = "";
+        DATA.saha_calismalari.forEach(function (row) {
+          var tr = el("tr");
+          tr.appendChild(el("td", { class: "mono" }, row.kayit_id));
+          tr.appendChild(el("td", null, row.tur.replace(/_/g, " ")));
+          tr.appendChild(el("td", null, row.donem));
+          tr.appendChild(el("td", null, row.kurum_yazar));
+          tr.appendChild(el("td", { class: "mono" }, row.orneklem_veya_hacim));
+          tr.appendChild(el("td", null, row.raporlanan_metrik));
+          var statusTd = el("td");
+          var badge = el("span", {
+            class: "risk-badge " + (row.url_durumu === "dogrulandi" ? "risk-orta_yuksek" : "risk-yuksek")
+          }, row.url_durumu === "dogrulandi" ? "Doğrulandı" : "İkincil özet");
+          statusTd.appendChild(badge);
+          tr.appendChild(statusTd);
+          tbody.appendChild(tr);
+        });
+      }
+
+      /* ---------------- PATTERN EXPLORER ---------------- */
+
+      var state = { axis: "ALL", risk: "ALL", query: "" };
+
+      function normalizeTr(s) {
+        return String(s || "").toLocaleLowerCase("tr-TR");
+      }
+
+      function renderPatterns() {
+        var grid = document.getElementById("pattern-grid");
+        var status = document.getElementById("pattern-status");
+        grid.textContent = "";
+
+        var q = normalizeTr(state.query.trim());
+        var filtered = DATA.oruntuler.filter(function (item) {
+          if (state.axis !== "ALL" && item.eksen !== state.axis) return false;
+          if (state.risk !== "ALL" && item.risk_seviyesi !== state.risk) return false;
+          if (q) {
+            var hay = normalizeTr(
+              item.kod + " " +
+              item.baslik + " " +
+              item.eksen + " " +
+              (AXIS_LABELS[item.eksen] || "") + " " +
+              (ROOT_LABELS[item.birincil_kok_neden] || item.birincil_kok_neden) + " " +
+              item.saha_sinyal_kaynaklari.join(" ") + " " +
+              item.cozum_dokumani
+            );
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        status.textContent = filtered.length + " / " + DATA.oruntuler.length + " örüntü kodu listeleniyor.";
+
+        if (filtered.length === 0) {
+          grid.appendChild(el("div", { class: "empty-state" }, "Seçili filtrelerle eşleşen örüntü kodu bulunamadı. Aramayı sadeleştirmeyi veya filtreleri temizlemeyi deneyin."));
+          return;
+        }
+
+        filtered.forEach(function (item) {
+          var card = el("article", { class: "pattern-card" });
+
+          var top = el("div", { class: "pattern-top" });
+          top.appendChild(el("span", { class: "code-badge" }, item.kod));
+          top.appendChild(el("span", { class: "risk-badge risk-" + item.risk_seviyesi }, RISK_LABELS[item.risk_seviyesi] || item.risk_seviyesi));
+          card.appendChild(top);
+
+          card.appendChild(el("h3", null, item.baslik));
+
+          var meta = el("div", { class: "pattern-meta" });
+          var axisLine = el("div");
+          axisLine.appendChild(el("strong", null, "Eksen: "));
+          axisLine.appendChild(document.createTextNode(AXIS_LABELS[item.eksen] || item.eksen));
+          meta.appendChild(axisLine);
+
+          var rootLine = el("div");
+          rootLine.appendChild(el("strong", null, "Kök neden: "));
+          rootLine.appendChild(document.createTextNode(ROOT_LABELS[item.birincil_kok_neden] || item.birincil_kok_neden));
+          meta.appendChild(rootLine);
+
+          var tags = el("div", { class: "tag-list" });
+          item.saha_sinyal_kaynaklari.forEach(function (sig) {
+            tags.appendChild(el("span", { class: "signal-tag" }, sig));
+          });
+          meta.appendChild(tags);
+          card.appendChild(meta);
+
+          var links = el("div", { class: "pattern-links" });
+          links.appendChild(el("a", {
+            href: BLOB_BASE + item.cozum_dokumani,
+            target: "_blank",
+            rel: "noopener noreferrer"
+          }, "Çözüm / Rehber ↗"));
+          links.appendChild(el("a", {
+            href: BLOB_BASE + item.taksonomi_dokumani + "#" + item.kod.toLowerCase(),
+            target: "_blank",
+            rel: "noopener noreferrer"
+          }, "Taksonomi ↗"));
+          card.appendChild(links);
+
+          grid.appendChild(card);
+        });
+      }
+
+      function initPatternControls() {
+        var axisBtns = document.querySelectorAll("[data-filter-axis]");
+        var riskBtns = document.querySelectorAll("[data-filter-risk]");
+        var searchInput = document.getElementById("pattern-search");
+        var resetBtn = document.getElementById("pattern-reset");
+
+        axisBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.axis = btn.getAttribute("data-filter-axis");
+            axisBtns.forEach(function (b) {
+              b.setAttribute("aria-pressed", String(b === btn));
+            });
+            renderPatterns();
+          });
+        });
+
+        riskBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.risk = btn.getAttribute("data-filter-risk");
+            riskBtns.forEach(function (b) {
+              b.setAttribute("aria-pressed", String(b === btn));
+            });
+            renderPatterns();
+          });
+        });
+
+        searchInput.addEventListener("input", function () {
+          state.query = searchInput.value;
+          renderPatterns();
+        });
+
+        resetBtn.addEventListener("click", function () {
+          state.axis = "ALL";
+          state.risk = "ALL";
+          state.query = "";
+          searchInput.value = "";
+          axisBtns.forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b.getAttribute("data-filter-axis") === "ALL"));
+          });
+          riskBtns.forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b.getAttribute("data-filter-risk") === "ALL"));
+          });
+          renderPatterns();
+        });
+
+        renderPatterns();
+      }
+
+      /* ---------------- MATURITY SELF-ASSESSMENT (S1–S4) ---------------- */
+
+      var MATURITY_GROUPS = [
+        {
+          title: "1. Politika ve Bağımsız Başvuru Mekanizması",
+          items: [
+            {
+              id: "M01",
+              text: "Üniversite senatosunca kabul edilmiş, açık ve erişilebilir bir psikolojik taciz / yıldırma önleme yönergesi yürürlükte mi?",
+              action: "Örnek 32+1 maddelik senato yönergesini uyarlayıp resmî mevzuat sayfasında yayımlayın.",
+              doc: "araclar-ve-sablonlar/ornek-universite-yonergesi.md"
+            },
+            {
+              id: "M02",
+              text: "Şikâyet hattı veya etik/ombudsmanlık birimi, şikâyet edilen kişinin hiyerarşik onay zincirinden tamamen bağımsız mı?",
+              action: "Hiyerarşik bağımsızlığa sahip, doğrudan senato veya mütevelli dışı raporlayan ombudsmanlık birimi kurun.",
+              doc: "cozum-tasarimlari/ombudsmanlik-modeli.md"
+            },
+            {
+              id: "M03",
+              text: "Tüm yazılı başvurular EBYS evrak kayıt numarasıyla izleniyor ve başvuru sahibine belirlenen SLA süresi içinde yazılı gerekçeli dönüş yapılıyor mu?",
+              action: "Başvuru kayıt, süre takibi ve yazılı gerekçeli bildirim standardını devreye alın.",
+              doc: "hukuki-ve-idari-rehber/basvuru-yol-haritasi.md"
+            }
+          ]
+        },
+        {
+          title: "2. Şeffaf Değerlendirme, Yazarlık ve İş Yükü",
+          items: [
+            {
+              id: "M04",
+              text: "Sınav, ödev ve proje değerlendirmelerinde önceden ilan edilmiş nesnel rubrikler kullanılıyor ve itirazda ikinci okuyucu işletiliyor mu?",
+              action: "Ders izlencelerine zorunlu değerlendirme rubriği ve şeffaf yeniden inceleme akışı ekleyin.",
+              doc: "cozum-tasarimlari/seffaf-degerlendirme-rubrigi.md"
+            },
+            {
+              id: "M05",
+              text: "Araştırma projelerinde ve ortak yayınlarda katkı ve yazarlık sıralaması çalışma başında yazılı olarak (ICMJE/CRediT) kayıt altına alınıyor mu?",
+              action: "Proje başlangıcında imzalı katkı ve yazarlık paylaşım protokolünü zorunlu hâle getirin.",
+              doc: "araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md"
+            },
+            {
+              id: "M06",
+              text: "Akademik ve idari birimlerde ders, nöbet, komisyon ve idari iş yükü dağılımı şeffaf ve eşitlikçi biçimde her dönem yayımlanıyor mu?",
+              action: "Birim içi iş yükü matrisini dönem başında tüm personel erişimine açın ve dengesizlikleri raporlayın.",
+              doc: "araclar-ve-sablonlar/kampus-iklim-anketi.md"
+            }
+          ]
+        },
+        {
+          title: "3. Lisansüstü Danışmanlık ve Güç Dengesi",
+          items: [
+            {
+              id: "M07",
+              text: "Lisansüstü öğrenciler için danışman–öğrenci beklenti mutabakatı (toplantı sıklığı, geri dönüş SLA, mesai sınırı, izin) uygulanıyor mu?",
+              action: "Tez başlangıcında karşılıklı imzalanan danışman–öğrenci mutabakat metnini standartlaştırın.",
+              doc: "araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.md"
+            },
+            {
+              id: "M08",
+              text: "Tez süreçlerinde bağımsız eş-danışmanlık veya ikinci okuyucu bulunuyor ve danışman değişikliği misillemesiz prosedürle yürütülüyor mu?",
+              action: "Tekil bağımlılığı kıran eş-danışmanlık ve sürtünmesiz danışman değişikliği protokolünü benimseyin.",
+              doc: "cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.md"
+            },
+            {
+              id: "M09",
+              text: "Öğrenci kulüpleri, proje takımları ve kapalı dijital topluluklar için yazılı davranış kuralları ve bağımsız bildirim kanalı mevcut mu?",
+              action: "Topluluk ve laboratuvarlar için ortak davranış kuralları ile akran zorbalığı bildirim hattı tanımlayın.",
+              doc: "cozum-tasarimlari/topluluk-davranis-kurallari.md"
+            }
+          ]
+        },
+        {
+          title: "4. Ölçüm, Eğitim ve Misilleme Koruması",
+          items: [
+            {
+              id: "M10",
+              text: "Yıllık anonim kampus iklim anketi (k-anonimlik eşiği korunarak) uygulanıyor ve toplulaştırılmış sonuçlar şeffaflık raporuyla paylaşılıyor mu?",
+              action: "K-anonimlik uyumlu yıllık iklim anketini başlatıp JSON/CSV özet raporu yayımlayın.",
+              doc: "araclar-ve-sablonlar/kampus-iklim-anketi.md"
+            },
+            {
+              id: "M11",
+              text: "Yeni gelen öğrenciler, araştırma görevlileri ve yöneticiler için hak/sınır oryantasyonu ile seyirci müdahalesi eğitimi düzenli veriliyor mu?",
+              action: "Dönem başı oryantasyonuna uygulamalı hak/sınır ve etik mentorluk modüllerini dâhil edin.",
+              doc: "egitim-ve-atolye/README.md"
+            },
+            {
+              id: "M12",
+              text: "Bildirim yapanları ve tanıkları korumaya yönelik yazılı misilleme yasağı (geçici görevlendirme, not, kadro, referans güvencesi) fiilen denetleniyor mu?",
+              action: "Bildirim sonrası 12 aylık misilleme izleme ve KVKK uyumlu gizlilik kalkanı uygulayın.",
+              doc: "hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.md"
+            }
+          ]
+        }
+      ];
+
+      var ALL_QUESTIONS = [];
+      MATURITY_GROUPS.forEach(function (g) {
+        g.items.forEach(function (it) { ALL_QUESTIONS.push(it); });
+      });
+
+      function getMaturityLevel(score) {
+        if (score <= 6) {
+          return {
+            code: "S1",
+            label: "S1 · Başlangıç / Tepkisel",
+            desc: "Yazılı standartlar ve bağımsız başvuru kanalları eksik; sorunlar çoğunlukla kişiselleşir ve yüksek suskunluk riski taşır."
+          };
+        }
+        if (score <= 12) {
+          return {
+            code: "S2",
+            label: "S2 · Gelişmekte Olan",
+            desc: "Temel belgeler veya girişimler mevcut; ancak uygulama birimler arası tutarsızdır ve misilleme kaygısı sürmektedir."
+          };
+        }
+        if (score <= 18) {
+          return {
+            code: "S3",
+            label: "S3 · Kurumsallaşmış",
+            desc: "Çoğu yönetişim mekanizması tanımlı ve izlenebilirdir; düzenli yıllık ölçüm, eş-danışmanlık ve bağımsız denetimle pekiştirilmelidir."
+          };
+        }
+        return {
+          code: "S4",
+          label: "S4 · Örnek / Önleyici",
+          desc: "Bağımsız ombudsmanlık, açık yıllık şeffaflık raporlaması ve güçlü önleyici iklim kültürü kurumsal düzeyde olgunlaşmıştır."
+        };
+      }
+
+      var answers = {};
+
+      function updateMaturityUI() {
+        var answeredCount = 0;
+        var totalScore = 0;
+        var weakItems = [];
+
+        ALL_QUESTIONS.forEach(function (q) {
+          if (answers[q.id] !== undefined) {
+            answeredCount += 1;
+            totalScore += answers[q.id];
+            if (answers[q.id] < 2) {
+              weakItems.push({ q: q, val: answers[q.id] });
+            }
+          }
+        });
+
+        weakItems.sort(function (a, b) { return a.val - b.val; });
+
+        var card = document.getElementById("score-card");
+        var scoreVal = document.getElementById("score-value");
+        var badge = document.getElementById("level-badge");
+        var desc = document.getElementById("level-desc");
+        var note = document.getElementById("answered-note");
+        var fill = document.getElementById("score-fill");
+        var bar = document.getElementById("score-progressbar");
+        var recsList = document.getElementById("recs-list");
+
+        scoreVal.textContent = String(totalScore);
+        note.textContent = "Yanıtlanan: " + answeredCount + " / " + ALL_QUESTIONS.length + " soru" +
+          (answeredCount < ALL_QUESTIONS.length ? " (tüm sorular yanıtlandığında nihai seviye kesinleşir)" : " — değerlendirme tamamlandı.");
+
+        var pct = Math.round((totalScore / 24) * 100);
+        fill.style.width = pct + "%";
+        bar.setAttribute("aria-valuenow", String(totalScore));
+
+        card.className = "score-card";
+        if (answeredCount === 0) {
+          badge.textContent = "Henüz Başlanmadı";
+          desc.textContent = "Seviye ve öncelikli eylem önerilerini görmek için 12 yönetişim sorusunu yanıtlayın.";
+          fill.style.backgroundColor = "#0D9488";
+        } else {
+          var lvl = getMaturityLevel(totalScore);
+          card.classList.add("level-" + lvl.code);
+          badge.textContent = lvl.label;
+          desc.textContent = lvl.desc;
+          var colorMap = { S1: "#B91C1C", S2: "#D97706", S3: "#0D9488", S4: "#047857" };
+          fill.style.backgroundColor = colorMap[lvl.code];
+        }
+
+        recsList.textContent = "";
+        if (answeredCount === 0) {
+          recsList.appendChild(el("li", { class: "ok-item" }, "Henüz düşük puanlı alan seçilmedi. Soruları yanıtladıkça somut çözüm bağlantıları burada belirecektir."));
+        } else if (weakItems.length === 0) {
+          recsList.appendChild(el("li", { class: "ok-item" }, "Yanıtlanan tüm alanlarda 'Evet (2)' seçildi. Yıllık bağımsız denetim ve dışsal kıyasla bu düzeyi koruyun."));
+        } else {
+          weakItems.slice(0, 6).forEach(function (w) {
+            var li = el("li", { class: w.val === 0 ? "priority-high" : "" });
+            var tag = w.val === 0 ? "Öncelikli Eksik (0)" : "Geliştirilebilir (1)";
+            li.appendChild(el("strong", null, w.q.id + " · " + tag));
+            li.appendChild(document.createTextNode(w.q.action + " "));
+            li.appendChild(el("a", {
+              href: BLOB_BASE + w.q.doc,
+              target: "_blank",
+              rel: "noopener noreferrer"
+            }, "Şablon / Rehber ↗"));
+            recsList.appendChild(li);
+          });
+          if (weakItems.length > 6) {
+            recsList.appendChild(el("li", null, "Toplam " + weakItems.length + " iyileştirme alanı var; tamamı indirilen Markdown eylem planına eklenir."));
+          }
+        }
+      }
+
+      function buildMarkdownPlan() {
+        var answered = ALL_QUESTIONS.filter(function (q) { return answers[q.id] !== undefined; }).length;
+        var score = ALL_QUESTIONS.reduce(function (acc, q) {
+          return acc + (answers[q.id] !== undefined ? answers[q.id] : 0);
+        }, 0);
+        var lvl = getMaturityLevel(score);
+        var today = new Date().toISOString().slice(0, 10);
+
+        var lines = [
+          "# Üniversite / Birim Olgunluk Öz-Değerlendirme ve Eylem Planı",
+          "",
+          "> **Kaynak:** akademik-ayna (`S1–S4` Öz-Değerlendirme Ölçeri) — Tarayıcı belleğinde yerel olarak üretildi.",
+          "> **Uyarı:** Bu çıktı kurumsal öz-değerlendirme amaçlıdır; hukuki danışmanlık yerine geçmez.",
+          "",
+          "- **Tarih:** " + today,
+          "- **Yanıtlanan Soru Sayısı:** " + answered + " / " + ALL_QUESTIONS.length,
+          "- **Toplam Puan:** " + score + " / 24",
+          "- **Olgunluk Seviyesi:** **" + lvl.label + "**",
+          "- **Özet Değerlendirme:** " + lvl.desc,
+          "",
+          "## 1. Soru Bazlı Yanıt Tablosu",
+          "",
+          "| Kod | Ölçüt | Yanıt | Puan |",
+          "| --- | --- | --- | --- |"
+        ];
+
+        var labelFor = { 2: "Evet", 1: "Kısmen", 0: "Hayır" };
+        ALL_QUESTIONS.forEach(function (q) {
+          var v = answers[q.id];
+          lines.push("| " + q.id + " | " + q.text + " | " + (v === undefined ? "Yanıtlanmadı" : labelFor[v]) + " | " + (v === undefined ? "—" : v) + " |");
+        });
+
+        lines.push("", "## 2. Öncelikli Eylem Planı (Puanı 0 veya 1 Olan Alanlar)", "");
+
+        var urgent = ALL_QUESTIONS.filter(function (q) { return answers[q.id] === 0; });
+        var partial = ALL_QUESTIONS.filter(function (q) { return answers[q.id] === 1; });
+
+        if (urgent.length === 0 && partial.length === 0) {
+          lines.push("Yanıtlanan maddelerde eksik veya kısmi alan işaretlenmedi. Mevcut standartların yıllık denetimle sürdürülmesi önerilir.");
+        } else {
+          if (urgent.length > 0) {
+            lines.push("### Kısa Vade / Yüksek Öncelik (0–3 Ay — Puan: 0)", "");
+            urgent.forEach(function (q) {
+              lines.push("- [ ] **" + q.id + ":** " + q.action + " — Kaynak: " + BLOB_BASE + q.doc);
+            });
+            lines.push("");
+          }
+          if (partial.length > 0) {
+            lines.push("### Orta Vade / Güçlendirme (3–9 Ay — Puan: 1)", "");
+            partial.forEach(function (q) {
+              lines.push("- [ ] **" + q.id + ":** " + q.action + " — Kaynak: " + BLOB_BASE + q.doc);
+            });
+            lines.push("");
+          }
+        }
+
+        lines.push(
+          "## 3. Önerilen İzleme Adımları",
+          "",
+          "- [ ] İyileştirme maddeleri için sorumlu kurul/birim ve hedef tarih atayın.",
+          "- [ ] 6–12 ay sonra ölçeri aynı birimlerde yeniden uygulayıp `S1–S4` ilerlemesini belgeleyin.",
+          "- [ ] Yıllık k-anonim iklim anketi özetini şeffaflık raporu olarak paylaşın.",
+          ""
+        );
+
+        return lines.join("\n");
+      }
+
+      function initMaturityForm() {
+        var form = document.getElementById("maturity-form");
+        form.textContent = "";
+
+        MATURITY_GROUPS.forEach(function (group) {
+          var box = el("div", { class: "q-group" });
+          box.appendChild(el("h3", { class: "q-group-title" }, group.title));
+
+          group.items.forEach(function (q) {
+            var item = el("div", { class: "q-item" });
+            var fs = el("fieldset");
+            var legend = el("legend");
+            legend.appendChild(el("span", { class: "q-num" }, q.id));
+            legend.appendChild(document.createTextNode(q.text));
+            fs.appendChild(legend);
+
+            var optsWrap = el("div", { class: "q-options" });
+            [
+              { val: 2, label: "Evet (2)" },
+              { val: 1, label: "Kısmen (1)" },
+              { val: 0, label: "Hayır (0)" }
+            ].forEach(function (o) {
+              var optId = q.id + "_" + o.val;
+              var wrap = el("span", { class: "q-opt" });
+              var input = el("input", {
+                type: "radio",
+                name: q.id,
+                id: optId,
+                value: String(o.val)
+              });
+              input.addEventListener("change", function () {
+                answers[q.id] = o.val;
+                updateMaturityUI();
+              });
+              var lbl = el("label", { for: optId }, o.label);
+              wrap.appendChild(input);
+              wrap.appendChild(lbl);
+              optsWrap.appendChild(wrap);
+            });
+
+            fs.appendChild(optsWrap);
+            item.appendChild(fs);
+            box.appendChild(item);
+          });
+
+          form.appendChild(box);
+        });
+
+        document.getElementById("reset-maturity-btn").addEventListener("click", function () {
+          answers = {};
+          form.reset();
+          updateMaturityUI();
+        });
+
+        document.getElementById("download-plan-btn").addEventListener("click", function () {
+          var md = buildMarkdownPlan();
+          var blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "akademik-ayna-olgunluk-eylem-plani.md";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        });
+
+        updateMaturityUI();
+      }
+
+      /* ---------------- INIT ---------------- */
+      hydrateKPIs();
+      renderCharts();
+      renderStudiesTable();
+      initPatternControls();
+      initMaturityForm();
+    })();
+  </script>
+</body>
+</html>

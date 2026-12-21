@@ -141,7 +141,7 @@ def check_filenames(paths: list[Path]) -> list[str]:
     return errors
 
 
-PII_EXTS = {".md", ".yml", ".yaml", ".json", ".csv", ".txt", ".html"}
+PII_EXTS = {".md", ".yml", ".yaml", ".json", ".csv", ".txt", ".html", ".js"}
 LANDLINE_RE = re.compile(r"(?<!\w)(?:\+90[\s-]?)?\(0?[234]\d{2}\)[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}(?!\w)")
 EXT_HTML_REF_RE = re.compile(r"""(?:<script[^>]+src|<link[^>]+href)\s*=\s*["']https?://""", re.IGNORECASE)
 

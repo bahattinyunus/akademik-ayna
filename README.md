@@ -6,7 +6,7 @@
 
 [![İçerik Lisansı: CC BY-SA 4.0](https://img.shields.io/badge/Icerik-CC%20BY--SA%204.0-lightgrey.svg)](#lisans)
 [![Araç Lisansı: MIT](https://img.shields.io/badge/Araclar-MIT-blue.svg)](#lisans)
-[![Durum: v1.1](https://img.shields.io/badge/Durum-v1.1%20Saha%20Istihbarati%20%26%20Veri-success.svg)](#yol-haritasi)
+[![Durum: v2.0](https://img.shields.io/badge/Durum-v2.0%20Tam%20Platform%20%26%20Web%20Portali-success.svg)](#yol-haritasi)
 [![Odak: Kök Neden ve Çözüm](https://img.shields.io/badge/Odak-Kok%20Neden%20%26%20Cozum-0e8a16.svg)](#kök-nedenden-çözüme-dönüşüm-matrisi)
 
 ![akademik-ayna hero illüstrasyonu](./gorseller/hero-akademik-ayna.jpg)
@@ -127,7 +127,7 @@ Bu depodaki her çözüm önerisi, doğrudan bir veya birden fazla kök nedene b
 
 ## Kapsamlı Araştırma Raporları
 
-Projenin kanıt tabanını genişletmek için hazırlanan **11 doğrulanmış araştırma raporunun** tamamına [arastirmalar/README.md](./arastirmalar/README.md) indeksinden ulaşabilirsiniz:
+Projenin kanıt tabanını genişletmek için hazırlanan **12 doğrulanmış araştırma raporunun** tamamına [arastirmalar/README.md](./arastirmalar/README.md) indeksinden ulaşabilirsiniz:
 
 1. [Türkiye Akademik Literatür Taraması](./arastirmalar/turkiye-akademik-literatur-taramasi.md) (20 doğrulanmış makale ve tez)
 2. [Yargı Kararları ve İçtihat Analizi](./arastirmalar/yargi-kararlari-ve-ictihat-analizi.md) (22 yüksek yargı kararı: AYM, Danıştay, Yargıtay, Uyuşmazlık Mahkemesi)
@@ -140,6 +140,7 @@ Projenin kanıt tabanını genişletmek için hazırlanan **11 doğrulanmış ar
 9. [Politika ve Mevzuat Reform Önerileri](./arastirmalar/politika-ve-mevzuat-reform-onerileri.md) (`2025/3` analizi ve aktör bazlı yol haritası)
 10. [Ölçüm Metodolojisi ve Açık Veri Standardı](./arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md) (psikometrik rehber, `k >= 10` bastırma, JSON/CSV şeması, depo denetim notu)
 11. [Disiplin Bazlı Risk Analizleri](./arastirmalar/disiplin-bazli-risk-analizleri.md) (Tıp/Sağlık, Mühendislik/Lab, Sosyal/Beşeri, Mimarlık/Sanat, Hukuk/İİBF)
+12. [Zaman Çizelgesi ve Dönüm Noktaları (1981–2026)](./arastirmalar/zaman-cizelgesi-ve-donum-noktalari.md) (32 doğrulanmış mevzuat, yargı ve kurul dönüm noktası)
 
 Editoryal görsel galerisi: [gorseller/README.md](./gorseller/README.md) (14 görsel: 11 Nano Banana `.jpg` + 3 vektör `.svg`, `CC BY-SA 4.0`).
 
@@ -147,7 +148,7 @@ Editoryal görsel galerisi: [gorseller/README.md](./gorseller/README.md) (14 gö
 
 ## Saha İstihbaratı ve Doğrulanmış Veri Setleri
 
-Gerçek şikâyet istatistikleri, basına yansımış vakalar ve açık platform analizlerinin tamamı [saha-istihbarati/README.md](./saha-istihbarati/README.md) altında sentezlenmiş ve doğrulanmış açık veriler [veri-setleri/README.md](./veri-setleri/README.md) içine aktarılmıştır (**30** örüntü kodu, **9** dilekçe iskeleti, **19** araştırma & istihbarat raporu):
+Gerçek şikâyet istatistikleri, basına yansımış vakalar ve açık platform analizlerinin tamamı [saha-istihbarati/README.md](./saha-istihbarati/README.md) altında sentezlenmiş ve doğrulanmış açık veriler [veri-setleri/README.md](./veri-setleri/README.md) içine aktarılmıştır (**30** örüntü kodu, **11** dilekçe iskeleti, **20** araştırma & istihbarat raporu):
 
 1. [Resmî Şikâyet İstatistikleri](./saha-istihbarati/resmi-sikayet-istatistikleri.md) (ALO 170 `2011–2025`, KDK, TİHEK, CİMER, TBMM — 61 veri satırı)
 2. [Basına Yansımış Vakalar Analizi](./saha-istihbarati/basina-yansimis-vakalar-analizi.md) (21 anonim yapısal vaka dosyası)
@@ -166,12 +167,14 @@ Açık veri setleri: [dogrulanmis_saha_calismalari.csv](./veri-setleri/dogrulanm
 
 | Modül | İçerik ve Hızlı Erişim |
 | :--- | :--- |
+| **İnteraktif Web Portalı (`docs/`)** | [docs/index.html](./docs/index.html) ([kurulum](./docs/README.md)) — Doğrulanmış SVG istatistik panosu, 30 örüntü kodu gezgini, 12 soruluk `S1–S4` birim olgunluk ölçeri (Markdown eylem planı indirici) ve [çevrimdışı olay günlüğü/tanı aracı](./docs/arac.html) |
+| **Uygulama Kitleri (`uygulama-rehberleri/`)** | [uygulama-rehberleri/README.md](./uygulama-rehberleri/README.md) — 12 slaytlık Senato sunum paketi, 14 haftalık bölüm/enstitü pilot kılavuzu, 7 günlük kulüp kurulum kiti ve 0–180. gün kriz/başvuru SOP'u |
 | **Rol Bazlı Saha Rehberleri** | [rol-rehberleri/README.md](./rol-rehberleri/README.md) — Lisans öğrencisi, lisansüstü/Arş. Gör., akademisyen/idari personel, tanık/destekçi ve yönetici (30/60/90 günlük plan) rehberleri |
 | **Eğitim ve Atölye Müfredatı** | [egitim-ve-atolye/README.md](./egitim-ve-atolye/README.md) — 60 dk oryantasyon, 5D seyirci müdahalesi (8 senaryo) ve 90 dk etik mentorluk/CRediT atölyesi |
 | **Kurumsal Yönerge ve Mutabakatlar** | [Örnek Senato Yönergesi](./araclar-ve-sablonlar/ornek-universite-yonergesi.md) (32+1 madde) · [Danışman–Öğrenci Mutabakatı](./araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.md) · [CRediT/ICMJE Yazarlık Protokolü](./araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md) |
-| **İletişim ve Başvuru Araçları** | [12 Sınır Koyma/Teyit Şablonu](./araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.md) · [9 Dilekçe İskeleti](./araclar-ve-sablonlar/dilekce-iskeletleri.md) · [Olay Günlüğü](./araclar-ve-sablonlar/olay-gunlugu-sablonu.md) |
+| **İletişim ve Başvuru Araçları** | [12 Sınır Koyma/Teyit Şablonu](./araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.md) · [11 Dilekçe İskeleti](./araclar-ve-sablonlar/dilekce-iskeletleri.md) · `dilekce_uretici.py` CLI · [Olay Günlüğü](./araclar-ve-sablonlar/olay-gunlugu-sablonu.md) |
 | **Çevrimdışı İnteraktif Araç & Açık Veri** | [acik-veri-ve-hesaplayicilar/README.md](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.md) — JSON Schema, örnek rapor/anket setleri, `iklim_analiz.py` CLI (`k >= 10`, Cronbach α, IQR) ve [%100 çevrimdışı HTML/JS aracı](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/cevrimdisi-olay-gunlugu-ve-tani-araci.html) |
-| **Sözlük, SSS ve İngilizce Sürüm** | [41 Kavramlık Sözlük + 25 SSS](./sozluk-ve-sss.md) · [English Overview (`README.en.md`)](./README.en.md) |
+| **Sözlük, SSS, Atıf ve İngilizce Sürüm** | [41 Kavramlık Sözlük + 25 SSS](./sozluk-ve-sss.md) · [CITATION.cff](./CITATION.cff) · [CHANGELOG.md](./CHANGELOG.md) · [English Overview](./README.en.md) · [CONTRIBUTING.en.md](./CONTRIBUTING.en.md) |
 
 ---
 
@@ -202,8 +205,11 @@ Ayrıntılı rehberler: [Başvuru Yol Haritası](./hukuki-ve-idari-rehber/basvur
 akademik-ayna/
 ├── README.md                                          # [hazır] Genel çerçeve ve çözüm matrisi (TR)
 ├── README.en.md                                       # [hazır] Uluslararası özet ve rehber (EN)
+├── CITATION.cff                                       # [hazır] Akademik atıf dosyası (CFF 1.2.0)
+├── CHANGELOG.md                                       # [hazır] Sürüm tarihçesi
 ├── sozluk-ve-sss.md                                   # [hazır] 41 kavramlık sözlük ve 25 SSS
-├── CONTRIBUTING.md                                    # [hazır] Katkı ve anonimleştirme kuralları
+├── CONTRIBUTING.md                                    # [hazır] Katkı ve anonimleştirme kuralları (TR)
+├── CONTRIBUTING.en.md                                 # [hazır] Katkı ve anonimleştirme kuralları (EN)
 ├── CODE_OF_CONDUCT.md                                 # [hazır] Katılımcı davranış kuralları
 ├── LICENSE                                            # [hazır] Çift lisans (CC BY-SA 4.0 & MIT)
 ├── .gitignore                                         # [hazır] Özel günlük ve geçici dosya koruması
@@ -214,7 +220,20 @@ akademik-ayna/
 │   │   ├── oruntu-bildirimi.yml                       # [hazır] Anonim örüntü bildirim formu
 │   │   └── cozum-onerisi.yml                          # [hazır] Çözüm protokolü öneri formu
 │   └── workflows/
-│       └── kalite-ve-gizlilik-kontrol.yml             # [hazır] PII, link, YAML, JSON, HTML ve CLI CI testi
+│       ├── kalite-ve-gizlilik-kontrol.yml             # [hazır] Tam CI, PII, CLI ve unittest kontrolü
+│       └── pages.yml                                  # [hazır] GitHub Pages otomatik dağıtım iş akışı
+├── docs/
+│   ├── README.md                                      # [hazır] Portal önizleme ve Pages kurulum rehberi
+│   ├── index.html                                     # [hazır] Sıfır bağımlılıklı interaktif web portalı
+│   ├── arac.html                                      # [hazır] Senkronize çevrimdışı günlük/tanı aracı
+│   ├── data.js                                        # [hazır] Deterministik doğrulanmış veri paketi
+│   └── assets/                                        # [hazır] Seçilmiş editoryal görseller
+├── uygulama-rehberleri/
+│   ├── README.md                                      # [hazır] Uygulama kitleri indeksi
+│   ├── senato-sunum-ve-ikna-paketi.md                 # [hazır] 12 slaytlık senato sunum iskeleti
+│   ├── bolum-ve-enstitu-pilot-uygulama-kilavuzu.md    # [hazır] 14 haftalık pilot kılavuzu
+│   ├── ogrenci-kulubu-kurulum-kiti.md                 # [hazır] 7 günlük kulüp kurulum planı
+│   └── kriz-ve-basvuru-akisi-protokolu.md             # [hazır] 0–180. gün ombudsman kriz SOP'u
 ├── rol-rehberleri/
 │   ├── README.md                                      # [hazır] Rol seçici ve ilk 48 saat matrisi
 │   ├── lisans-ogrencisi-rehberi.md                    # [hazır] Lisans öğrencisi saha rehberi
@@ -251,7 +270,7 @@ akademik-ayna/
 │   └── es-danismanlik-ve-degisiklik-protokolu.md      # [hazır] Eş-danışmanlık ve sürtünmesiz değişiklik
 ├── araclar-ve-sablonlar/
 │   ├── olay-gunlugu-sablonu.md                        # [hazır] Standart olay kayıt şablonu ve örnek
-│   ├── dilekce-iskeletleri.md                         # [hazır] 9 kurumsal başvuru dilekçe iskeleti
+│   ├── dilekce-iskeletleri.md                         # [hazır] 11 kurumsal başvuru dilekçe iskeleti
 │   ├── iletisim-ve-sinir-koyma-sablonlari.md          # [hazır] 12 yazılı teyit ve sınır koyma şablonu
 │   ├── ornek-universite-yonergesi.md                  # [hazır] 32+1 maddelik senato yönerge taslağı
 │   ├── danisman-ogrenci-mutabakat-metni.md            # [hazır] İmzalanabilir AAMC uyarlamalı mutabakat
@@ -264,10 +283,17 @@ akademik-ayna/
 │   │   ├── ornek_ombudsmanlik_ozet.csv                # [hazır] Kurgusal eksen özeti CSV
 │   │   ├── ornek_iklim_anketi_ozet.csv                # [hazır] Kurgusal 3 birimli anket CSV
 │   │   ├── iklim_analiz.py                            # [hazır] k>=10 bastırma + Cronbach α + IQR CLI
+│   │   ├── dilekce_uretici.py                         # [hazır] 11 şablonlu yerel dilekçe üretici CLI
 │   │   └── cevrimdisi-olay-gunlugu-ve-tani-araci.html # [hazır] %100 çevrimdışı 3 sekmeli web aracı
 │   └── dogrulama-araclari/
 │       ├── README.md                                  # [hazır] Doğrulama aracı kullanım rehberi
-│       └── kontroller.py                              # [hazır] Dosya adı, UTF-8, PII, link, YAML, JSON, HTML
+│       ├── kontroller.py                              # [hazır] Dosya adı, UTF-8, PII, link, YAML, JSON, HTML, JS
+│       └── site_senkronize.py                         # [hazır] docs/ veri ve araç senkronizasyon betiği
+├── tests/
+│   ├── __init__.py                                    # [hazır] Test paketi
+│   ├── test_kontroller.py                             # [hazır] kontroller.py birim testleri
+│   ├── test_iklim_ve_veri.py                          # [hazır] iklim_analiz ve veri_ozetleyici testleri
+│   └── test_araclar_v2.py                             # [hazır] dilekce_uretici ve site_senkronize testleri
 ├── arastirmalar/
 │   ├── README.md                                      # [hazır] 11 araştırma raporu indeksi
 │   ├── turkiye-akademik-literatur-taramasi.md         # [hazır] 20 doğrulanmış makale ve tez
@@ -281,6 +307,7 @@ akademik-ayna/
 │   ├── politika-ve-mevzuat-reform-onerileri.md        # [hazır] 2025/3 analizi ve reform yol haritası
 │   ├── olcum-metodolojisi-ve-acik-veri-standardi.md   # [hazır] k>=10, JSON/CSV şema ve denetim
 │   └── disiplin-bazli-risk-analizleri.md              # [hazır] 5 akademik disiplin risk analizi
+│   └── zaman-cizelgesi-ve-donum-noktalari.md          # [hazır] 1981–2026 doğrulanmış zaman çizelgesi
 ├── saha-istihbarati/
 │   ├── README.md                                      # [hazır] 8 istihbarat raporu ve boşluk sentezi
 │   ├── resmi-sikayet-istatistikleri.md                # [hazır] ALO 170, KDK, TİHEK, CİMER, TBMM
@@ -311,7 +338,10 @@ akademik-ayna/
 Pull Request açmadan önce dosya adlarını, gizlilik/PII taramasını, dahili Markdown bağlantılarını/başlık anchor'larını ve `.github/` YAML şablonlarını kontrol etmek için sıfır bağımlılıklı doğrulama aracını çalıştırabilirsiniz:
 
 ```bash
+python araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py --check
 python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py
+python veri-setleri/veri_ozetleyici.py
+python -m unittest discover -s tests -v
 ```
 
 Ayrıntılar için [Doğrulama Araçları README](./araclar-ve-sablonlar/dogrulama-araclari/README.md) dosyasına bakın.
@@ -326,6 +356,7 @@ Ayrıntılar için [Doğrulama Araçları README](./araclar-ve-sablonlar/dogrula
 - [x] **Faz 3 — Kapsamlı Araştırma Sentezi ve Görsel Kimlik (`v0.4`):** 10 doğrulanmış araştırma raporu (`arastirmalar/`), 8 tutarlı editoryal illüstrasyon (`gorseller/`) ve açık veri/psikometri standardı.
 - [x] **Faz 4 — Tam Donanımlı Platform (`v1.0`):** 5 rol rehberi, 3 eğitim/atölye modülü, 32+1 maddelik örnek senato yönergesi, danışman–öğrenci mutabakatı, CRediT/ICMJE yazarlık protokolü, 12 iletişim şablonu, 8 dilekçe iskeleti, 11. araştırma raporu (disiplin bazlı analiz), 41 kavramlık sözlük + 25 SSS, İngilizce rehber (`README.en.md`), JSON Schema & `iklim_analiz.py` CLI, %100 çevrimdışı interaktif HTML/JS aracı ve 14 görsel (`11` Nano Banana + `3` vektör SVG).
 - [x] **Faz 5 — Saha İstihbaratı ve Veri Odaklı Güncelleme (`v1.1`):** 8 saha istihbaratı raporu (`saha-istihbarati/`), 2 doğrulanmış CSV veri seti + `veri_ozetleyici.py` (`veri-setleri/`), `22 → 30` örüntü kodu genişletmesi, 9. dilekçe iskeleti (`2547 m. 13/b-4`), başvuru otopsisi kontrol listesi ve çevrimdışı HTML aracının 30 kodla senkronizasyonu.
+- [x] **Faz 6 — İnteraktif Web Portalı, Uygulama Kitleri, CLI & Test Paketi (`v2.0`):** Sıfır bağımlılıklı GitHub Pages portalı (`docs/`), `site_senkronize.py`, 4 uygulama kiti (`uygulama-rehberleri/`), 11 şablonlu `dilekce_uretici.py`, P1 mevzuat ve `1981–2026` zaman çizelgesi, `CITATION.cff`, `CHANGELOG.md`, `CONTRIBUTING.en.md` ve `unittest` test paketi (`tests/`).
 
 ---
 

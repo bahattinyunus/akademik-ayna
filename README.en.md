@@ -164,16 +164,23 @@ See [Statüye Göre Mevzuat Özeti](./hukuki-ve-idari-rehber/mevzuat-ozeti.md), 
 akademik-ayna/
 ├── README.md                                          # Main Turkish overview
 ├── README.en.md                                       # This English overview
+├── CITATION.cff                                       # Academic citation metadata (CFF 1.2.0)
+├── CHANGELOG.md                                       # Release changelog
 ├── sozluk-ve-sss.md                                   # Turkish Glossary (41 terms) & FAQ (25 Q&As)
-├── CONTRIBUTING.md                                    # Contribution & anonymization rules
+├── CONTRIBUTING.md                                    # Contribution & anonymization rules (TR)
+├── CONTRIBUTING.en.md                                 # Contribution & anonymization rules (EN)
 ├── CODE_OF_CONDUCT.md                                 # Participant code of conduct
 ├── LICENSE                                            # Dual license (CC BY-SA 4.0 & MIT)
-├── .github/                                           # Issue/PR templates & CI workflow
+├── .github/                                           # Issue/PR templates, CI & GitHub Pages workflows
+├── docs/                                              # Zero-dependency interactive static web portal
+├── uygulama-rehberleri/                               # Senate deck, 14-week pilot, 7-day club & crisis SOP
+├── rol-rehberleri/                                    # 5 role-based field guides & 48-hour action matrix
+├── egitim-ve-atolye/                                  # 3 facilitation modules (orientation, 5D, ethics)
 ├── kok-neden-analizi/                                 # Macro/micro root causes & diagrams
 │   ├── makro-yapisal-faktorler.md
 │   ├── mikro-davranissal-faktorler.md
 │   └── nedensellik-diyagramlari/                      # Ishikawa & R1-R3/B1-B2 feedback loops
-├── vaka-taksonomisi/                                  # Anonymized pattern codes (OA, AA, AD, ID)
+├── vaka-taksonomisi/                                  # 30 anonymized pattern codes (OA, AA, AD, ID)
 ├── hukuki-ve-idari-rehber/                            # Roadmap, legislation matrix, evidence/KVKK
 ├── cozum-tasarimlari/                                 # Prevention & governance protocols
 │   ├── ombudsmanlik-modeli.md                         # Independent campus ombuds blueprint
@@ -181,14 +188,20 @@ akademik-ayna/
 │   ├── seffaf-degerlendirme-rubrigi.md                # Blind grading & appealable rubrics
 │   ├── acik-kaynak-arsiv-protokolu.md                 # Open archive against resource hoarding
 │   └── topluluk-davranis-kurallari.md                 # Club & project team code of conduct
-├── araclar-ve-sablonlar/                              # Practical templates & validator
+├── araclar-ve-sablonlar/                              # Templates, CLI tools & offline web tool
 │   ├── olay-gunlugu-sablonu.md                        # Incident log template (private use)
-│   ├── dilekce-iskeletleri.md                         # 4 institutional petition skeletons
-│   ├── kampus-iklim-anketi.md                         # 25-item anonymous early-warning survey
-│   └── dogrulama-araclari/kontroller.py               # Zero-dependency quality/PII validator
-├── arastirmalar/                                      # 10 verified research reports & index
+│   ├── dilekce-iskeletleri.md                         # 11 institutional petition skeletons
+│   ├── iletisim-ve-sinir-koyma-sablonlari.md          # 12 written boundary/confirmation templates
+│   ├── ornek-universite-yonergesi.md                  # 32+1 article model Senate directive
+│   ├── kampus-iklim-anketi.md                         # 25+3 item anonymous early-warning survey
+│   ├── acik-veri-ve-hesaplayicilar/                   # JSON Schema, iklim_analiz.py, dilekce_uretici.py, offline HTML tool
+│   └── dogrulama-araclari/                            # kontroller.py & site_senkronize.py
+├── tests/                                             # Zero-dependency Python unittest suite
+├── arastirmalar/                                      # 12 verified research reports & timeline
+├── saha-istihbarati/                                  # 8 field-intelligence & complaint analysis reports
+├── veri-setleri/                                      # Verified CSV datasets & veri_ozetleyici.py
 ├── kaynakca/resmi-raporlar-ve-makaleler.md            # Primary official & academic bibliography
-└── gorseller/                                         # 8 editorial illustrations (CC BY-SA 4.0)
+└── gorseller/                                         # 14 editorial illustrations (11 JPG + 3 SVG)
 ```
 
 ---
@@ -198,13 +211,16 @@ akademik-ayna/
 Before submitting a Pull Request, run the zero-dependency Python 3 validator from the repository root:
 
 ```bash
+python araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py --check
 python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py
+python veri-setleri/veri_ozetleyici.py
+python -m unittest discover -s tests -v
 ```
 
 It checks:
 1. **ASCII-only, space-free file and directory names**
 2. **UTF-8 encoding and non-empty image assets**
-3. **PII screening** across `.md`, `.yml`, and `.yaml` files (real email domains, Turkish mobile phone formats, and checksum-valid 11-digit national ID / TCKN patterns)
+3. **PII screening** across `.md`, `.yml`, `.yaml`, `.json`, `.csv`, `.txt`, `.html`, and `.js` files (real email domains, Turkish mobile/landline phone formats, and checksum-valid 11-digit national ID / TCKN patterns)
 4. **Relative Markdown links and GitHub-compatible heading anchors** (including Turkish Unicode slug rules)
 5. **Basic YAML structural checks** for `.github/` templates and workflows
 
@@ -214,7 +230,7 @@ See [araclar-ve-sablonlar/dogrulama-araclari/README.md](./araclar-ve-sablonlar/d
 
 ## Privacy, Anonymization, and Contribution Rules
 
-Please review [CONTRIBUTING.md](./CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) before opening an Issue or Pull Request:
+Please review [CONTRIBUTING.en.md](./CONTRIBUTING.en.md) ([TR](./CONTRIBUTING.md)) and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) before opening an Issue or Pull Request:
 
 - **Strictly prohibited:** Real names, usernames, emails, phone numbers, national IDs, identifying university/department/year/course combinations, screenshots, audio/video recordings, chat dumps, completed personal incident logs, or unverified accusations.
 - **Required for submissions:** Generalized systemic framing, primary source links for legal/statistical claims, alignment with at least one root cause and one preventive/corrective mechanism, and clean ASCII file/folder names.

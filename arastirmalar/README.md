@@ -1,6 +1,6 @@
 # Kapsamlı Araştırma Raporları (`arastirmalar/`)
 
-Bu dizin, `akademik-ayna` projesinin kanıt temelini oluşturan **11 derinlemesine araştırma raporunu** içerir. Tüm raporlar birincil resmî portallar, hakemli yayınlar, yüksek yargı kararları ve uluslararası standartlar taranarak hazırlanmış; doğrulanmamış istatistik, hayali karar numarası, sahte DOI ve kişisel veri (PII) içermeden derlenmiştir.
+Bu dizin, `akademik-ayna` projesinin kanıt temelini oluşturan **12 derinlemesine araştırma raporunu** içerir. Tüm raporlar birincil resmî portallar, hakemli yayınlar, yüksek yargı kararları ve uluslararası standartlar taranarak hazırlanmış; doğrulanmamış istatistik, hayali karar numarası, sahte DOI ve kişisel veri (PII) içermeden derlenmiştir.
 
 ## Araştırma Raporları İndeksi
 
@@ -17,6 +17,7 @@ Bu dizin, `akademik-ayna` projesinin kanıt temelini oluşturan **11 derinlemesi
 | 9 | [politika-ve-mevzuat-reform-onerileri.md](./politika-ve-mevzuat-reform-onerileri.md) | `2025/3` Cumhurbaşkanlığı Genelgesi analizi, `2547` ve vakıf üniversitesi mevzuat boşlukları, aktör bazlı (öğrenci → bölüm → senato → YÖK/yasa koyucu) eylem yol haritası. |
 | 10 | [olcum-metodolojisi-ve-acik-veri-standardi.md](./olcum-metodolojisi-ve-acik-veri-standardi.md) | `kampus-iklim-anketi.md` için psikometrik doğrulama rehberi, `k >= 10` ikincil hücre bastırma protokolü, yıllık şeffaflık raporu JSON/CSV açık veri şeması ve depo kalite denetim notu. |
 | 11 | [disiplin-bazli-risk-analizleri.md](./disiplin-bazli-risk-analizleri.md) | 5 disiplin kültüründe (Tıp/Sağlık, Mühendislik/Lab, Sosyal/Beşeri, Mimarlık/Sanat/Konservatuvar, Hukuk/İİBF) özgül riskler, doğrulanmış bulgular ve disipline özel önleyici çözümler. |
+| 12 | [zaman-cizelgesi-ve-donum-noktalari.md](./zaman-cizelgesi-ve-donum-noktalari.md) | **1981–2026** arası doğrulanmış mevzuat, yüksek yargı, kurul ve politika dönüm noktalarını kapsayan kronolojik zaman çizelgesi (32 olay) ve dönem şeması. |
 
 ## Görsel ve Uygulama Bağlantıları
 

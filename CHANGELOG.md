@@ -1,0 +1,112 @@
+# Değişiklik Günlüğü (Changelog)
+
+Bu dosya, `akademik-ayna` deposundaki sürümlerin [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzeninde özet tarihçesini sunar. Proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) yaklaşımını takip eder.
+
+> **Not:** `0.1.0`–`0.3.0` fazları depo kurulumunda tek başlangıç commit'i altında birlikte oluşturulmuş; `0.4.0`, `1.0.0` ve `1.1.0` sonraki genişleme commit'lerinde; `2.0.0` ise akademik atıf ve uluslararası katkı standartlarıyla yayınlanmıştır.
+
+## [2.0.0] - 2026-12-21
+
+### Eklendi
+- Akademik atıf üstverisi için CFF 1.2.0 formatında [`CITATION.cff`](./CITATION.cff) dosyası.
+- Depo tarihçesini ve gerçek dosya/özellik kapsamını izleyen [`CHANGELOG.md`](./CHANGELOG.md) dosyası.
+- Uluslararası araştırmacılar ve katkıcılar için anonimleştirme/KVKK kontrol listesi, kaynak doğrulama standartları, PR akışı ve yerel doğrulama komutlarını içeren [`CONTRIBUTING.en.md`](./CONTRIBUTING.en.md) rehberi.
+
+## [1.1.0] - 2026-12-21
+
+### Eklendi
+- [`saha-istihbarati/`](./saha-istihbarati/README.md) altında 8 saha istihbaratı raporu:
+  - [`resmi-sikayet-istatistikleri.md`](./saha-istihbarati/resmi-sikayet-istatistikleri.md)
+  - [`basina-yansimis-vakalar-analizi.md`](./saha-istihbarati/basina-yansimis-vakalar-analizi.md)
+  - [`ogrenci-sikayet-ve-yorum-analizi.md`](./saha-istihbarati/ogrenci-sikayet-ve-yorum-analizi.md)
+  - [`akademisyen-ve-asistan-tanikliklari.md`](./saha-istihbarati/akademisyen-ve-asistan-tanikliklari.md)
+  - [`idari-personel-ve-kirilgan-gruplar-raporu.md`](./saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.md)
+  - [`saha-anketleri-ve-nicel-bulgular.md`](./saha-istihbarati/saha-anketleri-ve-nicel-bulgular.md)
+  - [`dijital-sikayet-ve-kampus-dinamikleri.md`](./saha-istihbarati/dijital-sikayet-ve-kampus-dinamikleri.md)
+  - [`basvuru-basari-ve-basarisizlik-otopsisi.md`](./saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.md)
+- [`veri-setleri/`](./veri-setleri/README.md) altında doğrulanmış açık veri setleri ve sıfır bağımlılıklı doğrulama aracı:
+  - [`dogrulanmis_saha_calismalari.csv`](./veri-setleri/dogrulanmis_saha_calismalari.csv)
+  - [`oruntu_frekans_ve_risk_haritasi.csv`](./veri-setleri/oruntu_frekans_ve_risk_haritasi.csv)
+  - [`veri_ozetleyici.py`](./veri-setleri/veri_ozetleyici.py)
+
+### Değiştirildi
+- [`vaka-taksonomisi/`](./vaka-taksonomisi/README.md) dört eksendeki örüntü kodu sayısı **22 → 30** (`OA-01..08`, `AA-01..08`, `AD-01..07`, `ID-01..07`) olacak şekilde genişletildi.
+- [`araclar-ve-sablonlar/dilekce-iskeletleri.md`](./araclar-ve-sablonlar/dilekce-iskeletleri.md) dosyasına 9. dilekçe iskeleti (`2547 m. 13/b-4`) eklendi.
+- [`hukuki-ve-idari-rehber/basvuru-yol-haritasi.md`](./hukuki-ve-idari-rehber/basvuru-yol-haritasi.md) başvuru otopsisi kontrol bağlantılarıyla güncellendi.
+- [`araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/cevrimdisi-olay-gunlugu-ve-tani-araci.html`](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/cevrimdisi-olay-gunlugu-ve-tani-araci.html) 30 örüntü koduyla senkronize edildi.
+- [`.github/workflows/kalite-ve-gizlilik-kontrol.yml`](./.github/workflows/kalite-ve-gizlilik-kontrol.yml) içine `veri_ozetleyici.py` smoke testi eklendi; [`README.md`](./README.md) ve [`README.en.md`](./README.en.md) güncellendi.
+
+## [1.0.0] - 2026-12-21
+
+### Eklendi
+- [`rol-rehberleri/`](./rol-rehberleri/README.md) altında 5 rol bazlı rehber (`lisans-ogrencisi-rehberi.md`, `lisansustu-ve-arastirma-gorevlisi-rehberi.md`, `akademisyen-ve-idari-personel-rehberi.md`, `tanik-ve-destekci-rehberi.md`, `yonetici-ve-bolum-baskani-rehberi.md`).
+- [`egitim-ve-atolye/`](./egitim-ve-atolye/README.md) altında 3 atölye ve eğitim modülü (`oryantasyon-hak-ve-sinir-modulu.md`, `seyirci-mudahale-atolyesi.md`, `etik-mentorluk-ve-danismanlik-modulu.md`).
+- [`araclar-ve-sablonlar/`](./araclar-ve-sablonlar/ornek-universite-yonergesi.md) altında kurumsal şablonlar:
+  - [`ornek-universite-yonergesi.md`](./araclar-ve-sablonlar/ornek-universite-yonergesi.md)
+  - [`danisman-ogrenci-mutabakat-metni.md`](./araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.md)
+  - [`proje-yazarlik-ve-katki-protokolu.md`](./araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md)
+  - [`iletisim-ve-sinir-koyma-sablonlari.md`](./araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.md)
+- [`araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/`](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.md) paketi:
+  - [`seffaflik_raporu_sema.json`](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_sema.json)
+  - [`ornek_seffaflik_raporu.json`](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json)
+  - [`ornek_ombudsmanlik_ozet.csv`](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_ombudsmanlik_ozet.csv)
+  - [`ornek_iklim_anketi_ozet.csv`](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv)
+  - [`iklim_analiz.py`](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py) (`k >= 10` bastırma, Cronbach α, medyan/IQR)
+  - [`cevrimdisi-olay-gunlugu-ve-tani-araci.html`](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/cevrimdisi-olay-gunlugu-ve-tani-araci.html)
+- 11. araştırma raporu: [`arastirmalar/disiplin-bazli-risk-analizleri.md`](./arastirmalar/disiplin-bazli-risk-analizleri.md).
+- [`sozluk-ve-sss.md`](./sozluk-ve-sss.md) (41 kavramlık sözlük ve 25 SSS) ve uluslararası özet [`README.en.md`](./README.en.md).
+- [`gorseller/`](./gorseller/README.md) altında 6 yeni görsel: `acik-veri-ve-k-anonimlik.jpg`, `danismanlik-mutabakat-koprusu.jpg`, `mevzuat-ve-reform-mimarisi.jpg`, `disiplinler-arasi-kampus.svg`, `rol-rehberleri-pusula.svg`, `seyirci-mudahalesi-dayanisma.svg`.
+
+### Değiştirildi
+- [`araclar-ve-sablonlar/dilekce-iskeletleri.md`](./araclar-ve-sablonlar/dilekce-iskeletleri.md) genişletildi; [`cozum-tasarimlari/ombudsmanlik-modeli.md`](./cozum-tasarimlari/ombudsmanlik-modeli.md) ve [`araclar-ve-sablonlar/kampus-iklim-anketi.md`](./araclar-ve-sablonlar/kampus-iklim-anketi.md) açık veri araçlarıyla ilişkilendirildi.
+- [`araclar-ve-sablonlar/dogrulama-araclari/kontroller.py`](./araclar-ve-sablonlar/dogrulama-araclari/kontroller.py) JSON ve çevrimdışı HTML kontrolleriyle, [`.github/workflows/kalite-ve-gizlilik-kontrol.yml`](./.github/workflows/kalite-ve-gizlilik-kontrol.yml) `iklim_analiz.py` smoke testleriyle güçlendirildi.
+
+## [0.4.0] - 2026-12-21
+
+### Eklendi
+- [`arastirmalar/`](./arastirmalar/README.md) altında 10 araştırma raporu:
+  - [`turkiye-akademik-literatur-taramasi.md`](./arastirmalar/turkiye-akademik-literatur-taramasi.md)
+  - [`yargi-kararlari-ve-ictihat-analizi.md`](./arastirmalar/yargi-kararlari-ve-ictihat-analizi.md)
+  - [`kdk-ve-tihek-emsal-kararlari.md`](./arastirmalar/kdk-ve-tihek-emsal-kararlari.md)
+  - [`turkiye-universite-politika-ve-birimleri.md`](./arastirmalar/turkiye-universite-politika-ve-birimleri.md)
+  - [`uluslararasi-modeller-ve-kiyaslama.md`](./arastirmalar/uluslararasi-modeller-ve-kiyaslama.md)
+  - [`lisansustu-ve-arastirma-gorevlisi-raporu.md`](./arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md)
+  - [`akran-ve-dijital-zorbalik-raporu.md`](./arastirmalar/akran-ve-dijital-zorbalik-raporu.md)
+  - [`psikolojik-etki-ve-kurumsal-maliyet.md`](./arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.md)
+  - [`politika-ve-mevzuat-reform-onerileri.md`](./arastirmalar/politika-ve-mevzuat-reform-onerileri.md)
+  - [`olcum-metodolojisi-ve-acik-veri-standardi.md`](./arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md)
+- [`gorseller/`](./gorseller/README.md) dizini ve 8 editoryal illüstrasyon (`hero-akademik-ayna.jpg`, `dort-iliski-ekseni.jpg`, `kok-neden-buzdagi.jpg`, `cozum-mimarisi-ombudsman.jpg`, `hukuki-yol-haritasi.jpg`, `suskunluk-sarmali.jpg`, `acik-arsiv-ve-kampus-iklimi.jpg`, `seffaf-degerlendirme-ve-es-danismanlik.jpg`).
+
+### Değiştirildi
+- [`kaynakca/resmi-raporlar-ve-makaleler.md`](./kaynakca/resmi-raporlar-ve-makaleler.md), kök neden analizleri, çözüm tasarımları ve [`README.md`](./README.md) araştırma raporları ve görsellerle çapraz bağlandı.
+- [`araclar-ve-sablonlar/dogrulama-araclari/kontroller.py`](./araclar-ve-sablonlar/dogrulama-araclari/kontroller.py) görsel dosyası doğrulama kontrolleriyle güncellendi.
+
+## [0.3.0] - 2026-12-21
+
+### Eklendi
+- Birincil kaynakça: [`kaynakca/resmi-raporlar-ve-makaleler.md`](./kaynakca/resmi-raporlar-ve-makaleler.md).
+- Ölçüm ve başvuru şablonları: [`araclar-ve-sablonlar/kampus-iklim-anketi.md`](./araclar-ve-sablonlar/kampus-iklim-anketi.md) ve [`araclar-ve-sablonlar/dilekce-iskeletleri.md`](./araclar-ve-sablonlar/dilekce-iskeletleri.md).
+- Çözüm protokolleri: [`cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.md`](./cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.md) ve [`cozum-tasarimlari/seffaf-degerlendirme-rubrigi.md`](./cozum-tasarimlari/seffaf-degerlendirme-rubrigi.md).
+- Sistem diyagramları: [`kok-neden-analizi/nedensellik-diyagramlari/ishikawa-balik-kilcigi.md`](./kok-neden-analizi/nedensellik-diyagramlari/ishikawa-balik-kilcigi.md) ve [`kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.md`](./kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.md).
+- Sıfır bağımlılıklı kalite ve gizlilik doğrulama aracı ([`araclar-ve-sablonlar/dogrulama-araclari/kontroller.py`](./araclar-ve-sablonlar/dogrulama-araclari/kontroller.py) ve [`README.md`](./araclar-ve-sablonlar/dogrulama-araclari/README.md)).
+- GitHub Issue/PR şablonları ([`.github/ISSUE_TEMPLATE/config.yml`](./.github/ISSUE_TEMPLATE/config.yml), [`oruntu-bildirimi.yml`](./.github/ISSUE_TEMPLATE/oruntu-bildirimi.yml), [`cozum-onerisi.yml`](./.github/ISSUE_TEMPLATE/cozum-onerisi.yml), [`.github/PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_TEMPLATE.md)) ve CI iş akışı ([`.github/workflows/kalite-ve-gizlilik-kontrol.yml`](./.github/workflows/kalite-ve-gizlilik-kontrol.yml)).
+
+## [0.2.0] - 2026-12-21
+
+### Eklendi
+- Dört ilişki ekseninde yapılandırılmış vaka taksonomisi ([`vaka-taksonomisi/README.md`](./vaka-taksonomisi/README.md)):
+  - [`ogrenci-akademisyen.md`](./vaka-taksonomisi/ogrenci-akademisyen.md)
+  - [`akademisyen-akademisyen.md`](./vaka-taksonomisi/akademisyen-akademisyen.md)
+  - [`akran-ve-dijital-zorbalik.md`](./vaka-taksonomisi/akran-ve-dijital-zorbalik.md)
+  - [`idari-surecler.md`](./vaka-taksonomisi/idari-surecler.md)
+- Hukuki ve idari rehberler:
+  - [`hukuki-ve-idari-rehber/basvuru-yol-haritasi.md`](./hukuki-ve-idari-rehber/basvuru-yol-haritasi.md)
+  - [`hukuki-ve-idari-rehber/mevzuat-ozeti.md`](./hukuki-ve-idari-rehber/mevzuat-ozeti.md) (`2025/3` sayılı Cumhurbaşkanlığı Genelgesi dahil)
+  - [`hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.md`](./hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.md)
+
+## [0.1.0] - 2026-12-21
+
+### Eklendi
+- Depo kimliği ve yönetişim belgeleri: [`README.md`](./README.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md), [`LICENSE`](./LICENSE) (çift lisans: CC BY-SA 4.0 & MIT), [`.gitignore`](./.gitignore).
+- Temel kök neden analizleri: [`kok-neden-analizi/makro-yapisal-faktorler.md`](./kok-neden-analizi/makro-yapisal-faktorler.md) ve [`kok-neden-analizi/mikro-davranissal-faktorler.md`](./kok-neden-analizi/mikro-davranissal-faktorler.md).
+- Temel çözüm tasarımları: [`cozum-tasarimlari/ombudsmanlik-modeli.md`](./cozum-tasarimlari/ombudsmanlik-modeli.md), [`cozum-tasarimlari/acik-kaynak-arsiv-protokolu.md`](./cozum-tasarimlari/acik-kaynak-arsiv-protokolu.md) ve [`cozum-tasarimlari/topluluk-davranis-kurallari.md`](./cozum-tasarimlari/topluluk-davranis-kurallari.md).
+- Standart kişisel olay kayıt şablonu: [`araclar-ve-sablonlar/olay-gunlugu-sablonu.md`](./araclar-ve-sablonlar/olay-gunlugu-sablonu.md).

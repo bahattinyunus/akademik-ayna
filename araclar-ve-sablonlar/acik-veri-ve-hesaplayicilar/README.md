@@ -15,6 +15,7 @@ Bu dizin, [Anonim Kampüs İklim Anketi](../kampus-iklim-anketi.md) ile [Bağım
 | [ornek_ombudsmanlik_ozet.csv](./ornek_ombudsmanlik_ozet.csv) | Örnek CSV | `OA`, `AA`, `AD`, `ID` eksen bazlı ve `TOPLAM` satırlı kurgusal ombudsmanlık özeti (`n = 128`). |
 | [ornek_iklim_anketi_ozet.csv](./ornek_iklim_anketi_ozet.csv) | Örnek CSV | 25 kapalı uçlu madde (`q01`–`q25`, 1–5 Likert) ve 3 kurgusal birim içeren örnek anket verisi (`BIRIM_A`: 14, `BIRIM_B`: 12, `BIRIM_C`: 7 yanıt). |
 | [iklim_analiz.py](./iklim_analiz.py) | Python 3.10+ CLI | Sıfır dış bağımlılıklı analiz aracı. k-anonimlik birincil/ikincil bastırma, dağılım ölçüleri, Bottom-2-Box, Cronbach α ve risk sınıflandırması üretir. |
+| [dilekce_uretici.py](./dilekce_uretici.py) | Python 3.10+ CLI | %100 yerel, sıfır dış bağımlılıklı dilekçe taslağı üretici. `1`–`11` numaralı tüm şablonları (`--list`, `--sample`, `--json-input`, `--interactive`, `--output`) hukuki uyarı ve EBYS hatırlatmasıyla üretir. |
 
 ## `iklim_analiz.py` Kullanımı
 
@@ -74,6 +75,35 @@ Her boyut için:
   - `2.00 – 2.99`: Yüksek risk
   - `1.00 – 1.99`: Kritik sistemik sinyal
 
+## `dilekce_uretici.py` Kullanımı
+
+%100 yerel çalışan ve ağ bağlantısı gerektirmeyen dilekçe taslağı üreticisi `1`–`11` numaralı kurumsal başvuru şablonlarını (bkz. [dilekce-iskeletleri.md](../dilekce-iskeletleri.md)) tek bir CLI altında toplar. Üretilen her taslağın üstünde **hukuki sorumluluk reddi** ve **EBYS kayıt numarası hatırlatması** otomatik olarak yer alır.
+
+Tüm şablonları mevzuat ve kritik süre notlarıyla listeleme:
+
+```bash
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --list
+```
+
+İzinli yer tutucularla (`[Ad Soyad]`, `ad.soyad@ornek.edu.tr`, `[Üniversite Adı]` vb.) örnek dilekçe üretme:
+
+```bash
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --template 9 --sample
+```
+
+Yerel JSON dosyasından doldurma ve UTF-8 dosyaya kaydetme (eksik alanlar varsayılan yer tutucuyla korunur):
+
+```bash
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py \
+  --template 10 --json-input alanlar.json --output taslak.txt
+```
+
+Etkileşimli (adım adım terminal) doldurma:
+
+```bash
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --template 11 --interactive
+```
+
 ## Güvenlik ve k-Anonimlik İlkeleri
 
 1. **Birincil Bastırma (`SUPPRESSED_K10`):** Yanıt sayısı `n < min_k` (varsayılan `10`) olan birimler ayrı raporlanmaz; tam kişi sayıları ve skorları gizlenir.
@@ -86,5 +116,5 @@ Her boyut için:
 
 Bu depodaki [çift lisans yapısı](../../LICENSE) uyarınca:
 
-- **`iklim_analiz.py`** kaynak kodu **MIT Lisansı** ile lisanslanmıştır.
+- **`iklim_analiz.py`** ve **`dilekce_uretici.py`** kaynak kodları **MIT Lisansı** ile lisanslanmıştır.
 - Bu `README.md`, şema açıklamaları ve örnek şablon/veri belgeleri **CC BY-SA 4.0** ile sunulmaktadır.
