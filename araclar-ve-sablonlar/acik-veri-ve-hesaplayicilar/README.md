@@ -16,6 +16,9 @@ Bu dizin, [Anonim Kampüs İklim Anketi](../kampus-iklim-anketi.md) ile [Bağım
 | [ornek_iklim_anketi_ozet.csv](./ornek_iklim_anketi_ozet.csv) | Örnek CSV | 25 kapalı uçlu madde (`q01`–`q25`, 1–5 Likert) ve 3 kurgusal birim içeren örnek anket verisi (`BIRIM_A`: 14, `BIRIM_B`: 12, `BIRIM_C`: 7 yanıt). |
 | [iklim_analiz.py](./iklim_analiz.py) | Python 3.10+ CLI | Sıfır dış bağımlılıklı analiz aracı. k-anonimlik birincil/ikincil bastırma, dağılım ölçüleri, Bottom-2-Box, Cronbach α ve risk sınıflandırması üretir. |
 | [dilekce_uretici.py](./dilekce_uretici.py) | Python 3.10+ CLI | %100 yerel, sıfır dış bağımlılıklı dilekçe taslağı üretici. `1`–`11` numaralı tüm şablonları (`--list`, `--sample`, `--json-input`, `--interactive`, `--output`) hukuki uyarı ve EBYS hatırlatmasıyla üretir. |
+| `seffaflik_raporu_dogrulayici.py` | Python 3.10+ CLI *(tarayıcı dışı)* | `seffaflik_raporu_sema.json` şemasına göre yıllık şeffaflık raporu JSON dosyalarının yapısal uyumunu, toplam tutarlılığını ve `SUPPRESSED_K10` / `SUPPRESSED_SECONDARY` bastırma kurallarını doğrulayan yerel CLI aracı (çıkış kodu `0` = geçerli). |
+| `docs/iklim-analiz.html` | Çevrimdışı Web Arayüzü | `iklim_analiz.py` hesaplamalarının sunucuya veri göndermeden tarayıcıda çalışan etkileşimli web karşılığı. |
+| `docs/dilekce-araci.html` | Çevrimdışı Web Arayüzü | `dilekce_uretici.py` şablonlarının tarayıcıda %100 yerel çalışan dilekçe taslağı üretme arayüzü. |
 
 ## `iklim_analiz.py` Kullanımı
 
@@ -104,6 +107,30 @@ Etkileşimli (adım adım terminal) doldurma:
 python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --template 11 --interactive
 ```
 
+## `seffaflik_raporu_dogrulayici.py` Kullanımı
+
+Yıllık anonim şeffaflık raporu JSON dosyalarını Senato onayı ve kamuoyu duyurusu öncesinde [seffaflik_raporu_sema.json](./seffaflik_raporu_sema.json) şemasına, toplam tutarlılığına ve `SUPPRESSED_K10` / `SUPPRESSED_SECONDARY` kurallarına karşı yerel olarak doğrulamak için kullanılır. Süreç bütünlüğü ve onay rubriği için bkz. [Yıllık Şeffaflık Raporu Hazırlama Kılavuzu](../../uygulama-rehberleri/yillik-seffaflik-raporu-hazirlama-kilavuzu.md).
+
+```bash
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_dogrulayici.py \
+  araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json
+```
+
+Windows PowerShell tek satır örneği:
+
+```powershell
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_dogrulayici.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json
+```
+
+Yayımlama öncesinde `seffaflik_raporu_dogrulayici.py` ile birlikte PII ve bağlantı taraması yapan [kontroller.py](../dogrulama-araclari/kontroller.py) aracının da **`exit code = 0`** ile tamamlanması beklenir.
+
+## Çevrimdışı Web Karşılıkları (`docs/`)
+
+CLI araçlarını terminal kurmadan, %100 yerel ve ağ bağlantısı gerektirmeden tarayıcıda kullanmak için iki web karşılığı planlanmıştır:
+
+- **`docs/iklim-analiz.html`:** `iklim_analiz.py` aracının tarayıcı tabanlı karşılığı (`k >= 10` birincil ve ikincil bastırma, boyut skorları, Bottom-2-Box ve Cronbach α çıktıları).
+- **`docs/dilekce-araci.html`:** `dilekce_uretici.py` aracının tarayıcı tabanlı karşılığı (`1`–`11` numaralı dilekçe iskeletlerinin yer tutucularla yerel olarak doldurulması ve dışa aktarılması).
+
 ## Güvenlik ve k-Anonimlik İlkeleri
 
 1. **Birincil Bastırma (`SUPPRESSED_K10`):** Yanıt sayısı `n < min_k` (varsayılan `10`) olan birimler ayrı raporlanmaz; tam kişi sayıları ve skorları gizlenir.
@@ -116,5 +143,5 @@ python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --tem
 
 Bu depodaki [çift lisans yapısı](../../LICENSE) uyarınca:
 
-- **`iklim_analiz.py`** ve **`dilekce_uretici.py`** kaynak kodları **MIT Lisansı** ile lisanslanmıştır.
+- **`iklim_analiz.py`**, **`dilekce_uretici.py`** ve **`seffaflik_raporu_dogrulayici.py`** kaynak kodları **MIT Lisansı** ile lisanslanmıştır.
 - Bu `README.md`, şema açıklamaları ve örnek şablon/veri belgeleri **CC BY-SA 4.0** ile sunulmaktadır.

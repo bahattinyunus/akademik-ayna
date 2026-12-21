@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Yükseköğretim kurumlarında psikolojik taciz (mobbing) çoğu zaman yalnızca bireysel mizaç sorunlarından kaynaklanmaz. Karar alma mimarisi, denetim bağımsızlığı ve teşvik sistemleri belirli…">
+  <meta name="color-scheme" content="light dark">
   <title>Makro (Yapısal ve Kurumsal) Kök Nedenler — akademik-ayna</title>
+  <script>(function(){try{var s=localStorage.getItem("akademik-ayna-theme");var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=(s==="dark"||s==="light")?s:(d?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(_e){}})();</script>
   <style>
 :root {
   --navy: #0F172A;
@@ -35,8 +37,28 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
+[data-theme="dark"] {
+  --ivory: #0B1220;
+  --surface: #111A2E;
+  --surface-alt: #182338;
+  --border: #2C3B57;
+  --border-soft: #22304A;
+  --teal-soft: #134E4A;
+  --teal-tint: #0E2F31;
+  --teal-dark: #2DD4BF;
+  --amber-soft: #452907;
+  --amber-tint: #291B07;
+  --text: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --code-bg: #070C17;
+  --code-fg: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ivory: #0B1220;
     --surface: #111A2E;
     --surface-alt: #182338;
@@ -884,8 +906,25 @@ a:hover {
   }
 }
 
+.theme-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
 @media print {
-  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer, .theme-btn {
     display: none !important;
   }
   body {
@@ -917,7 +956,7 @@ a:hover {
 </head>
 <body>
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
-  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../dilekce-araci.html">Dilekçe Stüdyosu</a><a href="../../iklim-analiz.html">İklim Lab</a><a href="../../sure-hesaplayici.html">Süre Hesaplayıcı</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Koyu temaya geç">☾ Koyu</button></nav></div></header>
   <div class="page-shell">
     <nav class="breadcrumb" aria-label="Sayfa konumu">
       <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Kök Neden Analizi</span><span aria-hidden="true">/</span><span>Makro (Yapısal ve Kurumsal) Kök Nedenler</span>
@@ -1033,5 +1072,6 @@ a:hover {
     </div>
   </div>
   <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+  <script>(function(){var b=document.getElementById("theme-toggle");if(!b)return;function sync(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";b.setAttribute("aria-pressed",t==="dark"?"true":"false");b.setAttribute("aria-label",t==="dark"?"Açık temaya geç":"Koyu temaya geç");b.textContent=t==="dark"?"☀ Açık":"☾ Koyu";}sync();b.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";var next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("akademik-ayna-theme",next);}catch(_e){}sync();});})();</script>
 </body>
 </html>

@@ -1,0 +1,2790 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="akademik-ayna %100 çevrimdışı Kampüs İklim Anketi CSV Analiz Aracı (k≥10 bastırmalı) ve Yıllık Şeffaflık Raporu JSON Doğrulayıcısı.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0F172A" id="meta-theme-color">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <title>İklim Anketi Analizi ve Şeffaflık Doğrulayıcı — akademik-ayna</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("akademik-ayna-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0B1220" : "#0F172A");
+      } catch (_e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --navy-muted: #334155;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --teal-tint: #F0FDFA;
+      --ivory: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --amber-tint: #FFFBEB;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --danger-tint: #FEF2F2;
+      --success: #047857;
+      --success-soft: #D1FAE5;
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --link-color: #0F766E;
+      --link-hover: #0F172A;
+      --topbar-bg: rgba(15, 23, 42, 0.96);
+      --privacy-bg: #F0FDFA;
+      --privacy-border: #99F6E4;
+      --privacy-text: #134E4A;
+      --note-bg: #FFFBEB;
+      --note-border: #FDE68A;
+      --note-text: #78350F;
+      --risk-kritik-bg: #FEE2E2;
+      --risk-kritik-text: #B91C1C;
+      --risk-yuksek-bg: #FEF3C7;
+      --risk-yuksek-text: #92400E;
+      --risk-orta-bg: #CCFBF1;
+      --risk-orta-text: #115E59;
+      --risk-dusuk-bg: #D1FAE5;
+      --risk-dusuk-text: #065F46;
+      --chart-grid: #E2E8F0;
+      --chart-axis: #94A3B8;
+      --chart-tick: #64748B;
+      --chart-label: #334155;
+      --chart-value: #0F172A;
+      --chart-miss-fill: #F1F5F9;
+      --chart-miss-stroke: #94A3B8;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --navy: #F1F5F9;
+      --navy-soft: #E2E8F0;
+      --navy-muted: #CBD5E1;
+      --teal: #14B8A6;
+      --teal-dark: #5EEAD4;
+      --teal-soft: rgba(20, 184, 166, 0.2);
+      --teal-tint: rgba(20, 184, 166, 0.12);
+      --ivory: #0B1220;
+      --surface: #131E32;
+      --surface-alt: #0F192B;
+      --border: #334155;
+      --border-soft: #1E293B;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --amber-soft: rgba(245, 158, 11, 0.2);
+      --amber-tint: rgba(245, 158, 11, 0.12);
+      --danger: #F87171;
+      --danger-soft: rgba(239, 68, 68, 0.2);
+      --danger-tint: rgba(239, 68, 68, 0.12);
+      --success: #34D399;
+      --success-soft: rgba(16, 185, 129, 0.2);
+      --text: #E2E8F0;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --link-color: #5EEAD4;
+      --link-hover: #CCFBF1;
+      --topbar-bg: rgba(11, 18, 32, 0.94);
+      --privacy-bg: rgba(13, 148, 136, 0.14);
+      --privacy-border: rgba(45, 212, 191, 0.35);
+      --privacy-text: #CCFBF1;
+      --note-bg: rgba(217, 119, 6, 0.14);
+      --note-border: rgba(245, 158, 11, 0.35);
+      --note-text: #FDE68A;
+      --risk-kritik-bg: rgba(239, 68, 68, 0.22);
+      --risk-kritik-text: #FCA5A5;
+      --risk-yuksek-bg: rgba(245, 158, 11, 0.22);
+      --risk-yuksek-text: #FCD34D;
+      --risk-orta-bg: rgba(20, 184, 166, 0.22);
+      --risk-orta-text: #5EEAD4;
+      --risk-dusuk-bg: rgba(16, 185, 129, 0.22);
+      --risk-dusuk-text: #6EE7B7;
+      --chart-grid: #243248;
+      --chart-axis: #64748B;
+      --chart-tick: #94A3B8;
+      --chart-label: #CBD5E1;
+      --chart-value: #F1F5F9;
+      --chart-miss-fill: #1A2740;
+      --chart-miss-stroke: #64748B;
+      --shadow-sm: 0 1px 4px rgba(2, 6, 23, 0.4);
+      --shadow: 0 10px 26px rgba(2, 6, 23, 0.5);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--ivory);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--link-color);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 1000;
+      padding: 10px 16px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-weight: 700;
+      border-radius: 0 0 var(--radius-sm) 0;
+      text-decoration: none;
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      left: 0;
+    }
+
+    .container {
+      width: min(1220px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      color: #5EEAD4;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+
+    .nav-links a.nav-cta {
+      background: #0D9488;
+      color: #FFFFFF;
+    }
+
+    .nav-links a.nav-cta:hover {
+      background: #0F766E;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #F8FAFC;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .theme-toggle svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+    [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    :root:not([data-theme="dark"]) .theme-toggle .icon-sun { display: none; }
+    :root:not([data-theme="dark"]) .theme-toggle .icon-moon { display: block; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #F8FAFC;
+      padding: 28px 0 26px;
+      border-bottom: 4px solid #0D9488;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(13, 148, 136, 0.25);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      color: #99F6E4;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 780px;
+      color: #CBD5E1;
+      font-size: 0.96rem;
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      padding: 24px 0 48px;
+    }
+
+    .privacy-banner {
+      background: var(--privacy-bg);
+      border: 1px solid var(--privacy-border);
+      color: var(--privacy-text);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .privacy-banner strong {
+      font-weight: 800;
+    }
+
+    .notice-banner {
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      color: var(--note-text);
+      border-radius: var(--radius-sm);
+      padding: 11px 15px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+
+    .error-banner {
+      background: var(--danger-tint);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 14px;
+    }
+
+    /* Tabs */
+    .tablist {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--border-soft);
+      margin-bottom: 22px;
+      padding-bottom: 0;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      padding: 11px 18px;
+      border-radius: 10px 10px 0 0;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--navy);
+      background: var(--surface-alt);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--teal-dark);
+      background: var(--surface);
+      border-color: var(--border-soft);
+      border-bottom-color: var(--teal);
+    }
+
+    .panel[hidden] {
+      display: none !important;
+    }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .card-desc {
+      margin: 0 0 14px;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      padding: 18px;
+      text-align: center;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      margin-bottom: 14px;
+    }
+
+    .dropzone.is-dragover {
+      border-color: var(--teal);
+      background: var(--teal-tint);
+    }
+
+    .dropzone p {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .file-input-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    textarea.code-input {
+      width: 100%;
+      min-height: 170px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    textarea.code-input:focus {
+      background: var(--surface);
+      border-color: var(--teal);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .inline-setting {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .inline-setting input[type="number"],
+    .inline-setting select {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .inline-setting input[type="number"] {
+      width: 80px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--navy-muted);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: #0D9488;
+      border-color: #0D9488;
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #0F766E;
+      border-color: #0F766E;
+      color: #FFFFFF;
+    }
+
+    .btn-amber {
+      background: #D97706;
+      border-color: #D97706;
+      color: #FFFFFF;
+    }
+
+    .btn-amber:hover {
+      background: #B45309;
+      border-color: #B45309;
+      color: #FFFFFF;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+
+    /* KPI grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--teal);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-card.warn {
+      border-top-color: var(--amber);
+    }
+
+    .kpi-card.danger {
+      border-top-color: var(--danger);
+    }
+
+    .kpi-card.ok {
+      border-top-color: var(--success);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--risk-dusuk-bg); color: var(--risk-dusuk-text); }
+    .badge-orta { background: var(--risk-orta-bg); color: var(--risk-orta-text); }
+    .badge-yuksek { background: var(--risk-yuksek-bg); color: var(--risk-yuksek-text); }
+    .badge-kritik { background: var(--risk-kritik-bg); color: var(--risk-kritik-text); }
+    .badge-sup {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--surface-alt);
+      color: var(--navy-muted);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    /* Chart */
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .chart-wrap {
+      overflow-x: auto;
+      padding: 8px 0;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .suppressed-card {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    /* Export toolbar */
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+    }
+
+    .export-bar strong {
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+
+    /* Validation checklist */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-alt);
+      font-size: 0.86rem;
+    }
+
+    .check-item.pass {
+      border-color: rgba(4, 120, 87, 0.35);
+      background: var(--risk-dusuk-bg);
+      color: var(--risk-dusuk-text);
+    }
+
+    .check-item.fail {
+      border-color: rgba(185, 28, 28, 0.4);
+      background: var(--risk-kritik-bg);
+      color: var(--risk-kritik-text);
+    }
+
+    .check-item.warn {
+      border-color: rgba(217, 119, 6, 0.4);
+      background: var(--risk-yuksek-bg);
+      color: var(--risk-yuksek-text);
+    }
+
+    .check-icon {
+      font-weight: 900;
+      flex-shrink: 0;
+      width: 18px;
+      text-align: center;
+    }
+
+    .check-title {
+      font-weight: 700;
+      display: block;
+    }
+
+    .check-detail {
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    .meta-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .method-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    .method-list li {
+      margin-bottom: 5px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border-soft);
+      padding: 18px 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Print */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 11.5pt;
+      }
+      .topbar,
+      .skip-link,
+      .tablist,
+      .input-section,
+      .export-bar,
+      .theme-toggle,
+      .chart-controls,
+      footer {
+        display: none !important;
+      }
+      .hero {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        border-bottom: 2px solid #0F172A;
+        padding: 10px 0 12px;
+      }
+      .hero h1,
+      .hero p,
+      .hero-eyebrow {
+        color: #0F172A !important;
+        background: transparent !important;
+        border-color: #CBD5E1 !important;
+      }
+      .card,
+      .kpi-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
+      .panel[hidden] {
+        display: none !important;
+      }
+      .container {
+        width: 100%;
+        margin: 0;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(100% - 20px, 1220px);
+      }
+      .card {
+        padding: 15px;
+      }
+      .tab-btn {
+        padding: 9px 12px;
+        font-size: 0.87rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe atla</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/>
+            <path d="M5 9l7-6 7 6"/>
+            <rect x="4" y="13" width="6" height="6" rx="1"/>
+            <rect x="14" y="13" width="6" height="6" rx="1"/>
+          </svg>
+        </span>
+        <span>akademik-ayna</span>
+      </a>
+      <nav class="nav-links" aria-label="Ana gezinme">
+        <a href="./index.html">Portal</a>
+        <a href="./s/index.html">Tüm Dokümanlar</a>
+        <a href="./dilekce-araci.html">Dilekçe Aracı</a>
+        <a href="./sure-hesaplayici.html">Süre Hesaplayıcı</a>
+        <a href="./karar-agaci.html">Karar Ağacı</a>
+        <a class="nav-cta" href="./arac.html">Çevrimdışı Araç</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Koyu temaya geç" title="Açık / Koyu Tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <span id="theme-toggle-label">Koyu</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">%100 Çevrimdışı · Sıfır Harici İstek · RAM İçi İşleme</div>
+      <h1>Kampüs İklim Anketi Analizi ve Şeffaflık Raporu Doğrulayıcı</h1>
+      <p>
+        Anonim kampüs iklim anketi CSV dosyalarını <code>k ≥ 10</code> birincil ve ikincil bastırma kurallarıyla yerel olarak analiz edin;
+        yıllık şeffaflık raporu JSON dosyalarını şema ve k-anonimlik sızıntı denetimlerinden geçirin.
+      </p>
+    </div>
+  </section>
+
+  <main id="icerik" class="container">
+    <div class="privacy-banner" role="note">
+      <span aria-hidden="true">🔒</span>
+      <div>
+        <strong>Gizlilik Garantisi:</strong> Yüklediğiniz veya yapıştırdığınız hiçbir CSV ya da JSON verisi sunucuya gönderilmez ve
+        <code>localStorage</code> alanına kaydedilmez. Tüm hesaplamalar yalnızca bu sekmenin geçici belleğinde (RAM) çalıştırılır;
+        sayfayı yenilediğinizde veriler temizlenir. Yalnızca tema tercihiniz tarayıcıda saklanır.
+      </div>
+    </div>
+
+    <div id="template-missing-banner" class="notice-banner" hidden role="status">
+      Örnek şablon paketi (<code>./sablon-verisi.js</code>) henüz yüklenmedi. Kendi CSV veya JSON dosyanızı sürükleyip bırakarak
+      ya da metin alanına yapıştırarak tüm analiz ve doğrulama araçlarını çevrimdışı kullanmaya devam edebilirsiniz.
+    </div>
+
+    <div class="tablist" role="tablist" aria-label="Analiz ve doğrulama araçları">
+      <button
+        type="button"
+        class="tab-btn"
+        role="tab"
+        id="tab-iklim"
+        aria-selected="true"
+        aria-controls="panel-iklim"
+        tabindex="0"
+      >
+        Kampüs İklim Anketi CSV Analizi (k ≥ 10)
+      </button>
+      <button
+        type="button"
+        class="tab-btn"
+        role="tab"
+        id="tab-seffaflik"
+        aria-selected="false"
+        aria-controls="panel-seffaflik"
+        tabindex="-1"
+      >
+        Yıllık Şeffaflık Raporu JSON Doğrulayıcı
+      </button>
+    </div>
+
+    <!-- SEKME 1: İKLİM ANKETİ CSV ANALİZİ -->
+    <section id="panel-iklim" class="panel" role="tabpanel" aria-labelledby="tab-iklim">
+      <div class="card input-section">
+        <h2>CSV Veri Girişi</h2>
+        <p class="card-desc">
+          Gerekli sütunlar: <code>birim_kodu</code> ve <code>q01</code>–<code>q25</code> (1–5 Likert tam sayıları).
+          Hesaplama motoru <code>iklim_analiz.py</code> ile birebir aynıdır: R-7 doğrusal interpolasyonlu IQR, Bottom-2-Box %, Cronbach α,
+          <code>SUPPRESSED_K10</code> birincil bastırma ve tek birim bastırıldığında <code>SUPPRESSED_SECONDARY</code> ikincil bastırma.
+        </p>
+
+        <div class="dropzone" id="csv-dropzone" aria-label="CSV dosyası yükleme alanı">
+          <p><strong>CSV dosyanızı buraya sürükleyip bırakın</strong> veya bilgisayarınızdan seçin.</p>
+          <input type="file" id="csv-file-input" class="file-input-hidden" accept=".csv,text/csv">
+          <label for="csv-file-input" class="btn">CSV Dosyası Seç</label>
+          <div class="meta-note" id="csv-file-status" aria-live="polite">Henüz dosya seçilmedi.</div>
+        </div>
+
+        <label for="csv-textarea" class="field-label">Veya CSV içeriğini doğrudan yapıştırın:</label>
+        <textarea
+          id="csv-textarea"
+          class="code-input"
+          spellcheck="false"
+          placeholder="birim_kodu,q01,q02,...,q25&#10;BIRIM_A,4,5,...,4"
+        ></textarea>
+
+        <div class="controls-row">
+          <div class="inline-setting">
+            <label for="min-k-input">Asgari eşik (<code>min_k</code>):</label>
+            <input type="number" id="min-k-input" min="1" max="1000" value="10">
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-amber" id="btn-load-sample-csv">Örnek 3 Birimli Anketi Yükle</button>
+            <button type="button" class="btn btn-primary" id="btn-analyze-csv">Analiz Et</button>
+            <button type="button" class="btn btn-ghost" id="btn-clear-csv">Temizle</button>
+          </div>
+        </div>
+
+        <div id="csv-error" class="error-banner" role="alert" hidden></div>
+      </div>
+
+      <div id="csv-results" hidden>
+        <div class="export-bar">
+          <strong>Çıktı ve Rapor Dışa Aktarım</strong>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btn-download-md">Markdown Rapor İndir (.md)</button>
+            <button type="button" class="btn" id="btn-download-json">JSON İndir (.json)</button>
+            <button type="button" class="btn" id="btn-print-csv">Yazdır / PDF</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="csv-kpi-grid" aria-live="polite"></div>
+
+        <div class="card">
+          <div class="chart-header">
+            <div>
+              <h2>Boyut ve Birim Skor Karşılaştırması (1–5 Likert)</h2>
+              <p class="card-desc" style="margin-bottom:0;">
+                Düşük skor yüksek yapısal riski gösterir. Bastırılan birimler açık etiketle işaretlenir ve sayısal değerleri gizlenir.
+              </p>
+            </div>
+            <div class="inline-setting chart-controls">
+              <label for="chart-view-select">Görünüm:</label>
+              <select id="chart-view-select">
+                <option value="TUM_BIRIMLER">Genel Toplam (Boyut A–E ve GENEL)</option>
+                <option value="GENEL">Birim Karşılaştırması — GENEL İndeks</option>
+                <option value="A">Birim Karşılaştırması — Boyut A</option>
+                <option value="B">Birim Karşılaştırması — Boyut B</option>
+                <option value="C">Birim Karşılaştırması — Boyut C</option>
+                <option value="D">Birim Karşılaştırması — Boyut D</option>
+                <option value="E">Birim Karşılaştırması — Boyut E</option>
+              </select>
+            </div>
+          </div>
+          <div class="chart-wrap" id="csv-chart-wrap"></div>
+          <div class="chart-legend" aria-hidden="true">
+            <span class="legend-item"><span class="legend-swatch" style="background:#047857;"></span>Düşük risk (4.00–5.00)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#0D9488;"></span>Orta / İzleme (3.00–3.99)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#D97706;"></span>Yüksek risk (2.00–2.99)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#B91C1C;"></span>Kritik sistemik sinyal (1.00–1.99)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-miss-fill);border:1px dashed var(--chart-miss-stroke);"></span>Bastırılan birim</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Birim Gizlilik ve Bastırma Durumu</h2>
+          <div class="table-wrap" id="csv-suppression-table"></div>
+        </div>
+
+        <div class="card">
+          <h2>Genel Toplam (<code>TUM_BIRIMLER</code>)</h2>
+          <div id="csv-total-section"></div>
+        </div>
+
+        <div class="card">
+          <h2>Birim Bazlı Sonuçlar</h2>
+          <div id="csv-units-section"></div>
+        </div>
+
+        <div class="card">
+          <h3>Yöntem Notları</h3>
+          <ul class="method-list">
+            <li><strong>Ölçek:</strong> 1–5 Likert (<code>q01</code>–<code>q25</code>), tüm maddeler pozitif yönlüdür (düşük skor = yüksek yapısal risk).</li>
+            <li><strong>IQR:</strong> Çeyrekler arası genişlik (<code>Q3 - Q1</code>), R-7 doğrusal interpolasyonlu.</li>
+            <li><strong>Bottom-2-Box:</strong> İlgili boyuttaki tüm madde yanıtları içinde <code>1</code> veya <code>2</code> seçilme yüzdesi.</li>
+            <li><strong>Cronbach α:</strong> Boyut içi iç tutarlılık katsayısı; varyans <code>0</code> veya <code>n &lt; 2</code> ise <code>—</code> olarak gösterilir.</li>
+            <li><strong>Tamamlayıcı (ikincil) bastırma:</strong> Tam olarak 1 birim <code>SUPPRESSED_K10</code> ile bastırıldığında, genel toplamdan fark alınarak geri hesaplanmasını önlemek için en küçük yayımlanabilir ikinci birim <code>SUPPRESSED_SECONDARY</code> ile gizlenir.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 2: ŞEFFAFLIK RAPORU JSON DOĞRULAYICI -->
+    <section id="panel-seffaflik" class="panel" role="tabpanel" aria-labelledby="tab-seffaflik" hidden>
+      <div class="card input-section">
+        <h2>Yıllık Şeffaflık Raporu JSON Girişi</h2>
+        <p class="card-desc">
+          <code>seffaflik_raporu_sema.json</code> kurallarını (zorunlu alanlar, <code>additionalProperties: false</code>, regex desenleri,
+          gerçek takvim tarihi kontrolü, <code>asgari_esik_k ≥ 10</code>, benzersiz 4 eksen / 5 boyut) ve ek k-anonimlik sızıntı denetimlerini
+          (<code>basvuru_ozeti</code>/<code>eksen_dagilimi</code> toplam tutarlılığı, <code>birim_x_kanal_matrisi</code> açık küçük hücre ve tekil bastırma sızıntısı)
+          tarayıcıda yerel olarak çalıştırır.
+        </p>
+
+        <div class="dropzone" id="json-dropzone" aria-label="JSON dosyası yükleme alanı">
+          <p><strong>Şeffaflık raporu JSON dosyanızı buraya sürükleyip bırakın</strong> veya bilgisayarınızdan seçin.</p>
+          <input type="file" id="json-file-input" class="file-input-hidden" accept=".json,application/json">
+          <label for="json-file-input" class="btn">JSON Dosyası Seç</label>
+          <div class="meta-note" id="json-file-status" aria-live="polite">Henüz dosya seçilmedi.</div>
+        </div>
+
+        <label for="json-textarea" class="field-label">Veya JSON içeriğini doğrudan yapıştırın:</label>
+        <textarea
+          id="json-textarea"
+          class="code-input"
+          spellcheck="false"
+          placeholder='{"sema_surumu": "1.0.0", ...}'
+        ></textarea>
+
+        <div class="controls-row">
+          <span class="meta-note" style="margin:0;">Doğrulama kuralları <code>seffaflik_raporu_dogrulayici.py</code> ile eşleşir.</span>
+          <div class="btn-group">
+            <button type="button" class="btn btn-amber" id="btn-load-sample-json">Örnek Raporu Yükle</button>
+            <button type="button" class="btn btn-primary" id="btn-validate-json">Doğrula</button>
+            <button type="button" class="btn btn-ghost" id="btn-clear-json">Temizle</button>
+          </div>
+        </div>
+
+        <div id="json-error" class="error-banner" role="alert" hidden></div>
+      </div>
+
+      <div id="json-results" hidden>
+        <div class="export-bar">
+          <strong>Doğrulama Raporu</strong>
+          <div class="btn-group">
+            <button type="button" class="btn" id="btn-download-val-json">Doğrulama Sonucu İndir (.json)</button>
+            <button type="button" class="btn" id="btn-print-json">Yazdır / PDF</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="json-kpi-grid" aria-live="polite"></div>
+
+        <div class="card">
+          <h2>Denetim Kontrol Listesi</h2>
+          <div class="check-grid" id="json-check-grid"></div>
+        </div>
+
+        <div class="card" id="json-findings-card">
+          <h2>Madde Madde Bulgular</h2>
+          <div id="json-findings-content"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>akademik-ayna</strong> · MIT Lisansı · %100 çevrimdışı yerel analiz aracı</span>
+      <span><a href="./index.html">Portal ana sayfası</a> · <a href="./arac.html">Çevrimdışı olay günlüğü aracı</a></span>
+    </div>
+  </footer>
+
+  <script src="./sablon-verisi.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------------- THEME TOGGLE ---------------- */
+      var THEME_KEY = "akademik-ayna-theme";
+
+      function getCurrentTheme() {
+        var attr = document.documentElement.getAttribute("data-theme");
+        if (attr === "dark" || attr === "light") return attr;
+        try {
+          if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            return "dark";
+          }
+        } catch (_e) {}
+        return "light";
+      }
+
+      function applyTheme(theme, persist) {
+        var next = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        var metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) {
+          metaTheme.setAttribute("content", next === "dark" ? "#0B1220" : "#0F172A");
+        }
+        var btn = document.getElementById("theme-toggle");
+        var lbl = document.getElementById("theme-toggle-label");
+        if (btn) {
+          var isDark = next === "dark";
+          btn.setAttribute("aria-pressed", String(isDark));
+          btn.setAttribute("aria-label", isDark ? "Açık temaya geç" : "Koyu temaya geç");
+          if (lbl) lbl.textContent = isDark ? "Açık" : "Koyu";
+        }
+        if (persist) {
+          try {
+            localStorage.setItem(THEME_KEY, next);
+          } catch (_e) {}
+        }
+      }
+
+      function initThemeToggle() {
+        applyTheme(getCurrentTheme(), false);
+        var btn = document.getElementById("theme-toggle");
+        if (btn) {
+          btn.addEventListener("click", function () {
+            applyTheme(getCurrentTheme() === "dark" ? "light" : "dark", true);
+          });
+        }
+      }
+
+      /* ---------------- HELPERS ---------------- */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function roundTo(num, decimals) {
+        var factor = Math.pow(10, decimals);
+        return Math.round((num + Number.EPSILON) * factor) / factor;
+      }
+
+      function fmtNum(val, decimals) {
+        if (val === null || val === undefined || typeof val !== "number" || !isFinite(val)) {
+          return "—";
+        }
+        return val.toFixed(decimals === undefined ? 2 : decimals);
+      }
+
+      function fmtPct(val) {
+        if (val === null || val === undefined || typeof val !== "number" || !isFinite(val)) {
+          return "—";
+        }
+        return "%" + val.toFixed(1);
+      }
+
+      function downloadTextFile(filename, content, mimeType) {
+        var blob = new Blob([content], { type: mimeType });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function getTemplates() {
+        var tpl = window.AKADEMIK_AYNA_SABLONLAR;
+        if (tpl && typeof tpl === "object") return tpl;
+        return null;
+      }
+
+      function updateTemplateBanner() {
+        var banner = document.getElementById("template-missing-banner");
+        if (!banner) return;
+        var tpl = getTemplates();
+        var hasSamples = Boolean(tpl && (tpl.ornek_iklim_csv || tpl.ornek_seffaflik_json));
+        banner.hidden = hasSamples;
+      }
+
+      function bindDropzone(dropzoneEl, fileInputEl, statusEl, onContent) {
+        fileInputEl.addEventListener("change", function () {
+          var file = fileInputEl.files && fileInputEl.files[0];
+          if (!file) return;
+          readFile(file);
+        });
+
+        dropzoneEl.addEventListener("dragover", function (e) {
+          e.preventDefault();
+          dropzoneEl.classList.add("is-dragover");
+        });
+        dropzoneEl.addEventListener("dragleave", function () {
+          dropzoneEl.classList.remove("is-dragover");
+        });
+        dropzoneEl.addEventListener("drop", function (e) {
+          e.preventDefault();
+          dropzoneEl.classList.remove("is-dragover");
+          var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (!file) return;
+          readFile(file);
+        });
+
+        function readFile(file) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            statusEl.textContent = "Yüklendi: " + file.name + " (" + file.size + " bayt — yalnızca RAM'de)";
+            onContent(String(reader.result || ""), file.name);
+          };
+          reader.onerror = function () {
+            statusEl.textContent = "Dosya okunamadı: " + file.name;
+          };
+          reader.readAsText(file, "utf-8");
+        }
+      }
+
+      /* ---------------- TABS ---------------- */
+      function initTabs() {
+        var tabs = [
+          document.getElementById("tab-iklim"),
+          document.getElementById("tab-seffaflik")
+        ];
+        var panels = [
+          document.getElementById("panel-iklim"),
+          document.getElementById("panel-seffaflik")
+        ];
+
+        function activateTab(index, focusTab) {
+          for (var i = 0; i < tabs.length; i++) {
+            var active = i === index;
+            tabs[i].setAttribute("aria-selected", String(active));
+            tabs[i].setAttribute("tabindex", active ? "0" : "-1");
+            panels[i].hidden = !active;
+          }
+          if (focusTab) tabs[index].focus();
+        }
+
+        tabs.forEach(function (tab, idx) {
+          tab.addEventListener("click", function () { activateTab(idx, false); });
+          tab.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowRight") {
+              e.preventDefault();
+              activateTab((idx + 1) % tabs.length, true);
+            } else if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              activateTab((idx - 1 + tabs.length) % tabs.length, true);
+            } else if (e.key === "Home") {
+              e.preventDefault();
+              activateTab(0, true);
+            } else if (e.key === "End") {
+              e.preventDefault();
+              activateTab(tabs.length - 1, true);
+            }
+          });
+        });
+      }
+
+      /* =========================================================
+         MOTOR 1: KAMPÜS İKLİM ANKETİ CSV ANALİZİ (iklim_analiz.py)
+         ========================================================= */
+      var SUPPRESSED_PRIMARY = "SUPPRESSED_K10";
+      var SUPPRESSED_SECONDARY = "SUPPRESSED_SECONDARY";
+      var PUBLISHED = "YAYIMLANDI";
+      var TOTAL_LABEL = "TUM_BIRIMLER";
+
+      var ITEM_COLUMNS = [];
+      for (var qi = 1; qi <= 25; qi++) {
+        ITEM_COLUMNS.push("q" + (qi < 10 ? "0" + qi : String(qi)));
+      }
+
+      var DIMENSIONS = [
+        { code: "A", label: "Değerlendirme ve Karar Şeffaflığı", items: ITEM_COLUMNS.slice(0, 5) },
+        { code: "B", label: "İletişim Kültürü ve Saygı", items: ITEM_COLUMNS.slice(5, 10) },
+        { code: "C", label: "Görev, Yük ve Emek Adaleti", items: ITEM_COLUMNS.slice(10, 15) },
+        { code: "D", label: "Denetim, Güvenlik ve Başvuru Kanalları", items: ITEM_COLUMNS.slice(15, 20) },
+        { code: "E", label: "Akran İklimi ve Dijital Ortam", items: ITEM_COLUMNS.slice(20, 25) },
+        { code: "GENEL", label: "Genel İklim İndeksi", items: ITEM_COLUMNS.slice() }
+      ];
+
+      function parseCsvRows(text) {
+        var clean = String(text || "").replace(/^\uFEFF/, "");
+        var rows = [];
+        var currentRow = [];
+        var currentField = "";
+        var inQuotes = false;
+
+        for (var i = 0; i < clean.length; i++) {
+          var ch = clean[i];
+          if (inQuotes) {
+            if (ch === '"') {
+              if (clean[i + 1] === '"') {
+                currentField += '"';
+                i++;
+              } else {
+                inQuotes = false;
+              }
+            } else {
+              currentField += ch;
+            }
+          } else if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            currentRow.push(currentField);
+            currentField = "";
+          } else if (ch === "\r") {
+            if (clean[i + 1] === "\n") i++;
+            currentRow.push(currentField);
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = "";
+          } else if (ch === "\n") {
+            currentRow.push(currentField);
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = "";
+          } else {
+            currentField += ch;
+          }
+        }
+        if (inQuotes) {
+          throw new Error("CSV içinde kapatılmamış tırnak işareti (\") bulundu.");
+        }
+        if (currentField.length > 0 || currentRow.length > 0) {
+          currentRow.push(currentField);
+          rows.push(currentRow);
+        }
+        // Remove trailing completely empty lines
+        return rows.filter(function (row) {
+          return !(row.length === 1 && row[0].trim() === "");
+        });
+      }
+
+      function loadSurveyCsvText(csvText) {
+        var allRows = parseCsvRows(csvText);
+        if (allRows.length === 0) {
+          throw new Error("CSV dosyası boş veya başlık satırı eksik.");
+        }
+        var header = allRows[0].map(function (h) { return h.trim(); });
+        var colIndex = {};
+        for (var hIdx = 0; hIdx < header.length; hIdx++) {
+          colIndex[header[hIdx]] = hIdx;
+        }
+        var required = ["birim_kodu"].concat(ITEM_COLUMNS);
+        var missing = required.filter(function (col) { return !(col in colIndex); }).sort();
+        if (missing.length > 0) {
+          throw new Error("Eksik zorunlu sütun(lar): " + missing.join(", "));
+        }
+
+        var records = [];
+        for (var rIdx = 1; rIdx < allRows.length; rIdx++) {
+          var lineNo = rIdx + 1;
+          var rawRow = allRows[rIdx];
+          var birimKodu = String(rawRow[colIndex.birim_kodu] || "").trim();
+          if (!birimKodu) {
+            throw new Error("Satır " + lineNo + ": 'birim_kodu' alanı boş olamaz.");
+          }
+          var scores = {};
+          for (var cIdx = 0; cIdx < ITEM_COLUMNS.length; cIdx++) {
+            var col = ITEM_COLUMNS[cIdx];
+            var rawVal = String(rawRow[colIndex[col]] !== undefined ? rawRow[colIndex[col]] : "").trim();
+            if (rawVal === "") {
+              throw new Error("Satır " + lineNo + ": '" + col + "' değeri boş.");
+            }
+            if (!/^-?\d+$/.test(rawVal)) {
+              throw new Error("Satır " + lineNo + ": '" + col + "' tam sayı olmalı (bulunan: '" + rawVal + "').");
+            }
+            var val = parseInt(rawVal, 10);
+            if (val < 1 || val > 5) {
+              throw new Error("Satır " + lineNo + ": '" + col + "' 1-5 aralığında olmalı (bulunan: " + val + ").");
+            }
+            scores[col] = val;
+          }
+          records.push({ birim_kodu: birimKodu, scores: scores });
+        }
+
+        if (records.length === 0) {
+          throw new Error("CSV dosyasında hiç yanıt satırı bulunamadı.");
+        }
+        return records;
+      }
+
+      function mean(values) {
+        var sum = 0;
+        for (var i = 0; i < values.length; i++) sum += values[i];
+        return sum / values.length;
+      }
+
+      function sampleVariance(values) {
+        if (values.length < 2) return 0;
+        var m = mean(values);
+        var sq = 0;
+        for (var i = 0; i < values.length; i++) {
+          var diff = values[i] - m;
+          sq += diff * diff;
+        }
+        return sq / (values.length - 1);
+      }
+
+      function medianSorted(sortedValues) {
+        var n = sortedValues.length;
+        var mid = Math.floor(n / 2);
+        if (n % 2 === 1) return sortedValues[mid];
+        return (sortedValues[mid - 1] + sortedValues[mid]) / 2;
+      }
+
+      function percentileLinear(sortedValues, p) {
+        var n = sortedValues.length;
+        if (n === 0) throw new Error("Boş dizi için yüzdelik hesaplanamaz.");
+        if (n === 1) return sortedValues[0];
+        var pos = p * (n - 1);
+        var lo = Math.floor(pos);
+        var hi = Math.ceil(pos);
+        if (lo === hi) return sortedValues[lo];
+        var weight = pos - lo;
+        return sortedValues[lo] * (1.0 - weight) + sortedValues[hi] * weight;
+      }
+
+      function cronbachAlpha(rows, items) {
+        var k = items.length;
+        var n = rows.length;
+        if (k < 2 || n < 2) return null;
+        var rowTotals = rows.map(function (row) {
+          var sum = 0;
+          for (var i = 0; i < items.length; i++) sum += row[items[i]];
+          return sum;
+        });
+        var totalVar = sampleVariance(rowTotals);
+        if (totalVar === 0) return null;
+        var itemVarSum = 0;
+        for (var j = 0; j < items.length; j++) {
+          var col = items[j];
+          itemVarSum += sampleVariance(rows.map(function (r) { return r[col]; }));
+        }
+        var alpha = (k / (k - 1)) * (1.0 - (itemVarSum / totalVar));
+        return roundTo(alpha, 3);
+      }
+
+      function classifyRisk(meanScore) {
+        if (meanScore >= 4.0) return "Düşük risk";
+        if (meanScore >= 3.0) return "Orta / İzleme";
+        if (meanScore >= 2.0) return "Yüksek risk";
+        return "Kritik sistemik sinyal";
+      }
+
+      function computeDimensionStats(scoreRows, dim) {
+        var respondentMeans = scoreRows.map(function (row) {
+          var sum = 0;
+          for (var i = 0; i < dim.items.length; i++) sum += row[dim.items[i]];
+          return sum / dim.items.length;
+        });
+        var sortedMeans = respondentMeans.slice().sort(function (a, b) { return a - b; });
+        var meanVal = mean(respondentMeans);
+        var sdVal = respondentMeans.length >= 2 ? Math.sqrt(sampleVariance(respondentMeans)) : null;
+        var medVal = medianSorted(sortedMeans);
+        var q1 = percentileLinear(sortedMeans, 0.25);
+        var q3 = percentileLinear(sortedMeans, 0.75);
+        var iqrVal = q3 - q1;
+
+        var totalResp = scoreRows.length * dim.items.length;
+        var bottom2 = 0;
+        for (var r = 0; r < scoreRows.length; r++) {
+          for (var j = 0; j < dim.items.length; j++) {
+            var v = scoreRows[r][dim.items[j]];
+            if (v === 1 || v === 2) bottom2++;
+          }
+        }
+        var bottom2Pct = (bottom2 / totalResp) * 100.0;
+        var alpha = cronbachAlpha(scoreRows, dim.items);
+
+        return {
+          boyut_kodu: dim.code,
+          boyut_adi: dim.label,
+          madde_sayisi: dim.items.length,
+          ortalama: roundTo(meanVal, 2),
+          sd: sdVal !== null ? roundTo(sdVal, 2) : null,
+          medyan: roundTo(medVal, 2),
+          iqr: roundTo(iqrVal, 2),
+          bottom_2_box_yuzde: roundTo(bottom2Pct, 1),
+          cronbach_alfa: alpha,
+          risk_duzeyi: classifyRisk(meanVal)
+        };
+      }
+
+      function applySuppression(grouped, minK) {
+        var unitKeys = Object.keys(grouped).sort();
+        var statuses = {};
+        var primarySuppressed = [];
+        var publishedCandidates = [];
+
+        for (var i = 0; i < unitKeys.length; i++) {
+          var unit = unitKeys[i];
+          var n = grouped[unit].length;
+          if (n < minK) {
+            statuses[unit] = SUPPRESSED_PRIMARY;
+            primarySuppressed.push(unit);
+          } else {
+            statuses[unit] = PUBLISHED;
+            publishedCandidates.push({ n: n, unit: unit });
+          }
+        }
+
+        if (primarySuppressed.length === 1 && publishedCandidates.length > 0) {
+          publishedCandidates.sort(function (a, b) {
+            if (a.n !== b.n) return a.n - b.n;
+            return a.unit < b.unit ? -1 : (a.unit > b.unit ? 1 : 0);
+          });
+          statuses[publishedCandidates[0].unit] = SUPPRESSED_SECONDARY;
+        }
+        return statuses;
+      }
+
+      function analyzeSurveyRecords(records, sourceName, minK) {
+        var grouped = {};
+        var allScoreRows = [];
+        for (var i = 0; i < records.length; i++) {
+          var rec = records[i];
+          if (!grouped[rec.birim_kodu]) grouped[rec.birim_kodu] = [];
+          grouped[rec.birim_kodu].push(rec.scores);
+          allScoreRows.push(rec.scores);
+        }
+
+        var unitKeys = Object.keys(grouped).sort();
+        var statuses = applySuppression(grouped, minK);
+        var primaryCount = 0;
+        var secondaryCount = 0;
+        var publishedCount = 0;
+
+        var birimlerOut = unitKeys.map(function (unit) {
+          var st = statuses[unit];
+          var unitRows = grouped[unit];
+          if (st === PUBLISHED) {
+            publishedCount++;
+            return {
+              birim_kodu: unit,
+              durum: st,
+              n: unitRows.length,
+              boyutlar: DIMENSIONS.map(function (dim) { return computeDimensionStats(unitRows, dim); })
+            };
+          }
+          if (st === SUPPRESSED_PRIMARY) primaryCount++;
+          else secondaryCount++;
+          var reason = st === SUPPRESSED_PRIMARY
+            ? "Yanıt sayısı asgari eşik (min_k=" + minK + ") altında olduğu için birincil bastırıldı."
+            : "Tek bir birincil bastırma bulunduğundan genel toplamdan sızıntıyı önlemek için ikincil (tamamlayıcı) bastırma uygulandı.";
+          return {
+            birim_kodu: unit,
+            durum: st,
+            n: st,
+            aciklama: reason,
+            boyutlar: null
+          };
+        });
+
+        var totalN = allScoreRows.length;
+        var genelToplam = totalN >= minK
+          ? {
+              birim_kodu: TOTAL_LABEL,
+              durum: PUBLISHED,
+              n: totalN,
+              boyutlar: DIMENSIONS.map(function (dim) { return computeDimensionStats(allScoreRows, dim); })
+            }
+          : {
+              birim_kodu: TOTAL_LABEL,
+              durum: SUPPRESSED_PRIMARY,
+              n: SUPPRESSED_PRIMARY,
+              aciklama: "Genel toplam yanıt sayısı asgari eşik (min_k=" + minK + ") altında.",
+              boyutlar: null
+            };
+
+        return {
+          meta: {
+            kaynak_dosya: sourceName || "yapistirilan-veri.csv",
+            min_k: minK,
+            birincil_bastirma_kodu: SUPPRESSED_PRIMARY,
+            ikincil_bastirma_kodu: SUPPRESSED_SECONDARY,
+            toplam_birim_sayisi: unitKeys.length,
+            toplam_yanit_sayisi: totalN
+          },
+          bastirma_ozeti: {
+            yayimlanan_birim_sayisi: publishedCount,
+            birincil_bastirilan_birim_sayisi: primaryCount,
+            ikincil_bastirilan_birim_sayisi: secondaryCount,
+            guvenlik_notu: "Bastırılan birimlerin tam kişi sayısı (n) ve boyut skorları yeniden kimliklendirmeyi ve toplamdan fark çıkarımını önlemek için gizlenmiştir."
+          },
+          genel_toplam: genelToplam,
+          birimler: birimlerOut
+        };
+      }
+
+      function renderDimTableMarkdown(boyutlar) {
+        var lines = [
+          "| Boyut | Ad | Ortalama | SD | Medyan | IQR | Bottom-2-Box | Cronbach α | Risk Düzeyi |",
+          "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |"
+        ];
+        boyutlar.forEach(function (d) {
+          lines.push(
+            "| `" + d.boyut_kodu + "` | " + d.boyut_adi +
+            " | " + fmtNum(d.ortalama) + " | " + fmtNum(d.sd) +
+            " | " + fmtNum(d.medyan) + " | " + fmtNum(d.iqr) +
+            " | " + fmtPct(d.bottom_2_box_yuzde) + " | " + fmtNum(d.cronbach_alfa, 3) +
+            " | " + d.risk_duzeyi + " |"
+          );
+        });
+        return lines;
+      }
+
+      function renderSurveyMarkdown(report) {
+        var meta = report.meta;
+        var sup = report.bastirma_ozeti;
+        var lines = [
+          "# Anonim Kampüs İklim Anketi Analiz Raporu",
+          "",
+          "- **Kaynak dosya:** `" + meta.kaynak_dosya + "`",
+          "- **Asgari raporlama eşiği (`min_k`):** `" + meta.min_k + "`",
+          "- **Toplam birim / yanıt:** `" + meta.toplam_birim_sayisi + "` birim / `n = " + meta.toplam_yanit_sayisi + "`",
+          "- **Bastırma özeti:** `" + sup.yayimlanan_birim_sayisi + "` yayımlandı · `" +
+            sup.birincil_bastirilan_birim_sayisi + "` birincil (`" + SUPPRESSED_PRIMARY + "`) · `" +
+            sup.ikincil_bastirilan_birim_sayisi + "` ikincil (`" + SUPPRESSED_SECONDARY + "`)",
+          "",
+          "## Birim Gizlilik ve Bastırma Durumu",
+          "",
+          "| Birim Kodu | Durum | Raporlanan `n` | Açıklama |",
+          "| :--- | :---: | :---: | :--- |"
+        ];
+        report.birimler.forEach(function (unit) {
+          if (unit.durum === PUBLISHED) {
+            lines.push("| `" + unit.birim_kodu + "` | `" + unit.durum + "` | `" + unit.n + "` | Asgari eşiği karşılıyor; toplulaştırılmış skorlar aşağıdadır. |");
+          } else {
+            lines.push("| `" + unit.birim_kodu + "` | `" + unit.durum + "` | `" + unit.n + "` | " + unit.aciklama + " |");
+          }
+        });
+        lines.push("", "## Genel Toplam (`" + TOTAL_LABEL + "`)", "");
+        if (report.genel_toplam.durum === PUBLISHED) {
+          lines.push("Tüm birimlerden gelen anonim yanıtlar (`n = " + report.genel_toplam.n + "`):", "");
+          lines = lines.concat(renderDimTableMarkdown(report.genel_toplam.boyutlar));
+        } else {
+          lines.push("> **" + report.genel_toplam.durum + ":** " + report.genel_toplam.aciklama);
+        }
+        lines.push("", "## Yayımlanan Birim Bazlı Sonuçlar", "");
+        var anyPub = false;
+        report.birimler.forEach(function (unit) {
+          if (unit.durum !== PUBLISHED) return;
+          anyPub = true;
+          lines.push("### `" + unit.birim_kodu + "` (`n = " + unit.n + "`)", "");
+          lines = lines.concat(renderDimTableMarkdown(unit.boyutlar));
+          lines.push("");
+        });
+        if (!anyPub) {
+          lines.push("> Asgari eşik ve ikincil bastırma kuralları nedeniyle ayrı yayımlanabilen birim bulunmamaktadır.", "");
+        }
+        lines.push(
+          "## Yöntem Notları",
+          "",
+          "- **Ölçek:** 1–5 Likert (`q01`–`q25`), tüm maddeler pozitif yönlüdür (düşük skor = yüksek yapısal risk).",
+          "- **Bottom-2-Box:** İlgili boyuttaki tüm madde yanıtları içinde `1` veya `2` seçilme yüzdesi.",
+          "- **IQR:** Çeyrekler arası genişlik (`Q3 - Q1`, R-7 doğrusal interpolasyonlu).",
+          "- **Cronbach α:** Boyut içi iç tutarlılık katsayısı; varyans `0` veya `n < 2` ise `—` olarak gösterilir.",
+          "- **Risk eşikleri:** `4.00–5.00` Düşük risk · `3.00–3.99` Orta / İzleme · `2.00–2.99` Yüksek risk · `1.00–1.99` Kritik sistemik sinyal."
+        );
+        return lines.join("\n") + "\n";
+      }
+
+      function riskBadgeHtml(risk) {
+        if (risk === "Düşük risk") return '<span class="badge badge-ok">' + escapeHtml(risk) + "</span>";
+        if (risk === "Orta / İzleme") return '<span class="badge badge-orta">' + escapeHtml(risk) + "</span>";
+        if (risk === "Yüksek risk") return '<span class="badge badge-yuksek">' + escapeHtml(risk) + "</span>";
+        if (risk === "Kritik sistemik sinyal") return '<span class="badge badge-kritik">' + escapeHtml(risk) + "</span>";
+        return '<span class="badge badge-sup">' + escapeHtml(risk) + "</span>";
+      }
+
+      function barColorForScore(score) {
+        if (score >= 4.0) return "#047857";
+        if (score >= 3.0) return "#0D9488";
+        if (score >= 2.0) return "#D97706";
+        return "#B91C1C";
+      }
+
+      function renderDimTableHtml(boyutlar) {
+        var html = '<div class="table-wrap"><table><thead><tr>' +
+          '<th class="center">Boyut</th><th>Ad</th><th class="num">Ortalama</th><th class="num">SD</th>' +
+          '<th class="num">Medyan</th><th class="num">IQR</th><th class="num">Bottom-2-Box</th>' +
+          '<th class="num">Cronbach α</th><th>Risk Düzeyi</th></tr></thead><tbody>';
+        boyutlar.forEach(function (d) {
+          html += "<tr>" +
+            '<td class="center"><span class="mono"><strong>' + escapeHtml(d.boyut_kodu) + "</strong></span></td>" +
+            "<td>" + escapeHtml(d.boyut_adi) + "</td>" +
+            '<td class="num"><strong>' + fmtNum(d.ortalama) + "</strong></td>" +
+            '<td class="num">' + fmtNum(d.sd) + "</td>" +
+            '<td class="num">' + fmtNum(d.medyan) + "</td>" +
+            '<td class="num">' + fmtNum(d.iqr) + "</td>" +
+            '<td class="num">' + fmtPct(d.bottom_2_box_yuzde) + "</td>" +
+            '<td class="num">' + fmtNum(d.cronbach_alfa, 3) + "</td>" +
+            "<td>" + riskBadgeHtml(d.risk_duzeyi) + "</td>" +
+            "</tr>";
+        });
+        html += "</tbody></table></div>";
+        return html;
+      }
+
+      function renderSurveySvgChart(report, viewMode) {
+        var items = [];
+        var chartTitle = "";
+        if (viewMode === "TUM_BIRIMLER") {
+          chartTitle = "Genel Toplam Boyut Ortalamaları (1–5 Likert)";
+          if (report.genel_toplam.durum === PUBLISHED) {
+            report.genel_toplam.boyutlar.forEach(function (d) {
+              items.push({
+                label: d.boyut_kodu + " · " + d.boyut_adi,
+                value: d.ortalama,
+                suppressed: null,
+                sub: "B2B %" + d.bottom_2_box_yuzde.toFixed(1)
+              });
+            });
+          } else {
+            items.push({
+              label: TOTAL_LABEL,
+              value: null,
+              suppressed: report.genel_toplam.durum,
+              sub: ""
+            });
+          }
+        } else {
+          var dimObj = DIMENSIONS.find(function (d) { return d.code === viewMode; }) || DIMENSIONS[5];
+          chartTitle = "Birim Karşılaştırması — " + dimObj.code + " · " + dimObj.label;
+          if (report.genel_toplam.durum === PUBLISHED) {
+            var totalDim = report.genel_toplam.boyutlar.find(function (d) { return d.boyut_kodu === dimObj.code; });
+            items.push({
+              label: TOTAL_LABEL + " (n=" + report.genel_toplam.n + ")",
+              value: totalDim ? totalDim.ortalama : null,
+              suppressed: null,
+              sub: "Genel"
+            });
+          }
+          report.birimler.forEach(function (u) {
+            if (u.durum === PUBLISHED) {
+              var ud = u.boyutlar.find(function (d) { return d.boyut_kodu === dimObj.code; });
+              items.push({
+                label: u.birim_kodu + " (n=" + u.n + ")",
+                value: ud ? ud.ortalama : null,
+                suppressed: null,
+                sub: ud ? "B2B %" + ud.bottom_2_box_yuzde.toFixed(1) : ""
+              });
+            } else {
+              items.push({
+                label: u.birim_kodu,
+                value: null,
+                suppressed: u.durum,
+                sub: "Gizlendi"
+              });
+            }
+          });
+        }
+
+        var width = 760;
+        var labelWidth = 265;
+        var rightPad = 125;
+        var plotWidth = width - labelWidth - rightPad;
+        var rowHeight = 40;
+        var topPad = 36;
+        var bottomPad = 32;
+        var height = topPad + Math.max(items.length, 1) * rowHeight + bottomPad;
+
+        function xFor(val) {
+          var clamped = Math.max(1, Math.min(5, val));
+          return labelWidth + ((clamped - 1) / 4) * plotWidth;
+        }
+
+        var svg = '<svg class="chart-svg" viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="' + escapeHtml(chartTitle) + '">';
+        svg += '<text x="0" y="18" font-size="13" font-weight="700" fill="var(--chart-value)">' + escapeHtml(chartTitle) + "</text>";
+
+        // Grid ticks 1..5
+        for (var tick = 1; tick <= 5; tick++) {
+          var tx = xFor(tick);
+          svg += '<line x1="' + tx + '" y1="' + topPad + '" x2="' + tx + '" y2="' + (height - bottomPad) + '" stroke="var(--chart-grid)" stroke-width="1"/>';
+          svg += '<text x="' + tx + '" y="' + (height - 10) + '" text-anchor="middle" font-size="11" fill="var(--chart-tick)">' + tick.toFixed(1) + "</text>";
+        }
+        // Axis baseline
+        svg += '<line x1="' + labelWidth + '" y1="' + topPad + '" x2="' + labelWidth + '" y2="' + (height - bottomPad) + '" stroke="var(--chart-axis)" stroke-width="1.2"/>';
+
+        items.forEach(function (item, idx) {
+          var y = topPad + idx * rowHeight;
+          var barY = y + 9;
+          var barH = 22;
+          var shortLabel = item.label.length > 36 ? item.label.slice(0, 35) + "…" : item.label;
+          svg += '<text x="' + (labelWidth - 10) + '" y="' + (y + 24) + '" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--chart-label)">' + escapeHtml(shortLabel) + "</text>";
+
+          if (item.suppressed) {
+            svg += '<rect x="' + (labelWidth + 2) + '" y="' + barY + '" width="' + (plotWidth - 4) + '" height="' + barH + '" rx="5" fill="var(--chart-miss-fill)" stroke="var(--chart-miss-stroke)" stroke-width="1.2" stroke-dasharray="5 4"/>';
+            svg += '<text x="' + (labelWidth + plotWidth / 2) + '" y="' + (barY + 15) + '" text-anchor="middle" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace" fill="var(--chart-tick)">' + escapeHtml(item.suppressed) + "</text>";
+            svg += '<text x="' + (labelWidth + plotWidth + 10) + '" y="' + (barY + 15) + '" font-size="10.5" fill="var(--chart-tick)">Gizlendi</text>';
+          } else if (item.value !== null) {
+            var bw = Math.max(4, xFor(item.value) - labelWidth);
+            var fill = barColorForScore(item.value);
+            svg += '<rect x="' + labelWidth + '" y="' + barY + '" width="' + bw.toFixed(1) + '" height="' + barH + '" rx="5" fill="' + fill + '"/>';
+            svg += '<text x="' + (labelWidth + bw + 8).toFixed(1) + '" y="' + (barY + 15) + '" font-size="11.5" font-weight="700" fill="var(--chart-value)">' + item.value.toFixed(2) + (item.sub ? "  (" + escapeHtml(item.sub) + ")" : "") + "</text>";
+          }
+        });
+        svg += "</svg>";
+        return svg;
+      }
+
+      /* =========================================================
+         MOTOR 2: ŞEFFAFLIK RAPORU DOĞRULAYICI
+         ========================================================= */
+      var SCHEMA_VERSION = "1.0.0";
+      var VALID_VERI_TURLERI = { "kurgusal-ornek": true, "anonimlestirilmis-kurumsal": true };
+      var VALID_EKSENLER = { OA: true, AA: true, AD: true, ID: true };
+      var VALID_BOYUTLAR = { A: true, B: true, C: true, D: true, E: true };
+      var VALID_RISK_DUZEYLERI = {
+        "Düşük risk": true,
+        "Orta / İzleme": true,
+        "Yüksek risk": true,
+        "Kritik sistemik sinyal": true,
+        SUPPRESSED_K10: true,
+        SUPPRESSED_SECONDARY: true
+      };
+      var VALID_AKSIYON_DURUMLARI = { planlandi: true, devam_ediyor: true, tamamlandi: true, izlemede: true };
+
+      var RE_RAPOR_ID = /^[A-Z0-9_-]{4,64}$/;
+      var RE_KURUM_KODU = /^[A-Z0-9_-]{3,40}$/;
+      var RE_AKADEMIK_YIL = /^\d{4}-\d{4}$/;
+      var RE_HEDEF_DONEM = /^\d{4}-Q[1-4]$/;
+      var RE_BIRIM_GRUBU = /^[A-Z0-9_-]{3,40}$/;
+      var RE_KOK_NEDEN_KOD = /^[A-Z]{1,3}\d{1,3}$/;
+      var RE_AKSIYON_KODU = /^[A-Z0-9_-]{3,24}$/;
+      var RE_ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+      var ROOT_REQUIRED = [
+        "sema_surumu", "rapor_id", "veri_turu", "kurum_kodu", "rapor_donemi",
+        "gizlilik_politikasi", "basvuru_ozeti", "eksen_dagilimi", "birim_x_kanal_matrisi",
+        "sla_metrikleri", "misilleme_ve_guvenlik", "iklim_anketi_ozeti",
+        "yapisal_kok_nedenler", "duzeltici_aksiyonlar"
+      ];
+      var COUNT_KEYS = [
+        "toplam_basvuru", "onleyici_kanal_cozulen", "resmi_kurula_yonlendirilen",
+        "acik_dosya", "kapsam_disi_kapanan"
+      ];
+
+      function isPlainObj(v) {
+        return v !== null && typeof v === "object" && !Array.isArray(v);
+      }
+
+      function isInt(v) {
+        return typeof v === "number" && isFinite(v) && Math.floor(v) === v;
+      }
+
+      function isFiniteNum(v) {
+        return typeof v === "number" && isFinite(v);
+      }
+
+      function isSupCode(v) {
+        return v === SUPPRESSED_PRIMARY || v === SUPPRESSED_SECONDARY;
+      }
+
+      function parseIsoDateStrict(val) {
+        if (typeof val !== "string") return { ok: false, reason: "ISO tarih metni (YYYY-MM-DD) bekleniyordu." };
+        var m = RE_ISO_DATE.exec(val);
+        if (!m) return { ok: false, reason: "Tarih 'YYYY-MM-DD' biçiminde olmalı (bulunan: '" + val + "')." };
+        var y = parseInt(m[1], 10);
+        var mo = parseInt(m[2], 10);
+        var d = parseInt(m[3], 10);
+        var dt = new Date(Date.UTC(y, mo - 1, d));
+        if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) {
+          return { ok: false, reason: "Geçersiz takvim tarihi: '" + val + "'." };
+        }
+        return { ok: true, value: val };
+      }
+
+      function validateTransparencyReport(data) {
+        var errors = [];
+        var warnings = [];
+        var kThreshold = 10;
+
+        function addErr(path, rule, msg) {
+          errors.push({ yol: path, kural: rule, mesaj: msg });
+        }
+        function addWarn(path, rule, msg) {
+          warnings.push({ yol: path, kural: rule, mesaj: msg });
+        }
+
+        function checkObj(obj, path, required) {
+          if (!isPlainObj(obj)) {
+            addErr(path, "type", "Nesne (object) bekleniyordu.");
+            return false;
+          }
+          var allowed = {};
+          required.forEach(function (k) {
+            allowed[k] = true;
+            if (!Object.prototype.hasOwnProperty.call(obj, k)) {
+              addErr(path + "." + k, "required", "Zorunlu alan eksik: '" + k + "'.");
+            }
+          });
+          Object.keys(obj).forEach(function (k) {
+            if (!allowed[k]) {
+              addErr(path + "." + k, "additionalProperties", "Şemada tanımlı olmayan ek alan: '" + k + "'.");
+            }
+          });
+          return true;
+        }
+
+        function checkStr(val, path, opts) {
+          if (typeof val !== "string") {
+            addErr(path, "type", "Metin (string) bekleniyordu.");
+            return false;
+          }
+          var ok = true;
+          if (opts.constVal !== undefined && val !== opts.constVal) {
+            addErr(path, "const", "Sabit değer '" + opts.constVal + "' olmalı (bulunan: '" + val + "').");
+            ok = false;
+          }
+          if (opts.enumMap && !opts.enumMap[val]) {
+            addErr(path, "enum", "Geçersiz değer '" + val + "'. İzin verilenler: " + Object.keys(opts.enumMap).join(", ") + ".");
+            ok = false;
+          }
+          if (opts.minLength !== undefined && val.length < opts.minLength) {
+            addErr(path, "minLength", "En az " + opts.minLength + " karakter olmalı (bulunan: " + val.length + ").");
+            ok = false;
+          }
+          if (opts.pattern && !opts.pattern.test(val)) {
+            addErr(path, "pattern", "Değer desenle (" + opts.pattern.source + ") uyuşmuyor: '" + val + "'.");
+            ok = false;
+          }
+          return ok;
+        }
+
+        function checkSupInt(val, path) {
+          if (isSupCode(val)) return;
+          if (!isInt(val)) {
+            addErr(path, "bastirilabilir_sayi", "0 veya üzeri tam sayı ya da bastırma kodu (SUPPRESSED_K10/SUPPRESSED_SECONDARY) bekleniyordu.");
+            return;
+          }
+          if (val < 0) addErr(path, "minimum", "Değer >= 0 olmalı (bulunan: " + val + ").");
+        }
+
+        function checkSupNum(val, path, opts) {
+          if (opts.allowNull && val === null) return;
+          if (isSupCode(val)) return;
+          if (!isFiniteNum(val)) {
+            addErr(path, opts.rule || "bastirilabilir_ondalik", "Sayısal değer" + (opts.allowNull ? ", null" : "") + " veya bastırma kodu bekleniyordu.");
+            return;
+          }
+          if (opts.min !== undefined && val < opts.min) {
+            addErr(path, "minimum", "Değer >= " + opts.min + " olmalı (bulunan: " + val + ").");
+          }
+          if (opts.max !== undefined && val > opts.max) {
+            addErr(path, "maximum", "Değer <= " + opts.max + " olmalı (bulunan: " + val + ").");
+          }
+        }
+
+        function checkCountConsistency(obj, path) {
+          var allValid = COUNT_KEYS.every(function (k) {
+            return Object.prototype.hasOwnProperty.call(obj, k) && isInt(obj[k]) && obj[k] >= 0;
+          });
+          if (allValid) {
+            var total = obj.toplam_basvuru;
+            var sum = obj.onleyici_kanal_cozulen + obj.resmi_kurula_yonlendirilen + obj.acik_dosya + obj.kapsam_disi_kapanan;
+            if (sum !== total) {
+              addErr(path, "tutarlilik_toplam", "Alt kırılım toplamı (" + sum + ") 'toplam_basvuru' değerine (" + total + ") eşit değil.");
+            }
+          }
+        }
+
+        if (!checkObj(data, "$", ROOT_REQUIRED)) {
+          return { gecerli: false, hata_sayisi: errors.length, uyari_sayisi: warnings.length, hatalar: errors, uyarilar: warnings, ozet: {} };
+        }
+
+        if ("sema_surumu" in data) checkStr(data.sema_surumu, "$.sema_surumu", { constVal: SCHEMA_VERSION });
+        if ("rapor_id" in data) checkStr(data.rapor_id, "$.rapor_id", { pattern: RE_RAPOR_ID });
+        if ("veri_turu" in data) checkStr(data.veri_turu, "$.veri_turu", { enumMap: VALID_VERI_TURLERI });
+        if ("kurum_kodu" in data) checkStr(data.kurum_kodu, "$.kurum_kodu", { pattern: RE_KURUM_KODU });
+
+        // rapor_donemi
+        var donem = data.rapor_donemi;
+        if ("rapor_donemi" in data && checkObj(donem, "$.rapor_donemi", ["akademik_yil", "baslangic_tarihi", "bitis_tarihi", "yayim_tarihi"])) {
+          if ("akademik_yil" in donem) checkStr(donem.akademik_yil, "$.rapor_donemi.akademik_yil", { pattern: RE_AKADEMIK_YIL });
+          var dStart = null;
+          var dEnd = null;
+          if ("baslangic_tarihi" in donem) {
+            var rS = parseIsoDateStrict(donem.baslangic_tarihi);
+            if (!rS.ok) addErr("$.rapor_donemi.baslangic_tarihi", "format", rS.reason);
+            else dStart = rS.value;
+          }
+          if ("bitis_tarihi" in donem) {
+            var rE = parseIsoDateStrict(donem.bitis_tarihi);
+            if (!rE.ok) addErr("$.rapor_donemi.bitis_tarihi", "format", rE.reason);
+            else dEnd = rE.value;
+          }
+          if ("yayim_tarihi" in donem) {
+            var rP = parseIsoDateStrict(donem.yayim_tarihi);
+            if (!rP.ok) addErr("$.rapor_donemi.yayim_tarihi", "format", rP.reason);
+          }
+          if (dStart && dEnd && dStart > dEnd) {
+            addErr("$.rapor_donemi", "tarih_sirasi", "baslangic_tarihi (" + dStart + ") bitis_tarihi (" + dEnd + ") tarihinden sonra olamaz.");
+          }
+        }
+
+        // gizlilik_politikasi
+        var gp = data.gizlilik_politikasi;
+        if ("gizlilik_politikasi" in data && checkObj(gp, "$.gizlilik_politikasi", [
+          "asgari_esik_k", "birincil_bastirma_kodu", "ikincil_bastirma_kodu", "ikincil_bastirma_uygulandi", "aciklama"
+        ])) {
+          if ("asgari_esik_k" in gp) {
+            if (!isInt(gp.asgari_esik_k)) addErr("$.gizlilik_politikasi.asgari_esik_k", "type", "Tam sayı bekleniyordu.");
+            else if (gp.asgari_esik_k < 10) addErr("$.gizlilik_politikasi.asgari_esik_k", "minimum", "k-anonimlik asgari eşiği en az 10 olmalıdır (bulunan: " + gp.asgari_esik_k + ").");
+            else kThreshold = gp.asgari_esik_k;
+          }
+          if ("birincil_bastirma_kodu" in gp) checkStr(gp.birincil_bastirma_kodu, "$.gizlilik_politikasi.birincil_bastirma_kodu", { constVal: SUPPRESSED_PRIMARY });
+          if ("ikincil_bastirma_kodu" in gp) checkStr(gp.ikincil_bastirma_kodu, "$.gizlilik_politikasi.ikincil_bastirma_kodu", { constVal: SUPPRESSED_SECONDARY });
+          if ("ikincil_bastirma_uygulandi" in gp && typeof gp.ikincil_bastirma_uygulandi !== "boolean") {
+            addErr("$.gizlilik_politikasi.ikincil_bastirma_uygulandi", "type", "Mantıksal değer (boolean) bekleniyordu.");
+          }
+          if ("aciklama" in gp) checkStr(gp.aciklama, "$.gizlilik_politikasi.aciklama", { minLength: 10 });
+        }
+
+        // basvuru_ozeti
+        var bo = data.basvuru_ozeti;
+        if ("basvuru_ozeti" in data && checkObj(bo, "$.basvuru_ozeti", COUNT_KEYS)) {
+          COUNT_KEYS.forEach(function (k) { if (k in bo) checkSupInt(bo[k], "$.basvuru_ozeti." + k); });
+          checkCountConsistency(bo, "$.basvuru_ozeti");
+        }
+
+        // eksen_dagilimi
+        var eksenler = data.eksen_dagilimi;
+        if ("eksen_dagilimi" in data) {
+          if (!Array.isArray(eksenler)) {
+            addErr("$.eksen_dagilimi", "type", "Dizi (array) bekleniyordu.");
+          } else {
+            if (eksenler.length !== 4) addErr("$.eksen_dagilimi", "items_count", "eksen_dagilimi tam 4 öğe içermelidir (bulunan: " + eksenler.length + ").");
+            var seenAxes = {};
+            var reqAxis = ["eksen_kodu", "eksen_adi"].concat(COUNT_KEYS);
+            eksenler.forEach(function (item, idx) {
+              var ip = "$.eksen_dagilimi[" + idx + "]";
+              if (!checkObj(item, ip, reqAxis)) return;
+              if ("eksen_kodu" in item && checkStr(item.eksen_kodu, ip + ".eksen_kodu", { enumMap: VALID_EKSENLER })) {
+                if (seenAxes[item.eksen_kodu]) addErr(ip + ".eksen_kodu", "unique_eksen", "Tekrarlanan eksen kodu: '" + item.eksen_kodu + "'.");
+                seenAxes[item.eksen_kodu] = true;
+              }
+              if ("eksen_adi" in item) checkStr(item.eksen_adi, ip + ".eksen_adi", { minLength: 3 });
+              COUNT_KEYS.forEach(function (k) { if (k in item) checkSupInt(item[k], ip + "." + k); });
+              checkCountConsistency(item, ip);
+            });
+            var missingAxes = Object.keys(VALID_EKSENLER).filter(function (a) { return !seenAxes[a]; });
+            if (missingAxes.length > 0) addErr("$.eksen_dagilimi", "eksik_eksen", "Eksik eksen kodu/kodları: " + missingAxes.join(", ") + ".");
+          }
+        }
+
+        // birim_x_kanal_matrisi
+        var matris = data.birim_x_kanal_matrisi;
+        if ("birim_x_kanal_matrisi" in data && checkObj(matris, "$.birim_x_kanal_matrisi", ["aciklama", "sutun_toplamlari", "genel_toplam", "satirlar"])) {
+          if ("aciklama" in matris) checkStr(matris.aciklama, "$.birim_x_kanal_matrisi.aciklama", { minLength: 10 });
+          var st = matris.sutun_toplamlari;
+          var colTotalsValid = false;
+          if ("sutun_toplamlari" in matris && checkObj(st, "$.birim_x_kanal_matrisi.sutun_toplamlari", ["onleyici_kanal", "resmi_yonlendirme"])) {
+            colTotalsValid = true;
+            if ("onleyici_kanal" in st) checkSupInt(st.onleyici_kanal, "$.birim_x_kanal_matrisi.sutun_toplamlari.onleyici_kanal");
+            if ("resmi_yonlendirme" in st) checkSupInt(st.resmi_yonlendirme, "$.birim_x_kanal_matrisi.sutun_toplamlari.resmi_yonlendirme");
+          }
+          if ("genel_toplam" in matris) checkSupInt(matris.genel_toplam, "$.birim_x_kanal_matrisi.genel_toplam");
+          if ("satirlar" in matris) {
+            if (!Array.isArray(matris.satirlar)) {
+              addErr("$.birim_x_kanal_matrisi.satirlar", "type", "Dizi (array) bekleniyordu.");
+            } else {
+              if (matris.satirlar.length < 2) {
+                addErr("$.birim_x_kanal_matrisi.satirlar", "minItems", "satirlar en az 2 öğe içermelidir (bulunan: " + matris.satirlar.length + ").");
+              }
+              var colSup = { onleyici_kanal: 0, resmi_yonlendirme: 0 };
+              var colAllInt = { onleyici_kanal: true, resmi_yonlendirme: true };
+              var colSums = { onleyici_kanal: 0, resmi_yonlendirme: 0 };
+              var rowTotalsAllInt = true;
+              var rowTotalsSum = 0;
+
+              matris.satirlar.forEach(function (row, idx) {
+                var rp = "$.birim_x_kanal_matrisi.satirlar[" + idx + "]";
+                if (!checkObj(row, rp, ["birim_grubu_kodu", "onleyici_kanal", "resmi_yonlendirme", "satir_toplam"])) {
+                  rowTotalsAllInt = false;
+                  colAllInt.onleyici_kanal = false;
+                  colAllInt.resmi_yonlendirme = false;
+                  return;
+                }
+                if ("birim_grubu_kodu" in row) checkStr(row.birim_grubu_kodu, rp + ".birim_grubu_kodu", { pattern: RE_BIRIM_GRUBU });
+                ["onleyici_kanal", "resmi_yonlendirme", "satir_toplam"].forEach(function (f) {
+                  if (f in row) checkSupInt(row[f], rp + "." + f);
+                });
+                var rowSup = 0;
+                var rowInnerAllInt = true;
+                var rowInnerSum = 0;
+                ["onleyici_kanal", "resmi_yonlendirme"].forEach(function (col) {
+                  var cell = row[col];
+                  if (isSupCode(cell)) {
+                    rowSup++;
+                    colSup[col]++;
+                    rowInnerAllInt = false;
+                    colAllInt[col] = false;
+                  } else if (isInt(cell)) {
+                    rowInnerSum += cell;
+                    colSums[col] += cell;
+                    if (cell > 0 && cell < kThreshold) {
+                      addErr(rp + "." + col, "k_anonimlik_kucuk_hucre", "Açık küçük hücre tespit edildi: " + cell + " (0 < değer < asgari_esik_k=" + kThreshold + "). 'SUPPRESSED_K10' ile bastırılmalıdır.");
+                    }
+                  } else {
+                    rowInnerAllInt = false;
+                    colAllInt[col] = false;
+                  }
+                });
+                if (isInt(row.satir_toplam)) {
+                  rowTotalsSum += row.satir_toplam;
+                  if (rowSup === 1) {
+                    addErr(rp, "ikincil_bastirma_sizintisi", "Satır toplamı açıkken yalnızca 1 iç hücre bastırılmış. İkincil bastırma uygulanmalıdır.");
+                  } else if (rowInnerAllInt && rowInnerSum !== row.satir_toplam) {
+                    addErr(rp, "tutarlilik_toplam", "Satır iç hücre toplamı (" + rowInnerSum + ") 'satir_toplam' (" + row.satir_toplam + ") değerine eşit değil.");
+                  }
+                } else {
+                  rowTotalsAllInt = false;
+                }
+              });
+
+              if (colTotalsValid) {
+                ["onleyici_kanal", "resmi_yonlendirme"].forEach(function (col) {
+                  var ct = st[col];
+                  if (isInt(ct)) {
+                    if (colSup[col] === 1) {
+                      addErr("$.birim_x_kanal_matrisi.sutun_toplamlari." + col, "ikincil_bastirma_sizintisi", "'" + col + "' sütun toplamı açıkken yalnızca 1 iç hücre bastırılmış. İkincil bastırma uygulanmalıdır.");
+                    } else if (colAllInt[col] && colSums[col] !== ct) {
+                      addErr("$.birim_x_kanal_matrisi.sutun_toplamlari." + col, "tutarlilik_toplam", "'" + col + "' sütun hücre toplamı (" + colSums[col] + ") sütun toplamına (" + ct + ") eşit değil.");
+                    }
+                  }
+                });
+              }
+
+              if (isInt(matris.genel_toplam) && rowTotalsAllInt && rowTotalsSum !== matris.genel_toplam) {
+                addErr("$.birim_x_kanal_matrisi.genel_toplam", "tutarlilik_toplam", "Satır toplamları toplamı (" + rowTotalsSum + ") 'genel_toplam' (" + matris.genel_toplam + ") değerine eşit değil.");
+              }
+            }
+          }
+        }
+
+        // sla_metrikleri
+        var sla = data.sla_metrikleri;
+        var slaKeys = ["ilk_alindi_bildirimi_is_gunu", "on_degerlendirme_is_gunu", "arabuluculuk_kapanis_is_gunu"];
+        if ("sla_metrikleri" in data && checkObj(sla, "$.sla_metrikleri", slaKeys)) {
+          slaKeys.forEach(function (k) {
+            if (!(k in sla)) return;
+            var sp = "$.sla_metrikleri." + k;
+            var obj = sla[k];
+            if (!checkObj(obj, sp, ["hedef_is_gunu", "orneklem_sayisi", "medyan", "iqr", "p90", "ortalama"])) return;
+            if ("hedef_is_gunu" in obj) {
+              if (!isInt(obj.hedef_is_gunu)) addErr(sp + ".hedef_is_gunu", "type", "Tam sayı bekleniyordu.");
+              else if (obj.hedef_is_gunu < 1) addErr(sp + ".hedef_is_gunu", "minimum", "hedef_is_gunu >= 1 olmalı (bulunan: " + obj.hedef_is_gunu + ").");
+            }
+            if ("orneklem_sayisi" in obj) checkSupInt(obj.orneklem_sayisi, sp + ".orneklem_sayisi");
+            ["medyan", "iqr", "p90", "ortalama"].forEach(function (f) {
+              if (f in obj) checkSupNum(obj[f], sp + "." + f, { min: 0.0, allowNull: true, rule: "sure_dagilimi" });
+            });
+          });
+        }
+
+        // misilleme_ve_guvenlik
+        var mvg = data.misilleme_ve_guvenlik;
+        var mvgKeys = ["izleme_60_gun_tamamlanan", "izleme_180_gun_tamamlanan", "misilleme_bildirimi_sayisi", "gizlilik_ihlali_sayisi"];
+        if ("misilleme_ve_guvenlik" in data && checkObj(mvg, "$.misilleme_ve_guvenlik", mvgKeys)) {
+          mvgKeys.forEach(function (k) { if (k in mvg) checkSupInt(mvg[k], "$.misilleme_ve_guvenlik." + k); });
+          if (isInt(mvg.misilleme_bildirimi_sayisi) && mvg.misilleme_bildirimi_sayisi > 0 && mvg.misilleme_bildirimi_sayisi < kThreshold) {
+            addErr("$.misilleme_ve_guvenlik.misilleme_bildirimi_sayisi", "k_anonimlik_kucuk_hucre", "misilleme_bildirimi_sayisi açık küçük hücre içeriyor: " + mvg.misilleme_bildirimi_sayisi + " (0 < değer < asgari_esik_k=" + kThreshold + ").");
+          }
+          if (isInt(mvg.gizlilik_ihlali_sayisi) && mvg.gizlilik_ihlali_sayisi > 0) {
+            addWarn("$.misilleme_ve_guvenlik.gizlilik_ihlali_sayisi", "guvenlik_uyarisi", "Sıfırdan büyük gizlilik ihlali sayısı raporlandı (" + mvg.gizlilik_ihlali_sayisi + ").");
+          }
+        }
+
+        // iklim_anketi_ozeti
+        var iklim = data.iklim_anketi_ozeti;
+        if ("iklim_anketi_ozeti" in data && checkObj(iklim, "$.iklim_anketi_ozeti", [
+          "anket_donemi", "katilimci_sayisi", "bastirilan_birim_sayisi", "ikincil_bastirilan_birim_sayisi",
+          "genel_indeks_ortalama", "guven_maddesi_q17_ortalama", "boyutlar"
+        ])) {
+          if ("anket_donemi" in iklim) checkStr(iklim.anket_donemi, "$.iklim_anketi_ozeti.anket_donemi", { minLength: 4 });
+          if ("katilimci_sayisi" in iklim) checkSupInt(iklim.katilimci_sayisi, "$.iklim_anketi_ozeti.katilimci_sayisi");
+          ["bastirilan_birim_sayisi", "ikincil_bastirilan_birim_sayisi"].forEach(function (ck) {
+            if (!(ck in iklim)) return;
+            if (!isInt(iklim[ck])) addErr("$.iklim_anketi_ozeti." + ck, "type", "Tam sayı bekleniyordu.");
+            else if (iklim[ck] < 0) addErr("$.iklim_anketi_ozeti." + ck, "minimum", "Değer >= 0 olmalı.");
+          });
+          ["genel_indeks_ortalama", "guven_maddesi_q17_ortalama"].forEach(function (sk) {
+            if (sk in iklim) checkSupNum(iklim[sk], "$.iklim_anketi_ozeti." + sk, { min: 1.0, max: 5.0, rule: "bastirilabilir_skor" });
+          });
+          if ("boyutlar" in iklim) {
+            if (!Array.isArray(iklim.boyutlar)) {
+              addErr("$.iklim_anketi_ozeti.boyutlar", "type", "Dizi (array) bekleniyordu.");
+            } else {
+              if (iklim.boyutlar.length !== 5) addErr("$.iklim_anketi_ozeti.boyutlar", "items_count", "boyutlar tam 5 öğe içermelidir (bulunan: " + iklim.boyutlar.length + ").");
+              var seenDims = {};
+              iklim.boyutlar.forEach(function (dim, idx) {
+                var dp = "$.iklim_anketi_ozeti.boyutlar[" + idx + "]";
+                if (!checkObj(dim, dp, ["boyut_kodu", "boyut_adi", "ortalama", "medyan", "iqr", "bottom_2_box_yuzde", "cronbach_alfa", "risk_duzeyi"])) return;
+                if ("boyut_kodu" in dim && checkStr(dim.boyut_kodu, dp + ".boyut_kodu", { enumMap: VALID_BOYUTLAR })) {
+                  if (seenDims[dim.boyut_kodu]) addErr(dp + ".boyut_kodu", "unique_boyut", "Tekrarlanan boyut kodu: '" + dim.boyut_kodu + "'.");
+                  seenDims[dim.boyut_kodu] = true;
+                }
+                if ("boyut_adi" in dim) checkStr(dim.boyut_adi, dp + ".boyut_adi", { minLength: 3 });
+                if ("ortalama" in dim) checkSupNum(dim.ortalama, dp + ".ortalama", { min: 1.0, max: 5.0, rule: "bastirilabilir_skor" });
+                if ("medyan" in dim) checkSupNum(dim.medyan, dp + ".medyan", { min: 1.0, max: 5.0, rule: "bastirilabilir_skor" });
+                if ("iqr" in dim) checkSupNum(dim.iqr, dp + ".iqr", { min: 0.0, rule: "bastirilabilir_ondalik" });
+                if ("bottom_2_box_yuzde" in dim) checkSupNum(dim.bottom_2_box_yuzde, dp + ".bottom_2_box_yuzde", { min: 0.0, max: 100.0, rule: "bastirilabilir_oran" });
+                if ("cronbach_alfa" in dim && dim.cronbach_alfa !== null) {
+                  if (!isFiniteNum(dim.cronbach_alfa)) addErr(dp + ".cronbach_alfa", "type", "Sayı veya null bekleniyordu.");
+                  else if (dim.cronbach_alfa > 1.0) addErr(dp + ".cronbach_alfa", "maximum", "cronbach_alfa <= 1.0 olmalı.");
+                }
+                if ("risk_duzeyi" in dim) checkStr(dim.risk_duzeyi, dp + ".risk_duzeyi", { enumMap: VALID_RISK_DUZEYLERI });
+              });
+              var missingDims = Object.keys(VALID_BOYUTLAR).filter(function (b) { return !seenDims[b]; });
+              if (missingDims.length > 0) addErr("$.iklim_anketi_ozeti.boyutlar", "eksik_boyut", "Eksik boyut kodu/kodları: " + missingDims.join(", ") + ".");
+            }
+          }
+        }
+
+        // yapisal_kok_nedenler
+        if ("yapisal_kok_nedenler" in data) {
+          if (!Array.isArray(data.yapisal_kok_nedenler)) {
+            addErr("$.yapisal_kok_nedenler", "type", "Dizi (array) bekleniyordu.");
+          } else {
+            if (data.yapisal_kok_nedenler.length < 1) addErr("$.yapisal_kok_nedenler", "minItems", "En az 1 yapısal kök neden bulunmalıdır.");
+            data.yapisal_kok_nedenler.forEach(function (item, idx) {
+              var kp = "$.yapisal_kok_nedenler[" + idx + "]";
+              if (!checkObj(item, kp, ["kod", "iliskili_eksenler", "baslik", "gozlem_ozeti"])) return;
+              if ("kod" in item) checkStr(item.kod, kp + ".kod", { pattern: RE_KOK_NEDEN_KOD });
+              if ("iliskili_eksenler" in item) {
+                if (!Array.isArray(item.iliskili_eksenler)) addErr(kp + ".iliskili_eksenler", "type", "Dizi (array) bekleniyordu.");
+                else {
+                  if (item.iliskili_eksenler.length < 1) addErr(kp + ".iliskili_eksenler", "minItems", "En az 1 ilişkili eksen girilmelidir.");
+                  item.iliskili_eksenler.forEach(function (ax, aIdx) { checkStr(ax, kp + ".iliskili_eksenler[" + aIdx + "]", { enumMap: VALID_EKSENLER }); });
+                }
+              }
+              if ("baslik" in item) checkStr(item.baslik, kp + ".baslik", { minLength: 3 });
+              if ("gozlem_ozeti" in item) checkStr(item.gozlem_ozeti, kp + ".gozlem_ozeti", { minLength: 10 });
+            });
+          }
+        }
+
+        // duzeltici_aksiyonlar
+        if ("duzeltici_aksiyonlar" in data) {
+          if (!Array.isArray(data.duzeltici_aksiyonlar)) {
+            addErr("$.duzeltici_aksiyonlar", "type", "Dizi (array) bekleniyordu.");
+          } else {
+            if (data.duzeltici_aksiyonlar.length < 1) addErr("$.duzeltici_aksiyonlar", "minItems", "En az 1 düzeltici aksiyon bulunmalıdır.");
+            data.duzeltici_aksiyonlar.forEach(function (item, idx) {
+              var ap = "$.duzeltici_aksiyonlar[" + idx + "]";
+              if (!checkObj(item, ap, ["aksiyon_kodu", "sorumlu_rol", "hedef_donem", "durum", "ozet"])) return;
+              if ("aksiyon_kodu" in item) checkStr(item.aksiyon_kodu, ap + ".aksiyon_kodu", { pattern: RE_AKSIYON_KODU });
+              if ("sorumlu_rol" in item) checkStr(item.sorumlu_rol, ap + ".sorumlu_rol", { minLength: 3 });
+              if ("hedef_donem" in item) checkStr(item.hedef_donem, ap + ".hedef_donem", { pattern: RE_HEDEF_DONEM });
+              if ("durum" in item) checkStr(item.durum, ap + ".durum", { enumMap: VALID_AKSIYON_DURUMLARI });
+              if ("ozet" in item) checkStr(item.ozet, ap + ".ozet", { minLength: 10 });
+            });
+          }
+        }
+
+        return {
+          gecerli: errors.length === 0,
+          hata_sayisi: errors.length,
+          uyari_sayisi: warnings.length,
+          hatalar: errors,
+          uyarilar: warnings,
+          ozet: {
+            rapor_id: typeof data.rapor_id === "string" ? data.rapor_id : null,
+            kurum_kodu: typeof data.kurum_kodu === "string" ? data.kurum_kodu : null,
+            veri_turu: typeof data.veri_turu === "string" ? data.veri_turu : null,
+            akademik_yil: isPlainObj(donem) && typeof donem.akademik_yil === "string" ? donem.akademik_yil : null,
+            asgari_esik_k: isPlainObj(gp) && isInt(gp.asgari_esik_k) ? gp.asgari_esik_k : null,
+            eksen_sayisi: Array.isArray(eksenler) ? eksenler.length : 0,
+            boyut_sayisi: isPlainObj(iklim) && Array.isArray(iklim.boyutlar) ? iklim.boyutlar.length : 0
+          }
+        };
+      }
+
+      /* ---------------- UI WIRING: CSV TAB ---------------- */
+      var lastSurveyReport = null;
+      var lastCsvSourceName = "yapistirilan-veri.csv";
+
+      function renderSurveyResults(report) {
+        lastSurveyReport = report;
+        document.getElementById("csv-results").hidden = false;
+
+        var meta = report.meta;
+        var sup = report.bastirma_ozeti;
+        var kpiHtml =
+          '<div class="kpi-card"><div class="kpi-label">Toplam Birim</div><div class="kpi-value">' + meta.toplam_birim_sayisi + '</div><div class="kpi-sub">min_k = ' + meta.min_k + "</div></div>" +
+          '<div class="kpi-card"><div class="kpi-label">Toplam Yanıt (n)</div><div class="kpi-value">' + meta.toplam_yanit_sayisi + '</div><div class="kpi-sub">' + escapeHtml(meta.kaynak_dosya) + "</div></div>" +
+          '<div class="kpi-card ok"><div class="kpi-label">Yayımlanan Birim</div><div class="kpi-value">' + sup.yayimlanan_birim_sayisi + '</div><div class="kpi-sub">Eşiği ve gizliliği geçti</div></div>' +
+          '<div class="kpi-card warn"><div class="kpi-label">Birincil Bastırma</div><div class="kpi-value">' + sup.birincil_bastirilan_birim_sayisi + '</div><div class="kpi-sub mono">SUPPRESSED_K10</div></div>' +
+          '<div class="kpi-card warn"><div class="kpi-label">İkincil Bastırma</div><div class="kpi-value">' + sup.ikincil_bastirilan_birim_sayisi + '</div><div class="kpi-sub mono">SUPPRESSED_SECONDARY</div></div>';
+        document.getElementById("csv-kpi-grid").innerHTML = kpiHtml;
+
+        // Suppression status table
+        var supTable = "<table><thead><tr><th>Birim Kodu</th><th class=\"center\">Durum</th><th class=\"center\">Raporlanan n</th><th>Açıklama</th></tr></thead><tbody>";
+        report.birimler.forEach(function (u) {
+          var badge = u.durum === PUBLISHED
+            ? '<span class="badge badge-ok">YAYIMLANDI</span>'
+            : '<span class="badge badge-sup">' + escapeHtml(u.durum) + "</span>";
+          var desc = u.durum === PUBLISHED
+            ? "Asgari eşiği karşılıyor; toplulaştırılmış skorlar aşağıdadır."
+            : u.aciklama;
+          supTable += '<tr><td class="mono"><strong>' + escapeHtml(u.birim_kodu) + '</strong></td><td class="center">' + badge + '</td><td class="center mono">' + escapeHtml(u.n) + "</td><td>" + escapeHtml(desc) + "</td></tr>";
+        });
+        supTable += "</tbody></table>";
+        document.getElementById("csv-suppression-table").innerHTML = supTable;
+
+        // Total section
+        var totalEl = document.getElementById("csv-total-section");
+        if (report.genel_toplam.durum === PUBLISHED) {
+          totalEl.innerHTML = '<p class="card-desc">Tüm birimlerden gelen anonim yanıtlar (<code>n = ' + report.genel_toplam.n + "</code>):</p>" + renderDimTableHtml(report.genel_toplam.boyutlar);
+        } else {
+          totalEl.innerHTML = '<div class="suppressed-card"><strong>' + escapeHtml(report.genel_toplam.durum) + ":</strong> " + escapeHtml(report.genel_toplam.aciklama) + "</div>";
+        }
+
+        // Units section
+        var unitsEl = document.getElementById("csv-units-section");
+        var unitsHtml = "";
+        report.birimler.forEach(function (u) {
+          if (u.durum === PUBLISHED) {
+            unitsHtml += '<div style="margin-bottom:20px;"><h3><span class="mono">' + escapeHtml(u.birim_kodu) + "</span> (n = " + u.n + ")</h3>" + renderDimTableHtml(u.boyutlar) + "</div>";
+          } else {
+            unitsHtml += '<div class="suppressed-card"><strong><span class="mono">' + escapeHtml(u.birim_kodu) + "</span> · " + escapeHtml(u.durum) + ":</strong> " + escapeHtml(u.aciklama) + "</div>";
+          }
+        });
+        unitsEl.innerHTML = unitsHtml;
+
+        // Chart
+        var viewSel = document.getElementById("chart-view-select");
+        document.getElementById("csv-chart-wrap").innerHTML = renderSurveySvgChart(report, viewSel.value);
+      }
+
+      function initCsvTab() {
+        var textarea = document.getElementById("csv-textarea");
+        var minKInput = document.getElementById("min-k-input");
+        var errBox = document.getElementById("csv-error");
+        var statusEl = document.getElementById("csv-file-status");
+        var viewSel = document.getElementById("chart-view-select");
+
+        function showError(msg) {
+          errBox.textContent = "HATA: " + msg;
+          errBox.hidden = false;
+          document.getElementById("csv-results").hidden = true;
+        }
+
+        function runAnalysis() {
+          errBox.hidden = true;
+          var raw = textarea.value;
+          if (!raw || raw.trim() === "") {
+            showError("Lütfen önce bir CSV dosyası yükleyin, yapıştırın veya örnek anketi yükleyin.");
+            return;
+          }
+          var minK = parseInt(minKInput.value, 10);
+          if (!isInt(minK) || minK < 1) {
+            showError("Asgari eşik (min_k) en az 1 olan bir tam sayı olmalıdır.");
+            return;
+          }
+          try {
+            var records = loadSurveyCsvText(raw);
+            var report = analyzeSurveyRecords(records, lastCsvSourceName, minK);
+            renderSurveyResults(report);
+          } catch (exc) {
+            showError(exc && exc.message ? exc.message : String(exc));
+          }
+        }
+
+        bindDropzone(
+          document.getElementById("csv-dropzone"),
+          document.getElementById("csv-file-input"),
+          statusEl,
+          function (content, filename) {
+            textarea.value = content;
+            lastCsvSourceName = filename;
+            runAnalysis();
+          }
+        );
+
+        document.getElementById("btn-load-sample-csv").addEventListener("click", function () {
+          var tpl = getTemplates();
+          if (!tpl || typeof tpl.ornek_iklim_csv !== "string" || tpl.ornek_iklim_csv.trim() === "") {
+            showError("Örnek anket verisi (sablon-verisi.js → ornek_iklim_csv) şu anda yüklü değil. Lütfen kendi CSV dosyanızı yükleyin.");
+            return;
+          }
+          textarea.value = tpl.ornek_iklim_csv;
+          lastCsvSourceName = "ornek_iklim_anketi_ozet.csv";
+          minKInput.value = "10";
+          statusEl.textContent = "Örnek 3 birimli anket yüklendi (33 yanıt, kurgusal veri — RAM'de).";
+          runAnalysis();
+        });
+
+        document.getElementById("btn-analyze-csv").addEventListener("click", runAnalysis);
+
+        document.getElementById("btn-clear-csv").addEventListener("click", function () {
+          textarea.value = "";
+          document.getElementById("csv-file-input").value = "";
+          lastCsvSourceName = "yapistirilan-veri.csv";
+          lastSurveyReport = null;
+          statusEl.textContent = "Henüz dosya seçilmedi.";
+          errBox.hidden = true;
+          document.getElementById("csv-results").hidden = true;
+        });
+
+        viewSel.addEventListener("change", function () {
+          if (lastSurveyReport) {
+            document.getElementById("csv-chart-wrap").innerHTML = renderSurveySvgChart(lastSurveyReport, viewSel.value);
+          }
+        });
+
+        document.getElementById("btn-download-md").addEventListener("click", function () {
+          if (!lastSurveyReport) return;
+          downloadTextFile("iklim-analiz-raporu.md", renderSurveyMarkdown(lastSurveyReport), "text/markdown;charset=utf-8");
+        });
+
+        document.getElementById("btn-download-json").addEventListener("click", function () {
+          if (!lastSurveyReport) return;
+          downloadTextFile("iklim-analiz-raporu.json", JSON.stringify(lastSurveyReport, null, 2), "application/json;charset=utf-8");
+        });
+
+        document.getElementById("btn-print-csv").addEventListener("click", function () {
+          window.print();
+        });
+      }
+
+      /* ---------------- UI WIRING: JSON VALIDATOR TAB ---------------- */
+      var lastValidationResult = null;
+
+      function buildChecklistGroups(result) {
+        var groups = [
+          {
+            id: "kok",
+            title: "Üst Düzey Şema & Zorunlu Alanlar",
+            prefixes: ["$.sema_surumu", "$.rapor_id", "$.veri_turu", "$.kurum_kodu"],
+            exact: ["$"],
+            rules: ["required", "additionalProperties"]
+          },
+          {
+            id: "donem",
+            title: "Rapor Dönemi & Tarih Doğrulaması",
+            prefixes: ["$.rapor_donemi"],
+            exact: [],
+            rules: []
+          },
+          {
+            id: "gizlilik",
+            title: "Gizlilik Politikası (k ≥ 10)",
+            prefixes: ["$.gizlilik_politikasi"],
+            exact: [],
+            rules: []
+          },
+          {
+            id: "basvuru",
+            title: "Başvuru Özeti & Eksen Dağılımı",
+            prefixes: ["$.basvuru_ozeti", "$.eksen_dagilimi"],
+            exact: [],
+            rules: []
+          },
+          {
+            id: "matris",
+            title: "Birim x Kanal Matrisi & Bastırma Sızıntısı",
+            prefixes: ["$.birim_x_kanal_matrisi"],
+            exact: [],
+            rules: []
+          },
+          {
+            id: "sla",
+            title: "SLA Dağılım Metrikleri",
+            prefixes: ["$.sla_metrikleri"],
+            exact: [],
+            rules: []
+          },
+          {
+            id: "guvenlik",
+            title: "Misilleme ve Güvenlik",
+            prefixes: ["$.misilleme_ve_guvenlik"],
+            exact: [],
+            rules: []
+          },
+          {
+            id: "iklim",
+            title: "İklim Anketi Özeti (Boyut A–E)",
+            prefixes: ["$.iklim_anketi_ozeti"],
+            exact: [],
+            rules: []
+          },
+          {
+            id: "aksiyon",
+            title: "Yapısal Kök Nedenler & Aksiyonlar",
+            prefixes: ["$.yapisal_kok_nedenler", "$.duzeltici_aksiyonlar"],
+            exact: [],
+            rules: []
+          }
+        ];
+
+        return groups.map(function (g) {
+          var gErrors = result.hatalar.filter(function (e) {
+            if (g.exact.indexOf(e.yol) !== -1) return true;
+            if (g.prefixes.some(function (p) { return e.yol.indexOf(p) === 0; })) return true;
+            if (g.id === "kok" && g.rules.indexOf(e.kural) !== -1 && e.yol.indexOf(".", 2) === -1) return true;
+            return false;
+          });
+          var gWarns = result.uyarilar.filter(function (w) {
+            return g.prefixes.some(function (p) { return w.yol.indexOf(p) === 0; });
+          });
+          return {
+            title: g.title,
+            errCount: gErrors.length,
+            warnCount: gWarns.length
+          };
+        });
+      }
+
+      function renderValidationResults(result, sourceName) {
+        lastValidationResult = result;
+        document.getElementById("json-results").hidden = false;
+
+        var ozet = result.ozet || {};
+        var statusCardClass = result.gecerli ? "ok" : "danger";
+        var statusLabel = result.gecerli ? "GEÇERLİ" : "GEÇERSİZ";
+
+        var kpiHtml =
+          '<div class="kpi-card ' + statusCardClass + '"><div class="kpi-label">Durum</div><div class="kpi-value">' + statusLabel + '</div><div class="kpi-sub">' + escapeHtml(sourceName) + "</div></div>" +
+          '<div class="kpi-card ' + (result.hata_sayisi > 0 ? "danger" : "ok") + '"><div class="kpi-label">Hata Sayısı</div><div class="kpi-value">' + result.hata_sayisi + '</div><div class="kpi-sub">Şema + k-anonimlik</div></div>' +
+          '<div class="kpi-card ' + (result.uyari_sayisi > 0 ? "warn" : "ok") + '"><div class="kpi-label">Uyarı Sayısı</div><div class="kpi-value">' + result.uyari_sayisi + '</div><div class="kpi-sub">İnceleme notu</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">Asgari Eşik (k)</div><div class="kpi-value">' + (ozet.asgari_esik_k !== null && ozet.asgari_esik_k !== undefined ? ozet.asgari_esik_k : "—") + '</div><div class="kpi-sub">Kabul eşiği: ≥ 10</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">Rapor Dönemi</div><div class="kpi-value" style="font-size:1.1rem;">' + escapeHtml(ozet.akademik_yil || "—") + '</div><div class="kpi-sub">' + escapeHtml(ozet.veri_turu || "—") + "</div></div>" +
+          '<div class="kpi-card"><div class="kpi-label">Kapsam</div><div class="kpi-value" style="font-size:1.1rem;">' + (ozet.eksen_sayisi || 0) + " eksen · " + (ozet.boyut_sayisi || 0) + ' boyut</div><div class="kpi-sub mono">' + escapeHtml(ozet.rapor_id || "—") + "</div></div>";
+        document.getElementById("json-kpi-grid").innerHTML = kpiHtml;
+
+        var checklist = buildChecklistGroups(result);
+        var checkHtml = checklist.map(function (c) {
+          var cls = c.errCount > 0 ? "fail" : (c.warnCount > 0 ? "warn" : "pass");
+          var icon = c.errCount > 0 ? "✕" : (c.warnCount > 0 ? "!" : "✓");
+          var detail = c.errCount > 0
+            ? c.errCount + " hata tespit edildi"
+            : (c.warnCount > 0 ? c.warnCount + " uyarı mevcut" : "Tüm kontroller geçti");
+          return '<div class="check-item ' + cls + '"><span class="check-icon" aria-hidden="true">' + icon + '</span><div><span class="check-title">' + escapeHtml(c.title) + '</span><span class="check-detail">' + escapeHtml(detail) + "</span></div></div>";
+        }).join("");
+        document.getElementById("json-check-grid").innerHTML = checkHtml;
+
+        var findingsEl = document.getElementById("json-findings-content");
+        if (result.hata_sayisi === 0 && result.uyari_sayisi === 0) {
+          findingsEl.innerHTML = '<div class="check-item pass"><span class="check-icon" aria-hidden="true">✓</span><div><span class="check-title">Rapor tüm şema, tutarlılık ve k-anonimlik kurallarından 0 hata ile geçti.</span><span class="check-detail">Yayımlamadan önce kurumsal içerik ve bağlam kontrolünü ayrıca doğrulayın.</span></div></div>';
+        } else {
+          var rowsHtml = '<div class="table-wrap"><table><thead><tr><th>Tür</th><th>Kural</th><th>JSON Yolu</th><th>Açıklama</th></tr></thead><tbody>';
+          result.hatalar.forEach(function (err) {
+            rowsHtml += '<tr><td><span class="badge badge-kritik">HATA</span></td><td class="mono">' + escapeHtml(err.kural) + '</td><td class="mono">' + escapeHtml(err.yol) + "</td><td>" + escapeHtml(err.mesaj) + "</td></tr>";
+          });
+          result.uyarilar.forEach(function (warn) {
+            rowsHtml += '<tr><td><span class="badge badge-yuksek">UYARI</span></td><td class="mono">' + escapeHtml(warn.kural) + '</td><td class="mono">' + escapeHtml(warn.yol) + "</td><td>" + escapeHtml(warn.mesaj) + "</td></tr>";
+          });
+          rowsHtml += "</tbody></table></div>";
+          findingsEl.innerHTML = rowsHtml;
+        }
+      }
+
+      function initJsonTab() {
+        var textarea = document.getElementById("json-textarea");
+        var errBox = document.getElementById("json-error");
+        var statusEl = document.getElementById("json-file-status");
+        var currentSource = "yapistirilan-rapor.json";
+
+        function showError(msg) {
+          errBox.textContent = "HATA: " + msg;
+          errBox.hidden = false;
+          document.getElementById("json-results").hidden = true;
+        }
+
+        function runValidation() {
+          errBox.hidden = true;
+          var raw = textarea.value;
+          if (!raw || raw.trim() === "") {
+            showError("Lütfen önce bir JSON dosyası yükleyin, yapıştırın veya örnek raporu yükleyin.");
+            return;
+          }
+          var parsed;
+          try {
+            parsed = JSON.parse(raw.replace(/^\uFEFF/, ""));
+          } catch (exc) {
+            showError("Geçersiz JSON sözdizimi: " + (exc && exc.message ? exc.message : String(exc)));
+            return;
+          }
+          var result = validateTransparencyReport(parsed);
+          result.dosya = currentSource;
+          renderValidationResults(result, currentSource);
+        }
+
+        bindDropzone(
+          document.getElementById("json-dropzone"),
+          document.getElementById("json-file-input"),
+          statusEl,
+          function (content, filename) {
+            textarea.value = content;
+            currentSource = filename;
+            runValidation();
+          }
+        );
+
+        document.getElementById("btn-load-sample-json").addEventListener("click", function () {
+          var tpl = getTemplates();
+          if (!tpl || !tpl.ornek_seffaflik_json) {
+            showError("Örnek şeffaflık raporu (sablon-verisi.js → ornek_seffaflik_json) şu anda yüklü değil. Lütfen kendi JSON dosyanızı yükleyin.");
+            return;
+          }
+          var rawSample = tpl.ornek_seffaflik_json;
+          textarea.value = typeof rawSample === "string" ? rawSample : JSON.stringify(rawSample, null, 2);
+          currentSource = "ornek_seffaflik_raporu.json";
+          statusEl.textContent = "Örnek şeffaflık raporu yüklendi (kurgusal örnek — RAM'de).";
+          runValidation();
+        });
+
+        document.getElementById("btn-validate-json").addEventListener("click", runValidation);
+
+        document.getElementById("btn-clear-json").addEventListener("click", function () {
+          textarea.value = "";
+          document.getElementById("json-file-input").value = "";
+          currentSource = "yapistirilan-rapor.json";
+          lastValidationResult = null;
+          statusEl.textContent = "Henüz dosya seçilmedi.";
+          errBox.hidden = true;
+          document.getElementById("json-results").hidden = true;
+        });
+
+        document.getElementById("btn-download-val-json").addEventListener("click", function () {
+          if (!lastValidationResult) return;
+          downloadTextFile("seffaflik-dogrulama-sonucu.json", JSON.stringify(lastValidationResult, null, 2), "application/json;charset=utf-8");
+        });
+
+        document.getElementById("btn-print-json").addEventListener("click", function () {
+          window.print();
+        });
+      }
+
+      /* ---------------- INIT ---------------- */
+      initThemeToggle();
+      updateTemplateBanner();
+      initTabs();
+      initCsvTab();
+      initJsonTab();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2790 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="akademik-ayna Süre ve Zamanaşımı Hesaplayıcı: İYUK, KDK, TİHEK, 4982 Bilgi Edinme, 2547 m. 53/C disiplin zamanaşımı ve sınav/iş hukuku süreleri için %100 çevrimdışı planlama aracı.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0F172A" id="meta-theme-color">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <title>Süre ve Zamanaşımı Hesaplayıcı — akademik-ayna</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("akademik-ayna-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0B1220" : "#0F172A");
+      } catch (_e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --navy-muted: #334155;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --teal-tint: #F0FDFA;
+      --ivory: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --amber-tint: #FFFBEB;
+      --amber-text: #78350F;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --danger-tint: #FEF2F2;
+      --danger-text: #7F1D1D;
+      --success: #047857;
+      --success-soft: #D1FAE5;
+      --success-text: #064E3B;
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --link-color: #0F766E;
+      --link-hover: #0F172A;
+      --topbar-bg: rgba(15, 23, 42, 0.96);
+      --note-bg: #FFFBEB;
+      --note-border: #F59E0B;
+      --note-text: #78350F;
+      --privacy-bg: #F0FDFA;
+      --privacy-border: #99F6E4;
+      --privacy-text: #134E4A;
+      --input-focus-bg: #FFFFFF;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --navy: #F1F5F9;
+      --navy-soft: #E2E8F0;
+      --navy-muted: #CBD5E1;
+      --teal: #14B8A6;
+      --teal-dark: #5EEAD4;
+      --teal-soft: rgba(20, 184, 166, 0.2);
+      --teal-tint: rgba(20, 184, 166, 0.12);
+      --ivory: #0B1220;
+      --surface: #131E32;
+      --surface-alt: #0F192B;
+      --border: #334155;
+      --border-soft: #1E293B;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --amber-soft: rgba(245, 158, 11, 0.2);
+      --amber-tint: rgba(245, 158, 11, 0.12);
+      --amber-text: #FDE68A;
+      --danger: #F87171;
+      --danger-soft: rgba(239, 68, 68, 0.22);
+      --danger-tint: rgba(239, 68, 68, 0.14);
+      --danger-text: #FECACA;
+      --success: #34D399;
+      --success-soft: rgba(16, 185, 129, 0.2);
+      --success-text: #A7F3D0;
+      --text: #E2E8F0;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --link-color: #5EEAD4;
+      --link-hover: #CCFBF1;
+      --topbar-bg: rgba(11, 18, 32, 0.94);
+      --note-bg: rgba(217, 119, 6, 0.14);
+      --note-border: rgba(245, 158, 11, 0.55);
+      --note-text: #FDE68A;
+      --privacy-bg: rgba(13, 148, 136, 0.14);
+      --privacy-border: rgba(45, 212, 191, 0.35);
+      --privacy-text: #CCFBF1;
+      --input-focus-bg: #16233A;
+      --shadow-sm: 0 1px 4px rgba(2, 6, 23, 0.4);
+      --shadow: 0 10px 26px rgba(2, 6, 23, 0.5);
+      --shadow-lg: 0 20px 44px rgba(2, 6, 23, 0.65);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --navy: #F1F5F9;
+        --navy-soft: #E2E8F0;
+        --navy-muted: #CBD5E1;
+        --teal: #14B8A6;
+        --teal-dark: #5EEAD4;
+        --teal-soft: rgba(20, 184, 166, 0.2);
+        --teal-tint: rgba(20, 184, 166, 0.12);
+        --ivory: #0B1220;
+        --surface: #131E32;
+        --surface-alt: #0F192B;
+        --border: #334155;
+        --border-soft: #1E293B;
+        --amber: #F59E0B;
+        --amber-dark: #D97706;
+        --amber-soft: rgba(245, 158, 11, 0.2);
+        --amber-tint: rgba(245, 158, 11, 0.12);
+        --amber-text: #FDE68A;
+        --danger: #F87171;
+        --danger-soft: rgba(239, 68, 68, 0.22);
+        --danger-tint: rgba(239, 68, 68, 0.14);
+        --danger-text: #FECACA;
+        --success: #34D399;
+        --success-soft: rgba(16, 185, 129, 0.2);
+        --success-text: #A7F3D0;
+        --text: #E2E8F0;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+        --link-color: #5EEAD4;
+        --link-hover: #CCFBF1;
+        --topbar-bg: rgba(11, 18, 32, 0.94);
+        --note-bg: rgba(217, 119, 6, 0.14);
+        --note-border: rgba(245, 158, 11, 0.55);
+        --note-text: #FDE68A;
+        --privacy-bg: rgba(13, 148, 136, 0.14);
+        --privacy-border: rgba(45, 212, 191, 0.35);
+        --privacy-text: #CCFBF1;
+        --input-focus-bg: #16233A;
+        --shadow-sm: 0 1px 4px rgba(2, 6, 23, 0.4);
+        --shadow: 0 10px 26px rgba(2, 6, 23, 0.5);
+        --shadow-lg: 0 20px 44px rgba(2, 6, 23, 0.65);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--ivory);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--link-color);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      z-index: 1000;
+      font-weight: 700;
+      border-radius: 0 0 var(--radius-sm) 0;
+      text-decoration: none;
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      left: 0;
+      outline: 3px solid #F59E0B;
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--topbar-bg);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      color: #F8FAFC;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #F8FAFC;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.06rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      color: #CCFBF1;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .nav-cta {
+      background: rgba(13, 148, 136, 0.28);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      color: #CCFBF1 !important;
+    }
+
+    .nav-cta:hover {
+      background: rgba(13, 148, 136, 0.45) !important;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .theme-toggle svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .icon-sun { display: none; }
+    .icon-moon { display: inline-block; }
+    [data-theme="dark"] .icon-sun { display: inline-block; }
+    [data-theme="dark"] .icon-moon { display: none; }
+
+    /* Hero header */
+    .hero-compact {
+      background: linear-gradient(135deg, #0F172A 0%, #132A3E 58%, #0F4C4B 100%);
+      color: #F8FAFC;
+      padding: 36px 0 34px;
+      border-bottom: 3px solid #0D9488;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #99F6E4;
+      background: rgba(13, 148, 136, 0.22);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-compact h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .hero-compact p {
+      margin: 0;
+      max-width: 780px;
+      color: #CBD5E1;
+      font-size: 0.98rem;
+    }
+
+    .hero-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 16px;
+      font-size: 0.84rem;
+      color: #E2E8F0;
+    }
+
+    .hero-meta-badges strong {
+      color: #5EEAD4;
+    }
+
+    /* Main content */
+    main {
+      flex: 1;
+      padding: 24px 0 56px;
+    }
+
+    .alert-legal {
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      border-left: 5px solid var(--amber);
+      color: var(--note-text);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+    }
+
+    .alert-legal strong {
+      color: inherit;
+    }
+
+    .privacy-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--privacy-bg);
+      border: 1px solid var(--privacy-border);
+      color: var(--privacy-text);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin-bottom: 22px;
+      font-size: 0.86rem;
+    }
+
+    /* Layout */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .path-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 84px;
+    }
+
+    .path-panel-title {
+      margin: 4px 6px 12px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+
+    .path-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .path-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 11px 12px;
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .path-btn:hover {
+      border-color: var(--teal);
+      background: var(--teal-tint);
+    }
+
+    .path-btn[aria-selected="true"] {
+      background: var(--teal-tint);
+      border-color: var(--teal);
+      box-shadow: inset 4px 0 0 var(--teal);
+    }
+
+    .path-btn-code {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--teal-dark);
+      margin-bottom: 4px;
+    }
+
+    .path-btn[aria-selected="true"] .path-btn-code {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+
+    .path-btn-title {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .path-btn-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Workspace Card */
+    .workspace-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .workspace-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 20px;
+    }
+
+    .law-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+
+    .workspace-head h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .workspace-head p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 720px;
+    }
+
+    /* Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label,
+    .field legend {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .field input[type="date"],
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .field input[type="date"]:focus,
+    .field select:focus {
+      background: var(--input-focus-bg);
+      border-color: var(--teal);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .fieldset-box {
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 0 0 18px;
+      background: var(--surface-alt);
+    }
+
+    .fieldset-box legend {
+      padding: 0 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .radio-pill:has(input:checked) {
+      border-color: var(--teal);
+      background: var(--teal-tint);
+      color: var(--navy);
+    }
+
+    .radio-pill input {
+      accent-color: var(--teal);
+      margin: 0;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      margin-top: 4px;
+      accent-color: var(--teal);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: #0D9488;
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #0F766E;
+    }
+
+    .btn-amber {
+      background: #D97706;
+      color: #FFFFFF;
+    }
+
+    .btn-amber:hover:not(:disabled) {
+      background: #B45309;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--teal);
+      background: var(--teal-tint);
+    }
+
+    /* Results */
+    .results-section {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 2px dashed var(--border-soft);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 18px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--teal);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+
+    .stat-card.warn {
+      border-top-color: var(--amber);
+      background: var(--amber-tint);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .stat-card.danger {
+      border-top-color: var(--danger);
+      background: var(--danger-tint);
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .stat-card.ok {
+      border-top-color: var(--success);
+    }
+
+    .stat-label {
+      font-size: 0.77rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .stat-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .pill-ok {
+      background: var(--success-soft);
+      color: var(--success-text);
+    }
+
+    .pill-warn {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .pill-danger {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+    }
+
+    /* Timeline visualization */
+    .timeline-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 18px 18px 14px;
+      margin-bottom: 18px;
+    }
+
+    .timeline-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .timeline-track-wrap {
+      position: relative;
+      padding: 26px 8px 16px;
+    }
+
+    .timeline-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: visible;
+    }
+
+    .timeline-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0D9488 0%, #14B8A6 100%);
+    }
+
+    .timeline-fill.warn {
+      background: linear-gradient(90deg, #0D9488 0%, #D97706 100%);
+    }
+
+    .timeline-fill.danger {
+      background: linear-gradient(90deg, #D97706 0%, #B91C1C 100%);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      border: 3px solid var(--surface);
+      background: #0D9488;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+      z-index: 2;
+    }
+
+    .timeline-dot.start { background: #0F172A; }
+    [data-theme="dark"] .timeline-dot.start { background: #E2E8F0; }
+    .timeline-dot.mid { background: #D97706; }
+    .timeline-dot.end { background: #0D9488; width: 18px; height: 18px; }
+    .timeline-dot.end.danger { background: #B91C1C; }
+    .timeline-dot.today {
+      background: #FFFFFF;
+      border: 3px solid #2563EB;
+      width: 14px;
+      height: 14px;
+      z-index: 3;
+    }
+
+    .timeline-today-tag {
+      position: absolute;
+      top: -22px;
+      transform: translateX(-50%);
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #1D4ED8;
+      background: var(--surface);
+      border: 1px solid #93C5FD;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .timeline-today-tag {
+      color: #93C5FD;
+      border-color: rgba(147, 197, 253, 0.5);
+    }
+
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .t-step {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+    }
+
+    .t-step.start { border-left-color: var(--navy-muted); }
+    .t-step.mid { border-left-color: var(--amber); }
+    .t-step.danger { border-left-color: var(--danger); }
+
+    .t-step-label {
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+    }
+
+    .t-step-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+
+    .t-step-note {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      margin-top: 2px;
+    }
+
+    /* Callouts */
+    .notes-list {
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .notes-list li {
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+    }
+
+    .notes-list li.note-amber {
+      background: var(--amber-tint);
+      border-color: rgba(245, 158, 11, 0.45);
+      border-left: 4px solid var(--amber);
+      color: var(--amber-text);
+    }
+
+    .notes-list li.note-danger {
+      background: var(--danger-tint);
+      border-color: rgba(239, 68, 68, 0.45);
+      border-left: 4px solid var(--danger);
+      color: var(--danger-text);
+    }
+
+    .notes-list li.note-teal {
+      background: var(--teal-tint);
+      border-color: var(--privacy-border);
+      border-left: 4px solid var(--teal);
+      color: var(--privacy-text);
+    }
+
+    .grounds-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .ground-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+    }
+
+    .export-bar-note {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      flex: 1 1 240px;
+    }
+
+    .copy-feedback {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--success);
+      min-height: 1.2em;
+      margin-top: 8px;
+    }
+
+    /* Reference summary table */
+    .ref-section {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ref-section h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+
+    .ref-section > p {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--navy);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: var(--surface-alt);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border-soft);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #0F172A;
+      color: #CBD5E1;
+      padding: 30px 0;
+      border-top: 4px solid #0D9488;
+      font-size: 0.85rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .site-footer h2 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: #FFFFFF;
+    }
+
+    .site-footer a {
+      color: #5EEAD4;
+    }
+
+    .site-footer a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 8px;
+    }
+
+    .disclaimer-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 0.81rem;
+    }
+
+    @media (max-width: 940px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+      .path-panel {
+        position: static;
+      }
+      .path-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 0 14px;
+      }
+      .workspace-card {
+        padding: 16px;
+      }
+      .export-bar .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      :root, [data-theme="dark"] {
+        --ivory: #FFFFFF;
+        --surface: #FFFFFF;
+        --surface-alt: #F8FAFC;
+        --navy: #0F172A;
+        --text: #0F172A;
+        --text-secondary: #1E293B;
+        --text-muted: #475569;
+        --border: #CBD5E1;
+        --border-soft: #E2E8F0;
+        --note-bg: #FFFBEB;
+        --note-text: #78350F;
+        --privacy-bg: #F0FDFA;
+        --privacy-text: #134E4A;
+        --amber-tint: #FFFBEB;
+        --amber-text: #78350F;
+        --danger-tint: #FEF2F2;
+        --danger-text: #7F1D1D;
+        --teal-tint: #F0FDFA;
+      }
+      body { background: #FFFFFF; color: #0F172A; }
+      .topbar, .skip-link, .path-panel, .export-bar, .theme-toggle, .no-print {
+        display: none !important;
+      }
+      .hero-compact {
+        background: #FFFFFF;
+        color: #0F172A;
+        border-bottom: 2px solid #0F172A;
+        padding: 14px 0;
+      }
+      .hero-compact h1, .hero-compact p, .hero-meta-badges, .hero-meta-badges strong, .hero-eyebrow {
+        color: #0F172A;
+        background: none;
+        border-color: #CBD5E1;
+      }
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+      .workspace-card, .ref-section {
+        box-shadow: none !important;
+        border-color: #CBD5E1;
+        break-inside: avoid;
+      }
+      .site-footer {
+        background: #FFFFFF;
+        color: #0F172A;
+        border-top: 2px solid #0F172A;
+      }
+      .site-footer h2, .site-footer a {
+        color: #0F172A;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe atla</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/>
+            <path d="M5 9l7-6 7 6"/>
+            <rect x="4" y="13" width="6" height="6" rx="1"/>
+            <rect x="14" y="13" width="6" height="6" rx="1"/>
+          </svg>
+        </span>
+        <span>akademik-ayna</span>
+      </a>
+      <nav class="nav-links" aria-label="Ana gezinme">
+        <a href="./index.html">Ana Portal</a>
+        <a href="./s/index.html">Dokümanlar</a>
+        <a href="./karar-agaci.html">Karar Ağacı</a>
+        <a href="./dilekce-araci.html">Dilekçe Aracı</a>
+        <a href="./iklim-analiz.html">İklim Analiz</a>
+        <a href="./sure-hesaplayici.html" aria-current="page">Süre Hesaplayıcı</a>
+        <a class="nav-cta" href="./arac.html">🔒 Çevrimdışı Araç</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Koyu temaya geç" title="Açık / Koyu Tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <span id="theme-toggle-label">Tema</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-compact">
+    <div class="container">
+      <div class="hero-eyebrow">%100 Çevrimdışı · Sıfır Veri Saklama</div>
+      <h1>Süre ve Zamanaşımı Hesaplayıcı</h1>
+      <p>
+        İdari yargı, zımni ret, KDK, TİHEK, bilgi edinme, 2547 m. 53/C disiplin zamanaşımı ile sınav itirazı / vakıf idari personel iş hukuku takvimlerini tek ekranda hesaplayın; <code>.ics</code> takvim hatırlatıcısı (7 gün ve 2 gün öncesine <code>VALARM</code>) veya <code>.md</code> özeti indirin.
+      </p>
+      <div class="hero-meta-badges">
+        <span><strong>7 Doğrulanmış Yol</strong> (2577, 6328, 6701, 4982, 2547, 4857/7036)</span>
+        <span><strong>Adli Tatil Kontrolü:</strong> 20 Temmuz – 31 Ağustos → 7 Eylül</span>
+        <span><strong>0 Harici CDN:</strong> Tamamen tarayıcı belleğinde</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="icerik">
+    <div class="container">
+      <div class="alert-legal" role="note" aria-label="Hukuki uyarı">
+        <strong>Hukuki Uyarı:</strong> Bu araç yalnızca <strong>genel bilgilendirme ve takvim planlama</strong> amaçlıdır; hukuki danışmanlık yerine geçmez. Resmî ve dinî bayram tatilleri, özel kanunlarda öngörülen daha kısa süreler (ör. bazı ilan, atama veya sınav işlemleri) ve bireysel statü mutlaka güncel <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> ve <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a> metinleri ile <strong>bir avukat tarafından teyit edilmelidir</strong>.
+      </div>
+
+      <div class="privacy-strip" role="status">
+        <span aria-hidden="true">🔒</span>
+        <span><strong>Gizlilik Garantisi:</strong> Seçtiğiniz tarihler ve hesaplama sonuçları yalnızca tarayıcı belleğinde (RAM) işlenir; <code>localStorage</code>'a, çerezlere veya herhangi bir sunucuya <strong>kesinlikle yazılmaz</strong>. Yalnızca tema tercihiniz yerel olarak saklanır.</span>
+      </div>
+
+      <div class="calc-grid">
+        <aside class="path-panel" aria-label="Hesaplama yolları">
+          <div class="path-panel-title">7 Süre &amp; Zamanaşımı Yolu</div>
+          <div class="path-list" role="tablist" aria-orientation="vertical" id="path-list"></div>
+        </aside>
+
+        <section class="workspace-card" aria-live="polite" id="workspace-card">
+          <div class="workspace-head">
+            <div>
+              <span class="law-badge" id="ws-law-badge">2577 İYUK m. 7</span>
+              <h2 id="ws-title">İdari Yargı Dava Açma Süresi</h2>
+              <p id="ws-desc">Tebliğ veya öğrenme tarihini izleyen günden itibaren 60 takvim günü; adli tatil ve hafta sonu kaydırma notlarıyla.</p>
+            </div>
+          </div>
+
+          <form id="calc-form" novalidate>
+            <div id="form-fields"></div>
+            <div class="btn-row no-print">
+              <button type="submit" class="btn btn-primary" id="btn-calc">Süreyi Hesapla</button>
+              <button type="button" class="btn btn-outline" id="btn-today">Bugünü Seç</button>
+              <button type="button" class="btn btn-outline" id="btn-reset">Temizle</button>
+            </div>
+          </form>
+
+          <div class="results-section" id="results-section" aria-live="polite">
+            <div class="empty-state" id="empty-state">
+              Tarih seçtiğinizde kalan gün göstergesi, görsel yatay zaman çizelgesi, adli tatil/hafta sonu uyarıları ve <code>.ics</code> / <code>.md</code> indirme seçenekleri burada görünür.
+            </div>
+            <div id="results-content" hidden>
+              <div class="status-grid" id="status-grid"></div>
+
+              <div class="timeline-box" id="timeline-box">
+                <div class="timeline-title">
+                  <span>Yatay Zaman Çizelgesi</span>
+                  <span id="timeline-span-label"></span>
+                </div>
+                <div class="timeline-track-wrap" id="timeline-track-wrap"></div>
+                <div class="timeline-steps" id="timeline-steps"></div>
+              </div>
+
+              <ul class="notes-list" id="notes-list"></ul>
+
+              <div class="export-bar no-print">
+                <button type="button" class="btn btn-primary" id="btn-ics">📅 .ics Takvim Hatırlatıcısı İndir</button>
+                <button type="button" class="btn btn-amber" id="btn-md">📄 .md Özeti İndir</button>
+                <button type="button" class="btn btn-outline" id="btn-print">🖨 Yazdır / PDF</button>
+                <span class="export-bar-note">
+                  RFC 5545 uyumlu UTF-8 / CRLF <code>.ics</code> dosyası, her kritik son gün için <strong>7 gün</strong> ve <strong>2 gün öncesine</strong> <code>VALARM</code> uyarısı ekler.
+                </span>
+              </div>
+              <div class="copy-feedback" id="action-feedback" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="ref-section" aria-labelledby="ref-table-title">
+        <h2 id="ref-table-title">Hızlı Mevzuat &amp; Süre Referans Tablosu</h2>
+        <p>Doğrulanmış temel sürelerin toplu görünümü. Özel yönetmelik ve güncel kanun metinleriyle mutlaka çapraz kontrol yapınız.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Yol</th>
+                <th>Mevzuat</th>
+                <th>Temel Süre</th>
+                <th>Kritik Usul Notu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. İdari Yargı İptal / Tam Yargı</td>
+                <td><code>2577 İYUK m. 7 &amp; m. 8</code></td>
+                <td>60 takvim günü</td>
+                <td>20 Temmuz – 31 Ağustos adli tatile rastlarsa 7 Eylül'e uzar; hafta sonu ise Pazartesiye kayar.</td>
+              </tr>
+              <tr>
+                <td>2. İdari Başvuru &amp; Zımni Ret</td>
+                <td><code>2577 İYUK m. 10 / 11</code></td>
+                <td>30 gün yanıt + 60 gün dava</td>
+                <td>Cevap verilmezse 30. gün sonunda zımni ret oluşur ve 60 günlük dava penceresi başlar.</td>
+              </tr>
+              <tr>
+                <td>3. KDK (Ombudsmanlık)</td>
+                <td><code>6328 s. K.</code></td>
+                <td>6 ay</td>
+                <td>Kamu idareleri için (devlet üni.); süresinde başvuru dava açma süresini durdurur.</td>
+              </tr>
+              <tr>
+                <td>4. TİHEK</td>
+                <td><code>6701 s. K.</code></td>
+                <td>30 gün ön başvuru yanıtı</td>
+                <td>Devlet ve vakıf üni. kapsamda; 15 ayrımcılık temelinden biriyle bağ gereklidir.</td>
+              </tr>
+              <tr>
+                <td>5. Bilgi Edinme</td>
+                <td><code>4982 s. K.</code></td>
+                <td>15 iş günü (çoklu birim: 30 iş günü)</td>
+                <td>Hafta sonları atlanır; resmî ve dinî bayram tatilleri ayrıca düşülmelidir.</td>
+              </tr>
+              <tr>
+                <td>6. Disiplin Zamanaşımı</td>
+                <td><code>2547 s. K. m. 53/C</code></td>
+                <td>1 ay soruşturma / 2 yıl ceza</td>
+                <td>Meslekten/kamu görevinden çıkarmada 6 ay / 6 yıl; iki tarih bağımsız izlenebilir.</td>
+              </tr>
+              <tr>
+                <td>7. Sınav İtirazı &amp; Vakıf İdari</td>
+                <td>Kurum yönetmeliği / <code>4857 &amp; 7036 s. K.</code></td>
+                <td>3–7 iş günü / 1 ay</td>
+                <td>Vakıf üni. akademik → İdare Mahkemesi; idari/destek → Zorunlu Arabuluculuk ve İş Mahkemesi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>akademik-ayna — Açık Kaynak Araçlar</h2>
+        <p>Bu hesaplayıcı <strong>MIT Lisansı</strong> ile, depo dokümanları <strong>CC BY-SA 4.0</strong> ile paylaşılmaktadır.</p>
+        <div class="footer-links">
+          <a href="./index.html">Ana Portal</a>
+          <a href="./s/index.html">Tüm Dokümanlar</a>
+          <a href="./karar-agaci.html">Karar Ağacı</a>
+          <a href="./dilekce-araci.html">Dilekçe Aracı</a>
+          <a href="./iklim-analiz.html">İklim Analiz</a>
+          <a href="./arac.html">Çevrimdışı Araç</a>
+          <a href="./en.html">English Portal</a>
+          <a href="https://github.com/bahattinyunus/akademik-ayna" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <div class="disclaimer-box">
+        <strong>Gizlilik &amp; Sorumluluk Notu:</strong> Girilen tarihler yalnızca tarayıcı belleğinde işlenir; hiçbir sunucuya gönderilmez ve <code>localStorage</code>'a kaydedilmez. Bu araç hukuki danışmanlık vermez; hak kaybı yaşamamak için resmi süreleri <code>mevzuat.gov.tr</code> ve bir avukat ile teyit edin.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var THEME_KEY = "akademik-ayna-theme";
+      var DISCRIMINATION_GROUNDS = [
+        "Cinsiyet", "Irk", "Renk", "Dil", "Din", "İnanç", "Mezhep",
+        "Felsefi ve siyasi görüş", "Etnik köken", "Servet", "Doğum",
+        "Medeni hâl", "Sağlık durumu", "Engellilik", "Yaş"
+      ];
+
+      var PATHS = [
+        {
+          id: "iyuk-dava",
+          code: "01 · İYUK m. 7",
+          title: "İdari Yargı Dava Açma Süresi",
+          shortSub: "60 takvim günü · adli tatil uyarısı",
+          lawBadge: "2577 s. İYUK m. 7 & m. 8",
+          desc: "İdari işlemin tebliği veya yazılı bildirimini izleyen günden itibaren 60 takvim günü. Son gün 20 Temmuz – 31 Ağustos adli tatil aralığına düşerse 7 Eylül uzaması (İYUK m. 8/3) ve hafta sonu kaydırması (İYUK m. 8/2) otomatik işaretlenir."
+        },
+        {
+          id: "iyuk-zimni",
+          code: "02 · İYUK m. 10/11",
+          title: "İdari Başvuru ve Zımni Ret",
+          shortSub: "30 gün yanıt + 60 gün dava penceresi",
+          lawBadge: "2577 s. İYUK m. 10 / m. 11",
+          desc: "EBYS / yazılı başvuru tarihinden itibaren 30 günlük idari yanıt bekleme süresi; cevap verilmezse zımni ret oluştuğu tarih ve bunu izleyen 60 günlük dava açma penceresi birlikte hesaplanır."
+        },
+        {
+          id: "kdk",
+          code: "03 · 6328 s. K.",
+          title: "KDK (Ombudsmanlık) Başvurusu",
+          shortSub: "6 ay · dava süresini durdurur",
+          lawBadge: "6328 s. KDK Kanunu",
+          desc: "Devlet üniversitesi gibi kamu idarelerine yönelik idari başvuru cevabı / nihai işlem tarihinden itibaren 6 aylık başvuru süresi (ay ekleme kuralı). Süresinde başvuru dava açma süresini durdurur."
+        },
+        {
+          id: "tihek",
+          code: "04 · 6701 s. K.",
+          title: "TİHEK Ön Başvuru Bekleme Süresi",
+          shortSub: "30 gün · 15 ayrımcılık temeli",
+          lawBadge: "6701 s. TİHEK Kanunu",
+          desc: "Devlet ve vakıf üniversitelerinde ayrımcılık temeline bağlı ihlal iddialarında ilgili kuruma yapılan düzeltme ön başvurusundan itibaren 30 günlük yanıt bekleme penceresi."
+        },
+        {
+          id: "bilgi-edinme",
+          code: "05 · 4982 s. K.",
+          title: "Bilgi Edinme Hakkı",
+          shortSub: "15 veya 30 iş günü (seçilebilir)",
+          lawBadge: "4982 s. Bilgi Edinme Hakkı Kanunu",
+          desc: "Standart başvurularda 15 iş günü; birden fazla birimi ilgilendiren veya kurum dışı görüş gerektiren taleplerde 30 iş günü. Cumartesi–Pazar atlanır; resmî tatiller ayrıca düşülmelidir."
+        },
+        {
+          id: "disiplin",
+          code: "06 · 2547 m. 53/C",
+          title: "Disiplin Zamanaşımı",
+          shortSub: "1 ay soruşturma / 2 yıl ceza",
+          lawBadge: "2547 s. K. m. 53/C",
+          desc: "Fiilin öğrenilmesinden itibaren 1 ay soruşturmaya başlama zamanaşımı ve fiil tarihinden itibaren 2 yıl ceza verme zamanaşımı (çıkarma cezalarında 6 ay / 6 yıl seçeneği). İki tarih birbirinden bağımsız girilebilir."
+        },
+        {
+          id: "sinav-vakif",
+          code: "07 · Sınav / Vakıf",
+          title: "Sınav İtirazı & Vakıf İdari İş Hukuku",
+          shortSub: "3–7 iş günü / 1 ay arabuluculuk",
+          lawBadge: "Kurum Yönetmeliği · 4857 / 7036 s. K.",
+          desc: "İki alt seçenek: (a) sınav maddi hata itirazı için seçilebilir 3–7 iş günü penceresi; (b) vakıf üniversitesi idari/destek personelinin fesih sonrası zorunlu arabuluculuk / işe iade 1 ay hatırlatıcısı."
+        }
+      ];
+
+      /* ---------------- STATE (MEMORY ONLY — NO localStorage) ---------------- */
+      var activePathId = PATHS[0].id;
+      var lastResult = null;
+
+      /* ---------------- THEME ---------------- */
+      function getCurrentTheme() {
+        var attr = document.documentElement.getAttribute("data-theme");
+        if (attr === "dark" || attr === "light") return attr;
+        try {
+          if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
+        } catch (_e) {}
+        return "light";
+      }
+
+      function applyTheme(theme, persist) {
+        var next = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        var metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) metaTheme.setAttribute("content", next === "dark" ? "#0B1220" : "#0F172A");
+        var btn = document.getElementById("theme-toggle");
+        var lbl = document.getElementById("theme-toggle-label");
+        if (btn) {
+          var isDark = next === "dark";
+          btn.setAttribute("aria-pressed", String(isDark));
+          btn.setAttribute("aria-label", isDark ? "Açık temaya geç" : "Koyu temaya geç");
+          if (lbl) lbl.textContent = isDark ? "Açık" : "Koyu";
+        }
+        if (persist) {
+          try { localStorage.setItem(THEME_KEY, next); } catch (_e) {}
+        }
+      }
+
+      function initThemeToggle() {
+        applyTheme(getCurrentTheme(), false);
+        var btn = document.getElementById("theme-toggle");
+        if (btn) {
+          btn.addEventListener("click", function () {
+            applyTheme(getCurrentTheme() === "dark" ? "light" : "dark", true);
+          });
+        }
+        try {
+          if (window.matchMedia) {
+            var mq = window.matchMedia("(prefers-color-scheme: dark)");
+            if (typeof mq.addEventListener === "function") {
+              mq.addEventListener("change", function (e) {
+                var saved = null;
+                try { saved = localStorage.getItem(THEME_KEY); } catch (_err) {}
+                if (saved !== "dark" && saved !== "light") {
+                  applyTheme(e.matches ? "dark" : "light", false);
+                }
+              });
+            }
+          }
+        } catch (_e) {}
+      }
+
+      /* ---------------- DATE HELPERS (LOCAL CALENDAR, DST-SAFE) ---------------- */
+      var TR_MONTHS = [
+        "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+        "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+      ];
+      var TR_DAYS = [
+        "Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
+      ];
+
+      function makeLocalDate(y, mZero, d) {
+        return new Date(y, mZero, d, 12, 0, 0, 0);
+      }
+
+      function parseInputDate(str) {
+        if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+        var p = str.split("-");
+        var y = parseInt(p[0], 10);
+        var m = parseInt(p[1], 10) - 1;
+        var d = parseInt(p[2], 10);
+        var dt = makeLocalDate(y, m, d);
+        if (dt.getFullYear() !== y || dt.getMonth() !== m || dt.getDate() !== d) return null;
+        return dt;
+      }
+
+      function toInputValue(dt) {
+        return dt.getFullYear() + "-" + pad2(dt.getMonth() + 1) + "-" + pad2(dt.getDate());
+      }
+
+      function todayLocal() {
+        var now = new Date();
+        return makeLocalDate(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+
+      function pad2(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function formatTR(dt) {
+        return dt.getDate() + " " + TR_MONTHS[dt.getMonth()] + " " + dt.getFullYear() + " (" + TR_DAYS[dt.getDay()] + ")";
+      }
+
+      function formatShortTR(dt) {
+        return pad2(dt.getDate()) + "." + pad2(dt.getMonth() + 1) + "." + dt.getFullYear();
+      }
+
+      function addDays(dt, days) {
+        return makeLocalDate(dt.getFullYear(), dt.getMonth(), dt.getDate() + days);
+      }
+
+      function diffDays(fromDt, toDt) {
+        var utcA = Date.UTC(fromDt.getFullYear(), fromDt.getMonth(), fromDt.getDate());
+        var utcB = Date.UTC(toDt.getFullYear(), toDt.getMonth(), toDt.getDate());
+        return Math.round((utcB - utcA) / 86400000);
+      }
+
+      function addMonthsClamped(dt, months) {
+        var targetMonthTotal = dt.getFullYear() * 12 + dt.getMonth() + months;
+        var ty = Math.floor(targetMonthTotal / 12);
+        var tm = targetMonthTotal % 12;
+        if (tm < 0) {
+          ty -= 1;
+          tm += 12;
+        }
+        var lastDay = new Date(ty, tm + 1, 0, 12, 0, 0, 0).getDate();
+        var td = Math.min(dt.getDate(), lastDay);
+        return {
+          date: makeLocalDate(ty, tm, td),
+          clamped: td !== dt.getDate()
+        };
+      }
+
+      function addBusinessDays(dt, bizDays) {
+        var cur = makeLocalDate(dt.getFullYear(), dt.getMonth(), dt.getDate());
+        var added = 0;
+        var skippedWeekend = 0;
+        while (added < bizDays) {
+          cur = addDays(cur, 1);
+          var dow = cur.getDay();
+          if (dow === 0 || dow === 6) {
+            skippedWeekend += 1;
+          } else {
+            added += 1;
+          }
+        }
+        return { date: cur, skippedWeekend: skippedWeekend };
+      }
+
+      function isWeekend(dt) {
+        var d = dt.getDay();
+        return d === 0 || d === 6;
+      }
+
+      function shiftIfWeekend(dt) {
+        if (dt.getDay() === 6) return { date: addDays(dt, 2), shifted: true, fromDay: "Cumartesi" };
+        if (dt.getDay() === 0) return { date: addDays(dt, 1), shifted: true, fromDay: "Pazar" };
+        return { date: dt, shifted: false, fromDay: null };
+      }
+
+      function isInJudicialRecess(dt) {
+        // 20 Temmuz – 31 Ağustos (dahil)
+        var m = dt.getMonth(); // 6 = Temmuz, 7 = Ağustos
+        var d = dt.getDate();
+        return (m === 6 && d >= 20) || (m === 7 && d <= 31);
+      }
+
+      function applyIyukAdjustments(rawDate) {
+        var notes = [];
+        var effective = rawDate;
+        var judicialExtended = false;
+        var weekendShifted = false;
+
+        if (isInJudicialRecess(rawDate)) {
+          judicialExtended = true;
+          var sept7 = makeLocalDate(rawDate.getFullYear(), 8, 7);
+          var s7Shift = shiftIfWeekend(sept7);
+          effective = s7Shift.date;
+          if (s7Shift.shifted) {
+            weekendShifted = true;
+            notes.push({
+              level: "amber",
+              text: "Adli tatil uyarısı (2577 İYUK m. 8/3): Ham son gün (" + formatTR(rawDate) + ") 20 Temmuz – 31 Ağustos adli tatil aralığına düşmektedir. Çalışmaya ara verme süresinin bitimini izleyen günden itibaren 7 gün uzayarak " + formatTR(sept7) + " olur; bu gün " + s7Shift.fromDay + " gününe denk geldiğinden takip eden ilk iş günü olan " + formatTR(effective) + " tarihine kayar."
+            });
+          } else {
+            notes.push({
+              level: "amber",
+              text: "Adli tatil uyarısı (2577 İYUK m. 8/3): Ham son gün (" + formatTR(rawDate) + ") 20 Temmuz – 31 Ağustos adli tatil aralığına düşmektedir. Sürenin adli tatil sonunu izleyen 7 gün uzayarak " + formatTR(effective) + " tarihine denk geleceği öngörülür. (İstisnai / ivedilikli yargılama usullerinde ve nöbetçi mahkeme kapsamındaki işlerde adli tatil uzaması uygulanmayabilir; avukat ile teyit ediniz.)"
+            });
+          }
+        } else {
+          var wShift = shiftIfWeekend(rawDate);
+          if (wShift.shifted) {
+            weekendShifted = true;
+            effective = wShift.date;
+            notes.push({
+              level: "amber",
+              text: "Hafta sonu kaydırması (2577 İYUK m. 8/2): Ham son gün (" + formatTR(rawDate) + ") " + wShift.fromDay + " gününe denk geldiği için süre takip eden ilk iş günü olan " + formatTR(effective) + " (Pazartesi) mesai bitimine kadar uzar."
+            });
+          }
+        }
+
+        return {
+          rawDate: rawDate,
+          effectiveDate: effective,
+          judicialExtended: judicialExtended,
+          weekendShifted: weekendShifted,
+          notes: notes
+        };
+      }
+
+      /* ---------------- DOM HELPERS ---------------- */
+      function el(tag, attrs, text) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            if (attrs[k] === false || attrs[k] === null || attrs[k] === undefined) return;
+            node.setAttribute(k, String(attrs[k]));
+          });
+        }
+        if (text !== undefined && text !== null) {
+          node.textContent = String(text);
+        }
+        return node;
+      }
+
+      function clearNode(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function getPathById(id) {
+        for (var i = 0; i < PATHS.length; i++) {
+          if (PATHS[i].id === id) return PATHS[i];
+        }
+        return PATHS[0];
+      }
+
+      /* ---------------- PATH LIST ---------------- */
+      function renderPathList() {
+        var list = document.getElementById("path-list");
+        clearNode(list);
+        PATHS.forEach(function (p) {
+          var btn = el("button", {
+            type: "button",
+            class: "path-btn",
+            role: "tab",
+            id: "tab-" + p.id,
+            "aria-selected": String(p.id === activePathId),
+            "aria-controls": "workspace-card"
+          });
+          btn.appendChild(el("span", { class: "path-btn-code" }, p.code));
+          btn.appendChild(el("span", { class: "path-btn-title" }, p.title));
+          btn.appendChild(el("span", { class: "path-btn-sub" }, p.shortSub));
+          btn.addEventListener("click", function () {
+            selectPath(p.id);
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      function selectPath(id) {
+        activePathId = id;
+        lastResult = null;
+        var buttons = document.querySelectorAll(".path-btn");
+        for (var i = 0; i < buttons.length; i++) {
+          var isActive = buttons[i].id === "tab-" + id;
+          buttons[i].setAttribute("aria-selected", String(isActive));
+        }
+        var path = getPathById(id);
+        document.getElementById("ws-law-badge").textContent = path.lawBadge;
+        document.getElementById("ws-title").textContent = path.title;
+        document.getElementById("ws-desc").textContent = path.desc;
+        renderFormFields(id);
+        clearResults();
+      }
+
+      function clearResults() {
+        document.getElementById("empty-state").hidden = false;
+        document.getElementById("results-content").hidden = true;
+        document.getElementById("action-feedback").textContent = "";
+      }
+
+      /* ---------------- DYNAMIC FORM ---------------- */
+      function createDateField(id, label, hint, required) {
+        var wrap = el("div", { class: "field" });
+        wrap.appendChild(el("label", { for: id }, label));
+        wrap.appendChild(el("input", {
+          type: "date",
+          id: id,
+          name: id,
+          required: required ? "required" : false
+        }));
+        if (hint) wrap.appendChild(el("span", { class: "field-hint" }, hint));
+        return wrap;
+      }
+
+      function createSelectField(id, label, options, defaultVal, hint) {
+        var wrap = el("div", { class: "field" });
+        wrap.appendChild(el("label", { for: id }, label));
+        var sel = el("select", { id: id, name: id });
+        options.forEach(function (opt) {
+          var o = el("option", { value: opt.value }, opt.label);
+          if (String(opt.value) === String(defaultVal)) o.selected = true;
+          sel.appendChild(o);
+        });
+        wrap.appendChild(sel);
+        if (hint) wrap.appendChild(el("span", { class: "field-hint" }, hint));
+        return wrap;
+      }
+
+      function createRadioFieldset(name, legendText, options, defaultVal, onChange) {
+        var fs = el("fieldset", { class: "fieldset-box" });
+        fs.appendChild(el("legend", null, legendText));
+        var row = el("div", { class: "radio-row" });
+        options.forEach(function (opt) {
+          var lbl = el("label", { class: "radio-pill" });
+          var inp = el("input", {
+            type: "radio",
+            name: name,
+            value: opt.value
+          });
+          if (String(opt.value) === String(defaultVal)) inp.checked = true;
+          if (onChange) inp.addEventListener("change", onChange);
+          lbl.appendChild(inp);
+          lbl.appendChild(document.createTextNode(opt.label));
+          row.appendChild(lbl);
+        });
+        fs.appendChild(row);
+        return fs;
+      }
+
+      function renderFormFields(id) {
+        var container = document.getElementById("form-fields");
+        clearNode(container);
+
+        if (id === "iyuk-dava") {
+          var g1 = el("div", { class: "form-grid" });
+          g1.appendChild(createDateField(
+            "date-primary",
+            "Tebliğ / Yazılı Bildirim Tarihi",
+            "Süre, bu tarihi izleyen günden itibaren 60 takvim günü olarak sayılır.",
+            true
+          ));
+          container.appendChild(g1);
+        } else if (id === "iyuk-zimni") {
+          container.appendChild(createRadioFieldset(
+            "iyuk-mode",
+            "Başvuru Türü",
+            [
+              { value: "m10", label: "İYUK m. 10 (Yeni işlem / hak talebi)" },
+              { value: "m11", label: "İYUK m. 11 (Üst makama itiraz / kaldırma)" }
+            ],
+            "m10"
+          ));
+          var g2 = el("div", { class: "form-grid" });
+          g2.appendChild(createDateField(
+            "date-primary",
+            "Kuruma Başvuru (EBYS / Teslim) Tarihi",
+            "Evrak kayıt numarası aldığınız başvuru tarihini seçiniz.",
+            true
+          ));
+          container.appendChild(g2);
+        } else if (id === "kdk") {
+          container.appendChild(createRadioFieldset(
+            "kdk-mode",
+            "Başlangıç Tarihi Türü",
+            [
+              { value: "cevap", label: "İdari başvuru cevabı / nihai işlem tarihi" },
+              { value: "zimni", label: "Başvuru tarihi (cevap gelmedi, 30 gün zımni ret ekle)" }
+            ],
+            "cevap"
+          ));
+          var g3 = el("div", { class: "form-grid" });
+          g3.appendChild(createDateField(
+            "date-primary",
+            "Tarih",
+            "KDK başvurusu için 6 aylık süre bu esasa göre hesaplanır.",
+            true
+          ));
+          container.appendChild(g3);
+        } else if (id === "tihek") {
+          var g4 = el("div", { class: "form-grid" });
+          g4.appendChild(createDateField(
+            "date-primary",
+            "Kuruma Düzeltme Ön Başvurusu Tarihi",
+            "İlgili taraftan ihlalin düzeltilmesini talep ettiğiniz tarih (6701 m. 17/2).",
+            true
+          ));
+          g4.appendChild(createSelectField(
+            "tihek-ground",
+            "İlgili Ayrımcılık Temeli (opsiyonel)",
+            [{ value: "", label: "— Seçilmedi —" }].concat(
+              DISCRIMINATION_GROUNDS.map(function (gr) { return { value: gr, label: gr }; })
+            ),
+            "",
+            "6701 s. K. kapsamında 15 yasal temelden biriyle bağ aranır."
+          ));
+          container.appendChild(g4);
+        } else if (id === "bilgi-edinme") {
+          container.appendChild(createRadioFieldset(
+            "be-days",
+            "Yanıt Süresi Türü (4982 s. K. m. 11)",
+            [
+              { value: "15", label: "Standart başvuru (15 iş günü)" },
+              { value: "30", label: "Birden fazla birimi ilgilendiren / görüş gerektiren (30 iş günü)" }
+            ],
+            "15"
+          ));
+          var g5 = el("div", { class: "form-grid" });
+          g5.appendChild(createDateField(
+            "date-primary",
+            "Bilgi Edinme Başvuru Tarihi",
+            "Cumartesi ve Pazar günleri otomatik atlanır.",
+            true
+          ));
+          container.appendChild(g5);
+        } else if (id === "disiplin") {
+          container.appendChild(createRadioFieldset(
+            "disp-tier",
+            "Ceza Türü / Zamanaşımı Dilimi (2547 m. 53/C)",
+            [
+              { value: "standart", label: "Standart (1 ay soruşturma / 2 yıl ceza)" },
+              { value: "cikarma", label: "Meslekten / kamu görevinden çıkarma (6 ay soruşturma / 6 yıl ceza)" }
+            ],
+            "standart"
+          ));
+          var g6 = el("div", { class: "form-grid" });
+          g6.appendChild(createDateField(
+            "date-learned",
+            "Fiilin Öğrenildiği Tarih (opsiyonel)",
+            "Soruşturmaya başlama zamanaşımı (1 ay veya 6 ay) için.",
+            false
+          ));
+          g6.appendChild(createDateField(
+            "date-act",
+            "Fiilin İşlendiği Tarih (opsiyonel)",
+            "Ceza verme zamanaşımı (2 yıl veya 6 yıl) için.",
+            false
+          ));
+          container.appendChild(g6);
+        } else if (id === "sinav-vakif") {
+          var subWrap = el("div", { id: "sub-fields" });
+          function renderSub() {
+            var checked = document.querySelector('input[name="sv-mode"]:checked');
+            var mode = checked ? checked.value : "sinav";
+            clearNode(subWrap);
+            var sg = el("div", { class: "form-grid" });
+            if (mode === "sinav") {
+              sg.appendChild(createDateField(
+                "date-primary",
+                "Sınav Sonucunun İlan Tarihi",
+                "Üniversite otomasyonunda sonucun açıklandığı tarih.",
+                true
+              ));
+              sg.appendChild(createSelectField(
+                "exam-days",
+                "Kurum Yönetmeliği İtiraz Süresi",
+                [
+                  { value: "3", label: "3 iş günü" },
+                  { value: "4", label: "4 iş günü" },
+                  { value: "5", label: "5 iş günü (yaygın)" },
+                  { value: "6", label: "6 iş günü" },
+                  { value: "7", label: "7 iş günü" }
+                ],
+                "5",
+                "Kesin süre üniversitenizin sınav yönetmeliğinde yazar."
+              ));
+            } else {
+              sg.appendChild(createDateField(
+                "date-primary",
+                "Fesih Bildiriminin Tebliğ Tarihi",
+                "Vakıf üniversitesi idari/destek personelinin fesih tebliğ tarihi.",
+                true
+              ));
+            }
+            subWrap.appendChild(sg);
+            clearResults();
+          }
+          container.appendChild(createRadioFieldset(
+            "sv-mode",
+            "Alt Seçenek",
+            [
+              { value: "sinav", label: "(a) Sınav maddi hata itirazı (3–7 iş günü)" },
+              { value: "vakif", label: "(b) Vakıf idari personel fesih / arabuluculuk (1 ay)" }
+            ],
+            "sinav",
+            renderSub
+          ));
+          container.appendChild(subWrap);
+          renderSub();
+        }
+
+        // Auto-calculate when inputs change
+        var inputs = container.querySelectorAll("input, select");
+        for (var i = 0; i < inputs.length; i++) {
+          inputs[i].addEventListener("change", function () {
+            if (hasAnyDateInput()) {
+              runCalculation(false);
+            }
+          });
+        }
+      }
+
+      function hasAnyDateInput() {
+        var p = document.getElementById("date-primary");
+        var l = document.getElementById("date-learned");
+        var a = document.getElementById("date-act");
+        return Boolean((p && p.value) || (l && l.value) || (a && a.value));
+      }
+
+      function getRadioValue(name, fallback) {
+        var node = document.querySelector('input[name="' + name + '"]:checked');
+        return node ? node.value : fallback;
+      }
+
+      /* ---------------- CALCULATION ENGINE ---------------- */
+      function computeForActivePath() {
+        var today = todayLocal();
+        var path = getPathById(activePathId);
+        var result = {
+          pathId: path.id,
+          pathTitle: path.title,
+          lawBadge: path.lawBadge,
+          calculatedAt: today,
+          cards: [],
+          timelineStart: null,
+          timelineEnd: null,
+          steps: [],
+          notes: [],
+          events: [],
+          grounds: null,
+          inputSummary: []
+        };
+
+        if (activePathId === "iyuk-dava") {
+          var base = parseInputDate((document.getElementById("date-primary") || {}).value);
+          if (!base) return { error: "Lütfen geçerli bir tebliğ tarihi seçiniz." };
+
+          var raw = addDays(base, 60);
+          var adj = applyIyukAdjustments(raw);
+          var rem = diffDays(today, adj.effectiveDate);
+
+          result.inputSummary.push("Tebliğ tarihi: " + formatTR(base));
+          result.timelineStart = base;
+          result.timelineEnd = adj.effectiveDate;
+
+          result.cards.push(makePrimaryCard("Dava Açma Son Günü", adj.effectiveDate, rem));
+          result.cards.push({
+            label: "Ham 60. Gün",
+            value: formatShortTR(raw),
+            sub: formatTR(raw) + (adj.effectiveDate.getTime() !== raw.getTime() ? " (uzama öncesi)" : ""),
+            tone: adj.effectiveDate.getTime() !== raw.getTime() ? "warn" : "normal"
+          });
+
+          result.steps.push({ kind: "start", label: "Tebliğ / Bildirim", date: base, note: "İzleyen gün süre başlar." });
+          if (adj.effectiveDate.getTime() !== raw.getTime()) {
+            result.steps.push({ kind: "mid", label: "Ham 60. Takvim Günü", date: raw, note: adj.judicialExtended ? "Adli tatile rastlıyor" : "Hafta sonuna rastlıyor" });
+          }
+          result.steps.push({
+            kind: rem < 0 ? "danger" : "end",
+            label: adj.judicialExtended ? "Uzatılmış Son Gün (İYUK m. 8/3)" : (adj.weekendShifted ? "Kaydırılmış Son Gün (m. 8/2)" : "Son Gün (60. Gün)"),
+            date: adj.effectiveDate,
+            note: remText(rem)
+          });
+
+          result.notes = adj.notes.concat([
+            { level: "teal", text: "2577 sayılı İYUK m. 8/1 gereği süreler tebliğ, yayın veya ilan tarihini izleyen günden itibaren işlemeye başlar. Resmî ve dinî bayram tatilleri ayrıca kontrol edilmelidir." },
+            { level: "normal", text: "Vakıf üniversitesinde akademik personel davaları İdare Mahkemesinde (İYUK), idari/destek personel iş sözleşmesi uyuşmazlıkları ise İş Mahkemesinde (arabuluculuk şartıyla) görülür." }
+          ]);
+
+          result.events.push({
+            title: "İYUK m. 7 Dava Açma Son Günü (60 gün)",
+            date: adj.effectiveDate,
+            description: "akademik-ayna planlama hatırlatıcısı. Tebliğ: " + formatShortTR(base) + ". Ham 60. gün: " + formatShortTR(raw) + ". Güncel mevzuat ve avukat ile teyit ediniz."
+          });
+        } else if (activePathId === "iyuk-zimni") {
+          var mode = getRadioValue("iyuk-mode", "m10");
+          var baseZ = parseInputDate((document.getElementById("date-primary") || {}).value);
+          if (!baseZ) return { error: "Lütfen geçerli bir başvuru tarihi seçiniz." };
+
+          var modeLabel = mode === "m10" ? "İYUK m. 10 (Yeni işlem talebi)" : "İYUK m. 11 (Üst makama itiraz)";
+          var waitRaw = addDays(baseZ, 30);
+          var waitShift = shiftIfWeekend(waitRaw);
+          var zimniDate = waitShift.date;
+          var suitRaw = addDays(zimniDate, 60);
+          var suitAdj = applyIyukAdjustments(suitRaw);
+          var remZimni = diffDays(today, zimniDate);
+          var remSuit = diffDays(today, suitAdj.effectiveDate);
+
+          result.inputSummary.push("Başvuru türü: " + modeLabel);
+          result.inputSummary.push("Başvuru tarihi: " + formatTR(baseZ));
+          result.timelineStart = baseZ;
+          result.timelineEnd = suitAdj.effectiveDate;
+
+          result.cards.push({
+            label: "Zımni Ret Tarihi (30. Gün)",
+            value: formatShortTR(zimniDate),
+            sub: formatTR(zimniDate),
+            tone: remZimni < 0 ? "normal" : (remZimni <= 7 ? "warn" : "ok"),
+            badge: remZimni < 0 ? "30 günlük yanıt süresi dolmuş" : remText(remZimni),
+            badgeKind: remZimni < 0 ? "warn" : "ok"
+          });
+          result.cards.push(makePrimaryCard("Zımni Ret Sonrası Dava Son Günü", suitAdj.effectiveDate, remSuit));
+
+          result.steps.push({ kind: "start", label: "Kuruma Başvuru", date: baseZ, note: "EBYS takip no saklanmalıdır." });
+          result.steps.push({ kind: "mid", label: "Zımni Ret (30 Gün)", date: zimniDate, note: waitShift.shifted ? "Hafta sonu sonrası ilk iş günü" : "Yanıt verilmezse reddedilmiş sayılır." });
+          if (suitAdj.effectiveDate.getTime() !== suitRaw.getTime()) {
+            result.steps.push({ kind: "mid", label: "Ham +60. Gün", date: suitRaw, note: suitAdj.judicialExtended ? "Adli tatile rastlıyor" : "Hafta sonuna rastlıyor" });
+          }
+          result.steps.push({
+            kind: remSuit < 0 ? "danger" : "end",
+            label: "Dava Penceresi Son Günü",
+            date: suitAdj.effectiveDate,
+            note: remText(remSuit)
+          });
+
+          if (waitShift.shifted) {
+            result.notes.push({
+              level: "amber",
+              text: "30. gün hafta sonuna (" + waitShift.fromDay + ") rastladığından zımni ret tarihi ilk iş günü olan " + formatTR(zimniDate) + " olarak gösterilmiştir. Uygulamada hak kaybı yaşamamak için ham 30. gün (" + formatTR(waitRaw) + ") üzerinden de tedbirli kontrol önerilir."
+            });
+          }
+          result.notes = result.notes.concat(suitAdj.notes);
+          result.notes.push({
+            level: "teal",
+            text: "7331 sayılı Kanun değişikliği uyarınca İYUK m. 10/11 kapsamında idarenin zımni ret bekleme süresi 30 gündür. İdare bu sürede açık ret cevabı verirse 60 günlük dava süresi açık ret tebliğinden başlar; m. 11 başvurusu ayrıca ilk işlemden itibaren işleyen kalan dava süresini durdurur."
+          });
+
+          result.events.push({
+            title: "İYUK Zımni Ret Bekleme Sonu (30 gün)",
+            date: zimniDate,
+            description: modeLabel + " başvurusu: " + formatShortTR(baseZ) + ". Yanıt gelmezse zımni ret ve 60 günlük dava penceresi başlar."
+          });
+          result.events.push({
+            title: "Zımni Ret Sonrası Dava Son Günü (+60 gün)",
+            date: suitAdj.effectiveDate,
+            description: modeLabel + ". Başvuru: " + formatShortTR(baseZ) + ", zımni ret: " + formatShortTR(zimniDate) + ". Güncel mevzuat ve avukat ile teyit ediniz."
+          });
+        } else if (activePathId === "kdk") {
+          var kMode = getRadioValue("kdk-mode", "cevap");
+          var baseK = parseInputDate((document.getElementById("date-primary") || {}).value);
+          if (!baseK) return { error: "Lütfen geçerli bir tarih seçiniz." };
+
+          var refDate = baseK;
+          if (kMode === "zimni") {
+            refDate = addDays(baseK, 30);
+            result.inputSummary.push("Başlangıç: Kuruma başvuru (" + formatTR(baseK) + ") → +30 gün zımni ret (" + formatTR(refDate) + ")");
+          } else {
+            result.inputSummary.push("İdari cevap / nihai işlem tarihi: " + formatTR(baseK));
+          }
+
+          var add6 = addMonthsClamped(refDate, 6);
+          var wK = shiftIfWeekend(add6.date);
+          var remK = diffDays(today, wK.date);
+
+          result.timelineStart = baseK;
+          result.timelineEnd = wK.date;
+
+          result.cards.push(makePrimaryCard("KDK Başvuru Son Günü (6 Ay)", wK.date, remK));
+          result.cards.push({
+            label: "Esas Alınan İşlem / Ret Tarihi",
+            value: formatShortTR(refDate),
+            sub: formatTR(refDate),
+            tone: "normal"
+          });
+
+          result.steps.push({ kind: "start", label: kMode === "zimni" ? "Kuruma Başvuru" : "Nihai Cevap / Tebliğ", date: baseK, note: kMode === "zimni" ? "30 gün yanıt beklenir." : "6 ay ay ekleme kuralı uygulanır." });
+          if (kMode === "zimni") {
+            result.steps.push({ kind: "mid", label: "Zımni Ret Tarihi", date: refDate, note: "6 aylık KDK süresi başlar." });
+          }
+          result.steps.push({
+            kind: remK < 0 ? "danger" : "end",
+            label: "KDK Son Gün (6 Ay)",
+            date: wK.date,
+            note: remText(remK)
+          });
+
+          if (add6.clamped) {
+            result.notes.push({
+              level: "amber",
+              text: "Ay ekleme kuralı: Başlangıç gününün numarası hedef ayda bulunmadığı için tarih o ayın son gününe (" + formatTR(add6.date) + ") sabitlenmiştir."
+            });
+          }
+          if (wK.shifted) {
+            result.notes.push({
+              level: "amber",
+              text: "Hafta sonu notu: Ham tarih (" + formatTR(add6.date) + ") " + wK.fromDay + " gününe denk geldiğinden takip eden Pazartesi (" + formatTR(wK.date) + ") gösterilmiştir."
+            });
+          }
+          result.notes.push({
+            level: "teal",
+            text: "Dava açma süresini durdurma (6328 s. K. m. 17/8): İdari dava açma süresi içinde yapılan KDK başvurusu, işlemekte olan dava açma süresini durdurur. KDK kararının ardından kalan süre kaldığı yerden devam eder. KDK yalnızca kamu idarelerini (ör. devlet üniversiteleri) inceler."
+          });
+
+          result.events.push({
+            title: "KDK (Ombudsmanlık) Başvuru Son Günü (6 ay)",
+            date: wK.date,
+            description: "6328 s. K. planlama hatırlatıcısı. Esas tarih: " + formatShortTR(refDate) + ". Süresinde yapılan KDK başvurusu dava açma süresini durdurur."
+          });
+        } else if (activePathId === "tihek") {
+          var baseT = parseInputDate((document.getElementById("date-primary") || {}).value);
+          if (!baseT) return { error: "Lütfen ön başvuru tarihini seçiniz." };
+          var ground = (document.getElementById("tihek-ground") || {}).value || "";
+
+          var rawT = addDays(baseT, 30);
+          var wT = shiftIfWeekend(rawT);
+          var remT = diffDays(today, wT.date);
+
+          result.inputSummary.push("Ön başvuru tarihi: " + formatTR(baseT));
+          if (ground) result.inputSummary.push("Seçilen ayrımcılık temeli: " + ground);
+          result.timelineStart = baseT;
+          result.timelineEnd = wT.date;
+
+          result.cards.push(makePrimaryCard("Ön Başvuru Yanıt Bekleme Sonu (30 Gün)", wT.date, remT, {
+            okLabel: "Ön başvuru yanıt süresi sürüyor",
+            pastLabel: "30 gün doldu — TİHEK başvurusu açılabilir"
+          }));
+          if (ground) {
+            result.cards.push({
+              label: "Seçilen Yasal Temel",
+              value: ground,
+              sub: "6701 s. K. m. 3/2 kapsamındaki 15 temelden biri",
+              tone: "ok"
+            });
+          }
+
+          result.steps.push({ kind: "start", label: "Kuruma Ön Başvuru", date: baseT, note: "İhlalin düzeltilmesi yazılı talep edildi." });
+          result.steps.push({
+            kind: remT < 0 ? "mid" : "end",
+            label: "30 Günlük Yanıt Süresi Sonu",
+            date: wT.date,
+            note: remT < 0 ? "Reddedilmiş veya cevapsızsa TİHEK'e gidilebilir." : remText(remT)
+          });
+
+          if (wT.shifted) {
+            result.notes.push({
+              level: "amber",
+              text: "30. gün hafta sonuna (" + wT.fromDay + ") rastladığından takip eden ilk iş günü (" + formatTR(wT.date) + ") gösterilmiştir."
+            });
+          }
+          result.notes.push({
+            level: "teal",
+            text: "TİHEK (6701 s. K.) hem devlet hem vakıf üniversitelerini kapsar. Başvuru için fiilin aşağıdaki 15 yasal ayrımcılık temelinden en az biriyle bağlantılı olması gerekir. Kuvvetli emare sunulması hâlinde ispat yükü karşı tarafa geçer (paylaşımlı ispat yükü, m. 21/1)."
+          });
+          result.grounds = DISCRIMINATION_GROUNDS;
+
+          result.events.push({
+            title: "TİHEK Ön Başvuru 30 Gün Yanıt Sonu",
+            date: wT.date,
+            description: "6701 s. K. m. 17/2 hatırlatıcısı. Ön başvuru: " + formatShortTR(baseT) + (ground ? " | Temel: " + ground : "") + ". Cevap gelmezse veya ret verilirse TİHEK başvurusu yapılabilir."
+          });
+        } else if (activePathId === "bilgi-edinme") {
+          var baseB = parseInputDate((document.getElementById("date-primary") || {}).value);
+          if (!baseB) return { error: "Lütfen bilgi edinme başvuru tarihini seçiniz." };
+          var bDays = parseInt(getRadioValue("be-days", "15"), 10);
+          var resB = addBusinessDays(baseB, bDays);
+          var remB = diffDays(today, resB.date);
+
+          result.inputSummary.push("Başvuru tarihi: " + formatTR(baseB));
+          result.inputSummary.push("Süre türü: " + bDays + " iş günü");
+          result.timelineStart = baseB;
+          result.timelineEnd = resB.date;
+
+          result.cards.push(makePrimaryCard("Yanıt Son Günü (" + bDays + " İş Günü)", resB.date, remB));
+          result.cards.push({
+            label: "Atlanan Hafta Sonu Günleri",
+            value: resB.skippedWeekend + " gün",
+            sub: "Cumartesi ve Pazar otomatik düşüldü",
+            tone: "normal"
+          });
+
+          result.steps.push({ kind: "start", label: "Bilgi Edinme Başvurusu", date: baseB, note: "Takip numarasını saklayınız." });
+          result.steps.push({
+            kind: remB < 0 ? "danger" : "end",
+            label: bDays + ". İş Günü Sonu",
+            date: resB.date,
+            note: remText(remB)
+          });
+
+          result.notes.push({
+            level: "amber",
+            text: "Resmî tatil uyarısı: Bu çevrimdışı araç yalnızca Cumartesi ve Pazar günlerini atlar. Aralığa resmî tatil veya dinî bayram denk geliyorsa her tatil günü için bir iş günü daha ekleyiniz."
+          });
+          result.notes.push({
+            level: "teal",
+            text: "4982 sayılı Kanun m. 11 uyarınca standart yanıt süresi 15 iş günüdür; bilgi/belge birden fazla birimi ilgilendiriyorsa veya başka kurumun görüşü gerekiyorsa 30 iş günü uygulanır (kurum bu durumu 15 iş günü içinde yazılı bildirir)."
+          });
+
+          result.events.push({
+            title: "4982 Bilgi Edinme Yanıt Son Günü (" + bDays + " iş günü)",
+            date: resB.date,
+            description: "Başvuru tarihi: " + formatShortTR(baseB) + ". Resmî ve dinî bayram tatilleri ayrıca eklenmelidir."
+          });
+        } else if (activePathId === "disiplin") {
+          var tier = getRadioValue("disp-tier", "standart");
+          var learned = parseInputDate((document.getElementById("date-learned") || {}).value);
+          var act = parseInputDate((document.getElementById("date-act") || {}).value);
+          if (!learned && !act) return { error: "Lütfen en az bir tarih (öğrenme tarihi veya fiil tarihi) giriniz." };
+
+          var invMonths = tier === "cikarma" ? 6 : 1;
+          var penYears = tier === "cikarma" ? 6 : 2;
+          var tierLabel = tier === "cikarma" ? "Meslekten / kamu görevinden çıkarma" : "Standart (uyarma, kınama, kesme, kademe durdurma)";
+          result.inputSummary.push("Dilim: " + tierLabel);
+
+          var minStart = null;
+          var maxEnd = null;
+
+          if (learned) {
+            var invAdd = addMonthsClamped(learned, invMonths);
+            var remInv = diffDays(today, invAdd.date);
+            result.inputSummary.push("Fiilin öğrenildiği tarih: " + formatTR(learned));
+            result.cards.push(makePrimaryCard(
+              "Soruşturmaya Başlama Zamanaşımı (" + invMonths + " Ay)",
+              invAdd.date,
+              remInv,
+              { pastLabel: "Soruşturma zamanaşımı dolmuş olabilir" }
+            ));
+            result.steps.push({ kind: "start", label: "Fiilin Öğrenilmesi", date: learned, note: invMonths + " aylık süre başlar." });
+            result.steps.push({
+              kind: remInv < 0 ? "danger" : "mid",
+              label: "Soruşturma Zamanaşımı Sonu",
+              date: invAdd.date,
+              note: remText(remInv)
+            });
+            minStart = (!minStart || learned < minStart) ? learned : minStart;
+            maxEnd = (!maxEnd || invAdd.date > maxEnd) ? invAdd.date : maxEnd;
+            if (invAdd.clamped) {
+              result.notes.push({ level: "amber", text: "Ay ekleme kuralı: Öğrenme gününün numarası hedef ayda bulunmadığından tarih " + formatTR(invAdd.date) + " olarak sabitlenmiştir." });
+            }
+            result.events.push({
+              title: "2547 m. 53/C Soruşturmaya Başlama Zamanaşımı (" + invMonths + " ay)",
+              date: invAdd.date,
+              description: "Öğrenme tarihi: " + formatShortTR(learned) + ". Dilim: " + tierLabel + "."
+            });
+          }
+
+          if (act) {
+            var penAdd = addMonthsClamped(act, penYears * 12);
+            var remPen = diffDays(today, penAdd.date);
+            result.inputSummary.push("Fiilin işlendiği tarih: " + formatTR(act));
+            result.cards.push(makePrimaryCard(
+              "Ceza Verme Zamanaşımı (" + penYears + " Yıl)",
+              penAdd.date,
+              remPen,
+              { pastLabel: "Ceza verme zamanaşımı dolmuş olabilir" }
+            ));
+            result.steps.push({ kind: "start", label: "Fiilin İşlenmesi", date: act, note: penYears + " yıllık üst süre başlar." });
+            result.steps.push({
+              kind: remPen < 0 ? "danger" : "end",
+              label: "Ceza Verme Zamanaşımı Sonu",
+              date: penAdd.date,
+              note: remText(remPen)
+            });
+            minStart = (!minStart || act < minStart) ? act : minStart;
+            maxEnd = (!maxEnd || penAdd.date > maxEnd) ? penAdd.date : maxEnd;
+            result.events.push({
+              title: "2547 m. 53/C Ceza Verme Zamanaşımı (" + penYears + " yıl)",
+              date: penAdd.date,
+              description: "Fiil tarihi: " + formatShortTR(act) + ". Dilim: " + tierLabel + "."
+            });
+          }
+
+          result.timelineStart = minStart;
+          result.timelineEnd = maxEnd;
+          result.notes.push({
+            level: "teal",
+            text: "2547 sayılı Kanun m. 53/C gereği iki zamanaşımı türü birbirinden bağımsız işler: (1) Öğrenmeden itibaren " + invMonths + " ay içinde soruşturmaya başlanmalıdır; (2) Fiilin işlendiği tarihten itibaren " + penYears + " yıl geçerse disiplin cezası verilemez. Yargı kararlarıyla bozma hâlleri ve kesilme/durma koşulları için avukatla teyit ediniz."
+          });
+        } else if (activePathId === "sinav-vakif") {
+          var svMode = getRadioValue("sv-mode", "sinav");
+          var baseSV = parseInputDate((document.getElementById("date-primary") || {}).value);
+          if (!baseSV) return { error: "Lütfen geçerli bir tarih seçiniz." };
+
+          if (svMode === "sinav") {
+            var eDays = parseInt((document.getElementById("exam-days") || {}).value || "5", 10);
+            var resE = addBusinessDays(baseSV, eDays);
+            var remE = diffDays(today, resE.date);
+
+            result.inputSummary.push("Alt seçenek: Sınav maddi hata itirazı");
+            result.inputSummary.push("İlan tarihi: " + formatTR(baseSV) + " (" + eDays + " iş günü)");
+            result.timelineStart = baseSV;
+            result.timelineEnd = resE.date;
+
+            result.cards.push(makePrimaryCard("Tahmini İtiraz Son Günü (" + eDays + " İş Günü)", resE.date, remE));
+            result.cards.push({
+              label: "Atlanan Hafta Sonu",
+              value: resE.skippedWeekend + " gün",
+              sub: "Resmî tatiller ayrıca kontrol edilmeli",
+              tone: "normal"
+            });
+
+            result.steps.push({ kind: "start", label: "Sınav Sonucu İlanı", date: baseSV, note: "İlan ekran görüntüsünü saklayınız." });
+            result.steps.push({
+              kind: remE < 0 ? "danger" : "end",
+              label: eDays + ". İş Günü Sonu",
+              date: resE.date,
+              note: remText(remE)
+            });
+
+            result.notes.push({
+              level: "amber",
+              text: "Kurum yönetmeliği uyarısı: Sınav maddi hata itiraz süreleri üniversiteden üniversiteye değişir (çoğunlukla 3–7 iş günü; bazı kurumlarda resmî ilan sonrası takvim günü esas alınır). Kesin süreyi mutlaka kayıtlı olduğunuz üniversitenin Eğitim-Öğretim ve Sınav Yönetmeliğinden kontrol ediniz ve resmî tatilleri ayrıca düşünüz."
+            });
+            result.events.push({
+              title: "Sınav Maddi Hata İtiraz Son Günü (" + eDays + " iş günü)",
+              date: resE.date,
+              description: "İlan tarihi: " + formatShortTR(baseSV) + ". Kurum yönetmeliğindeki kesin süreyi kontrol ediniz."
+            });
+          } else {
+            var add1 = addMonthsClamped(baseSV, 1);
+            var wV = shiftIfWeekend(add1.date);
+            var remV = diffDays(today, wV.date);
+
+            result.inputSummary.push("Alt seçenek: Vakıf idari personel fesih / arabuluculuk");
+            result.inputSummary.push("Fesih tebliğ tarihi: " + formatTR(baseSV));
+            result.timelineStart = baseSV;
+            result.timelineEnd = wV.date;
+
+            result.cards.push(makePrimaryCard("Arabuluculuk / İşe İade Hatırlatıcısı (1 Ay)", wV.date, remV));
+            result.steps.push({ kind: "start", label: "Fesih Bildirimi Tebliği", date: baseSV, note: "Yazılı fesih gerekçesini saklayınız." });
+            result.steps.push({
+              kind: remV < 0 ? "danger" : "end",
+              label: "1 Aylık Süre Sonu",
+              date: wV.date,
+              note: remText(remV)
+            });
+
+            if (add1.clamped) {
+              result.notes.push({ level: "amber", text: "Ay ekleme kuralı: Tebliğ gününün numarası sonraki ayda bulunmadığından tarih " + formatTR(add1.date) + " olarak sabitlenmiştir." });
+            }
+            if (wV.shifted) {
+              result.notes.push({ level: "amber", text: "Hafta sonu notu: Ham 1. ay tarihi (" + formatTR(add1.date) + ") " + wV.fromDay + " gününe denk geldiğinden takip eden Pazartesi (" + formatTR(wV.date) + ") gösterilmiştir." });
+            }
+            result.notes.push({
+              level: "teal",
+              text: "4857 s. K. m. 20 ve 7036 s. K. m. 3 hatırlatıcısı: İş sözleşmesinin feshine itiraz (işe iade) taleplerinde fesih bildiriminin tebliğinden itibaren 1 ay içinde dava şartı arabulucuya başvurulmalıdır. Bu yol vakıf üniversitesi idari/destek personeli (ve kamu 4/D sürekli işçileri) içindir; vakıf üniversitesi akademik personel uyuşmazlıkları Uyuşmazlık Mahkemesi içtihadına göre İdare Mahkemesinde görülür."
+            });
+            result.events.push({
+              title: "Vakıf İdari Personel Arabuluculuk Son Günü (1 ay)",
+              date: wV.date,
+              description: "4857 / 7036 s. K. hatırlatıcısı. Fesih tebliğ tarihi: " + formatShortTR(baseSV) + ". İş güvencesi şartları ve kesin süre için avukat ile teyit ediniz."
+            });
+          }
+        }
+
+        return result;
+      }
+
+      function remText(rem) {
+        if (rem < 0) return Math.abs(rem) + " gün geçti";
+        if (rem === 0) return "BUGÜN son gün!";
+        if (rem === 1) return "Yarın son gün (1 gün kaldı)";
+        return rem + " gün kaldı";
+      }
+
+      function makePrimaryCard(label, dt, rem, customLabels) {
+        var tone = rem < 0 ? "danger" : (rem <= 14 ? "warn" : "ok");
+        var badgeKind = rem < 0 ? "pill-danger" : (rem <= 14 ? "pill-warn" : "pill-ok");
+        var badge = rem < 0
+          ? ((customLabels && customLabels.pastLabel) ? customLabels.pastLabel : "Süre geçmiş (" + Math.abs(rem) + " gün)")
+          : (rem === 0 ? "BUGÜN son gün!" : ((customLabels && customLabels.okLabel && rem > 14) ? customLabels.okLabel + " (" + rem + " gün)" : rem + " gün kaldı"));
+        return {
+          label: label,
+          value: formatShortTR(dt),
+          sub: formatTR(dt),
+          tone: tone,
+          badge: badge,
+          badgeKind: badgeKind
+        };
+      }
+
+      /* ---------------- RENDER RESULTS ---------------- */
+      function runCalculation(showEmptyError) {
+        var res = computeForActivePath();
+        if (res.error) {
+          if (showEmptyError) {
+            clearResults();
+            var empty = document.getElementById("empty-state");
+            empty.textContent = res.error;
+            empty.hidden = false;
+          }
+          return;
+        }
+        lastResult = res;
+        document.getElementById("empty-state").hidden = true;
+        document.getElementById("results-content").hidden = false;
+        document.getElementById("action-feedback").textContent = "";
+
+        // Status cards
+        var grid = document.getElementById("status-grid");
+        clearNode(grid);
+        res.cards.forEach(function (c) {
+          var cls = "stat-card";
+          if (c.tone === "danger") cls += " danger";
+          else if (c.tone === "warn") cls += " warn";
+          else if (c.tone === "ok") cls += " ok";
+          var card = el("div", { class: cls });
+          card.appendChild(el("div", { class: "stat-label" }, c.label));
+          card.appendChild(el("div", { class: "stat-value" }, c.value));
+          card.appendChild(el("div", { class: "stat-sub" }, c.sub));
+          if (c.badge) {
+            card.appendChild(el("span", { class: "pill-status " + (c.badgeKind || "pill-ok") }, c.badge));
+          }
+          grid.appendChild(card);
+        });
+
+        // Timeline
+        renderTimeline(res);
+
+        // Notes
+        var notesList = document.getElementById("notes-list");
+        clearNode(notesList);
+        res.notes.forEach(function (n) {
+          var cls = n.level === "amber" ? "note-amber" : (n.level === "danger" ? "note-danger" : (n.level === "teal" ? "note-teal" : ""));
+          var li = el("li", cls ? { class: cls } : null, n.text);
+          notesList.appendChild(li);
+        });
+        if (res.grounds && res.grounds.length) {
+          var gLi = el("li", { class: "note-teal" });
+          gLi.appendChild(el("strong", null, "6701 s. K. Kapsamındaki 15 Ayrımcılık Temeli: "));
+          var wrap = el("div", { class: "grounds-wrap" });
+          res.grounds.forEach(function (g) {
+            wrap.appendChild(el("span", { class: "ground-chip" }, g));
+          });
+          gLi.appendChild(wrap);
+          notesList.appendChild(gLi);
+        }
+      }
+
+      function renderTimeline(res) {
+        var spanLbl = document.getElementById("timeline-span-label");
+        var trackWrap = document.getElementById("timeline-track-wrap");
+        var stepsWrap = document.getElementById("timeline-steps");
+        clearNode(trackWrap);
+        clearNode(stepsWrap);
+
+        var start = res.timelineStart;
+        var end = res.timelineEnd;
+        var total = Math.max(1, diffDays(start, end));
+        var elapsed = diffDays(start, res.calculatedAt);
+        var pctToday = Math.max(0, Math.min(100, (elapsed / total) * 100));
+        var isPast = elapsed > total;
+        var isSoon = !isPast && (total - elapsed) <= 14;
+
+        spanLbl.textContent = formatShortTR(start) + " → " + formatShortTR(end) + " (" + total + " takvim günü)";
+
+        var track = el("div", { class: "timeline-track", role: "img", "aria-label": "Başlangıç " + formatShortTR(start) + ", bitiş " + formatShortTR(end) + ", bugün " + formatShortTR(res.calculatedAt) });
+        var fill = el("div", {
+          class: "timeline-fill" + (isPast ? " danger" : (isSoon ? " warn" : "")),
+          style: "width:" + pctToday.toFixed(2) + "%"
+        });
+        track.appendChild(fill);
+
+        res.steps.forEach(function (st) {
+          var pos = Math.max(0, Math.min(100, (diffDays(start, st.date) / total) * 100));
+          var dot = el("span", {
+            class: "timeline-dot " + (st.kind || "mid"),
+            style: "left:" + pos.toFixed(2) + "%",
+            title: st.label + ": " + formatShortTR(st.date)
+          });
+          track.appendChild(dot);
+        });
+
+        // Today marker
+        var todayPos = elapsed < 0 ? 0 : (elapsed > total ? 100 : pctToday);
+        track.appendChild(el("span", {
+          class: "timeline-dot today",
+          style: "left:" + todayPos.toFixed(2) + "%",
+          title: "Bugün: " + formatShortTR(res.calculatedAt)
+        }));
+        var tagAlign = todayPos < 10 ? "left:0;transform:none;" : (todayPos > 90 ? "right:0;left:auto;transform:none;" : "left:" + todayPos.toFixed(2) + "%;");
+        track.appendChild(el("span", {
+          class: "timeline-today-tag",
+          style: tagAlign
+        }, isPast ? "Bugün (süre geçti)" : (elapsed < 0 ? "Bugün (başlamadı)" : "Bugün")));
+
+        trackWrap.appendChild(track);
+
+        res.steps.forEach(function (st) {
+          var card = el("div", { class: "t-step " + (st.kind || "mid") });
+          card.appendChild(el("span", { class: "t-step-label" }, st.label));
+          card.appendChild(el("span", { class: "t-step-date" }, formatShortTR(st.date)));
+          if (st.note) card.appendChild(el("span", { class: "t-step-note" }, st.note));
+          stepsWrap.appendChild(card);
+        });
+      }
+
+      /* ---------------- RFC 5545 .ICS EXPORT ---------------- */
+      function icsEscape(str) {
+        return String(str || "")
+          .replace(/\\/g, "\\\\")
+          .replace(/\r\n|\r|\n/g, "\\n")
+          .replace(/;/g, "\\;")
+          .replace(/,/g, "\\,");
+      }
+
+      function icsFormatDate(dt) {
+        return dt.getFullYear() + pad2(dt.getMonth() + 1) + pad2(dt.getDate());
+      }
+
+      function icsFormatTimestampUTC() {
+        var now = new Date();
+        return now.getUTCFullYear() +
+          pad2(now.getUTCMonth() + 1) +
+          pad2(now.getUTCDate()) + "T" +
+          pad2(now.getUTCHours()) +
+          pad2(now.getUTCMinutes()) +
+          pad2(now.getUTCSeconds()) + "Z";
+      }
+
+      function foldIcsLine(line) {
+        // RFC 5545 section 3.1: fold lines longer than 75 octets using CRLF + single space
+        if (!window.TextEncoder) return line;
+        var enc = new TextEncoder();
+        if (enc.encode(line).length <= 75) return line;
+        var chunks = [];
+        var current = "";
+        var currentBytes = 0;
+        var limit = 75;
+        for (var i = 0; i < line.length; i++) {
+          var ch = line[i];
+          var cp = line.codePointAt(i);
+          if (cp > 0xFFFF) {
+            ch += line[++i];
+          }
+          var chBytes = enc.encode(ch).length;
+          if (currentBytes + chBytes > limit && current.length > 0) {
+            chunks.push(current);
+            current = " " + ch;
+            currentBytes = 1 + chBytes;
+          } else {
+            current += ch;
+            currentBytes += chBytes;
+          }
+        }
+        if (current.length > 0) chunks.push(current);
+        return chunks.join("\r\n");
+      }
+
+      function buildICS(res) {
+        var dtstamp = icsFormatTimestampUTC();
+        var lines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//akademik-ayna//Sure ve Zamanasimi Hesaplayici v4.0//TR",
+          "CALSCALE:GREGORIAN",
+          "METHOD:PUBLISH"
+        ];
+
+        res.events.forEach(function (ev, idx) {
+          var startStr = icsFormatDate(ev.date);
+          var endStr = icsFormatDate(addDays(ev.date, 1));
+          var uid = "akademik-ayna-" + res.pathId + "-" + startStr + "-" + (idx + 1) + "@local";
+          var desc = ev.description + " | Uyarı: Genel bilgilendirme amaçlıdır; güncel mevzuat.gov.tr ve avukat ile teyit ediniz.";
+
+          lines.push("BEGIN:VEVENT");
+          lines.push("UID:" + uid);
+          lines.push("DTSTAMP:" + dtstamp);
+          lines.push("DTSTART;VALUE=DATE:" + startStr);
+          lines.push("DTEND;VALUE=DATE:" + endStr);
+          lines.push("TRANSP:TRANSPARENT");
+          lines.push("SUMMARY:" + icsEscape(ev.title));
+          lines.push("DESCRIPTION:" + icsEscape(desc));
+          lines.push("BEGIN:VALARM");
+          lines.push("ACTION:DISPLAY");
+          lines.push("DESCRIPTION:" + icsEscape("7 gün kaldı: " + ev.title));
+          lines.push("TRIGGER:-P7D");
+          lines.push("END:VALARM");
+          lines.push("BEGIN:VALARM");
+          lines.push("ACTION:DISPLAY");
+          lines.push("DESCRIPTION:" + icsEscape("2 gün kaldı: " + ev.title));
+          lines.push("TRIGGER:-P2D");
+          lines.push("END:VALARM");
+          lines.push("END:VEVENT");
+        });
+
+        lines.push("END:VCALENDAR");
+        return lines.map(foldIcsLine).join("\r\n") + "\r\n";
+      }
+
+      /* ---------------- MARKDOWN EXPORT ---------------- */
+      function buildMarkdown(res) {
+        var out = [];
+        out.push("# " + res.pathTitle + " — Takvim Özeti");
+        out.push("");
+        out.push("> **Hukuki Uyarı:** Genel bilgilendirme ve takvim planlama amaçlıdır; resmî tatiller, özel kanun süreleri ve bireysel statü mutlaka güncel `mevzuat.gov.tr` metinleri ve bir avukat ile teyit edilmelidir.");
+        out.push("");
+        out.push("- **Dayanak Mevzuat:** " + res.lawBadge);
+        out.push("- **Hesaplama Tarihi:** " + formatTR(res.calculatedAt));
+        res.inputSummary.forEach(function (s) {
+          out.push("- " + s);
+        });
+        out.push("");
+        out.push("## Zaman Çizelgesi");
+        out.push("");
+        out.push("| Aşama | Tarih | Not |");
+        out.push("| :--- | :--- | :--- |");
+        res.steps.forEach(function (st) {
+          out.push("| " + st.label + " | " + formatTR(st.date) + " | " + (st.note || "—") + " |");
+        });
+        out.push("");
+        out.push("## Önemli Uyarılar ve Usul Notları");
+        out.push("");
+        res.notes.forEach(function (n) {
+          out.push("- " + n.text);
+        });
+        if (res.grounds && res.grounds.length) {
+          out.push("");
+          out.push("## 6701 s. K. Kapsamındaki 15 Ayrımcılık Temeli");
+          out.push("");
+          out.push(res.grounds.join(", "));
+        }
+        out.push("");
+        out.push("---");
+        out.push("*Üreten araç: akademik-ayna Süre ve Zamanaşımı Hesaplayıcı (%100 çevrimdışı, veriler sunucuya gönderilmez).*");
+        return out.join("\n") + "\n";
+      }
+
+      function triggerDownload(content, filename, mimeType) {
+        var blob = new Blob([content], { type: mimeType });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      /* ---------------- INIT ---------------- */
+      initThemeToggle();
+      renderPathList();
+      selectPath(PATHS[0].id);
+
+      document.getElementById("calc-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        runCalculation(true);
+      });
+
+      document.getElementById("btn-today").addEventListener("click", function () {
+        var val = toInputValue(todayLocal());
+        var p = document.getElementById("date-primary");
+        var l = document.getElementById("date-learned");
+        if (p) p.value = val;
+        else if (l) l.value = val;
+        runCalculation(true);
+      });
+
+      document.getElementById("btn-reset").addEventListener("click", function () {
+        var form = document.getElementById("calc-form");
+        var dates = form.querySelectorAll('input[type="date"]');
+        for (var i = 0; i < dates.length; i++) dates[i].value = "";
+        lastResult = null;
+        var empty = document.getElementById("empty-state");
+        empty.textContent = "Tarih seçtiğinizde kalan gün göstergesi, görsel yatay zaman çizelgesi, adli tatil/hafta sonu uyarıları ve .ics / .md indirme seçenekleri burada görünür.";
+        clearResults();
+      });
+
+      document.getElementById("btn-ics").addEventListener("click", function () {
+        if (!lastResult || !lastResult.events.length) return;
+        var fname = "akademik-ayna-" + lastResult.pathId + ".ics";
+        triggerDownload(buildICS(lastResult), fname, "text/calendar;charset=utf-8");
+        document.getElementById("action-feedback").textContent = fname + " indirildi (RFC 5545, CRLF, 7 gün & 2 gün VALARM).";
+      });
+
+      document.getElementById("btn-md").addEventListener("click", function () {
+        if (!lastResult) return;
+        var fname = "akademik-ayna-" + lastResult.pathId + "-ozet.md";
+        triggerDownload(buildMarkdown(lastResult), fname, "text/markdown;charset=utf-8");
+        document.getElementById("action-feedback").textContent = fname + " indirildi.";
+      });
+
+      document.getElementById("btn-print").addEventListener("click", function () {
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>

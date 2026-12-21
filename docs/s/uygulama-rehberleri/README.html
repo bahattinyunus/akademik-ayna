@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Bu dizin, akademik-ayna kapsamındaki analizleri, çözüm tasarımlarını ve hukuki/ölçüm araçlarını kampüste doğrudan uygulanabilir adım adım kılavuzlara dönüştürür. Belgeler; üniversite üst…">
+  <meta name="color-scheme" content="light dark">
   <title>akademik-ayna Kurumsal ve Akademik Uygulama Rehberleri — akademik-ayna</title>
+  <script>(function(){try{var s=localStorage.getItem("akademik-ayna-theme");var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=(s==="dark"||s==="light")?s:(d?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(_e){}})();</script>
   <style>
 :root {
   --navy: #0F172A;
@@ -35,8 +37,28 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
+[data-theme="dark"] {
+  --ivory: #0B1220;
+  --surface: #111A2E;
+  --surface-alt: #182338;
+  --border: #2C3B57;
+  --border-soft: #22304A;
+  --teal-soft: #134E4A;
+  --teal-tint: #0E2F31;
+  --teal-dark: #2DD4BF;
+  --amber-soft: #452907;
+  --amber-tint: #291B07;
+  --text: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --code-bg: #070C17;
+  --code-fg: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ivory: #0B1220;
     --surface: #111A2E;
     --surface-alt: #182338;
@@ -884,8 +906,25 @@ a:hover {
   }
 }
 
+.theme-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
 @media print {
-  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer, .theme-btn {
     display: none !important;
   }
   body {
@@ -917,7 +956,7 @@ a:hover {
 </head>
 <body>
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
-  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../dilekce-araci.html">Dilekçe Stüdyosu</a><a href="../../iklim-analiz.html">İklim Lab</a><a href="../../sure-hesaplayici.html">Süre Hesaplayıcı</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Koyu temaya geç">☾ Koyu</button></nav></div></header>
   <div class="page-shell">
     <nav class="breadcrumb" aria-label="Sayfa konumu">
       <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Uygulama Rehberleri</span><span aria-hidden="true">/</span><span>akademik-ayna Kurumsal ve Akademik Uygulama Rehberleri</span>
@@ -930,7 +969,7 @@ a:hover {
             <span class="source-pill">uygulama-rehberleri/README.md</span>
           </div>
           <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
-<li class="toc-h2"><a href="#1-uygulama-rehberleri-indeksi">1. Uygulama Rehberleri İndeksi</a></li>
+<li class="toc-h2"><a href="#1-uygulama-rehberleri-indeksi-5-uygulama-kiti">1. Uygulama Rehberleri İndeksi (5 Uygulama Kiti)</a></li>
 <li class="toc-h2"><a href="#2-aktör-bazlı-nereden-başlamalı-haritası">2. Aktör Bazlı &quot;Nereden Başlamalı?&quot; Haritası</a></li>
 <li class="toc-h2"><a href="#3-uygulama-ilkeleri-ve-çapraz-standartlar">3. Uygulama İlkeleri ve Çapraz Standartlar</a></li>
 </ul></details>
@@ -946,15 +985,16 @@ a:hover {
 
 <hr>
 
-<h2 id="1-uygulama-rehberleri-indeksi">1. Uygulama Rehberleri İndeksi <a class="heading-anchor" href="#1-uygulama-rehberleri-indeksi" aria-label="Bu başlığa bağlantı">#</a></h2>
+<h2 id="1-uygulama-rehberleri-indeksi-5-uygulama-kiti">1. Uygulama Rehberleri İndeksi (5 Uygulama Kiti) <a class="heading-anchor" href="#1-uygulama-rehberleri-indeksi-5-uygulama-kiti" aria-label="Bu başlığa bağlantı">#</a></h2>
 
 <div class="table-wrap"><table>
-<thead><tr><th style="text-align:left">Rehber</th><th style="text-align:left">Odak ve Kapsam</th><th style="text-align:left">Başlıca Hedef Kitle</th><th style="text-align:left">Doğrudan İlgili Temel Modeller</th></tr></thead>
+<thead><tr><th style="text-align:center">#</th><th style="text-align:left">Rehber</th><th style="text-align:left">Odak ve Kapsam</th><th style="text-align:left">Başlıca Hedef Kitle</th><th style="text-align:left">Doğrudan İlgili Temel Modeller</th></tr></thead>
 <tbody>
-<tr><td style="text-align:left"><a href="senato-sunum-ve-ikna-paketi.html">Senato Sunum ve İkna Paketi</a></td><td style="text-align:left">Üniversite Senatosu / Mütevelli Heyeti için 12 slaytlık karar sunumu iskeleti, 5 temel yönetici itirazına kanıta dayalı yanıtlar ve TL tutarı uydurmadan kurgulanan düşük/sıfır maliyetli 1 dönemlik pilot kaynak modeli</td><td style="text-align:left">Rektörlük, Senato, Mütevelli Heyeti, Genel Sekreterlik</td><td style="text-align:left"><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlik-modeli.md</a>, <a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html">ornek-universite-yonergesi.md</a>, <a href="../saha-istihbarati/resmi-sikayet-istatistikleri.html">resmi-sikayet-istatistikleri.md</a></td></tr>
-<tr><td style="text-align:left"><a href="bolum-ve-enstitu-pilot-uygulama-kilavuzu.html">Bölüm ve Enstitü Pilot Uygulama Kılavuzu</a></td><td style="text-align:left">Bir bölüm veya enstitüde 1 akademik dönemlik (14 hafta) uçtan uca pilot takvimi: Hafta 0 hazırlık, rubrik ilanı, danışman–öğrenci mutabakatı, açık arşiv, dönem ortası nabız, <code>k &gt;= 10</code> iklim ölçümü (<code>iklim_analiz.py</code>), KPI ve risk azaltma tablosu</td><td style="text-align:left">Bölüm Başkanları, Enstitü Müdürleri, Anabilim Dalı Kurulları, Fakülte Kalite Komisyonları</td><td style="text-align:left"><a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">seffaf-degerlendirme-rubrigi.md</a>, <a href="../araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.html">danisman-ogrenci-mutabakat-metni.md</a>, <a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">acik-kaynak-arsiv-protokolu.md</a>, <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">kampus-iklim-anketi.md</a></td></tr>
-<tr><td style="text-align:left"><a href="ogrenci-kulubu-kurulum-kiti.html">Öğrenci Kulübü Kurulum Kiti</a></td><td style="text-align:left">Akran dayanışması, eşit erişimli açık arşiv, kapsayıcı davranış kuralları ve güvenli devir-teslim odaklı öğrenci topluluğu/kulübü kurulum ve işletim rehberi</td><td style="text-align:left">Öğrenci Kulüpleri, Proje Takımları, Bölüm Temsilcileri</td><td style="text-align:left"><a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">acik-kaynak-arsiv-protokolu.md</a>, <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">kampus-iklim-anketi.md</a></td></tr>
-<tr><td style="text-align:left"><a href="kriz-ve-basvuru-akisi-protokolu.html">Kriz ve Başvuru Akışı Protokolü</a></td><td style="text-align:left">İlk temastan resmî yönlendirme, geçici koruma tedbirleri ve 60./180. gün misilleme kontrol takibine kadar kriz yönetimi ve başvuru yönlendirme akışı</td><td style="text-align:left">Ombudsmanlık/Destek Birimleri, İlk Temas Noktaları, Rehberlik ve Hukuk Ekipleri</td><td style="text-align:left"><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlik-modeli.md</a>, <a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html">ornek-universite-yonergesi.md</a></td></tr>
+<tr><td style="text-align:center">1</td><td style="text-align:left"><a href="senato-sunum-ve-ikna-paketi.html">Senato Sunum ve İkna Paketi</a></td><td style="text-align:left">Üniversite Senatosu / Mütevelli Heyeti için 12 slaytlık karar sunumu iskeleti, 5 temel yönetici itirazına kanıta dayalı yanıtlar ve TL tutarı uydurmadan kurgulanan düşük/sıfır maliyetli 1 dönemlik pilot kaynak modeli</td><td style="text-align:left">Rektörlük, Senato, Mütevelli Heyeti, Genel Sekreterlik</td><td style="text-align:left"><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlik-modeli.md</a>, <a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html">ornek-universite-yonergesi.md</a>, <a href="../saha-istihbarati/resmi-sikayet-istatistikleri.html">resmi-sikayet-istatistikleri.md</a></td></tr>
+<tr><td style="text-align:center">2</td><td style="text-align:left"><a href="bolum-ve-enstitu-pilot-uygulama-kilavuzu.html">Bölüm ve Enstitü Pilot Uygulama Kılavuzu</a></td><td style="text-align:left">Bir bölüm veya enstitüde 1 akademik dönemlik (14 hafta) uçtan uca pilot takvimi: Hafta 0 hazırlık, rubrik ilanı, danışman–öğrenci mutabakatı, açık arşiv, dönem ortası nabız, <code>k &gt;= 10</code> iklim ölçümü (<code>iklim_analiz.py</code>), KPI ve risk azaltma tablosu</td><td style="text-align:left">Bölüm Başkanları, Enstitü Müdürleri, Anabilim Dalı Kurulları, Fakülte Kalite Komisyonları</td><td style="text-align:left"><a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">seffaf-degerlendirme-rubrigi.md</a>, <a href="../araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.html">danisman-ogrenci-mutabakat-metni.md</a>, <a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">acik-kaynak-arsiv-protokolu.md</a>, <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">kampus-iklim-anketi.md</a></td></tr>
+<tr><td style="text-align:center">3</td><td style="text-align:left"><a href="ogrenci-kulubu-kurulum-kiti.html">Öğrenci Kulübü Kurulum Kiti</a></td><td style="text-align:left">Akran dayanışması, eşit erişimli açık arşiv, kapsayıcı davranış kuralları ve güvenli devir-teslim odaklı öğrenci topluluğu/kulübü kurulum ve işletim rehberi</td><td style="text-align:left">Öğrenci Kulüpleri, Proje Takımları, Bölüm Temsilcileri</td><td style="text-align:left"><a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">acik-kaynak-arsiv-protokolu.md</a>, <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">kampus-iklim-anketi.md</a></td></tr>
+<tr><td style="text-align:center">4</td><td style="text-align:left"><a href="kriz-ve-basvuru-akisi-protokolu.html">Kriz ve Başvuru Akışı Protokolü</a></td><td style="text-align:left">İlk temastan resmî yönlendirme, geçici koruma tedbirleri ve 60./180. gün misilleme kontrol takibine kadar kriz yönetimi ve başvuru yönlendirme akışı</td><td style="text-align:left">Ombudsmanlık/Destek Birimleri, İlk Temas Noktaları, Rehberlik ve Hukuk Ekipleri</td><td style="text-align:left"><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlik-modeli.md</a>, <a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html">ornek-universite-yonergesi.md</a></td></tr>
+<tr><td style="text-align:center">5</td><td style="text-align:left"><a href="yillik-seffaflik-raporu-hazirlama-kilavuzu.html">Yıllık Şeffaflık Raporu Hazırlama Kılavuzu</a></td><td style="text-align:left">PII arındırma, <code>k &gt;= 10</code> ve ikincil bastırma (<code>SUPPRESSED_K10</code> / <code>SUPPRESSED_SECONDARY</code>), <code>seffaflik_raporu_sema.json</code> üretimi, otomatik doğrulama (<code>exit code = 0</code>), Senato onay rubriği/RACI ve kamuoyu duyuru şablonunu içeren 6 aşamalı SOP</td><td style="text-align:left">Ombudsmanlık Ofisleri, Eşitlik Birimleri, Kurumsal Kalite Komisyonları</td><td style="text-align:left"><a href="../araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html">acik-veri-ve-hesaplayicilar/README.md</a>, <a href="../arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.html">olcum-metodolojisi-ve-acik-veri-standardi.md</a>, <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlik-modeli.md</a></td></tr>
 </tbody>
 </table></div>
 
@@ -968,7 +1008,7 @@ a:hover {
 <tr><td style="text-align:left"><strong>Öğrenci Kulübü</strong></td><td style="text-align:left"><a href="ogrenci-kulubu-kurulum-kiti.html">ogrenci-kulubu-kurulum-kiti.md</a></td><td style="text-align:left">Telif ve PII içermeyen dönemlik ders/oryantasyon açık arşivini başlatın; görev dağılımı ve kapalı grup dışı duyuru kuralını yazılılaştırın.</td><td style="text-align:left"><a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">acik-kaynak-arsiv-protokolu.md</a>, <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">kampus-iklim-anketi.md</a></td></tr>
 <tr><td style="text-align:left"><strong>Bölüm Başkanı / Enstitü Müdürü</strong></td><td style="text-align:left"><a href="bolum-ve-enstitu-pilot-uygulama-kilavuzu.html">bolum-ve-enstitu-pilot-uygulama-kilavuzu.md</a></td><td style="text-align:left">14 haftalık pilot kapsamına 3–5 ders (rubrik ilanı) ve gönüllü lisansüstü gruplarını (mutabakat metni) dâhil edin; dönem sonu <code>k &gt;= 10</code> iklim ölçüm takvimini sabitleyin.</td><td style="text-align:left"><a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">seffaf-degerlendirme-rubrigi.md</a>, <a href="../araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.html">danisman-ogrenci-mutabakat-metni.md</a>, <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">es-danismanlik-ve-degisiklik-protokolu.md</a></td></tr>
 <tr><td style="text-align:left"><strong>Rektörlük / Senato / Mütevelli Heyeti</strong></td><td style="text-align:left"><a href="senato-sunum-ve-ikna-paketi.html">senato-sunum-ve-ikna-paketi.md</a></td><td style="text-align:left">12 slaytlık karar sunumuyla <strong>1 dönemlik düşük/sıfır maliyetli pilot</strong> onayını alın; yönerge taslağını Hukuk Müşavirliği incelemesine ve 2025/3 uyum kontrolüne sevk edin.</td><td style="text-align:left"><a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html">ornek-universite-yonergesi.md</a>, <a href="../arastirmalar/turkiye-universite-politika-ve-birimleri.html">turkiye-universite-politika-ve-birimleri.md</a>, <a href="../saha-istihbarati/resmi-sikayet-istatistikleri.html">resmi-sikayet-istatistikleri.md</a></td></tr>
-<tr><td style="text-align:left"><strong>Ombudsman / Destek Birimi</strong></td><td style="text-align:left"><a href="kriz-ve-basvuru-akisi-protokolu.html">kriz-ve-basvuru-akisi-protokolu.md</a></td><td style="text-align:left">Önleyici (gayriresmî) kanal ile resmî yönlendirme kanalını birbirinden ayırın; SLA sürelerini, <code>k &gt;= 10</code> anonim raporlama şemasını ve 60./180. gün takip düzenini devreye alın.</td><td style="text-align:left"><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlik-modeli.md</a>, <a href="../araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html">acik-veri-ve-hesaplayicilar/README.md</a></td></tr>
+<tr><td style="text-align:left"><strong>Ombudsman / Destek Birimi</strong></td><td style="text-align:left"><a href="kriz-ve-basvuru-akisi-protokolu.html">kriz-ve-basvuru-akisi-protokolu.md</a></td><td style="text-align:left">Önleyici (gayriresmî) kanal ile resmî yönlendirme kanalını birbirinden ayırın; SLA sürelerini, <code>k &gt;= 10</code> anonim raporlama şemasını ve 60./180. gün takip düzenini devreye alın; yıl sonunda <a href="yillik-seffaflik-raporu-hazirlama-kilavuzu.html">yillik-seffaflik-raporu-hazirlama-kilavuzu.md</a> SOP'unu işletin.</td><td style="text-align:left"><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlik-modeli.md</a>, <a href="../araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html">acik-veri-ve-hesaplayicilar/README.md</a></td></tr>
 </tbody>
 </table></div>
 
@@ -990,12 +1030,13 @@ a:hover {
         </nav>
       </main>
       <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
-<li class="toc-h2"><a href="#1-uygulama-rehberleri-indeksi">1. Uygulama Rehberleri İndeksi</a></li>
+<li class="toc-h2"><a href="#1-uygulama-rehberleri-indeksi-5-uygulama-kiti">1. Uygulama Rehberleri İndeksi (5 Uygulama Kiti)</a></li>
 <li class="toc-h2"><a href="#2-aktör-bazlı-nereden-başlamalı-haritası">2. Aktör Bazlı &quot;Nereden Başlamalı?&quot; Haritası</a></li>
 <li class="toc-h2"><a href="#3-uygulama-ilkeleri-ve-çapraz-standartlar">3. Uygulama İlkeleri ve Çapraz Standartlar</a></li>
 </ul></aside>
     </div>
   </div>
   <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+  <script>(function(){var b=document.getElementById("theme-toggle");if(!b)return;function sync(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";b.setAttribute("aria-pressed",t==="dark"?"true":"false");b.setAttribute("aria-label",t==="dark"?"Açık temaya geç":"Koyu temaya geç");b.textContent=t==="dark"?"☀ Açık":"☾ Koyu";}sync();b.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";var next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("akademik-ayna-theme",next);}catch(_e){}sync();});})();</script>
 </body>
 </html>

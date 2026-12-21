@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import importlib.util
 import json
 import re
 import shutil
@@ -41,6 +42,29 @@ TOOL_SRC = (
 )
 TOOL_DST = DOCS_DIR / "arac.html"
 DATA_JS = DOCS_DIR / "data.js"
+SABLON_JS = DOCS_DIR / "sablon-verisi.js"
+
+DILEKCE_PY = (
+    ROOT
+    / "araclar-ve-sablonlar"
+    / "acik-veri-ve-hesaplayicilar"
+    / "dilekce_uretici.py"
+)
+ILETISIM_MD = ROOT / "araclar-ve-sablonlar" / "iletisim-ve-sinir-koyma-sablonlari.md"
+ORNEK_IKLIM_CSV = (
+    ROOT
+    / "araclar-ve-sablonlar"
+    / "acik-veri-ve-hesaplayicilar"
+    / "ornek_iklim_anketi_ozet.csv"
+)
+ORNEK_SEFFAFLIK_JSON = (
+    ROOT
+    / "araclar-ve-sablonlar"
+    / "acik-veri-ve-hesaplayicilar"
+    / "ornek_seffaflik_raporu.json"
+)
+
+TEXT_CHECK_EXTS = {".html", ".js", ".json", ".csv"}
 
 ASSET_FILES = (
     "hero-akademik-ayna.jpg",
@@ -318,7 +342,7 @@ def build_payload() -> dict[str, Any]:
             ],
             "lisans_icerik": "CC BY-SA 4.0",
             "lisans_kod": "MIT",
-            "surum": "v1.1",
+            "surum": "v4.0",
         },
         "oruntuler": oruntuler,
         "ozet_kpi": {
@@ -337,6 +361,148 @@ def build_payload() -> dict[str, Any]:
     }
 
 
+def _load_dilekce_module() -> Any:
+    module_name = "_akademik_ayna_dilekce_uretici"
+    spec = importlib.util.spec_from_file_location(module_name, DILEKCE_PY)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Modul yuklenemedi: {DILEKCE_PY}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = module
+    try:
+        spec.loader.exec_module(module)
+    finally:
+        sys.modules.pop(module_name, None)
+    return module
+
+
+def _parse_iletisim_templates(md_path: Path) -> list[dict[str, Any]]:
+    text = md_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    section_re = re.compile(
+        r"(?ms)^##\s+(\d+)\.\s+(.+?)\n(.*?)(?=^##\s+|\Z)"
+    )
+    fence_re = re.compile(r"```text\n(.*?)\n```", re.DOTALL)
+    purpose_re = re.compile(r"(?m)^\*Kullanım amacı:\*\s*(.+?)\s*$")
+    subhead_re = re.compile(r"(?m)^###\s+(.+?)\s*$")
+
+    items: list[dict[str, Any]] = []
+    for match in section_re.finditer(text):
+        tpl_id = int(match.group(1))
+        title = match.group(2).strip()
+        chunk = match.group(3)
+
+        purpose_match = purpose_re.search(chunk)
+        purpose = purpose_match.group(1).strip() if purpose_match else ""
+
+        variants: list[dict[str, str]] = []
+        fence_matches = list(fence_re.finditer(chunk))
+        subhead_matches = list(subhead_re.finditer(chunk))
+
+        if len(fence_matches) > 1 and len(subhead_matches) == len(fence_matches):
+            for sh, fm in zip(subhead_matches, fence_matches):
+                variants.append(
+                    {
+                        "label": sh.group(1).strip(),
+                        "body": fm.group(1).strip("\n"),
+                    }
+                )
+            body = "\n\n---\n\n".join(
+                f"### {v['label']}\n\n{v['body']}" for v in variants
+            )
+        elif fence_matches:
+            for idx, fm in enumerate(fence_matches, start=1):
+                variants.append(
+                    {
+                        "label": f"Varyant #{idx}" if len(fence_matches) > 1 else "Varsayılan",
+                        "body": fm.group(1).strip("\n"),
+                    }
+                )
+            body = (
+                variants[0]["body"]
+                if len(variants) == 1
+                else "\n\n---\n\n".join(v["body"] for v in variants)
+            )
+        else:
+            body = ""
+
+        items.append(
+            {
+                "body": body,
+                "id": tpl_id,
+                "purpose": purpose,
+                "title": title,
+                "variants": variants,
+            }
+        )
+
+    return items
+
+
+def build_templates_payload() -> dict[str, Any]:
+    dilekce_mod = _load_dilekce_module()
+    dilekceler: list[dict[str, Any]] = []
+    for tpl in dilekce_mod.TEMPLATES:
+        dilekceler.append(
+            {
+                "body": tpl.body,
+                "deadline_note": tpl.deadline_note,
+                "fields": [
+                    {
+                        "hint": f.hint,
+                        "key": f.key,
+                        "label": f.label,
+                        "sample": f.sample,
+                    }
+                    for f in tpl.fields
+                ],
+                "id": tpl.id,
+                "legislation": tpl.legislation,
+                "specific_note": tpl.specific_note,
+                "title": tpl.title,
+            }
+        )
+
+    iletisim = _parse_iletisim_templates(ILETISIM_MD)
+
+    if len(dilekceler) != 11:
+        raise ValueError(f"Beklenen 11 dilekce sablonu, bulunan: {len(dilekceler)}")
+    if len(iletisim) != 12:
+        raise ValueError(f"Beklenen 12 iletisim sablonu, bulunan: {len(iletisim)}")
+
+    ornek_iklim_csv = ORNEK_IKLIM_CSV.read_text(encoding="utf-8").replace("\r\n", "\n")
+    ornek_seffaflik_json = json.loads(
+        ORNEK_SEFFAFLIK_JSON.read_text(encoding="utf-8")
+    )
+
+    return {
+        "dilekceler": dilekceler,
+        "disclaimer_header": dilekce_mod.DISCLAIMER_HEADER,
+        "iletisim": iletisim,
+        "meta": {
+            "dilekce_sayisi": len(dilekceler),
+            "iletisim_sayisi": len(iletisim),
+            "kaynaklar": [
+                DILEKCE_PY.relative_to(ROOT).as_posix(),
+                ILETISIM_MD.relative_to(ROOT).as_posix(),
+                ORNEK_IKLIM_CSV.relative_to(ROOT).as_posix(),
+                ORNEK_SEFFAFLIK_JSON.relative_to(ROOT).as_posix(),
+            ],
+            "surum": "v4.0",
+        },
+        "ornek_iklim_csv": ornek_iklim_csv,
+        "ornek_seffaflik_json": ornek_seffaflik_json,
+    }
+
+
+def _normalize_lf_bytes(data: bytes) -> bytes:
+    return data.replace(b"\r\n", b"\n")
+
+
+def _bytes_equal(path: Path, actual: bytes, expected: bytes) -> bool:
+    if path.suffix.lower() in TEXT_CHECK_EXTS:
+        return _normalize_lf_bytes(actual) == _normalize_lf_bytes(expected)
+    return actual == expected
+
+
 def render_data_js(payload: dict[str, Any]) -> bytes:
     json_str = json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True)
     content = (
@@ -345,7 +511,18 @@ def render_data_js(payload: dict[str, Any]) -> bytes:
         " */\n"
         f"window.AKADEMIK_AYNA_DATA = {json_str};\n"
     )
-    return content.encode("utf-8")
+    return content.replace("\r\n", "\n").encode("utf-8")
+
+
+def render_sablon_verisi_js(payload: dict[str, Any]) -> bytes:
+    json_str = json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True)
+    content = (
+        "/* Otomatik uretilmis dosya - elle duzenlemeyin.\n"
+        " * Kaynak: araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py\n"
+        " */\n"
+        f"window.AKADEMIK_AYNA_SABLONLAR = {json_str};\n"
+    )
+    return content.replace("\r\n", "\n").encode("utf-8")
 
 
 def main() -> int:
@@ -367,20 +544,27 @@ def main() -> int:
     payload = build_payload()
     expected_data_js = render_data_js(payload)
 
+    templates_payload = build_templates_payload()
+    expected_sablon_js = render_sablon_verisi_js(templates_payload)
+
     copy_pairs: list[tuple[Path, Path]] = [(TOOL_SRC, TOOL_DST)]
     for name in ASSET_FILES:
         copy_pairs.append((ROOT / "gorseller" / name, ASSETS_DIR / name))
 
     if args.check:
         errors: list[str] = []
-        if not DATA_JS.exists():
-            errors.append(f"[EKSIK] {DATA_JS.relative_to(ROOT).as_posix()}")
-        elif DATA_JS.read_bytes() != expected_data_js:
-            errors.append(
-                f"[GUNCEL-DEGIL] {DATA_JS.relative_to(ROOT).as_posix()} yeniden uretilmeli"
-            )
-        else:
-            print(f"[TAMAM] {DATA_JS.relative_to(ROOT).as_posix()}")
+        generated_checks = (
+            (DATA_JS, expected_data_js),
+            (SABLON_JS, expected_sablon_js),
+        )
+        for target_path, expected_bytes in generated_checks:
+            rel_target = target_path.relative_to(ROOT).as_posix()
+            if not target_path.exists():
+                errors.append(f"[EKSIK] {rel_target}")
+            elif not _bytes_equal(target_path, target_path.read_bytes(), expected_bytes):
+                errors.append(f"[GUNCEL-DEGIL] {rel_target} yeniden uretilmeli")
+            else:
+                print(f"[TAMAM] {rel_target}")
 
         for src, dst in copy_pairs:
             rel_dst = dst.relative_to(ROOT).as_posix()
@@ -388,7 +572,7 @@ def main() -> int:
                 errors.append(f"[KAYNAK-EKSIK] {src.relative_to(ROOT).as_posix()}")
             elif not dst.exists():
                 errors.append(f"[EKSIK] {rel_dst}")
-            elif dst.read_bytes() != src.read_bytes():
+            elif not _bytes_equal(dst, dst.read_bytes(), src.read_bytes()):
                 errors.append(f"[GUNCEL-DEGIL] {rel_dst} kaynakla uyusmuyor")
             else:
                 print(f"[TAMAM] {rel_dst}")
@@ -408,6 +592,9 @@ def main() -> int:
     DATA_JS.write_bytes(expected_data_js)
     print(f"[YAZILDI] {DATA_JS.relative_to(ROOT).as_posix()} ({len(expected_data_js)} bayt)")
 
+    SABLON_JS.write_bytes(expected_sablon_js)
+    print(f"[YAZILDI] {SABLON_JS.relative_to(ROOT).as_posix()} ({len(expected_sablon_js)} bayt)")
+
     for src, dst in copy_pairs:
         if not src.exists():
             print(f"[HATA] Kaynak bulunamadi: {src}", file=sys.stderr)
@@ -416,11 +603,13 @@ def main() -> int:
         print(f"[KOPYALANDI] {dst.relative_to(ROOT).as_posix()} ({dst.stat().st_size} bayt)")
 
     kpi = payload["ozet_kpi"]
+    tmeta = templates_payload["meta"]
     print("-" * 55)
     print(
         f"Senkronizasyon tamamlandi: {kpi['oruntu_sayisi']} oruntu, "
         f"{kpi['saha_kayit_sayisi']} saha kaydi, "
-        f"{kpi['arastirma_rapor_sayisi']} arastirma + {kpi['saha_rapor_sayisi']} istihbarat raporu."
+        f"{kpi['arastirma_rapor_sayisi']} arastirma + {kpi['saha_rapor_sayisi']} istihbarat raporu, "
+        f"{tmeta['dilekce_sayisi']} dilekce + {tmeta['iletisim_sayisi']} iletisim sablonu."
     )
     return 0
 

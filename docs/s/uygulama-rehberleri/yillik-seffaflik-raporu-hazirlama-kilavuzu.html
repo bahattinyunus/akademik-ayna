@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="İlgili teknik ve yönetişim kaynakları: Ölçüm Metodolojisi ve Açık Veri Standardı · Anonim Kampüs İklim Anketi · Ombudsmanlık Tasarım Modeli · Açık Veri Şemaları ve Hesaplayıcılar · Senato…">
+  <meta name="color-scheme" content="light dark">
+  <title>Yıllık Anonim Şeffaflık Raporu Hazırlama Kılavuzu (SOP) — akademik-ayna</title>
+  <script>(function(){try{var s=localStorage.getItem("akademik-ayna-theme");var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=(s==="dark"||s==="light")?s:(d?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(_e){}})();</script>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+[data-theme="dark"] {
+  --ivory: #0B1220;
+  --surface: #111A2E;
+  --surface-alt: #182338;
+  --border: #2C3B57;
+  --border-soft: #22304A;
+  --teal-soft: #134E4A;
+  --teal-tint: #0E2F31;
+  --teal-dark: #2DD4BF;
+  --amber-soft: #452907;
+  --amber-tint: #291B07;
+  --text: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --code-bg: #070C17;
+  --code-fg: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose details.md-details {
+  margin: 1.1em 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.prose details.md-details > summary {
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-alt);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prose details.md-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose details.md-details > summary::before {
+  content: "▸";
+  color: var(--teal-dark);
+  font-size: 0.9em;
+  transition: transform 0.15s ease;
+}
+
+.prose details.md-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.prose details.md-details[open] > summary {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose details.md-details > summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+
+.prose .md-details-body {
+  padding: 14px 16px;
+}
+
+.prose .md-details-body > :first-child { margin-top: 0; }
+.prose .md-details-body > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+.theme-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer, .theme-btn {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../dilekce-araci.html">Dilekçe Stüdyosu</a><a href="../../iklim-analiz.html">İklim Lab</a><a href="../../sure-hesaplayici.html">Süre Hesaplayıcı</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Koyu temaya geç">☾ Koyu</button></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Uygulama Rehberleri</span><span aria-hidden="true">/</span><span>Yıllık Anonim Şeffaflık Raporu Hazırlama Kılavuzu (SOP)</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Uygulama Rehberleri</span>
+            <span class="source-pill">uygulama-rehberleri/yillik-seffaflik-raporu-hazirlama-kilavuzu.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#yayın-süreci-özeti">Yayın Süreci Özeti</a></li>
+<li class="toc-h2"><a href="#aşama-1-veri-toplama-ve-birim-kodlama">Aşama 1: Veri Toplama ve Birim Kodlama</a></li>
+<li class="toc-h2"><a href="#aşama-2-iklim-anketi-analizi-ve-bastırma-k-10-ikincil-bastırma">Aşama 2: İklim Anketi Analizi ve Bastırma (k &gt;= 10 + İkincil Bastırma)</a></li>
+<li class="toc-h3"><a href="#bastırma-kuralları">Bastırma Kuralları</a></li>
+<li class="toc-h3"><a href="#22-çapraz-tablo-sızıntı-örneği">2×2 Çapraz Tablo Sızıntı Örneği</a></li>
+<li class="toc-h2"><a href="#aşama-3-makinece-okunabilir-json-üretimi-seffaflikraporusemajson">Aşama 3: Makinece Okunabilir JSON Üretimi (seffaflikraporusema.json)</a></li>
+<li class="toc-h3"><a href="#medyan-iqr-p90-tabanlı-sla-raporlaması">Medyan / IQR / P90 Tabanlı SLA Raporlaması</a></li>
+<li class="toc-h2"><a href="#aşama-4-otomatik-doğrulama-çıkış-kodu-0-şartı">Aşama 4: Otomatik Doğrulama (Çıkış Kodu 0 Şartı)</a></li>
+<li class="toc-h2"><a href="#aşama-5-senato-sunum-onay-rubriği-ve-raci-tablosu">Aşama 5: Senato Sunum, Onay Rubriği ve RACI Tablosu</a></li>
+<li class="toc-h3"><a href="#51-raci-sorumluluk-matrisi">5.1. RACI Sorumluluk Matrisi</a></li>
+<li class="toc-h3"><a href="#52-senato-onay-rubriği">5.2. Senato Onay Rubriği</a></li>
+<li class="toc-h2"><a href="#aşama-6-kamuoyu-şeffaflık-duyurusu-şablonu">Aşama 6: Kamuoyu Şeffaflık Duyurusu Şablonu</a></li>
+<li class="toc-h3"><a href="#arşivleme-ve-süreklilik-notu">Arşivleme ve Süreklilik Notu</a></li>
+</ul></details>
+          <h1 id="yıllık-anonim-şeffaflık-raporu-hazırlama-kılavuzu-sop">Yıllık Anonim Şeffaflık Raporu Hazırlama Kılavuzu (SOP) <a class="heading-anchor" href="#yıllık-anonim-şeffaflık-raporu-hazırlama-kılavuzu-sop" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p>[!NOTE] <strong>Kapsam ve Hedef Kitle:</strong> Bu uygulama kiti; <strong>üniversite ombudsmanlık ofisleri</strong>, <strong>eşitlik / psikolojik tacizle mücadele birimleri</strong> ve <strong>kurumsal kalite komisyonları</strong> için <strong>6 aşamalı, tekrarlanabilir ve PII'sız yıllık şeffaflık raporu hazırlama prosedürüdür (SOP)</strong>. Tüm sayısal ve kurumsal örnekler eğitim amaçlı kurgusal yer tutuculardır (<code>KURUM_ORNEK_01</code>, <code>ad.soyad@ornek.edu.tr</code>); gerçek kişisel veri (PII) içermez ve bağlayıcı hukuki mütalaa yerine geçmez.</p>
+</blockquote>
+
+<p>İlgili teknik ve yönetişim kaynakları: <a href="../arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.html">Ölçüm Metodolojisi ve Açık Veri Standardı</a> · <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">Anonim Kampüs İklim Anketi</a> · <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Tasarım Modeli</a> · <a href="../araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html">Açık Veri Şemaları ve Hesaplayıcılar</a> · <a href="senato-sunum-ve-ikna-paketi.html">Senato Sunum ve İkna Paketi</a></p>
+
+<hr>
+
+<h2 id="yayın-süreci-özeti">Yayın Süreci Özeti <a class="heading-anchor" href="#yayın-süreci-özeti" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart LR
+    A[&quot;1. Veri Toplama ve Birim Kodlama (PII Arındırma)&quot;] --&gt; B[&quot;2. İklim Analizi ve Bastırma (k &gt;= 10, ikincil)&quot;]
+    B --&gt; C[&quot;3. JSON Rapor Üretimi (seffaflik_raporu_sema.json)&quot;]
+    C --&gt; D[&quot;4. Otomatik Doğrulama (Çıkış Kodu = 0)&quot;]
+    D --&gt; E[&quot;5. Senato Sunumu, Onay Rubriği ve RACI&quot;]
+    E --&gt; F[&quot;6. Kamuoyu Şeffaflık Duyurusu ve Arşiv&quot;]</code></pre></figure>
+
+<hr>
+
+<h2 id="aşama-1-veri-toplama-ve-birim-kodlama">Aşama 1: Veri Toplama ve Birim Kodlama <a class="heading-anchor" href="#aşama-1-veri-toplama-ve-birim-kodlama" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Yıllık raporlamada en sık gizlilik hatası, analiz sırasında değil <strong>ham veri toplama aşamasında</strong> yapılır. Rapor dönemi kapanmadan önce aşağıdaki veri hijyeni kuralları uygulanır:</p>
+
+<ol>
+<li><strong>PII sıfır ilkesi:</strong> Ham başvuru ve anket tablolarında ad-soyad, öğrenci/sicil numarası, TCKN, telefon, e-posta, IP adresi, cihaz kimliği veya serbest metin içinde kişiyi işaret eden olay ayrıntıları tutulmaz.</li>
+<li><strong>Kapalı listeler ve anonim birim kodları:</strong> Bölüm, fakülte ve enstitü adları yerine sabit anonim kodlar (<code>BIRIM_A</code>, <code>BIRIM_B</code>, <code>BIRIM_GRUP_A</code> vb.) kullanılır; serbest metin sütunları yayımlanan açık JSON/CSV paketine aktarılmaz.</li>
+<li><strong><code>k &gt;= 10</code> asgari katılımcı planlaması:</strong> Küçük anabilim dalları veya az sayıda personel/öğrenci içeren alt birimler, tekil kişi eşleştirme riskini azaltmak üzere <strong>toplama aşamasında</strong> üst birim gruplarına (<code>BIRIM_GRUP_*</code>) bağlanır.</li>
+<li><strong>Kayıt şeması bütünlüğü:</strong> İklim anketi CSV çıktısında yalnızca kapalı uçlu 25 madde (<code>q01</code>–<code>q25</code>, 1–5 Likert tam sayı) ile <code>birim_kodu</code> tutulur (örnek yapı: <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv" target="_blank" rel="noopener noreferrer">ornek_iklim_anketi_ozet.csv</a>). Ombudsmanlık özeti ise <code>OA</code>, <code>AA</code>, <code>AD</code>, <code>ID</code> eksen kodlarıyla özetlenir (<a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_ombudsmanlik_ozet.csv" target="_blank" rel="noopener noreferrer">ornek_ombudsmanlik_ozet.csv</a>).</li>
+</ol>
+
+<p><strong>Aşama 1 çıkış kontrolü:</strong></p>
+
+<ul class="contains-task-list">
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Tüm tarihler ISO 8601 (<code>YYYY-AA-GG</code>) biçiminde ve rapor dönemiyle uyumlu mu?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Başvuru kapanış durumları kapalı kategoriye (<code>onleyici_kanal_cozulen</code>, <code>resmi_kurula_yonlendirilen</code>, <code>acik_dosya</code>, <code>kapsam_disi_kapanan</code>) ayrıldı mı?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Ham CSV içinde hiçbir serbest metin şikâyet özeti veya tanımlayıcı demografik kesişim kalmadı mı?</li>
+</ul>
+
+<hr>
+
+<h2 id="aşama-2-iklim-anketi-analizi-ve-bastırma-k-10-ikincil-bastırma">Aşama 2: İklim Anketi Analizi ve Bastırma (<code>k &gt;= 10</code> + İkincil Bastırma) <a class="heading-anchor" href="#aşama-2-iklim-anketi-analizi-ve-bastırma-k-10-ikincil-bastırma" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Anonimleştirilmiş CSV dosyası iki <strong>tamamen yerel / çevrimdışı</strong> araçtan biriyle işlenir:</p>
+
+<ul>
+<li><strong>CLI aracı:</strong> <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py" target="_blank" rel="noopener noreferrer">iklim_analiz.py</a> <em>(sıfır dış bağımlılık, Python 3.10+)</em></li>
+<li><strong>Tarayıcı (çevrimdışı) karşılığı:</strong> <code>docs/iklim-analiz.html</code> <em>(sunucuya veri göndermeden yerel CSV işleme arayüzü; yayımlanmadan önce ağ trafiği kapalı ortamda çalıştırılabilir)</em></li>
+</ul>
+
+<pre class="code-block" data-lang="powershell"><code class="language-powershell"># Markdown özet raporu (varsayılan min_k = 10)
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py `
+  araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv
+
+# Makinece okunabilir JSON çıktısı (Aşama 3 aktarımı için)
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py `
+  araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv `
+  --min-k 10 --format json</code></pre>
+
+<h3 id="bastırma-kuralları">Bastırma Kuralları <a class="heading-anchor" href="#bastırma-kuralları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Bastırma Kodu</th><th style="text-align:left">Tetiklenme Koşulu</th><th style="text-align:left">Amaç</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong><code>SUPPRESSED_K10</code></strong> <em>(Birincil)</em></td><td style="text-align:left">Bir birim veya çapraz hücrede gözlem/katılımcı sayısı <code>n &lt; 10</code> olduğunda</td><td style="text-align:left">Küçük grupta tekil katılımcının veya başvuranın tahmin edilmesini önlemek.</td></tr>
+<tr><td style="text-align:left"><strong><code>SUPPRESSED_SECONDARY</code></strong> <em>(İkincil / Tamamlayıcı)</em></td><td style="text-align:left">Satır, sütun veya <code>TUM_BIRIMLER</code> toplamı açıkken gizli bir hücre çıkarma işlemiyle geri hesaplanabildiğinde</td><td style="text-align:left">Matematiksel fark alma (<em>differencing</em>) yoluyla birincil bastırmanın aşılmasını engellemek.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="22-çapraz-tablo-sızıntı-örneği"><code>2×2</code> Çapraz Tablo Sızıntı Örneği <a class="heading-anchor" href="#22-çapraz-tablo-sızıntı-örneği" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json" target="_blank" rel="noopener noreferrer">ornek_seffaflik_raporu.json</a> dosyasındaki <code>birim_x_kanal_matrisi</code> bloğu, en sık yapılan ikincil sızıntıyı somut olarak gösterir:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Birim Grubu</th><th style="text-align:center">Önleyici Kanal</th><th style="text-align:center">Resmî Yönlendirme</th><th style="text-align:center">Satır Toplamı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><code>BIRIM_GRUP_A</code></td><td style="text-align:center"><code>SUPPRESSED_SECONDARY</code></td><td style="text-align:center"><code>SUPPRESSED_SECONDARY</code></td><td style="text-align:center"><code>38</code></td></tr>
+<tr><td style="text-align:left"><code>BIRIM_GRUP_B</code></td><td style="text-align:center"><code>SUPPRESSED_SECONDARY</code></td><td style="text-align:center"><strong><code>SUPPRESSED_K10</code></strong></td><td style="text-align:center"><code>22</code></td></tr>
+<tr><td style="text-align:left"><strong>Sütun Toplamı</strong></td><td style="text-align:center"><code>37</code></td><td style="text-align:center"><code>23</code></td><td style="text-align:center"><strong><code>60</code></strong></td></tr>
+</tbody>
+</table></div>
+
+<p><strong>Neden kalan üç iç hücre de gizlenir?</strong> Satır (<code>38</code>, <code>22</code>) ve sütun (<code>37</code>, <code>23</code>) toplamları açıkken herhangi <strong>tek bir iç hücrenin</strong> bile yayımlanması, kalan üç hücrenin — dolayısıyla <code>SUPPRESSED_K10</code> ile korunan <code>BIRIM_GRUP_B / resmi_yonlendirme</code> değerinin — kesin olarak hesaplanmasına yol açar. Aynı ilke <code>iklim_analiz.py</code> içinde de uygulanır: tam olarak <strong>1 birim</strong> birincil bastırıldığında, <code>TUM_BIRIMLER</code> toplamından geri hesaplamayı engellemek için en küçük ikinci birim otomatik olarak <code>SUPPRESSED_SECONDARY</code> ile maskelenir.</p>
+
+<hr>
+
+<h2 id="aşama-3-makinece-okunabilir-json-üretimi-seffaflikraporusemajson">Aşama 3: Makinece Okunabilir JSON Üretimi (<code>seffaflik_raporu_sema.json</code>) <a class="heading-anchor" href="#aşama-3-makinece-okunabilir-json-üretimi-seffaflikraporusemajson" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Kurumsal şeffaflık raporu yalnızca PDF duyuru olarak değil, denetlenebilir ve yıllar arası kıyaslanabilir JSON olarak da üretilir. Zorunlu <strong>14 kök alanın</strong> tamamı <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_sema.json" target="_blank" rel="noopener noreferrer">seffaflik_raporu_sema.json</a> (<code>Draft 2020-12</code>, sürüm <code>1.0.0</code>) şemasına uymalıdır:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kök Alan</th><th style="text-align:left">Tür / Kısıt</th><th style="text-align:left">Açıklama ve Örnek Kaynak</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><code>sema_surumu</code></td><td style="text-align:left">Sabit <code>&quot;1.0.0&quot;</code></td><td style="text-align:left">Şema anlamsal sürümü.</td></tr>
+<tr><td style="text-align:left"><code>rapor_id</code></td><td style="text-align:left">Desen <code>^[A-Z0-9_-]{4,64}$</code></td><td style="text-align:left">Boşluksuz anonim rapor kimliği (ör. <code>ORNEK_RAPOR_2025_2026</code>).</td></tr>
+<tr><td style="text-align:left"><code>veri_turu</code></td><td style="text-align:left">Enum</td><td style="text-align:left">Eğitim/test için <code>&quot;kurgusal-ornek&quot;</code>, gerçek kurum raporu için <code>&quot;anonimlestirilmis-kurumsal&quot;</code>.</td></tr>
+<tr><td style="text-align:left"><code>kurum_kodu</code></td><td style="text-align:left">Desen <code>^[A-Z0-9_-]{3,40}$</code></td><td style="text-align:left">Anonim kurum kodu (ör. <code>KURUM_ORNEK_01</code>).</td></tr>
+<tr><td style="text-align:left"><code>rapor_donemi</code></td><td style="text-align:left">Nesne</td><td style="text-align:left"><code>akademik_yil</code> (<code>YYYY-YYYY</code>), <code>baslangic_tarihi</code>, <code>bitis_tarihi</code>, <code>yayim_tarihi</code>.</td></tr>
+<tr><td style="text-align:left"><code>gizlilik_politikasi</code></td><td style="text-align:left">Nesne</td><td style="text-align:left"><code>asgari_esik_k</code> (<code>&gt;= 10</code>), <code>birincil_bastirma_kodu</code> (<code>SUPPRESSED_K10</code>), <code>ikincil_bastirma_kodu</code> (<code>SUPPRESSED_SECONDARY</code>), <code>ikincil_bastirma_uygulandi</code>, <code>aciklama</code>.</td></tr>
+<tr><td style="text-align:left"><code>basvuru_ozeti</code></td><td style="text-align:left">Nesne (bastırılabilir sayı)</td><td style="text-align:left"><code>toplam_basvuru</code>, <code>onleyici_kanal_cozulen</code>, <code>resmi_kurula_yonlendirilen</code>, <code>acik_dosya</code>, <code>kapsam_disi_kapanan</code>.</td></tr>
+<tr><td style="text-align:left"><code>eksen_dagilimi</code></td><td style="text-align:left">Dizi (tam 4 öğe)</td><td style="text-align:left"><code>OA</code>, <code>AA</code>, <code>AD</code>, <code>ID</code> eksenlerinin her biri için başvuru ve kapanış kırılımı.</td></tr>
+<tr><td style="text-align:left"><code>birim_x_kanal_matrisi</code></td><td style="text-align:left">Nesne</td><td style="text-align:left">Birim grubu × kanal çapraz tablosu (<code>sutun_toplamlari</code>, <code>genel_toplam</code>, <code>satirlar</code>); en az 2 satır.</td></tr>
+<tr><td style="text-align:left"><code>sla_metrikleri</code></td><td style="text-align:left">Nesne</td><td style="text-align:left">Çarpık dağılımları doğru yansıtan üç süreç süresi (<code>ilk_alindi_bildirimi_is_gunu</code>, <code>on_degerlendirme_is_gunu</code>, <code>arabuluculuk_kapanis_is_gunu</code>).</td></tr>
+<tr><td style="text-align:left"><code>misilleme_ve_guvenlik</code></td><td style="text-align:left">Nesne</td><td style="text-align:left"><code>izleme_60_gun_tamamlanan</code>, <code>izleme_180_gun_tamamlanan</code>, <code>misilleme_bildirimi_sayisi</code>, <code>gizlilik_ihlali_sayisi</code>.</td></tr>
+<tr><td style="text-align:left"><code>iklim_anketi_ozeti</code></td><td style="text-align:left">Nesne</td><td style="text-align:left"><code>anket_donemi</code>, <code>katilimci_sayisi</code>, bastırılan birim sayıları, <code>genel_indeks_ortalama</code>, <code>guven_maddesi_q17_ortalama</code> ve 5 boyut (<code>A</code>–<code>E</code>).</td></tr>
+<tr><td style="text-align:left"><code>yapisal_kok_nedenler</code></td><td style="text-align:left">Dizi (min 1)</td><td style="text-align:left"><code>kod</code> (<code>R1</code>, <code>R3</code> vb.), <code>iliskili_eksenler</code>, <code>baslik</code>, <code>gozlem_ozeti</code>.</td></tr>
+<tr><td style="text-align:left"><code>duzeltici_aksiyonlar</code></td><td style="text-align:left">Dizi (min 1)</td><td style="text-align:left"><code>aksiyon_kodu</code>, <code>sorumlu_rol</code>, <code>hedef_donem</code> (<code>YYYY-Q1..Q4</code>), <code>durum</code>, <code>ozet</code>.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="medyan-iqr-p90-tabanlı-sla-raporlaması">Medyan / IQR / P90 Tabanlı SLA Raporlaması <a class="heading-anchor" href="#medyan-iqr-p90-tabanlı-sla-raporlaması" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Başvuru çözüm süreleri çoğunlukla sağa çarpıktır (tek bir karmaşık dosya ortalamayı yukarı çekebilir). Bu nedenle <code>sla_metrikleri</code> altındaki her <code>sure_dagilimi</code> nesnesinde ortalama tek başına kullanılmaz; aşağıdakiler birlikte raporlanır:</p>
+
+<ul>
+<li><strong><code>hedef_is_gunu</code>:</strong> Kurumun önceden ilan ettiği SLA hedefi (bkz. <a href="kriz-ve-basvuru-akisi-protokolu.html">Kriz ve Başvuru Akışı Protokolü</a>).</li>
+<li><strong><code>orneklem_sayisi</code>:</strong> İlgili aşamayı tamamlayan dosya sayısı (<code>n &lt; 10</code> ise bastırılır).</li>
+<li><strong><code>medyan</code>:</strong> Dosyaların yarısının tamamlandığı tipik iş günü süresi.</li>
+<li><strong><code>iqr</code> (<code>Q3 - Q1</code>):</strong> Sürelerin ortadaki %50'lik yayılımı (istikrar göstergesi).</li>
+<li><strong><code>p90</code>:</strong> Dosyaların %90'ının tamamlandığı üst sınır süresi (tıkanma erken uyarı göstergesi).</li>
+<li><strong><code>ortalama</code>:</strong> Yalnızca tamamlayıcı/kıyaslama bilgisi olarak.</li>
+</ul>
+
+<p><em>(Referans dosya: <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json" target="_blank" rel="noopener noreferrer">ornek_seffaflik_raporu.json</a>.)</em></p>
+
+<hr>
+
+<h2 id="aşama-4-otomatik-doğrulama-çıkış-kodu-0-şartı">Aşama 4: Otomatik Doğrulama (Çıkış Kodu <code>0</code> Şartı) <a class="heading-anchor" href="#aşama-4-otomatik-doğrulama-çıkış-kodu-0-şartı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Yayımlama veya Senato gündemine alma öncesinde rapor JSON'u ve eşlik eden Markdown özetleri iki yerel doğrulayıcıdan geçirilir. Her iki komutun da <strong>sıfır hata (<code>exit code = 0</code>)</strong> vermesi zorunludur:</p>
+
+<ol>
+<li><strong>Şema, toplam tutarlılığı ve ikincil bastırma doğrulaması:</strong> <code>seffaflik_raporu_dogrulayici.py</code> CLI aracı.</li>
+<li><strong>PII, dosya adı, JSON sözdizimi ve bağlantı doğrulaması:</strong> <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/dogrulama-araclari/kontroller.py" target="_blank" rel="noopener noreferrer">kontroller.py</a>.</li>
+</ol>
+
+<pre class="code-block" data-lang="powershell"><code class="language-powershell"># 1. Şeffaflık raporu şema + k-anonimlik + bastırma doğrulaması
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_dogrulayici.py `
+  araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json
+$exit1 = $LASTEXITCODE
+
+# 2. Genel PII, JSON ve bağlantı doğrulaması
+python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py
+$exit2 = $LASTEXITCODE
+
+Write-Output &quot;seffaflik_raporu_dogrulayici exit=$exit1 | kontroller exit=$exit2&quot;</code></pre>
+
+<blockquote>
+<p>[!IMPORTANT] <strong>Yayın Kapısı (<em>Release Gate</em>):</strong> Yukarıdaki komutlardan herhangi biri <code>0</code> dışında bir çıkış kodu üretirse rapor <strong>yayımlanmaz</strong>. Hata çıktısındaki ilgili alan (<code>SUPPRESSED_SECONDARY</code> eksikliği, toplam uyuşmazlığı, şemada tanımsız alan veya olası PII eşleşmesi) kaynak veride düzeltildikten sonra doğrulama baştan çalıştırılır.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="aşama-5-senato-sunum-onay-rubriği-ve-raci-tablosu">Aşama 5: Senato Sunum, Onay Rubriği ve RACI Tablosu <a class="heading-anchor" href="#aşama-5-senato-sunum-onay-rubriği-ve-raci-tablosu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Doğrulanan anonim rapor, yönetici özeti ve düzeltici aksiyon tablosu ile birlikte Senato / Mütevelli Heyeti gündemine sunulur (sunum iskeleti için bkz. <a href="senato-sunum-ve-ikna-paketi.html">Senato Sunum ve İkna Paketi</a>).</p>
+
+<h3 id="51-raci-sorumluluk-matrisi">5.1. RACI Sorumluluk Matrisi <a class="heading-anchor" href="#51-raci-sorumluluk-matrisi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>*(Kodlar: <strong><code>R</code></strong> = Uygulayan / <em>Responsible</em>, <strong><code>A</code></strong> = Nihai Onaylayan / <em>Accountable</em>, <strong><code>C</code></strong> = Görüş Alınan / <em>Consulted</em>, <strong><code>I</code></strong> = Bilgilendirilen / <em>Informed</em>.)*</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Süreç Adımı</th><th style="text-align:center">Ombudsmanlık / Eşitlik Birimi</th><th style="text-align:center">Veri / Kalite Komisyonu</th><th style="text-align:center">Hukuk &amp; KVKK Sorumlusu</th><th style="text-align:center">Rektörlük / Senato</th><th style="text-align:center">Öğrenci &amp; Personel Temsilcileri</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">1. PII'sız veri toplama ve birim kodlama</td><td style="text-align:center"><strong>R</strong></td><td style="text-align:center"><strong>C</strong></td><td style="text-align:center"><strong>C</strong></td><td style="text-align:center"><strong>I</strong></td><td style="text-align:center"><strong>I</strong></td></tr>
+<tr><td style="text-align:left">2. İklim anketi analizi ve <code>k &gt;= 10</code> bastırma</td><td style="text-align:center"><strong>C</strong></td><td style="text-align:center"><strong>R</strong></td><td style="text-align:center"><strong>C</strong></td><td style="text-align:center"><strong>I</strong></td><td style="text-align:center"><strong>I</strong></td></tr>
+<tr><td style="text-align:left">3. JSON üretimi ve SLA (<code>medyan/IQR/P90</code>) derleme</td><td style="text-align:center"><strong>R</strong></td><td style="text-align:center"><strong>C</strong></td><td style="text-align:center"><strong>I</strong></td><td style="text-align:center"><strong>I</strong></td><td style="text-align:center"><strong>I</strong></td></tr>
+<tr><td style="text-align:left">4. Otomatik doğrulama (<code>exit code = 0</code>)</td><td style="text-align:center"><strong>R</strong></td><td style="text-align:center"><strong>R</strong></td><td style="text-align:center"><strong>C</strong></td><td style="text-align:center"><strong>I</strong></td><td style="text-align:center"><strong>I</strong></td></tr>
+<tr><td style="text-align:left">5. Senato sunumu ve aksiyon planı onayı</td><td style="text-align:center"><strong>R</strong></td><td style="text-align:center"><strong>C</strong></td><td style="text-align:center"><strong>C</strong></td><td style="text-align:center"><strong>A</strong></td><td style="text-align:center"><strong>C</strong></td></tr>
+<tr><td style="text-align:left">6. Kamuoyu duyurusu ve yıllık açık arşiv</td><td style="text-align:center"><strong>R</strong></td><td style="text-align:center"><strong>I</strong></td><td style="text-align:center"><strong>I</strong></td><td style="text-align:center"><strong>A</strong></td><td style="text-align:center"><strong>I</strong></td></tr>
+</tbody>
+</table></div>
+
+<h3 id="52-senato-onay-rubriği">5.2. Senato Onay Rubriği <a class="heading-anchor" href="#52-senato-onay-rubriği" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Değerlendirme Ölçütü</th><th style="text-align:left">Yetersiz (İade Edilir)</th><th style="text-align:left">Koşullu (Revizyon Gerekli)</th><th style="text-align:left">Yayına Uygun (Onaylanır)</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Gizlilik ve <code>k &gt;= 10</code> uyumu</strong></td><td style="text-align:left"><code>n &lt; 10</code> hücre açık veya PII/serbest metin sızıntısı var.</td><td style="text-align:left">Birincil bastırma yapılmış ancak ikincil bastırma açıklanmamış.</td><td style="text-align:left"><code>SUPPRESSED_K10</code> ve <code>SUPPRESSED_SECONDARY</code> eksiksiz; otomatik doğrulama <code>0</code>.</td></tr>
+<tr><td style="text-align:left"><strong>SLA şeffaflığı</strong></td><td style="text-align:left">Yalnızca ortalama süre veya nitel beyan sunulmuş.</td><td style="text-align:left"><code>medyan</code> var, <code>IQR</code>/<code>P90</code> veya <code>hedef_is_gunu</code> eksik.</td><td style="text-align:left">Üç aşama için <code>medyan / IQR / P90</code> ve hedef karşılaştırması tam.</td></tr>
+<tr><td style="text-align:left"><strong>Misilleme ve güvenlik izlemi</strong></td><td style="text-align:left"><code>60.</code> ve <code>180.</code> gün izlem bilgisi hiç yok.</td><td style="text-align:left">İzlem sayıları var, gizlilik ihlali / bastırma notu belirsiz.</td><td style="text-align:left">Tamamlanan 60/180 gün izlemeleri ve bastırma politikası açıkça raporlanmış.</td></tr>
+<tr><td style="text-align:left"><strong>Düzeltici aksiyon bağlantısı</strong></td><td style="text-align:left">Yalnızca durum tespiti var; sorumlu veya tarih yok.</td><td style="text-align:left">Genel temenni listesi var, sorumlu rol veya çeyrek hedefi eksik.</td><td style="text-align:left">Her aksiyonun <code>aksiyon_kodu</code>, <code>sorumlu_rol</code>, <code>hedef_donem</code> ve <code>durum</code> alanı tanımlı.</td></tr>
+<tr><td style="text-align:left"><strong>Açık veri erişilebilirliği</strong></td><td style="text-align:left">Yalnızca taranmış/aranamaz PDF.</td><td style="text-align:left">PDF + özet tablo var, JSON şeması uyumsuz.</td><td style="text-align:left">Erişilebilir özet + <code>seffaflik_raporu_sema.json</code> uyumlu makinece okunabilir JSON.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="aşama-6-kamuoyu-şeffaflık-duyurusu-şablonu">Aşama 6: Kamuoyu Şeffaflık Duyurusu Şablonu <a class="heading-anchor" href="#aşama-6-kamuoyu-şeffaflık-duyurusu-şablonu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<pre class="code-block" data-lang="text"><code class="language-text">KONU: [Üniversite Adı] — [YYYY-YYYY] Akademik Yılı Anonim Kampüs İklimi ve
+      Ombudsmanlık Şeffaflık Raporu
+
+Tarih: [GG.AA.YYYY]
+Rapor Kodu: [RAPOR_ID]  |  Veri Türü: [anonimlestirilmis-kurumsal]
+Asgari Hücre Eşiği: k &gt;= 10 (SUPPRESSED_K10 / SUPPRESSED_SECONDARY)
+
+[Üniversite Adı] bünyesinde yürütülen önleyici başvuru, arabuluculuk ve
+kampüs iklimi izleme çalışmalarının [YYYY-YYYY] dönemine ait anonimleştirilmiş
+yıllık şeffaflık raporu Senato / Mütevelli Heyeti bilgilendirmesi sonrasında
+kamuoyunun erişimine açılmıştır.
+
+Öne Çıkan Anonim Bulgular:
+- Toplam başvuru (genel): [Sayı / SUPPRESSED_K10]
+- Önleyici kanalda çözülen / resmî kurula yönlendirilen: [Sayı] / [Sayı]
+- Ön değerlendirme süresi: Medyan [X] iş günü | IQR [Y] | P90 [Z] (hedef: [H])
+- Anonim iklim anketi katılımcı sayısı: [n] (bastırılan birim sayısı: [m])
+- Genel iklim indeksi / Boyut D (başvuru kanalları güveni): [skor] / [skor]
+
+Gizlilik Güvencesi:
+Bu raporda hiçbir kişi adı, e-posta, telefon, kimlik numarası veya tekilleştirici
+vaka ayrıntısı yer almaz. 10&#x27;un altındaki birimler ve hücreler birincil
+(SUPPRESSED_K10), toplamdan geri hesaplanabilen eş hücreler ise ikincil
+(SUPPRESSED_SECONDARY) olarak bastırılmıştır.
+
+Öncelikli Yapısal Aksiyonlar ([YYYY-Q#] dönemi):
+1. [AKS_01]: [Kısa yapısal iyileştirme özeti — sorumlu rol]
+2. [AKS_02]: [Kısa yapısal iyileştirme özeti — sorumlu rol]
+
+Makinece Okunabilir Dosya ve İletişim:
+- Şeffaflık Raporu (JSON): [Kurumsal açık arşiv bağlantısı]
+- Yöntem ve Başvuru Bilgisi: [Ombudsmanlık Birimi] · ad.soyad@ornek.edu.tr</code></pre>
+
+<h3 id="arşivleme-ve-süreklilik-notu">Arşivleme ve Süreklilik Notu <a class="heading-anchor" href="#arşivleme-ve-süreklilik-notu" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Yayımlanan anonim JSON ve duyuru metni kurumsal açık arşivde (ör. kurumsal DSpace/web arşivi) <strong>sabit sürüm ve yıl koduyla</strong> saklanır.</li>
+<li>Bir önceki yılın düzeltici aksiyonlarının kapanış durumu (<code>planlandi</code> → <code>devam_ediyor</code> → <code>tamamlandi</code> / <code>izlemede</code>) bir sonraki raporun <code>duzeltici_aksiyonlar</code> dizisine taşınarak çok yıllı hesap verebilirlik zinciri kurulur.</li>
+<li>Dışarıya açık hiçbir klasöre ham anket CSV'si, serbest metin yanıtları veya başvuru dilekçesi taraması yüklenmez.</li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="senato-sunum-ve-ikna-paketi.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Üniversite Senatosu ve Mütevelli Heyeti İçin Sunum ve İkna Paketi</span></a><a class="pager-next" href="../ornek-vaka-calismalari/README.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Örnek Vaka Çalışmaları (Kurgusal ve Anonim Uçtan Uca Rehberler)</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#yayın-süreci-özeti">Yayın Süreci Özeti</a></li>
+<li class="toc-h2"><a href="#aşama-1-veri-toplama-ve-birim-kodlama">Aşama 1: Veri Toplama ve Birim Kodlama</a></li>
+<li class="toc-h2"><a href="#aşama-2-iklim-anketi-analizi-ve-bastırma-k-10-ikincil-bastırma">Aşama 2: İklim Anketi Analizi ve Bastırma (k &gt;= 10 + İkincil Bastırma)</a></li>
+<li class="toc-h3"><a href="#bastırma-kuralları">Bastırma Kuralları</a></li>
+<li class="toc-h3"><a href="#22-çapraz-tablo-sızıntı-örneği">2×2 Çapraz Tablo Sızıntı Örneği</a></li>
+<li class="toc-h2"><a href="#aşama-3-makinece-okunabilir-json-üretimi-seffaflikraporusemajson">Aşama 3: Makinece Okunabilir JSON Üretimi (seffaflikraporusema.json)</a></li>
+<li class="toc-h3"><a href="#medyan-iqr-p90-tabanlı-sla-raporlaması">Medyan / IQR / P90 Tabanlı SLA Raporlaması</a></li>
+<li class="toc-h2"><a href="#aşama-4-otomatik-doğrulama-çıkış-kodu-0-şartı">Aşama 4: Otomatik Doğrulama (Çıkış Kodu 0 Şartı)</a></li>
+<li class="toc-h2"><a href="#aşama-5-senato-sunum-onay-rubriği-ve-raci-tablosu">Aşama 5: Senato Sunum, Onay Rubriği ve RACI Tablosu</a></li>
+<li class="toc-h3"><a href="#51-raci-sorumluluk-matrisi">5.1. RACI Sorumluluk Matrisi</a></li>
+<li class="toc-h3"><a href="#52-senato-onay-rubriği">5.2. Senato Onay Rubriği</a></li>
+<li class="toc-h2"><a href="#aşama-6-kamuoyu-şeffaflık-duyurusu-şablonu">Aşama 6: Kamuoyu Şeffaflık Duyurusu Şablonu</a></li>
+<li class="toc-h3"><a href="#arşivleme-ve-süreklilik-notu">Arşivleme ve Süreklilik Notu</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+  <script>(function(){var b=document.getElementById("theme-toggle");if(!b)return;function sync(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";b.setAttribute("aria-pressed",t==="dark"?"true":"false");b.setAttribute("aria-label",t==="dark"?"Açık temaya geç":"Koyu temaya geç");b.textContent=t==="dark"?"☀ Açık":"☾ Koyu";}sync();b.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";var next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("akademik-ayna-theme",next);}catch(_e){}sync();});})();</script>
+</body>
+</html>

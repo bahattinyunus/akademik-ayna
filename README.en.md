@@ -6,11 +6,11 @@
 
 [![Content License: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC%20BY--SA%204.0-lightgrey.svg)](#dual-license)
 [![Tools License: MIT](https://img.shields.io/badge/Tools-MIT-blue.svg)](#dual-license)
-[![Status: v3.0](https://img.shields.io/badge/Status-v3.0%20Searchable%20Site%20%26%20PWA-success.svg)](#repository-map)
+[![Status: v4.0](https://img.shields.io/badge/Status-v4.0%20Web%20Studios%20%26%20EN%20Portal-success.svg)](#repository-map)
 [![Live Portal: GitHub Pages](https://img.shields.io/badge/Web%20Portal-GitHub%20Pages-0D9488.svg)](https://bahattinyunus.github.io/akademik-ayna/)
 [![Focus: Root Causes & Solutions](https://img.shields.io/badge/Focus-Root%20Causes%20%26%20Solutions-0e8a16.svg)](#conceptual-framework-and-4-relationship-axes)
 
-**Live Portal:** [akademik-ayna Web Portal](https://bahattinyunus.github.io/akademik-ayna/) · [Searchable Docs (91 pages)](https://bahattinyunus.github.io/akademik-ayna/s/index.html) · [Decision Tree](https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html) · [Quiz](https://bahattinyunus.github.io/akademik-ayna/quiz.html) · [Offline Incident Log & Triage Tool](https://bahattinyunus.github.io/akademik-ayna/arac.html)
+**Live Portal:** [English Portal](https://bahattinyunus.github.io/akademik-ayna/en.html) · [Turkish Portal](https://bahattinyunus.github.io/akademik-ayna/) · [Searchable Docs (93 pages)](https://bahattinyunus.github.io/akademik-ayna/s/index.html) · [Petition Studio](https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html) · [Climate Lab](https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html) · [Deadline Calculator](https://bahattinyunus.github.io/akademik-ayna/sure-hesaplayici.html) · [Decision Tree](https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html) · [Quiz](https://bahattinyunus.github.io/akademik-ayna/quiz.html) · [Offline Log Tool](https://bahattinyunus.github.io/akademik-ayna/arac.html)
 
 ![akademik-ayna hero illustration](./gorseller/hero-akademik-ayna.jpg)
 
@@ -112,7 +112,7 @@ flowchart TD
 
 ## Key Research Highlights
 
-The repository includes **12 verified research reports** indexed in [arastirmalar/README.md](./arastirmalar/README.md), **8 field-intelligence reports** in [saha-istihbarati/README.md](./saha-istihbarati/README.md), and **machine-readable verified CSV datasets** in [veri-setleri/README.md](./veri-setleri/README.md). Selected highlights:
+The repository includes **13 verified research reports** indexed in [arastirmalar/README.md](./arastirmalar/README.md), **8 field-intelligence reports** in [saha-istihbarati/README.md](./saha-istihbarati/README.md), and **machine-readable verified CSV datasets** in [veri-setleri/README.md](./veri-setleri/README.md). Selected highlights:
 
 1. **Turkish Academic Literature Synthesis** ([turkiye-akademik-literatur-taramasi.md](./arastirmalar/turkiye-akademik-literatur-taramasi.md)) — Synthesizes **20 verified works** (17 peer-reviewed articles + 3 YÖK theses). Recurring patterns include the dominance of vertical (supervisor-to-subordinate) mobbing, elevated vulnerability among doctoral students, research assistants, and administrative staff, and strong positive correlations between mobbing exposure and burnout, organizational silence, and quiet quitting.
 2. **Higher Court Jurisprudence** ([yargi-kararlari-ve-ictihat-analizi.md](./arastirmalar/yargi-kararlari-ve-ictihat-analizi.md)) — Examines **22 high-court rulings** (Constitutional Court / AYM, Council of State / Danıştay & İDDK, Court of Cassation / Yargıtay, and Court of Jurisdictional Disputes / Uyuşmazlık Mahkemesi). Highlights cumulative/holistic assessment (*Zülküf Kılıç*, `2018/27032`), *prima facie* proof (*yaklaşık ispat*) in labor courts, and the critical jurisdiction split for foundation universities.
@@ -126,6 +126,7 @@ The repository includes **12 verified research reports** indexed in [arastirmala
 10. **Measurement Methodology and Open Data Standard** ([olcum-metodolojisi-ve-acik-veri-standardi.md](./arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md)) — Specifies psychometric validation guidelines for the 25-item [Campus Climate Survey](./araclar-ve-sablonlar/kampus-iklim-anketi.md), **`k >= 10` small-cell and secondary suppression** (*k-anonymity*), and machine-readable JSON/CSV transparency-report schemas.
 11. **Discipline-Specific Risk Analyses** ([disiplin-bazli-risk-analizleri.md](./arastirmalar/disiplin-bazli-risk-analizleri.md)) — Compares structural risk profiles and targeted preventive interventions across Medicine/Health, Engineering/Labs, Social Sciences & Humanities, Architecture/Fine Arts/Conservatory, and Law/Economics.
 12. **Timeline and Milestones (1981–2026)** ([zaman-cizelgesi-ve-donum-noktalari.md](./arastirmalar/zaman-cizelgesi-ve-donum-noktalari.md)) — Tracks **32 verified legislative, judicial, and institutional board milestones** shaping higher-education anti-mobbing governance in Türkiye.
+13. **Research Ethics, Unfair Authorship, and Project Abuse** ([akademik-etik-yazarlik-ve-proje-siddeti-raporu.md](./arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md)) — Maps Law `2547` Art. `53/A`, YÖK/TÜBİTAK AYEK rules, **ICMJE** 4 criteria, **NISO CRediT** 14 roles, **ALLEA (2023)**, and **COPE** authorship-dispute workflows.
 
 ### Field Intelligence & Open Data (`v1.1`)
 
@@ -178,10 +179,10 @@ akademik-ayna/
 ├── SUPPORT.md                                         # Help & official channel guidance
 ├── LICENSE                                            # Dual license (CC BY-SA 4.0 & MIT)
 ├── .github/                                           # Issue/PR templates, CODEOWNERS, dependabot, CI & Pages
-├── docs/                                              # PWA portal, docs/s/ (91 pages), decision tree, quiz & offline tool
+├── docs/                                              # PWA v4 portal, EN portal, petition/climate/deadline studios, docs/s/ (93 pages)
 ├── ornek-vaka-calismalari/                            # 8 anonymized fictional end-to-end case studies
 ├── hizli-basvuru-kartlari/                            # 9 printable A4 quick-reference cards & 46-item resource map
-├── uygulama-rehberleri/                               # Senate deck, 14-week pilot, 7-day club & crisis SOP
+├── uygulama-rehberleri/                               # Senate deck, 14-week pilot, 7-day club, crisis SOP & annual report guide
 ├── rol-rehberleri/                                    # 5 role-based field guides & 48-hour action matrix
 ├── egitim-ve-atolye/                                  # 3 facilitation modules (orientation, 5D, ethics)
 ├── kok-neden-analizi/                                 # Macro/micro root causes & diagrams
@@ -202,10 +203,10 @@ akademik-ayna/
 │   ├── iletisim-ve-sinir-koyma-sablonlari.md          # 12 written boundary/confirmation templates
 │   ├── ornek-universite-yonergesi.md                  # 32+1 article model Senate directive
 │   ├── kampus-iklim-anketi.md                         # 25+3 item anonymous early-warning survey
-│   ├── acik-veri-ve-hesaplayicilar/                   # JSON Schema, iklim_analiz.py, dilekce_uretici.py, offline HTML tool
+│   ├── acik-veri-ve-hesaplayicilar/                   # JSON Schema, iklim_analiz.py, seffaflik_raporu_dogrulayici.py, dilekce_uretici.py, offline HTML
 │   └── dogrulama-araclari/                            # kontroller.py, site_senkronize.py, site_uret.py & harici_link_kontrol.py
 ├── tests/                                             # Zero-dependency Python unittest suite
-├── arastirmalar/                                      # 12 verified research reports & timeline
+├── arastirmalar/                                      # 13 verified research reports & timeline
 ├── saha-istihbarati/                                  # 8 field-intelligence & complaint analysis reports
 ├── veri-setleri/                                      # Verified CSV datasets & veri_ozetleyici.py
 ├── kaynakca/resmi-raporlar-ve-makaleler.md            # Primary official & academic bibliography
@@ -229,6 +230,7 @@ python araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py --check
 python araclar-ve-sablonlar/dogrulama-araclari/site_uret.py --check
 python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py
 python veri-setleri/veri_ozetleyici.py
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_dogrulayici.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json
 python araclar-ve-sablonlar/dogrulama-araclari/harici_link_kontrol.py --list-only
 python -m unittest discover -s tests -v
 ```

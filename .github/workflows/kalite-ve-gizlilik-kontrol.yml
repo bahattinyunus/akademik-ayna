@@ -47,5 +47,8 @@ jobs:
       - name: dilekce_uretici.py listeleme smoke testi
         run: python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --list > /dev/null
 
+      - name: seffaflik_raporu_dogrulayici.py smoke testi
+        run: python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_dogrulayici.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json
+
       - name: Python unittest test paketi
         run: python -m unittest discover -s tests -v

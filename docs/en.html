@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="akademik-ayna (Academic Mirror) English Portal: Open-source research archive, taxonomy, and prevention toolkit addressing structural root causes of mobbing in Turkish higher education.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0F172A" id="meta-theme-color">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="akademik-ayna">
+  <meta property="og:title" content="akademik-ayna — English Portal (Academic Mirror)">
+  <meta property="og:description" content="Verified statistics, 30 anonymized pattern codes, state vs. foundation university jurisdiction, and international ombuds benchmarks.">
+  <meta property="og:image" content="./assets/hero-akademik-ayna.jpg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <title>akademik-ayna — English Portal (Academic Mirror)</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("akademik-ayna-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0B1220" : "#0F172A");
+      } catch (_e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --navy-muted: #334155;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --teal-tint: #F0FDFA;
+      --ivory: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --amber-tint: #FFFBEB;
+      --amber-text: #78350F;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --danger-tint: #FEF2F2;
+      --danger-text: #7F1D1D;
+      --success: #047857;
+      --success-soft: #D1FAE5;
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --link-color: #0F766E;
+      --link-hover: #0F172A;
+      --topbar-bg: rgba(15, 23, 42, 0.96);
+      --note-bg: #FFFBEB;
+      --note-border: #F59E0B;
+      --note-text: #78350F;
+      --risk-kritik-bg: #FEE2E2;
+      --risk-kritik-text: #B91C1C;
+      --risk-yuksek-bg: #FEF3C7;
+      --risk-yuksek-text: #92400E;
+      --risk-orta-bg: #CCFBF1;
+      --risk-orta-text: #115E59;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --navy: #F1F5F9;
+      --navy-soft: #E2E8F0;
+      --navy-muted: #CBD5E1;
+      --teal: #14B8A6;
+      --teal-dark: #5EEAD4;
+      --teal-soft: rgba(20, 184, 166, 0.2);
+      --teal-tint: rgba(20, 184, 166, 0.12);
+      --ivory: #0B1220;
+      --surface: #131E32;
+      --surface-alt: #0F192B;
+      --border: #334155;
+      --border-soft: #1E293B;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --amber-soft: rgba(245, 158, 11, 0.2);
+      --amber-tint: rgba(245, 158, 11, 0.12);
+      --amber-text: #FDE68A;
+      --danger: #F87171;
+      --danger-soft: rgba(239, 68, 68, 0.2);
+      --danger-tint: rgba(239, 68, 68, 0.12);
+      --danger-text: #FECACA;
+      --success: #34D399;
+      --success-soft: rgba(16, 185, 129, 0.2);
+      --text: #E2E8F0;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --link-color: #5EEAD4;
+      --link-hover: #CCFBF1;
+      --topbar-bg: rgba(11, 18, 32, 0.94);
+      --note-bg: rgba(217, 119, 6, 0.14);
+      --note-border: rgba(245, 158, 11, 0.55);
+      --note-text: #FDE68A;
+      --risk-kritik-bg: rgba(239, 68, 68, 0.22);
+      --risk-kritik-text: #FCA5A5;
+      --risk-yuksek-bg: rgba(245, 158, 11, 0.22);
+      --risk-yuksek-text: #FCD34D;
+      --risk-orta-bg: rgba(20, 184, 166, 0.22);
+      --risk-orta-text: #5EEAD4;
+      --shadow-sm: 0 1px 4px rgba(2, 6, 23, 0.4);
+      --shadow: 0 10px 26px rgba(2, 6, 23, 0.5);
+      --shadow-lg: 0 20px 44px rgba(2, 6, 23, 0.65);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --navy: #F1F5F9;
+        --navy-soft: #E2E8F0;
+        --navy-muted: #CBD5E1;
+        --teal: #14B8A6;
+        --teal-dark: #5EEAD4;
+        --teal-soft: rgba(20, 184, 166, 0.2);
+        --teal-tint: rgba(20, 184, 166, 0.12);
+        --ivory: #0B1220;
+        --surface: #131E32;
+        --surface-alt: #0F192B;
+        --border: #334155;
+        --border-soft: #1E293B;
+        --amber: #F59E0B;
+        --amber-dark: #D97706;
+        --amber-soft: rgba(245, 158, 11, 0.2);
+        --amber-tint: rgba(245, 158, 11, 0.12);
+        --amber-text: #FDE68A;
+        --danger: #F87171;
+        --danger-soft: rgba(239, 68, 68, 0.2);
+        --danger-tint: rgba(239, 68, 68, 0.12);
+        --danger-text: #FECACA;
+        --success: #34D399;
+        --success-soft: rgba(16, 185, 129, 0.2);
+        --text: #E2E8F0;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+        --link-color: #5EEAD4;
+        --link-hover: #CCFBF1;
+        --topbar-bg: rgba(11, 18, 32, 0.94);
+        --note-bg: rgba(217, 119, 6, 0.14);
+        --note-border: rgba(245, 158, 11, 0.55);
+        --note-text: #FDE68A;
+        --risk-kritik-bg: rgba(239, 68, 68, 0.22);
+        --risk-kritik-text: #FCA5A5;
+        --risk-yuksek-bg: rgba(245, 158, 11, 0.22);
+        --risk-yuksek-text: #FCD34D;
+        --risk-orta-bg: rgba(20, 184, 166, 0.22);
+        --risk-orta-text: #5EEAD4;
+        --shadow-sm: 0 1px 4px rgba(2, 6, 23, 0.4);
+        --shadow: 0 10px 26px rgba(2, 6, 23, 0.5);
+        --shadow-lg: 0 20px 44px rgba(2, 6, 23, 0.65);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--text);
+      background-color: var(--ivory);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--link-color);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      z-index: 1000;
+      font-weight: 700;
+      border-radius: 0 0 var(--radius-sm) 0;
+      text-decoration: none;
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      left: 0;
+      outline: 3px solid #F59E0B;
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--topbar-bg);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      color: #F8FAFC;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #F8FAFC;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.06rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      color: #CCFBF1;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .nav-cta {
+      background: rgba(13, 148, 136, 0.28);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      color: #CCFBF1 !important;
+    }
+
+    .nav-cta:hover {
+      background: rgba(13, 148, 136, 0.45) !important;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .theme-toggle svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .icon-sun { display: none; }
+    .icon-moon { display: inline-block; }
+    [data-theme="dark"] .icon-sun { display: inline-block; }
+    [data-theme="dark"] .icon-moon { display: none; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #132A3E 55%, #0F4C4B 100%);
+      color: #F8FAFC;
+      padding: 46px 0 60px;
+      border-bottom: 3px solid #0D9488;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #99F6E4;
+      background: rgba(13, 148, 136, 0.22);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2DD4BF;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+
+    .hero h1 span {
+      color: #5EEAD4;
+    }
+
+    .hero-lead {
+      margin: 0 0 22px;
+      font-size: 1.02rem;
+      color: #CBD5E1;
+      max-width: 640px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.89rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #0D9488;
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #0F766E;
+      color: #FFFFFF;
+    }
+
+    .btn-amber {
+      background: #D97706;
+      color: #FFFFFF;
+    }
+
+    .btn-amber:hover {
+      background: #B45309;
+      color: #FFFFFF;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(226, 232, 240, 0.3);
+      color: #F8FAFC;
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 0.83rem;
+      color: #E2E8F0;
+    }
+
+    .hero-meta strong {
+      color: #5EEAD4;
+    }
+
+    .hero-media {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(226, 232, 240, 0.2);
+      box-shadow: var(--shadow-lg);
+      background: #0B1220;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .hero-caption {
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    /* KPI Strip */
+    .kpi-section {
+      margin-top: -30px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-card.amber { border-top-color: var(--amber); }
+
+    .kpi-num {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .data-sync-note {
+      margin: 10px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* Sections */
+    .section {
+      padding: 36px 0;
+    }
+
+    .section-alt {
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+      color: var(--navy);
+      letter-spacing: -0.015em;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 780px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .audience-note {
+      background: var(--teal-tint);
+      border: 1px solid var(--teal-soft);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 14px;
+    }
+
+    .legal-note {
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      border-left: 5px solid var(--amber);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 0.89rem;
+      color: var(--note-text);
+      margin-top: 16px;
+    }
+
+    /* Tables */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border-soft);
+    }
+
+    /* Axis Cards */
+    .axes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .axis-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .axis-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .axis-code {
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    .axis-risk {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    .axis-card h3 {
+      margin: 2px 0 0;
+      font-size: 1.08rem;
+      color: var(--navy);
+    }
+
+    .axis-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Jurisdiction Cards */
+    .juris-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .juris-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .juris-card.admin { border-top-color: #0D9488; }
+    .juris-card.mixed { border-top-color: #2563EB; }
+    .juris-card.labor { border-top-color: #D97706; }
+
+    .juris-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    .juris-card.labor .juris-tag {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .juris-card.mixed .juris-tag {
+      background: rgba(37, 99, 235, 0.14);
+      color: #1D4ED8;
+    }
+
+    [data-theme="dark"] .juris-card.mixed .juris-tag {
+      color: #93C5FD;
+    }
+
+    .juris-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    .juris-card p {
+      margin: 0 0 8px;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .juris-court {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 0.87rem;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    /* Tool links grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--teal);
+      box-shadow: var(--shadow);
+      color: inherit;
+    }
+
+    .tool-file {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    .tool-card h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--navy);
+    }
+
+    .tool-card p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .tr-pill {
+      align-self: flex-start;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      margin-top: auto;
+    }
+
+    /* Governance grid */
+    .gov-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .gov-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gov-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      color: var(--navy);
+    }
+
+    .gov-card p, .gov-card li {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .gov-card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .gov-card li {
+      margin-bottom: 5px;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--danger-soft);
+      color: var(--danger-text);
+    }
+
+    .pill-badge.teal {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #0F172A;
+      color: #CBD5E1;
+      padding: 34px 0;
+      border-top: 4px solid #0D9488;
+      font-size: 0.86rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .site-footer h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: #FFFFFF;
+    }
+
+    .site-footer a {
+      color: #5EEAD4;
+    }
+
+    .site-footer a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 8px;
+    }
+
+    .disclaimer-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 1020px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .juris-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .axes-grid,
+      .gov-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 34px 0 48px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 0 14px;
+      }
+      .kpi-grid,
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-section {
+        margin-top: -16px;
+      }
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      :root, [data-theme="dark"] {
+        --ivory: #FFFFFF;
+        --surface: #FFFFFF;
+        --surface-alt: #F8FAFC;
+        --navy: #0F172A;
+        --text: #0F172A;
+        --text-secondary: #1E293B;
+        --text-muted: #475569;
+        --border: #CBD5E1;
+        --border-soft: #E2E8F0;
+        --note-bg: #FFFBEB;
+        --note-text: #78350F;
+      }
+      body { background: #FFFFFF; color: #0F172A; }
+      .topbar, .skip-link, .hero-actions, .theme-toggle {
+        display: none !important;
+      }
+      .hero {
+        background: #FFFFFF;
+        color: #0F172A;
+        border-bottom: 2px solid #0F172A;
+        padding: 18px 0;
+      }
+      .hero h1, .hero h1 span, .hero-lead, .hero-meta, .hero-meta strong, .hero-eyebrow {
+        color: #0F172A;
+        background: none;
+        border-color: #CBD5E1;
+      }
+      .hero-caption {
+        background: #F8FAFC;
+        color: #334155;
+      }
+      .kpi-section {
+        margin-top: 14px;
+      }
+      .kpi-card, .axis-card, .juris-card, .tool-card, .gov-card, .table-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .site-footer {
+        background: #FFFFFF;
+        color: #0F172A;
+        border-top: 2px solid #0F172A;
+      }
+      .site-footer h2, .site-footer a {
+        color: #0F172A;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/>
+            <path d="M5 9l7-6 7 6"/>
+            <rect x="4" y="13" width="6" height="6" rx="1"/>
+            <rect x="14" y="13" width="6" height="6" rx="1"/>
+          </svg>
+        </span>
+        <span>akademik-ayna</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#framework">Framework</a>
+        <a href="#axes">4 Axes</a>
+        <a href="#jurisdiction">Jurisdiction</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#tools">Tools</a>
+        <a href="#governance">License &amp; Citation</a>
+        <a class="nav-cta" href="./index.html">Türkçe Portal</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme" title="Toggle Light / Dark Theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <span id="theme-toggle-label">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <!-- HERO -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="hero-dot" aria-hidden="true"></span>
+            Open-Source Research &amp; Prevention Toolkit · EN
+          </div>
+          <h1>So institutions can look at their own <span>structural gaps</span>.</h1>
+          <p class="hero-lead">
+            <strong>akademik-ayna</strong> (<em>Academic Mirror</em>) reframes psychological harassment (<em>mobbing</em>), bullying, and abuse of power in Turkish higher education away from individual blame toward <strong>structural, institutional, and behavioral root causes</strong> — paired with adaptable prevention protocols and zero-telemetry offline tools.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./s/README.en.html">Read Full English Overview</a>
+            <a class="btn btn-amber" href="./index.html">Türkçe Portal</a>
+            <a class="btn btn-ghost-light" href="https://github.com/bahattinyunus/akademik-ayna" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+            <a class="btn btn-ghost-light" href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff ↗</a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>100% Offline:</strong> Zero external CDN or tracking</span>
+            <span><strong>Ombuds Networks:</strong> IOA · ENOHE · ENRIO · ALLEA</span>
+            <span><strong>Dual License:</strong> CC BY-SA 4.0 &amp; MIT</span>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="./assets/hero-akademik-ayna.jpg" alt="akademik-ayna editorial illustration representing transparency and structural reflection in higher education">
+          <div class="hero-caption">
+            Editorial illustration · Maintained for international researchers, ombuds networks, and international students &amp; scholars in Türkiye.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI STRIP -->
+    <section class="kpi-section" aria-label="Key verified repository indicators">
+      <div class="container">
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-num" id="en-kpi-alo170">164,355</div>
+            <div class="kpi-label">ALO 170 Cumulative Calls</div>
+            <div class="kpi-sub">National mobbing helpline (2011–2025, avg. 31 calls/day)</div>
+          </article>
+          <article class="kpi-card amber">
+            <div class="kpi-num" id="en-kpi-univ">6.85%</div>
+            <div class="kpi-label">University Public-Sector Share</div>
+            <div class="kpi-sub">Ranks 3rd within public-sector calls (after hospitals &amp; schools)</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-num" id="en-kpi-codes">30</div>
+            <div class="kpi-label">Anonymized Pattern Codes</div>
+            <div class="kpi-sub">Coded across 4 axes (<code>OA</code>, <code>AA</code>, <code>AD</code>, <code>ID</code>)</div>
+          </article>
+          <article class="kpi-card amber">
+            <div class="kpi-num" id="en-kpi-reports">13 + 8</div>
+            <div class="kpi-label">Research + Field Reports</div>
+            <div class="kpi-sub"><span id="en-kpi-studies">30</span> structured empirical &amp; official records</div>
+          </article>
+        </div>
+        <p class="data-sync-note" id="en-data-sync-note">Showing baseline metrics. Loads dynamically from <code>./data.js</code> when available.</p>
+      </div>
+    </section>
+
+    <!-- CONCEPTUAL FRAMEWORK -->
+    <section id="framework" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Analytical Rigor</div>
+          <h2>Conceptual Framework: Distinguishing Mobbing</h2>
+          <p>
+            <code>akademik-ayna</code> is <strong>not</strong> a complaint wall, naming-and-shaming forum, or legal aid service. It separates systemic psychological harassment from everyday friction and legitimate academic evaluation.
+          </p>
+        </div>
+        <div class="table-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Distinguishing Characteristics</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mobbing (Psychological Harassment)</strong></td>
+                  <td>Typically persistent, repeated, systematic behaviors grounded in power asymmetry or group pressure that aim at — or result in — excluding, wearing down, silencing, or pushing a target out.</td>
+                </tr>
+                <tr>
+                  <td><strong>Isolated Conflict</strong></td>
+                  <td>Single or time-bounded disagreements without systematic repetition, generally resolvable through dialogue, structured clarification, or informal mediation.</td>
+                </tr>
+                <tr>
+                  <td><strong>Legitimate Academic / Administrative Evaluation</strong></td>
+                  <td>Criticism or performance feedback anchored in pre-announced objective criteria (rubric, syllabus, job description), justified in writing, and open to review or appeal.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="audience-note">
+          <strong>International Audience Note:</strong> This English portal summarizes core architecture, legal distinctions, and international benchmarks for researchers, ombuds networks (<strong>IOA</strong>, <strong>ENOHE</strong>, <strong>ENRIO</strong>, <strong>ALLEA</strong>), and international students or scholars studying and working in Türkiye. Detailed working templates, petitions, and primary Turkish statutory analyses are currently authored in Turkish.
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 RELATIONSHIP AXES -->
+    <section id="axes" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Anonymized Taxonomy</div>
+          <h2>Four Relationship Axes (30 Pattern Codes)</h2>
+          <p>
+            Every recurring pattern is mapped to its primary structural root cause and paired with a concrete institutional prevention protocol rather than individual accusation.
+          </p>
+        </div>
+        <div class="axes-grid">
+          <article class="axis-card">
+            <div class="axis-top">
+              <span class="axis-code">OA-01 .. OA-08</span>
+              <span class="axis-risk" id="axis-risk-OA">8 codes</span>
+            </div>
+            <h3>Academic Staff → Student</h3>
+            <p>Arbitrary grading, thesis/supervision bottlenecks, off-scope chores, public humiliation, scholarship/lab gatekeeping, unfair authorship, attendance/excuse-exam pressure, and opinion or complaint-based discrimination concerns.</p>
+          </article>
+          <article class="axis-card">
+            <div class="axis-top">
+              <span class="axis-code">AA-01 .. AA-08</span>
+              <span class="axis-risk" id="axis-risk-AA">8 codes</span>
+            </div>
+            <h3>Academic Staff ↔ Academic Staff</h3>
+            <p>Obstruction in hiring, juries, and assignments; ghost/gift authorship; disproportionate teaching and service workloads; administrative exclusion; punitive temporary assignments (Law <code>2547</code> Art. <code>13/b-4</code>); and post-leave marginalization.</p>
+          </article>
+          <article class="axis-card">
+            <div class="axis-top">
+              <span class="axis-code">AD-01 .. AD-07</span>
+              <span class="axis-risk" id="axis-risk-AD">7 codes</span>
+            </div>
+            <h3>Peer and Digital Bullying</h3>
+            <p>Hazing, hoarding past exams/notes, clique gatekeeping in clubs and project teams, exclusion in closed messaging apps, online doxxing/pile-ons, group-project exploitation, and campus/exam-triggered digital polarization.</p>
+          </article>
+          <article class="axis-card">
+            <div class="axis-top">
+              <span class="axis-code">ID-01 .. ID-07</span>
+              <span class="axis-risk" id="axis-risk-ID">7 codes</span>
+            </div>
+            <h3>Administrative Processes &amp; Structure</h3>
+            <p>Precarity of fixed-term, part-time, and grant-fellow statuses; ambiguous job descriptions; bureaucratic stalling; unanswered petitions; student-affairs/transcript delays; and accessibility or adaptation gaps for disabled and international students/staff.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATE VS FOUNDATION JURISDICTION -->
+    <section id="jurisdiction" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Turkish Legal Context</div>
+          <h2>Critical Distinction: State vs. Foundation University Jurisdiction</h2>
+          <p>
+            In Türkiye, the competent court and external oversight bodies depend on <strong>both</strong> the institution type (state vs. foundation) and the individual's legal status, following settled jurisprudence of the Court of Jurisdictional Disputes (<em>Uyuşmazlık Mahkemesi</em>).
+          </p>
+        </div>
+        <div class="juris-grid">
+          <article class="juris-card admin">
+            <span class="juris-tag">State Universities</span>
+            <h3>Students, Academic &amp; Civil-Servant Staff</h3>
+            <p>Governed primarily by Law No. <code>2547</code>, Law No. <code>657</code> (for <code>4/A</code> &amp; <code>4/B</code> staff), and Constitution Art. <code>129</code>. Eligible for free external non-binding review by the Ombudsman Institution (<strong>KDK</strong>, Law <code>6328</code>) after internal remedies.</p>
+            <div class="juris-court">Court: Administrative Courts (<em>İdare Mahkemesi</em>)</div>
+          </article>
+          <article class="juris-card mixed">
+            <span class="juris-tag">Foundation · Academic</span>
+            <h3>Foundation University Academic Staff</h3>
+            <p>Although employed on fixed-term contracts, disputes tied to their public-service academic duties (appointments, non-renewal, discipline, tenure) fall under administrative jurisdiction rather than labor courts.</p>
+            <div class="juris-court">Court: Administrative Courts (<em>İdare Mahkemesi</em>)</div>
+          </article>
+          <article class="juris-card labor">
+            <span class="juris-tag">Foundation · Administrative</span>
+            <h3>Administrative, Support &amp; <code>4/D</code> Staff</h3>
+            <p>Governed by Labor Law No. <code>4857</code> and Turkish Code of Obligations (<code>TBK</code>) Art. <code>417</code> (employer duty to prevent psychological harassment). Reinstatement claims require mandatory mediation within <strong>1 month</strong> of termination notice (Law <code>7036</code>).</p>
+            <div class="juris-court">Forum: Mandatory Mediation &amp; Labor Courts (<em>İş Mahkemesi</em>)</div>
+          </article>
+        </div>
+        <div class="legal-note" role="note">
+          <strong>Key Cross-Cutting Instruments &amp; Disclaimer:</strong> Presidential Circular <code>2025/3</code> (6 March 2025, Official Gazette <code>32833</code>) places primary prevention duties on employers/managers and expands the national Anti-Mobbing Board. <strong>TİHEK</strong> (Law <code>6701</code>) covers <em>both</em> state and foundation universities when a nexus exists to one of <strong>15 statutory discrimination grounds</strong> (with shared burden of proof under Art. <code>21/1</code>). International students should also note work-permit limits under Laws <code>6458</code> Art. <code>41</code> and <code>6735</code> Art. <code>19</code>. <strong>This summary is informational only and not legal advice;</strong> always verify current texts at <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> and consult qualified counsel.
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERNATIONAL BENCHMARKS -->
+    <section id="benchmarks" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Comparative Standards</div>
+          <h2>International Benchmarks &amp; Adaptation Context</h2>
+          <p>
+            Our campus prevention blueprints synthesize five globally recognized higher-education governance and research-integrity frameworks alongside Türkiye's <code>2547</code> / YÖK context.
+          </p>
+        </div>
+        <div class="table-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Framework / Network</th>
+                  <th>Core Standard</th>
+                  <th>Relevance for Turkish Higher Education</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>IOA</strong> (2022 Revised)</td>
+                  <td>4 core pillars: <strong>Independence</strong>, <strong>Neutrality</strong>, <strong>Informality</strong> (off-the-record / non-notice), and <strong>Confidentiality</strong>, anchored in a formal charter.</td>
+                  <td>Separates preventive early resolution from rectorate-linked HR/disciplinary investigations and mitigates retaliation fears.</td>
+                </tr>
+                <tr>
+                  <td><strong>UK OIA &amp; OfS Condition E6</strong></td>
+                  <td>Independent external student review (<em>Completion of Procedures</em>) and regulatory duty against harassment/sexual misconduct (OfS <strong>E6</strong> effective <strong>1 Aug 2025</strong>); unified <em>Dignity at Work and Study</em> policies.</td>
+                  <td>Highlights the gap between separate staff vs. student rules and provides a blueprint for trauma-informed procedural fairness across statuses.</td>
+                </tr>
+                <tr>
+                  <td><strong>US AAMC Grad Compact</strong></td>
+                  <td>Three-way written expectations template (mentor, mentee, institution) paired with independent university ombuds offices (e.g., MIT, Stanford).</td>
+                  <td>Reduces single-supervisor monopoly over thesis, data, and authorship; complements frictionless co-supervision/advisor switching.</td>
+                </tr>
+                <tr>
+                  <td><strong>EU Horizon Europe GEP &amp; ALLEA 2023</strong></td>
+                  <td>Mandatory <strong>Gender Equality Plan</strong> (GEP) eligibility criterion (binding on Türkiye as an Associated Country) and <strong>ALLEA</strong> Revised Code of Conduct integrating research culture &amp; power asymmetries into integrity.</td>
+                  <td>Connects annual anonymized monitoring (<code>k &gt;= 10</code> suppression) and anti-harassment training directly to research funding eligibility and ethics reviews.</td>
+                </tr>
+                <tr>
+                  <td><strong>ILO C190 / R206</strong> (2019)</td>
+                  <td>Binding global standard for violence- and harassment-free work (Art. 10 safe reporting &amp; retaliation protection); R206 Para. 7(g) protects complainants, witnesses, and whistle-blowers.</td>
+                  <td><span class="pill-badge">Not ratified by Türkiye</span> Serves as a voluntary benchmark for institutional Senate directives, including 60- and 180-day post-report retaliation checks.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TOOLS -->
+    <section id="tools" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">100% Offline Portal Modules</div>
+          <h2>Interactive Tools &amp; Documentation</h2>
+          <p>
+            All tools run entirely in your browser with zero tracking or external CDNs. <strong>Language note:</strong> interactive tools and the searchable documentation archive are currently authored in <strong>Turkish</strong>; the English overview is available in <a href="./s/README.en.html"><code>README.en.html</code></a>.
+          </p>
+        </div>
+        <div class="tools-grid">
+          <a class="tool-card" href="./index.html">
+            <span class="tool-file">./index.html</span>
+            <h3>Main Web Portal</h3>
+            <p>Interactive KPI dashboard, SVG charts, 30-code pattern explorer, and S1–S4 institutional maturity meter.</p>
+            <span class="tr-pill">TR</span>
+          </a>
+          <a class="tool-card" href="./s/index.html">
+            <span class="tool-file">./s/index.html</span>
+            <h3>Searchable Docs Archive</h3>
+            <p>Full offline HTML documentation site including research reports, guides, and <code>README.en.html</code>.</p>
+            <span class="tr-pill">TR / EN</span>
+          </a>
+          <a class="tool-card" href="./karar-agaci.html">
+            <span class="tool-file">./karar-agaci.html</span>
+            <h3>Decision Tree ("Hangi Yol?")</h3>
+            <p>Status-based triage roadmap covering administrative, KDK, TİHEK, labor, and criminal escalation paths.</p>
+            <span class="tr-pill">TR</span>
+          </a>
+          <a class="tool-card" href="./dilekce-araci.html">
+            <span class="tool-file">./dilekce-araci.html</span>
+            <h3>Petition Builder</h3>
+            <p>Structured, client-side petition skeleton generator modeled on verified institutional filing standards.</p>
+            <span class="tr-pill">TR</span>
+          </a>
+          <a class="tool-card" href="./iklim-analiz.html">
+            <span class="tool-file">./iklim-analiz.html</span>
+            <h3>Climate Survey Analyzer</h3>
+            <p>Client-side aggregation for campus climate surveys with <code>k &gt;= 10</code> small-cell privacy suppression.</p>
+            <span class="tr-pill">TR</span>
+          </a>
+          <a class="tool-card" href="./sure-hesaplayici.html">
+            <span class="tool-file">./sure-hesaplayici.html</span>
+            <h3>Deadline Calculator</h3>
+            <p>7 verified statutory timeline calculators (İYUK, KDK, TİHEK, 4982, 2547 m. 53/C) with <code>.ics</code> &amp; <code>.md</code> export.</p>
+            <span class="tr-pill">TR</span>
+          </a>
+          <a class="tool-card" href="./quiz.html">
+            <span class="tool-file">./quiz.html</span>
+            <h3>Rights &amp; Literacy Quiz</h3>
+            <p>Self-paced interactive check covering key legal boundaries, KVKK risks, and support channels.</p>
+            <span class="tr-pill">TR</span>
+          </a>
+          <a class="tool-card" href="./arac.html">
+            <span class="tool-file">./arac.html</span>
+            <h3>Offline Incident Log Tool</h3>
+            <p>Private, browser-only incident timeline logger and triage helper — nothing leaves your device.</p>
+            <span class="tr-pill">TR</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOVERNANCE & LICENSE -->
+    <section id="governance" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Open Science &amp; Responsible Use</div>
+          <h2>Contributing, Security &amp; Dual License</h2>
+        </div>
+        <div class="gov-grid">
+          <div class="gov-card">
+            <h3>Contributing &amp; Privacy Boundaries</h3>
+            <p>International ombuds offices, researchers, and translators are welcome to propose systemic analyses, translations, or comparative models.</p>
+            <ul>
+              <li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.en.md" target="_blank" rel="noopener noreferrer"><code>CONTRIBUTING.en.md</code></a> — Anonymization rules, ASCII naming, and PR checks.</li>
+              <li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer"><code>SECURITY.md</code></a> — Responsible KVKK/PII disclosure policy (never paste personal data into public Issues).</li>
+              <li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer"><code>CODE_OF_CONDUCT.md</code></a> — Participant conduct standards.</li>
+              <li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer"><code>CITATION.cff</code></a> — Machine-readable academic citation metadata (CFF 1.2.0).</li>
+            </ul>
+          </div>
+          <div class="gov-card">
+            <h3>Dual License Summary</h3>
+            <p>Full legal text is published in <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><code>LICENSE</code></a>:</p>
+            <ul>
+              <li><span class="pill-badge teal">CC BY-SA 4.0</span> — Documentation, guides, taxonomy, research reports, datasets, templates, and illustrations (<a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank" rel="noopener noreferrer">legal code</a>).</li>
+              <li><span class="pill-badge teal">MIT License</span> — Python verification/analysis scripts, tests, and the offline HTML/JS web portal &amp; calculator tools.</li>
+            </ul>
+            <p style="margin-top:10px;font-size:0.84rem;color:var(--text-muted);">
+              Strictly prohibited in repository contributions: real names, institutional identifiers linking to individuals, screenshots, recordings, chat dumps, or unverified accusations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>akademik-ayna (Academic Mirror)</h2>
+        <p>
+          Open-source research archive, taxonomy, and solution-design toolkit for Turkish higher education.
+          Documentation: <strong>CC BY-SA 4.0</strong> · Tools &amp; Portal Code: <strong>MIT License</strong>.
+        </p>
+        <div class="footer-links">
+          <a href="./index.html">Türkçe Portal</a>
+          <a href="./s/README.en.html">README.en.html</a>
+          <a href="./s/index.html">All Docs</a>
+          <a href="./sure-hesaplayici.html">Deadline Calculator</a>
+          <a href="https://github.com/bahattinyunus/akademik-ayna" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.en.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.en.md</a>
+          <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>
+          <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff</a>
+        </div>
+        <p style="margin-top:12px;color:#CCFBF1;font-size:0.83rem;">
+          <strong>Privacy: no trackers, no cookies, zero external CDNs. Everything runs locally.</strong>
+        </p>
+      </div>
+      <div class="disclaimer-box">
+        <strong>Disclaimer:</strong> All materials in this portal and linked repository are provided strictly for systemic analysis, comparative research, and general informational purposes. They do <strong>not</strong> constitute legal or medical advice. Verify statutory texts and deadlines against current official sources (<code>mevzuat.gov.tr</code>, <code>resmigazete.gov.tr</code>) and consult qualified counsel for individual cases.
+      </div>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var THEME_KEY = "akademik-ayna-theme";
+
+      function getCurrentTheme() {
+        var attr = document.documentElement.getAttribute("data-theme");
+        if (attr === "dark" || attr === "light") return attr;
+        try {
+          if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
+        } catch (_e) {}
+        return "light";
+      }
+
+      function applyTheme(theme, persist) {
+        var next = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        var metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) metaTheme.setAttribute("content", next === "dark" ? "#0B1220" : "#0F172A");
+        var btn = document.getElementById("theme-toggle");
+        var lbl = document.getElementById("theme-toggle-label");
+        if (btn) {
+          var isDark = next === "dark";
+          btn.setAttribute("aria-pressed", String(isDark));
+          btn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+          if (lbl) lbl.textContent = isDark ? "Light" : "Dark";
+        }
+        if (persist) {
+          try { localStorage.setItem(THEME_KEY, next); } catch (_e) {}
+        }
+      }
+
+      function initThemeToggle() {
+        applyTheme(getCurrentTheme(), false);
+        var btn = document.getElementById("theme-toggle");
+        if (btn) {
+          btn.addEventListener("click", function () {
+            applyTheme(getCurrentTheme() === "dark" ? "light" : "dark", true);
+          });
+        }
+        try {
+          if (window.matchMedia) {
+            var mq = window.matchMedia("(prefers-color-scheme: dark)");
+            if (typeof mq.addEventListener === "function") {
+              mq.addEventListener("change", function (e) {
+                var saved = null;
+                try { saved = localStorage.getItem(THEME_KEY); } catch (_err) {}
+                if (saved !== "dark" && saved !== "light") {
+                  applyTheme(e.matches ? "dark" : "light", false);
+                }
+              });
+            }
+          }
+        } catch (_e) {}
+      }
+
+      function hydrateFromData() {
+        var data = window.AKADEMIK_AYNA_DATA;
+        if (!data) return;
+
+        var k = data.ozet_kpi;
+        if (k) {
+          if (typeof k.alo170_kumulatif === "number") {
+            document.getElementById("en-kpi-alo170").textContent = k.alo170_kumulatif.toLocaleString("en-US");
+          }
+          if (k.universite_kamu_payi !== undefined && k.universite_kamu_payi !== null) {
+            document.getElementById("en-kpi-univ").textContent = String(k.universite_kamu_payi) + "%";
+          }
+          if (k.oruntu_sayisi !== undefined && k.oruntu_sayisi !== null) {
+            document.getElementById("en-kpi-codes").textContent = String(k.oruntu_sayisi);
+          }
+          if (k.arastirma_rapor_sayisi !== undefined && k.saha_rapor_sayisi !== undefined) {
+            document.getElementById("en-kpi-reports").textContent = String(k.arastirma_rapor_sayisi) + " + " + String(k.saha_rapor_sayisi);
+          }
+        }
+
+        if (Array.isArray(data.saha_calismalari)) {
+          document.getElementById("en-kpi-studies").textContent = String(data.saha_calismalari.length);
+        }
+
+        if (data.eksen_risk_matrisi) {
+          ["OA", "AA", "AD", "ID"].forEach(function (axis) {
+            var info = data.eksen_risk_matrisi[axis];
+            var badge = document.getElementById("axis-risk-" + axis);
+            if (info && badge) {
+              badge.textContent = String(info.toplam) + " codes · " + String(info.kritik) + " critical";
+            }
+          });
+        }
+
+        var note = document.getElementById("en-data-sync-note");
+        if (note && data.meta) {
+          note.textContent = "Live metrics loaded from ./data.js (" + (data.meta.surum || "dataset") + ", compiled " + (data.meta.derleme_tarihi || "locally") + ").";
+        }
+      }
+
+      initThemeToggle();
+      hydrateFromData();
+    })();
+  </script>
+</body>
+</html>

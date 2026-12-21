@@ -9,8 +9,14 @@ on:
       - veri-setleri/**
       - gorseller/**
       - araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/cevrimdisi-olay-gunlugu-ve-tani-araci.html
+      - araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py
+      - araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv
+      - araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json
+      - araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.md
       - araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py
       - araclar-ve-sablonlar/dogrulama-araclari/site_uret.py
+      - arastirmalar/**
+      - uygulama-rehberleri/**
       - ornek-vaka-calismalari/**
       - hizli-basvuru-kartlari/**
       - SECURITY.md

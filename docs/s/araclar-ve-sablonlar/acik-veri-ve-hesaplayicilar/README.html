@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Bu dizin, Anonim Kampüs İklim Anketi ile Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli belgelerini doğrudan çalıştırılabilir veri şemalarına, tamamen kurgusal/anonim örnek dosyalara ve sıfır…">
+  <meta name="color-scheme" content="light dark">
   <title>Açık Veri Şemaları ve İklim Anketi Hesaplayıcısı — akademik-ayna</title>
+  <script>(function(){try{var s=localStorage.getItem("akademik-ayna-theme");var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=(s==="dark"||s==="light")?s:(d?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(_e){}})();</script>
   <style>
 :root {
   --navy: #0F172A;
@@ -35,8 +37,28 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
+[data-theme="dark"] {
+  --ivory: #0B1220;
+  --surface: #111A2E;
+  --surface-alt: #182338;
+  --border: #2C3B57;
+  --border-soft: #22304A;
+  --teal-soft: #134E4A;
+  --teal-tint: #0E2F31;
+  --teal-dark: #2DD4BF;
+  --amber-soft: #452907;
+  --amber-tint: #291B07;
+  --text: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --code-bg: #070C17;
+  --code-fg: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ivory: #0B1220;
     --surface: #111A2E;
     --surface-alt: #182338;
@@ -884,8 +906,25 @@ a:hover {
   }
 }
 
+.theme-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
 @media print {
-  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer, .theme-btn {
     display: none !important;
   }
   body {
@@ -917,7 +956,7 @@ a:hover {
 </head>
 <body>
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
-  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../../index.html">Portal</a><a href="../../index.html" class="active">Dokümanlar</a><a href="../../../arac.html">Olay Günlüğü</a><a href="../../../karar-agaci.html">Karar Ağacı</a><a href="../../../quiz.html">Öz-Test</a></nav></div></header>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../../index.html">Portal</a><a href="../../index.html" class="active">Dokümanlar</a><a href="../../../arac.html">Olay Günlüğü</a><a href="../../../dilekce-araci.html">Dilekçe Stüdyosu</a><a href="../../../iklim-analiz.html">İklim Lab</a><a href="../../../sure-hesaplayici.html">Süre Hesaplayıcı</a><a href="../../../karar-agaci.html">Karar Ağacı</a><a href="../../../quiz.html">Öz-Test</a><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Koyu temaya geç">☾ Koyu</button></nav></div></header>
   <div class="page-shell">
     <nav class="breadcrumb" aria-label="Sayfa konumu">
       <a href="../../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araçlar ve Şablonlar</span><span aria-hidden="true">/</span><span>Açık Veri Şemaları ve İklim Anketi Hesaplayıcısı</span>
@@ -935,6 +974,8 @@ a:hover {
 <li class="toc-h3"><a href="#temel-komutlar">Temel Komutlar</a></li>
 <li class="toc-h3"><a href="#hesaplanan-boyutlar-ve-metrikler">Hesaplanan Boyutlar ve Metrikler</a></li>
 <li class="toc-h2"><a href="#dilekceureticipy-kullanımı">dilekceuretici.py Kullanımı</a></li>
+<li class="toc-h2"><a href="#seffaflikraporudogrulayicipy-kullanımı">seffaflikraporudogrulayici.py Kullanımı</a></li>
+<li class="toc-h2"><a href="#çevrimdışı-web-karşılıkları-docs">Çevrimdışı Web Karşılıkları (docs/)</a></li>
 <li class="toc-h2"><a href="#güvenlik-ve-k-anonimlik-ilkeleri">Güvenlik ve k-Anonimlik İlkeleri</a></li>
 <li class="toc-h2"><a href="#lisans">Lisans</a></li>
 </ul></details>
@@ -959,6 +1000,9 @@ a:hover {
 <tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv" target="_blank" rel="noopener noreferrer">ornek_iklim_anketi_ozet.csv</a></td><td style="text-align:left">Örnek CSV</td><td style="text-align:left">25 kapalı uçlu madde (<code>q01</code>–<code>q25</code>, 1–5 Likert) ve 3 kurgusal birim içeren örnek anket verisi (<code>BIRIM_A</code>: 14, <code>BIRIM_B</code>: 12, <code>BIRIM_C</code>: 7 yanıt).</td></tr>
 <tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py" target="_blank" rel="noopener noreferrer">iklim_analiz.py</a></td><td style="text-align:left">Python 3.10+ CLI</td><td style="text-align:left">Sıfır dış bağımlılıklı analiz aracı. k-anonimlik birincil/ikincil bastırma, dağılım ölçüleri, Bottom-2-Box, Cronbach α ve risk sınıflandırması üretir.</td></tr>
 <tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py" target="_blank" rel="noopener noreferrer">dilekce_uretici.py</a></td><td style="text-align:left">Python 3.10+ CLI</td><td style="text-align:left">%100 yerel, sıfır dış bağımlılıklı dilekçe taslağı üretici. <code>1</code>–<code>11</code> numaralı tüm şablonları (<code>--list</code>, <code>--sample</code>, <code>--json-input</code>, <code>--interactive</code>, <code>--output</code>) hukuki uyarı ve EBYS hatırlatmasıyla üretir.</td></tr>
+<tr><td style="text-align:left"><code>seffaflik_raporu_dogrulayici.py</code></td><td style="text-align:left">Python 3.10+ CLI <em>(tarayıcı dışı)</em></td><td style="text-align:left"><code>seffaflik_raporu_sema.json</code> şemasına göre yıllık şeffaflık raporu JSON dosyalarının yapısal uyumunu, toplam tutarlılığını ve <code>SUPPRESSED_K10</code> / <code>SUPPRESSED_SECONDARY</code> bastırma kurallarını doğrulayan yerel CLI aracı (çıkış kodu <code>0</code> = geçerli).</td></tr>
+<tr><td style="text-align:left"><code>docs/iklim-analiz.html</code></td><td style="text-align:left">Çevrimdışı Web Arayüzü</td><td style="text-align:left"><code>iklim_analiz.py</code> hesaplamalarının sunucuya veri göndermeden tarayıcıda çalışan etkileşimli web karşılığı.</td></tr>
+<tr><td style="text-align:left"><code>docs/dilekce-araci.html</code></td><td style="text-align:left">Çevrimdışı Web Arayüzü</td><td style="text-align:left"><code>dilekce_uretici.py</code> şablonlarının tarayıcıda %100 yerel çalışan dilekçe taslağı üretme arayüzü.</td></tr>
 </tbody>
 </table></div>
 
@@ -1039,6 +1083,28 @@ a:hover {
 
 <pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --template 11 --interactive</code></pre>
 
+<h2 id="seffaflikraporudogrulayicipy-kullanımı"><code>seffaflik_raporu_dogrulayici.py</code> Kullanımı <a class="heading-anchor" href="#seffaflikraporudogrulayicipy-kullanımı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Yıllık anonim şeffaflık raporu JSON dosyalarını Senato onayı ve kamuoyu duyurusu öncesinde <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_sema.json" target="_blank" rel="noopener noreferrer">seffaflik_raporu_sema.json</a> şemasına, toplam tutarlılığına ve <code>SUPPRESSED_K10</code> / <code>SUPPRESSED_SECONDARY</code> kurallarına karşı yerel olarak doğrulamak için kullanılır. Süreç bütünlüğü ve onay rubriği için bkz. <a href="../../uygulama-rehberleri/yillik-seffaflik-raporu-hazirlama-kilavuzu.html">Yıllık Şeffaflık Raporu Hazırlama Kılavuzu</a>.</p>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_dogrulayici.py \
+  araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json</code></pre>
+
+<p>Windows PowerShell tek satır örneği:</p>
+
+<pre class="code-block" data-lang="powershell"><code class="language-powershell">python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_dogrulayici.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json</code></pre>
+
+<p>Yayımlama öncesinde <code>seffaflik_raporu_dogrulayici.py</code> ile birlikte PII ve bağlantı taraması yapan <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/dogrulama-araclari/kontroller.py" target="_blank" rel="noopener noreferrer">kontroller.py</a> aracının da <strong><code>exit code = 0</code></strong> ile tamamlanması beklenir.</p>
+
+<h2 id="çevrimdışı-web-karşılıkları-docs">Çevrimdışı Web Karşılıkları (<code>docs/</code>) <a class="heading-anchor" href="#çevrimdışı-web-karşılıkları-docs" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>CLI araçlarını terminal kurmadan, %100 yerel ve ağ bağlantısı gerektirmeden tarayıcıda kullanmak için iki web karşılığı planlanmıştır:</p>
+
+<ul>
+<li><strong><code>docs/iklim-analiz.html</code>:</strong> <code>iklim_analiz.py</code> aracının tarayıcı tabanlı karşılığı (<code>k &gt;= 10</code> birincil ve ikincil bastırma, boyut skorları, Bottom-2-Box ve Cronbach α çıktıları).</li>
+<li><strong><code>docs/dilekce-araci.html</code>:</strong> <code>dilekce_uretici.py</code> aracının tarayıcı tabanlı karşılığı (<code>1</code>–<code>11</code> numaralı dilekçe iskeletlerinin yer tutucularla yerel olarak doldurulması ve dışa aktarılması).</li>
+</ul>
+
 <h2 id="güvenlik-ve-k-anonimlik-ilkeleri">Güvenlik ve k-Anonimlik İlkeleri <a class="heading-anchor" href="#güvenlik-ve-k-anonimlik-ilkeleri" aria-label="Bu başlığa bağlantı">#</a></h2>
 
 <ol>
@@ -1056,7 +1122,7 @@ a:hover {
 <p>Bu depodaki <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">çift lisans yapısı</a> uyarınca:</p>
 
 <ul>
-<li><strong><code>iklim_analiz.py</code></strong> ve <strong><code>dilekce_uretici.py</code></strong> kaynak kodları <strong>MIT Lisansı</strong> ile lisanslanmıştır.</li>
+<li><strong><code>iklim_analiz.py</code></strong>, <strong><code>dilekce_uretici.py</code></strong> ve <strong><code>seffaflik_raporu_dogrulayici.py</code></strong> kaynak kodları <strong>MIT Lisansı</strong> ile lisanslanmıştır.</li>
 <li>Bu <code>README.md</code>, şema açıklamaları ve örnek şablon/veri belgeleri <strong>CC BY-SA 4.0</strong> ile sunulmaktadır.</li>
 </ul>
         </article>
@@ -1070,11 +1136,14 @@ a:hover {
 <li class="toc-h3"><a href="#temel-komutlar">Temel Komutlar</a></li>
 <li class="toc-h3"><a href="#hesaplanan-boyutlar-ve-metrikler">Hesaplanan Boyutlar ve Metrikler</a></li>
 <li class="toc-h2"><a href="#dilekceureticipy-kullanımı">dilekceuretici.py Kullanımı</a></li>
+<li class="toc-h2"><a href="#seffaflikraporudogrulayicipy-kullanımı">seffaflikraporudogrulayici.py Kullanımı</a></li>
+<li class="toc-h2"><a href="#çevrimdışı-web-karşılıkları-docs">Çevrimdışı Web Karşılıkları (docs/)</a></li>
 <li class="toc-h2"><a href="#güvenlik-ve-k-anonimlik-ilkeleri">Güvenlik ve k-Anonimlik İlkeleri</a></li>
 <li class="toc-h2"><a href="#lisans">Lisans</a></li>
 </ul></aside>
     </div>
   </div>
   <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+  <script>(function(){var b=document.getElementById("theme-toggle");if(!b)return;function sync(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";b.setAttribute("aria-pressed",t==="dark"?"true":"false");b.setAttribute("aria-label",t==="dark"?"Açık temaya geç":"Koyu temaya geç");b.textContent=t==="dark"?"☀ Açık":"☾ Koyu";}sync();b.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";var next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("akademik-ayna-theme",next);}catch(_e){}sync();});})();</script>
 </body>
 </html>

@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Bu dosya, akademik-ayna deposundaki sürümlerin Keep a Changelog düzeninde özet tarihçesini sunar. Proje Anlamsal Sürümleme yaklaşımını takip eder.">
+  <meta name="color-scheme" content="light dark">
   <title>Değişiklik Günlüğü (Changelog) — akademik-ayna</title>
+  <script>(function(){try{var s=localStorage.getItem("akademik-ayna-theme");var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=(s==="dark"||s==="light")?s:(d?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(_e){}})();</script>
   <style>
 :root {
   --navy: #0F172A;
@@ -35,8 +37,28 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
+[data-theme="dark"] {
+  --ivory: #0B1220;
+  --surface: #111A2E;
+  --surface-alt: #182338;
+  --border: #2C3B57;
+  --border-soft: #22304A;
+  --teal-soft: #134E4A;
+  --teal-tint: #0E2F31;
+  --teal-dark: #2DD4BF;
+  --amber-soft: #452907;
+  --amber-tint: #291B07;
+  --text: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --code-bg: #070C17;
+  --code-fg: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ivory: #0B1220;
     --surface: #111A2E;
     --surface-alt: #182338;
@@ -884,8 +906,25 @@ a:hover {
   }
 }
 
+.theme-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
 @media print {
-  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer, .theme-btn {
     display: none !important;
   }
   body {
@@ -917,7 +956,7 @@ a:hover {
 </head>
 <body>
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
-  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../index.html">Portal</a><a href="index.html" class="active">Dokümanlar</a><a href="../arac.html">Olay Günlüğü</a><a href="../karar-agaci.html">Karar Ağacı</a><a href="../quiz.html">Öz-Test</a></nav></div></header>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../index.html">Portal</a><a href="index.html" class="active">Dokümanlar</a><a href="../arac.html">Olay Günlüğü</a><a href="../dilekce-araci.html">Dilekçe Stüdyosu</a><a href="../iklim-analiz.html">İklim Lab</a><a href="../sure-hesaplayici.html">Süre Hesaplayıcı</a><a href="../karar-agaci.html">Karar Ağacı</a><a href="../quiz.html">Öz-Test</a><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Koyu temaya geç">☾ Koyu</button></nav></div></header>
   <div class="page-shell">
     <nav class="breadcrumb" aria-label="Sayfa konumu">
       <a href="../index.html">Portal</a><span aria-hidden="true">/</span><a href="index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Genel Bakış ve Başvuru</span><span aria-hidden="true">/</span><span>Değişiklik Günlüğü (Changelog)</span>
@@ -930,38 +969,74 @@ a:hover {
             <span class="source-pill">CHANGELOG.md</span>
           </div>
           <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
-<li class="toc-h2"><a href="#300---2026-12-21">[3.0.0] - 2026-12-21</a></li>
+<li class="toc-h2"><a href="#400---2026-12-21">[4.0.0] - 2026-12-21</a></li>
 <li class="toc-h3"><a href="#eklendi">Eklendi</a></li>
 <li class="toc-h3"><a href="#değiştirildi">Değiştirildi</a></li>
-<li class="toc-h2"><a href="#200---2026-12-21">[2.0.0] - 2026-12-21</a></li>
+<li class="toc-h2"><a href="#300---2026-12-21">[3.0.0] - 2026-12-21</a></li>
 <li class="toc-h3"><a href="#eklendi-1">Eklendi</a></li>
-<li class="toc-h2"><a href="#110---2026-12-21">[1.1.0] - 2026-12-21</a></li>
-<li class="toc-h3"><a href="#eklendi-2">Eklendi</a></li>
 <li class="toc-h3"><a href="#değiştirildi-1">Değiştirildi</a></li>
-<li class="toc-h2"><a href="#100---2026-12-21">[1.0.0] - 2026-12-21</a></li>
+<li class="toc-h2"><a href="#200---2026-12-21">[2.0.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-2">Eklendi</a></li>
+<li class="toc-h2"><a href="#110---2026-12-21">[1.1.0] - 2026-12-21</a></li>
 <li class="toc-h3"><a href="#eklendi-3">Eklendi</a></li>
 <li class="toc-h3"><a href="#değiştirildi-2">Değiştirildi</a></li>
-<li class="toc-h2"><a href="#040---2026-12-21">[0.4.0] - 2026-12-21</a></li>
+<li class="toc-h2"><a href="#100---2026-12-21">[1.0.0] - 2026-12-21</a></li>
 <li class="toc-h3"><a href="#eklendi-4">Eklendi</a></li>
 <li class="toc-h3"><a href="#değiştirildi-3">Değiştirildi</a></li>
-<li class="toc-h2"><a href="#030---2026-12-21">[0.3.0] - 2026-12-21</a></li>
+<li class="toc-h2"><a href="#040---2026-12-21">[0.4.0] - 2026-12-21</a></li>
 <li class="toc-h3"><a href="#eklendi-5">Eklendi</a></li>
-<li class="toc-h2"><a href="#020---2026-12-21">[0.2.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#değiştirildi-4">Değiştirildi</a></li>
+<li class="toc-h2"><a href="#030---2026-12-21">[0.3.0] - 2026-12-21</a></li>
 <li class="toc-h3"><a href="#eklendi-6">Eklendi</a></li>
-<li class="toc-h2"><a href="#010---2026-12-21">[0.1.0] - 2026-12-21</a></li>
+<li class="toc-h2"><a href="#020---2026-12-21">[0.2.0] - 2026-12-21</a></li>
 <li class="toc-h3"><a href="#eklendi-7">Eklendi</a></li>
+<li class="toc-h2"><a href="#010---2026-12-21">[0.1.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-8">Eklendi</a></li>
 </ul></details>
           <h1 id="değişiklik-günlüğü-changelog">Değişiklik Günlüğü (Changelog) <a class="heading-anchor" href="#değişiklik-günlüğü-changelog" aria-label="Bu başlığa bağlantı">#</a></h1>
 
 <p>Bu dosya, <code>akademik-ayna</code> deposundaki sürümlerin <a href="https://keepachangelog.com/tr/1.1.0/" target="_blank" rel="noopener noreferrer">Keep a Changelog</a> düzeninde özet tarihçesini sunar. Proje <a href="https://semver.org/lang/tr/" target="_blank" rel="noopener noreferrer">Anlamsal Sürümleme</a> yaklaşımını takip eder.</p>
 
 <blockquote>
-<p><strong>Not:</strong> <code>0.1.0</code>–<code>0.3.0</code> fazları depo kurulumunda tek başlangıç commit'i altında birlikte oluşturulmuş; <code>0.4.0</code>, <code>1.0.0</code>, <code>1.1.0</code>, <code>2.0.0</code> ve <code>3.0.0</code> sürümleri sonraki genişleme commit'lerinde yayınlanmıştır.</p>
+<p><strong>Not:</strong> <code>0.1.0</code>–<code>0.3.0</code> fazları depo kurulumunda tek başlangıç commit'i altında birlikte oluşturulmuş; <code>0.4.0</code>, <code>1.0.0</code>, <code>1.1.0</code>, <code>2.0.0</code>, <code>3.0.0</code> ve <code>4.0.0</code> sürümleri sonraki genişleme commit'lerinde yayınlanmıştır.</p>
 </blockquote>
+
+<h2 id="400---2026-12-21">[4.0.0] - 2026-12-21 <a class="heading-anchor" href="#400---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="eklendi">Eklendi <a class="heading-anchor" href="#eklendi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>3 yeni %100 çevrimdışı web aracı ve İngilizce portal (<code>docs/</code>):</strong>
+<ul>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/dilekce-araci.html" target="_blank" rel="noopener noreferrer"><code>docs/dilekce-araci.html</code></a>: RAM içi çalışan 11 kurumsal dilekçe iskeleti + 12 yazılı teyit/sınır koyma e-postası üreticisi, canlı KVKK/PII ve EBYS ön kontrol paneli.</li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/iklim-analiz.html" target="_blank" rel="noopener noreferrer"><code>docs/iklim-analiz.html</code></a>: Tarayıcı içi CSV kampüs iklim anketi analiz aracı (<code>k &gt;= 10</code> birincil/ikincil bastırma, Cronbach α, R-7 IQR, SVG grafik) ve yıllık şeffaflık raporu JSON şema/sızıntı doğrulayıcısı.</li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/sure-hesaplayici.html" target="_blank" rel="noopener noreferrer"><code>docs/sure-hesaplayici.html</code></a>: <code>2577 İYUK</code>, <code>6328 KDK</code>, <code>6701 TİHEK</code>, <code>4982</code> ve <code>2547 m. 53/C</code> süre/zamanaşımı hesaplayıcısı ve RFC 5545 <code>.ics</code> takvim hatırlatıcısı üreticisi.</li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/en.html" target="_blank" rel="noopener noreferrer"><code>docs/en.html</code></a>: Uluslararası araştırmacılar ve ombudsman ağları için İngilizce web portalı.</li>
+</ul></li>
+<li><strong>Şeffaflık raporu doğrulayıcı CLI ve testleri:</strong>
+<ul>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_dogrulayici.py" target="_blank" rel="noopener noreferrer"><code>seffaflik_raporu_dogrulayici.py</code></a> (JSON şema + çapraz tablo ikincil bastırma sızıntısı denetimi).</li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/tests/test_seffaflik_dogrulayici.py" target="_blank" rel="noopener noreferrer"><code>tests/test_seffaflik_dogrulayici.py</code></a> birim test paketi.</li>
+</ul></li>
+<li><strong>Yeni araştırma raporu (#13) ve uygulama kiti (#5):</strong>
+<ul>
+<li><a href="arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.html"><code>arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md</code></a> (<code>2547 m. 53/A</code>, YÖK/TÜBİTAK etik, ICMJE, NISO CRediT, ALLEA 2023, COPE).</li>
+<li><a href="uygulama-rehberleri/yillik-seffaflik-raporu-hazirlama-kilavuzu.html"><code>uygulama-rehberleri/yillik-seffaflik-raporu-hazirlama-kilavuzu.md</code></a> (6 aşamalı ombudsmanlık yıllık rapor SOP'u).</li>
+</ul></li>
+<li><strong>Çapraz platform satır sonu tutarlılığı:</strong> <code>.gitattributes</code> (<code>eol=lf</code>) eklendi.</li>
+</ul>
+
+<h3 id="değiştirildi">Değiştirildi <a class="heading-anchor" href="#değiştirildi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py" target="_blank" rel="noopener noreferrer"><code>site_senkronize.py</code></a> artık <code>docs/sablon-verisi.js</code> paketini de deterministik üretiyor (<code>surum: v4.0</code>) ve metin dosyalarında CRLF/LF toleranslı <code>--check</code> yapıyor.</li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/dogrulama-araclari/site_uret.py" target="_blank" rel="noopener noreferrer"><code>site_uret.py</code></a> tüm <code>docs/s/</code> sayfalarına manuel koyu/açık tema anahtarı (<code>data-theme</code>), yeni araç bağlantıları, <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> desteği ve CRLF/LF toleranslı <code>--check</code> kazandı (<strong>93 doküman sayfası</strong>).</li>
+<li><a href="../index.html"><code>docs/index.html</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/sw.js" target="_blank" rel="noopener noreferrer"><code>docs/sw.js</code></a> (<code>v4</code>), <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/manifest.webmanifest" target="_blank" rel="noopener noreferrer"><code>docs/manifest.webmanifest</code></a> (<code>shortcuts</code>), <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/sitemap.xml" target="_blank" rel="noopener noreferrer"><code>docs/sitemap.xml</code></a>, <a href="README.html"><code>README.md</code></a>, <a href="README.en.html"><code>README.en.md</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer"><code>CITATION.cff</code></a> ve GitHub Actions iş akışları <code>v4.0.0</code> sürümüne güncellendi.</li>
+</ul>
 
 <h2 id="300---2026-12-21">[3.0.0] - 2026-12-21 <a class="heading-anchor" href="#300---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<h3 id="eklendi">Eklendi <a class="heading-anchor" href="#eklendi" aria-label="Bu başlığa bağlantı">#</a></h3>
+<h3 id="eklendi-1">Eklendi <a class="heading-anchor" href="#eklendi-1" aria-label="Bu başlığa bağlantı">#</a></h3>
 
 <ul>
 <li>Sıfır bağımlılıklı Markdown → HTML statik site üreticisi <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/dogrulama-araclari/site_uret.py" target="_blank" rel="noopener noreferrer"><code>site_uret.py</code></a> ve Türkçe karakter duyarsız tam metin aramalı <strong>91 sayfalık</strong> <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/s/index.html" target="_blank" rel="noopener noreferrer"><code>docs/s/</code></a> doküman sitesi (<code>docs/s/arama-indeksi.js</code>, <code>docs/assets/gorseller/</code>).</li>
@@ -974,7 +1049,7 @@ a:hover {
 <li>Yeni birim testleri: <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/tests/test_site_uret.py" target="_blank" rel="noopener noreferrer"><code>tests/test_site_uret.py</code></a> ve <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/tests/test_harici_link.py" target="_blank" rel="noopener noreferrer"><code>tests/test_harici_link.py</code></a>.</li>
 </ul>
 
-<h3 id="değiştirildi">Değiştirildi <a class="heading-anchor" href="#değiştirildi" aria-label="Bu başlığa bağlantı">#</a></h3>
+<h3 id="değiştirildi-1">Değiştirildi <a class="heading-anchor" href="#değiştirildi-1" aria-label="Bu başlığa bağlantı">#</a></h3>
 
 <ul>
 <li><a href="README.html"><code>README.md</code></a>, <a href="README.en.html"><code>README.en.md</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer"><code>docs/README.md</code></a> ve <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer"><code>CITATION.cff</code></a> <code>v3.0.0</code> sürümüne ve canlıportal bağlantılarına güncellendi.</li>
@@ -983,7 +1058,7 @@ a:hover {
 
 <h2 id="200---2026-12-21">[2.0.0] - 2026-12-21 <a class="heading-anchor" href="#200---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<h3 id="eklendi-1">Eklendi <a class="heading-anchor" href="#eklendi-1" aria-label="Bu başlığa bağlantı">#</a></h3>
+<h3 id="eklendi-2">Eklendi <a class="heading-anchor" href="#eklendi-2" aria-label="Bu başlığa bağlantı">#</a></h3>
 
 <ul>
 <li>Akademik atıf üstverisi için CFF 1.2.0 formatında <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer"><code>CITATION.cff</code></a> dosyası.</li>
@@ -993,7 +1068,7 @@ a:hover {
 
 <h2 id="110---2026-12-21">[1.1.0] - 2026-12-21 <a class="heading-anchor" href="#110---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<h3 id="eklendi-2">Eklendi <a class="heading-anchor" href="#eklendi-2" aria-label="Bu başlığa bağlantı">#</a></h3>
+<h3 id="eklendi-3">Eklendi <a class="heading-anchor" href="#eklendi-3" aria-label="Bu başlığa bağlantı">#</a></h3>
 
 <ul>
 <li><a href="saha-istihbarati/README.html"><code>saha-istihbarati/</code></a> altında 8 saha istihbaratı raporu:
@@ -1015,7 +1090,7 @@ a:hover {
 </ul></li>
 </ul>
 
-<h3 id="değiştirildi-1">Değiştirildi <a class="heading-anchor" href="#değiştirildi-1" aria-label="Bu başlığa bağlantı">#</a></h3>
+<h3 id="değiştirildi-2">Değiştirildi <a class="heading-anchor" href="#değiştirildi-2" aria-label="Bu başlığa bağlantı">#</a></h3>
 
 <ul>
 <li><a href="vaka-taksonomisi/README.html"><code>vaka-taksonomisi/</code></a> dört eksendeki örüntü kodu sayısı <strong>22 → 30</strong> (<code>OA-01..08</code>, <code>AA-01..08</code>, <code>AD-01..07</code>, <code>ID-01..07</code>) olacak şekilde genişletildi.</li>
@@ -1027,7 +1102,7 @@ a:hover {
 
 <h2 id="100---2026-12-21">[1.0.0] - 2026-12-21 <a class="heading-anchor" href="#100---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<h3 id="eklendi-3">Eklendi <a class="heading-anchor" href="#eklendi-3" aria-label="Bu başlığa bağlantı">#</a></h3>
+<h3 id="eklendi-4">Eklendi <a class="heading-anchor" href="#eklendi-4" aria-label="Bu başlığa bağlantı">#</a></h3>
 
 <ul>
 <li><a href="rol-rehberleri/README.html"><code>rol-rehberleri/</code></a> altında 5 rol bazlı rehber (<code>lisans-ogrencisi-rehberi.md</code>, <code>lisansustu-ve-arastirma-gorevlisi-rehberi.md</code>, <code>akademisyen-ve-idari-personel-rehberi.md</code>, <code>tanik-ve-destekci-rehberi.md</code>, <code>yonetici-ve-bolum-baskani-rehberi.md</code>).</li>
@@ -1053,7 +1128,7 @@ a:hover {
 <li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/gorseller/README.md" target="_blank" rel="noopener noreferrer"><code>gorseller/</code></a> altında 6 yeni görsel: <code>acik-veri-ve-k-anonimlik.jpg</code>, <code>danismanlik-mutabakat-koprusu.jpg</code>, <code>mevzuat-ve-reform-mimarisi.jpg</code>, <code>disiplinler-arasi-kampus.svg</code>, <code>rol-rehberleri-pusula.svg</code>, <code>seyirci-mudahalesi-dayanisma.svg</code>.</li>
 </ul>
 
-<h3 id="değiştirildi-2">Değiştirildi <a class="heading-anchor" href="#değiştirildi-2" aria-label="Bu başlığa bağlantı">#</a></h3>
+<h3 id="değiştirildi-3">Değiştirildi <a class="heading-anchor" href="#değiştirildi-3" aria-label="Bu başlığa bağlantı">#</a></h3>
 
 <ul>
 <li><a href="araclar-ve-sablonlar/dilekce-iskeletleri.html"><code>araclar-ve-sablonlar/dilekce-iskeletleri.md</code></a> genişletildi; <a href="cozum-tasarimlari/ombudsmanlik-modeli.html"><code>cozum-tasarimlari/ombudsmanlik-modeli.md</code></a> ve <a href="araclar-ve-sablonlar/kampus-iklim-anketi.html"><code>araclar-ve-sablonlar/kampus-iklim-anketi.md</code></a> açık veri araçlarıyla ilişkilendirildi.</li>
@@ -1062,7 +1137,7 @@ a:hover {
 
 <h2 id="040---2026-12-21">[0.4.0] - 2026-12-21 <a class="heading-anchor" href="#040---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<h3 id="eklendi-4">Eklendi <a class="heading-anchor" href="#eklendi-4" aria-label="Bu başlığa bağlantı">#</a></h3>
+<h3 id="eklendi-5">Eklendi <a class="heading-anchor" href="#eklendi-5" aria-label="Bu başlığa bağlantı">#</a></h3>
 
 <ul>
 <li><a href="arastirmalar/README.html"><code>arastirmalar/</code></a> altında 10 araştırma raporu:
@@ -1081,7 +1156,7 @@ a:hover {
 <li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/gorseller/README.md" target="_blank" rel="noopener noreferrer"><code>gorseller/</code></a> dizini ve 8 editoryal illüstrasyon (<code>hero-akademik-ayna.jpg</code>, <code>dort-iliski-ekseni.jpg</code>, <code>kok-neden-buzdagi.jpg</code>, <code>cozum-mimarisi-ombudsman.jpg</code>, <code>hukuki-yol-haritasi.jpg</code>, <code>suskunluk-sarmali.jpg</code>, <code>acik-arsiv-ve-kampus-iklimi.jpg</code>, <code>seffaf-degerlendirme-ve-es-danismanlik.jpg</code>).</li>
 </ul>
 
-<h3 id="değiştirildi-3">Değiştirildi <a class="heading-anchor" href="#değiştirildi-3" aria-label="Bu başlığa bağlantı">#</a></h3>
+<h3 id="değiştirildi-4">Değiştirildi <a class="heading-anchor" href="#değiştirildi-4" aria-label="Bu başlığa bağlantı">#</a></h3>
 
 <ul>
 <li><a href="kaynakca/resmi-raporlar-ve-makaleler.html"><code>kaynakca/resmi-raporlar-ve-makaleler.md</code></a>, kök neden analizleri, çözüm tasarımları ve <a href="README.html"><code>README.md</code></a> araştırma raporları ve görsellerle çapraz bağlandı.</li>
@@ -1090,7 +1165,7 @@ a:hover {
 
 <h2 id="030---2026-12-21">[0.3.0] - 2026-12-21 <a class="heading-anchor" href="#030---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<h3 id="eklendi-5">Eklendi <a class="heading-anchor" href="#eklendi-5" aria-label="Bu başlığa bağlantı">#</a></h3>
+<h3 id="eklendi-6">Eklendi <a class="heading-anchor" href="#eklendi-6" aria-label="Bu başlığa bağlantı">#</a></h3>
 
 <ul>
 <li>Birincil kaynakça: <a href="kaynakca/resmi-raporlar-ve-makaleler.html"><code>kaynakca/resmi-raporlar-ve-makaleler.md</code></a>.</li>
@@ -1103,7 +1178,7 @@ a:hover {
 
 <h2 id="020---2026-12-21">[0.2.0] - 2026-12-21 <a class="heading-anchor" href="#020---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<h3 id="eklendi-6">Eklendi <a class="heading-anchor" href="#eklendi-6" aria-label="Bu başlığa bağlantı">#</a></h3>
+<h3 id="eklendi-7">Eklendi <a class="heading-anchor" href="#eklendi-7" aria-label="Bu başlığa bağlantı">#</a></h3>
 
 <ul>
 <li>Dört ilişki ekseninde yapılandırılmış vaka taksonomisi (<a href="vaka-taksonomisi/README.html"><code>vaka-taksonomisi/README.md</code></a>):
@@ -1123,7 +1198,7 @@ a:hover {
 
 <h2 id="010---2026-12-21">[0.1.0] - 2026-12-21 <a class="heading-anchor" href="#010---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<h3 id="eklendi-7">Eklendi <a class="heading-anchor" href="#eklendi-7" aria-label="Bu başlığa bağlantı">#</a></h3>
+<h3 id="eklendi-8">Eklendi <a class="heading-anchor" href="#eklendi-8" aria-label="Bu başlığa bağlantı">#</a></h3>
 
 <ul>
 <li>Depo kimliği ve yönetişim belgeleri: <a href="README.html"><code>README.md</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><code>CONTRIBUTING.md</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer"><code>CODE_OF_CONDUCT.md</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><code>LICENSE</code></a> (çift lisans: CC BY-SA 4.0 &amp; MIT), <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/.gitignore" target="_blank" rel="noopener noreferrer"><code>.gitignore</code></a>.</li>
@@ -1137,29 +1212,33 @@ a:hover {
         </nav>
       </main>
       <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
-<li class="toc-h2"><a href="#300---2026-12-21">[3.0.0] - 2026-12-21</a></li>
+<li class="toc-h2"><a href="#400---2026-12-21">[4.0.0] - 2026-12-21</a></li>
 <li class="toc-h3"><a href="#eklendi">Eklendi</a></li>
 <li class="toc-h3"><a href="#değiştirildi">Değiştirildi</a></li>
-<li class="toc-h2"><a href="#200---2026-12-21">[2.0.0] - 2026-12-21</a></li>
+<li class="toc-h2"><a href="#300---2026-12-21">[3.0.0] - 2026-12-21</a></li>
 <li class="toc-h3"><a href="#eklendi-1">Eklendi</a></li>
-<li class="toc-h2"><a href="#110---2026-12-21">[1.1.0] - 2026-12-21</a></li>
-<li class="toc-h3"><a href="#eklendi-2">Eklendi</a></li>
 <li class="toc-h3"><a href="#değiştirildi-1">Değiştirildi</a></li>
-<li class="toc-h2"><a href="#100---2026-12-21">[1.0.0] - 2026-12-21</a></li>
+<li class="toc-h2"><a href="#200---2026-12-21">[2.0.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-2">Eklendi</a></li>
+<li class="toc-h2"><a href="#110---2026-12-21">[1.1.0] - 2026-12-21</a></li>
 <li class="toc-h3"><a href="#eklendi-3">Eklendi</a></li>
 <li class="toc-h3"><a href="#değiştirildi-2">Değiştirildi</a></li>
-<li class="toc-h2"><a href="#040---2026-12-21">[0.4.0] - 2026-12-21</a></li>
+<li class="toc-h2"><a href="#100---2026-12-21">[1.0.0] - 2026-12-21</a></li>
 <li class="toc-h3"><a href="#eklendi-4">Eklendi</a></li>
 <li class="toc-h3"><a href="#değiştirildi-3">Değiştirildi</a></li>
-<li class="toc-h2"><a href="#030---2026-12-21">[0.3.0] - 2026-12-21</a></li>
+<li class="toc-h2"><a href="#040---2026-12-21">[0.4.0] - 2026-12-21</a></li>
 <li class="toc-h3"><a href="#eklendi-5">Eklendi</a></li>
-<li class="toc-h2"><a href="#020---2026-12-21">[0.2.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#değiştirildi-4">Değiştirildi</a></li>
+<li class="toc-h2"><a href="#030---2026-12-21">[0.3.0] - 2026-12-21</a></li>
 <li class="toc-h3"><a href="#eklendi-6">Eklendi</a></li>
-<li class="toc-h2"><a href="#010---2026-12-21">[0.1.0] - 2026-12-21</a></li>
+<li class="toc-h2"><a href="#020---2026-12-21">[0.2.0] - 2026-12-21</a></li>
 <li class="toc-h3"><a href="#eklendi-7">Eklendi</a></li>
+<li class="toc-h2"><a href="#010---2026-12-21">[0.1.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-8">Eklendi</a></li>
 </ul></aside>
     </div>
   </div>
   <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+  <script>(function(){var b=document.getElementById("theme-toggle");if(!b)return;function sync(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";b.setAttribute("aria-pressed",t==="dark"?"true":"false");b.setAttribute("aria-label",t==="dark"?"Açık temaya geç":"Koyu temaya geç");b.textContent=t==="dark"?"☀ Açık":"☾ Koyu";}sync();b.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";var next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("akademik-ayna-theme",next);}catch(_e){}sync();});})();</script>
 </body>
 </html>

@@ -223,11 +223,30 @@ class TestCheckModeAndGeneratedSite(unittest.TestCase):
             errs = site_uret.check_outputs(expected, root)
             self.assertTrue(any("[FARKLI]" in e for e in errs))
 
+            # CRLF/LF toleransı doğrulaması
+            site_uret.write_outputs(expected, root)
+            crlf_bytes = expected[readme_html].replace(b"\n", b"\r\n")
+            readme_html.write_bytes(crlf_bytes)
+            self.assertEqual(site_uret.check_outputs(expected, root), [])
+
             # Fazla dosya algılama
             extra = root / "docs" / "s" / "eski.html"
             extra.write_text("eski", encoding="utf-8")
             errs = site_uret.check_outputs(expected, root)
             self.assertTrue(any("[FAZLA]" in e for e in errs))
+
+    def test_generated_pages_include_theme_toggle(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "README.md").write_text("# Tema Testi\n\nParagraf.\n", encoding="utf-8")
+            expected, _ = site_uret.build_site_outputs(root)
+            site_uret.write_outputs(expected, root)
+            doc_html = (root / "docs" / "s" / "README.html").read_text(encoding="utf-8")
+            idx_html = (root / "docs" / "s" / "index.html").read_text(encoding="utf-8")
+            for content in (doc_html, idx_html):
+                self.assertIn('id="theme-toggle"', content)
+                self.assertIn("akademik-ayna-theme", content)
+                self.assertIn('data-theme', content)
 
     def test_generated_html_has_no_external_resources(self) -> None:
         ext_re = re.compile(

@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Canlı Portal: Web Portalı · Aranabilir Dokümanlar (91 Sayfa) · Hangi Yol? Karar Ağacı · Bilgi Sınavı · Çevrimdışı Günlük &amp; Tanı Aracı">
+  <meta name="description" content="Canlı Portal: Ana Portal (TR) · English Portal · Dokümanlar (93 Sayfa) · Dilekçe Stüdyosu · İklim Lab · Süre Hesaplayıcı · Karar Ağacı · Bilgi Sınavı · Çevrimdışı Günlük">
+  <meta name="color-scheme" content="light dark">
   <title>akademik-ayna — akademik-ayna</title>
+  <script>(function(){try{var s=localStorage.getItem("akademik-ayna-theme");var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=(s==="dark"||s==="light")?s:(d?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(_e){}})();</script>
   <style>
 :root {
   --navy: #0F172A;
@@ -35,8 +37,28 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
+[data-theme="dark"] {
+  --ivory: #0B1220;
+  --surface: #111A2E;
+  --surface-alt: #182338;
+  --border: #2C3B57;
+  --border-soft: #22304A;
+  --teal-soft: #134E4A;
+  --teal-tint: #0E2F31;
+  --teal-dark: #2DD4BF;
+  --amber-soft: #452907;
+  --amber-tint: #291B07;
+  --text: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --code-bg: #070C17;
+  --code-fg: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ivory: #0B1220;
     --surface: #111A2E;
     --surface-alt: #182338;
@@ -884,8 +906,25 @@ a:hover {
   }
 }
 
+.theme-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
 @media print {
-  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer, .theme-btn {
     display: none !important;
   }
   body {
@@ -917,7 +956,7 @@ a:hover {
 </head>
 <body>
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
-  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../index.html">Portal</a><a href="index.html" class="active">Dokümanlar</a><a href="../arac.html">Olay Günlüğü</a><a href="../karar-agaci.html">Karar Ağacı</a><a href="../quiz.html">Öz-Test</a></nav></div></header>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../index.html">Portal</a><a href="index.html" class="active">Dokümanlar</a><a href="../arac.html">Olay Günlüğü</a><a href="../dilekce-araci.html">Dilekçe Stüdyosu</a><a href="../iklim-analiz.html">İklim Lab</a><a href="../sure-hesaplayici.html">Süre Hesaplayıcı</a><a href="../karar-agaci.html">Karar Ağacı</a><a href="../quiz.html">Öz-Test</a><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Koyu temaya geç">☾ Koyu</button></nav></div></header>
   <div class="page-shell">
     <nav class="breadcrumb" aria-label="Sayfa konumu">
       <a href="../index.html">Portal</a><span aria-hidden="true">/</span><a href="index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Genel Bakış ve Başvuru</span><span aria-hidden="true">/</span><span>akademik-ayna</span>
@@ -934,7 +973,7 @@ a:hover {
 <li class="toc-h2"><a href="#içindekiler">İçindekiler</a></li>
 <li class="toc-h2"><a href="#rakamlarla-sorun-ve-platform">Rakamlarla Sorun ve Platform</a></li>
 <li class="toc-h3"><a href="#doğrulanmış-saha-göstergeleri">Doğrulanmış Saha Göstergeleri</a></li>
-<li class="toc-h3"><a href="#platform-envanteri-v30">Platform Envanteri (v3.0)</a></li>
+<li class="toc-h3"><a href="#platform-envanteri-v40">Platform Envanteri (v4.0)</a></li>
 <li class="toc-h2"><a href="#projenin-amacı-ve-kapsamı">Projenin Amacı ve Kapsamı</a></li>
 <li class="toc-h2"><a href="#kavramsal-çerçeve-mobbing-nedir-ne-değildir">Kavramsal Çerçeve: Mobbing Nedir, Ne Değildir?</a></li>
 <li class="toc-h2"><a href="#kapsanan-ilişki-eksenleri">Kapsanan İlişki Eksenleri</a></li>
@@ -959,9 +998,9 @@ a:hover {
 <p><strong>Kurumların kendi yapısal boşluklarına bakabilmesi için:</strong> Türkiye'deki yükseköğretim kurumlarında görülen psikolojik taciz (mobbing), yıldırma ve güç kötüye kullanımını kişi odaklı tartışmalardan çıkarıp <strong>yapısal, kurumsal ve davranışsal kök nedenlerine</strong> indirgemeyi ve uygulanabilir çözüm modelleri üretmeyi amaçlayan açık kaynak platform.</p>
 </blockquote>
 
-<p><a href="#lisans"><span class="md-badge">İçerik Lisansı: CC BY-SA 4.0</span></a> <a href="#lisans"><span class="md-badge">Araç Lisansı: MIT</span></a> <a href="#yol-haritası"><span class="md-badge">Durum: v3.0</span></a> <a href="https://bahattinyunus.github.io/akademik-ayna/" target="_blank" rel="noopener noreferrer"><span class="md-badge">Web Portalı: Canlı</span></a> <a href="#kök-nedenden-çözüme-dönüşüm-matrisi"><span class="md-badge">Odak: Kök Neden ve Çözüm</span></a></p>
+<p><a href="#lisans"><span class="md-badge">İçerik Lisansı: CC BY-SA 4.0</span></a> <a href="#lisans"><span class="md-badge">Araç Lisansı: MIT</span></a> <a href="#yol-haritası"><span class="md-badge">Durum: v4.0</span></a> <a href="https://bahattinyunus.github.io/akademik-ayna/" target="_blank" rel="noopener noreferrer"><span class="md-badge">Web Portalı: Canlı</span></a> <a href="#kök-nedenden-çözüme-dönüşüm-matrisi"><span class="md-badge">Odak: Kök Neden ve Çözüm</span></a></p>
 
-<p><strong>Canlı Portal:</strong> <a href="https://bahattinyunus.github.io/akademik-ayna/" target="_blank" rel="noopener noreferrer">Web Portalı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/s/index.html" target="_blank" rel="noopener noreferrer">Aranabilir Dokümanlar (91 Sayfa)</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html" target="_blank" rel="noopener noreferrer">Hangi Yol? Karar Ağacı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/quiz.html" target="_blank" rel="noopener noreferrer">Bilgi Sınavı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/arac.html" target="_blank" rel="noopener noreferrer">Çevrimdışı Günlük &amp; Tanı Aracı</a></p>
+<p><strong>Canlı Portal:</strong> <a href="https://bahattinyunus.github.io/akademik-ayna/" target="_blank" rel="noopener noreferrer">Ana Portal (TR)</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/en.html" target="_blank" rel="noopener noreferrer">English Portal</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/s/index.html" target="_blank" rel="noopener noreferrer">Dokümanlar (93 Sayfa)</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html" target="_blank" rel="noopener noreferrer">Dilekçe Stüdyosu</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html" target="_blank" rel="noopener noreferrer">İklim Lab</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/sure-hesaplayici.html" target="_blank" rel="noopener noreferrer">Süre Hesaplayıcı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html" target="_blank" rel="noopener noreferrer">Karar Ağacı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/quiz.html" target="_blank" rel="noopener noreferrer">Bilgi Sınavı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/arac.html" target="_blank" rel="noopener noreferrer">Çevrimdışı Günlük</a></p>
 
 <figure class="content-figure"><img src="../assets/gorseller/hero-akademik-ayna.jpg" alt="akademik-ayna hero illüstrasyonu" loading="lazy"></figure>
 
@@ -973,11 +1012,11 @@ a:hover {
 <thead><tr><th style="text-align:left">İhtiyacınız / Rolünüz</th><th style="text-align:left">Doğrudan Başlangıç Noktası</th></tr></thead>
 <tbody>
 <tr><td style="text-align:left"><strong>İlk 48 saat / Şu an süreç yaşıyorum</strong></td><td style="text-align:left"><a href="https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html" target="_blank" rel="noopener noreferrer">Hangi Yol? Karar Ağacı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/arac.html" target="_blank" rel="noopener noreferrer">Çevrimdışı Olay Günlüğü</a> · <a href="hizli-basvuru-kartlari/README.html">Hızlı Başvuru Kartları</a> · <a href="rol-rehberleri/README.html">Rol Rehberleri</a></td></tr>
-<tr><td style="text-align:left"><strong>Hukuki/idari yol ve dilekçe arıyorum</strong></td><td style="text-align:left"><a href="hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a> · <a href="araclar-ve-sablonlar/dilekce-iskeletleri.html">11 Dilekçe İskeleti</a> · <a href="hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a> · <code>dilekce_uretici.py</code></td></tr>
+<tr><td style="text-align:left"><strong>Hukuki/idari yol ve dilekçe arıyorum</strong></td><td style="text-align:left"><a href="https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html" target="_blank" rel="noopener noreferrer">Dilekçe &amp; Teyit Stüdyosu</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/sure-hesaplayici.html" target="_blank" rel="noopener noreferrer">Süre Hesaplayıcı (<code>.ics</code>)</a> · <a href="hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a> · <a href="hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a></td></tr>
 <tr><td style="text-align:left"><strong>Tanık veya destekçiyim</strong></td><td style="text-align:left"><a href="rol-rehberleri/tanik-ve-destekci-rehberi.html">Tanık ve Destekçi Rehberi</a> · <a href="egitim-ve-atolye/seyirci-mudahale-atolyesi.html">5D Seyirci Müdahalesi Atölyesi</a></td></tr>
 <tr><td style="text-align:left"><strong>Bölüm, enstitü, kulüp veya senato yöneticisiyim</strong></td><td style="text-align:left"><a href="araclar-ve-sablonlar/ornek-universite-yonergesi.html">Örnek Senato Yönergesi</a> · <a href="uygulama-rehberleri/README.html">Uygulama Kitleri</a> · <a href="rol-rehberleri/yonetici-ve-bolum-baskani-rehberi.html">Yönetici 30/60/90 Gün Planı</a></td></tr>
 <tr><td style="text-align:left"><strong>Eğitim veya atölye düzenlemek istiyorum</strong></td><td style="text-align:left"><a href="egitim-ve-atolye/README.html">Eğitim ve Atölye Müfredatı</a> · <a href="ornek-vaka-calismalari/README.html">8 Örnek Vaka Çalışması</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/quiz.html" target="_blank" rel="noopener noreferrer">Bilgi Sınavı (24 Soru)</a></td></tr>
-<tr><td style="text-align:left"><strong>Araştırmacı, veri analisti veya geliştiriciyim</strong></td><td style="text-align:left"><a href="arastirmalar/README.html">12 Araştırma Raporu</a> · <a href="saha-istihbarati/README.html">8 Saha İstihbaratı Raporu</a> · <a href="veri-setleri/README.html">Doğrulanmış CSV Veri Setleri</a> · <a href="araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html">Açık Veri ve CLI Araçları</a></td></tr>
+<tr><td style="text-align:left"><strong>Araştırmacı, veri analisti veya geliştiriciyim</strong></td><td style="text-align:left"><a href="arastirmalar/README.html">13 Araştırma Raporu</a> · <a href="saha-istihbarati/README.html">8 Saha İstihbaratı Raporu</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html" target="_blank" rel="noopener noreferrer">İklim &amp; k-Anonimlik Lab</a> · <a href="veri-setleri/README.html">Doğrulanmış CSV Veri Setleri</a></td></tr>
 </tbody>
 </table></div>
 
@@ -1021,16 +1060,16 @@ a:hover {
 </tbody>
 </table></div>
 
-<h3 id="platform-envanteri-v30">Platform Envanteri (<code>v3.0</code>) <a class="heading-anchor" href="#platform-envanteri-v30" aria-label="Bu başlığa bağlantı">#</a></h3>
+<h3 id="platform-envanteri-v40">Platform Envanteri (<code>v4.0</code>) <a class="heading-anchor" href="#platform-envanteri-v40" aria-label="Bu başlığa bağlantı">#</a></h3>
 
 <div class="table-wrap"><table>
 <thead><tr><th style="text-align:left">Boyut</th><th style="text-align:left">Kapsam</th></tr></thead>
 <tbody>
 <tr><td style="text-align:left"><strong>Örüntü Taksonomisi</strong></td><td style="text-align:left"><strong>30</strong> anonim kod (<code>OA-01..08</code>, <code>AA-01..08</code>, <code>AD-01..07</code>, <code>ID-01..07</code>)</td></tr>
-<tr><td style="text-align:left"><strong>Araştırma &amp; İstihbarat</strong></td><td style="text-align:left"><strong>12</strong> araştırma raporu + <strong>8** saha istihbaratı raporu + **30</strong> doğrulanmış CSV kaydı</td></tr>
-<tr><td style="text-align:left"><strong>Şablon &amp; Uygulama</strong></td><td style="text-align:left"><strong>11</strong> dilekçe iskeleti · <strong>12</strong> sınır koyma şablonu · <strong>8** kurgusal vaka · **9</strong> A4 hızlı kart + <strong>46</strong> soruluk kaynak haritası</td></tr>
-<tr><td style="text-align:left"><strong>Web Portalı &amp; Görseller</strong></td><td style="text-align:left"><strong>91</strong> aranabilir statik sayfa (<code>docs/s/</code>, PWA) · <strong>63</strong> sonuçlu karar ağacı · <strong>24</strong> soruluk sınav · <strong>14</strong> editoryal görsel (<code>11</code> <code>.jpg</code> + <code>3</code> <code>.svg</code>)</td></tr>
-<tr><td style="text-align:left"><strong>Kalite Güvencesi</strong></td><td style="text-align:left">Sıfır bağımlılıklı Python doğrulama, veri ve <code>unittest</code> test paketi + haftalık harici URL denetimi</td></tr>
+<tr><td style="text-align:left"><strong>Araştırma &amp; İstihbarat</strong></td><td style="text-align:left"><strong>13</strong> araştırma raporu + <strong>8** saha istihbaratı raporu + **30</strong> doğrulanmış CSV kaydı</td></tr>
+<tr><td style="text-align:left"><strong>Şablon &amp; Uygulama</strong></td><td style="text-align:left"><strong>11</strong> dilekçe iskeleti · <strong>12</strong> sınır koyma şablonu · <strong>5** uygulama kiti · **8</strong> kurgusal vaka · <strong>9** A4 hızlı kart + **46</strong> soruluk kaynak haritası</td></tr>
+<tr><td style="text-align:left"><strong>Web Portalı &amp; Stüdyolar</strong></td><td style="text-align:left"><strong>93</strong> aranabilir statik sayfa (<code>docs/s/</code>, koyu/açık tema, PWA) · <strong>Dilekçe Stüdyosu</strong> · <strong>İklim &amp; k-Anonimlik Lab</strong> · <strong>Süre Hesaplayıcı (<code>.ics</code>)</strong> · <strong>English Portal</strong> · <strong>63</strong> sonuçlu karar ağacı · <strong>24</strong> soruluk sınav · <strong>14</strong> editoryal görsel</td></tr>
+<tr><td style="text-align:left"><strong>Kalite Güvencesi</strong></td><td style="text-align:left">Sıfır bağımlılıklı Python doğrulama, veri, şeffaflık raporu ve <code>unittest</code> test paketi + haftalık harici URL denetimi</td></tr>
 </tbody>
 </table></div>
 
@@ -1141,7 +1180,7 @@ a:hover {
 
 <h2 id="kapsamlı-araştırma-raporları">Kapsamlı Araştırma Raporları <a class="heading-anchor" href="#kapsamlı-araştırma-raporları" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<p>Projenin kanıt tabanını oluşturan <strong>12 doğrulanmış araştırma raporunun</strong> tamamına <a href="arastirmalar/README.html">arastirmalar/README.md</a> indeksinden ulaşabilirsiniz:</p>
+<p>Projenin kanıt tabanını oluşturan <strong>13 doğrulanmış araştırma raporunun</strong> tamamına <a href="arastirmalar/README.html">arastirmalar/README.md</a> indeksinden ulaşabilirsiniz:</p>
 
 <ol>
 <li><a href="arastirmalar/turkiye-akademik-literatur-taramasi.html">Türkiye Akademik Literatür Taraması</a> (20 doğrulanmış makale ve tez)</li>
@@ -1156,6 +1195,7 @@ a:hover {
 <li><a href="arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.html">Ölçüm Metodolojisi ve Açık Veri Standardı</a> (psikometrik rehber, <code>k &gt;= 10</code> bastırma, JSON/CSV şeması, depo denetim notu)</li>
 <li><a href="arastirmalar/disiplin-bazli-risk-analizleri.html">Disiplin Bazlı Risk Analizleri</a> (Tıp/Sağlık, Mühendislik/Lab, Sosyal/Beşeri, Mimarlık/Sanat, Hukuk/İİBF)</li>
 <li><a href="arastirmalar/zaman-cizelgesi-ve-donum-noktalari.html">Zaman Çizelgesi ve Dönüm Noktaları (1981–2026)</a> (32 doğrulanmış mevzuat, yargı ve kurul dönüm noktası)</li>
+<li><a href="arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.html">Akademik Etik, Haksız Yazarlık ve Proje Şiddeti Raporu</a> (<code>2547 m. 53/A</code>, YÖK/TÜBİTAK AYEK, ICMJE, NISO CRediT, ALLEA 2023, COPE)</li>
 </ol>
 
 <p>Editoryal görsel galerisi: <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/gorseller/README.md" target="_blank" rel="noopener noreferrer">gorseller/README.md</a> (14 görsel: 11 Nano Banana <code>.jpg</code> + 3 vektör <code>.svg</code>, <code>CC BY-SA 4.0</code>).</p>
@@ -1186,15 +1226,15 @@ a:hover {
 <div class="table-wrap"><table>
 <thead><tr><th style="text-align:left">Modül</th><th style="text-align:left">İçerik ve Hızlı Erişim</th></tr></thead>
 <tbody>
-<tr><td style="text-align:left"><strong>İnteraktif Web Portalı (<code>docs/</code>, PWA)</strong></td><td style="text-align:left"><a href="../index.html">docs/index.html</a> (<a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer">kurulum</a>) — Koyu/açık tema, PWA çevrimdışı destek (<code>sw.js</code>), SVG istatistik panosu, 30 örüntü kodu gezgini, <code>S1–S4</code> olgunluk ölçeri, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/s/index.html" target="_blank" rel="noopener noreferrer">aranabilir 91 sayfalık doküman sitesi</a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/karar-agaci.html" target="_blank" rel="noopener noreferrer">Hangi Yol? Karar Ağacı</a> (63 sonuç), <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/quiz.html" target="_blank" rel="noopener noreferrer">Bilgi Sınavı</a> (24 soru) ve <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/arac.html" target="_blank" rel="noopener noreferrer">çevrimdışı günlük/tanı aracı</a></td></tr>
+<tr><td style="text-align:left"><strong>İnteraktif Web Portalı (<code>docs/</code>, PWA)</strong></td><td style="text-align:left"><a href="../index.html">docs/index.html</a> (<a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/en.html" target="_blank" rel="noopener noreferrer">EN Portal</a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer">kurulum</a>) — Koyu/açık tema, PWA <code>v4</code> (<code>sw.js</code>), SVG istatistik panosu, 30 örüntü kodu gezgini, <code>S1–S4</code> ölçeri, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/s/index.html" target="_blank" rel="noopener noreferrer">aranabilir 93 sayfalık doküman sitesi</a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/dilekce-araci.html" target="_blank" rel="noopener noreferrer">Dilekçe &amp; Teyit Stüdyosu</a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/iklim-analiz.html" target="_blank" rel="noopener noreferrer">İklim Anketi &amp; k-Anonimlik Lab</a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/sure-hesaplayici.html" target="_blank" rel="noopener noreferrer">Süre Hesaplayıcı (<code>.ics</code>)</a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/karar-agaci.html" target="_blank" rel="noopener noreferrer">Karar Ağacı</a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/quiz.html" target="_blank" rel="noopener noreferrer">Bilgi Sınavı</a> ve <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/arac.html" target="_blank" rel="noopener noreferrer">çevrimdışı günlük</a></td></tr>
 <tr><td style="text-align:left"><strong>Örnek Vaka Çalışmaları (<code>ornek-vaka-calismalari/</code>)</strong></td><td style="text-align:left"><a href="ornek-vaka-calismalari/README.html">ornek-vaka-calismalari/README.md</a> — 8 tamamen kurgusal, anonim, uçtan uca vaka (<code>OA</code>, <code>AA</code>, <code>AD</code>, <code>ID</code>) ve atölye tartışma soruları</td></tr>
 <tr><td style="text-align:left"><strong>Hızlı Başvuru Kartları (<code>hizli-basvuru-kartlari/</code>)</strong></td><td style="text-align:left"><a href="hizli-basvuru-kartlari/README.html">hizli-basvuru-kartlari/README.md</a> — 9 tek sayfalık A4 PDF uyumlu kart + <a href="hizli-basvuru-kartlari/kaynak-haritasi.html">46 soruluk Kaynak Haritası</a></td></tr>
-<tr><td style="text-align:left"><strong>Uygulama Kitleri (<code>uygulama-rehberleri/</code>)</strong></td><td style="text-align:left"><a href="uygulama-rehberleri/README.html">uygulama-rehberleri/README.md</a> — 12 slaytlık Senato sunum paketi, 14 haftalık bölüm/enstitü pilot kılavuzu, 7 günlük kulüp kurulum kiti ve 0–180. gün kriz/başvuru SOP'u</td></tr>
+<tr><td style="text-align:left"><strong>Uygulama Kitleri (<code>uygulama-rehberleri/</code>)</strong></td><td style="text-align:left"><a href="uygulama-rehberleri/README.html">uygulama-rehberleri/README.md</a> — 12 slaytlık Senato sunum paketi, 14 haftalık bölüm/enstitü pilot kılavuzu, 7 günlük kulüp kurulum kiti, 0–180. gün kriz/başvuru SOP'u ve yıllık şeffaflık raporu hazırlama kılavuzu</td></tr>
 <tr><td style="text-align:left"><strong>Rol Bazlı Saha Rehberleri</strong></td><td style="text-align:left"><a href="rol-rehberleri/README.html">rol-rehberleri/README.md</a> — Lisans öğrencisi, lisansüstü/Arş. Gör., akademisyen/idari personel, tanık/destekçi ve yönetici (30/60/90 günlük plan) rehberleri</td></tr>
 <tr><td style="text-align:left"><strong>Eğitim ve Atölye Müfredatı</strong></td><td style="text-align:left"><a href="egitim-ve-atolye/README.html">egitim-ve-atolye/README.md</a> — 60 dk oryantasyon, 5D seyirci müdahalesi (8 senaryo) ve 90 dk etik mentorluk/CRediT atölyesi</td></tr>
 <tr><td style="text-align:left"><strong>Kurumsal Yönerge ve Mutabakatlar</strong></td><td style="text-align:left"><a href="araclar-ve-sablonlar/ornek-universite-yonergesi.html">Örnek Senato Yönergesi</a> (32+1 madde) · <a href="araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.html">Danışman–Öğrenci Mutabakatı</a> · <a href="araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.html">CRediT/ICMJE Yazarlık Protokolü</a></td></tr>
 <tr><td style="text-align:left"><strong>İletişim ve Başvuru Araçları</strong></td><td style="text-align:left"><a href="araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.html">12 Sınır Koyma/Teyit Şablonu</a> · <a href="araclar-ve-sablonlar/dilekce-iskeletleri.html">11 Dilekçe İskeleti</a> · <code>dilekce_uretici.py</code> CLI · <a href="araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü</a></td></tr>
-<tr><td style="text-align:left"><strong>Çevrimdışı İnteraktif Araç &amp; Açık Veri</strong></td><td style="text-align:left"><a href="araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html">acik-veri-ve-hesaplayicilar/README.md</a> — JSON Schema, örnek rapor/anket setleri, <code>iklim_analiz.py</code> CLI (<code>k &gt;= 10</code>, Cronbach α, IQR) ve <a href="../arac.html">%100 çevrimdışı HTML/JS aracı</a></td></tr>
+<tr><td style="text-align:left"><strong>Çevrimdışı İnteraktif Araç &amp; Açık Veri</strong></td><td style="text-align:left"><a href="araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html">acik-veri-ve-hesaplayicilar/README.md</a> — JSON Schema, örnek rapor/anket setleri, <code>iklim_analiz.py</code>, <code>seffaflik_raporu_dogrulayici.py</code> CLI (<code>k &gt;= 10</code>, ikincil bastırma sızıntı denetimi) ve <a href="../arac.html">%100 çevrimdışı HTML/JS araçları</a></td></tr>
 <tr><td style="text-align:left"><strong>Sözlük, SSS, Yönetişim ve İngilizce Sürüm</strong></td><td style="text-align:left"><a href="sozluk-ve-sss.html">41 Kavramlık Sözlük + 25 SSS</a> · <a href="SECURITY.html">SECURITY.md</a> · <a href="SUPPORT.html">SUPPORT.md</a> · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff</a> · <a href="CHANGELOG.html">CHANGELOG.md</a> · <a href="README.en.html">English Overview</a> · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.en.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.en.md</a></td></tr>
 </tbody>
 </table></div>
@@ -1239,8 +1279,8 @@ a:hover {
 <div class="table-wrap"><table>
 <thead><tr><th style="text-align:left">Dizin</th><th style="text-align:left">Özet</th></tr></thead>
 <tbody>
-<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer">docs/</a></td><td style="text-align:left">PWA destekli web portalı, aranabilir 91 sayfalık <code>docs/s/</code> sitesi, karar ağacı, sınav ve çevrimdışı araç</td></tr>
-<tr><td style="text-align:left"><a href="arastirmalar/README.html">arastirmalar/</a></td><td style="text-align:left">12 doğrulanmış araştırma raporu ve <code>1981–2026</code> zaman çizelgesi</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer">docs/</a></td><td style="text-align:left">PWA <code>v4</code> web portalı, EN portal, dilekçe/iklim/süre stüdyoları, aranabilir 93 sayfalık <code>docs/s/</code> sitesi, karar ağacı, sınav ve çevrimdışı araç</td></tr>
+<tr><td style="text-align:left"><a href="arastirmalar/README.html">arastirmalar/</a></td><td style="text-align:left">13 doğrulanmış araştırma raporu ve <code>1981–2026</code> zaman çizelgesi</td></tr>
 <tr><td style="text-align:left"><a href="saha-istihbarati/README.html">saha-istihbarati/</a></td><td style="text-align:left">8 saha istihbaratı, resmî istatistik ve başvuru otopsisi raporu</td></tr>
 <tr><td style="text-align:left"><a href="veri-setleri/README.html">veri-setleri/</a></td><td style="text-align:left">2 doğrulanmış CSV veri seti ve <code>veri_ozetleyici.py</code></td></tr>
 <tr><td style="text-align:left"><a href="vaka-taksonomisi/README.html">vaka-taksonomisi/</a></td><td style="text-align:left">4 ilişki ekseninde 30 anonim örüntü kodu (<code>OA</code>, <code>AA</code>, <code>AD</code>, <code>ID</code>)</td></tr>
@@ -1249,7 +1289,7 @@ a:hover {
 <tr><td style="text-align:left"><a href="cozum-tasarimlari/ombudsmanlik-modeli.html">cozum-tasarimlari/</a></td><td style="text-align:left">Ombudsmanlık, eş-danışmanlık, rubrik, açık arşiv ve topluluk kuralları</td></tr>
 <tr><td style="text-align:left"><a href="araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html">araclar-ve-sablonlar/</a></td><td style="text-align:left">Yönerge, mutabakatlar, 11 dilekçe, 12 şablon, CLI ve doğrulama araçları</td></tr>
 <tr><td style="text-align:left"><a href="rol-rehberleri/README.html">rol-rehberleri/</a></td><td style="text-align:left">5 rol bazlı saha rehberi ve ilk 48 saat matrisi</td></tr>
-<tr><td style="text-align:left"><a href="uygulama-rehberleri/README.html">uygulama-rehberleri/</a></td><td style="text-align:left">Senato sunumu, 14 haftalık pilot, kulüp kiti ve 0–180 gün kriz SOP'u</td></tr>
+<tr><td style="text-align:left"><a href="uygulama-rehberleri/README.html">uygulama-rehberleri/</a></td><td style="text-align:left">Senato sunumu, 14 haftalık pilot, kulüp kiti, 0–180 gün kriz SOP'u ve yıllık şeffaflık raporu kılavuzu</td></tr>
 <tr><td style="text-align:left"><a href="egitim-ve-atolye/README.html">egitim-ve-atolye/</a></td><td style="text-align:left">3 kolaylaştırıcı atölye modülü (oryantasyon, 5D, etik mentorluk)</td></tr>
 <tr><td style="text-align:left"><a href="ornek-vaka-calismalari/README.html">ornek-vaka-calismalari/</a></td><td style="text-align:left">8 kurgusal, anonim, uçtan uca örnek vaka çalışması</td></tr>
 <tr><td style="text-align:left"><a href="hizli-basvuru-kartlari/README.html">hizli-basvuru-kartlari/</a></td><td style="text-align:left">9 yazdırılabilir A4 hızlı kart ve 46 soruluk kaynak haritası</td></tr>
@@ -1428,6 +1468,7 @@ a:hover {
 python araclar-ve-sablonlar/dogrulama-araclari/site_uret.py --check
 python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py
 python veri-setleri/veri_ozetleyici.py
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_dogrulayici.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json
 python araclar-ve-sablonlar/dogrulama-araclari/harici_link_kontrol.py --list-only
 python -m unittest discover -s tests -v</code></pre>
 
@@ -1441,10 +1482,10 @@ python -m unittest discover -s tests -v</code></pre>
 
 <h2 id="yol-haritası">Yol Haritası <a class="heading-anchor" href="#yol-haritası" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<p><strong>Güncel Sürüm: <code>v3.0</code></strong> — Aranabilir 91 sayfalık statik doküman sitesi, PWA ve koyu/açık tema, karar ağacı (63 sonuç), bilgi sınavı (24 soru), 8 kurgusal vaka, 9 A4 hızlı başvuru kartı, açık kaynak yönetişim dosyaları ve haftalık harici bağlantı denetimi canlıdır. Sürüm notları: <a href="CHANGELOG.html">CHANGELOG.md</a>.</p>
+<p><strong>Güncel Sürüm: <code>v4.0</code></strong> — Dilekçe &amp; Teyit Stüdyosu, İklim Anketi &amp; k-Anonimlik Lab, Süre/Zamanaşımı Hesaplayıcı (<code>.ics</code>), English Portal (<code>docs/en.html</code>), şeffaflık raporu doğrulayıcı CLI, 13. araştırma raporu, 5. uygulama kiti, 93 sayfalık koyu/açık temalı <code>docs/s/</code> sitesi ve <code>.gitattributes</code> LF standardizasyonu canlıdır. Sürüm notları: <a href="CHANGELOG.html">CHANGELOG.md</a>.</p>
 
 <details class="md-details">
-<summary>Tamamlanan Fazlar (v0.1 – v3.0)</summary>
+<summary>Tamamlanan Fazlar (v0.1 – v4.0)</summary>
 <div class="md-details-body">
 <ul class="contains-task-list">
 <li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 0 — Çekirdek Mimari (<code>v0.1</code>):</strong> Depo kimliği, kök neden dosyaları, temel çözüm protokolleri, olay günlüğü şablonu ve anonimleştirme kuralları.</li>
@@ -1455,6 +1496,7 @@ python -m unittest discover -s tests -v</code></pre>
 <li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 5 — Saha İstihbaratı ve Veri Odaklı Güncelleme (<code>v1.1</code>):</strong> 8 saha istihbaratı raporu (<code>saha-istihbarati/</code>), 2 doğrulanmış CSV veri seti + <code>veri_ozetleyici.py</code> (<code>veri-setleri/</code>), <code>22 → 30</code> örüntü kodu genişletmesi, 9. dilekçe iskeleti (<code>2547 m. 13/b-4</code>), başvuru otopsisi kontrol listesi ve çevrimdışı HTML aracının 30 kodla senkronizasyonu.</li>
 <li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 6 — İnteraktif Web Portalı, Uygulama Kitleri, CLI &amp; Test Paketi (<code>v2.0</code>):</strong> Sıfır bağımlılıklı GitHub Pages portalı (<code>docs/</code>), <code>site_senkronize.py</code>, 4 uygulama kiti (<code>uygulama-rehberleri/</code>), 11 şablonlu <code>dilekce_uretici.py</code>, P1 mevzuat ve <code>1981–2026</code> zaman çizelgesi, <code>CITATION.cff</code>, <code>CHANGELOG.md</code>, <code>CONTRIBUTING.en.md</code> ve <code>unittest</code> test paketi (<code>tests/</code>).</li>
 <li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 7 — Aranabilir Doküman Sitesi, PWA, Karar Ağacı, Sınav, Vakalar &amp; Yönetişim (<code>v3.0</code>):</strong> <code>site_uret.py</code> ile 91 sayfalık Türkçe tam metin aranabilir <code>docs/s/</code> sitesi, PWA + koyu/açık tema anahtarı, <code>karar-agaci.html</code> (63 sonuç), <code>quiz.html</code> (24 soru), 8 kurgusal uçtan uca vaka (<code>ornek-vaka-calismalari/</code>), 9 tek sayfalık A4 hızlı başvuru kartı + kaynak haritası (<code>hizli-basvuru-kartlari/</code>), <code>SECURITY.md</code>, <code>SUPPORT.md</code>, <code>CODEOWNERS</code>, <code>dependabot.yml</code>, <code>release.yml</code>, <code>veri-duzeltme.yml</code> ve <code>harici_link_kontrol.py</code> haftalık CI denetimi.</li>
+<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 8 — Web Stüdyoları, EN Portal, Şeffaflık Doğrulayıcı &amp; Etik Yazarlık Raporu (<code>v4.0</code>):</strong> <code>site_senkronize.py</code> <code>docs/sablon-verisi.js</code> paketi, <code>docs/dilekce-araci.html</code> (11 dilekçe + 12 yazılı teyit), <code>docs/iklim-analiz.html</code> (<code>k &gt;= 10</code> CSV + JSON doğrulayıcı), <code>docs/sure-hesaplayici.html</code> (7 süre yolu + <code>.ics</code>), <code>docs/en.html</code>, <code>seffaflik_raporu_dogrulayici.py</code>, <code>arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md</code> (#13), <code>uygulama-rehberleri/yillik-seffaflik-raporu-hazirlama-kilavuzu.md</code> (#5), <code>docs/s/</code> koyu/açık tema anahtarı ve <code>.gitattributes</code> LF standardizasyonu.</li>
 </ul>
 </div>
 </details>
@@ -1480,7 +1522,7 @@ python -m unittest discover -s tests -v</code></pre>
   author       = {Çetin, Bahattin Yunus},
   title        = {akademik-ayna: Root Cause Analysis, Field Intelligence, and Structural Solutions for Mobbing in Turkish Higher Education},
   year         = {2026},
-  version      = {3.0.0},
+  version      = {4.0.0},
   url          = {https://github.com/bahattinyunus/akademik-ayna},
   license      = {CC-BY-SA-4.0}
 }</code></pre>
@@ -1509,7 +1551,7 @@ python -m unittest discover -s tests -v</code></pre>
 <li class="toc-h2"><a href="#içindekiler">İçindekiler</a></li>
 <li class="toc-h2"><a href="#rakamlarla-sorun-ve-platform">Rakamlarla Sorun ve Platform</a></li>
 <li class="toc-h3"><a href="#doğrulanmış-saha-göstergeleri">Doğrulanmış Saha Göstergeleri</a></li>
-<li class="toc-h3"><a href="#platform-envanteri-v30">Platform Envanteri (v3.0)</a></li>
+<li class="toc-h3"><a href="#platform-envanteri-v40">Platform Envanteri (v4.0)</a></li>
 <li class="toc-h2"><a href="#projenin-amacı-ve-kapsamı">Projenin Amacı ve Kapsamı</a></li>
 <li class="toc-h2"><a href="#kavramsal-çerçeve-mobbing-nedir-ne-değildir">Kavramsal Çerçeve: Mobbing Nedir, Ne Değildir?</a></li>
 <li class="toc-h2"><a href="#kapsanan-ilişki-eksenleri">Kapsanan İlişki Eksenleri</a></li>
@@ -1529,5 +1571,6 @@ python -m unittest discover -s tests -v</code></pre>
     </div>
   </div>
   <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+  <script>(function(){var b=document.getElementById("theme-toggle");if(!b)return;function sync(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";b.setAttribute("aria-pressed",t==="dark"?"true":"false");b.setAttribute("aria-label",t==="dark"?"Açık temaya geç":"Koyu temaya geç");b.textContent=t==="dark"?"☀ Açık":"☾ Koyu";}sync();b.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";var next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("akademik-ayna-theme",next);}catch(_e){}sync();});})();</script>
 </body>
 </html>

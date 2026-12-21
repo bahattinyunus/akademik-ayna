@@ -47,6 +47,22 @@ class TestV2Tools(unittest.TestCase):
         )
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
 
+    def test_sablon_verisi_js_integrity(self) -> None:
+        import json
+
+        sablon_path = ROOT / "docs" / "sablon-verisi.js"
+        self.assertTrue(sablon_path.is_file(), "docs/sablon-verisi.js eksik")
+        raw = sablon_path.read_text(encoding="utf-8")
+        marker = "window.AKADEMIK_AYNA_SABLONLAR = "
+        idx = raw.find(marker)
+        self.assertNotEqual(idx, -1, "Global degisken tanimi bulunamadi")
+        json_text = raw[idx + len(marker) :].strip().rstrip(";")
+        data = json.loads(json_text)
+        self.assertEqual(len(data["dilekceler"]), 11)
+        self.assertEqual(len(data["iletisim"]), 12)
+        self.assertIn("birim", data["ornek_iklim_csv"])
+        self.assertEqual(data["ornek_seffaflik_json"]["sema_surumu"], "1.0.0")
+
 
 if __name__ == "__main__":
     unittest.main()

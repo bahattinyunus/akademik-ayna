@@ -2,7 +2,28 @@
 
 Bu dosya, `akademik-ayna` deposundaki sürümlerin [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzeninde özet tarihçesini sunar. Proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) yaklaşımını takip eder.
 
-> **Not:** `0.1.0`–`0.3.0` fazları depo kurulumunda tek başlangıç commit'i altında birlikte oluşturulmuş; `0.4.0`, `1.0.0`, `1.1.0`, `2.0.0` ve `3.0.0` sürümleri sonraki genişleme commit'lerinde yayınlanmıştır.
+> **Not:** `0.1.0`–`0.3.0` fazları depo kurulumunda tek başlangıç commit'i altında birlikte oluşturulmuş; `0.4.0`, `1.0.0`, `1.1.0`, `2.0.0`, `3.0.0` ve `4.0.0` sürümleri sonraki genişleme commit'lerinde yayınlanmıştır.
+
+## [4.0.0] - 2026-12-21
+
+### Eklendi
+- **3 yeni %100 çevrimdışı web aracı ve İngilizce portal (`docs/`):**
+  - [`docs/dilekce-araci.html`](./docs/dilekce-araci.html): RAM içi çalışan 11 kurumsal dilekçe iskeleti + 12 yazılı teyit/sınır koyma e-postası üreticisi, canlı KVKK/PII ve EBYS ön kontrol paneli.
+  - [`docs/iklim-analiz.html`](./docs/iklim-analiz.html): Tarayıcı içi CSV kampüs iklim anketi analiz aracı (`k >= 10` birincil/ikincil bastırma, Cronbach α, R-7 IQR, SVG grafik) ve yıllık şeffaflık raporu JSON şema/sızıntı doğrulayıcısı.
+  - [`docs/sure-hesaplayici.html`](./docs/sure-hesaplayici.html): `2577 İYUK`, `6328 KDK`, `6701 TİHEK`, `4982` ve `2547 m. 53/C` süre/zamanaşımı hesaplayıcısı ve RFC 5545 `.ics` takvim hatırlatıcısı üreticisi.
+  - [`docs/en.html`](./docs/en.html): Uluslararası araştırmacılar ve ombudsman ağları için İngilizce web portalı.
+- **Şeffaflık raporu doğrulayıcı CLI ve testleri:**
+  - [`seffaflik_raporu_dogrulayici.py`](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_dogrulayici.py) (JSON şema + çapraz tablo ikincil bastırma sızıntısı denetimi).
+  - [`tests/test_seffaflik_dogrulayici.py`](./tests/test_seffaflik_dogrulayici.py) birim test paketi.
+- **Yeni araştırma raporu (#13) ve uygulama kiti (#5):**
+  - [`arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md`](./arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md) (`2547 m. 53/A`, YÖK/TÜBİTAK etik, ICMJE, NISO CRediT, ALLEA 2023, COPE).
+  - [`uygulama-rehberleri/yillik-seffaflik-raporu-hazirlama-kilavuzu.md`](./uygulama-rehberleri/yillik-seffaflik-raporu-hazirlama-kilavuzu.md) (6 aşamalı ombudsmanlık yıllık rapor SOP'u).
+- **Çapraz platform satır sonu tutarlılığı:** `.gitattributes` (`eol=lf`) eklendi.
+
+### Değiştirildi
+- [`site_senkronize.py`](./araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py) artık `docs/sablon-verisi.js` paketini de deterministik üretiyor (`surum: v4.0`) ve metin dosyalarında CRLF/LF toleranslı `--check` yapıyor.
+- [`site_uret.py`](./araclar-ve-sablonlar/dogrulama-araclari/site_uret.py) tüm `docs/s/` sayfalarına manuel koyu/açık tema anahtarı (`data-theme`), yeni araç bağlantıları, `<details>`/`<summary>` desteği ve CRLF/LF toleranslı `--check` kazandı (**93 doküman sayfası**).
+- [`docs/index.html`](./docs/index.html), [`docs/sw.js`](./docs/sw.js) (`v4`), [`docs/manifest.webmanifest`](./docs/manifest.webmanifest) (`shortcuts`), [`docs/sitemap.xml`](./docs/sitemap.xml), [`README.md`](./README.md), [`README.en.md`](./README.en.md), [`CITATION.cff`](./CITATION.cff) ve GitHub Actions iş akışları `v4.0.0` sürümüne güncellendi.
 
 ## [3.0.0] - 2026-12-21
 

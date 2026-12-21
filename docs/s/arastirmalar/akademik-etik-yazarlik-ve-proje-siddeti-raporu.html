@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Akademik üretim süreçlerinde güç asimetrisinin en görünür biçimlerinden biri; araştırma tasarımını, veri üretimini, yazılım geliştirmeyi ve ilk taslak yazımını üstlenen erken kariyer…">
+  <meta name="color-scheme" content="light dark">
+  <title>Akademik Etik, Haksız Yazarlık ve Proje Şiddeti Risk Raporu — akademik-ayna</title>
+  <script>(function(){try{var s=localStorage.getItem("akademik-ayna-theme");var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=(s==="dark"||s==="light")?s:(d?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(_e){}})();</script>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+[data-theme="dark"] {
+  --ivory: #0B1220;
+  --surface: #111A2E;
+  --surface-alt: #182338;
+  --border: #2C3B57;
+  --border-soft: #22304A;
+  --teal-soft: #134E4A;
+  --teal-tint: #0E2F31;
+  --teal-dark: #2DD4BF;
+  --amber-soft: #452907;
+  --amber-tint: #291B07;
+  --text: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --code-bg: #070C17;
+  --code-fg: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose details.md-details {
+  margin: 1.1em 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.prose details.md-details > summary {
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-alt);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prose details.md-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose details.md-details > summary::before {
+  content: "▸";
+  color: var(--teal-dark);
+  font-size: 0.9em;
+  transition: transform 0.15s ease;
+}
+
+.prose details.md-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.prose details.md-details[open] > summary {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose details.md-details > summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+
+.prose .md-details-body {
+  padding: 14px 16px;
+}
+
+.prose .md-details-body > :first-child { margin-top: 0; }
+.prose .md-details-body > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+.theme-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer, .theme-btn {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../dilekce-araci.html">Dilekçe Stüdyosu</a><a href="../../iklim-analiz.html">İklim Lab</a><a href="../../sure-hesaplayici.html">Süre Hesaplayıcı</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Koyu temaya geç">☾ Koyu</button></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araştırmalar ve Analizler</span><span aria-hidden="true">/</span><span>Akademik Etik, Haksız Yazarlık ve Proje Şiddeti Risk Raporu</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araştırmalar ve Analizler</span>
+            <span class="source-pill">arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-yönetici-özeti-ve-taksonomi-eşleştirmesi">1. Yönetici Özeti ve Taksonomi Eşleştirmesi</a></li>
+<li class="toc-h2"><a href="#2-ulusal-mevzuat-çerçevesi">2. Ulusal Mevzuat Çerçevesi</a></li>
+<li class="toc-h3"><a href="#21-2547-sayılı-yükseköğretim-kanunu-m-53a-ve-zorunlu-ön-inceleme">2.1. 2547 Sayılı Yükseköğretim Kanunu m. 53/A ve Zorunlu Ön İnceleme</a></li>
+<li class="toc-h3"><a href="#22-yök-ve-üak-bilimsel-araştırma-ve-yayın-etiği-yönergesi-madde-4">2.2. YÖK ve ÜAK Bilimsel Araştırma ve Yayın Etiği Yönergesi (Madde 4)</a></li>
+<li class="toc-h3"><a href="#23-tübitak-araştırma-ve-yayın-etiği-kurulu-ayek-süreçleri">2.3. TÜBİTAK Araştırma ve Yayın Etiği Kurulu (AYEK) Süreçleri</a></li>
+<li class="toc-h3"><a href="#24-5846-sayılı-fikir-ve-sanat-eserleri-kanunu-fsek-bağlamı">2.4. 5846 Sayılı Fikir ve Sanat Eserleri Kanunu (FSEK) Bağlamı</a></li>
+<li class="toc-h2"><a href="#3-uluslararası-araştırma-dürüstlüğü-ve-yazarlık-standartları">3. Uluslararası Araştırma Dürüstlüğü ve Yazarlık Standartları</a></li>
+<li class="toc-h3"><a href="#31-icmje-dört-yazarlık-ölçütü">3.1. ICMJE Dört Yazarlık Ölçütü</a></li>
+<li class="toc-h3"><a href="#32-ansiniso-credit-z39104-2022-14-standart-katkı-rolü">3.2. ANSI/NISO CRediT (Z39.104-2022) — 14 Standart Katkı Rolü</a></li>
+<li class="toc-h3"><a href="#33-allea-2023-avrupa-araştırma-dürüstlüğü-davranış-kodu">3.3. ALLEA (2023) Avrupa Araştırma Dürüstlüğü Davranış Kodu</a></li>
+<li class="toc-h3"><a href="#34-cope-yazarlık-anlaşmazlığı-akış-mantığı">3.4. COPE Yazarlık Anlaşmazlığı Akış Mantığı</a></li>
+<li class="toc-h2"><a href="#4-haksız-yazarlık-tipolojisi-ve-tezyayın-sınırları">4. Haksız Yazarlık Tipolojisi ve Tez–Yayın Sınırları</a></li>
+<li class="toc-h3"><a href="#tezden-üretilen-yayınlarda-danışmanöğrenci-katkı-sınırları">Tezden Üretilen Yayınlarda Danışman–Öğrenci Katkı Sınırları</a></li>
+<li class="toc-h2"><a href="#5-tübitakbap-proje-bursiyerlerinde-ve-laboratuvarlarda-emek-veri-ve-kod-gasbı-riski">5. TÜBİTAK/BAP Proje Bursiyerlerinde ve Laboratuvarlarda Emek, Veri ve Kod Gasbı Riski</a></li>
+<li class="toc-h2"><a href="#6-zaman-damgalı-kanıt-paketleme-ve-etik-kurul-başvuru-mimarisi">6. Zaman Damgalı Kanıt Paketleme ve Etik Kurul Başvuru Mimarisi</a></li>
+<li class="toc-h3"><a href="#61-yüksek-ispat-gücüne-sahip-hukuka-uygun-kanıt-türleri">6.1. Yüksek İspat Gücüne Sahip Hukuka Uygun Kanıt Türleri</a></li>
+<li class="toc-h3"><a href="#62-kvkk-tck-ve-ret-riski-sınırları">6.2. KVKK, TCK ve Ret Riski Sınırları</a></li>
+<li class="toc-h3"><a href="#63-etik-kurul-başvurusu-öncesi-ret-riskini-azaltan-kontrol-listesi">6.3. Etik Kurul Başvurusu Öncesi Ret Riskini Azaltan Kontrol Listesi</a></li>
+<li class="toc-h2"><a href="#7-önleyici-bölüm-ve-laboratuvar-protokolü">7. Önleyici Bölüm ve Laboratuvar Protokolü</a></li>
+<li class="toc-h2"><a href="#8-depo-içi-çapraz-bağlantılar">8. Depo İçi Çapraz Bağlantılar</a></li>
+<li class="toc-h2"><a href="#9-doğrulanmış-kaynakça-ve-mevzuat-dizini">9. Doğrulanmış Kaynakça ve Mevzuat Dizini</a></li>
+<li class="toc-h3"><a href="#ulusal-birincil-mevzuat-ve-kurul-düzenlemeleri">Ulusal Birincil Mevzuat ve Kurul Düzenlemeleri</a></li>
+<li class="toc-h3"><a href="#uluslararası-standartlar-ve-kılavuzlar">Uluslararası Standartlar ve Kılavuzlar</a></li>
+</ul></details>
+          <h1 id="akademik-etik-haksız-yazarlık-ve-proje-şiddeti-risk-raporu">Akademik Etik, Haksız Yazarlık ve Proje Şiddeti Risk Raporu <a class="heading-anchor" href="#akademik-etik-haksız-yazarlık-ve-proje-şiddeti-risk-raporu" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p>[!NOTE] <strong>Kapsam, Yöntem ve Hukuki Uyarı:</strong> Bu rapor; yalnızca doğrulanmış birincil mevzuat, resmî etik yönergeler ve uluslararası araştırma dürüstlüğü standartlarına dayanan yapısal bir incelemedir. Doğrulanmamış hiçbir istatistik, yüzde, tahmini vaka sayısı veya hayali kurul/yargı karar numarası içermez. Hiçbir gerçek kişi, ekip, proje veya üniversite hedef alınmamış; kişisel veri (PII) kullanılmamıştır. Belgedeki hukuki ve usule ilişkin açıklamalar genel bilgilendirme amaçlıdır ve avukat değerlendirmesinin yerini tutmaz.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-yönetici-özeti-ve-taksonomi-eşleştirmesi">1. Yönetici Özeti ve Taksonomi Eşleştirmesi <a class="heading-anchor" href="#1-yönetici-özeti-ve-taksonomi-eşleştirmesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Akademik üretim süreçlerinde güç asimetrisinin en görünür biçimlerinden biri; araştırma tasarımını, veri üretimini, yazılım geliştirmeyi ve ilk taslak yazımını üstlenen erken kariyer araştırmacılarının (lisansüstü öğrenciler, araştırma görevlileri ve proje bursiyerleri) <strong>yazarlık, veri erişimi ve proje emeği üzerinde söz hakkından dışlanmasıdır</strong>. Bu sorun yalnızca bireysel etik ihlal düzeyinde değil; <strong>yürütücü merkezli fon/burs yönetimi</strong>, <strong>yazılı katkı protokollerinin yokluğu</strong>, <strong>çıkar çatışmalı jüri ve değerlendirme süreçleri</strong> ile <strong>geçici/güvencesiz statü</strong> birleştiğinde tekrarlayan bir <strong>proje şiddeti</strong> örüntüsü olarak ortaya çıkar.</p>
+
+<p>Bu rapor, ulusal mevzuat (<code>2547</code> sayılı Kanun <code>m. 53/A</code>, YÖK/ÜAK <em>Bilimsel Araştırma ve Yayın Etiği Yönergesi</em>, TÜBİTAK AYEK düzenlemeleri ve <code>5846</code> sayılı FSEK) ile uluslararası standartları (<strong>ICMJE</strong>, <strong>ANSI/NISO CRediT</strong>, <strong>ALLEA 2023</strong>, <strong>COPE</strong>) tek bir uygulama çerçevesinde birleştirir ve depo içindeki ilgili vaka taksonomisi kodlarıyla eşleştirir:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Taksonomi Kodu</th><th style="text-align:left">Eksen / Resmî Başlık</th><th style="text-align:left">Bu Rapor Kapsamındaki Doğrudan Bağlantısı</th><th style="text-align:left">Başlıca Önleyici / Çözüm Aracı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-06</code></a></td><td style="text-align:left"><strong>Öğrenci Emeğinin Haksız Sahiplenilmesi</strong></td><td style="text-align:left">Öğrencinin ürettiği ham veri, kod, analiz, tasarım veya taslak metnin uygun yazarlık/atıf verilmeden kullanılması; hayalet yazarlık ve tezden çıkan yayınlarda katkı dışlaması.</td><td style="text-align:left">Proje başı imzalı CRediT protokolü, zaman damgalı ortak depo, Etik Kurul (<code>m. 53/A</code>).</td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/akademisyen-akademisyen.html"><code>AA-02</code></a></td><td style="text-align:left"><strong>Jüri ve Değerlendirme Manipülasyonu</strong></td><td style="text-align:left">Yükseltme, atama, proje kabul/izleme veya hakemlik jürilerinin çıkar çatışması gözetilmeden kurulması; katkı ve yazarlık uyuşmazlığı yaşayan araştırmacıların değerlendirme raporlarında bilimsel ölçüt dışı gerekçelerle geri plana itilmesi.</td><td style="text-align:left">Çıkar çatışması beyanı, dış kurum ağırlıklı jüri havuzu, gerekçeli yazılı rubrik.</td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/akademisyen-akademisyen.html"><code>AA-03</code></a> <em>(tamamlayıcı)</em></td><td style="text-align:left"><strong>Haksız Yazarlık ve Proje Emeği Gaspı</strong></td><td style="text-align:left">Akademik personel ve proje ekipleri arasında katkısız kişilerin hiyerarşik baskıyla yazar listesine eklenmesi (<em>hediye/onursal/zorlama</em>) veya fiilen çalışan araştırmacının dışlanması.</td><td style="text-align:left"><a href="../araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.html">Proje Yazarlık ve Katkı Protokolü</a>, COPE uyuşmazlık akışı.</td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/idari-surecler.html"><code>ID-01</code></a></td><td style="text-align:left"><strong>Geçici ve Sözleşmeli Statü Kırılganlığı</strong></td><td style="text-align:left">TÜBİTAK/BAP proje bursiyerliği (<code>5510 m. 5/b</code>) ve süreli/geçici kadroların tek yürütücüye bağlı yenileme koşulları üzerinden itirazın bastırılması, veri/erişim kısıtlaması (<code>ID-05</code>) ve yayın ambargosu baskısı.</td><td style="text-align:left">Çok yıllı/nesnel performans ölçütü, ayrılış devir tutanağı, bağımsız BAP/ombudsmanlık incelemesi.</td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p>[!IMPORTANT] <strong>Taksonomi Ayrım Notu:</strong> <code>akademik-ayna</code> kodlamasında <a href="../vaka-taksonomisi/akademisyen-akademisyen.html"><code>AA-02</code></a> doğrudan <em>Jüri ve Değerlendirme Manipülasyonu</em> örüntüsünü; <a href="../vaka-taksonomisi/akademisyen-akademisyen.html"><code>AA-03</code></a> ise doğrudan <em>Haksız Yazarlık ve Proje Emeği Gaspı</em> örüntüsünü tanımlar. Uygulamada bu iki kod sıklıkla birlikte görülür: örneğin yazarlık itirazında bulunan bir araştırmacının, sonraki proje veya kadro değerlendirme jürisinde çıkar çatışmalı üyeler üzerinden cezalandırılması (<code>AA-02</code> + <code>AA-03</code> + <code>ID-01</code>).</p>
+</blockquote>
+
+<hr>
+
+<h2 id="2-ulusal-mevzuat-çerçevesi">2. Ulusal Mevzuat Çerçevesi <a class="heading-anchor" href="#2-ulusal-mevzuat-çerçevesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Türkiye'de bilimsel araştırma ve yayın etiği ile eser sahipliği hakları; <strong>disiplin hukuku</strong>, <strong>kurumsal etik yönergeler</strong>, <strong>fon sağlayıcı kurul yönetmelikleri</strong> ve <strong>fikrî mülkiyet hukuku</strong> olmak üzere dört kesişen katmanda düzenlenir.</p>
+
+<h3 id="21-2547-sayılı-yükseköğretim-kanunu-m-53a-ve-zorunlu-ön-inceleme">2.1. <code>2547</code> Sayılı Yükseköğretim Kanunu <code>m. 53/A</code> ve Zorunlu Ön İnceleme <a class="heading-anchor" href="#21-2547-sayılı-yükseköğretim-kanunu-m-53a-ve-zorunlu-ön-inceleme" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><code>2547</code> sayılı Yükseköğretim Kanunu'nun <strong>53/A maddesi</strong>, disiplin soruşturmalarında uyulacak genel esasları düzenler. <strong>Madde 53/A-(b)</strong> bendi uyarınca:</p>
+
+<blockquote>
+<p><em>"Bilimsel araştırma ve yayın etiğine ilişkin disiplin cezası verilmesini gerektiren fiiller açısından soruşturma başlatılmadan önce bilimsel araştırma ve yayın etiği kurullarınca inceleme yapılması zorunludur."</em></p>
+</blockquote>
+
+<p>Bu hüküm iki temel usul güvencesi doğurur:</p>
+
+<ol>
+<li><strong>Zorunlu ön inceleme şartı:</strong> Haksız yazarlık, intihal, çarpıtma veya sahtecilik gibi bilimsel araştırma ve yayın etiği iddialarında disiplin amiri doğrudan soruşturmacı atayarak klasik disiplin soruşturması başlatamaz; dosya önce yetkili <strong>Bilimsel Araştırma ve Yayın Etiği Kurulu</strong> tarafından incelenir ve ön inceleme kararı/raporu hazırlanır.</li>
+<li><strong>İdari yargı denetimi ve zamanaşımı:</strong> Etik kurul incelemesi, yürütülecek disiplin sürecinin zorunlu dayanağıdır. Disiplin soruşturmasına başlama ve ceza verme zamanaşımı süreleri bakımından <code>2547</code> sayılı Kanun <code>m. 53/C</code> hükümleri ayrıca gözetilmelidir (ayrıntılı süre çizelgesi için bkz. <a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Mevzuat Özeti</a> ve <a href="../ornek-vaka-calismalari/vaka-08-haksiz-yazarlik-ve-etik-kurulu.html">Vaka 08</a>).</li>
+</ol>
+
+<h3 id="22-yök-ve-üak-bilimsel-araştırma-ve-yayın-etiği-yönergesi-madde-4">2.2. YÖK ve ÜAK <em>Bilimsel Araştırma ve Yayın Etiği Yönergesi</em> (Madde 4) <a class="heading-anchor" href="#22-yök-ve-üak-bilimsel-araştırma-ve-yayın-etiği-yönergesi-madde-4" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Yükseköğretim Kurulu (YÖK) ve Üniversitelerarası Kurul (ÜAK) tarafından uygulanan <strong>Bilimsel Araştırma ve Yayın Etiği Yönergesi</strong>'nin <strong>İkinci Bölüm, Madde 4</strong> hükmü; bilimsel araştırma ve yayın etiğine aykırı eylemleri açık bentlerle tanımlar. Proje ve yayın uyuşmazlıklarında sık karıştırılan kavramların ayrımı aşağıda özetlenmiştir:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Yönerge Bendi</th><th style="text-align:left">İhlal Türü</th><th style="text-align:left">Resmî Tanım Çerçevesi (Özet)</th><th style="text-align:left">Yazarlık / Proje Uyuşmazlığı ile Ayrımı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong><code>m. 4/1-(a)</code></strong></td><td style="text-align:left"><strong>İntihal</strong></td><td style="text-align:left">Başkalarının özgün fikir, metot, veri veya eserlerini bilimsel kurallara uygun atıf yapmadan kısmen ya da tamamen kendi eseri gibi göstermek.</td><td style="text-align:left">Öğrencinin/bursiyerin rızası ve adı olmaksızın metin veya verisinin alınması, somut olaya göre hem <em>intihal</em> hem <em>haksız yazarlık</em> boyutuyla değerlendirilebilir.</td></tr>
+<tr><td style="text-align:left"><strong><code>m. 4/1-(b)</code></strong></td><td style="text-align:left"><strong>Sahtecilik (Uydurma)</strong></td><td style="text-align:left">Bilimsel araştırmalarda gerçekte var olmayan veya tahrif edilmiş verileri kullanmak.</td><td style="text-align:left">Katkı/isim uyuşmazlığından farklı olarak doğrudan <strong>verinin varlığını ve gerçekliğini</strong> ilgilendirir.</td></tr>
+<tr><td style="text-align:left"><strong><code>m. 4/1-(c)</code></strong></td><td style="text-align:left"><strong>Çarpıtma</strong></td><td style="text-align:left">Araştırma kayıtları veya verilerini tahrif etmek, kullanılmayan cihaz/materyali kullanılmış gibi göstermek, destek alınan kişi/kuruluşların çıkarları doğrultusunda sonuçları şekillendirmek.</td><td style="text-align:left">Veri bütünlüğüne yöneliktir; yürütücünün <em>"proje çıktısını olumlu göster"</em> baskısı bu bent kapsamında ağır risk oluşturur.</td></tr>
+<tr><td style="text-align:left"><strong><code>m. 4/1-(ç)</code></strong></td><td style="text-align:left"><strong>Tekrar Yayım (Mükerrer Yayın)</strong></td><td style="text-align:left">Mükerrer yayınları akademik atama ve yükselmelerde ayrı yayınlar olarak sunmak.</td><td style="text-align:left">Aynı proje/tez çıktısının şeffaf atıf olmadan yeniden yayımlanıp yükselme dosyasına (<code>AA-02</code> kesişimi) ayrı eser gibi sunulmasıdır.</td></tr>
+<tr><td style="text-align:left"><strong><code>m. 4/1-(d)</code></strong></td><td style="text-align:left"><strong>Dilimleme</strong></td><td style="text-align:left">Bir araştırmanın sonuçlarını bütünlüğünü bozacak şekilde uygun olmayan biçimde parçalara ayırıp birden fazla yayımlayarak atama ve yükselmelerde ayrı yayın olarak sunmak.</td><td style="text-align:left">Nicel yayın baskısı altında tek veri setinin bölünmesi ve bursiyerlerin her dilimde farklı yazarlık sırasına zorlanmasıyla birleşebilir.</td></tr>
+<tr><td style="text-align:left"><strong><code>m. 4/1-(e)</code></strong></td><td style="text-align:left"><strong>Haksız Yazarlık</strong></td><td style="text-align:left">Aktif katkısı olmayan kişileri yazarlara dâhil etmek veya aktif katkısı olanları dâhil etmemek; yazar sıralamasını gerekçesiz ve uygun olmayan biçimde değiştirmek; aktif katkısı olanların isimlerini sonraki baskılarda çıkarmak; aktif katkısı olmadığı hâlde <strong>nüfuzunu kullanarak</strong> ismini yazarlar arasına dâhil ettirmek.</td><td style="text-align:left"><code>OA-06</code> ve <code>AA-03</code> örüntülerinin doğrudan ulusal mevzuat karşılığıdır.</td></tr>
+<tr><td style="text-align:left"><strong><code>m. 4/2-(a)</code></strong></td><td style="text-align:left"><strong>Destek Belirtmeme</strong> <em>(Diğer Etik İhlaller)</em></td><td style="text-align:left">Destek alınarak yürütülen araştırmalar sonucu yapılan yayınlarda destek veren kişi, kurum veya kuruluşlar ile katkılarını belirtmemek.</td><td style="text-align:left">TÜBİTAK/BAP destekli bir araştırmanın yürütücü veya kurum desteği gizlenerek başka bir ekip adına yayımlanması durumunda gündeme gelir.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="23-tübitak-araştırma-ve-yayın-etiği-kurulu-ayek-süreçleri">2.3. TÜBİTAK Araştırma ve Yayın Etiği Kurulu (AYEK) Süreçleri <a class="heading-anchor" href="#23-tübitak-araştırma-ve-yayın-etiği-kurulu-ayek-süreçleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>TÜBİTAK tarafından desteklenen projeler bakımından kurum içi üniversite etik kurullarına ek olarak <strong>TÜBİTAK Araştırma ve Yayın Etiği Kurulu (AYEK)</strong> devrededir. Yürürlükteki <em>TÜBİTAK Araştırma ve Yayın Etiği Kurulu Yönetmeliği</em> çerçevesinde temel esaslar şöyledir:</p>
+
+<ul>
+<li><strong>Kapsam:</strong> TÜBİTAK'a önerilen, desteklenen veya sonuçlanan projeler ile diğer destek, teşvik ve ödül faaliyetleri; TÜBİTAK tarafından yayımlanan/yayımlanmak üzere gönderilen yayınlar; ayrıca değerlendirme, izleme ve karar süreçlerinde görev alan hakem, danışman, uzman, editör, panelist, moderatör ve kurul üyelerinin bu görevlerine ilişkin etik ihlal iddiaları AYEK kapsamındadır. <em>(İnsan ve hayvan deneylerine ilişkin yerel etik kurul onayları ise ayrı izin süreçleridir.)</em></li>
+<li><strong>İnceleme ve savunma hakkı:</strong> Etik ihlal iddiaları ihbar, başvuru veya birim sevki üzerine AYEK gündemine alınır. Hakkında iddia bulunan araştırmacıdan yazılı savunma talep edilir; tebliğ tarihinden itibaren <strong>1 ay (30 gün)</strong> savunma süresi tanınır. Mazeretsiz olarak süresi içinde yanıt verilmemesi hâlinde mevcut bilgi ve belgeler üzerinden inceleme sürdürülür.</li>
+<li><strong>Tedbir, karar ve yaptırım:</strong> İnceleme sürecinde gerekli görülürse ilgili kişinin yeni proje başvuru veya destekleri geçici olarak durdurulabilir. İhlal tespitinde yaptırım önerisi TÜBİTAK Başkanlığı onayına sunulur; ihlalin türü ve ağırlığına göre (kasıt veya ağır ihmal ölçütüyle) süreli <strong>destek programlarına başvuru yasağı</strong> gibi yaptırımlar uygulanabilir.</li>
+<li><strong>İtiraz ve yargı yolu:</strong> Tebliğ edilen kararlara karşı yönetmelikte öngörülen süre içinde idari itiraz ve idari yargı (iptal davası) yolları açıktır. Güncel metin ve madde numaraları için daima <code>tubitak.gov.tr</code> üzerindeki güncel yönetmelik kontrol edilmelidir.</li>
+</ul>
+
+<h3 id="24-5846-sayılı-fikir-ve-sanat-eserleri-kanunu-fsek-bağlamı">2.4. <code>5846</code> Sayılı Fikir ve Sanat Eserleri Kanunu (FSEK) Bağlamı <a class="heading-anchor" href="#24-5846-sayılı-fikir-ve-sanat-eserleri-kanunu-fsek-bağlamı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Bilimsel ve edebi çalışmalar (özgün makale, tez, yazılım/kaynak kodu vb.) eser niteliği taşıdığı ölçüde <code>5846</code> sayılı <strong>Fikir ve Sanat Eserleri Kanunu (FSEK)</strong> kapsamında korunur. Etik kurul süreçlerinden bağımsız olarak, özellikle <strong>manevi haklar</strong> yazarlık uyuşmazlıklarında doğrudan ilgilidir:</p>
+
+<ul>
+<li><strong>Umuma arz salahiyeti (<code>FSEK m. 14</code>):</strong> Eserin kamuya sunulup sunulmayacağına, yayımlanma zamanına ve tarzına münhasıran eser sahibi karar verir; aleniyet kazanmamış içeriğin sahibinin izni dışında açıklanması bu hakkı ihlal edebilir.</li>
+<li><strong>Adın belirtilmesi salahiyeti (<code>FSEK m. 15</code>):</strong> Eserin sahibinin adıyla, müstear adla veya adsız yayımlanmasına karar verme yetkisi eser sahibine aittir. Bir eserin kimin tarafından meydana getirildiği ihtilaflı ise gerçek sahibi, hakkının tespitini mahkemeden talep edebilir.</li>
+<li><strong>Eserde değişiklik yapılmasını menetme (<code>FSEK m. 16</code>):</strong> Eser sahibinin izni olmaksızın eserde veya adında kısaltma, ekleme ve başka değişiklikler yapılamaz; şeref ve itibarı zedeleyen veya eserin niteliğini bozan değişikliklere karşı menetme hakkından sözleşmeyle dahi feragat edilemez.</li>
+<li><strong>Kişiye bağlılık ve tazminat:</strong> <code>m. 14–16</code> kapsamındaki manevi haklar kişiye sıkı sıkıya bağlıdır; mali haklar bir proje veya kurum sözleşmesiyle devredilse bile manevi hakların sahibi eser sahibidir. İhlal hâlinde <code>FSEK m. 70</code> çerçevesinde manevi ve maddi tazminat talebi gündeme gelebilir <em>(somut olayda fikrî mülkiyet hukukçusu değerlendirmesi zorunludur)</em>.</li>
+</ul>
+
+<blockquote>
+<p>[!WARNING] <strong>Ham Veri ve Eser Ayrımı:</strong> Ham olgusal veriler veya soyut bilimsel fikirler tek başına her zaman <code>5846</code> kapsamında "eser" koruması görmeyebilir; ancak özgün metin taslakları, algoritmik/yazılım kodları, görseller ve özgün derlemeler eser niteliği kazanabilir. Bu nedenle yazarlık ve veri hakları yalnızca FSEK'e bırakılmamalı; proje başında <strong>yazılı protokol + etik standartlar</strong> ile güvenceye alınmalıdır.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="3-uluslararası-araştırma-dürüstlüğü-ve-yazarlık-standartları">3. Uluslararası Araştırma Dürüstlüğü ve Yazarlık Standartları <a class="heading-anchor" href="#3-uluslararası-araştırma-dürüstlüğü-ve-yazarlık-standartları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Ulusal mevzuat <em>"hangi eylem ihlaldir?"</em> sorusunu tanımlarken, uluslararası standartlar <em>"katkı ve yazarlık nasıl nesnel biçimde belgelenir ve uyuşmazlık nasıl çözülür?"</em> sorusuna operasyonel yanıt üretir.</p>
+
+<h3 id="31-icmje-dört-yazarlık-ölçütü">3.1. ICMJE Dört Yazarlık Ölçütü <a class="heading-anchor" href="#31-icmje-dört-yazarlık-ölçütü" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><em>International Committee of Medical Journal Editors</em> (<strong>ICMJE</strong>) standardına göre bir kişinin yazar olarak listelenmesi, aşağıdaki <strong>4 ölçütün tamamının birlikte</strong> karşılanmasına bağlıdır:</p>
+
+<ol>
+<li><strong>Önemli bilimsel katkı:</strong> Çalışmanın kavramsallaştırılmasına/tasarımına <strong>veya</strong> verilerin elde edilmesi, analizi ya da yorumlanmasına önemli düzeyde katkı sağlamak.</li>
+<li><strong>Yazım veya eleştirel gözden geçirme:</strong> İlk taslağı hazırlamak <strong>veya</strong> önemli entelektüel içerik bakımından eleştirel olarak gözden geçirip düzenlemek.</li>
+<li><strong>Nihai sürüm onayı:</strong> Yayımlanacak son sürümü okuyarak açıkça onaylamak.</li>
+<li><strong>Hesap verebilirlik:</strong> Çalışmanın herhangi bir bölümünün doğruluğu veya bütünlüğüyle ilgili soruların uygun biçimde araştırılıp çözülmesini sağlamada tüm yönleriyle hesap verebilir olmayı kabul etmek.</li>
+</ol>
+
+<p>Tek başına fon sağlama, bölüm/laboratuvar yöneticiliği, ekipman veya mekân tahsisi, rutin teknik destek ya da dil redaksiyonu bu 4 ölçütü karşılamaz; bu katkılar <strong>Teşekkür (<em>Acknowledgements</em>)</strong> bölümünde ad ve rol belirtilerek anılır. Tersine, <strong>1. ölçütü</strong> karşılayan her araştırmacıya 2–4. ölçütleri tamamlama fırsatı ve makul süresi tanınmalıdır; bu erişimin engellenerek kişinin listeden çıkarılması açık bir etik ihlaldir.</p>
+
+<h3 id="32-ansiniso-credit-z39104-2022-14-standart-katkı-rolü">3.2. ANSI/NISO CRediT (Z39.104-2022) — 14 Standart Katkı Rolü <a class="heading-anchor" href="#32-ansiniso-credit-z39104-2022-14-standart-katkı-rolü" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>CRediT</strong> (<em>Contributor Roles Taxonomy</em>), yazarlık iddialarını muğlak ünvan veya kıdem hiyerarşisinden çıkarıp doğrulanabilir <strong>14 standart role</strong> böler (uygulama matrisi için bkz. <a href="../araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.html">Proje Yazarlık ve Katkı Protokolü</a>):</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">Kod</th><th style="text-align:left">Standart Rol</th><th style="text-align:left">Türkçe Karşılık</th><th style="text-align:left">Nesnel Kanıt Örneği</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center"><code>R01</code></td><td style="text-align:left">Conceptualization</td><td style="text-align:left">Kavramsallaştırma</td><td style="text-align:left">Araştırma sorusu/hipotez notu, tarihli toplantı tutanağı</td></tr>
+<tr><td style="text-align:center"><code>R02</code></td><td style="text-align:left">Data curation</td><td style="text-align:left">Veri Derleme / Kürasyon</td><td style="text-align:left">Veri sözlüğü, temizlik scripti, anonimleştirme kaydı</td></tr>
+<tr><td style="text-align:center"><code>R03</code></td><td style="text-align:left">Formal analysis</td><td style="text-align:left">Resmi / Biçimsel Analiz</td><td style="text-align:left">İstatistiksel/nitel analiz kodu, tekrarlanabilir çıktılar</td></tr>
+<tr><td style="text-align:center"><code>R04</code></td><td style="text-align:left">Funding acquisition</td><td style="text-align:left">Fon Sağlama</td><td style="text-align:left">Proje kabul/bütçe yazısı <em>(tek başına yazarlık sağlamaz)</em></td></tr>
+<tr><td style="text-align:center"><code>R05</code></td><td style="text-align:left">Investigation</td><td style="text-align:left">Araştırma / İnceleme</td><td style="text-align:left">Laboratuvar defteri, saha/deney ölçüm logları</td></tr>
+<tr><td style="text-align:center"><code>R06</code></td><td style="text-align:left">Methodology</td><td style="text-align:left">Metodoloji / Yöntem</td><td style="text-align:left">Protokol belgesi, ön kayıt (OSF vb.), deney tasarımı</td></tr>
+<tr><td style="text-align:center"><code>R07</code></td><td style="text-align:left">Project administration</td><td style="text-align:left">Proje Yönetimi</td><td style="text-align:left">İş paketi takvimi, koordinasyon yazışmaları</td></tr>
+<tr><td style="text-align:center"><code>R08</code></td><td style="text-align:left">Resources</td><td style="text-align:left">Kaynaklar</td><td style="text-align:left">Materyal/donanım/erişim kayıtları <em>(tek başına yazarlık sağlamaz)</em></td></tr>
+<tr><td style="text-align:center"><code>R09</code></td><td style="text-align:left">Software</td><td style="text-align:left">Yazılım</td><td style="text-align:left">Git commit geçmişi, PR/sürüm etiketleri, test çıktıları</td></tr>
+<tr><td style="text-align:center"><code>R10</code></td><td style="text-align:left">Supervision</td><td style="text-align:left">Danışmanlık / Denetim</td><td style="text-align:left">Tarihli tez/proje izleme ve mentorluk tutanakları</td></tr>
+<tr><td style="text-align:center"><code>R11</code></td><td style="text-align:left">Validation</td><td style="text-align:left">Doğrulama</td><td style="text-align:left">Çapraz doğrulama testleri, tekrarlanabilirlik raporları</td></tr>
+<tr><td style="text-align:center"><code>R12</code></td><td style="text-align:left">Visualization</td><td style="text-align:left">Görselleştirme</td><td style="text-align:left">Grafik/tablo üreten kaynak kod veya tasarım dosyaları</td></tr>
+<tr><td style="text-align:center"><code>R13</code></td><td style="text-align:left">Writing – original draft</td><td style="text-align:left">Yazım – İlk Taslak</td><td style="text-align:left">Zaman damgalı ilk tam taslak sürümü</td></tr>
+<tr><td style="text-align:center"><code>R14</code></td><td style="text-align:left">Writing – review &amp; editing</td><td style="text-align:left">Yazım – Gözden Geçirme ve Düzenleme</td><td style="text-align:left">İzlenen değişiklikler, PR yorumları, revizyon kayıtları</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="33-allea-2023-avrupa-araştırma-dürüstlüğü-davranış-kodu">3.3. ALLEA (2023) <em>Avrupa Araştırma Dürüstlüğü Davranış Kodu</em> <a class="heading-anchor" href="#33-allea-2023-avrupa-araştırma-dürüstlüğü-davranış-kodu" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>ALLEA</strong> (<em>All European Academies</em>) tarafından güncellenen <strong>2023 Davranış Kodu</strong>'nun <strong>2.7 (<em>Publication, Dissemination, and Authorship</em>)</strong> bölümü, özellikle proje ortaklıklarında aşağıdaki ilkeleri belirler:</p>
+
+<ul>
+<li><strong>Ortak istişare ve açık onay:</strong> Bir iş birliğindeki tüm ortaklar, araştırma sonuçlarının yayımlanması ve diğer yayım/kullanım biçimleri öncesinde bilgilendirilmeli ve resmî onayları alınmalıdır.</li>
+<li><strong>Yazarlık ve sıralama mutabakatı:</strong> Yazarlık ICMJE ile uyumlu dört temel kritere dayanmalı ve <strong>yazarlık sıralaması önceden yazılı mutabakatla</strong> belirlenmelidir.</li>
+<li><strong>Katkı beyanı ve çıkar çatışması şeffaflığı:</strong> Yayınlarda mümkün olduğunca açık bir <em>Author Contribution Statement</em> yer almalı; yazar olmayan önemli katkılar <em>Teşekkür</em> bölümünde anılmalı; finansal ve finansal olmayan tüm çıkar çatışmaları ile fon kaynakları açıklanmalıdır.</li>
+<li><strong>Negatif sonuçlar ve düzeltme yükümlülüğü:</strong> Negatif sonuçlar da bilimsel kayıt açısından değerli kabul edilir; yayımlandıktan sonra hata veya usulsüzlük tespit edildiğinde şeffaf ve gerekçeli <strong>düzeltme (<em>correction</em>)</strong> veya <strong>geri çekme (<em>retraction</em>)</strong> süreçleri gecikmeden işletilmelidir.</li>
+</ul>
+
+<h3 id="34-cope-yazarlık-anlaşmazlığı-akış-mantığı">3.4. COPE Yazarlık Anlaşmazlığı Akış Mantığı <a class="heading-anchor" href="#34-cope-yazarlık-anlaşmazlığı-akış-mantığı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>COPE</strong> (<em>Committee on Publication Ethics</em>) akış şemalarının temel ilkesi şudur: <strong>Dergi editörleri hakemlik/soruşturma yargıcı değildir; bilimsel kaydı yönetirler, kişiler arası etik ve istihdam uyuşmazlıklarını ise ilgili kurumlar soruşturur.</strong></p>
+
+<ul>
+<li><strong>Yayın öncesi (<em>pre-publication</em>) uyuşmazlık:</strong> Gönderim veya hakemlik aşamasında yazar ekleme, çıkarma, sıra değiştirme veya itiraz ortaya çıkarsa editör <strong>değerlendirme/yayın sürecini askıya alır</strong> ve itiraz edilen kişi dâhil <strong>tüm listelenmiş yazarların yazılı onayını</strong> arar. Uzlaşma yoksa taraflar kurum içi resmî çözüm mercilerine (ör. Bilimsel Araştırma ve Yayın Etiği Kurulu) yönlendirilir.</li>
+<li><strong>Yayın sonrası (<em>post-publication</em>) uyuşmazlık:</strong> Makale yayımlandıktan sonra haksız çıkarma, zorla ekleme veya hayalet yazarlık iddiası doğduğunda editör tek taraflı yazar listesi değişikliği yapmaz; konuyu <strong>yazarların kurumuna</strong> resmî inceleme için sevk eder. Kurum incelemesi sonucunda değişiklik gerekirse <strong>Düzeltme (<em>Correction/Corrigendum</em>)</strong>, ağır bilimsel sahtecilik/manipülasyon saptanırsa <strong>Geri Çekme (<em>Retraction</em>)</strong> yayımlanır.</li>
+</ul>
+
+<hr>
+
+<h2 id="4-haksız-yazarlık-tipolojisi-ve-tezyayın-sınırları">4. Haksız Yazarlık Tipolojisi ve Tez–Yayın Sınırları <a class="heading-anchor" href="#4-haksız-yazarlık-tipolojisi-ve-tezyayın-sınırları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Tür</th><th style="text-align:left">Uluslararası Terim</th><th style="text-align:left">Akademik Pratikteki Görünümü</th><th style="text-align:left">Mevzuat / Standart Karşılığı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Hayalet Yazarlık</strong></td><td style="text-align:left"><em>Ghost authorship</em></td><td style="text-align:left">Veri kürasyonu, analiz, kodlama veya ilk taslak yazımını fiilen yapan öğrenci, araştırma görevlisi, bursiyer veya dış uzmanın adının listeden çıkarılması ya da yalnızca <em>Teşekkür</em> bölümüne indirgenmesi.</td><td style="text-align:left">YÖK Yönergesi <code>m. 4/1-(e)</code>, <code>OA-06</code>, <code>AA-03</code>, ICMJE ihlali.</td></tr>
+<tr><td style="text-align:left"><strong>Hediye Yazarlık</strong></td><td style="text-align:left"><em>Gift authorship</em></td><td style="text-align:left">Anlamlı bilimsel katkısı olmayan bir meslektaşın, arkadaşın veya karşılıklı yayın takası (<em>mutual citation/authorship ring</em>) yapılan kişinin listeye eklenmesi.</td><td style="text-align:left">YÖK Yönergesi <code>m. 4/1-(e)</code>, <code>AA-03</code>, ALLEA 2.7.</td></tr>
+<tr><td style="text-align:left"><strong>Misafir / Onursal Yazarlık</strong></td><td style="text-align:left"><em>Guest / Honorary authorship</em></td><td style="text-align:left">Bölüm başkanlığı, dekanlık, laboratuvar sahipliği, kıdem veya tek başına fon sağlayıcılık gerekçesiyle aktif katkısı bulunmayan kişilere yazarlık verilmesi.</td><td style="text-align:left">YÖK Yönergesi <code>m. 4/1-(e)</code>, ICMJE 1–4. ölçüt ihlali.</td></tr>
+<tr><td style="text-align:left"><strong>Zorlama Yazarlık</strong></td><td style="text-align:left"><em>Coercive authorship</em></td><td style="text-align:left">Tez onayı, jüri oluşumu, burs yenileme, kadro ilanı veya laboratuvar erişimi üzerinden nüfuz kullanılarak katkısız ismin dayatılması ya da fiilî yazarın sırasının düşürülmesi.</td><td style="text-align:left">YÖK Yönergesi <code>m. 4/1-(e)</code> (<em>nüfuz kullanarak</em>), <code>OA-05</code>, <code>AA-03</code>, <code>ID-01</code>.</td></tr>
+<tr><td style="text-align:left"><strong>Sıra Manipülasyonu</strong></td><td style="text-align:left"><em>Author order manipulation</em></td><td style="text-align:left">İlk yazarlık veya sorumlu yazarlık konumunun gerçekleşen entelektüel katkı yerine hiyerarşik/kişisel gerekçelerle gönderim öncesinde tek taraflı değiştirilmesi.</td><td style="text-align:left">YÖK Yönergesi <code>m. 4/1-(e)</code>, COPE <em>universal consent</em> ilkesi.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="tezden-üretilen-yayınlarda-danışmanöğrenci-katkı-sınırları">Tezden Üretilen Yayınlarda Danışman–Öğrenci Katkı Sınırları <a class="heading-anchor" href="#tezden-üretilen-yayınlarda-danışmanöğrenci-katkı-sınırları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Lisansüstü tezlerden üretilen makale ve bildirilerde <strong>yazarlık hakkı otomatik bir unvan imtiyazı değildir</strong>; katkı esasına dayanır:</p>
+
+<ul>
+<li><strong>Öğrencinin konumu:</strong> Tez araştırmasının deney, saha, analiz, yazılım ve ilk taslak yükünü birincil olarak taşıyan öğrenci kural olarak <strong>ilk yazar</strong> adayıdır ve <code>OA-06</code> kapsamında hiçbir hâlde yazarlık dışına itilemez.</li>
+<li><strong>Danışmanın konumu:</strong> Yalnızca idari onay veren veya tezi yalnızca şeklen imzalayan bir danışman otomatik yazarlık hakkı doğurmaz; buna karşılık kavramsallaştırma, yöntem tasarımı, eleştirel revizyon, nihai onay ve bilimsel hesap verebilirlik ölçütlerinin tamamını (ICMJE 4/4) fiilen karşıladığında ortak/son/sorumlu yazar konumunda yer alır.</li>
+<li><strong>Mezuniyet sonrası belirsizlik riski:</strong> Öğrencinin mezun olması, kurum değiştirmesi veya danışman değiştirmesi hâlinde, henüz yayımlanmamış tez verisi/kodu üzerinde kazanılmış katkı hakkı ortadan kalkmaz; makul süre ve yazılı davetle (ör. bkz. <a href="../araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.html">Proje Yazarlık Protokolü Bölüm 8</a>) öğrenciye 2–4. ölçütleri tamamlama olanağı tanınmalıdır.</li>
+</ul>
+
+<hr>
+
+<h2 id="5-tübitakbap-proje-bursiyerlerinde-ve-laboratuvarlarda-emek-veri-ve-kod-gasbı-riski">5. TÜBİTAK/BAP Proje Bursiyerlerinde ve Laboratuvarlarda Emek, Veri ve Kod Gasbı Riski <a class="heading-anchor" href="#5-tübitakbap-proje-bursiyerlerinde-ve-laboratuvarlarda-emek-veri-ve-kod-gasbı-riski" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Lisansüstü ve araştırma görevlisi kadrolarına ek olarak <strong>proje bursiyerleri</strong>, yükseköğretim araştırma ekosisteminde hukuki görünürlüğü ve pazarlık gücü en düşük gruplar arasındadır (<a href="lisansustu-ve-arastirma-gorevlisi-raporu.html">ayrıntılı statü analizi</a>):</p>
+
+<ol>
+<li><strong>Tek yürütücüye bağlı burs ve PTS döngüsü:</strong> Kamu destekli proje bursiyerlerinin (TÜBİTAK ARDEB, BAP vb.) sisteme tanımlanması, görev devamlılığı ve çıkış bildirimleri fiilen <strong>proje yürütücüsünün idari tasarrufunda</strong> toplanır. Yenileme veya fesih için nesnel, önceden ilan edilmiş performans ölçütlerinin bulunmaması <code>ID-01</code> ve <code>OA-05</code> kırılganlığını büyütür.</li>
+<li><strong><code>5510</code> sayılı Kanun <code>m. 5/b</code> kısa vadeli sigorta bağlamı:</strong> <code>6676</code> sayılı Kanun değişikliğiyle <code>5510</code> sayılı Kanun <code>m. 5/b</code> kapsamına alınan kamu destekli proje bursiyerleri yalnızca <strong>kısa vadeli sigorta kollarına</strong> (iş kazası ve meslek hastalığı) tabidir; iş sözleşmesi kapsamındaki uzun vadeli sigorta ve iş güvencesi rejiminden yararlanamazlar. Bu durum, etik ihlale itiraz etmenin maddi ve kariyer maliyetini ağırlaştırır.</li>
+<li><strong>Ham veri ve Git deposu erişiminin kesilmesi (<code>ID-05</code>):</strong> Anlaşmazlık doğduğunda ortak bulut klasörü, kurumsal Git deposu veya laboratuvar sunucusu erişiminin yazılı gerekçe ve devir tutanağı olmaksızın kapatılması; hem bursiyerin/öğrencinin <strong>emek kanıtına</strong> ulaşmasını zorlaştırır hem de ICMJE <strong>4. ölçütü (hesap verebilirlik)</strong> ihlal eder.</li>
+<li><strong>Yayın ambargosu ve geciktirme baskısı:</strong> Patent, ticari gizlilik veya "yeni proje başvurusu bitene kadar bekle" gibi somut ve yazılı bir sözleşme/gizlilik süresi bulunmayan gerekçelerle öğrencinin tez savunmasının veya makale gönderiminin süresiz ertelenmesi, fiilî bir kariyer kilidine dönüşebilir.</li>
+</ol>
+
+<hr>
+
+<h2 id="6-zaman-damgalı-kanıt-paketleme-ve-etik-kurul-başvuru-mimarisi">6. Zaman Damgalı Kanıt Paketleme ve Etik Kurul Başvuru Mimarisi <a class="heading-anchor" href="#6-zaman-damgalı-kanıt-paketleme-ve-etik-kurul-başvuru-mimarisi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Haksız yazarlık veya proje emeği gasbı iddiasında en sık ret veya sürünceme nedeni, <strong>soyut şikâyet</strong> ile <strong>doğrulanabilir kanıt zinciri</strong> arasındaki boşluktur. Başvuru öncesi ve sonrasında aşağıdaki <strong>zaman damgalı kanıt paketleme</strong> mimarisi uygulanmalıdır:</p>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart TD
+    A[&quot;1. Proje Başı Koruma: Yazılı CRediT Mutabakatı ve Ortak Depo&quot;] --&gt; B[&quot;2. Süreç İçi Kanıt: Git Commit, Lab Defteri, OSF/Zenodo Ön Kayıt&quot;]
+    B --&gt; C[&quot;3. Uyuşmazlık Sinyali: Liste Değişikliği / Erişim Kısıtı / Ambargo&quot;]
+    C --&gt; D[&quot;4. Yazılı Teyit ve Gönderim Durdurma Talebi (Kurumsal E-posta)&quot;]
+    D --&gt; E{&quot;Kademe 1-2 Uzlaşma Sağlandı mı?&quot;}
+    E -- &quot;Evet&quot; --&gt; F[&quot;İmzalı Revize CRediT Tablosu ve Yayın Devamı&quot;]
+    E -- &quot;Hayır&quot; --&gt; G[&quot;KVKK Denetimli Kanıt Paketi Hazırlığı&quot;]
+    G --&gt; H[&quot;EBYS Kayıtlı Başvuru: 2547 m. 53/A Etik Kurul (Dilekçe 7)&quot;]
+    H --&gt; I{&quot;Kurumsal Kapsam / Fon Türü&quot;}
+    I -- &quot;TÜBİTAK Projesi&quot; --&gt; J[&quot;TÜBİTAK AYEK İnceleme Yolu&quot;]
+    I -- &quot;Dergi Gönderimi Yapıldı&quot; --&gt; K[&quot;COPE Çerçevesinde Dergi Editörlüğü Bildirimi&quot;]
+    I -- &quot;Usul İhmali / Yanıtsızlık&quot; --&gt; L[&quot;YÖK / KDK (6328) / İdari Yargı (İYUK)&quot;]</code></pre></figure>
+
+<h3 id="61-yüksek-ispat-gücüne-sahip-hukuka-uygun-kanıt-türleri">6.1. Yüksek İspat Gücüne Sahip Hukuka Uygun Kanıt Türleri <a class="heading-anchor" href="#61-yüksek-ispat-gücüne-sahip-hukuka-uygun-kanıt-türleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Git commit geçmişi ve sürüm etiketleri:</strong> Anonimleştirilmiş veya kişisel erişimli kod/analiz deposunun commit tarihleri, değişiklik farkları (<code>diff</code>) ve <code>pull request</code> inceleme yorumları (<code>R03</code>, <code>R09</code>, <code>R12</code>).</li>
+<li><strong>OSF / Zenodo ön kayıt ve zaman damgası:</strong> Yöntem protokolü, veri sözlüğü veya ön baskıların zaman damgalı dijital arşiv kayıtları (<code>R02</code>, <code>R06</code>). <em>(Gizli insan verisi veya üçüncü taraf fikrî mülkiyeti açık depoya yüklenmemelidir.)</em></li>
+<li><strong>Laboratuvar defteri ve cihaz kayıtları:</strong> Tarihli, sayfa numaralı ıslak/elektronik deney defterleri ile ölçüm cihazı çıktı zaman damgaları (<code>R05</code>).</li>
+<li><strong>Kurumsal e-posta ve taslak zinciri:</strong> Sözlü kararların <em>"Bugünkü toplantımızda kararlaştırdığımız üzere..."</em> biçiminde kurumsal e-postayla teyit edilmesi ve <code>v1</code>, <code>v2</code> taslak gönderim kayıtları (<code>R13</code>, <code>R14</code>).</li>
+<li><strong>EBYS kayıt numaralı evraklar:</strong> Gönderim durdurma, veri erişimi veya etik kurul başvurularının tarih-sayı numaralı teslim kopyaları (<code>ID-03</code>, <code>ID-04</code>).</li>
+</ul>
+
+<h3 id="62-kvkk-tck-ve-ret-riski-sınırları">6.2. KVKK, TCK ve Ret Riski Sınırları <a class="heading-anchor" href="#62-kvkk-tck-ve-ret-riski-sınırları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Gizli ses/görüntü kaydı riski (<code>TCK m. 132–134</code>):</strong> Rıza dışı kayıt almak ve paylaşmak ciddi cezai risk doğurabilir; ayrıntılar için <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a> esas alınmalıdır.</li>
+<li><strong>Gizli veri/hakem metni ifşası:</strong> İnsan katılımcı verilerini, hakem raporlarını veya gizlilik sözleşmeli proje dosyalarını sosyal medyaya ya da açık Git depolarına yüklemek hem <code>KVKK</code> hem etik ihlal doğurur.</li>
+</ul>
+
+<h3 id="63-etik-kurul-başvurusu-öncesi-ret-riskini-azaltan-kontrol-listesi">6.3. Etik Kurul Başvurusu Öncesi Ret Riskini Azaltan Kontrol Listesi <a class="heading-anchor" href="#63-etik-kurul-başvurusu-öncesi-ret-riskini-azaltan-kontrol-listesi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul class="contains-task-list">
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Başvuru, <strong>"emeğimi çaldılar"</strong> gibi genel ifadeler yerine <strong>kronolojik olay tablosu</strong> ve <strong><code>R01–R14</code> CRediT rol eşleştirmesi</strong> içeriyor mu?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> İlgili mevzuat ve talep net mi? (Örn. <code>2547 sayılı Kanun m. 53/A</code> kapsamında ön inceleme, YÖK Yönergesi <code>m. 4/1-(e)</code> incelemesi ve yayın gönderiminin durdurulması.)</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Tüm ekler tarih, sürüm ve kısa açıklama ile numaralandırılmış mı? (Ham verinin kendisi yerine ilgili gizlilik sınırını aşmayan özet/hash/üstveri eklenmeli.)</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Üçüncü kişilerin ve katılımcıların gereksiz kişisel verileri maskelendi mi (<code>KVKK</code> veri minimizasyonu)?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Başvuru <strong>EBYS evrak kayıt numarası</strong> ile alındı mı ve onaylı kopyası saklandı mı?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Fon kaynağı TÜBİTAK ise <strong>AYEK</strong>, yayın dergiye gönderildiyse <strong>COPE</strong> kanalı ve gerekiyorsa <code>6328</code> KDK / <code>4982</code> bilgi edinme süreleri ayrıca not edildi mi?</li>
+</ul>
+
+<hr>
+
+<h2 id="7-önleyici-bölüm-ve-laboratuvar-protokolü">7. Önleyici Bölüm ve Laboratuvar Protokolü <a class="heading-anchor" href="#7-önleyici-bölüm-ve-laboratuvar-protokolü" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Sorun çıktıktan sonra etik kurula gitmek hem araştırmacının kariyerini yıpratır hem de yayın süreçlerini kilitler. Bölüm, anabilim dalı ve laboratuvar düzeyinde aşağıdaki üç sütunlu önleyici protokol önerilir:</p>
+
+<ol>
+<li><strong>Proje başı yazılı CRediT mutabakatı:</strong> Tez, TÜBİTAK veya BAP çalışması başlarken <a href="../araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.html">Proje Yazarlık, Katkı ve Veri Erişim Protokolü</a> imzalanır; <code>veri sonu</code>, <code>ilk taslak</code> ve <code>gönderim öncesi</code> olmak üzere üç kilometre taşında güncellenir.</li>
+<li><strong>Ayrılış, erişim ve çıkar çatışması hükmü:</strong>
+<ul>
+<li>Ayrılan, mezun olan veya danışman değiştiren her katılımcı için <strong>Ayrılış Devir Tutanağı</strong> düzenlenir; kazanılmış katkı hakkı korunur.</li>
+<li>Hiçbir araştırmacının ortak ham veri, analiz kodu ve nihai sürüm erişimi yazılı gerekçe olmadan kapatılamaz.</li>
+<li>Yazarlık uyuşmazlığı bildiren kişinin tez, burs, ders veya yükseltme değerlendirmesinde (<code>AA-02</code> riskini azaltmak üzere) <strong>çıkar çatışması olan kişi jüri veya tekil karar verici olamaz</strong>.</li>
+</ul></li>
+<li><strong>İzlenebilir kurumsal göstergeler (uydurma hedef sayısı olmadan):</strong> Bölüm ve enstitü kalite komisyonları yıllık olarak şu <strong>açık/izlenebilir</strong> göstergeleri raporlar:
+<ul>
+<li>Aktif araştırma projelerinde ve lisansüstü tezlerde başlangıçta imzalanmış CRediT/mutabakat belgesi bulunma durumu,</li>
+<li>Ortak sürüm kontrollü veri/kod deposu kullanım durumu,</li>
+<li>Danışman değişikliği ve yazarlık itirazı başvurularının anonimleştirilmiş <strong>çözüm süresi</strong> (<code>medyan / IQR / P90</code> SLA),</li>
+<li><code>k &gt;= 10</code> bastırma kuralıyla yayımlanan <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">Kampüs İklim Anketi</a> içindeki <em>Görev, Yük ve Emek Adaleti (Boyut C)</em> puanı ve değişimi.</li>
+</ul></li>
+</ol>
+
+<hr>
+
+<h2 id="8-depo-içi-çapraz-bağlantılar">8. Depo İçi Çapraz Bağlantılar <a class="heading-anchor" href="#8-depo-içi-çapraz-bağlantılar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Doğrudan uygulama şablonu:</strong> <a href="../araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.html">Proje Yazarlık, Katkı ve Veri Erişim Protokolü (CRediT &amp; ICMJE)</a></li>
+<li><strong>Resmî başvuru iskeletleri:</strong> <a href="../araclar-ve-sablonlar/dilekce-iskeletleri.html">Dilekçe İskeletleri</a> <em>(Dilekçe 7: Bilimsel Araştırma ve Yayın Etiği Kurulu; Dilekçe 8: YÖK/CİMER; Dilekçe 5: KDK; ayrıca <code>dilekce_uretici.py</code> CLI aracı)</em></li>
+<li><strong>Kurgusal örnek vaka:</strong> <a href="../ornek-vaka-calismalari/vaka-08-haksiz-yazarlik-ve-etik-kurulu.html">Vaka 08: Haksız Yazarlık ve Bilimsel Araştırma ve Yayın Etiği Kurulu</a></li>
+<li><strong>Erken kariyer ve bursiyer bağlamı:</strong> <a href="lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü, 50/d–33/a ve Proje Bursiyerleri Raporu</a></li>
+<li><strong>Delil ve gizlilik sınırları:</strong> <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Hukuka Uygun Delil, Kayıt ve KVKK Rehberi</a></li>
+<li><strong>Danışmanlık ve rol rehberleri:</strong> <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Sürtünmesiz Değişiklik Protokolü</a> · <a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Mevzuat Özeti</a> · <a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a></li>
+</ul>
+
+<hr>
+
+<h2 id="9-doğrulanmış-kaynakça-ve-mevzuat-dizini">9. Doğrulanmış Kaynakça ve Mevzuat Dizini <a class="heading-anchor" href="#9-doğrulanmış-kaynakça-ve-mevzuat-dizini" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="ulusal-birincil-mevzuat-ve-kurul-düzenlemeleri">Ulusal Birincil Mevzuat ve Kurul Düzenlemeleri <a class="heading-anchor" href="#ulusal-birincil-mevzuat-ve-kurul-düzenlemeleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>2547 sayılı Yükseköğretim Kanunu</strong> (<code>m. 53/A</code>, özellikle <code>(b)</code> bendi zorunlu etik kurul ön incelemesi; <code>m. 53/C</code> zamanaşımı) — Mevzuat Bilgi Sistemi: https://www.mevzuat.gov.tr</li>
+<li><strong>5846 sayılı Fikir ve Sanat Eserleri Kanunu</strong> (<code>m. 14</code> umuma arz, <code>m. 15</code> adın belirtilmesi ve tespit, <code>m. 16</code> eserde değişiklik yapılmasını menetme, <code>m. 70</code> tazminat) — https://www.mevzuat.gov.tr</li>
+<li><strong>5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</strong> (<code>m. 5/b</code>, kamu destekli proje bursiyerleri kısa vadeli sigorta kolları) — https://www.mevzuat.gov.tr</li>
+<li><strong>YÖK / ÜAK <em>Bilimsel Araştırma ve Yayın Etiği Yönergesi</strong></em> (<code>m. 4/1-(a)-(e)</code> ve <code>m. 4/2-(a)</code>) — https://www.yok.gov.tr · https://www.uak.gov.tr</li>
+<li><strong>TÜBİTAK <em>Araştırma ve Yayın Etiği Kurulu (AYEK) Yönetmeliği</strong></em> — https://www.tubitak.gov.tr</li>
+</ul>
+
+<h3 id="uluslararası-standartlar-ve-kılavuzlar">Uluslararası Standartlar ve Kılavuzlar <a class="heading-anchor" href="#uluslararası-standartlar-ve-kılavuzlar" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>ICMJE</strong> (<em>International Committee of Medical Journal Editors</em>). <em>Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals</em> (4 yazarlık ölçütü). https://www.icmje.org</li>
+<li><strong>NISO / CRediT</strong> (<em>Contributor Roles Taxonomy</em>, <code>ANSI/NISO Z39.104-2022</code>, 14 standart katkı rolü). https://www.niso.org</li>
+<li><strong>ALLEA</strong> (<em>All European Academies</em>) (2023). <em>The European Code of Conduct for Research Integrity – Revised Edition 2023</em> (Section 2.7: <em>Publication, Dissemination, and Authorship</em>). https://allea.org</li>
+<li><strong>COPE</strong> (<em>Committee on Publication Ethics</em>). <em>Authorship and contributorship</em> ve yayın öncesi/sonrası yazarlık anlaşmazlığı akış şemaları. https://publicationethics.org</li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="README.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Kapsamlı Araştırma Raporları (arastirmalar/)</span></a><a class="pager-next" href="akran-ve-dijital-zorbalik-raporu.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Üniversitelerde Akran Zorbalığı, Devrecilik ve Dijital/Siber Zorbalık Araştırma Raporu</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-yönetici-özeti-ve-taksonomi-eşleştirmesi">1. Yönetici Özeti ve Taksonomi Eşleştirmesi</a></li>
+<li class="toc-h2"><a href="#2-ulusal-mevzuat-çerçevesi">2. Ulusal Mevzuat Çerçevesi</a></li>
+<li class="toc-h3"><a href="#21-2547-sayılı-yükseköğretim-kanunu-m-53a-ve-zorunlu-ön-inceleme">2.1. 2547 Sayılı Yükseköğretim Kanunu m. 53/A ve Zorunlu Ön İnceleme</a></li>
+<li class="toc-h3"><a href="#22-yök-ve-üak-bilimsel-araştırma-ve-yayın-etiği-yönergesi-madde-4">2.2. YÖK ve ÜAK Bilimsel Araştırma ve Yayın Etiği Yönergesi (Madde 4)</a></li>
+<li class="toc-h3"><a href="#23-tübitak-araştırma-ve-yayın-etiği-kurulu-ayek-süreçleri">2.3. TÜBİTAK Araştırma ve Yayın Etiği Kurulu (AYEK) Süreçleri</a></li>
+<li class="toc-h3"><a href="#24-5846-sayılı-fikir-ve-sanat-eserleri-kanunu-fsek-bağlamı">2.4. 5846 Sayılı Fikir ve Sanat Eserleri Kanunu (FSEK) Bağlamı</a></li>
+<li class="toc-h2"><a href="#3-uluslararası-araştırma-dürüstlüğü-ve-yazarlık-standartları">3. Uluslararası Araştırma Dürüstlüğü ve Yazarlık Standartları</a></li>
+<li class="toc-h3"><a href="#31-icmje-dört-yazarlık-ölçütü">3.1. ICMJE Dört Yazarlık Ölçütü</a></li>
+<li class="toc-h3"><a href="#32-ansiniso-credit-z39104-2022-14-standart-katkı-rolü">3.2. ANSI/NISO CRediT (Z39.104-2022) — 14 Standart Katkı Rolü</a></li>
+<li class="toc-h3"><a href="#33-allea-2023-avrupa-araştırma-dürüstlüğü-davranış-kodu">3.3. ALLEA (2023) Avrupa Araştırma Dürüstlüğü Davranış Kodu</a></li>
+<li class="toc-h3"><a href="#34-cope-yazarlık-anlaşmazlığı-akış-mantığı">3.4. COPE Yazarlık Anlaşmazlığı Akış Mantığı</a></li>
+<li class="toc-h2"><a href="#4-haksız-yazarlık-tipolojisi-ve-tezyayın-sınırları">4. Haksız Yazarlık Tipolojisi ve Tez–Yayın Sınırları</a></li>
+<li class="toc-h3"><a href="#tezden-üretilen-yayınlarda-danışmanöğrenci-katkı-sınırları">Tezden Üretilen Yayınlarda Danışman–Öğrenci Katkı Sınırları</a></li>
+<li class="toc-h2"><a href="#5-tübitakbap-proje-bursiyerlerinde-ve-laboratuvarlarda-emek-veri-ve-kod-gasbı-riski">5. TÜBİTAK/BAP Proje Bursiyerlerinde ve Laboratuvarlarda Emek, Veri ve Kod Gasbı Riski</a></li>
+<li class="toc-h2"><a href="#6-zaman-damgalı-kanıt-paketleme-ve-etik-kurul-başvuru-mimarisi">6. Zaman Damgalı Kanıt Paketleme ve Etik Kurul Başvuru Mimarisi</a></li>
+<li class="toc-h3"><a href="#61-yüksek-ispat-gücüne-sahip-hukuka-uygun-kanıt-türleri">6.1. Yüksek İspat Gücüne Sahip Hukuka Uygun Kanıt Türleri</a></li>
+<li class="toc-h3"><a href="#62-kvkk-tck-ve-ret-riski-sınırları">6.2. KVKK, TCK ve Ret Riski Sınırları</a></li>
+<li class="toc-h3"><a href="#63-etik-kurul-başvurusu-öncesi-ret-riskini-azaltan-kontrol-listesi">6.3. Etik Kurul Başvurusu Öncesi Ret Riskini Azaltan Kontrol Listesi</a></li>
+<li class="toc-h2"><a href="#7-önleyici-bölüm-ve-laboratuvar-protokolü">7. Önleyici Bölüm ve Laboratuvar Protokolü</a></li>
+<li class="toc-h2"><a href="#8-depo-içi-çapraz-bağlantılar">8. Depo İçi Çapraz Bağlantılar</a></li>
+<li class="toc-h2"><a href="#9-doğrulanmış-kaynakça-ve-mevzuat-dizini">9. Doğrulanmış Kaynakça ve Mevzuat Dizini</a></li>
+<li class="toc-h3"><a href="#ulusal-birincil-mevzuat-ve-kurul-düzenlemeleri">Ulusal Birincil Mevzuat ve Kurul Düzenlemeleri</a></li>
+<li class="toc-h3"><a href="#uluslararası-standartlar-ve-kılavuzlar">Uluslararası Standartlar ve Kılavuzlar</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+  <script>(function(){var b=document.getElementById("theme-toggle");if(!b)return;function sync(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";b.setAttribute("aria-pressed",t==="dark"?"true":"false");b.setAttribute("aria-label",t==="dark"?"Açık temaya geç":"Koyu temaya geç");b.textContent=t==="dark"?"☀ Açık":"☾ Koyu";}sync();b.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";var next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("akademik-ayna-theme",next);}catch(_e){}sync();});})();</script>
+</body>
+</html>

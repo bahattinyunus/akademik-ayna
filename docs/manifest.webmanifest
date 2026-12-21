@@ -18,5 +18,31 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dilekçe & Teyit Stüdyosu",
+      "short_name": "Dilekçe",
+      "description": "11 dilekçe iskeleti ve 12 yazılı teyit şablonu üretici",
+      "url": "./dilekce-araci.html"
+    },
+    {
+      "name": "İklim Anketi & k-Anonimlik Lab",
+      "short_name": "İklim Lab",
+      "description": "CSV anket analizi ve şeffaflık raporu JSON doğrulayıcı",
+      "url": "./iklim-analiz.html"
+    },
+    {
+      "name": "Süre & Zamanaşımı Hesaplayıcı",
+      "short_name": "Süreler",
+      "description": "İYUK, KDK, TİHEK, 4982 ve 2547 süre hesaplama (.ics)",
+      "url": "./sure-hesaplayici.html"
+    },
+    {
+      "name": "English Portal",
+      "short_name": "EN Portal",
+      "description": "International overview and jurisdiction guide in English",
+      "url": "./en.html"
+    }
   ]
 }

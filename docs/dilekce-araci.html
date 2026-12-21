@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="akademik-ayna Dilekçe ve Yazılı İletişim Aracı: %100 çevrimdışı, 11 kurumsal başvuru dilekçesi ve 12 yazılı teyit/sınır koyma şablonu, canlı KVKK ve EBYS ön kontrolü.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0F172A" id="meta-theme-color">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <title>Dilekçe &amp; İletişim Aracı — akademik-ayna</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("akademik-ayna-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0B1220" : "#0F172A");
+      } catch (_e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --navy-muted: #334155;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --teal-tint: #F0FDFA;
+      --ivory: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --amber-tint: #FFFBEB;
+      --amber-text: #78350F;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --danger-tint: #FEF2F2;
+      --danger-text: #7F1D1D;
+      --success: #047857;
+      --success-soft: #D1FAE5;
+      --success-tint: #ECFDF5;
+      --success-text: #064E3B;
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --link-color: #0F766E;
+      --link-hover: #B45309;
+      --topbar-bg: rgba(15, 23, 42, 0.96);
+      --preview-bg: #FFFFFF;
+      --preview-text: #0F172A;
+      --preview-border: #CBD5E1;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --navy: #F1F5F9;
+      --navy-soft: #E2E8F0;
+      --navy-muted: #CBD5E1;
+      --teal: #14B8A6;
+      --teal-dark: #5EEAD4;
+      --teal-soft: rgba(20, 184, 166, 0.22);
+      --teal-tint: rgba(20, 184, 166, 0.14);
+      --ivory: #0B1220;
+      --surface: #131E32;
+      --surface-alt: #0F192B;
+      --border: #334155;
+      --border-soft: #1E293B;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --amber-soft: rgba(245, 158, 11, 0.22);
+      --amber-tint: rgba(245, 158, 11, 0.12);
+      --amber-text: #FDE68A;
+      --danger: #F87171;
+      --danger-soft: rgba(239, 68, 68, 0.22);
+      --danger-tint: rgba(239, 68, 68, 0.14);
+      --danger-text: #FECACA;
+      --success: #34D399;
+      --success-soft: rgba(16, 185, 129, 0.2);
+      --success-tint: rgba(16, 185, 129, 0.12);
+      --success-text: #A7F3D0;
+      --text: #E2E8F0;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --link-color: #5EEAD4;
+      --link-hover: #FCD34D;
+      --topbar-bg: rgba(11, 18, 32, 0.94);
+      --preview-bg: #0F192B;
+      --preview-text: #E2E8F0;
+      --preview-border: #334155;
+      --shadow-sm: 0 1px 4px rgba(2, 6, 23, 0.4);
+      --shadow: 0 10px 26px rgba(2, 6, 23, 0.5);
+      --shadow-lg: 0 20px 44px rgba(2, 6, 23, 0.65);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --navy: #F1F5F9;
+        --navy-soft: #E2E8F0;
+        --navy-muted: #CBD5E1;
+        --teal: #14B8A6;
+        --teal-dark: #5EEAD4;
+        --teal-soft: rgba(20, 184, 166, 0.22);
+        --teal-tint: rgba(20, 184, 166, 0.14);
+        --ivory: #0B1220;
+        --surface: #131E32;
+        --surface-alt: #0F192B;
+        --border: #334155;
+        --border-soft: #1E293B;
+        --amber: #F59E0B;
+        --amber-dark: #D97706;
+        --amber-soft: rgba(245, 158, 11, 0.22);
+        --amber-tint: rgba(245, 158, 11, 0.12);
+        --amber-text: #FDE68A;
+        --danger: #F87171;
+        --danger-soft: rgba(239, 68, 68, 0.22);
+        --danger-tint: rgba(239, 68, 68, 0.14);
+        --danger-text: #FECACA;
+        --success: #34D399;
+        --success-soft: rgba(16, 185, 129, 0.2);
+        --success-tint: rgba(16, 185, 129, 0.12);
+        --success-text: #A7F3D0;
+        --text: #E2E8F0;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+        --link-color: #5EEAD4;
+        --link-hover: #FCD34D;
+        --topbar-bg: rgba(11, 18, 32, 0.94);
+        --preview-bg: #0F192B;
+        --preview-text: #E2E8F0;
+        --preview-border: #334155;
+        --shadow-sm: 0 1px 4px rgba(2, 6, 23, 0.4);
+        --shadow: 0 10px 26px rgba(2, 6, 23, 0.5);
+        --shadow-lg: 0 20px 44px rgba(2, 6, 23, 0.65);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--ivory);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--link-color);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      z-index: 1000;
+      font-weight: 700;
+      border-radius: 0 0 var(--radius-sm) 0;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 0;
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--topbar-bg);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      color: #F8FAFC;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 62px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #F8FAFC;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      color: #CCFBF1;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .nav-links a.active {
+      background: rgba(13, 148, 136, 0.3);
+      color: #CCFBF1;
+    }
+
+    .nav-links a.nav-cta {
+      background: #0D9488;
+      color: #FFFFFF;
+    }
+
+    .nav-links a.nav-cta:hover {
+      background: #0F766E;
+      color: #FFFFFF;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .theme-toggle svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle .icon-sun {
+      display: none;
+    }
+
+    [data-theme="dark"] .theme-toggle .icon-moon {
+      display: none;
+    }
+
+    [data-theme="dark"] .theme-toggle .icon-sun {
+      display: block;
+    }
+
+    /* Hero */
+    .page-hero {
+      background: linear-gradient(135deg, #0F172A 0%, #162238 58%, #123338 100%);
+      color: #F8FAFC;
+      border-bottom: 4px solid #0D9488;
+      padding: 30px 0 32px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(13, 148, 136, 0.22);
+      border: 1px solid rgba(94, 234, 212, 0.4);
+      color: #CCFBF1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2DD4BF;
+    }
+
+    .page-hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+
+    .page-hero p {
+      margin: 0;
+      max-width: 76ch;
+      color: #CBD5E1;
+      font-size: 0.96rem;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #E2E8F0;
+    }
+
+    .hero-pill.safe {
+      background: rgba(13, 148, 136, 0.22);
+      border-color: rgba(94, 234, 212, 0.4);
+      color: #CCFBF1;
+    }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      padding: 24px 0 48px;
+    }
+
+    .privacy-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--teal-tint);
+      border: 1px solid rgba(13, 148, 136, 0.35);
+      color: var(--text);
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+
+    .privacy-banner strong {
+      color: var(--teal-dark);
+    }
+
+    .privacy-badge {
+      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #0D9488;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Tabs */
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border-soft);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--teal);
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: #0F172A;
+      border-color: #0D9488;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .tab-btn[aria-selected="true"] {
+      background: #0D9488;
+      border-color: #5EEAD4;
+      color: #FFFFFF;
+    }
+
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .tabpanel[hidden] {
+      display: none !important;
+    }
+
+    /* Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-subtitle {
+      margin: -6px 0 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Form Controls */
+    .field-group {
+      margin-bottom: 13px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .textarea {
+      min-height: 70px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 620px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Template Meta Box */
+    .meta-box {
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-alt);
+      padding: 13px 15px;
+      margin-top: 12px;
+      font-size: 0.86rem;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr);
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .meta-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .meta-row:first-child {
+      padding-top: 0;
+    }
+
+    .meta-key {
+      font-weight: 800;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+    }
+
+    .meta-val {
+      color: var(--text);
+    }
+
+    .meta-row.deadline .meta-key {
+      color: var(--amber-dark);
+    }
+
+    [data-theme="dark"] .meta-row.deadline .meta-key {
+      color: var(--amber-text);
+    }
+
+    @media (max-width: 520px) {
+      .meta-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+    }
+
+    /* Filterable template list (Tab 2) */
+    .tpl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 230px;
+      overflow-y: auto;
+      padding: 4px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      margin-top: 10px;
+    }
+
+    .tpl-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 11px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .tpl-item:hover {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .tpl-item[aria-pressed="true"] {
+      background: var(--teal-tint);
+      border-color: var(--teal);
+      font-weight: 700;
+    }
+
+    .tpl-num {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--border-soft);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .tpl-item[aria-pressed="true"] .tpl-num {
+      background: #0D9488;
+      color: #FFFFFF;
+    }
+
+    .tpl-empty {
+      padding: 14px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    /* Variant selector */
+    .variant-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .variant-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .variant-btn[aria-pressed="true"] {
+      background: #0D9488;
+      border-color: #0D9488;
+      color: #FFFFFF;
+    }
+
+    /* Action Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--teal);
+      background: var(--surface-alt);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: #0D9488;
+      border-color: #0D9488;
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #0F766E;
+      border-color: #0F766E;
+      color: #FFFFFF;
+    }
+
+    .btn-navy {
+      background: #0F172A;
+      border-color: #0F172A;
+      color: #FFFFFF;
+    }
+
+    .btn-navy:hover {
+      background: #1E293B;
+      border-color: #1E293B;
+      color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .btn-navy {
+      background: #334155;
+      border-color: #475569;
+    }
+
+    [data-theme="dark"] .btn-navy:hover {
+      background: #475569;
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: rgba(185, 28, 28, 0.35);
+      background: var(--danger-tint);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .inline-check input {
+      accent-color: #0D9488;
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Sticky Preview Column */
+    .sticky-col {
+      position: sticky;
+      top: 78px;
+    }
+
+    @media (max-width: 980px) {
+      .sticky-col {
+        position: static;
+      }
+    }
+
+    .preview-box {
+      margin: 0;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--preview-border);
+      background: var(--preview-bg);
+      color: var(--preview-text);
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+
+    .subject-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+
+    .subject-text {
+      min-width: 0;
+      flex: 1;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .subject-label {
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .pill-ok {
+      background: var(--success-soft);
+      color: var(--success-text);
+    }
+
+    .pill-warn {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .pill-danger {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+    }
+
+    .pill-info {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    /* KVKK / EBYS Pre-check panel */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .check-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-alt);
+      font-size: 0.84rem;
+    }
+
+    .check-item.ok {
+      background: var(--success-tint);
+      border-color: rgba(4, 120, 87, 0.3);
+    }
+
+    .check-item.warn {
+      background: var(--amber-tint);
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+
+    .check-item.danger {
+      background: var(--danger-tint);
+      border-color: rgba(185, 28, 28, 0.35);
+    }
+
+    .check-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .check-detail {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .ebys-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px dashed var(--teal);
+      background: var(--teal-tint);
+      font-size: 0.83rem;
+    }
+
+    .ebys-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      color: var(--teal-dark);
+    }
+
+    .ebys-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .ebys-check:last-child {
+      margin-bottom: 0;
+    }
+
+    .ebys-check input {
+      accent-color: #0D9488;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .status-toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 200;
+      background: #0F172A;
+      color: #F8FAFC;
+      border: 1px solid #0D9488;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .status-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #0F172A;
+      color: #CBD5E1;
+      border-top: 3px solid #0D9488;
+      padding: 24px 0;
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .site-footer a {
+      color: #5EEAD4;
+    }
+
+    .site-footer a:hover {
+      color: #FDE68A;
+    }
+
+    .error-banner {
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--danger);
+      background: var(--danger-tint);
+      color: var(--danger-text);
+      font-weight: 600;
+    }
+
+    /* Print Styles */
+    @media print {
+      @page {
+        margin: 16mm;
+      }
+      :root, [data-theme="dark"] {
+        --ivory: #FFFFFF;
+        --surface: #FFFFFF;
+        --surface-alt: #FFFFFF;
+        --text: #0F172A;
+        --text-secondary: #1E293B;
+        --text-muted: #475569;
+        --preview-bg: #FFFFFF;
+        --preview-text: #0F172A;
+        --preview-border: #FFFFFF;
+      }
+      body {
+        background: #FFFFFF;
+        color: #0F172A;
+        font-size: 11pt;
+      }
+      .topbar,
+      .skip-link,
+      .page-hero,
+      .privacy-banner,
+      .tablist,
+      .form-col,
+      .preview-actions,
+      .subject-bar,
+      .inline-check,
+      .kvkk-card,
+      .site-footer,
+      .status-toast,
+      .preview-card-header {
+        display: none !important;
+      }
+      main {
+        padding: 0;
+      }
+      .container {
+        max-width: none;
+        padding: 0;
+      }
+      .workspace {
+        display: block;
+      }
+      .sticky-col {
+        position: static;
+      }
+      .card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        background: #FFFFFF;
+      }
+      .preview-box {
+        border: none;
+        padding: 0;
+        max-height: none;
+        overflow: visible;
+        font-family: "Times New Roman", Times, Georgia, serif;
+        font-size: 11.5pt;
+        line-height: 1.5;
+        color: #000000;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe atla</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/>
+            <path d="M5 9l7-6 7 6"/>
+            <rect x="4" y="13" width="6" height="6" rx="1"/>
+            <rect x="14" y="13" width="6" height="6" rx="1"/>
+          </svg>
+        </span>
+        <span>akademik-ayna</span>
+      </a>
+      <nav class="nav-links" aria-label="Ana gezinme">
+        <a href="./index.html">Ana Portal</a>
+        <a href="./s/index.html">Tüm Dokümanlar</a>
+        <a href="./karar-agaci.html">Karar Ağacı</a>
+        <a href="./dilekce-araci.html" class="active" aria-current="page">Dilekçe Aracı</a>
+        <a href="./iklim-analiz.html">İklim Lab</a>
+        <a href="./sure-hesaplayici.html">Süre Hesaplayıcı</a>
+        <a class="nav-cta" href="./arac.html">Çevrimdışı Günlük</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Koyu temaya geç" title="Açık / Koyu Tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <span id="theme-toggle-label">Tema</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>akademik-ayna v4.0 • %100 Yerel &amp; Çevrimdışı Çalışma</span>
+      </div>
+      <h1>Dilekçe &amp; Yazılı İletişim Aracı</h1>
+      <p>
+        11 kurumsal başvuru dilekçesi iskeleti ve 12 yazılı teyit / sınır koyma e-postası şablonu.
+        Tüm doldurma, önizleme, KVKK / PII kontrolü ve dışa aktarma işlemleri yalnızca tarayıcınızın belleğinde (RAM) gerçekleşir.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill safe">Sıfır Ağ Çağrısı / Sıfır CDN</span>
+        <span class="hero-pill safe">Form Verisi localStorage'a Yazılmaz</span>
+        <span class="hero-pill">Canlı KVKK &amp; TCKN/Telefon Taraması</span>
+        <span class="hero-pill">EBYS Evrak Kayıt Hatırlatıcısı</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="icerik">
+    <div class="container">
+      <div class="privacy-banner" role="note" aria-label="Gizlilik ve hukuki uyarı">
+        <span class="privacy-badge">Gizlilik</span>
+        <div>
+          <strong>Yalnızca bellek içi (RAM) işleme:</strong>
+          Bu sayfaya yazdığınız dilekçe ve e-posta verileri <code>localStorage</code>, çerez veya sunucuya
+          <strong>kesinlikle kaydedilmez</strong>; sayfa kapatıldığında veya “Bellekten Sil” düğmesine basıldığında temizlenir.
+          <em>(<code>localStorage</code> yalnızca koyu/açık tema tercihinizi saklamak için kullanılır.)</em>
+          Üretilen metinler yapısal taslaktır; hukuki danışmanlık yerine geçmez.
+        </div>
+      </div>
+
+      <div id="load-error" class="error-banner" hidden role="alert">
+        Şablon verisi (<code>./sablon-verisi.js</code>) yüklenemedi. Lütfen bu dosyanın aynı klasörde bulunduğundan ve
+        <code>site_senkronize.py</code> betiğinin çalıştırıldığından emin olun.
+      </div>
+
+      <div id="app-root" hidden>
+        <div class="tablist" role="tablist" aria-label="Şablon kategorileri">
+          <button
+            type="button"
+            class="tab-btn"
+            id="tab-dilekce"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-dilekce"
+          >
+            <span>Kurumsal Başvuru Dilekçeleri</span>
+            <span class="tab-count" id="count-dilekce">11</span>
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            id="tab-iletisim"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-iletisim"
+            tabindex="-1"
+          >
+            <span>Yazılı Teyit &amp; Sınır Koyma E-postaları</span>
+            <span class="tab-count" id="count-iletisim">12</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: 11 Kurumsal Başvuru Dilekçesi -->
+        <section
+          class="tabpanel"
+          id="panel-dilekce"
+          role="tabpanel"
+          aria-labelledby="tab-dilekce"
+        >
+          <div class="workspace">
+            <div class="form-col">
+              <div class="card">
+                <h2 class="card-title">
+                  <span>1. Dilekçe Şablonu Seçin</span>
+                  <span class="pill pill-info" id="pet-id-badge">#1</span>
+                </h2>
+                <div class="field-group">
+                  <label class="field-label" for="pet-select">Başvuru Türü (1–11)</label>
+                  <select id="pet-select" class="select" aria-describedby="pet-meta-box"></select>
+                </div>
+                <div class="meta-box" id="pet-meta-box" aria-live="polite">
+                  <div class="meta-row">
+                    <div class="meta-key">İlgili Mevzuat</div>
+                    <div class="meta-val" id="pet-legislation"></div>
+                  </div>
+                  <div class="meta-row deadline">
+                    <div class="meta-key">Süre Notu</div>
+                    <div class="meta-val" id="pet-deadline"></div>
+                  </div>
+                  <div class="meta-row">
+                    <div class="meta-key">Özel Dikkat</div>
+                    <div class="meta-val" id="pet-specific"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h2 class="card-title">
+                  <span>2. Taslak Alanları</span>
+                  <button type="button" class="btn" id="pet-fill-sample">Örnek Yer Tutucularla Doldur</button>
+                </h2>
+                <p class="card-subtitle">
+                  Boş bıraktığınız alanlar önizlemede güvenli köşeli parantezli yer tutucu olarak korunur.
+                </p>
+                <div class="form-grid" id="pet-fields"></div>
+              </div>
+            </div>
+
+            <div class="sticky-col">
+              <div class="card">
+                <h2 class="card-title preview-card-header">
+                  <span>Canlı Dilekçe Önizlemesi</span>
+                  <span class="pill pill-ok" id="pet-fill-stat">0 / 0 alan</span>
+                </h2>
+                <label class="inline-check">
+                  <input type="checkbox" id="pet-include-header" checked>
+                  <span>Önizleme ve indirmeye hukuki sorumluluk reddi / EBYS üst bilgisini ekle</span>
+                </label>
+                <div class="btn-row preview-actions" role="group" aria-label="Dilekçe işlemleri">
+                  <button type="button" class="btn btn-primary" id="pet-copy">Panoya Kopyala</button>
+                  <button type="button" class="btn" id="pet-dl-txt">.txt İndir</button>
+                  <button type="button" class="btn" id="pet-dl-md">.md İndir</button>
+                  <button type="button" class="btn btn-navy" id="pet-print">Yazdır / PDF</button>
+                  <button type="button" class="btn btn-danger" id="pet-reset">Formu Sıfırla (Bellekten Sil)</button>
+                </div>
+                <pre class="preview-box" id="pet-preview" aria-label="Oluşturulan dilekçe metni"></pre>
+              </div>
+
+              <div class="card kvkk-card" aria-live="polite">
+                <h2 class="card-title">
+                  <span>KVKK / İspat &amp; EBYS Ön Kontrolü</span>
+                  <span class="pill pill-ok" id="pet-check-badge">Kontrol Hazır</span>
+                </h2>
+                <ul class="check-list" id="pet-check-list"></ul>
+                <div class="ebys-box">
+                  <h3>EBYS / Evrak Kayıt Hatırlatıcısı (yalnızca bu oturumda)</h3>
+                  <label class="ebys-check">
+                    <input type="checkbox" data-ebys="pet-1">
+                    <span>Tarih ve <strong>EBYS / Evrak Kayıt Numarası</strong> alınarak teslim planlandı.</span>
+                  </label>
+                  <label class="ebys-check">
+                    <input type="checkbox" data-ebys="pet-2">
+                    <span>İmzalı/e-imzalı bir nüsha ve ekler güvenli kişisel arşivde saklanacak.</span>
+                  </label>
+                  <label class="ebys-check">
+                    <input type="checkbox" data-ebys="pet-3">
+                    <span>Üçüncü kişilere ait gereksiz kişisel veriler eklerden arındırıldı.</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: 12 Yazılı Teyit & Sınır Koyma E-postası -->
+        <section
+          class="tabpanel"
+          id="panel-iletisim"
+          role="tabpanel"
+          aria-labelledby="tab-iletisim"
+          hidden
+        >
+          <div class="workspace">
+            <div class="form-col">
+              <div class="card">
+                <h2 class="card-title">
+                  <span>1. E-posta / Mesaj Şablonu Seçin</span>
+                  <span class="pill pill-info" id="com-id-badge">#1</span>
+                </h2>
+                <div class="form-grid">
+                  <div class="field-group full">
+                    <label class="field-label" for="com-search">Şablonlarda Ara / Filtrele</label>
+                    <input
+                      type="search"
+                      id="com-search"
+                      class="input"
+                      placeholder="Örn. tez, rubrik, EBYS, mesai, yazarlık, laboratuvar..."
+                      autocomplete="off"
+                    >
+                  </div>
+                  <div class="field-group full">
+                    <label class="field-label" for="com-select">Hızlı Seçim (1–12)</label>
+                    <select id="com-select" class="select"></select>
+                  </div>
+                </div>
+                <div class="tpl-list" id="com-list" aria-label="Filtrelenmiş iletişim şablonları"></div>
+                <div class="meta-box" id="com-meta-box" aria-live="polite">
+                  <div class="meta-row">
+                    <div class="meta-key">Kullanım Amacı</div>
+                    <div class="meta-val" id="com-purpose"></div>
+                  </div>
+                </div>
+                <div class="variant-bar" id="com-variants" hidden role="group" aria-label="Şablon varyantları"></div>
+              </div>
+
+              <div class="card">
+                <h2 class="card-title">
+                  <span>2. Otomatik Tespit Edilen Yer Tutucular</span>
+                  <span class="pill pill-info" id="com-ph-count">0 alan</span>
+                </h2>
+                <p class="card-subtitle">
+                  Gövdedeki <code>[...]</code> yer tutucuları otomatik çıkarıldı. Değişiklikleriniz canlı olarak uygulanır.
+                </p>
+                <div class="form-grid" id="com-fields"></div>
+              </div>
+            </div>
+
+            <div class="sticky-col">
+              <div class="card">
+                <h2 class="card-title preview-card-header">
+                  <span>Canlı E-posta / Mesaj Önizlemesi</span>
+                  <span class="pill pill-ok" id="com-fill-stat">0 / 0 alan</span>
+                </h2>
+                <div class="subject-bar" id="com-subject-bar" hidden>
+                  <div class="subject-text">
+                    <span class="subject-label">Konu:</span>
+                    <span id="com-subject-val"></span>
+                  </div>
+                  <button type="button" class="btn" id="com-copy-subject">Konuyu Kopyala</button>
+                </div>
+                <div class="btn-row preview-actions" role="group" aria-label="E-posta işlemleri">
+                  <button type="button" class="btn btn-primary" id="com-copy-body">Gövdeyi Kopyala</button>
+                  <button type="button" class="btn" id="com-copy-all">Tümünü Kopyala</button>
+                  <button type="button" class="btn" id="com-dl-txt">.txt İndir</button>
+                  <button type="button" class="btn btn-navy" id="com-print">Yazdır / PDF</button>
+                  <button type="button" class="btn btn-danger" id="com-reset">Sıfırla (Bellekten Sil)</button>
+                </div>
+                <pre class="preview-box" id="com-preview" aria-label="Oluşturulan iletişim mesajı"></pre>
+              </div>
+
+              <div class="card kvkk-card" aria-live="polite">
+                <h2 class="card-title">
+                  <span>KVKK / İspat &amp; Dil Ön Kontrolü</span>
+                  <span class="pill pill-ok" id="com-check-badge">Kontrol Hazır</span>
+                </h2>
+                <ul class="check-list" id="com-check-list"></ul>
+                <div class="ebys-box">
+                  <h3>Yazılı İspat ve Arşiv Hatırlatıcısı</h3>
+                  <label class="ebys-check">
+                    <input type="checkbox" data-ebys="com-1">
+                    <span>Mesaj mümkünse kurumsal e-posta üzerinden gönderilecek.</span>
+                  </label>
+                  <label class="ebys-check">
+                    <input type="checkbox" data-ebys="com-2">
+                    <span>Resmî itiraz/dava süresi işliyorsa bu mesaj EBYS kayıtlı dilekçeyle desteklenecek.</span>
+                  </label>
+                  <label class="ebys-check">
+                    <input type="checkbox" data-ebys="com-3">
+                    <span>Gönderim sonrası tarihli kopya güvenli kişisel arşivde saklanacak.</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>akademik-ayna</strong> — Yükseköğretimde yapısal kök neden analizi ve açık çözüm kütüphanesi.<br>
+        İçerik lisansı: CC BY-SA 4.0 &nbsp;•&nbsp; Kod lisansı: MIT &nbsp;•&nbsp;
+        Kaynak verisi: <code>./sablon-verisi.js</code> (otomatik senkronize).
+      </div>
+      <div>
+        İlgili araçlar:
+        <a href="./karar-agaci.html">Karar Ağacı</a> ·
+        <a href="./iklim-analiz.html">İklim Lab</a> ·
+        <a href="./sure-hesaplayici.html">Süre Hesaplayıcı</a> ·
+        <a href="./arac.html">Çevrimdışı Günlük</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
+
+  <script src="./sablon-verisi.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------------------------------------------------------------
+       * Tema yönetimi (localStorage SADECE tema tercihi için kullanılır)
+       * --------------------------------------------------------------- */
+      var THEME_KEY = "akademik-ayna-theme";
+      var themeToggle = document.getElementById("theme-toggle");
+      var themeLabel = document.getElementById("theme-toggle-label");
+      var metaTheme = document.getElementById("meta-theme-color");
+
+      function currentTheme() {
+        var attr = document.documentElement.getAttribute("data-theme");
+        if (attr === "dark" || attr === "light") return attr;
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        return prefersDark ? "dark" : "light";
+      }
+
+      function applyTheme(theme, persist) {
+        document.documentElement.setAttribute("data-theme", theme);
+        if (metaTheme) {
+          metaTheme.setAttribute("content", theme === "dark" ? "#0B1220" : "#0F172A");
+        }
+        if (themeToggle) {
+          var isDark = theme === "dark";
+          themeToggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+          themeToggle.setAttribute("aria-label", isDark ? "Açık temaya geç" : "Koyu temaya geç");
+        }
+        if (themeLabel) {
+          themeLabel.textContent = theme === "dark" ? "Açık" : "Koyu";
+        }
+        if (persist) {
+          try {
+            localStorage.setItem(THEME_KEY, theme);
+          } catch (_e) {}
+        }
+      }
+
+      applyTheme(currentTheme(), false);
+      if (themeToggle) {
+        themeToggle.addEventListener("click", function () {
+          applyTheme(currentTheme() === "dark" ? "light" : "dark", true);
+        });
+      }
+
+      /* ---------------------------------------------------------------
+       * Veri yükleme kontrolü
+       * --------------------------------------------------------------- */
+      var DATA = window.AKADEMIK_AYNA_SABLONLAR;
+      var loadError = document.getElementById("load-error");
+      var appRoot = document.getElementById("app-root");
+
+      if (!DATA || !Array.isArray(DATA.dilekceler) || !Array.isArray(DATA.iletisim)) {
+        if (loadError) loadError.hidden = false;
+        return;
+      }
+      if (appRoot) appRoot.hidden = false;
+
+      var DILEKCELER = DATA.dilekceler;
+      var ILETISIM = DATA.iletisim;
+      var DISCLAIMER_HEADER = DATA.disclaimer_header || "";
+
+      document.getElementById("count-dilekce").textContent = String(DILEKCELER.length);
+      document.getElementById("count-iletisim").textContent = String(ILETISIM.length);
+
+      /* ---------------------------------------------------------------
+       * Yalnızca RAM içi durum (localStorage'a ASLA yazılmaz)
+       * --------------------------------------------------------------- */
+      var state = {
+        activeTab: "dilekce",
+        petId: DILEKCELER[0].id,
+        petValues: Object.create(null), // { [id]: { [fieldKey]: value } }
+        petIncludeHeader: true,
+        comId: ILETISIM[0].id,
+        comVariantIdx: Object.create(null), // { [id]: idx }
+        comSearch: "",
+        comValues: Object.create(null) // { [id + ":" + variantIdx]: { [token]: value } }
+      };
+
+      /* ---------------------------------------------------------------
+       * Yardımcı işlevler
+       * --------------------------------------------------------------- */
+      var toastTimer = null;
+      var toastEl = document.getElementById("status-toast");
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2600);
+      }
+
+      function slugifyFile(text) {
+        var map = {
+          "ç": "c", "Ç": "c", "ğ": "g", "Ğ": "g", "ı": "i", "İ": "i",
+          "ö": "o", "Ö": "o", "ş": "s", "Ş": "s", "ü": "u", "Ü": "u"
+        };
+        return String(text || "taslak")
+          .split("")
+          .map(function (ch) { return map[ch] || ch; })
+          .join("")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 48) || "taslak";
+      }
+
+      function copyText(text, label) {
+        if (!text) {
+          showToast("Kopyalanacak metin boş.");
+          return;
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(
+            function () { showToast(label + " panoya kopyalandı."); },
+            function () { fallbackCopy(text, label); }
+          );
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(label + " panoya kopyalandı.");
+        } catch (_e) {
+          showToast("Otomatik kopyalama başarısız; metni elle seçin.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function downloadFile(filename, content, mimeType) {
+        var blob = new Blob([content], { type: mimeType + ";charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast(filename + " indirildi.");
+      }
+
+      function trLower(s) {
+        return String(s || "").toLocaleLowerCase("tr-TR");
+      }
+
+      /* ---------------------------------------------------------------
+       * KVKK / PII & İspat Ön Kontrol Motoru
+       * --------------------------------------------------------------- */
+      var ALLOWED_DOMAINS = Object.create(null);
+      [
+        "ornek.edu.tr",
+        "example.com",
+        "example.org",
+        "example.net",
+        "universite.edu.tr"
+      ].forEach(function (d) { ALLOWED_DOMAINS[d] = true; });
+
+      var EMAIL_RE = /[A-Za-z0-9._%+-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})/g;
+      var MOBILE_RE = /(?:^|[^\w])(?:\+90[\s-]?)?0?5\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}(?=$|[^\w])/g;
+      var LANDLINE_RE = /(?:^|[^\w])(?:\+90[\s-]?)?\(0?[234]\d{2}\)[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}(?=$|[^\w])/g;
+      var TCKN_RE = /(?:^|\D)([1-9]\d{10})(?=$|\D)/g;
+      var BRACKET_RE = /\[[^\[\]\r\n]{1,160}\]/g;
+
+      var TONE_TERMS = [
+        "kasten", "bilerek", "düşmanca", "suçlu", "mahvetti", "rezalet",
+        "sahtekar", "yalancı", "iftira", "şerefsiz", "intikam"
+      ];
+
+      function isValidTckn(num) {
+        if (!/^[1-9]\d{10}$/.test(num)) return false;
+        var d = num.split("").map(function (c) { return Number(c); });
+        var odd = d[0] + d[2] + d[4] + d[6] + d[8];
+        var even = d[1] + d[3] + d[5] + d[7];
+        var d10 = ((odd * 7) - even) % 10;
+        if (d10 < 0) d10 += 10;
+        var sum10 = 0;
+        for (var i = 0; i < 10; i++) sum10 += d[i];
+        return d[9] === d10 && d[10] === (sum10 % 10);
+      }
+
+      function uniqueStrings(arr) {
+        var seen = Object.create(null);
+        var out = [];
+        for (var i = 0; i < arr.length; i++) {
+          var v = arr[i];
+          if (!seen[v]) {
+            seen[v] = true;
+            out.push(v);
+          }
+        }
+        return out;
+      }
+
+      function runKvkkChecks(text, skipHeader) {
+        var target = text;
+        if (skipHeader && DISCLAIMER_HEADER && target.indexOf(DISCLAIMER_HEADER) === 0) {
+          target = target.slice(DISCLAIMER_HEADER.length);
+        }
+
+        // 1. Kalan [...] yer tutucuları
+        var bracketMatches = target.match(BRACKET_RE) || [];
+        var uniqueBrackets = uniqueStrings(bracketMatches);
+
+        // 2. İzinli dışı e-posta
+        var realEmails = [];
+        EMAIL_RE.lastIndex = 0;
+        var em;
+        while ((em = EMAIL_RE.exec(target)) !== null) {
+          var domain = em[1].toLowerCase();
+          if (!ALLOWED_DOMAINS[domain]) {
+            realEmails.push(em[0]);
+          }
+        }
+        realEmails = uniqueStrings(realEmails);
+
+        // 3. Telefon (mobil + sabit)
+        var phones = [];
+        MOBILE_RE.lastIndex = 0;
+        var pm;
+        while ((pm = MOBILE_RE.exec(target)) !== null) {
+          phones.push(pm[0].trim().replace(/^[^\d+]+/, ""));
+        }
+        LANDLINE_RE.lastIndex = 0;
+        var lm;
+        while ((lm = LANDLINE_RE.exec(target)) !== null) {
+          phones.push(lm[0].trim().replace(/^[^\d(+]+/, ""));
+        }
+        phones = uniqueStrings(phones);
+
+        // 4. 11 haneli TCKN benzeri sayı
+        var tckns = [];
+        var tcknChecksumHits = 0;
+        TCKN_RE.lastIndex = 0;
+        var tm;
+        while ((tm = TCKN_RE.exec(target)) !== null) {
+          var num = tm[1];
+          tckns.push(num.slice(0, 3) + "*****" + num.slice(-3));
+          if (isValidTckn(num)) tcknChecksumHits += 1;
+        }
+        tckns = uniqueStrings(tckns);
+
+        // 5. Üslup / niyet okuma uyarısı
+        var lowerTarget = trLower(target);
+        var foundTone = [];
+        for (var i = 0; i < TONE_TERMS.length; i++) {
+          if (lowerTarget.indexOf(TONE_TERMS[i]) !== -1) {
+            foundTone.push(TONE_TERMS[i]);
+          }
+        }
+        var hasExclam = /!{2,}/.test(target);
+
+        var items = [];
+        var severity = "ok"; // ok | warn | danger
+
+        if (bracketMatches.length > 0) {
+          if (severity === "ok") severity = "warn";
+          var sampleB = uniqueBrackets.slice(0, 4).join(", ");
+          if (uniqueBrackets.length > 4) sampleB += " …";
+          items.push({
+            level: "warn",
+            title: "Kalan yer tutucular",
+            badge: bracketMatches.length + " adet",
+            detail: "Teslim/gönderim öncesi doldurulmalı veya silinmeli: " + sampleB
+          });
+        } else {
+          items.push({
+            level: "ok",
+            title: "Yer tutucu kontrolü",
+            badge: "Temiz",
+            detail: "Taslakta doldurulmamış [...] yer tutucu görünmüyor."
+          });
+        }
+
+        if (realEmails.length > 0) {
+          severity = "danger";
+          items.push({
+            level: "danger",
+            title: "Olası gerçek e-posta adresi",
+            badge: realEmails.length + " adet",
+            detail: "İzinli yer tutucu alanları dışında adres bulundu (" + realEmails.slice(0, 3).join(", ") + "). Açık platformlarda paylaşmayın."
+          });
+        } else {
+          items.push({
+            level: "ok",
+            title: "E-posta gizliliği",
+            badge: "Güvenli",
+            detail: "Yalnızca izinli yer tutucu alan adı (ör. ornek.edu.tr) tespit edildi veya e-posta yok."
+          });
+        }
+
+        if (phones.length > 0) {
+          severity = "danger";
+          items.push({
+            level: "danger",
+            title: "Olası telefon numarası",
+            badge: phones.length + " adet",
+            detail: "Taslakta telefon benzeri desen tespit edildi. Üçüncü kişilere ait numaraları çıkarın."
+          });
+        }
+
+        if (tckns.length > 0) {
+          severity = "danger";
+          items.push({
+            level: "danger",
+            title: "11 haneli TCKN benzeri sayı",
+            badge: tckns.length + " adet",
+            detail: (tcknChecksumHits > 0
+              ? "Sağlama algoritmasına uyan " + tcknChecksumHits + " olası TCKN saptandı. "
+              : "11 haneli kimlik/sicil numarası benzeri değer saptandı. ") +
+              "Maskelenmiş örnek: " + tckns.slice(0, 2).join(", ") + ". Yalnızca resmî başvuruda yerel olarak ekleyin."
+          });
+        }
+
+        if (foundTone.length > 0 || hasExclam) {
+          if (severity === "ok") severity = "warn";
+          var toneParts = [];
+          if (foundTone.length > 0) toneParts.push("sözcükler: " + foundTone.slice(0, 4).join(", "));
+          if (hasExclam) toneParts.push("çoklu ünlem (!!)");
+          items.push({
+            level: "warn",
+            title: "Olgu odaklı dil önerisi",
+            badge: "İpucu",
+            detail: "Niyet okuma/duygusal vurgu içerebilecek ifade saptandı (" + toneParts.join("; ") + "). Tarih, kanal ve belge referansına odaklanmak ispat gücünü artırır."
+          });
+        }
+
+        return { severity: severity, items: items };
+      }
+
+      function renderCheckPanel(listEl, badgeEl, result) {
+        while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
+
+        result.items.forEach(function (it) {
+          var li = document.createElement("li");
+          li.className = "check-item " + it.level;
+
+          var head = document.createElement("div");
+          head.className = "check-head";
+
+          var titleSpan = document.createElement("span");
+          titleSpan.textContent = it.title;
+
+          var badge = document.createElement("span");
+          badge.className = "pill " + (
+            it.level === "danger" ? "pill-danger" :
+            it.level === "warn" ? "pill-warn" : "pill-ok"
+          );
+          badge.textContent = it.badge;
+
+          head.appendChild(titleSpan);
+          head.appendChild(badge);
+          li.appendChild(head);
+
+          var detail = document.createElement("div");
+          detail.className = "check-detail";
+          detail.textContent = it.detail;
+          li.appendChild(detail);
+
+          listEl.appendChild(li);
+        });
+
+        if (badgeEl) {
+          badgeEl.className = "pill " + (
+            result.severity === "danger" ? "pill-danger" :
+            result.severity === "warn" ? "pill-warn" : "pill-ok"
+          );
+          badgeEl.textContent =
+            result.severity === "danger" ? "Kişisel Veri Uyarısı" :
+            result.severity === "warn" ? "Kontrol Önerisi" : "Hazır / Temiz";
+        }
+      }
+
+      /* ---------------------------------------------------------------
+       * Sekme yönetimi (WAI-ARIA tablist)
+       * --------------------------------------------------------------- */
+      var tabBtns = [
+        document.getElementById("tab-dilekce"),
+        document.getElementById("tab-iletisim")
+      ];
+      var tabPanels = [
+        document.getElementById("panel-dilekce"),
+        document.getElementById("panel-iletisim")
+      ];
+
+      function activateTab(tabName, focusBtn) {
+        state.activeTab = tabName;
+        var isPet = tabName === "dilekce";
+
+        tabBtns[0].setAttribute("aria-selected", isPet ? "true" : "false");
+        tabBtns[0].setAttribute("tabindex", isPet ? "0" : "-1");
+        tabBtns[1].setAttribute("aria-selected", isPet ? "false" : "true");
+        tabBtns[1].setAttribute("tabindex", isPet ? "-1" : "0");
+
+        tabPanels[0].hidden = !isPet;
+        tabPanels[1].hidden = isPet;
+
+        if (focusBtn) {
+          (isPet ? tabBtns[0] : tabBtns[1]).focus();
+        }
+      }
+
+      tabBtns.forEach(function (btn, idx) {
+        btn.addEventListener("click", function () {
+          activateTab(idx === 0 ? "dilekce" : "iletisim", false);
+        });
+        btn.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            var next = idx === 0 ? "iletisim" : "dilekce";
+            activateTab(next, true);
+          }
+        });
+      });
+
+      /* ---------------------------------------------------------------
+       * SEKME 1: 11 Kurumsal Başvuru Dilekçesi
+       * --------------------------------------------------------------- */
+      var petSelect = document.getElementById("pet-select");
+      var petIdBadge = document.getElementById("pet-id-badge");
+      var petLegislation = document.getElementById("pet-legislation");
+      var petDeadline = document.getElementById("pet-deadline");
+      var petSpecific = document.getElementById("pet-specific");
+      var petFieldsEl = document.getElementById("pet-fields");
+      var petPreview = document.getElementById("pet-preview");
+      var petFillStat = document.getElementById("pet-fill-stat");
+      var petIncludeHeader = document.getElementById("pet-include-header");
+      var petCheckList = document.getElementById("pet-check-list");
+      var petCheckBadge = document.getElementById("pet-check-badge");
+
+      DILEKCELER.forEach(function (tpl) {
+        var opt = document.createElement("option");
+        opt.value = String(tpl.id);
+        opt.textContent = tpl.id + ". " + tpl.title;
+        petSelect.appendChild(opt);
+      });
+
+      function getPetTemplate(id) {
+        for (var i = 0; i < DILEKCELER.length; i++) {
+          if (DILEKCELER[i].id === id) return DILEKCELER[i];
+        }
+        return DILEKCELER[0];
+      }
+
+      function getPetValuesMap(id) {
+        if (!state.petValues[id]) state.petValues[id] = Object.create(null);
+        return state.petValues[id];
+      }
+
+      function isLongPetField(key) {
+        return /^(olay_|kronoloji_|emare_|katki_|gerekce|hak_kaybi|talep_|engel_durumu|zamansal_baglanti|ek|tebligat_adresi|onceki_durum|ihlaledilen_ilkeler|somut_talep|mevzuat_atfi|izin_turu)/.test(key);
+      }
+
+      function renderPetitionText(tpl, includeHeader) {
+        var vals = getPetValuesMap(tpl.id);
+        var filledCount = 0;
+
+        var body = tpl.body.replace(/\{([a-z0-9_]+)\}/gi, function (_m, key) {
+          var field = null;
+          for (var i = 0; i < tpl.fields.length; i++) {
+            if (tpl.fields[i].key === key) { field = tpl.fields[i]; break; }
+          }
+          var raw = vals[key];
+          var trimmed = (raw === undefined || raw === null) ? "" : String(raw).trim();
+          if (trimmed.length > 0) {
+            return trimmed;
+          }
+          return field ? field.sample : "[" + key + "]";
+        });
+
+        tpl.fields.forEach(function (f) {
+          var v = vals[f.key];
+          if (v !== undefined && String(v).trim().length > 0) filledCount += 1;
+        });
+
+        var output = body;
+        if (includeHeader) {
+          var noteBlock =
+            "Şablon #" + tpl.id + ": " + tpl.title + "\n" +
+            "İlgili Mevzuat: " + tpl.legislation + "\n" +
+            "Kritik Süre Notu: " + tpl.deadline_note + "\n" +
+            "Uygulama Notu: " + tpl.specific_note + "\n" +
+            "--------------------------------------------------------------------------------";
+          output = DISCLAIMER_HEADER + "\n" + noteBlock + "\n\n" + body;
+        }
+        return { text: output, bodyOnly: body, filledCount: filledCount, totalCount: tpl.fields.length };
+      }
+
+      function updatePetitionPreview() {
+        var tpl = getPetTemplate(state.petId);
+        var res = renderPetitionText(tpl, state.petIncludeHeader);
+        petPreview.textContent = res.text;
+        petFillStat.textContent = res.filledCount + " / " + res.totalCount + " alan";
+        petFillStat.className = "pill " + (res.filledCount === res.totalCount ? "pill-ok" : "pill-info");
+        renderCheckPanel(petCheckList, petCheckBadge, runKvkkChecks(res.bodyOnly, false));
+      }
+
+      function renderPetitionForm() {
+        var tpl = getPetTemplate(state.petId);
+        var vals = getPetValuesMap(tpl.id);
+
+        petIdBadge.textContent = "#" + tpl.id;
+        petLegislation.textContent = tpl.legislation;
+        petDeadline.textContent = tpl.deadline_note;
+        petSpecific.textContent = tpl.specific_note;
+        petSelect.value = String(tpl.id);
+
+        while (petFieldsEl.firstChild) petFieldsEl.removeChild(petFieldsEl.firstChild);
+
+        tpl.fields.forEach(function (field) {
+          var isLong = isLongPetField(field.key);
+          var group = document.createElement("div");
+          group.className = "field-group" + (isLong ? " full" : "");
+
+          var id = "pet-f-" + tpl.id + "-" + field.key;
+          var label = document.createElement("label");
+          label.className = "field-label";
+          label.setAttribute("for", id);
+          label.textContent = field.label;
+
+          var control;
+          if (isLong) {
+            control = document.createElement("textarea");
+            control.className = "textarea";
+            control.rows = 2;
+          } else {
+            control = document.createElement("input");
+            control.className = "input";
+            control.type = field.key === "eposta" ? "email" : "text";
+          }
+          control.id = id;
+          control.placeholder = field.sample;
+          control.autocomplete = "off";
+          control.value = vals[field.key] || "";
+
+          control.addEventListener("input", function () {
+            vals[field.key] = control.value;
+            updatePetitionPreview();
+          });
+
+          group.appendChild(label);
+          group.appendChild(control);
+
+          if (field.hint) {
+            var hint = document.createElement("span");
+            hint.className = "field-hint";
+            hint.textContent = field.hint;
+            group.appendChild(hint);
+          }
+
+          petFieldsEl.appendChild(group);
+        });
+
+        updatePetitionPreview();
+      }
+
+      petSelect.addEventListener("change", function () {
+        state.petId = Number(petSelect.value);
+        renderPetitionForm();
+      });
+
+      petIncludeHeader.addEventListener("change", function () {
+        state.petIncludeHeader = Boolean(petIncludeHeader.checked);
+        updatePetitionPreview();
+      });
+
+      document.getElementById("pet-fill-sample").addEventListener("click", function () {
+        var tpl = getPetTemplate(state.petId);
+        var vals = getPetValuesMap(tpl.id);
+        tpl.fields.forEach(function (field) {
+          vals[field.key] = field.sample;
+        });
+        renderPetitionForm();
+        showToast("Güvenli örnek yer tutucular dolduruldu (gerçek PII içermez).");
+      });
+
+      document.getElementById("pet-copy").addEventListener("click", function () {
+        var tpl = getPetTemplate(state.petId);
+        var res = renderPetitionText(tpl, state.petIncludeHeader);
+        copyText(res.text, "Dilekçe taslağı");
+      });
+
+      document.getElementById("pet-dl-txt").addEventListener("click", function () {
+        var tpl = getPetTemplate(state.petId);
+        var res = renderPetitionText(tpl, state.petIncludeHeader);
+        var fname = "dilekce-" + tpl.id + "-" + slugifyFile(tpl.title) + ".txt";
+        downloadFile(fname, res.text + "\n", "text/plain");
+      });
+
+      document.getElementById("pet-dl-md").addEventListener("click", function () {
+        var tpl = getPetTemplate(state.petId);
+        var res = renderPetitionText(tpl, false);
+        var md =
+          "# Şablon #" + tpl.id + ": " + tpl.title + "\n\n" +
+          "> **Mevzuat:** " + tpl.legislation + "  \n" +
+          "> **Süre Notu:** " + tpl.deadline_note + "  \n" +
+          "> **Özel Dikkat:** " + tpl.specific_note + "\n\n" +
+          "---\n\n" +
+          "```text\n" + res.bodyOnly + "\n```\n\n" +
+          "> *Bu metin yapısal bir taslaktır; hukuki danışmanlık yerine geçmez. Teslimde tarih ve EBYS / evrak kayıt numarası almayı unutmayın.*\n";
+        var fname = "dilekce-" + tpl.id + "-" + slugifyFile(tpl.title) + ".md";
+        downloadFile(fname, md, "text/markdown");
+      });
+
+      document.getElementById("pet-print").addEventListener("click", function () {
+        activateTab("dilekce", false);
+        window.print();
+      });
+
+      document.getElementById("pet-reset").addEventListener("click", function () {
+        delete state.petValues[state.petId];
+        document.querySelectorAll('input[data-ebys^="pet-"]').forEach(function (cb) {
+          cb.checked = false;
+        });
+        renderPetitionForm();
+        showToast("Dilekçe formu bellekten temizlendi.");
+      });
+
+      /* ---------------------------------------------------------------
+       * SEKME 2: 12 Yazılı Teyit & Sınır Koyma E-postası
+       * --------------------------------------------------------------- */
+      var comSearch = document.getElementById("com-search");
+      var comSelect = document.getElementById("com-select");
+      var comList = document.getElementById("com-list");
+      var comIdBadge = document.getElementById("com-id-badge");
+      var comPurpose = document.getElementById("com-purpose");
+      var comVariants = document.getElementById("com-variants");
+      var comFieldsEl = document.getElementById("com-fields");
+      var comPhCount = document.getElementById("com-ph-count");
+      var comFillStat = document.getElementById("com-fill-stat");
+      var comSubjectBar = document.getElementById("com-subject-bar");
+      var comSubjectVal = document.getElementById("com-subject-val");
+      var comPreview = document.getElementById("com-preview");
+      var comCheckList = document.getElementById("com-check-list");
+      var comCheckBadge = document.getElementById("com-check-badge");
+
+      ILETISIM.forEach(function (tpl) {
+        var opt = document.createElement("option");
+        opt.value = String(tpl.id);
+        opt.textContent = tpl.id + ". " + tpl.title;
+        comSelect.appendChild(opt);
+      });
+
+      function getComTemplate(id) {
+        for (var i = 0; i < ILETISIM.length; i++) {
+          if (ILETISIM[i].id === id) return ILETISIM[i];
+        }
+        return ILETISIM[0];
+      }
+
+      function getActiveComVariant(tpl) {
+        if (Array.isArray(tpl.variants) && tpl.variants.length > 0) {
+          var idx = state.comVariantIdx[tpl.id] || 0;
+          if (idx >= tpl.variants.length) idx = 0;
+          return { idx: idx, label: tpl.variants[idx].label, rawBody: tpl.variants[idx].body };
+        }
+        return { idx: 0, label: "Varsayılan", rawBody: tpl.body };
+      }
+
+      function getComValuesKey(tplId, variantIdx) {
+        return String(tplId) + ":" + String(variantIdx);
+      }
+
+      function getComValuesMap(tplId, variantIdx) {
+        var k = getComValuesKey(tplId, variantIdx);
+        if (!state.comValues[k]) state.comValues[k] = Object.create(null);
+        return state.comValues[k];
+      }
+
+      function extractPlaceholders(rawText) {
+        var found = [];
+        var seen = Object.create(null);
+        BRACKET_RE.lastIndex = 0;
+        var m;
+        while ((m = BRACKET_RE.exec(rawText)) !== null) {
+          var token = m[0];
+          if (!seen[token]) {
+            seen[token] = true;
+            found.push(token);
+          }
+        }
+        return found;
+      }
+
+      function splitEmailSubjectAndBody(fullText) {
+        var lines = fullText.split("\n");
+        var subject = "";
+        var bodyStart = 0;
+        for (var i = 0; i < Math.min(lines.length, 5); i++) {
+          var line = lines[i];
+          if (/^Konu:\s*/i.test(line)) {
+            subject = line.replace(/^Konu:\s*/i, "").trim();
+            bodyStart = i + 1;
+            break;
+          }
+          if (/^(Kime|Bilgi)/i.test(line)) {
+            bodyStart = i + 1;
+          }
+        }
+        while (bodyStart < lines.length && lines[bodyStart].trim() === "") {
+          bodyStart += 1;
+        }
+        var bodyOnly = subject ? lines.slice(bodyStart).join("\n") : fullText;
+        return { subject: subject, bodyOnly: bodyOnly };
+      }
+
+      function renderFilteredComList() {
+        var q = trLower(state.comSearch.trim());
+        while (comList.firstChild) comList.removeChild(comList.firstChild);
+
+        var matches = ILETISIM.filter(function (tpl) {
+          if (!q) return true;
+          var haystack = trLower(tpl.id + " " + tpl.title + " " + tpl.purpose + " " + tpl.body);
+          return haystack.indexOf(q) !== -1;
+        });
+
+        if (matches.length === 0) {
+          var empty = document.createElement("div");
+          empty.className = "tpl-empty";
+          empty.textContent = "Aramanızla eşleşen şablon bulunamadı.";
+          comList.appendChild(empty);
+          return;
+        }
+
+        matches.forEach(function (tpl) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tpl-item";
+          btn.setAttribute("aria-pressed", tpl.id === state.comId ? "true" : "false");
+
+          var num = document.createElement("span");
+          num.className = "tpl-num";
+          num.textContent = String(tpl.id);
+
+          var label = document.createElement("span");
+          label.textContent = tpl.title;
+
+          btn.appendChild(num);
+          btn.appendChild(label);
+
+          btn.addEventListener("click", function () {
+            state.comId = tpl.id;
+            renderComForm();
+            renderFilteredComList();
+          });
+
+          comList.appendChild(btn);
+        });
+      }
+
+      function buildComRenderedText(tpl) {
+        var variant = getActiveComVariant(tpl);
+        var vals = getComValuesMap(tpl.id, variant.idx);
+        var tokens = extractPlaceholders(variant.rawBody);
+        var filled = 0;
+
+        var rendered = variant.rawBody.replace(BRACKET_RE, function (token) {
+          var v = vals[token];
+          if (v !== undefined && String(v).trim().length > 0) {
+            return String(v).trim();
+          }
+          return token;
+        });
+
+        tokens.forEach(function (tok) {
+          var v = vals[tok];
+          if (v !== undefined && String(v).trim().length > 0) filled += 1;
+        });
+
+        var split = splitEmailSubjectAndBody(rendered);
+        return {
+          full: rendered,
+          subject: split.subject,
+          bodyOnly: split.bodyOnly,
+          filled: filled,
+          total: tokens.length,
+          variantLabel: variant.label
+        };
+      }
+
+      function updateComPreview() {
+        var tpl = getComTemplate(state.comId);
+        var res = buildComRenderedText(tpl);
+        comPreview.textContent = res.full;
+        comFillStat.textContent = res.filled + " / " + res.total + " alan";
+        comFillStat.className = "pill " + (res.total > 0 && res.filled === res.total ? "pill-ok" : "pill-info");
+
+        if (res.subject) {
+          comSubjectBar.hidden = false;
+          comSubjectVal.textContent = res.subject;
+        } else {
+          comSubjectBar.hidden = true;
+          comSubjectVal.textContent = "";
+        }
+
+        renderCheckPanel(comCheckList, comCheckBadge, runKvkkChecks(res.full, false));
+      }
+
+      function renderComForm() {
+        var tpl = getComTemplate(state.comId);
+        var variant = getActiveComVariant(tpl);
+        var vals = getComValuesMap(tpl.id, variant.idx);
+        var tokens = extractPlaceholders(variant.rawBody);
+
+        comIdBadge.textContent = "#" + tpl.id;
+        comSelect.value = String(tpl.id);
+        comPurpose.textContent = tpl.purpose || "Kurumsal yazılı teyit ve sınır koyma örneği.";
+        comPhCount.textContent = tokens.length + " alan";
+
+        // Varyant seçici (ör. şablon #4: Kibar Takip #1 ve #2)
+        while (comVariants.firstChild) comVariants.removeChild(comVariants.firstChild);
+        if (Array.isArray(tpl.variants) && tpl.variants.length > 1) {
+          comVariants.hidden = false;
+          tpl.variants.forEach(function (v, idx) {
+            var vb = document.createElement("button");
+            vb.type = "button";
+            vb.className = "variant-btn";
+            vb.setAttribute("aria-pressed", idx === variant.idx ? "true" : "false");
+            vb.textContent = v.label;
+            vb.addEventListener("click", function () {
+              state.comVariantIdx[tpl.id] = idx;
+              renderComForm();
+            });
+            comVariants.appendChild(vb);
+          });
+        } else {
+          comVariants.hidden = true;
+        }
+
+        while (comFieldsEl.firstChild) comFieldsEl.removeChild(comFieldsEl.firstChild);
+
+        if (tokens.length === 0) {
+          var p = document.createElement("div");
+          p.className = "tpl-empty full";
+          p.textContent = "Bu şablonda otomatik tespit edilen [...] yer tutucu yok.";
+          comFieldsEl.appendChild(p);
+        } else {
+          tokens.forEach(function (tok, idx) {
+            var cleanLabel = tok.slice(1, -1);
+            var isLong = cleanLabel.length > 34;
+            var group = document.createElement("div");
+            group.className = "field-group" + (isLong ? " full" : "");
+
+            var id = "com-f-" + tpl.id + "-" + variant.idx + "-" + idx;
+            var label = document.createElement("label");
+            label.className = "field-label";
+            label.setAttribute("for", id);
+            label.textContent = cleanLabel;
+
+            var control = isLong ? document.createElement("textarea") : document.createElement("input");
+            control.className = isLong ? "textarea" : "input";
+            if (isLong) {
+              control.rows = 2;
+            } else {
+              control.type = "text";
+            }
+            control.id = id;
+            control.placeholder = tok;
+            control.autocomplete = "off";
+            control.value = vals[tok] || "";
+
+            control.addEventListener("input", function () {
+              vals[tok] = control.value;
+              updateComPreview();
+            });
+
+            group.appendChild(label);
+            group.appendChild(control);
+            comFieldsEl.appendChild(group);
+          });
+        }
+
+        updateComPreview();
+      }
+
+      comSearch.addEventListener("input", function () {
+        state.comSearch = comSearch.value;
+        renderFilteredComList();
+      });
+
+      comSelect.addEventListener("change", function () {
+        state.comId = Number(comSelect.value);
+        renderComForm();
+        renderFilteredComList();
+      });
+
+      document.getElementById("com-copy-subject").addEventListener("click", function () {
+        var res = buildComRenderedText(getComTemplate(state.comId));
+        copyText(res.subject, "Konu satırı");
+      });
+
+      document.getElementById("com-copy-body").addEventListener("click", function () {
+        var res = buildComRenderedText(getComTemplate(state.comId));
+        copyText(res.bodyOnly, "E-posta gövdesi");
+      });
+
+      document.getElementById("com-copy-all").addEventListener("click", function () {
+        var res = buildComRenderedText(getComTemplate(state.comId));
+        copyText(res.full, "E-posta taslağının tamamı");
+      });
+
+      document.getElementById("com-dl-txt").addEventListener("click", function () {
+        var tpl = getComTemplate(state.comId);
+        var res = buildComRenderedText(tpl);
+        var fname = "iletisim-" + tpl.id + "-" + slugifyFile(tpl.title) + ".txt";
+        downloadFile(fname, res.full + "\n", "text/plain");
+      });
+
+      document.getElementById("com-print").addEventListener("click", function () {
+        activateTab("iletisim", false);
+        window.print();
+      });
+
+      document.getElementById("com-reset").addEventListener("click", function () {
+        var tpl = getComTemplate(state.comId);
+        var variant = getActiveComVariant(tpl);
+        delete state.comValues[getComValuesKey(tpl.id, variant.idx)];
+        document.querySelectorAll('input[data-ebys^="com-"]').forEach(function (cb) {
+          cb.checked = false;
+        });
+        renderComForm();
+        showToast("İletişim şablonu alanları bellekten temizlendi.");
+      });
+
+      /* ---------------------------------------------------------------
+       * İlk çizim
+       * --------------------------------------------------------------- */
+      renderPetitionForm();
+      renderFilteredComList();
+      renderComForm();
+    })();
+  </script>
+</body>
+</html>

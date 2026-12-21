@@ -1119,8 +1119,28 @@ def _common_css() -> str:
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
+[data-theme="dark"] {
+  --ivory: #0B1220;
+  --surface: #111A2E;
+  --surface-alt: #182338;
+  --border: #2C3B57;
+  --border-soft: #22304A;
+  --teal-soft: #134E4A;
+  --teal-tint: #0E2F31;
+  --teal-dark: #2DD4BF;
+  --amber-soft: #452907;
+  --amber-tint: #291B07;
+  --text: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --code-bg: #070C17;
+  --code-fg: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ivory: #0B1220;
     --surface: #111A2E;
     --surface-alt: #182338;
@@ -1968,8 +1988,25 @@ a:hover {
   }
 }
 
+.theme-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
 @media print {
-  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer, .theme-btn {
     display: none !important;
   }
   body {
@@ -2000,12 +2037,46 @@ a:hover {
 """.strip()
 
 
+_THEME_HEAD_JS = (
+    '<script>(function(){try{'
+    'var s=localStorage.getItem("akademik-ayna-theme");'
+    'var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;'
+    'var t=(s==="dark"||s==="light")?s:(d?"dark":"light");'
+    'document.documentElement.setAttribute("data-theme",t);'
+    '}catch(_e){}})();</script>'
+)
+
+_THEME_BODY_JS = (
+    '<script>(function(){'
+    'var b=document.getElementById("theme-toggle");'
+    'if(!b)return;'
+    'function sync(){'
+    'var t=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";'
+    'b.setAttribute("aria-pressed",t==="dark"?"true":"false");'
+    'b.setAttribute("aria-label",t==="dark"?"Açık temaya geç":"Koyu temaya geç");'
+    'b.textContent=t==="dark"?"☀ Açık":"☾ Koyu";'
+    '}'
+    'sync();'
+    'b.addEventListener("click",function(){'
+    'var cur=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";'
+    'var next=cur==="dark"?"light":"dark";'
+    'document.documentElement.setAttribute("data-theme",next);'
+    'try{localStorage.setItem("akademik-ayna-theme",next);}catch(_e){}'
+    'sync();'
+    '});'
+    '})();</script>'
+)
+
+
 def _render_topbar(current_s_dir: str, active: str) -> str:
     """`docs/s/<current_s_dir>` konumundan üst gezinti çubuğunu üretir."""
     s_loc = f"s/{current_s_dir}" if current_s_dir else "s"
     portal_href = _rel_posix(s_loc, "index.html")
     docs_href = _rel_posix(s_loc, "s/index.html")
     arac_href = _rel_posix(s_loc, "arac.html")
+    dilekce_href = _rel_posix(s_loc, "dilekce-araci.html")
+    iklim_href = _rel_posix(s_loc, "iklim-analiz.html")
+    sure_href = _rel_posix(s_loc, "sure-hesaplayici.html")
     karar_href = _rel_posix(s_loc, "karar-agaci.html")
     quiz_href = _rel_posix(s_loc, "quiz.html")
 
@@ -2023,8 +2094,12 @@ def _render_topbar(current_s_dir: str, active: str) -> str:
         f'<a href="{html.escape(portal_href, quote=True)}"{cls("portal")}>Portal</a>'
         f'<a href="{html.escape(docs_href, quote=True)}"{cls("docs")}>Dokümanlar</a>'
         f'<a href="{html.escape(arac_href, quote=True)}"{cls("arac")}>Olay Günlüğü</a>'
+        f'<a href="{html.escape(dilekce_href, quote=True)}">Dilekçe Stüdyosu</a>'
+        f'<a href="{html.escape(iklim_href, quote=True)}">İklim Lab</a>'
+        f'<a href="{html.escape(sure_href, quote=True)}">Süre Hesaplayıcı</a>'
         f'<a href="{html.escape(karar_href, quote=True)}"{cls("karar")}>Karar Ağacı</a>'
         f'<a href="{html.escape(quiz_href, quote=True)}"{cls("quiz")}>Öz-Test</a>'
+        '<button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Koyu temaya geç">☾ Koyu</button>'
         "</nav>"
         "</div>"
         "</header>"
@@ -2114,7 +2189,9 @@ def _render_doc_page(
         '  <meta charset="UTF-8">\n'
         '  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
         f'  <meta name="description" content="{desc_esc}">\n'
+        '  <meta name="color-scheme" content="light dark">\n'
         f"  <title>{title_esc}</title>\n"
+        f"  {_THEME_HEAD_JS}\n"
         f"  <style>\n{css}\n  </style>\n"
         "</head>\n"
         "<body>\n"
@@ -2148,6 +2225,7 @@ def _render_doc_page(
         "    </div>\n"
         "  </div>\n"
         f"  {footer}\n"
+        f"  {_THEME_BODY_JS}\n"
         "</body>\n"
         "</html>\n"
     )
@@ -2339,7 +2417,9 @@ def _render_index_page(pages: list[PageMeta], image_count: int) -> str:
         '  <meta charset="UTF-8">\n'
         '  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
         '  <meta name="description" content="akademik-ayna tüm Markdown dokümantasyon arşivi ve Türkçe karakter duyarsız çevrimdışı tam metin arama.">\n'
+        '  <meta name="color-scheme" content="light dark">\n'
         "  <title>Dokümantasyon Arşivi — akademik-ayna</title>\n"
+        f"  {_THEME_HEAD_JS}\n"
         f"  <style>\n{css}\n  </style>\n"
         "</head>\n"
         "<body>\n"
@@ -2375,6 +2455,7 @@ def _render_index_page(pages: list[PageMeta], image_count: int) -> str:
         f"  {footer}\n"
         '  <script src="arama-indeksi.js"></script>\n'
         f"  <script>\n{inline_js}\n  </script>\n"
+        f"  {_THEME_BODY_JS}\n"
         "</body>\n"
         "</html>\n"
     )
@@ -2533,7 +2614,13 @@ def check_outputs(expected: dict[Path, bytes], root: Path = ROOT) -> list[str]:
             continue
         actual = path.read_bytes()
         exp = expected[path]
-        if actual != exp:
+        if path.suffix.lower() in {".html", ".js", ".css", ".json", ".svg"}:
+            actual_cmp = actual.replace(b"\r\n", b"\n")
+            exp_cmp = exp.replace(b"\r\n", b"\n")
+        else:
+            actual_cmp = actual
+            exp_cmp = exp
+        if actual_cmp != exp_cmp:
             errors.append(f"[FARKLI] {rel} (beklenen={len(exp)}B, mevcut={len(actual)}B)")
 
     for managed_dir in (site_dir, images_dst_dir):

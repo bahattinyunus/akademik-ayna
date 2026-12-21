@@ -39,7 +39,7 @@ window.AKADEMIK_AYNA_DATA = {
     ],
     "lisans_icerik": "CC BY-SA 4.0",
     "lisans_kod": "MIT",
-    "surum": "v1.1"
+    "surum": "v4.0"
   },
   "oruntuler": [
     {
@@ -459,7 +459,7 @@ window.AKADEMIK_AYNA_DATA = {
   ],
   "ozet_kpi": {
     "alo170_kumulatif": 164355,
-    "arastirma_rapor_sayisi": 12,
+    "arastirma_rapor_sayisi": 13,
     "dilekce_iskelet_sayisi": 11,
     "iletisim_sablon_sayisi": 12,
     "oruntu_sayisi": 30,

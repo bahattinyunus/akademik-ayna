@@ -1,9 +1,9 @@
-/* akademik-ayna Service Worker v3.0
+/* akademik-ayna Service Worker v4.0
  * Precache listesi kullanilmaz; yalnizca ziyaret edilen ayni-origin GET kaynaklari onbelleklenir.
  */
 "use strict";
 
-const CACHE_NAME = "akademik-ayna-v3";
+const CACHE_NAME = "akademik-ayna-v4";
 const OFFLINE_URL = "./offline.html";
 
 self.addEventListener("install", (event) => {
