@@ -26,8 +26,8 @@
 - [Key Research Highlights](#key-research-highlights)
 - [Legal and Institutional Framework in Türkiye](#legal-and-institutional-framework-in-türkiye)
 - [Repository Map](#repository-map)
-- [Automated Verification Tool](#automated-verification-tool)
-- [Privacy, Anonymization, and Contribution Rules](#privacy-anonymization-and-contribution-rules)
+- [Automated Verification and Local Preview](#automated-verification-and-local-preview)
+- [Privacy, Security, Citation, and Contributions](#privacy-security-citation-and-contributions)
 - [Dual License](#dual-license)
 
 ---
@@ -112,7 +112,7 @@ flowchart TD
 
 ## Key Research Highlights
 
-The repository includes **11 verified research reports** indexed in [arastirmalar/README.md](./arastirmalar/README.md), **8 field-intelligence reports** in [saha-istihbarati/README.md](./saha-istihbarati/README.md), and **machine-readable verified CSV datasets** in [veri-setleri/README.md](./veri-setleri/README.md). Selected highlights:
+The repository includes **12 verified research reports** indexed in [arastirmalar/README.md](./arastirmalar/README.md), **8 field-intelligence reports** in [saha-istihbarati/README.md](./saha-istihbarati/README.md), and **machine-readable verified CSV datasets** in [veri-setleri/README.md](./veri-setleri/README.md). Selected highlights:
 
 1. **Turkish Academic Literature Synthesis** ([turkiye-akademik-literatur-taramasi.md](./arastirmalar/turkiye-akademik-literatur-taramasi.md)) — Synthesizes **20 verified works** (17 peer-reviewed articles + 3 YÖK theses). Recurring patterns include the dominance of vertical (supervisor-to-subordinate) mobbing, elevated vulnerability among doctoral students, research assistants, and administrative staff, and strong positive correlations between mobbing exposure and burnout, organizational silence, and quiet quitting.
 2. **Higher Court Jurisprudence** ([yargi-kararlari-ve-ictihat-analizi.md](./arastirmalar/yargi-kararlari-ve-ictihat-analizi.md)) — Examines **22 high-court rulings** (Constitutional Court / AYM, Council of State / Danıştay & İDDK, Court of Cassation / Yargıtay, and Court of Jurisdictional Disputes / Uyuşmazlık Mahkemesi). Highlights cumulative/holistic assessment (*Zülküf Kılıç*, `2018/27032`), *prima facie* proof (*yaklaşık ispat*) in labor courts, and the critical jurisdiction split for foundation universities.
@@ -120,11 +120,12 @@ The repository includes **11 verified research reports** indexed in [arastirmala
 4. **Turkish University Policies and Units Benchmark** ([turkiye-universite-politika-ve-birimleri.md](./arastirmalar/turkiye-universite-politika-ve-birimleri.md)) — Compares publicly available `.edu.tr` policies and units across **17 state and foundation universities** on an `S1–S4` structural maturity scale, documenting fragmented scope (often omitting graduate students or grant fellows), lack of structural independence from rectorates, and the scarcity of annual anonymized transparency reports.
 5. **International Models and Adaptation Matrix** ([uluslararasi-modeller-ve-kiyaslama.md](./arastirmalar/uluslararasi-modeller-ve-kiyaslama.md)) — Compares **IOA** (2022) 4 core standards (Independence, Neutrality, Informality, Confidentiality), UK **OIA** & **OfS Condition E6** (effective 1 August 2025) and *Dignity at Work and Study* policies, US ombuds offices & **AAMC** graduate mentoring compacts, EU **Horizon Europe GEP** eligibility requirements (binding on Türkiye as an Associated Country) & **ALLEA** 2023 Code of Conduct for Research Integrity, **ENOHE/ENRIO** networks, and **ILO C190/R206** (noting that Türkiye has not ratified C190).
 6. **Graduate Students, Research Assistants (`50/d`–`33/a`), and Grant Fellows** ([lisansustu-ve-arastirma-gorevlisi-raporu.md](./arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md)) — Contextualizes global *Nature* PhD/graduate surveys (2019: `n = 6,320`, 21% reported bullying, with 48% of those reporting perpetrators naming a supervisor/PI; 2022: `n = 3,253`) alongside Türkiye's precarious `50/d` research assistant regime (EBSAM 2021, `n = 1,122`: 91.8% post-PhD unemployment anxiety; one-off `33/a` transition window closed 9 August 2023), short-term social insurance coverage of project grant fellows (`5510` Art. 5/b), **ICMJE/CRediT** authorship standards, and **TurkStat (TÜİK)** higher-education brain-drain trends (overall 1.6% in 2015 to 2.2% in 2025; ICT 7.0% in 2025; Molecular Biology & Genetics 15.0% in 2024 — cited strictly with methodological caveat that the series does not directly isolate mobbing causality).
-7. **Peer and Digital Bullying** ([akran-ve-dijital-zorbalik-raporu.md](./arastirmalar/akran-ve-dijital-zorbalik-raporu.md)) — Examines `AD-01`–`AD-05` patterns, cyber-ostracism, hazing labeling gaps, KVKK/TCK/Law `5651` boundaries, and bystander intervention evidence.
+7. **Peer and Digital Bullying** ([akran-ve-dijital-zorbalik-raporu.md](./arastirmalar/akran-ve-dijital-zorbalik-raporu.md)) — Examines `AD-01`–`AD-07` patterns, cyber-ostracism, hazing labeling gaps, KVKK/TCK/Law `5651` boundaries, and bystander intervention evidence.
 8. **Psychological Impact and Institutional Cost** ([psikolojik-etki-ve-kurumsal-maliyet.md](./arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.md)) — Reviews **LIPT**, **NAQ-R**, **MBI**, and **GHQ-12** scales, meta-analytic links to depression/anxiety/PTSD/burnout, sleep disruption, and cardiovascular risk, and non-reductive frameworks for evaluating preventive ombuds offices.
 9. **Policy and Legislative Reform Roadmap** ([politika-ve-mevzuat-reform-onerileri.md](./arastirmalar/politika-ve-mevzuat-reform-onerileri.md)) — Evaluates Presidential Circular `2025/3` and Law `2547` gaps with tiered recommendations from student clubs to YÖK and legislators.
 10. **Measurement Methodology and Open Data Standard** ([olcum-metodolojisi-ve-acik-veri-standardi.md](./arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md)) — Specifies psychometric validation guidelines for the 25-item [Campus Climate Survey](./araclar-ve-sablonlar/kampus-iklim-anketi.md), **`k >= 10` small-cell and secondary suppression** (*k-anonymity*), and machine-readable JSON/CSV transparency-report schemas.
 11. **Discipline-Specific Risk Analyses** ([disiplin-bazli-risk-analizleri.md](./arastirmalar/disiplin-bazli-risk-analizleri.md)) — Compares structural risk profiles and targeted preventive interventions across Medicine/Health, Engineering/Labs, Social Sciences & Humanities, Architecture/Fine Arts/Conservatory, and Law/Economics.
+12. **Timeline and Milestones (1981–2026)** ([zaman-cizelgesi-ve-donum-noktalari.md](./arastirmalar/zaman-cizelgesi-ve-donum-noktalari.md)) — Tracks **32 verified legislative, judicial, and institutional board milestones** shaping higher-education anti-mobbing governance in Türkiye.
 
 ### Field Intelligence & Open Data (`v1.1`)
 
@@ -213,9 +214,15 @@ akademik-ayna/
 
 ---
 
-## Automated Verification Tool
+## Automated Verification and Local Preview
 
-Before submitting a Pull Request, run the zero-dependency Python 3 validator from the repository root:
+To preview the interactive web portal and searchable 91-page documentation site locally:
+
+```bash
+python -m http.server -d docs 8000
+```
+
+Before submitting a Pull Request, run the zero-dependency Python 3 validator and test suite from the repository root:
 
 ```bash
 python araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py --check
@@ -237,13 +244,14 @@ See [araclar-ve-sablonlar/dogrulama-araclari/README.md](./araclar-ve-sablonlar/d
 
 ---
 
-## Privacy, Anonymization, and Contribution Rules
+## Privacy, Security, Citation, and Contributions
 
-Please review [CONTRIBUTING.en.md](./CONTRIBUTING.en.md) ([TR](./CONTRIBUTING.md)) and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) before opening an Issue or Pull Request:
+Please review [CONTRIBUTING.en.md](./CONTRIBUTING.en.md) ([TR](./CONTRIBUTING.md)), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md), [SECURITY.md](./SECURITY.md) (responsible KVKK/PII disclosure), and [SUPPORT.md](./SUPPORT.md) before opening an Issue or Pull Request:
 
 - **Strictly prohibited:** Real names, usernames, emails, phone numbers, national IDs, identifying university/department/year/course combinations, screenshots, audio/video recordings, chat dumps, completed personal incident logs, or unverified accusations.
 - **Required for submissions:** Generalized systemic framing, primary source links for legal/statistical claims, alignment with at least one root cause and one preventive/corrective mechanism, and clean ASCII file/folder names.
-- **Reporting accidental PII:** Do **not** copy personal data into a public Issue; contact maintainers directly or reference only the file path and line number.
+- **Reporting accidental PII:** Do **not** copy personal data into a public Issue; follow [SECURITY.md](./SECURITY.md) and reference only the file path and line number.
+- **Academic citation:** Machine-readable metadata is available in [CITATION.cff](./CITATION.cff).
 
 International collaborators, ombuds offices, and researchers are welcome to contribute translations, comparative models, or anonymized methodological feedback via Pull Requests or the structured [Issue templates](./.github/ISSUE_TEMPLATE/cozum-onerisi.yml).
 
@@ -253,8 +261,8 @@ International collaborators, ombuds offices, and researchers are welcome to cont
 
 This repository uses a dual license (full text in [LICENSE](./LICENSE)):
 
-- **Documentation, guides, taxonomy, research reports, templates, and illustrations** (everything outside `araclar-ve-sablonlar/dogrulama-araclari/`): **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode)** (Attribution–ShareAlike 4.0 International)
-- **Scripts and technical verification tools** (`araclar-ve-sablonlar/dogrulama-araclari/`): **MIT License**
+- **Documentation, guides, taxonomy, research reports, datasets, templates, and illustrations:** **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode)** (Attribution–ShareAlike 4.0 International)
+- **Scripts, technical tools, and tests** (`araclar-ve-sablonlar/dogrulama-araclari/`, `iklim_analiz.py`, `dilekce_uretici.py`, `veri-setleri/veri_ozetleyici.py`, `tests/`, and the portal/offline HTML & JS tool code): **MIT License**
 
 ---
 

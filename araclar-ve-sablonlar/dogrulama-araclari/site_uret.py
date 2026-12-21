@@ -134,6 +134,9 @@ BQ_RE = re.compile(r"^ {0,3}>\s?(.*)$")
 TABLE_SEP_CELL_RE = re.compile(r"^:?-{2,}:?$")
 BR_TAG_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 INLINE_CODE_RE = re.compile(r"(`+)(.+?)\1")
+DETAILS_OPEN_RE = re.compile(r"^ {0,3}<details(?:\s+open)?>\s*$", re.IGNORECASE)
+DETAILS_CLOSE_RE = re.compile(r"^ {0,3}</details>\s*$", re.IGNORECASE)
+SUMMARY_LINE_RE = re.compile(r"^ {0,3}<summary>(.*?)</summary>\s*$", re.IGNORECASE)
 
 MAX_SEARCH_TEXT_LEN = 3200
 MAX_SUMMARY_LEN = 190
@@ -219,6 +222,13 @@ def _md_to_plain_text(md_text: str) -> str:
         cleaned = line.strip()
         if not cleaned:
             continue
+        if DETAILS_OPEN_RE.match(line) or DETAILS_CLOSE_RE.match(line):
+            continue
+        m_sum = SUMMARY_LINE_RE.match(line)
+        if m_sum:
+            cleaned = m_sum.group(1).strip()
+            if not cleaned:
+                continue
         # Tablo ayraç satırlarını atla
         if _is_table_separator(cleaned):
             continue
@@ -278,6 +288,9 @@ def _extract_summary(md_text: str, title: str) -> str:
         if (
             HEADING_RE.match(line)
             or HR_RE.match(line)
+            or DETAILS_OPEN_RE.match(line)
+            or DETAILS_CLOSE_RE.match(line)
+            or SUMMARY_LINE_RE.match(line)
             or s.startswith(("|", ">", "!["))
             or UL_ITEM_RE.match(line)
             or OL_ITEM_RE.match(line)
@@ -637,6 +650,8 @@ def _is_block_start(lines: list[str], idx: int) -> bool:
         return True
     if HR_RE.match(line):
         return True
+    if DETAILS_OPEN_RE.match(line):
+        return True
     if BQ_RE.match(line):
         return True
     if _match_list_line(line) is not None:
@@ -839,6 +854,74 @@ def _render_blocks(
                 blocks.append(
                     f'<pre class="code-block"{data_lang}><code{lang_attr}>{code_escaped}</code></pre>'
                 )
+            continue
+
+        # 1b. Güvenli <details> / <summary> bloğu
+        if DETAILS_OPEN_RE.match(line):
+            is_open = bool(re.search(r"\bopen\b", line, re.IGNORECASE))
+            depth = 1
+            j = i + 1
+            inner_in_fence = False
+            inner_fence_char = ""
+            inner_fence_len = 0
+            found_close = -1
+            while j < n:
+                cur_line = lines[j]
+                m_inner_open = FENCE_OPEN_RE.match(cur_line)
+                if not inner_in_fence and m_inner_open:
+                    inner_in_fence = True
+                    inner_fence_char = m_inner_open.group(1)[0]
+                    inner_fence_len = len(m_inner_open.group(1))
+                    j += 1
+                    continue
+                if inner_in_fence:
+                    stripped = cur_line.lstrip()
+                    if stripped.startswith(inner_fence_char * inner_fence_len) and stripped.strip() == inner_fence_char * len(stripped.strip()):
+                        inner_in_fence = False
+                    j += 1
+                    continue
+                if DETAILS_OPEN_RE.match(cur_line):
+                    depth += 1
+                elif DETAILS_CLOSE_RE.match(cur_line):
+                    depth -= 1
+                    if depth == 0:
+                        found_close = j
+                        break
+                j += 1
+            if found_close != -1:
+                inner_lines = lines[i + 1 : found_close]
+                summary_html = "Ayrıntılar"
+                body_start = 0
+                while body_start < len(inner_lines) and not inner_lines[body_start].strip():
+                    body_start += 1
+                if body_start < len(inner_lines):
+                    m_sum = SUMMARY_LINE_RE.match(inner_lines[body_start])
+                    if m_sum:
+                        summary_html = render_inline(
+                            m_sum.group(1).strip(), source_rel, site_pages, copied_images
+                        )
+                        body_start += 1
+                body_lines = inner_lines[body_start:]
+                inner_html = _render_blocks(
+                    body_lines,
+                    source_rel,
+                    site_pages,
+                    copied_images,
+                    headings,
+                    slug_counts,
+                    record_headings=False,
+                )
+                open_attr = " open" if is_open else ""
+                blocks.append(
+                    f'<details class="md-details"{open_attr}>\n'
+                    f"<summary>{summary_html}</summary>\n"
+                    f'<div class="md-details-body">\n{inner_html}\n</div>\n'
+                    "</details>"
+                )
+                i = found_close + 1
+                continue
+            blocks.append(f"<p>{render_inline(line.strip(), source_rel, site_pages, copied_images)}</p>")
+            i += 1
             continue
 
         # 2. Başlıklar (h1-h6) + GitHub uyumlu Türkçe anchor
@@ -1417,6 +1500,57 @@ a:hover {
 
 .prose blockquote > :first-child { margin-top: 0; }
 .prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose details.md-details {
+  margin: 1.1em 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.prose details.md-details > summary {
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-alt);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prose details.md-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose details.md-details > summary::before {
+  content: "▸";
+  color: var(--teal-dark);
+  font-size: 0.9em;
+  transition: transform 0.15s ease;
+}
+
+.prose details.md-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.prose details.md-details[open] > summary {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose details.md-details > summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+
+.prose .md-details-body {
+  padding: 14px 16px;
+}
+
+.prose .md-details-body > :first-child { margin-top: 0; }
+.prose .md-details-body > :last-child { margin-bottom: 0; }
 
 .prose code {
   font-family: var(--font-mono);

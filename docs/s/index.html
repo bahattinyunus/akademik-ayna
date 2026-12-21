@@ -417,6 +417,57 @@ a:hover {
 .prose blockquote > :first-child { margin-top: 0; }
 .prose blockquote > :last-child { margin-bottom: 0; }
 
+.prose details.md-details {
+  margin: 1.1em 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.prose details.md-details > summary {
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-alt);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prose details.md-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose details.md-details > summary::before {
+  content: "▸";
+  color: var(--teal-dark);
+  font-size: 0.9em;
+  transition: transform 0.15s ease;
+}
+
+.prose details.md-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.prose details.md-details[open] > summary {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose details.md-details > summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+
+.prose .md-details-body {
+  padding: 14px 16px;
+}
+
+.prose .md-details-body > :first-child { margin-top: 0; }
+.prose .md-details-body > :last-child { margin-bottom: 0; }
+
 .prose code {
   font-family: var(--font-mono);
   font-size: 0.88em;
@@ -894,7 +945,7 @@ a:hover {
 <section class="cat-section" data-cat-section="_kok"><h2>Genel Bakış ve Başvuru <span class="cat-count">6</span></h2><div class="doc-grid">
 <a class="doc-tile" href="CHANGELOG.html"><span class="doc-tile-cat">Genel Bakış ve Başvuru</span><span class="doc-tile-title">Değişiklik Günlüğü (Changelog)</span><p class="doc-tile-summary">Bu dosya, akademik-ayna deposundaki sürümlerin Keep a Changelog düzeninde özet tarihçesini sunar. Proje Anlamsal Sürümleme yaklaşımını takip eder.</p><span class="doc-tile-path">CHANGELOG.md</span></a>
 <a class="doc-tile" href="README.en.html"><span class="doc-tile-cat">Genel Bakış ve Başvuru</span><span class="doc-tile-title">akademik-ayna (Academic Mirror)</span><p class="doc-tile-summary">Live Portal: akademik-ayna Web Portal · Searchable Docs (91 pages) · Decision Tree · Quiz · Offline Incident Log &amp; Triage Tool</p><span class="doc-tile-path">README.en.md</span></a>
-<a class="doc-tile" href="README.html"><span class="doc-tile-cat">Genel Bakış ve Başvuru</span><span class="doc-tile-title">akademik-ayna</span><p class="doc-tile-summary">Canlı Portal: akademik-ayna Web Portalı · Tüm Dokümanlar &amp; Arama · Karar Ağacı · Bilgi Sınavı · Çevrimdışı Günlük &amp; Tanı Aracı</p><span class="doc-tile-path">README.md</span></a>
+<a class="doc-tile" href="README.html"><span class="doc-tile-cat">Genel Bakış ve Başvuru</span><span class="doc-tile-title">akademik-ayna</span><p class="doc-tile-summary">Canlı Portal: Web Portalı · Aranabilir Dokümanlar (91 Sayfa) · Hangi Yol? Karar Ağacı · Bilgi Sınavı · Çevrimdışı Günlük &amp; Tanı Aracı</p><span class="doc-tile-path">README.md</span></a>
 <a class="doc-tile" href="SECURITY.html"><span class="doc-tile-cat">Genel Bakış ve Başvuru</span><span class="doc-tile-title">Güvenlik ve Gizlilik Bildirim Politikası (Security Policy)</span><p class="doc-tile-summary">akademik-ayna, Türkiye&#x27;deki yükseköğretim kurumlarında mobbingin kök nedenlerini ve kurumsal çözüm mekanizmalarını belgeleyen açık kaynaklı bir bilgi deposudur. Bu depoda kişisel veri…</p><span class="doc-tile-path">SECURITY.md</span></a>
 <a class="doc-tile" href="SUPPORT.html"><span class="doc-tile-cat">Genel Bakış ve Başvuru</span><span class="doc-tile-title">Destek ve Yönlendirme Rehberi (Support)</span><p class="doc-tile-summary">Bu sayfa, akademik-ayna deposunu kullanırken nereden yardım alabileceğinizi ve hangi konuların bu deponun kapsamı dışında olduğunu açıklar.</p><span class="doc-tile-path">SUPPORT.md</span></a>
 <a class="doc-tile" href="sozluk-ve-sss.html"><span class="doc-tile-cat">Genel Bakış ve Başvuru</span><span class="doc-tile-title">Kavramlar Sözlüğü ve Sıkça Sorulan Sorular (SSS)</span><p class="doc-tile-summary">Kavramlar Türk alfabesi sırasına göre dizilmiştir; sayı ile başlayan mevzuat ve kadro terimleri listenin sonunda (0–9) yer almaktadır.</p><span class="doc-tile-path">sozluk-ve-sss.md</span></a>

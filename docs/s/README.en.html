@@ -417,6 +417,57 @@ a:hover {
 .prose blockquote > :first-child { margin-top: 0; }
 .prose blockquote > :last-child { margin-bottom: 0; }
 
+.prose details.md-details {
+  margin: 1.1em 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.prose details.md-details > summary {
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-alt);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prose details.md-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose details.md-details > summary::before {
+  content: "▸";
+  color: var(--teal-dark);
+  font-size: 0.9em;
+  transition: transform 0.15s ease;
+}
+
+.prose details.md-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.prose details.md-details[open] > summary {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose details.md-details > summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+
+.prose .md-details-body {
+  padding: 14px 16px;
+}
+
+.prose .md-details-body > :first-child { margin-top: 0; }
+.prose .md-details-body > :last-child { margin-bottom: 0; }
+
 .prose code {
   font-family: var(--font-mono);
   font-size: 0.88em;
@@ -888,8 +939,8 @@ a:hover {
 <li class="toc-h2"><a href="#legal-and-institutional-framework-in-türkiye">Legal and Institutional Framework in Türkiye</a></li>
 <li class="toc-h3"><a href="#critical-distinction-state-vs-foundation-university-jurisdiction">Critical Distinction: State vs. Foundation University Jurisdiction</a></li>
 <li class="toc-h2"><a href="#repository-map">Repository Map</a></li>
-<li class="toc-h2"><a href="#automated-verification-tool">Automated Verification Tool</a></li>
-<li class="toc-h2"><a href="#privacy-anonymization-and-contribution-rules">Privacy, Anonymization, and Contribution Rules</a></li>
+<li class="toc-h2"><a href="#automated-verification-and-local-preview">Automated Verification and Local Preview</a></li>
+<li class="toc-h2"><a href="#privacy-security-citation-and-contributions">Privacy, Security, Citation, and Contributions</a></li>
 <li class="toc-h2"><a href="#dual-license">Dual License</a></li>
 </ul></details>
           <h1 id="akademik-ayna-academic-mirror">akademik-ayna <em>(Academic Mirror)</em> <a class="heading-anchor" href="#akademik-ayna-academic-mirror" aria-label="Bu başlığa bağlantı">#</a></h1>
@@ -919,8 +970,8 @@ a:hover {
 <li><a href="#key-research-highlights">Key Research Highlights</a></li>
 <li><a href="#legal-and-institutional-framework-in-türkiye">Legal and Institutional Framework in Türkiye</a></li>
 <li><a href="#repository-map">Repository Map</a></li>
-<li><a href="#automated-verification-tool">Automated Verification Tool</a></li>
-<li><a href="#privacy-anonymization-and-contribution-rules">Privacy, Anonymization, and Contribution Rules</a></li>
+<li><a href="#automated-verification-and-local-preview">Automated Verification and Local Preview</a></li>
+<li><a href="#privacy-security-citation-and-contributions">Privacy, Security, Citation, and Contributions</a></li>
 <li><a href="#dual-license">Dual License</a></li>
 </ul>
 
@@ -1015,7 +1066,7 @@ a:hover {
 
 <h2 id="key-research-highlights">Key Research Highlights <a class="heading-anchor" href="#key-research-highlights" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<p>The repository includes <strong>11 verified research reports</strong> indexed in <a href="arastirmalar/README.html">arastirmalar/README.md</a>, <strong>8 field-intelligence reports</strong> in <a href="saha-istihbarati/README.html">saha-istihbarati/README.md</a>, and <strong>machine-readable verified CSV datasets</strong> in <a href="veri-setleri/README.html">veri-setleri/README.md</a>. Selected highlights:</p>
+<p>The repository includes <strong>12 verified research reports</strong> indexed in <a href="arastirmalar/README.html">arastirmalar/README.md</a>, <strong>8 field-intelligence reports</strong> in <a href="saha-istihbarati/README.html">saha-istihbarati/README.md</a>, and <strong>machine-readable verified CSV datasets</strong> in <a href="veri-setleri/README.html">veri-setleri/README.md</a>. Selected highlights:</p>
 
 <ol>
 <li><strong>Turkish Academic Literature Synthesis</strong> (<a href="arastirmalar/turkiye-akademik-literatur-taramasi.html">turkiye-akademik-literatur-taramasi.md</a>) — Synthesizes <strong>20 verified works</strong> (17 peer-reviewed articles + 3 YÖK theses). Recurring patterns include the dominance of vertical (supervisor-to-subordinate) mobbing, elevated vulnerability among doctoral students, research assistants, and administrative staff, and strong positive correlations between mobbing exposure and burnout, organizational silence, and quiet quitting.</li>
@@ -1024,11 +1075,12 @@ a:hover {
 <li><strong>Turkish University Policies and Units Benchmark</strong> (<a href="arastirmalar/turkiye-universite-politika-ve-birimleri.html">turkiye-universite-politika-ve-birimleri.md</a>) — Compares publicly available <code>.edu.tr</code> policies and units across <strong>17 state and foundation universities</strong> on an <code>S1–S4</code> structural maturity scale, documenting fragmented scope (often omitting graduate students or grant fellows), lack of structural independence from rectorates, and the scarcity of annual anonymized transparency reports.</li>
 <li><strong>International Models and Adaptation Matrix</strong> (<a href="arastirmalar/uluslararasi-modeller-ve-kiyaslama.html">uluslararasi-modeller-ve-kiyaslama.md</a>) — Compares <strong>IOA</strong> (2022) 4 core standards (Independence, Neutrality, Informality, Confidentiality), UK <strong>OIA</strong> &amp; <strong>OfS Condition E6</strong> (effective 1 August 2025) and <em>Dignity at Work and Study</em> policies, US ombuds offices &amp; <strong>AAMC</strong> graduate mentoring compacts, EU <strong>Horizon Europe GEP</strong> eligibility requirements (binding on Türkiye as an Associated Country) &amp; <strong>ALLEA</strong> 2023 Code of Conduct for Research Integrity, <strong>ENOHE/ENRIO</strong> networks, and <strong>ILO C190/R206</strong> (noting that Türkiye has not ratified C190).</li>
 <li><strong>Graduate Students, Research Assistants (<code>50/d</code>–<code>33/a</code>), and Grant Fellows</strong> (<a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">lisansustu-ve-arastirma-gorevlisi-raporu.md</a>) — Contextualizes global <em>Nature</em> PhD/graduate surveys (2019: <code>n = 6,320</code>, 21% reported bullying, with 48% of those reporting perpetrators naming a supervisor/PI; 2022: <code>n = 3,253</code>) alongside Türkiye's precarious <code>50/d</code> research assistant regime (EBSAM 2021, <code>n = 1,122</code>: 91.8% post-PhD unemployment anxiety; one-off <code>33/a</code> transition window closed 9 August 2023), short-term social insurance coverage of project grant fellows (<code>5510</code> Art. 5/b), <strong>ICMJE/CRediT</strong> authorship standards, and <strong>TurkStat (TÜİK)</strong> higher-education brain-drain trends (overall 1.6% in 2015 to 2.2% in 2025; ICT 7.0% in 2025; Molecular Biology &amp; Genetics 15.0% in 2024 — cited strictly with methodological caveat that the series does not directly isolate mobbing causality).</li>
-<li><strong>Peer and Digital Bullying</strong> (<a href="arastirmalar/akran-ve-dijital-zorbalik-raporu.html">akran-ve-dijital-zorbalik-raporu.md</a>) — Examines <code>AD-01</code>–<code>AD-05</code> patterns, cyber-ostracism, hazing labeling gaps, KVKK/TCK/Law <code>5651</code> boundaries, and bystander intervention evidence.</li>
+<li><strong>Peer and Digital Bullying</strong> (<a href="arastirmalar/akran-ve-dijital-zorbalik-raporu.html">akran-ve-dijital-zorbalik-raporu.md</a>) — Examines <code>AD-01</code>–<code>AD-07</code> patterns, cyber-ostracism, hazing labeling gaps, KVKK/TCK/Law <code>5651</code> boundaries, and bystander intervention evidence.</li>
 <li><strong>Psychological Impact and Institutional Cost</strong> (<a href="arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.html">psikolojik-etki-ve-kurumsal-maliyet.md</a>) — Reviews <strong>LIPT</strong>, <strong>NAQ-R</strong>, <strong>MBI</strong>, and <strong>GHQ-12</strong> scales, meta-analytic links to depression/anxiety/PTSD/burnout, sleep disruption, and cardiovascular risk, and non-reductive frameworks for evaluating preventive ombuds offices.</li>
 <li><strong>Policy and Legislative Reform Roadmap</strong> (<a href="arastirmalar/politika-ve-mevzuat-reform-onerileri.html">politika-ve-mevzuat-reform-onerileri.md</a>) — Evaluates Presidential Circular <code>2025/3</code> and Law <code>2547</code> gaps with tiered recommendations from student clubs to YÖK and legislators.</li>
 <li><strong>Measurement Methodology and Open Data Standard</strong> (<a href="arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.html">olcum-metodolojisi-ve-acik-veri-standardi.md</a>) — Specifies psychometric validation guidelines for the 25-item <a href="araclar-ve-sablonlar/kampus-iklim-anketi.html">Campus Climate Survey</a>, <strong><code>k &gt;= 10</code> small-cell and secondary suppression</strong> (<em>k-anonymity</em>), and machine-readable JSON/CSV transparency-report schemas.</li>
 <li><strong>Discipline-Specific Risk Analyses</strong> (<a href="arastirmalar/disiplin-bazli-risk-analizleri.html">disiplin-bazli-risk-analizleri.md</a>) — Compares structural risk profiles and targeted preventive interventions across Medicine/Health, Engineering/Labs, Social Sciences &amp; Humanities, Architecture/Fine Arts/Conservatory, and Law/Economics.</li>
+<li><strong>Timeline and Milestones (1981–2026)</strong> (<a href="arastirmalar/zaman-cizelgesi-ve-donum-noktalari.html">zaman-cizelgesi-ve-donum-noktalari.md</a>) — Tracks <strong>32 verified legislative, judicial, and institutional board milestones</strong> shaping higher-education anti-mobbing governance in Türkiye.</li>
 </ol>
 
 <h3 id="field-intelligence-open-data-v11">Field Intelligence &amp; Open Data (<code>v1.1</code>) <a class="heading-anchor" href="#field-intelligence-open-data-v11" aria-label="Bu başlığa bağlantı">#</a></h3>
@@ -1125,9 +1177,13 @@ a:hover {
 
 <hr>
 
-<h2 id="automated-verification-tool">Automated Verification Tool <a class="heading-anchor" href="#automated-verification-tool" aria-label="Bu başlığa bağlantı">#</a></h2>
+<h2 id="automated-verification-and-local-preview">Automated Verification and Local Preview <a class="heading-anchor" href="#automated-verification-and-local-preview" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<p>Before submitting a Pull Request, run the zero-dependency Python 3 validator from the repository root:</p>
+<p>To preview the interactive web portal and searchable 91-page documentation site locally:</p>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash">python -m http.server -d docs 8000</code></pre>
+
+<p>Before submitting a Pull Request, run the zero-dependency Python 3 validator and test suite from the repository root:</p>
 
 <pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py --check
 python araclar-ve-sablonlar/dogrulama-araclari/site_uret.py --check
@@ -1150,14 +1206,15 @@ python -m unittest discover -s tests -v</code></pre>
 
 <hr>
 
-<h2 id="privacy-anonymization-and-contribution-rules">Privacy, Anonymization, and Contribution Rules <a class="heading-anchor" href="#privacy-anonymization-and-contribution-rules" aria-label="Bu başlığa bağlantı">#</a></h2>
+<h2 id="privacy-security-citation-and-contributions">Privacy, Security, Citation, and Contributions <a class="heading-anchor" href="#privacy-security-citation-and-contributions" aria-label="Bu başlığa bağlantı">#</a></h2>
 
-<p>Please review <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.en.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.en.md</a> (<a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">TR</a>) and <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">CODE_OF_CONDUCT.md</a> before opening an Issue or Pull Request:</p>
+<p>Please review <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.en.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.en.md</a> (<a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">TR</a>), <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">CODE_OF_CONDUCT.md</a>, <a href="SECURITY.html">SECURITY.md</a> (responsible KVKK/PII disclosure), and <a href="SUPPORT.html">SUPPORT.md</a> before opening an Issue or Pull Request:</p>
 
 <ul>
 <li><strong>Strictly prohibited:</strong> Real names, usernames, emails, phone numbers, national IDs, identifying university/department/year/course combinations, screenshots, audio/video recordings, chat dumps, completed personal incident logs, or unverified accusations.</li>
 <li><strong>Required for submissions:</strong> Generalized systemic framing, primary source links for legal/statistical claims, alignment with at least one root cause and one preventive/corrective mechanism, and clean ASCII file/folder names.</li>
-<li><strong>Reporting accidental PII:</strong> Do <strong>not</strong> copy personal data into a public Issue; contact maintainers directly or reference only the file path and line number.</li>
+<li><strong>Reporting accidental PII:</strong> Do <strong>not</strong> copy personal data into a public Issue; follow <a href="SECURITY.html">SECURITY.md</a> and reference only the file path and line number.</li>
+<li><strong>Academic citation:</strong> Machine-readable metadata is available in <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff</a>.</li>
 </ul>
 
 <p>International collaborators, ombuds offices, and researchers are welcome to contribute translations, comparative models, or anonymized methodological feedback via Pull Requests or the structured <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/.github/ISSUE_TEMPLATE/cozum-onerisi.yml" target="_blank" rel="noopener noreferrer">Issue templates</a>.</p>
@@ -1169,8 +1226,8 @@ python -m unittest discover -s tests -v</code></pre>
 <p>This repository uses a dual license (full text in <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>):</p>
 
 <ul>
-<li><strong>Documentation, guides, taxonomy, research reports, templates, and illustrations</strong> (everything outside <code>araclar-ve-sablonlar/dogrulama-araclari/</code>): <strong><a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></strong> (Attribution–ShareAlike 4.0 International)</li>
-<li><strong>Scripts and technical verification tools</strong> (<code>araclar-ve-sablonlar/dogrulama-araclari/</code>): <strong>MIT License</strong></li>
+<li><strong>Documentation, guides, taxonomy, research reports, datasets, templates, and illustrations:</strong> <strong><a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></strong> (Attribution–ShareAlike 4.0 International)</li>
+<li><strong>Scripts, technical tools, and tests</strong> (<code>araclar-ve-sablonlar/dogrulama-araclari/</code>, <code>iklim_analiz.py</code>, <code>dilekce_uretici.py</code>, <code>veri-setleri/veri_ozetleyici.py</code>, <code>tests/</code>, and the portal/offline HTML &amp; JS tool code): <strong>MIT License</strong></li>
 </ul>
 
 <hr>
@@ -1191,8 +1248,8 @@ python -m unittest discover -s tests -v</code></pre>
 <li class="toc-h2"><a href="#legal-and-institutional-framework-in-türkiye">Legal and Institutional Framework in Türkiye</a></li>
 <li class="toc-h3"><a href="#critical-distinction-state-vs-foundation-university-jurisdiction">Critical Distinction: State vs. Foundation University Jurisdiction</a></li>
 <li class="toc-h2"><a href="#repository-map">Repository Map</a></li>
-<li class="toc-h2"><a href="#automated-verification-tool">Automated Verification Tool</a></li>
-<li class="toc-h2"><a href="#privacy-anonymization-and-contribution-rules">Privacy, Anonymization, and Contribution Rules</a></li>
+<li class="toc-h2"><a href="#automated-verification-and-local-preview">Automated Verification and Local Preview</a></li>
+<li class="toc-h2"><a href="#privacy-security-citation-and-contributions">Privacy, Security, Citation, and Contributions</a></li>
 <li class="toc-h2"><a href="#dual-license">Dual License</a></li>
 </ul></aside>
     </div>

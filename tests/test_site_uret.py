@@ -172,6 +172,37 @@ class TestMarkdownRendering(unittest.TestCase):
         self.assertIn("<code>ornek_veri_dosyasi.csv</code>", html_out)
         self.assertIn("a_b_c", html_out)
 
+    def test_details_summary_block_with_code_and_list(self) -> None:
+        md = "\n".join(
+            [
+                "<details>",
+                "<summary>Ayrıntılı **örnek** göster</summary>",
+                "",
+                "- Madde bir",
+                "- Madde iki",
+                "",
+                "```text",
+                "ic/dizin/",
+                "└── dosya.md",
+                "```",
+                "",
+                "</details>",
+            ]
+        )
+        html_out, _, _ = site_uret.render_markdown(
+            md, "README.md", {"README.md"}, set()
+        )
+        self.assertIn('<details class="md-details">', html_out)
+        self.assertIn("<summary>Ayrıntılı <strong>örnek</strong> göster</summary>", html_out)
+        self.assertIn('<div class="md-details-body">', html_out)
+        self.assertIn("<li>Madde bir</li>", html_out)
+        self.assertIn('<pre class="code-block" data-lang="text">', html_out)
+        self.assertNotIn("&lt;details&gt;", html_out)
+        plain = site_uret._md_to_plain_text(md)
+        self.assertIn("Ayrıntılı örnek göster", plain)
+        self.assertNotIn("<details>", plain)
+        self.assertNotIn("<summary>", plain)
+
 
 class TestCheckModeAndGeneratedSite(unittest.TestCase):
     def test_temp_build_and_check_detects_drift(self) -> None:
