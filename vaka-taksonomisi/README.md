@@ -1,5 +1,7 @@
 # Vaka Taksonomisi (Anonim Örüntü Sınıflandırması)
 
+![Dört ilişki ekseni izometrik kampüs illüstrasyonu](../gorseller/dort-iliski-ekseni.jpg)
+
 Bu dizin, gerçek kişi veya kurum adı vermeden Türkiye'deki yükseköğretim ortamlarında tekrarlayan psikolojik taciz ve güç kötüye kullanımı **örüntülerini** sistematik biçimde sınıflandırır.
 
 ## Kodlama Sistemi

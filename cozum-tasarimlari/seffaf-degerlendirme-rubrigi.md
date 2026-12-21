@@ -1,5 +1,7 @@
 # Şeffaf Değerlendirme Rubriği ve İtiraz Protokolü
 
+![Şeffaf değerlendirme rubriği ve eş-danışmanlık illüstrasyonu](../gorseller/seffaf-degerlendirme-ve-es-danismanlik.jpg)
+
 Keyfi ve gerekçesiz notlandırma (`OA-01`), akademik gücü en görünmez biçimde kötüye kullanmaya açık alanlardan biridir. Bu model, değerlendirme ölçütlerini dönem başında açık, ölçülebilir ve itiraz edilebilir hâle getirir.
 
 ## 1. Ders Başı İlan Kontrol Listesi

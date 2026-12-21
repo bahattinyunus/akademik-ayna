@@ -9,7 +9,8 @@
 | **Lisans / Lisansüstü Öğrenci** | Anayasa, 2547 sayılı Kanun (m. 54 ve ilgili yönetmelikler), 4982 (Bilgi Edinme), 6701 (ayrımcılık varsa), 5237 TCK (suç varsa) | Bölüm/Dekanlık/Enstitü, Rektörlük, YÖK, CİMER, KDK (devlet üni.), TİHEK (ayrımcılık temelli), İdare Mahkemesi |
 | **Devlet Üni. Akademik Personel** | Anayasa (m. 129), 2547 sayılı Kanun (m. 53), 657 m. 21, 2025/3 Genelgesi, 6701, 6328, 4982, 5237 TCK | Rektörlük / Etik ve Psikolojik Taciz Birimi, YÖK, CİMER, ALO 170, KDK, TİHEK, İdare Mahkemesi |
 | **Devlet Üni. İdari Personel** | Anayasa (m. 129), 657 sayılı Kanun (m. 21, m. 125), 2547, 2025/3 Genelgesi, 6701, 6328, 4982 | Kurum içi amirler/birimler, CİMER, ALO 170, KDK, TİHEK, İdare Mahkemesi |
-| **Vakıf Üni. Akademik/İdari Personel** | 4857 sayılı İş Kanunu, 6098 TBK m. 417, 2547 (akademik/disiplin yönleri), 2025/3 Genelgesi, 6701, 5237 TCK | Kurum içi İK/Etik/Yönetim, ALO 170, CİMER, TİHEK (ayrımcılık temelli), Arabuluculuk ve İş Mahkemesi |
+| **Vakıf Üni. Akademik Personel** | 2547 sayılı Kanun (kamu görevi niteliği ve disiplin yönleri), 6098 TBK m. 417, 2025/3 Genelgesi, 6701, 5237 TCK | Kurum içi Etik/Yönetim, YÖK, CİMER, TİHEK (ayrımcılık temelli), **İdare Mahkemesi** (Uyuşmazlık Mahkemesi istikrarlı içtihadı; bkz. [yargi-kararlari-ve-ictihat-analizi.md](../arastirmalar/yargi-kararlari-ve-ictihat-analizi.md)) |
+| **Vakıf Üni. İdari / Destek Personel** | 4857 sayılı İş Kanunu, 6098 TBK m. 417, 2025/3 Genelgesi, 6701, 5237 TCK | Kurum içi İK/Etik/Yönetim, ALO 170, CİMER, TİHEK (ayrımcılık temelli), **Arabuluculuk ve İş Mahkemesi** |
 | **Bursiyer / Kısmi Zamanlı Çalışan** | İlgili sözleşme/burs şartnamesi, 2547, genel hükümler (TBK), ayrımcılık varsa 6701, suç varsa 5237 TCK | Proje yürütücüsü üstü birim/Dekanlık/Rektörlük, ilgili fon kurumu, CİMER, TİHEK, duruma göre hukuk/idari yargı |
 
 ## 2. Doğrulanmış Temel Mevzuat ve Genelge Özetleri

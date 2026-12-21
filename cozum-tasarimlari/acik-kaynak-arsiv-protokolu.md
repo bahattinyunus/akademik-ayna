@@ -1,5 +1,7 @@
 # Açık Kaynak Bölüm ve Topluluk Arşiv Protokolü
 
+![Açık arşiv ve sağlıklı kampüs iklimi illüstrasyonu](../gorseller/acik-arsiv-ve-kampus-iklimi.jpg)
+
 Devrecilik ve kaynak tekelini (`AD-01`, `AD-02`) kırmanın en pratik yollarından biri, kapalı mesajlaşma gruplarında dolaşan bilgiyi herkesin eşit erişebildiği, sürüm kontrollü ve gönüllü sürdürülen bir açık arşive taşımaktır.
 
 ## Önerilen Arşiv Dizin Yapısı

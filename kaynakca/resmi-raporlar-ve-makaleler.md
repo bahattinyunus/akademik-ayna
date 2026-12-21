@@ -33,7 +33,22 @@ Doğrulanmış tez ve hakemli makale taramaları için aşağıdaki açık verit
 - `"üniversite" AND ("akademik personel" OR "araştırma görevlisi" OR "lisansüstü") AND "mobbing"`
 - `"higher education" AND "Türkiye" AND ("workplace bullying" OR "academic mobbing" OR "ombudsman")`
 
-## 4. Yeni Kaynak Ekleme Şablonu
+## 4. Depo İçi Derinlemesine Araştırma Raporları (`arastirmalar/`)
+
+Doğrulanmış akademik makaleler, yüksek yargı kararları, KDK/TİHEK emsalleri, üniversite kıyaslamaları ve uluslararası çerçevelerin tamamı [arastirmalar/README.md](../arastirmalar/README.md) altında derlenmiştir:
+
+- [Türkiye Akademik Literatür Taraması](../arastirmalar/turkiye-akademik-literatur-taramasi.md)
+- [Yargı Kararları ve İçtihat Analizi](../arastirmalar/yargi-kararlari-ve-ictihat-analizi.md)
+- [KDK ve TİHEK Emsal Kararları](../arastirmalar/kdk-ve-tihek-emsal-kararlari.md)
+- [Türkiye Üniversite Politika ve Birimleri](../arastirmalar/turkiye-universite-politika-ve-birimleri.md)
+- [Uluslararası Modeller ve Kıyaslama](../arastirmalar/uluslararasi-modeller-ve-kiyaslama.md)
+- [Lisansüstü ve Araştırma Görevlisi Raporu](../arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md)
+- [Akran ve Dijital Zorbalık Raporu](../arastirmalar/akran-ve-dijital-zorbalik-raporu.md)
+- [Psikolojik Etki ve Kurumsal Maliyet](../arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.md)
+- [Politika ve Mevzuat Reform Önerileri](../arastirmalar/politika-ve-mevzuat-reform-onerileri.md)
+- [Ölçüm Metodolojisi ve Açık Veri Standardı](../arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md)
+
+## 5. Yeni Kaynak Ekleme Şablonu
 
 Bir PR ile yeni hakemli yayın veya resmi rapor eklerken lütfen aşağıdaki tüm alanları doldurun ve bağlantının erişilebilir olduğunu doğrulayın:
 

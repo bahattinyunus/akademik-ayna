@@ -1,5 +1,7 @@
 # Anonim Kampüs İklim Anketi (Erken Uyarı Aracı)
 
+![Açık arşiv ve sağlıklı kampüs iklimi illüstrasyonu](../gorseller/acik-arsiv-ve-kampus-iklimi.jpg)
+
 Tekil ihbar kanalları misilleme kaygısı nedeniyle çoğu zaman yetersiz kalır (`R1` Suskunluk Sarmalı). Bu anket, **bireyleri değil birimlerdeki yapısal risk eğilimlerini** görünür kılmak için tasarlanmış 25 maddelik anonim bir ölçüm havuzudur.
 
 ## 1. Anonimlik ve Gizlilik Güvenceleri

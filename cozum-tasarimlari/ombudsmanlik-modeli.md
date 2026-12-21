@@ -1,5 +1,7 @@
 # Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli
 
+![Bağımsız kampüs ombudsmanlığı pavyonu illüstrasyonu](../gorseller/cozum-mimarisi-ombudsman.jpg)
+
 Mevcut disiplin ve etik süreçleri çoğu zaman hiyerarşik yapıya gömülü olduğundan çıkar çatışması riskini artırır. Bu belge, üniversitelerin mevcut idari yapıları içinde uyarlayabileceği bağımsız arabuluculuk ve erken çözüm ofisi için uygulanabilir bir tasarım modeli sunar.
 
 ## Organizasyon ve Raporlama Mimarisi

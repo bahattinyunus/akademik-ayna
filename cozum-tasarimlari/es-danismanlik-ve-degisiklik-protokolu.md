@@ -1,5 +1,7 @@
 # Eş-Danışmanlık ve Sürtünmesiz Danışman Değişikliği Protokolü
 
+![Şeffaf değerlendirme rubriği ve eş-danışmanlık illüstrasyonu](../gorseller/seffaf-degerlendirme-ve-es-danismanlik.jpg)
+
 Lisansüstü eğitimde öğrencinin araştırma konusu, laboratuvar erişimi, yayın onayı ve mezuniyet sürecinin tek bir kişiye kilitlenmesi (`OA-02`, `OA-05`, `OA-06`) en yüksek çıkış maliyetli yapısal bağımlılıklardan biridir. Bu protokol, güç yoğunlaşmasını dağıtarak sağlıklı akademik mentorluğu teşvik etmeyi amaçlar.
 
 ## 1. Eş-Danışmanlık ve Tez İzleme Standardı

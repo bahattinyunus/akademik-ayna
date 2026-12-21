@@ -1,5 +1,7 @@
 # Sistem Geri Bildirim Döngüleri (Pekiştirici ve Dengeleyici Dinamikler)
 
+![Suskunluk sarmalından şeffaflığa köprü illüstrasyonu](../../gorseller/suskunluk-sarmali.jpg)
+
 Mobbing bir kez oluştuğunda kendi kendini besleyen **pekiştirici döngüler (`R`)** üzerinden derinleşir. Kalıcı çözüm ise semptomları geçici olarak bastırmak değil, bu döngüleri kıran **dengeleyici mekanizmaları (`B`)** devreye almaktır.
 
 ## 1. Pekiştirici Döngüler (Sorunu Büyüten Yapılar)

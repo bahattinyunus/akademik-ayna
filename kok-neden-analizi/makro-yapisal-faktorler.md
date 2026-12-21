@@ -1,5 +1,7 @@
 # Makro (Yapısal ve Kurumsal) Kök Nedenler
 
+![Kök neden buzdağı illüstrasyonu](../gorseller/kok-neden-buzdagi.jpg)
+
 Yükseköğretim kurumlarında psikolojik taciz (mobbing) çoğu zaman yalnızca bireysel mizaç sorunlarından kaynaklanmaz. Karar alma mimarisi, denetim bağımsızlığı ve teşvik sistemleri belirli davranışları düşük maliyetli veya ödüllendirici hâle getirdiğinde mobbing yapısal olarak yeniden üretilme eğilimi gösterir.
 
 Bu analizdeki beş yapısal faktör, [Vaka Taksonomisi](../vaka-taksonomisi/README.md) içindeki örüntü kodlarıyla ve çözüm tasarımlarıyla doğrudan eşleştirilmiştir.

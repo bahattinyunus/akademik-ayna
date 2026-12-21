@@ -1,5 +1,7 @@
 # Kademeli Başvuru Yol Haritası
 
+![Dört teraslı hukuki başvuru yol haritası illüstrasyonu](../gorseller/hukuki-yol-haritasi.jpg)
+
 > **Uyarı:** Bu belge genel bir süreç rehberidir ve hukuki danışmanlık yerine geçmez. Uygulanabilir mevzuat, yetkili merci ve yasal başvuru süreleri kişinin statüsüne (lisans/lisansüstü öğrenci, devlet veya vakıf üniversitesi çalışanı, bursiyer vb.) ve olayın niteliğine göre değişiklik gösterebilir; resmi adım atmadan önce güncel mevzuat (`mevzuat.gov.tr`) ve gerekiyorsa bir avukat görüşüyle teyit edilmelidir.
 
 ## Süreç Akış Şeması

@@ -244,6 +244,24 @@ def check_yaml_files(paths: list[Path]) -> list[str]:
     return errors
 
 
+def check_utf8_and_images(paths: list[Path]) -> list[str]:
+    errors: list[str] = []
+    image_exts = {".jpg", ".jpeg", ".png", ".webp", ".svg"}
+    for p in paths:
+        if not p.is_file():
+            continue
+        rel = p.relative_to(ROOT).as_posix()
+        if p.suffix.lower() in {".md", ".yml", ".yaml", ".py"}:
+            try:
+                p.read_bytes().decode("utf-8")
+            except UnicodeDecodeError as exc:
+                errors.append(f"[UTF8-HATA] {rel} -> {exc}")
+        if rel.startswith("gorseller/") and p.suffix.lower() in image_exts:
+            if p.stat().st_size == 0:
+                errors.append(f"[GORSEL-BOS] {rel} (0 bayt)")
+    return errors
+
+
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -253,6 +271,7 @@ def main() -> int:
 
     checks = [
         ("Dosya adlari", check_filenames),
+        ("UTF-8 ve gorsel dosya kontrolu", check_utf8_and_images),
         ("PII / Gizlilik taramasi", check_pii),
         ("Markdown baglanti ve anchor kontrolu", check_markdown_links),
         ("YAML yapi kontrolu", check_yaml_files),

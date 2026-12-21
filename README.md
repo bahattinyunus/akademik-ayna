@@ -4,8 +4,10 @@
 
 [![İçerik Lisansı: CC BY-SA 4.0](https://img.shields.io/badge/Icerik-CC%20BY--SA%204.0-lightgrey.svg)](#lisans)
 [![Araç Lisansı: MIT](https://img.shields.io/badge/Araclar-MIT-blue.svg)](#lisans)
-[![Durum: v0.3](https://img.shields.io/badge/Durum-v0.3%20Kapsamli%20Surum-success.svg)](#yol-haritasi)
+[![Durum: v0.4](https://img.shields.io/badge/Durum-v0.4%20Arastirma%20%26%20Gorsel%20Surumu-success.svg)](#yol-haritasi)
 [![Odak: Kök Neden ve Çözüm](https://img.shields.io/badge/Odak-Kok%20Neden%20%26%20Cozum-0e8a16.svg)](#kök-nedenden-çözüme-dönüşüm-matrisi)
+
+![akademik-ayna hero illüstrasyonu](./gorseller/hero-akademik-ayna.jpg)
 
 ---
 
@@ -16,6 +18,7 @@
 - [Kapsanan İlişki Eksenleri](#kapsanan-ilişki-eksenleri)
 - [Kök Neden Analizi (Makro ve Mikro Katmanlar)](#kök-neden-analizi-makro-ve-mikro-katmanlar)
 - [Kök Nedenden Çözüme Dönüşüm Matrisi](#kök-nedenden-çözüme-dönüşüm-matrisi)
+- [Kapsamlı Araştırma Raporları](#kapsamlı-araştırma-raporları)
 - [Hukuki ve İdari Başvuru Çerçevesi](#hukuki-ve-idari-başvuru-çerçevesi)
 - [Depo Yapısı](#depo-yapısı)
 - [Yerel Doğrulama](#yerel-doğrulama)
@@ -49,6 +52,8 @@ Analitik tutarlılık için mobbingin tekil çatışmalardan ve olağan akademik
 
 ## Kapsanan İlişki Eksenleri
 
+![Dört ilişki ekseni izometrik kampüs illüstrasyonu](./gorseller/dort-iliski-ekseni.jpg)
+
 Üniversitelerde mobbing genellikle tek bir hiyerarşiyle sınırlı kalmaz; dört farklı eksende yeniden üretilebilir. Ayrıntılı örüntü kodları için [Vaka Taksonomisi](./vaka-taksonomisi/README.md) dizinine bakabilirsiniz.
 
 1. **Akademisyen → Öğrenci (`OA`):** Gerekçesiz veya tutarsız notlandırma, kamusal aşağılama, tez/danışmanlık süreçlerinde keyfi geciktirme, kapsam dışı angarya yükleme, burs veya laboratuvar erişimini baskı aracı olarak kullanma. → [ogrenci-akademisyen.md](./vaka-taksonomisi/ogrenci-akademisyen.md)
@@ -59,6 +64,8 @@ Analitik tutarlılık için mobbingin tekil çatışmalardan ve olağan akademik
 ---
 
 ## Kök Neden Analizi (Makro ve Mikro Katmanlar)
+
+![Kök neden buzdağı illüstrasyonu](./gorseller/kok-neden-buzdagi.jpg)
 
 Sorun genellikle yapısal teşvik bozuklukları (makro) ile kültürel ve grup içi dinamiklerin (mikro) birbirini beslemesi sonucu derinleşir. Ayrıntılı analizler ve sistem diyagramları:
 
@@ -99,6 +106,8 @@ flowchart TD
 
 ## Kök Nedenden Çözüme Dönüşüm Matrisi
 
+![Bağımsız kampüs ombudsmanlığı pavyonu illüstrasyonu](./gorseller/cozum-mimarisi-ombudsman.jpg)
+
 Bu depodaki her çözüm önerisi, doğrudan bir veya birden fazla kök nedene bağlanır. Amaç genel iyi niyet çağrısı değil, davranışın teşvik ve maliyet yapısını değiştiren tasarım müdahaleleri üretmektir.
 
 | Kök Neden | Tipik Belirti / Örüntü | Yapısal Çözüm Mekanizması | Ölçülebilir Takip Göstergesi |
@@ -109,6 +118,25 @@ Bu depodaki her çözüm önerisi, doğrudan bir veya birden fazla kök nedene b
 | **Kuşaklararası aktarım ve devrecilik** | Kaynak saklama, yeni öğrencileri dışlama, klikleşme | [Açık kaynak arşiv protokolü](./cozum-tasarimlari/acik-kaynak-arsiv-protokolu.md), oryantasyonda hak eğitimi, [topluluk davranış kuralları](./cozum-tasarimlari/topluluk-davranis-kurallari.md) | Açık arşive erişen dönem oranı, yazılı davranış kuralına sahip topluluk oranı |
 | **İspat güçlüğü ve bilgi asimetrisi** | Dağınık sözlü baskı, geç başvuru, kanıt kaybı | [Olay günlüğü şablonu](./araclar-ve-sablonlar/olay-gunlugu-sablonu.md), [dilekçe iskeletleri](./araclar-ve-sablonlar/dilekce-iskeletleri.md), [delil ve KVKK rehberi](./hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.md), [başvuru yol haritası](./hukuki-ve-idari-rehber/basvuru-yol-haritasi.md) | Rehber/şablon güncelliği, usulüne uygun hazırlanan başvuru oranı |
 | **Misilleme ve seyirci etkisi** | Sessizlik kültürü, tanıkların çekinmesi | Tekil ihbar yerine birim bazlı risk sinyali üreten [kampüs iklim anketi](./araclar-ve-sablonlar/kampus-iklim-anketi.md), misilleme karşıtı izleme maddesi | Yıllık iklim anketi katılım oranı ve birim bazlı risk skoru değişimi |
+
+---
+
+## Kapsamlı Araştırma Raporları
+
+Projenin kanıt tabanını genişletmek için hazırlanan **10 doğrulanmış araştırma raporunun** tamamına [arastirmalar/README.md](./arastirmalar/README.md) indeksinden ulaşabilirsiniz:
+
+1. [Türkiye Akademik Literatür Taraması](./arastirmalar/turkiye-akademik-literatur-taramasi.md) (20 doğrulanmış makale ve tez)
+2. [Yargı Kararları ve İçtihat Analizi](./arastirmalar/yargi-kararlari-ve-ictihat-analizi.md) (22 yüksek yargı kararı: AYM, Danıştay, Yargıtay, Uyuşmazlık Mahkemesi)
+3. [KDK ve TİHEK Emsal Kararları](./arastirmalar/kdk-ve-tihek-emsal-kararlari.md) (kabul şartları, ispat yükü ve emsaller)
+4. [Türkiye Üniversite Politika ve Birimleri](./arastirmalar/turkiye-universite-politika-ve-birimleri.md) (17 devlet/vakıf üniversitesi kıyaslaması)
+5. [Uluslararası Modeller ve Kıyaslama](./arastirmalar/uluslararasi-modeller-ve-kiyaslama.md) (IOA, İngiltere OIA/OfS E6, ABD/AAMC, AB/ALLEA, ILO C190)
+6. [Lisansüstü ve Araştırma Görevlisi Raporu](./arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md) (*Nature* anketleri, `50/d`–`33/a`, bursiyer, beyin göçü)
+7. [Akran ve Dijital Zorbalık Raporu](./arastirmalar/akran-ve-dijital-zorbalik-raporu.md) (`AD-01`–`AD-05`, KVKK/TCK/5651, seyirci müdahalesi)
+8. [Psikolojik Etki ve Kurumsal Maliyet](./arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.md) (LIPT, NAQ-R, MBI, makroekonomik maliyet ve ROI çerçevesi)
+9. [Politika ve Mevzuat Reform Önerileri](./arastirmalar/politika-ve-mevzuat-reform-onerileri.md) (`2025/3` analizi ve aktör bazlı yol haritası)
+10. [Ölçüm Metodolojisi ve Açık Veri Standardı](./arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md) (psikometrik rehber, `k >= 10` bastırma, JSON/CSV şeması, depo denetim notu)
+
+Editoryal görsel galerisi: [gorseller/README.md](./gorseller/README.md) (8 görsel, `CC BY-SA 4.0`).
 
 ---
 
@@ -181,6 +209,21 @@ akademik-ayna/
 │       └── kontroller.py                              # [hazır] Dosya adı, PII, link/anchor ve YAML kontrolü
 └── kaynakca/
     └── resmi-raporlar-ve-makaleler.md                 # [hazır] Resmi kurum, mevzuat ve tarama kaynakçası
+├── arastirmalar/
+│   ├── README.md                                      # [hazır] 10 araştırma raporu indeksi
+│   ├── turkiye-akademik-literatur-taramasi.md         # [hazır] 20 doğrulanmış makale ve tez
+│   ├── yargi-kararlari-ve-ictihat-analizi.md          # [hazır] 22 yüksek yargı kararı analizi
+│   ├── kdk-ve-tihek-emsal-kararlari.md                # [hazır] KDK ve TİHEK emsalleri
+│   ├── turkiye-universite-politika-ve-birimleri.md    # [hazır] 17 üniversite politika kıyaslaması
+│   ├── uluslararasi-modeller-ve-kiyaslama.md          # [hazır] IOA, OIA, AAMC, AB, ILO C190
+│   ├── lisansustu-ve-arastirma-gorevlisi-raporu.md    # [hazır] 50/d-33/a, Nature anketleri, beyin göçü
+│   ├── akran-ve-dijital-zorbalik-raporu.md            # [hazır] AD-01..AD-05 ve dijital zorbalık
+│   ├── psikolojik-etki-ve-kurumsal-maliyet.md         # [hazır] Ölçekler, sağlık ve maliyet/ROI
+│   ├── politika-ve-mevzuat-reform-onerileri.md        # [hazır] 2025/3 analizi ve reform yol haritası
+│   └── olcum-metodolojisi-ve-acik-veri-standardi.md   # [hazır] k>=10, JSON/CSV şema ve denetim
+└── gorseller/
+    ├── README.md                                      # [hazır] 8 görsel galerisi ve lisans notu
+    └── *.jpg                                          # [hazır] Nano Banana editoryal illüstrasyonlar
 ```
 
 ---
@@ -202,7 +245,8 @@ Ayrıntılar için [Doğrulama Araçları README](./araclar-ve-sablonlar/dogrula
 - [x] **Faz 0 — Çekirdek Mimari (`v0.1`):** Depo kimliği, kök neden dosyaları, temel çözüm protokolleri, olay günlüğü şablonu ve anonimleştirme kuralları.
 - [x] **Faz 1 — Taksonomi ve Mevzuat Derinleştirmesi (`v0.2`):** Dört ilişki ekseninin kodlanmış örüntü dosyaları, statü bazlı güncel mevzuat özeti (`2025/3` Genelgesi dahil) ve KVKK kayıt sınırları rehberi.
 - [x] **Faz 2 — Ölçüm Araçları, Şablonlar ve Otomatik Doğrulama (`v0.3`):** Birincil resmi kaynakça, kampüs iklim anketi, dilekçe iskeletleri, eş-danışmanlık protokolü, şeffaf değerlendirme rubriği, sistem diyagramları ve CI gizlilik/link kontrol betiği.
-- [ ] **Faz 3 — Topluluk Testi ve Uyarlama (`v1.0`):** Farklı üniversite ve topluluk geri bildirimleriyle şablonların sahada iyileştirilmesi, doğrulanmış hakemli literatür havuzunun genişletilmesi ve yıllık şeffaflık raporlama şemasının olgunlaştırılması.
+- [x] **Faz 3 — Kapsamlı Araştırma Sentezi ve Görsel Kimlik (`v0.4`):** 10 doğrulanmış araştırma raporu (`arastirmalar/`), 8 tutarlı editoryal illüstrasyon (`gorseller/`) ve açık veri/psikometri standardı.
+- [ ] **Faz 4 — Topluluk Testi ve Uyarlama (`v1.0`):** Farklı üniversite ve topluluk geri bildirimleriyle şablonların sahada iyileştirilmesi, yıllık şeffaflık raporlama şemasının pilot uygulaması ve açık kaynak doğrulama kurallarının genişletilmesi.
 
 ---
 
