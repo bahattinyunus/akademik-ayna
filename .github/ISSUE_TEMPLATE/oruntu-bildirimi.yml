@@ -1,0 +1,59 @@
+name: Anonim Örüntü Bildirimi
+description: Kişi ve kurum adı vermeden tekrarlayan bir mobbing örüntüsünü ve kök neden hipotezini belgeleyin.
+title: "[Örüntü]: "
+labels:
+  - oruntu
+  - inceleme-bekliyor
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Gizlilik Uyarısı:** Gerçek kişi adı, kurum/bölüm/ders eşleştirmesi, ekran görüntüsü, ses/görüntü kaydı veya ham kişisel veri **eklemeyin**. Bu form yalnızca anonimleştirilmiş ve tekrarlayan **sistemik örüntüleri** belgelemek içindir.
+  - type: dropdown
+    id: eksen
+    attributes:
+      label: İlişki Ekseni
+      description: Örüntü ağırlıklı olarak hangi ilişki ekseninde görülüyor?
+      options:
+        - "Akademisyen -> Öğrenci (OA)"
+        - "Akademisyen <-> Akademisyen (AA)"
+        - "Öğrenci <-> Öğrenci ve Dijital Ortamlar (AD)"
+        - "İdari Süreçler ve Kurumsal Yapı (ID)"
+    validations:
+      required: true
+  - type: textarea
+    id: oruntu
+    attributes:
+      label: Anonim Örüntü Tanımı
+      description: Kişi veya tekil kurum tarif etmeden tekrarlayan davranış kalıbını nesnel dille açıklayın.
+      placeholder: "Örn. Lisansüstü öğrencinin dönem teslimlerinde ölçüt belirtilmeden..."
+    validations:
+      required: true
+  - type: textarea
+    id: kok_neden
+    attributes:
+      label: Besleyen Kök Neden Hipotezi
+      description: Bu örüntü hangi yapısal (makro) veya kültürel/davranışsal (mikro) boşluktan besleniyor?
+      placeholder: "Örn. Tekelci bağımlılık, önceden ilan edilmemiş rubrik, çıkar çatışmalı denetim..."
+    validations:
+      required: true
+  - type: textarea
+    id: cozum
+    attributes:
+      label: Önerilen Önleyici veya Düzeltici Çözüm
+      description: Mümkünse ölçülebilir bir takip göstergesiyle (KPI) birlikte yapısal çözüm önerinizi yazın.
+      placeholder: "Örn. Eş-danışmanlık veya ikinci okuyucu zorunluluğu..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: anonim_onay
+    attributes:
+      label: Anonimleştirme ve KVKK Onayı
+      description: Göndermeden önce aşağıdaki maddeleri doğrulayın.
+      options:
+        - label: Gerçek kişi adı, iletişim bilgisi veya tekil bir kişiyi işaret eden kurum/bölüm/tarih birleşimi eklemedim.
+          required: true
+        - label: Ekran görüntüsü, mesaj dökümü, dilekçe veya ham kişisel veri paylaşmadım.
+          required: true
+        - label: Bildirimin tekil şikâyet değil, sistemik örüntü analizi amacıyla kullanılacağını kabul ediyorum.
+          required: true

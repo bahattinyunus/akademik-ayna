@@ -1,0 +1,48 @@
+# Resmî Kaynaklar, Mevzuat ve Araştırma Rehberi
+
+Bu dosya yalnızca **doğrulanmış birincil resmî portallar**, uluslararası temel çerçeveler ve akademik literatür tarama rehberini içerir. Doğrulanmamış istatistik, hayali makale veya sahte DOI eklenmez.
+
+## 1. Birincil Resmî Mevzuat ve Kurum Portalları
+
+| Kaynak | Kurum / Kapsam | Bağlantı |
+| :--- | :--- | :--- |
+| **Mevzuat Bilgi Sistemi** | T.C. Anayasası, 2547, 657, 4857, 6098 (TBK), 5237 (TCK), 6701, 6328, 4982, 6698 güncel metinleri | https://www.mevzuat.gov.tr |
+| **Resmî Gazete** | 6 Mart 2025 tarihli ve 32833 sayılı Resmî Gazete'de yayımlanan `2025/3` sayılı Cumhurbaşkanlığı Genelgesi ve diğer yürürlükteki düzenlemeler | https://www.resmigazete.gov.tr |
+| **Yükseköğretim Kurulu (YÖK)** | Yükseköğretim mevzuatı, etik ve disiplin süreçleri, kurumsal duyurular | https://www.yok.gov.tr |
+| **Kamu Denetçiliği Kurumu (KDK)** | Kamu idaresi işlem/eylemlerine yönelik ücretsiz ombudsmanlık başvurusu ve kararlar | https://www.ombudsman.gov.tr |
+| **TİHEK** | 6701 sayılı Kanun kapsamında ayrımcılık temelli işyerinde yıldırma başvuruları ve rehberler | https://www.tihek.gov.tr |
+| **KVKK** | 6698 sayılı Kanun kapsamında kişisel veri işleme, anonimleştirme ve gizlilik rehberleri | https://www.kvkk.gov.tr |
+| **Çalışma ve Sosyal Güvenlik Bakanlığı (ÇSGB)** | Psikolojik Tacizle Mücadele Kurulu çalışmaları ve rehber dokümanları | https://www.csgb.gov.tr |
+| **ALO 170** | Çalışma hayatı ve mobbing konusunda danışma ve başvuru kaydı kanalı | https://www.alo170.gov.tr |
+
+## 2. Uluslararası Kavramsal ve Politika Çerçeveleri
+
+- **Leymann Mobbing Tipolojisi:** Heinz Leymann'ın 1990'lı yıllarda işyerinde psikolojik terör (mobbing) olgusunu tekil çatışmalardan ayırmak için geliştirdiği kavramsal çerçeve (iletişime, sosyal ilişkilere, itibara, yaşam/iş kalitesine ve sağlığa yönelik saldırı kategorileri).
+- **ILO 190 Sayılı Şiddet ve Taciz Sözleşmesi (C190, 2019):** Uluslararası Çalışma Örgütü'nün çalışma yaşamında şiddet ve tacizin ortadan kaldırılmasına yönelik küresel çerçeve belgesi (`https://www.ilo.org`).
+
+## 3. Akademik Literatür Tarama Rehberi
+
+Doğrulanmış tez ve hakemli makale taramaları için aşağıdaki açık veritabanları ve anahtar kelime kombinasyonları önerilir:
+
+- **YÖK Ulusal Tez Merkezi:** https://tez.yok.gov.tr
+- **DergiPark:** https://dergipark.org.tr
+- **TR Dizin:** https://trdizin.gov.tr
+
+**Önerilen Türkçe / İngilizce anahtar kelimeler:**
+- `"yükseköğretim" AND ("mobbing" OR "psikolojik taciz" OR "yıldırma")`
+- `"üniversite" AND ("akademik personel" OR "araştırma görevlisi" OR "lisansüstü") AND "mobbing"`
+- `"higher education" AND "Türkiye" AND ("workplace bullying" OR "academic mobbing" OR "ombudsman")`
+
+## 4. Yeni Kaynak Ekleme Şablonu
+
+Bir PR ile yeni hakemli yayın veya resmi rapor eklerken lütfen aşağıdaki tüm alanları doldurun ve bağlantının erişilebilir olduğunu doğrulayın:
+
+```markdown
+- **Başlık:** ...
+- **Yazar / Kurum ve Yıl:** ...
+- **Tür:** Hakemli Makale / Lisansüstü Tez / Resmî Rapor
+- **Örneklem / Kapsam:** (Varsa) ...
+- **Temel Bulgu (en fazla 2 cümle):** ...
+- **Doğrulanabilir Bağlantı / DOI:** https://...
+- **İlişkili Kök Neden / Taksonomi Kodu:** (Örn. Makro 1, OA-02)
+```

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Katkı ve Anonimleştirme Rehberi
+    url: https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.md
+    about: Yeni bir örüntü veya çözüm önerisi açmadan önce anonimleştirme kontrol listesini okuyun.
+  - name: Hukuki ve İdari Başvuru Yol Haritası
+    url: https://github.com/bahattinyunus/akademik-ayna/blob/main/hukuki-ve-idari-rehber/basvuru-yol-haritasi.md
+    about: Somut bir olayda resmi başvuru kanallarını ve belgeleme ilkelerini inceleyin (bu depo şahsi ihbar platformu değildir).

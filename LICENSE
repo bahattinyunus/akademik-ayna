@@ -1,0 +1,63 @@
+akademik-ayna — Çift Lisans Bildirimi (Dual License)
+================================================================================
+
+Bu depo iki farklı lisans altında sunulmaktadır:
+
+1. Dokümanlar, rehberler, taksonomi metinleri, şablonlar ve diyagramlar
+   (araclar-ve-sablonlar/dogrulama-araclari/ dışındaki tüm içerikler):
+   Creative Commons Atıf-AynıLisanslaPaylaş 4.0 Uluslararası (CC BY-SA 4.0)
+
+2. Betikler, doğrulama araçları ve kaynak kodlar
+   (araclar-ve-sablonlar/dogrulama-araclari/ dizini ve gelecekteki kod araçları):
+   MIT Lisansı
+
+================================================================================
+1. CREATIVE COMMONS ATTRIBUTION-SHAREALIKE 4.0 INTERNATIONAL (CC BY-SA 4.0)
+================================================================================
+
+Copyright (c) 2026 Bahattin Yunus Çetin ve akademik-ayna katkıcıları
+
+Bu metinler ve şablonlar Creative Commons Atıf-AynıLisanslaPaylaş 4.0
+Uluslararası Lisansı ile lisanslanmıştır.
+
+Özet:
+- Paylaş: Materyali her türlü ortam veya formatta kopyalayabilir ve yeniden
+  dağıtabilirsiniz.
+- Uyarla: Materyali karıştırabilir, dönüştürebilir ve üzerine yeni içerikler
+  inşa edebilirsiniz (ticari amaç dahil).
+
+Koşullar:
+- Atıf: Uygun atıf vermeli, lisans bağlantısını sağlamalı ve değişiklik
+  yapıldıysa belirtmelisiniz.
+- AynıLisanslaPaylaş: Materyali dönüştürür veya üzerine yeni çalışma inşa
+  ederseniz katkılarınızı orijinal lisans (CC BY-SA 4.0) ile dağıtmalısınız.
+
+Resmî tam lisans metni:
+https://creativecommons.org/licenses/by-sa/4.0/legalcode.tr
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+================================================================================
+2. MIT LICENSE (Kod ve Doğrulama Araçları)
+================================================================================
+
+MIT License
+
+Copyright (c) 2026 Bahattin Yunus Çetin and akademik-ayna contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

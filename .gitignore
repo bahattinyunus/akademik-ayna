@@ -1,0 +1,26 @@
+# Kişisel ve doldurulmuş olay günlüklerinin yanlışlıkla commit edilmesini önle
+*ozel*
+*.private.md
+*.private.*
+olay-gunlugu-doldurulmus*
+*.secret*
+*.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# İşletim sistemi ve editör dosyaları
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

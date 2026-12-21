@@ -1,0 +1,55 @@
+name: Çözüm Protokolü veya Şablon Önerisi
+description: Belirli bir kök nedeni kesen yeni bir kurumsal protokol, şablon, anket maddesi veya mevzuat güncellemesi önerin.
+title: "[Çözüm]: "
+labels:
+  - cozum-onerisi
+  - inceleme-bekliyor
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **İlke:** İyi niyet çağrıları yerine davranışın teşvik ve maliyet yapısını değiştiren, uygulanabilir ve ölçülebilir öneriler önceliklendirilir.
+  - type: textarea
+    id: hedef_kok_neden
+    attributes:
+      label: Hedeflenen Kök Neden veya Taksonomi Kodu
+      description: Bu öneri hangi makro/mikro kök nedeni veya örüntü kodunu (ör. OA-02, AA-03, ID-04) hedefliyor?
+    validations:
+      required: true
+  - type: textarea
+    id: mekanizma
+    attributes:
+      label: Önerilen Mekanizma / Şablon
+      description: Uygulama adımlarını, sorumlu birimi ve temel kuralları özetleyin.
+    validations:
+      required: true
+  - type: textarea
+    id: metrik
+    attributes:
+      label: Ölçülebilir Başarı Göstergesi (KPI)
+      description: Çözümün işe yarayıp yaramadığını hangi nesnel göstergeyle takip edebiliriz?
+    validations:
+      required: true
+  - type: textarea
+    id: engeller
+    attributes:
+      label: Olası Uygulama Engelleri ve Riskler
+      description: Bürokratik, hukuki, kültürel veya kaynak kaynaklı riskler ve hafifletme öneriniz.
+    validations:
+      required: false
+  - type: textarea
+    id: kaynaklar
+    attributes:
+      label: Birincil Kaynaklar (varsa)
+      description: Mevzuat, Resmî Gazete, hakemli çalışma veya emsal uygulama bağlantıları.
+    validations:
+      required: false
+  - type: checkboxes
+    id: anonim_onay
+    attributes:
+      label: Gizlilik ve Kaynak Onayı
+      options:
+        - label: Öneride gerçek kişi veya hedef gösterici kurum bilgisi bulunmuyor.
+          required: true
+        - label: Eklediğim sayısal veri veya mevzuat atıfları birincil kaynakla doğrulanabilir durumdadır.
+          required: true
