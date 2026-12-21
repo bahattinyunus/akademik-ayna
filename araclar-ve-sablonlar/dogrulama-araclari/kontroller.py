@@ -12,6 +12,7 @@ kontrolleri gerçekleştirir:
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 import unicodedata
@@ -140,10 +141,15 @@ def check_filenames(paths: list[Path]) -> list[str]:
     return errors
 
 
+PII_EXTS = {".md", ".yml", ".yaml", ".json", ".csv", ".txt", ".html"}
+LANDLINE_RE = re.compile(r"(?<!\w)(?:\+90[\s-]?)?\(0?[234]\d{2}\)[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}(?!\w)")
+EXT_HTML_REF_RE = re.compile(r"""(?:<script[^>]+src|<link[^>]+href)\s*=\s*["']https?://""", re.IGNORECASE)
+
+
 def check_pii(paths: list[Path]) -> list[str]:
     errors: list[str] = []
     for p in paths:
-        if not p.is_file() or p.suffix.lower() not in {".md", ".yml", ".yaml"}:
+        if not p.is_file() or p.suffix.lower() not in PII_EXTS:
             continue
         rel = p.relative_to(ROOT).as_posix()
         text = p.read_text(encoding="utf-8")
@@ -154,10 +160,30 @@ def check_pii(paths: list[Path]) -> list[str]:
                     errors.append(f"[PII-EPOSTA] {rel}:{line_no} -> {match.group(0)}")
             for match in PHONE_RE.finditer(line):
                 errors.append(f"[PII-TELEFON] {rel}:{line_no} -> {match.group(0)}")
+            for match in LANDLINE_RE.finditer(line):
+                errors.append(f"[PII-SABIT-TEL] {rel}:{line_no} -> {match.group(0)}")
             for match in TCKN_RE.finditer(line):
                 candidate = match.group(1)
                 if is_valid_tckn(candidate):
                     errors.append(f"[PII-TCKN] {rel}:{line_no} -> olasi 11 haneli TCKN tespit edildi")
+    return errors
+
+
+def check_json_and_offline_html(paths: list[Path]) -> list[str]:
+    errors: list[str] = []
+    for p in paths:
+        if not p.is_file():
+            continue
+        rel = p.relative_to(ROOT).as_posix()
+        if p.suffix.lower() == ".json":
+            try:
+                json.loads(p.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as exc:
+                errors.append(f"[JSON-HATA] {rel} -> {exc}")
+        if p.suffix.lower() == ".html":
+            text = p.read_text(encoding="utf-8")
+            if EXT_HTML_REF_RE.search(text):
+                errors.append(f"[HTML-HARICI-KAYNAK] {rel} cevrimdisi olmali; harici http(s) script/link bulundu")
     return errors
 
 
@@ -251,7 +277,7 @@ def check_utf8_and_images(paths: list[Path]) -> list[str]:
         if not p.is_file():
             continue
         rel = p.relative_to(ROOT).as_posix()
-        if p.suffix.lower() in {".md", ".yml", ".yaml", ".py"}:
+        if p.suffix.lower() in {".md", ".yml", ".yaml", ".py", ".json", ".csv", ".txt", ".html"}:
             try:
                 p.read_bytes().decode("utf-8")
             except UnicodeDecodeError as exc:
@@ -275,6 +301,7 @@ def main() -> int:
         ("PII / Gizlilik taramasi", check_pii),
         ("Markdown baglanti ve anchor kontrolu", check_markdown_links),
         ("YAML yapi kontrolu", check_yaml_files),
+        ("JSON ve cevrimdisi HTML kontrolu", check_json_and_offline_html),
     ]
 
     print(f"akademik-ayna dogrulama baslatildi ({ROOT})")

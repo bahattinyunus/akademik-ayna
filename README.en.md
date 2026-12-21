@@ -1,0 +1,229 @@
+# akademik-ayna *(Academic Mirror)*
+
+[Türkçe](./README.md) | [English](./README.en.md)
+
+> **So institutions can look at their own structural gaps:** An open-source research archive, taxonomy, and solution-design toolkit aimed at moving discussions of psychological harassment (*mobbing*), bullying, and abuse of power in Turkish higher education away from individual blame toward **structural, institutional, and behavioral root causes** — paired with adaptable prevention protocols.
+
+[![Content License: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC%20BY--SA%204.0-lightgrey.svg)](#dual-license)
+[![Tools License: MIT](https://img.shields.io/badge/Tools-MIT-blue.svg)](#dual-license)
+[![Status: v0.4](https://img.shields.io/badge/Status-v0.4%20Research%20%26%20Visual%20Release-success.svg)](#repository-map)
+[![Focus: Root Causes & Solutions](https://img.shields.io/badge/Focus-Root%20Causes%20%26%20Solutions-0e8a16.svg)](#conceptual-framework-and-4-relationship-axes)
+
+![akademik-ayna hero illustration](./gorseller/hero-akademik-ayna.jpg)
+
+*Audience note: This English overview is maintained for international researchers, ombuds and research-integrity networks (**IOA**, **ENOHE**, **ENRIO**, **ALLEA**), and international students or early-career scholars studying and working in Türkiye. Detailed working documents, templates, and primary Turkish legal analyses are currently authored in Turkish.*
+
+---
+
+## Contents
+
+- [Purpose and Design Principles](#purpose-and-design-principles)
+- [Conceptual Framework and 4 Relationship Axes](#conceptual-framework-and-4-relationship-axes)
+- [Macro and Micro Root Cause Summary](#macro-and-micro-root-cause-summary)
+- [Key Research Highlights](#key-research-highlights)
+- [Legal and Institutional Framework in Türkiye](#legal-and-institutional-framework-in-türkiye)
+- [Repository Map](#repository-map)
+- [Automated Verification Tool](#automated-verification-tool)
+- [Privacy, Anonymization, and Contribution Rules](#privacy-anonymization-and-contribution-rules)
+- [Dual License](#dual-license)
+
+---
+
+## Purpose and Design Principles
+
+`akademik-ayna` is **not** a complaint wall, naming-and-shaming forum, or legal aid service. It is built around three analytical questions:
+
+1. **Why does it happen?** Mapping the power asymmetries, incentive distortions, precarious contracts, and oversight blind spots that generate or sustain workplace and campus mobbing.
+2. **How does it operate?** Classifying anonymized, recurring behavioral patterns across academic, administrative, and peer/digital contexts to make hidden mechanisms legible.
+3. **How can it be fixed?** Pairing every identified root cause with practical, adaptable mechanisms — protocols, rubrics, survey tools, governance blueprints, and measurable indicators.
+
+Core design principles:
+
+- **System-oriented, not person-oriented:** No real names, identifying department/year/course combinations, screenshots, or raw personal data are accepted.
+- **Evidence-grounded:** Legal citations trace to primary official portals (`mevzuat.gov.tr`, `resmigazete.gov.tr`, `ombudsman.gov.tr`, `tihek.gov.tr`); empirical claims trace to peer-reviewed literature, theses, or official institutional datasets. Unverified statistics and fabricated citations are explicitly excluded.
+- **Zero-dependency quality assurance:** A standard-library Python validator enforces naming, UTF-8, PII screening, relative link/anchor integrity, and YAML structure on every contribution.
+
+---
+
+## Conceptual Framework and 4 Relationship Axes
+
+For analytical rigor, the project distinguishes **mobbing** from isolated interpersonal conflicts and legitimate evaluation:
+
+| Category | Distinguishing Characteristics |
+| :--- | :--- |
+| **Mobbing (Psychological Harassment)** | Typically persistent, repeated, systematic behaviors grounded in power asymmetry or group pressure that aim at — or result in — excluding, wearing down, silencing, or pushing a target out |
+| **Isolated Conflict** | Single or time-bounded disagreements without systematic repetition, generally resolvable through dialogue or mediation |
+| **Legitimate Academic / Administrative Evaluation** | Criticism or performance feedback anchored in pre-announced objective criteria (rubric, syllabus, job description), justified in writing, and open to appeal |
+
+![Four relationship axes isometric campus illustration](./gorseller/dort-iliski-ekseni.jpg)
+
+Patterns are coded across four axes in [vaka-taksonomisi/README.md](./vaka-taksonomisi/README.md):
+
+1. **`OA` — Academic Staff → Student** (`OA-01`–`OA-06`): Arbitrary grading, public humiliation, thesis/supervision bottlenecks, off-scope chores, scholarship/lab gatekeeping, and unfair authorship. → [ogrenci-akademisyen.md](./vaka-taksonomisi/ogrenci-akademisyen.md)
+2. **`AA` — Academic Staff ↔ Academic Staff** (`AA-01`–`AA-06`): Obstruction in hiring/juries/assignments, ghost/gift authorship, disproportionate workloads, and administrative exclusion. → [akademisyen-akademisyen.md](./vaka-taksonomisi/akademisyen-akademisyen.md)
+3. **`AD` — Peer and Digital Bullying** (`AD-01`–`AD-05`): Hazing, hoarding past exams/notes, clique gatekeeping in clubs and project teams, exclusion in closed messaging apps, and online doxxing/pile-ons. → [akran-ve-dijital-zorbalik.md](./vaka-taksonomisi/akran-ve-dijital-zorbalik.md)
+4. **`ID` — Administrative Processes and Institutional Structure** (`ID-01`–`ID-05`): Precarity of fixed-term/part-time/scholarship statuses, ambiguous job descriptions, bureaucratic stalling, and unanswered petitions. → [idari-surecler.md](./vaka-taksonomisi/idari-surecler.md)
+
+---
+
+## Macro and Micro Root Cause Summary
+
+![Root cause iceberg illustration](./gorseller/kok-neden-buzdagi.jpg)
+
+Campus mobbing persists through reinforcing feedback loops between **macro (structural/institutional)** conditions and **micro (cultural/behavioral)** dynamics. Full analyses and causal diagrams:
+
+- [Macro and Structural Factors](./kok-neden-analizi/makro-yapisal-faktorler.md)
+- [Micro and Behavioral Factors](./kok-neden-analizi/mikro-davranissal-faktorler.md)
+- [Ishikawa (Fishbone) Diagram](./kok-neden-analizi/nedensellik-diyagramlari/ishikawa-balik-kilcigi.md)
+- [System Feedback Loops (`R1–R3`, `B1–B2`)](./kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.md)
+
+```mermaid
+flowchart TD
+    subgraph MACRO["Macro Layer (Structural & Institutional)"]
+        M1["Asymmetric power & monopoly dependency (grades, thesis, juries, tenure)"]
+        M2["Transparency & criteria gaps (unreviewable oral/discretionary decisions)"]
+        M3["Conflicted oversight & impunity perception"]
+        M4["Performance pressure & resource scarcity"]
+    end
+
+    subgraph MICRO["Micro Layer (Cultural & Behavioral)"]
+        K1["Authority culture & intergenerational transmission"]
+        K2["Information asymmetry & isolation (unawareness of rights)"]
+        K3["Burden of proof & fear of retaliation"]
+        K4["Bystander effect & clique conformity"]
+    end
+
+    M1 --> D["Normalization of Mobbing Cycles"]
+    M2 --> D
+    M3 --> D
+    M4 --> D
+    K1 --> D
+    K2 --> D
+    K3 --> D
+    K4 --> D
+    D --> C["Outcome: Silence, productivity loss, brain drain, psychological harm"]
+    C -. "Unreported harm reinforces impunity" .-> M3
+```
+
+---
+
+## Key Research Highlights
+
+The repository includes **10 verified research reports** indexed in [arastirmalar/README.md](./arastirmalar/README.md). Selected highlights:
+
+1. **Turkish Academic Literature Synthesis** ([turkiye-akademik-literatur-taramasi.md](./arastirmalar/turkiye-akademik-literatur-taramasi.md)) — Synthesizes **20 verified works** (17 peer-reviewed articles + 3 YÖK theses). Recurring patterns include the dominance of vertical (supervisor-to-subordinate) mobbing, elevated vulnerability among doctoral students, research assistants, and administrative staff, and strong positive correlations between mobbing exposure and burnout, organizational silence, and quiet quitting.
+2. **Higher Court Jurisprudence** ([yargi-kararlari-ve-ictihat-analizi.md](./arastirmalar/yargi-kararlari-ve-ictihat-analizi.md)) — Examines **22 high-court rulings** (Constitutional Court / AYM, Council of State / Danıştay & İDDK, Court of Cassation / Yargıtay, and Court of Jurisdictional Disputes / Uyuşmazlık Mahkemesi). Highlights cumulative/holistic assessment (*Zülküf Kılıç*, `2018/27032`), *prima facie* proof (*yaklaşık ispat*) in labor courts, and the critical jurisdiction split for foundation universities.
+3. **Ombudsman (KDK) and Equality Body (TİHEK) Precedents** ([kdk-ve-tihek-emsal-kararlari.md](./arastirmalar/kdk-ve-tihek-emsal-kararlari.md)) — Contrasts admissibility rules, shared burden of proof (`6701` Art. 21/1), the 15-ground discrimination nexus required by TİHEK, and verified public decisions.
+4. **Turkish University Policies and Units Benchmark** ([turkiye-universite-politika-ve-birimleri.md](./arastirmalar/turkiye-universite-politika-ve-birimleri.md)) — Compares publicly available `.edu.tr` policies and units across **17 state and foundation universities** on an `S1–S4` structural maturity scale, documenting fragmented scope (often omitting graduate students or grant fellows), lack of structural independence from rectorates, and the scarcity of annual anonymized transparency reports.
+5. **International Models and Adaptation Matrix** ([uluslararasi-modeller-ve-kiyaslama.md](./arastirmalar/uluslararasi-modeller-ve-kiyaslama.md)) — Compares **IOA** (2022) 4 core standards (Independence, Neutrality, Informality, Confidentiality), UK **OIA** & **OfS Condition E6** (effective 1 August 2025) and *Dignity at Work and Study* policies, US ombuds offices & **AAMC** graduate mentoring compacts, EU **Horizon Europe GEP** eligibility requirements (binding on Türkiye as an Associated Country) & **ALLEA** 2023 Code of Conduct for Research Integrity, **ENOHE/ENRIO** networks, and **ILO C190/R206** (noting that Türkiye has not ratified C190).
+6. **Graduate Students, Research Assistants (`50/d`–`33/a`), and Grant Fellows** ([lisansustu-ve-arastirma-gorevlisi-raporu.md](./arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md)) — Contextualizes global *Nature* PhD/graduate surveys (2019: `n = 6,320`, 21% reported bullying, with 48% of those reporting perpetrators naming a supervisor/PI; 2022: `n = 3,253`) alongside Türkiye's precarious `50/d` research assistant regime (EBSAM 2021, `n = 1,122`: 91.8% post-PhD unemployment anxiety; one-off `33/a` transition window closed 9 August 2023), short-term social insurance coverage of project grant fellows (`5510` Art. 5/b), **ICMJE/CRediT** authorship standards, and **TurkStat (TÜİK)** higher-education brain-drain trends (overall 1.6% in 2015 to 2.2% in 2025; ICT 7.0% in 2025; Molecular Biology & Genetics 15.0% in 2024 — cited strictly with methodological caveat that the series does not directly isolate mobbing causality).
+7. **Peer and Digital Bullying** ([akran-ve-dijital-zorbalik-raporu.md](./arastirmalar/akran-ve-dijital-zorbalik-raporu.md)) — Examines `AD-01`–`AD-05` patterns, cyber-ostracism, hazing labeling gaps, KVKK/TCK/Law `5651` boundaries, and bystander intervention evidence.
+8. **Psychological Impact and Institutional Cost** ([psikolojik-etki-ve-kurumsal-maliyet.md](./arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.md)) — Reviews **LIPT**, **NAQ-R**, **MBI**, and **GHQ-12** scales, meta-analytic links to depression/anxiety/PTSD/burnout, sleep disruption, and cardiovascular risk, and non-reductive frameworks for evaluating preventive ombuds offices.
+9. **Policy and Legislative Reform Roadmap** ([politika-ve-mevzuat-reform-onerileri.md](./arastirmalar/politika-ve-mevzuat-reform-onerileri.md)) — Evaluates Presidential Circular `2025/3` and Law `2547` gaps with tiered recommendations from student clubs to YÖK and legislators.
+10. **Measurement Methodology and Open Data Standard** ([olcum-metodolojisi-ve-acik-veri-standardi.md](./arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md)) — Specifies psychometric validation guidelines for the 25-item [Campus Climate Survey](./araclar-ve-sablonlar/kampus-iklim-anketi.md), **`k >= 10` small-cell and secondary suppression** (*k-anonymity*), and machine-readable JSON/CSV transparency-report schemas.
+
+---
+
+## Legal and Institutional Framework in Türkiye
+
+> **Disclaimer:** The summary below is for general informational and comparative research purposes only and does **not** constitute legal advice. Applicable rules, deadlines, and forums depend on individual status and current legislation. Always verify current texts at [mevzuat.gov.tr](https://www.mevzuat.gov.tr) and [resmigazete.gov.tr](https://www.resmigazete.gov.tr) and consult qualified legal counsel.
+
+![Four-tiered legal escalation roadmap illustration](./gorseller/hukuki-yol-haritasi.jpg)
+
+| Instrument / Institution | Role in Higher Education Mobbing Cases |
+| :--- | :--- |
+| **Presidential Circular `2025/3`** *(6 March 2025, Official Gazette No. 32833)* | Replaced Circular `2011/2`. Places primary prevention duty on employers/managers, expands the national Anti-Mobbing Board (adding the Ministry of Justice, TİHEK, KDK, and Public Ethics Board), stresses confidentiality and reputation safeguards, and highlights ALO 170, CİMER, TBMM Petition Committee, TİHEK, and KDK. |
+| **Law No. `2547` (Higher Education Law)** | **Art. 53:** Staff discipline (including Art. 53/A Scientific Research and Publication Ethics Board preliminary review, and Art. 53/C statutory limitation periods). **Art. 54:** Student discipline, defense, and appeal rights. |
+| **KDK — Ombudsman Institution** *(Law No. `6328`)* | Free external review of **public administrations only** (including state universities), **no discrimination ground required**, after internal remedies are exhausted (with irreparable-harm exceptions). Issues non-binding **recommendations** or friendly settlements; pauses litigation deadlines when filed in time. |
+| **TİHEK — Human Rights & Equality Institution** *(Law No. `6701`)* | Covers **both public and private entities** (state and foundation universities). Requires a nexus to at least one of **15 statutory discrimination grounds** (sex, race, color, language, religion, belief, sect, philosophical/political opinion, ethnic origin, wealth, birth, marital status, health, disability, age). Applies shared burden of proof (Art. 21/1) and can impose **administrative fines**. |
+| **KVKK — Personal Data Protection Law** *(Law No. `6698`)* | Governs lawful processing, retention, disclosure, and anonymization of personal data. Uploading screenshots, closed chat logs, or identifying combinations to public forums creates severe KVKK and criminal liability risks (see also Turkish Penal Code `5237` Arts. 132–134 on unauthorized recordings). |
+| **Constitution Art. 17 & 129; TBK Art. 417** | Constitutional protection of bodily/spiritual integrity (Art. 17) and suing the administration rather than individual civil servants (Art. 129); employer duty to protect workers against psychological harassment (Turkish Code of Obligations Art. 417). |
+
+### Critical Distinction: State vs. Foundation University Jurisdiction
+
+In Türkiye, the competent court depends on both the institution type and the person's legal status (settled jurisprudence of the Court of Jurisdictional Disputes — *Uyuşmazlık Mahkemesi*):
+
+- **State universities** (students, academic staff, and administrative staff): Generally **administrative courts** (*İdare Mahkemesi*) and **KDK** (external non-binding review).
+- **Foundation universities — academic staff**: Despite being employed under contracts, disputes linked to their public-service academic function fall under **administrative courts** (*İdare Mahkemesi*).
+- **Foundation universities — administrative / support staff**: Governed by Labor Law No. `4857` and TBK Art. 417; disputes go to mandatory **mediation and labor courts** (*İş Mahkemesi*, civil judiciary).
+
+See [Statüye Göre Mevzuat Özeti](./hukuki-ve-idari-rehber/mevzuat-ozeti.md), [Başvuru Yol Haritası](./hukuki-ve-idari-rehber/basvuru-yol-haritasi.md), and [Delil ve KVKK Rehberi](./hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.md) for full details.
+
+---
+
+## Repository Map
+
+```text
+akademik-ayna/
+├── README.md                                          # Main Turkish overview
+├── README.en.md                                       # This English overview
+├── sozluk-ve-sss.md                                   # Turkish Glossary (41 terms) & FAQ (25 Q&As)
+├── CONTRIBUTING.md                                    # Contribution & anonymization rules
+├── CODE_OF_CONDUCT.md                                 # Participant code of conduct
+├── LICENSE                                            # Dual license (CC BY-SA 4.0 & MIT)
+├── .github/                                           # Issue/PR templates & CI workflow
+├── kok-neden-analizi/                                 # Macro/micro root causes & diagrams
+│   ├── makro-yapisal-faktorler.md
+│   ├── mikro-davranissal-faktorler.md
+│   └── nedensellik-diyagramlari/                      # Ishikawa & R1-R3/B1-B2 feedback loops
+├── vaka-taksonomisi/                                  # Anonymized pattern codes (OA, AA, AD, ID)
+├── hukuki-ve-idari-rehber/                            # Roadmap, legislation matrix, evidence/KVKK
+├── cozum-tasarimlari/                                 # Prevention & governance protocols
+│   ├── ombudsmanlik-modeli.md                         # Independent campus ombuds blueprint
+│   ├── es-danismanlik-ve-degisiklik-protokolu.md      # Co-supervision & frictionless switching
+│   ├── seffaf-degerlendirme-rubrigi.md                # Blind grading & appealable rubrics
+│   ├── acik-kaynak-arsiv-protokolu.md                 # Open archive against resource hoarding
+│   └── topluluk-davranis-kurallari.md                 # Club & project team code of conduct
+├── araclar-ve-sablonlar/                              # Practical templates & validator
+│   ├── olay-gunlugu-sablonu.md                        # Incident log template (private use)
+│   ├── dilekce-iskeletleri.md                         # 4 institutional petition skeletons
+│   ├── kampus-iklim-anketi.md                         # 25-item anonymous early-warning survey
+│   └── dogrulama-araclari/kontroller.py               # Zero-dependency quality/PII validator
+├── arastirmalar/                                      # 10 verified research reports & index
+├── kaynakca/resmi-raporlar-ve-makaleler.md            # Primary official & academic bibliography
+└── gorseller/                                         # 8 editorial illustrations (CC BY-SA 4.0)
+```
+
+---
+
+## Automated Verification Tool
+
+Before submitting a Pull Request, run the zero-dependency Python 3 validator from the repository root:
+
+```bash
+python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py
+```
+
+It checks:
+1. **ASCII-only, space-free file and directory names**
+2. **UTF-8 encoding and non-empty image assets**
+3. **PII screening** across `.md`, `.yml`, and `.yaml` files (real email domains, Turkish mobile phone formats, and checksum-valid 11-digit national ID / TCKN patterns)
+4. **Relative Markdown links and GitHub-compatible heading anchors** (including Turkish Unicode slug rules)
+5. **Basic YAML structural checks** for `.github/` templates and workflows
+
+See [araclar-ve-sablonlar/dogrulama-araclari/README.md](./araclar-ve-sablonlar/dogrulama-araclari/README.md) for usage details and exit codes.
+
+---
+
+## Privacy, Anonymization, and Contribution Rules
+
+Please review [CONTRIBUTING.md](./CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) before opening an Issue or Pull Request:
+
+- **Strictly prohibited:** Real names, usernames, emails, phone numbers, national IDs, identifying university/department/year/course combinations, screenshots, audio/video recordings, chat dumps, completed personal incident logs, or unverified accusations.
+- **Required for submissions:** Generalized systemic framing, primary source links for legal/statistical claims, alignment with at least one root cause and one preventive/corrective mechanism, and clean ASCII file/folder names.
+- **Reporting accidental PII:** Do **not** copy personal data into a public Issue; contact maintainers directly or reference only the file path and line number.
+
+International collaborators, ombuds offices, and researchers are welcome to contribute translations, comparative models, or anonymized methodological feedback via Pull Requests or the structured [Issue templates](./.github/ISSUE_TEMPLATE/cozum-onerisi.yml).
+
+---
+
+## Dual License
+
+This repository uses a dual license (full text in [LICENSE](./LICENSE)):
+
+- **Documentation, guides, taxonomy, research reports, templates, and illustrations** (everything outside `araclar-ve-sablonlar/dogrulama-araclari/`): **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode)** (Attribution–ShareAlike 4.0 International)
+- **Scripts and technical verification tools** (`araclar-ve-sablonlar/dogrulama-araclari/`): **MIT License**
+
+---
+
+*Systemic problems grow in structural blind spots rather than individual anger alone. First map the mechanism accurately, then build the tools that repair it.*

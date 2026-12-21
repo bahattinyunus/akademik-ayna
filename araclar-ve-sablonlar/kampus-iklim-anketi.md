@@ -2,11 +2,12 @@
 
 ![Açık arşiv ve sağlıklı kampüs iklimi illüstrasyonu](../gorseller/acik-arsiv-ve-kampus-iklimi.jpg)
 
-Tekil ihbar kanalları misilleme kaygısı nedeniyle çoğu zaman yetersiz kalır (`R1` Suskunluk Sarmalı). Bu anket, **bireyleri değil birimlerdeki yapısal risk eğilimlerini** görünür kılmak için tasarlanmış 25 maddelik anonim bir ölçüm havuzudur.
+Tekil ihbar kanalları misilleme kaygısı nedeniyle çoğu zaman yetersiz kalır ([`R1` Suskunluk Sarmalı](../kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.md)). Bu anket, **bireyleri değil birimlerdeki yapısal risk eğilimlerini** görünür kılmak için tasarlanmış **25 kapalı uçlu Likert maddesi + 3 isteğe bağlı açık uçlu sorudan** oluşan anonim bir ölçüm havuzudur.
 
 ## 1. Anonimlik ve Gizlilik Güvenceleri
 
-- **Asgari raporlama eşiği (`n >= 10`):** Yanıt sayısı 10'un altında olan birim, alt sınıf veya ekipler ayrı ayrı raporlanmaz; üst birime (ör. fakülte/enstitü) birleştirilir.
+- **Asgari raporlama eşiği (`n >= 10`) ve ikincil bastırma:** Yanıt sayısı 10'un altında olan birim, alt sınıf veya ekipler ayrı ayrı raporlanmaz; üst birime (ör. fakülte/enstitü) birleştirilir. Tek bir birimin bastırılması toplamdan çıkarma yoluyla sızıntı üretebileceğinden, en küçük ikinci birim de **ikincil (tamamlayıcı) bastırmaya** (`SUPPRESSED_SECONDARY`) alınır (bkz. [Ölçüm Metodolojisi ve Açık Veri Standardı](../arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md)).
+- **Açık uçlu metin koruması (`k >= 10`):** Açık uçlu yanıtlar ham hâlde yayımlanmaz; yalnızca en az 10 katılımcıda tekrarlayan temalar anonim özet olarak aktarılır.
 - **Tekilleştirici veri toplamama:** Ad-soyad, e-posta, IP adresi, öğrenci numarası veya tek kişiyi işaret edebilecek "program + yıl + danışman + cinsiyet" kesişimleri sorulmaz.
 - **Veri erişimi:** Ham veriye yalnızca hiyerarşiden bağımsız analiz ekibi (ör. [ombudsmanlık ofisi](../cozum-tasarimlari/ombudsmanlik-modeli.md)) erişir; birim yöneticileri yalnızca toplulaştırılmış skorları görür.
 
@@ -59,7 +60,7 @@ Tüm kapalı uçlu maddeler **5'li Likert ölçeği** ile puanlanır:
 
 ## 3. Risk Skoru Hesaplama ve Eylem Eşikleri
 
-Her boyut için ortalama skor $S \in [1, 5]$ hesaplanır:
+Her boyut için ortalama skor $S \in [1, 5]$ hesaplanır. Çarpık dağılımlarda riski gizlememek için ortalama tek başına raporlanmaz; yanında **standart sapma (`SD`)**, **medyan**, **çeyrekler arası aralık (`IQR`)**, **düşük uç oranı (`Bottom-2-Box`: `1` veya `2` seçenlerin yüzdesi)** ve güvenirlik için **Cronbach alfa (`α`)** birlikte izlenir. Bu hesaplamaları otomatik yapmak için sıfır bağımlılıklı [iklim_analiz.py](./acik-veri-ve-hesaplayicilar/README.md) aracını kullanabilirsiniz.
 
 | Ortalama Skor ($S$) | Risk Düzeyi | Önerilen Kurumsal Aksiyon |
 | :---: | :--- | :--- |

@@ -38,15 +38,15 @@ flowchart TD
 
 ## Yıllık Anonim Şeffaflık Raporu İçeriği
 
-Kişi veya küçük birim adı ifşa edilmeden (`n >= 10` eşiği gözetilerek) her yıl yayımlanacak başlıklar:
+Kişi veya küçük birim adı ifşa edilmeden (`k >= 10` birincil ve ikincil bastırma eşiği gözetilerek) her yıl yayımlanacak başlıklar (örnek makinece okunabilir şema için bkz. [acik-veri-ve-hesaplayicilar](../araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.md)):
 - Eksen bazlı başvuru sayıları (`OA`, `AA`, `AD`, `ID`)
-- Ortalama ön değerlendirme ve sonuçlandırma süreleri
+- Ön değerlendirme ve sonuçlandırma sürelerinin dağılımı (ortalama yanında **medyan, `IQR` ve `P90`**)
 - Arabuluculukla çözülen / resmi kurullara yönlendirilen dosya oranları
 - Tekrarlayan yapısal kök nedenler ve yönetimden talep edilen düzeltici önlemler
 
 ## Ölçülebilir Başarı Göstergeleri (KPI)
 
-- Ortalama ilk yanıt ve ön değerlendirme süresi
-- Anonim [kampüs iklim anketinde](../araclar-ve-sablonlar/kampus-iklim-anketi.md) "başvuru kanalına güven" skoru değişimi
-- Aynı birimde tekrarlayan başvuru sayısı (sistemik sorun sinyali)
+- İlk yanıt ve ön değerlendirme süreleri (ortalama, **medyan, `IQR` ve `P90`**)
+- Anonim [kampüs iklim anketinde](../araclar-ve-sablonlar/kampus-iklim-anketi.md) "başvuru kanalına güven" (madde 16–20) skoru değişimi
+- Aynı birimde tekrarlayan başvuru sayısı (yalnızca `n >= 10` eşiği sağlanan üst birimlerde, aksi hâlde bastırılarak)
 - Gizlilik ihlali veya misilleme şikâyeti sayısı

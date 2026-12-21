@@ -1,10 +1,12 @@
 # akademik-ayna
 
-> **Kurumların kendi yapısal boşluklarına bakabilmesi için:** Türkiye'deki yükseköğretim kurumlarında görülen psikolojik taciz (mobbing), yıldırma ve güç kötüye kullanımını kişi odaklı tartışmalardan çıkarıp **yapısal, kurumsal ve davranışsal kök nedenlerine** indirgemeyi ve uygulanabilir çözüm modelleri üretmeyi amaçlayan açık kaynak arşiv.
+**Dil:** [Türkçe](./README.md) | [English](./README.en.md)
+
+> **Kurumların kendi yapısal boşluklarına bakabilmesi için:** Türkiye'deki yükseköğretim kurumlarında görülen psikolojik taciz (mobbing), yıldırma ve güç kötüye kullanımını kişi odaklı tartışmalardan çıkarıp **yapısal, kurumsal ve davranışsal kök nedenlerine** indirgemeyi ve uygulanabilir çözüm modelleri üretmeyi amaçlayan açık kaynak platform.
 
 [![İçerik Lisansı: CC BY-SA 4.0](https://img.shields.io/badge/Icerik-CC%20BY--SA%204.0-lightgrey.svg)](#lisans)
 [![Araç Lisansı: MIT](https://img.shields.io/badge/Araclar-MIT-blue.svg)](#lisans)
-[![Durum: v0.4](https://img.shields.io/badge/Durum-v0.4%20Arastirma%20%26%20Gorsel%20Surumu-success.svg)](#yol-haritasi)
+[![Durum: v1.0](https://img.shields.io/badge/Durum-v1.0%20Kapsamli%20Platform-success.svg)](#yol-haritasi)
 [![Odak: Kök Neden ve Çözüm](https://img.shields.io/badge/Odak-Kok%20Neden%20%26%20Cozum-0e8a16.svg)](#kök-nedenden-çözüme-dönüşüm-matrisi)
 
 ![akademik-ayna hero illüstrasyonu](./gorseller/hero-akademik-ayna.jpg)
@@ -19,6 +21,7 @@
 - [Kök Neden Analizi (Makro ve Mikro Katmanlar)](#kök-neden-analizi-makro-ve-mikro-katmanlar)
 - [Kök Nedenden Çözüme Dönüşüm Matrisi](#kök-nedenden-çözüme-dönüşüm-matrisi)
 - [Kapsamlı Araştırma Raporları](#kapsamlı-araştırma-raporları)
+- [Rol Rehberleri, Atölyeler ve Çalıştırılabilir Araçlar](#rol-rehberleri-atölyeler-ve-çalıştırılabilir-araçlar)
 - [Hukuki ve İdari Başvuru Çerçevesi](#hukuki-ve-idari-başvuru-çerçevesi)
 - [Depo Yapısı](#depo-yapısı)
 - [Yerel Doğrulama](#yerel-doğrulama)
@@ -123,7 +126,7 @@ Bu depodaki her çözüm önerisi, doğrudan bir veya birden fazla kök nedene b
 
 ## Kapsamlı Araştırma Raporları
 
-Projenin kanıt tabanını genişletmek için hazırlanan **10 doğrulanmış araştırma raporunun** tamamına [arastirmalar/README.md](./arastirmalar/README.md) indeksinden ulaşabilirsiniz:
+Projenin kanıt tabanını genişletmek için hazırlanan **11 doğrulanmış araştırma raporunun** tamamına [arastirmalar/README.md](./arastirmalar/README.md) indeksinden ulaşabilirsiniz:
 
 1. [Türkiye Akademik Literatür Taraması](./arastirmalar/turkiye-akademik-literatur-taramasi.md) (20 doğrulanmış makale ve tez)
 2. [Yargı Kararları ve İçtihat Analizi](./arastirmalar/yargi-kararlari-ve-ictihat-analizi.md) (22 yüksek yargı kararı: AYM, Danıştay, Yargıtay, Uyuşmazlık Mahkemesi)
@@ -135,8 +138,22 @@ Projenin kanıt tabanını genişletmek için hazırlanan **10 doğrulanmış ar
 8. [Psikolojik Etki ve Kurumsal Maliyet](./arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.md) (LIPT, NAQ-R, MBI, makroekonomik maliyet ve ROI çerçevesi)
 9. [Politika ve Mevzuat Reform Önerileri](./arastirmalar/politika-ve-mevzuat-reform-onerileri.md) (`2025/3` analizi ve aktör bazlı yol haritası)
 10. [Ölçüm Metodolojisi ve Açık Veri Standardı](./arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md) (psikometrik rehber, `k >= 10` bastırma, JSON/CSV şeması, depo denetim notu)
+11. [Disiplin Bazlı Risk Analizleri](./arastirmalar/disiplin-bazli-risk-analizleri.md) (Tıp/Sağlık, Mühendislik/Lab, Sosyal/Beşeri, Mimarlık/Sanat, Hukuk/İİBF)
 
-Editoryal görsel galerisi: [gorseller/README.md](./gorseller/README.md) (8 görsel, `CC BY-SA 4.0`).
+Editoryal görsel galerisi: [gorseller/README.md](./gorseller/README.md) (14 görsel: 11 Nano Banana `.jpg` + 3 vektör `.svg`, `CC BY-SA 4.0`).
+
+---
+
+## Rol Rehberleri, Atölyeler ve Çalıştırılabilir Araçlar
+
+| Modül | İçerik ve Hızlı Erişim |
+| :--- | :--- |
+| **Rol Bazlı Saha Rehberleri** | [rol-rehberleri/README.md](./rol-rehberleri/README.md) — Lisans öğrencisi, lisansüstü/Arş. Gör., akademisyen/idari personel, tanık/destekçi ve yönetici (30/60/90 günlük plan) rehberleri |
+| **Eğitim ve Atölye Müfredatı** | [egitim-ve-atolye/README.md](./egitim-ve-atolye/README.md) — 60 dk oryantasyon, 5D seyirci müdahalesi (8 senaryo) ve 90 dk etik mentorluk/CRediT atölyesi |
+| **Kurumsal Yönerge ve Mutabakatlar** | [Örnek Senato Yönergesi](./araclar-ve-sablonlar/ornek-universite-yonergesi.md) (32+1 madde) · [Danışman–Öğrenci Mutabakatı](./araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.md) · [CRediT/ICMJE Yazarlık Protokolü](./araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md) |
+| **İletişim ve Başvuru Araçları** | [12 Sınır Koyma/Teyit Şablonu](./araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.md) · [8 Dilekçe İskeleti](./araclar-ve-sablonlar/dilekce-iskeletleri.md) · [Olay Günlüğü](./araclar-ve-sablonlar/olay-gunlugu-sablonu.md) |
+| **Çevrimdışı İnteraktif Araç & Açık Veri** | [acik-veri-ve-hesaplayicilar/README.md](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.md) — JSON Schema, örnek rapor/anket setleri, `iklim_analiz.py` CLI (`k >= 10`, Cronbach α, IQR) ve [%100 çevrimdışı HTML/JS aracı](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/cevrimdisi-olay-gunlugu-ve-tani-araci.html) |
+| **Sözlük, SSS ve İngilizce Sürüm** | [41 Kavramlık Sözlük + 25 SSS](./sozluk-ve-sss.md) · [English Overview (`README.en.md`)](./README.en.md) |
 
 ---
 
@@ -165,7 +182,9 @@ Ayrıntılı rehberler: [Başvuru Yol Haritası](./hukuki-ve-idari-rehber/basvur
 
 ```text
 akademik-ayna/
-├── README.md                                          # [hazır] Genel çerçeve ve çözüm matrisi
+├── README.md                                          # [hazır] Genel çerçeve ve çözüm matrisi (TR)
+├── README.en.md                                       # [hazır] Uluslararası özet ve rehber (EN)
+├── sozluk-ve-sss.md                                   # [hazır] 41 kavramlık sözlük ve 25 SSS
 ├── CONTRIBUTING.md                                    # [hazır] Katkı ve anonimleştirme kuralları
 ├── CODE_OF_CONDUCT.md                                 # [hazır] Katılımcı davranış kuralları
 ├── LICENSE                                            # [hazır] Çift lisans (CC BY-SA 4.0 & MIT)
@@ -177,7 +196,19 @@ akademik-ayna/
 │   │   ├── oruntu-bildirimi.yml                       # [hazır] Anonim örüntü bildirim formu
 │   │   └── cozum-onerisi.yml                          # [hazır] Çözüm protokolü öneri formu
 │   └── workflows/
-│       └── kalite-ve-gizlilik-kontrol.yml             # [hazır] Otomatik PII, link ve YAML CI kontrolü
+│       └── kalite-ve-gizlilik-kontrol.yml             # [hazır] PII, link, YAML, JSON, HTML ve CLI CI testi
+├── rol-rehberleri/
+│   ├── README.md                                      # [hazır] Rol seçici ve ilk 48 saat matrisi
+│   ├── lisans-ogrencisi-rehberi.md                    # [hazır] Lisans öğrencisi saha rehberi
+│   ├── lisansustu-ve-arastirma-gorevlisi-rehberi.md   # [hazır] Tez, 50/d-33/a, bursiyer rehberi
+│   ├── akademisyen-ve-idari-personel-rehberi.md       # [hazır] Kadro, disiplin ve mahkeme rehberi
+│   ├── tanik-ve-destekci-rehberi.md                   # [hazır] Güvenli destek ve tanık notu rehberi
+│   └── yonetici-ve-bolum-baskani-rehberi.md           # [hazır] 30/60/90 günlük dönüşüm planı
+├── egitim-ve-atolye/
+│   ├── README.md                                      # [hazır] Kolaylaştırıcı indeksi
+│   ├── oryantasyon-hak-ve-sinir-modulu.md             # [hazır] 60 dk oryantasyon modülü
+│   ├── seyirci-mudahale-atolyesi.md                   # [hazır] 5D ve 8 rol yapma senaryosu
+│   └── etik-mentorluk-ve-danismanlik-modulu.md        # [hazır] 90 dk mentorluk/CRediT atölyesi
 ├── kok-neden-analizi/
 │   ├── makro-yapisal-faktorler.md                     # [hazır] Güç asimetrisi ve teşvik analizi
 │   ├── mikro-davranissal-faktorler.md                 # [hazır] Otorite kültürü ve devrecilik analizi
@@ -202,15 +233,25 @@ akademik-ayna/
 │   └── es-danismanlik-ve-degisiklik-protokolu.md      # [hazır] Eş-danışmanlık ve sürtünmesiz değişiklik
 ├── araclar-ve-sablonlar/
 │   ├── olay-gunlugu-sablonu.md                        # [hazır] Standart olay kayıt şablonu ve örnek
-│   ├── dilekce-iskeletleri.md                         # [hazır] 4 kurumsal başvuru dilekçe iskeleti
-│   ├── kampus-iklim-anketi.md                         # [hazır] 25 maddelik anonim erken uyarı anketi
+│   ├── dilekce-iskeletleri.md                         # [hazır] 8 kurumsal başvuru dilekçe iskeleti
+│   ├── iletisim-ve-sinir-koyma-sablonlari.md          # [hazır] 12 yazılı teyit ve sınır koyma şablonu
+│   ├── ornek-universite-yonergesi.md                  # [hazır] 32+1 maddelik senato yönerge taslağı
+│   ├── danisman-ogrenci-mutabakat-metni.md            # [hazır] İmzalanabilir AAMC uyarlamalı mutabakat
+│   ├── proje-yazarlik-ve-katki-protokolu.md           # [hazır] CRediT (14 rol) + ICMJE protokolü
+│   ├── kampus-iklim-anketi.md                         # [hazır] 25 Likert + 3 açık uçlu anket
+│   ├── acik-veri-ve-hesaplayicilar/
+│   │   ├── README.md                                  # [hazır] Açık veri ve CLI kullanım rehberi
+│   │   ├── seffaflik_raporu_sema.json                 # [hazır] JSON Schema Draft 2020-12
+│   │   ├── ornek_seffaflik_raporu.json                # [hazır] Kurgusal/anonim yıllık rapor örneği
+│   │   ├── ornek_ombudsmanlik_ozet.csv                # [hazır] Kurgusal eksen özeti CSV
+│   │   ├── ornek_iklim_anketi_ozet.csv                # [hazır] Kurgusal 3 birimli anket CSV
+│   │   ├── iklim_analiz.py                            # [hazır] k>=10 bastırma + Cronbach α + IQR CLI
+│   │   └── cevrimdisi-olay-gunlugu-ve-tani-araci.html # [hazır] %100 çevrimdışı 3 sekmeli web aracı
 │   └── dogrulama-araclari/
 │       ├── README.md                                  # [hazır] Doğrulama aracı kullanım rehberi
-│       └── kontroller.py                              # [hazır] Dosya adı, PII, link/anchor ve YAML kontrolü
-└── kaynakca/
-    └── resmi-raporlar-ve-makaleler.md                 # [hazır] Resmi kurum, mevzuat ve tarama kaynakçası
+│       └── kontroller.py                              # [hazır] Dosya adı, UTF-8, PII, link, YAML, JSON, HTML
 ├── arastirmalar/
-│   ├── README.md                                      # [hazır] 10 araştırma raporu indeksi
+│   ├── README.md                                      # [hazır] 11 araştırma raporu indeksi
 │   ├── turkiye-akademik-literatur-taramasi.md         # [hazır] 20 doğrulanmış makale ve tez
 │   ├── yargi-kararlari-ve-ictihat-analizi.md          # [hazır] 22 yüksek yargı kararı analizi
 │   ├── kdk-ve-tihek-emsal-kararlari.md                # [hazır] KDK ve TİHEK emsalleri
@@ -220,10 +261,14 @@ akademik-ayna/
 │   ├── akran-ve-dijital-zorbalik-raporu.md            # [hazır] AD-01..AD-05 ve dijital zorbalık
 │   ├── psikolojik-etki-ve-kurumsal-maliyet.md         # [hazır] Ölçekler, sağlık ve maliyet/ROI
 │   ├── politika-ve-mevzuat-reform-onerileri.md        # [hazır] 2025/3 analizi ve reform yol haritası
-│   └── olcum-metodolojisi-ve-acik-veri-standardi.md   # [hazır] k>=10, JSON/CSV şema ve denetim
+│   ├── olcum-metodolojisi-ve-acik-veri-standardi.md   # [hazır] k>=10, JSON/CSV şema ve denetim
+│   └── disiplin-bazli-risk-analizleri.md              # [hazır] 5 akademik disiplin risk analizi
+├── kaynakca/
+│   └── resmi-raporlar-ve-makaleler.md                 # [hazır] Resmi kurum, mevzuat ve tarama kaynakçası
 └── gorseller/
-    ├── README.md                                      # [hazır] 8 görsel galerisi ve lisans notu
-    └── *.jpg                                          # [hazır] Nano Banana editoryal illüstrasyonlar
+    ├── README.md                                      # [hazır] 14 görsel galerisi ve lisans notu
+    ├── *.jpg                                          # [hazır] 11 Nano Banana editoryal illüstrasyon
+    └── *.svg                                          # [hazır] 3 özel vektör illüstrasyon
 ```
 
 ---
@@ -246,7 +291,7 @@ Ayrıntılar için [Doğrulama Araçları README](./araclar-ve-sablonlar/dogrula
 - [x] **Faz 1 — Taksonomi ve Mevzuat Derinleştirmesi (`v0.2`):** Dört ilişki ekseninin kodlanmış örüntü dosyaları, statü bazlı güncel mevzuat özeti (`2025/3` Genelgesi dahil) ve KVKK kayıt sınırları rehberi.
 - [x] **Faz 2 — Ölçüm Araçları, Şablonlar ve Otomatik Doğrulama (`v0.3`):** Birincil resmi kaynakça, kampüs iklim anketi, dilekçe iskeletleri, eş-danışmanlık protokolü, şeffaf değerlendirme rubriği, sistem diyagramları ve CI gizlilik/link kontrol betiği.
 - [x] **Faz 3 — Kapsamlı Araştırma Sentezi ve Görsel Kimlik (`v0.4`):** 10 doğrulanmış araştırma raporu (`arastirmalar/`), 8 tutarlı editoryal illüstrasyon (`gorseller/`) ve açık veri/psikometri standardı.
-- [ ] **Faz 4 — Topluluk Testi ve Uyarlama (`v1.0`):** Farklı üniversite ve topluluk geri bildirimleriyle şablonların sahada iyileştirilmesi, yıllık şeffaflık raporlama şemasının pilot uygulaması ve açık kaynak doğrulama kurallarının genişletilmesi.
+- [x] **Faz 4 — Tam Donanımlı Platform (`v1.0`):** 5 rol rehberi, 3 eğitim/atölye modülü, 32+1 maddelik örnek senato yönergesi, danışman–öğrenci mutabakatı, CRediT/ICMJE yazarlık protokolü, 12 iletişim şablonu, 8 dilekçe iskeleti, 11. araştırma raporu (disiplin bazlı analiz), 41 kavramlık sözlük + 25 SSS, İngilizce rehber (`README.en.md`), JSON Schema & `iklim_analiz.py` CLI, %100 çevrimdışı interaktif HTML/JS aracı ve 14 görsel (`11` Nano Banana + `3` vektör SVG).
 
 ---
 

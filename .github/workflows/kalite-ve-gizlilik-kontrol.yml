@@ -21,5 +21,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Dosya adlari, PII, Markdown baglantilari ve YAML kontrolleri
+      - name: Tam YAML dogrulamasi icin PyYAML kur
+        run: pip install --quiet pyyaml
+
+      - name: Dosya adlari, UTF-8, PII, Markdown baglantilari, YAML, JSON ve HTML kontrolleri
         run: python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py
+
+      - name: iklim_analiz.py CLI smoke testi (markdown ve json)
+        run: |
+          python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv --format markdown > /dev/null
+          python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv --format json > /dev/null

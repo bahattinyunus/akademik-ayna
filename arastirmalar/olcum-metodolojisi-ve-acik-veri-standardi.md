@@ -1,5 +1,7 @@
 # Ölçüm Metodolojisi, k-Anonimlik Gizlilik Standardı ve Yıllık Şeffaflık Raporu Açık Veri Şeması
 
+![Açık veri ve k-anonimlik illüstrasyonu](../gorseller/acik-veri-ve-k-anonimlik.jpg)
+
 > **Amaç:** Bu teknik rapor ve denetim notu, `akademik-ayna` deposundaki anonim kampüs iklim anketi ile yıllık ombudsmanlık şeffaflık raporunun bilimsel geçerlik-güvenirliğini, istatistiksel ifşa kontrolü (SDC) standartlarını ve makinece okunabilir açık veri şemasını tanımlamak üzere hazırlanmıştır. Ayrıca mevcut ölçüm, tasarım ve doğrulama dosyalarına ilişkin somut tutarlılık ve kalite gözlemleri içerir.
 >
 > **Kapsam Notu:** Bu belge yalnızca araştırma ve standart önerisi niteliğindedir; gerçek kişi, kurum veya birim verisi (PII) içermez. Bölüm 3'teki tüm sayısal örnekler kurgusal ve anonimdir.

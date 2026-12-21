@@ -1,0 +1,208 @@
+{
+  "sema_surumu": "1.0.0",
+  "rapor_id": "ORNEK_RAPOR_2025_2026",
+  "veri_turu": "kurgusal-ornek",
+  "kurum_kodu": "KURUM_ORNEK_01",
+  "rapor_donemi": {
+    "akademik_yil": "2025-2026",
+    "baslangic_tarihi": "2025-09-01",
+    "bitis_tarihi": "2026-08-31",
+    "yayim_tarihi": "2026-10-15"
+  },
+  "gizlilik_politikasi": {
+    "asgari_esik_k": 10,
+    "birincil_bastirma_kodu": "SUPPRESSED_K10",
+    "ikincil_bastirma_kodu": "SUPPRESSED_SECONDARY",
+    "ikincil_bastirma_uygulandi": true,
+    "aciklama": "Bu rapor tamamen kurgusal örnek verilerden oluşmaktadır. Hiçbir gerçek kişi, birim veya kurum verisi içermez. 10'un altındaki hücreler SUPPRESSED_K10 ile birincil olarak, satır/sütun toplamlarından geri hesaplamayı önlemek için eşleşen hücreler SUPPRESSED_SECONDARY ile ikincil olarak bastırılmıştır."
+  },
+  "basvuru_ozeti": {
+    "toplam_basvuru": 128,
+    "onleyici_kanal_cozulen": 87,
+    "resmi_kurula_yonlendirilen": 29,
+    "acik_dosya": 7,
+    "kapsam_disi_kapanan": 5
+  },
+  "eksen_dagilimi": [
+    {
+      "eksen_kodu": "OA",
+      "eksen_adi": "Akademisyen -> Öğrenci (Lisans ve Lisansüstü)",
+      "toplam_basvuru": 52,
+      "onleyici_kanal_cozulen": 36,
+      "resmi_kurula_yonlendirilen": 11,
+      "acik_dosya": 3,
+      "kapsam_disi_kapanan": 2
+    },
+    {
+      "eksen_kodu": "AA",
+      "eksen_adi": "Akademisyen <-> Akademisyen (Dikey ve Yatay)",
+      "toplam_basvuru": 31,
+      "onleyici_kanal_cozulen": 19,
+      "resmi_kurula_yonlendirilen": 9,
+      "acik_dosya": 2,
+      "kapsam_disi_kapanan": 1
+    },
+    {
+      "eksen_kodu": "AD",
+      "eksen_adi": "Öğrenci <-> Öğrenci ve Dijital Ortamlar",
+      "toplam_basvuru": 26,
+      "onleyici_kanal_cozulen": 20,
+      "resmi_kurula_yonlendirilen": 4,
+      "acik_dosya": 1,
+      "kapsam_disi_kapanan": 1
+    },
+    {
+      "eksen_kodu": "ID",
+      "eksen_adi": "İdari Süreçler ve Kurumsal Yapı",
+      "toplam_basvuru": 19,
+      "onleyici_kanal_cozulen": 12,
+      "resmi_kurula_yonlendirilen": 5,
+      "acik_dosya": 1,
+      "kapsam_disi_kapanan": 1
+    }
+  ],
+  "birim_x_kanal_matrisi": {
+    "aciklama": "Kurgusal 2x2 birim grubu x kanal alt tablosu: BIRIM_GRUP_B / resmi_yonlendirme hücresi n < 10 nedeniyle SUPPRESSED_K10 olarak bastırılmıştır. 2x2 tabloda satır ve sütun toplamları açıkken tek bir iç hücrenin dahi gösterilmesi gizli hücreyi kesin olarak çözdürdüğünden, diğer üç iç hücre SUPPRESSED_SECONDARY olarak tamamlayıcı bastırmaya alınmıştır.",
+    "sutun_toplamlari": {
+      "onleyici_kanal": 37,
+      "resmi_yonlendirme": 23
+    },
+    "genel_toplam": 60,
+    "satirlar": [
+      {
+        "birim_grubu_kodu": "BIRIM_GRUP_A",
+        "onleyici_kanal": "SUPPRESSED_SECONDARY",
+        "resmi_yonlendirme": "SUPPRESSED_SECONDARY",
+        "satir_toplam": 38
+      },
+      {
+        "birim_grubu_kodu": "BIRIM_GRUP_B",
+        "onleyici_kanal": "SUPPRESSED_SECONDARY",
+        "resmi_yonlendirme": "SUPPRESSED_K10",
+        "satir_toplam": 22
+      }
+    ]
+  },
+  "sla_metrikleri": {
+    "ilk_alindi_bildirimi_is_gunu": {
+      "hedef_is_gunu": 2,
+      "orneklem_sayisi": 128,
+      "medyan": 1.5,
+      "iqr": 1.0,
+      "p90": 2.5,
+      "ortalama": 1.7
+    },
+    "on_degerlendirme_is_gunu": {
+      "hedef_is_gunu": 7,
+      "orneklem_sayisi": 123,
+      "medyan": 5.5,
+      "iqr": 3.0,
+      "p90": 8.5,
+      "ortalama": 6.1
+    },
+    "arabuluculuk_kapanis_is_gunu": {
+      "hedef_is_gunu": 20,
+      "orneklem_sayisi": 87,
+      "medyan": 16.0,
+      "iqr": 7.5,
+      "p90": 24.0,
+      "ortalama": 17.2
+    }
+  },
+  "misilleme_ve_guvenlik": {
+    "izleme_60_gun_tamamlanan": 79,
+    "izleme_180_gun_tamamlanan": 54,
+    "misilleme_bildirimi_sayisi": "SUPPRESSED_K10",
+    "gizlilik_ihlali_sayisi": 0
+  },
+  "iklim_anketi_ozeti": {
+    "anket_donemi": "2025-2026-BAHAR",
+    "katilimci_sayisi": 33,
+    "bastirilan_birim_sayisi": 1,
+    "ikincil_bastirilan_birim_sayisi": 1,
+    "genel_indeks_ortalama": 3.01,
+    "guven_maddesi_q17_ortalama": 2.3,
+    "boyutlar": [
+      {
+        "boyut_kodu": "A",
+        "boyut_adi": "Değerlendirme ve Karar Şeffaflığı",
+        "ortalama": 3.26,
+        "medyan": 3.4,
+        "iqr": 1.8,
+        "bottom_2_box_yuzde": 27.9,
+        "cronbach_alfa": 0.964,
+        "risk_duzeyi": "Orta / İzleme"
+      },
+      {
+        "boyut_kodu": "B",
+        "boyut_adi": "İletişim Kültürü ve Saygı",
+        "ortalama": 3.11,
+        "medyan": 3.2,
+        "iqr": 1.8,
+        "bottom_2_box_yuzde": 33.3,
+        "cronbach_alfa": 0.968,
+        "risk_duzeyi": "Orta / İzleme"
+      },
+      {
+        "boyut_kodu": "C",
+        "boyut_adi": "Görev, Yük ve Emek Adaleti",
+        "ortalama": 2.83,
+        "medyan": 2.8,
+        "iqr": 1.4,
+        "bottom_2_box_yuzde": 38.2,
+        "cronbach_alfa": 0.959,
+        "risk_duzeyi": "Yüksek risk"
+      },
+      {
+        "boyut_kodu": "D",
+        "boyut_adi": "Denetim, Güvenlik ve Başvuru Kanalları",
+        "ortalama": 2.52,
+        "medyan": 2.6,
+        "iqr": 1.4,
+        "bottom_2_box_yuzde": 48.5,
+        "cronbach_alfa": 0.974,
+        "risk_duzeyi": "Yüksek risk"
+      },
+      {
+        "boyut_kodu": "E",
+        "boyut_adi": "Akran İklimi ve Dijital Ortam",
+        "ortalama": 3.36,
+        "medyan": 3.6,
+        "iqr": 1.6,
+        "bottom_2_box_yuzde": 24.2,
+        "cronbach_alfa": 0.969,
+        "risk_duzeyi": "Orta / İzleme"
+      }
+    ]
+  },
+  "yapisal_kok_nedenler": [
+    {
+      "kod": "R1",
+      "iliskili_eksenler": ["OA", "AA", "ID"],
+      "baslik": "Suskunluk sarmalı ve misilleme kaygısı",
+      "gozlem_ozeti": "Örnek anket verisinde gizlilik ve başvuru güveni boyutundaki (Boyut D) düşük ortalama ve yüksek Bottom-2-Box oranı, şikâyet kanallarına güvenin öncelikli iyileştirme alanı olduğunu göstermektedir."
+    },
+    {
+      "kod": "R3",
+      "iliskili_eksenler": ["OA", "AA"],
+      "baslik": "Değerlendirme ve görev dağılımında rubrik eksikliği",
+      "gozlem_ozeti": "Kurgusal başvuru özetinde OA ve AA eksenlerindeki dosyaların önemli bölümü yazılı olmayan görev ve performans beklentilerinden kaynaklanan uyuşmazlık örüntüleri yansıtmaktadır."
+    }
+  ],
+  "duzeltici_aksiyonlar": [
+    {
+      "aksiyon_kodu": "AKS_01",
+      "sorumlu_rol": "Karma Denetim Kurulu",
+      "hedef_donem": "2026-Q4",
+      "durum": "devam_ediyor",
+      "ozet": "Tüm akademik birimlerde dönem başı açık değerlendirme rubriği ve yazılı görev tanımı paylaşım oranının izlenmesi."
+    },
+    {
+      "aksiyon_kodu": "AKS_02",
+      "sorumlu_rol": "Bağımsız Kampüs Ombudsmanlık Ofisi",
+      "hedef_donem": "2027-Q1",
+      "durum": "planlandi",
+      "ozet": "Misilleme kontrol takibi (60 ve 180. gün) hatırlatmalarının otomatikleştirilmesi ve P90 ön değerlendirme süresinin 7 iş gününün altına indirilmesi."
+    }
+  ]
+}

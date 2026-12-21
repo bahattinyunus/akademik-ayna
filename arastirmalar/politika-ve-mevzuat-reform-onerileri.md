@@ -1,5 +1,7 @@
 # Türkiye'de Yükseköğretimde Mobbingle Mücadele: Güncel Mevzuat Boşlukları ve Aktör Bazlı Politika Reformu Önerileri
 
+![Mevzuat ve reform mimarisi illüstrasyonu](../gorseller/mevzuat-ve-reform-mimarisi.jpg)
+
 > **Hukuki Bilgilendirme Uyarısı:** Bu rapor genel bilgilendirme, politika analizi ve kurumsal tasarım amacı taşır; hukuki görüş veya avukatlık danışmanlığı yerine geçmez. Yürürlükteki kanun, yönetmelik, genelge ve yargı içtihatları zaman içinde değişiklik gösterebilir. Somut işlem veya başvuru öncesinde güncel mevzuat metinleri [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [resmigazete.gov.tr](https://www.resmigazete.gov.tr) üzerinden teyit edilmeli ve gerektiğinde bir hukukçudan destek alınmalıdır. Bu çalışmada yalnızca doğrulanmış mevzuat hükümleri, genelgeler, kamuya açık resmi raporlar ve yargı kararlarına yer verilmiş; doğrulanmamış kanun tasarısı, madde numarası veya istatistik kullanılmamıştır.
 
 ---

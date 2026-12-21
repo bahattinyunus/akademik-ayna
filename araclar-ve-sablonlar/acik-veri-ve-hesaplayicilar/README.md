@@ -1,0 +1,90 @@
+# Açık Veri Şemaları ve İklim Anketi Hesaplayıcısı
+
+![Açık veri ve k-anonimlik illüstrasyonu](../../gorseller/acik-veri-ve-k-anonimlik.jpg)
+
+Bu dizin, [Anonim Kampüs İklim Anketi](../kampus-iklim-anketi.md) ile [Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli](../../cozum-tasarimlari/ombudsmanlik-modeli.md) belgelerini doğrudan çalıştırılabilir veri şemalarına, **tamamen kurgusal/anonim örnek dosyalara** ve sıfır bağımlılıklı bir analiz CLI aracına dönüştürür.
+
+> **Önemli Gizlilik Notu:** Bu dizindeki tüm CSV ve JSON örnekleri eğitim, test ve şema doğrulama amaçlı **kurgusal verilerdir** (`"veri_turu": "kurgusal-ornek"`). Gerçek kişi, birim, e-posta, telefon veya kimlik numarası içermez.
+
+## Dosya İçeriği
+
+| Dosya | Tür | Açıklama |
+| :--- | :--- | :--- |
+| [seffaflik_raporu_sema.json](./seffaflik_raporu_sema.json) | JSON Schema Draft 2020-12 | Yıllık anonim şeffaflık raporu için doğrulama şeması (`SUPPRESSED_K10`, `SUPPRESSED_SECONDARY` ve `medyan / IQR / P90` SLA metriklerini destekler). |
+| [ornek_seffaflik_raporu.json](./ornek_seffaflik_raporu.json) | Örnek JSON | Şemayla %100 uyumlu kurgusal rapor. 2×2 `birim_x_kanal_matrisi` bloğunda birincil + ikincil bastırma ve `ornek_iklim_anketi_ozet.csv` ile birebir tutarlı genel özet yer alır. |
+| [ornek_ombudsmanlik_ozet.csv](./ornek_ombudsmanlik_ozet.csv) | Örnek CSV | `OA`, `AA`, `AD`, `ID` eksen bazlı ve `TOPLAM` satırlı kurgusal ombudsmanlık özeti (`n = 128`). |
+| [ornek_iklim_anketi_ozet.csv](./ornek_iklim_anketi_ozet.csv) | Örnek CSV | 25 kapalı uçlu madde (`q01`–`q25`, 1–5 Likert) ve 3 kurgusal birim içeren örnek anket verisi (`BIRIM_A`: 14, `BIRIM_B`: 12, `BIRIM_C`: 7 yanıt). |
+| [iklim_analiz.py](./iklim_analiz.py) | Python 3.10+ CLI | Sıfır dış bağımlılıklı analiz aracı. k-anonimlik birincil/ikincil bastırma, dağılım ölçüleri, Bottom-2-Box, Cronbach α ve risk sınıflandırması üretir. |
+
+## `iklim_analiz.py` Kullanımı
+
+Araç yalnızca Python 3.10+ standart kütüphanesini kullanır (`pip install` gerekmez) ve Windows terminalinde UTF-8 uyumludur.
+
+### Temel Komutlar
+
+Markdown raporu (varsayılan, `min_k = 10`):
+
+```bash
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py \
+  araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv
+```
+
+JSON çıktısı (otomasyon ve pano entegrasyonu için):
+
+```bash
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py \
+  araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv \
+  --format json
+```
+
+Windows PowerShell tek satır örneği:
+
+```powershell
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv --min-k 10 --format markdown
+```
+
+Farklı bir asgari eşik ile deneme (ör. simülasyon amaçlı `--min-k 5`; gerçek raporlamada **`n >= 10`** önerilir):
+
+```bash
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py \
+  araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv \
+  --min-k 5 --format markdown
+```
+
+### Hesaplanan Boyutlar ve Metrikler
+
+Boyut eşleştirmesi [kampus-iklim-anketi.md](../kampus-iklim-anketi.md) ölçeğiyle birebir aynıdır:
+
+- **`A` (`q01`–`q05`):** Değerlendirme ve Karar Şeffaflığı
+- **`B` (`q06`–`q10`):** İletişim Kültürü ve Saygı
+- **`C` (`q11`–`q15`):** Görev, Yük ve Emek Adaleti
+- **`D` (`q16`–`q20`):** Denetim, Güvenlik ve Başvuru Kanalları
+- **`E` (`q21`–`q25`):** Akran İklimi ve Dijital Ortam
+- **`GENEL` (`q01`–`q25`):** Genel İklim İndeksi
+
+Her boyut için:
+
+- **Ortalama** ve **Standart Sapma (`SD`)** (örneklem, `ddof=1`)
+- **Medyan** ve **IQR (`Q3 - Q1`)** (doğrusal interpolasyonlu / R-7 yöntemi)
+- **Bottom-2-Box (`%`):** İlgili boyuttaki tüm madde yanıtları içinde `1` veya `2` seçilme yüzdesi
+- **Cronbach Alfa (`α`):** Boyut içi iç tutarlılık katsayısı (varyans `0` veya `n < 2` ise JSON'da `null`, Markdown'da `—`)
+- **Risk Düzeyi:**
+  - `4.00 – 5.00`: Düşük risk
+  - `3.00 – 3.99`: Orta / İzleme
+  - `2.00 – 2.99`: Yüksek risk
+  - `1.00 – 1.99`: Kritik sistemik sinyal
+
+## Güvenlik ve k-Anonimlik İlkeleri
+
+1. **Birincil Bastırma (`SUPPRESSED_K10`):** Yanıt sayısı `n < min_k` (varsayılan `10`) olan birimler ayrı raporlanmaz; tam kişi sayıları ve skorları gizlenir.
+2. **İkincil (Tamamlayıcı) Bastırma (`SUPPRESSED_SECONDARY`):**
+   - `iklim_analiz.py` içinde tam olarak **1 birim** birincil bastırıldığında, `TUM_BIRIMLER` toplamından fark alınarak gizli birimin geri hesaplanmasını önlemek için **en küçük ikinci birim** otomatik olarak `SUPPRESSED_SECONDARY` ile bastırılır.
+   - `ornek_seffaflik_raporu.json` içindeki `birim_x_kanal_matrisi` (2×2 tablo) bloğunda satır ve sütun toplamları açıkken tek bir küçük hücreyi korumak için kalan üç iç hücre de `SUPPRESSED_SECONDARY` olarak maskelenir.
+3. **PII Yasağı:** Bu araç veya şemalar gerçek kurumlarda kullanılmadan önce ham CSV dosyalarından ad-soyad, e-posta, telefon, öğrenci/sicil numarası ve tekilleştirici demografik kesişimler kesinlikle çıkarılmalıdır. Depodaki doğrulama kontrolü için bkz. [kontroller.py](../dogrulama-araclari/kontroller.py).
+
+## Lisans
+
+Bu depodaki [çift lisans yapısı](../../LICENSE) uyarınca:
+
+- **`iklim_analiz.py`** kaynak kodu **MIT Lisansı** ile lisanslanmıştır.
+- Bu `README.md`, şema açıklamaları ve örnek şablon/veri belgeleri **CC BY-SA 4.0** ile sunulmaktadır.

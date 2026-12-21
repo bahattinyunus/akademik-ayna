@@ -1,0 +1,460 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/akademik-ayna/schemas/seffaflik-raporu-v1.json",
+  "title": "Yıllık Anonim Kampüs Şeffaflık Raporu Şeması",
+  "description": "Bağımsız kampüs ombudsmanlık ofisi veya eşitlik birimleri tarafından yayımlanacak yıllık anonim şeffaflık raporları için JSON Schema Draft 2020-12 tanımı. Küçük hücreler için k-anonimlik birincil bastırması (SUPPRESSED_K10) ve toplamdan sızıntıyı önleyen ikincil bastırma (SUPPRESSED_SECONDARY) ile medyan/IQR/P90 tabanlı SLA dağılım metriklerini destekler.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sema_surumu",
+    "rapor_id",
+    "veri_turu",
+    "kurum_kodu",
+    "rapor_donemi",
+    "gizlilik_politikasi",
+    "basvuru_ozeti",
+    "eksen_dagilimi",
+    "birim_x_kanal_matrisi",
+    "sla_metrikleri",
+    "misilleme_ve_guvenlik",
+    "iklim_anketi_ozeti",
+    "yapisal_kok_nedenler",
+    "duzeltici_aksiyonlar"
+  ],
+  "properties": {
+    "sema_surumu": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Şema anlamsal sürüm numarası."
+    },
+    "rapor_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]{4,64}$",
+      "description": "Raporu tanımlayan anonim, boşluksuz kimlik kodu."
+    },
+    "veri_turu": {
+      "type": "string",
+      "enum": ["kurgusal-ornek", "anonimlestirilmis-kurumsal"],
+      "description": "Verinin eğitim/test amaçlı kurgusal mı yoksa anonimleştirilmiş gerçek kurumsal özet mi olduğunu açıkça belirtir."
+    },
+    "kurum_kodu": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]{3,40}$",
+      "description": "Kurum adı yerine kullanılabilen anonim kurum kodu."
+    },
+    "rapor_donemi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["akademik_yil", "baslangic_tarihi", "bitis_tarihi", "yayim_tarihi"],
+      "properties": {
+        "akademik_yil": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{4}$"
+        },
+        "baslangic_tarihi": {
+          "type": "string",
+          "format": "date"
+        },
+        "bitis_tarihi": {
+          "type": "string",
+          "format": "date"
+        },
+        "yayim_tarihi": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "gizlilik_politikasi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asgari_esik_k",
+        "birincil_bastirma_kodu",
+        "ikincil_bastirma_kodu",
+        "ikincil_bastirma_uygulandi",
+        "aciklama"
+      ],
+      "properties": {
+        "asgari_esik_k": {
+          "type": "integer",
+          "minimum": 10,
+          "description": "Ayrı hücre veya birim skorlarının yayımlanabilmesi için gereken asgari gözlem sayısı (en az 10)."
+        },
+        "birincil_bastirma_kodu": {
+          "type": "string",
+          "const": "SUPPRESSED_K10"
+        },
+        "ikincil_bastirma_kodu": {
+          "type": "string",
+          "const": "SUPPRESSED_SECONDARY"
+        },
+        "ikincil_bastirma_uygulandi": {
+          "type": "boolean"
+        },
+        "aciklama": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
+    "basvuru_ozeti": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "toplam_basvuru",
+        "onleyici_kanal_cozulen",
+        "resmi_kurula_yonlendirilen",
+        "acik_dosya",
+        "kapsam_disi_kapanan"
+      ],
+      "properties": {
+        "toplam_basvuru": { "$ref": "#/$defs/bastirilabilir_sayi" },
+        "onleyici_kanal_cozulen": { "$ref": "#/$defs/bastirilabilir_sayi" },
+        "resmi_kurula_yonlendirilen": { "$ref": "#/$defs/bastirilabilir_sayi" },
+        "acik_dosya": { "$ref": "#/$defs/bastirilabilir_sayi" },
+        "kapsam_disi_kapanan": { "$ref": "#/$defs/bastirilabilir_sayi" }
+      }
+    },
+    "eksen_dagilimi": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "eksen_kodu",
+          "eksen_adi",
+          "toplam_basvuru",
+          "onleyici_kanal_cozulen",
+          "resmi_kurula_yonlendirilen",
+          "acik_dosya",
+          "kapsam_disi_kapanan"
+        ],
+        "properties": {
+          "eksen_kodu": {
+            "type": "string",
+            "enum": ["OA", "AA", "AD", "ID"]
+          },
+          "eksen_adi": {
+            "type": "string",
+            "minLength": 3
+          },
+          "toplam_basvuru": { "$ref": "#/$defs/bastirilabilir_sayi" },
+          "onleyici_kanal_cozulen": { "$ref": "#/$defs/bastirilabilir_sayi" },
+          "resmi_kurula_yonlendirilen": { "$ref": "#/$defs/bastirilabilir_sayi" },
+          "acik_dosya": { "$ref": "#/$defs/bastirilabilir_sayi" },
+          "kapsam_disi_kapanan": { "$ref": "#/$defs/bastirilabilir_sayi" }
+        }
+      }
+    },
+    "birim_x_kanal_matrisi": {
+      "type": "object",
+      "description": "Satır/sütun toplamlarından tekil küçük hücrelerin geri hesaplanmasını önlemek amacıyla birincil ve ikincil bastırmanın gösterildiği çapraz tablo bloğu.",
+      "additionalProperties": false,
+      "required": ["aciklama", "sutun_toplamlari", "genel_toplam", "satirlar"],
+      "properties": {
+        "aciklama": {
+          "type": "string",
+          "minLength": 10
+        },
+        "sutun_toplamlari": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["onleyici_kanal", "resmi_yonlendirme"],
+          "properties": {
+            "onleyici_kanal": { "$ref": "#/$defs/bastirilabilir_sayi" },
+            "resmi_yonlendirme": { "$ref": "#/$defs/bastirilabilir_sayi" }
+          }
+        },
+        "genel_toplam": { "$ref": "#/$defs/bastirilabilir_sayi" },
+        "satirlar": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "birim_grubu_kodu",
+              "onleyici_kanal",
+              "resmi_yonlendirme",
+              "satir_toplam"
+            ],
+            "properties": {
+              "birim_grubu_kodu": {
+                "type": "string",
+                "pattern": "^[A-Z0-9_-]{3,40}$"
+              },
+              "onleyici_kanal": { "$ref": "#/$defs/bastirilabilir_sayi" },
+              "resmi_yonlendirme": { "$ref": "#/$defs/bastirilabilir_sayi" },
+              "satir_toplam": { "$ref": "#/$defs/bastirilabilir_sayi" }
+            }
+          }
+        }
+      }
+    },
+    "sla_metrikleri": {
+      "type": "object",
+      "description": "Çarpık dağılımları doğru yansıtmak için medyan, IQR ve P90 tabanlı hizmet süresi metrikleri.",
+      "additionalProperties": false,
+      "required": [
+        "ilk_alindi_bildirimi_is_gunu",
+        "on_degerlendirme_is_gunu",
+        "arabuluculuk_kapanis_is_gunu"
+      ],
+      "properties": {
+        "ilk_alindi_bildirimi_is_gunu": { "$ref": "#/$defs/sure_dagilimi" },
+        "on_degerlendirme_is_gunu": { "$ref": "#/$defs/sure_dagilimi" },
+        "arabuluculuk_kapanis_is_gunu": { "$ref": "#/$defs/sure_dagilimi" }
+      }
+    },
+    "misilleme_ve_guvenlik": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "izleme_60_gun_tamamlanan",
+        "izleme_180_gun_tamamlanan",
+        "misilleme_bildirimi_sayisi",
+        "gizlilik_ihlali_sayisi"
+      ],
+      "properties": {
+        "izleme_60_gun_tamamlanan": { "$ref": "#/$defs/bastirilabilir_sayi" },
+        "izleme_180_gun_tamamlanan": { "$ref": "#/$defs/bastirilabilir_sayi" },
+        "misilleme_bildirimi_sayisi": { "$ref": "#/$defs/bastirilabilir_sayi" },
+        "gizlilik_ihlali_sayisi": { "$ref": "#/$defs/bastirilabilir_sayi" }
+      }
+    },
+    "iklim_anketi_ozeti": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anket_donemi",
+        "katilimci_sayisi",
+        "bastirilan_birim_sayisi",
+        "ikincil_bastirilan_birim_sayisi",
+        "genel_indeks_ortalama",
+        "guven_maddesi_q17_ortalama",
+        "boyutlar"
+      ],
+      "properties": {
+        "anket_donemi": {
+          "type": "string",
+          "minLength": 4
+        },
+        "katilimci_sayisi": { "$ref": "#/$defs/bastirilabilir_sayi" },
+        "bastirilan_birim_sayisi": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ikincil_bastirilan_birim_sayisi": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "genel_indeks_ortalama": { "$ref": "#/$defs/bastirilabilir_skor" },
+        "guven_maddesi_q17_ortalama": { "$ref": "#/$defs/bastirilabilir_skor" },
+        "boyutlar": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "boyut_kodu",
+              "boyut_adi",
+              "ortalama",
+              "medyan",
+              "iqr",
+              "bottom_2_box_yuzde",
+              "cronbach_alfa",
+              "risk_duzeyi"
+            ],
+            "properties": {
+              "boyut_kodu": {
+                "type": "string",
+                "enum": ["A", "B", "C", "D", "E"]
+              },
+              "boyut_adi": {
+                "type": "string",
+                "minLength": 3
+              },
+              "ortalama": { "$ref": "#/$defs/bastirilabilir_skor" },
+              "medyan": { "$ref": "#/$defs/bastirilabilir_skor" },
+              "iqr": { "$ref": "#/$defs/bastirilabilir_ondalik" },
+              "bottom_2_box_yuzde": { "$ref": "#/$defs/bastirilabilir_oran" },
+              "cronbach_alfa": {
+                "type": ["number", "null"],
+                "maximum": 1.0
+              },
+              "risk_duzeyi": {
+                "type": "string",
+                "enum": [
+                  "Düşük risk",
+                  "Orta / İzleme",
+                  "Yüksek risk",
+                  "Kritik sistemik sinyal",
+                  "SUPPRESSED_K10",
+                  "SUPPRESSED_SECONDARY"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "yapisal_kok_nedenler": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kod", "iliskili_eksenler", "baslik", "gozlem_ozeti"],
+        "properties": {
+          "kod": {
+            "type": "string",
+            "pattern": "^[A-Z]{1,3}\\d{1,3}$"
+          },
+          "iliskili_eksenler": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": ["OA", "AA", "AD", "ID"]
+            }
+          },
+          "baslik": {
+            "type": "string",
+            "minLength": 3
+          },
+          "gozlem_ozeti": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    },
+    "duzeltici_aksiyonlar": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["aksiyon_kodu", "sorumlu_rol", "hedef_donem", "durum", "ozet"],
+        "properties": {
+          "aksiyon_kodu": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_-]{3,24}$"
+          },
+          "sorumlu_rol": {
+            "type": "string",
+            "minLength": 3
+          },
+          "hedef_donem": {
+            "type": "string",
+            "pattern": "^\\d{4}-Q[1-4]$"
+          },
+          "durum": {
+            "type": "string",
+            "enum": ["planlandi", "devam_ediyor", "tamamlandi", "izlemede"]
+          },
+          "ozet": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "bastirma_kodu": {
+      "type": "string",
+      "enum": ["SUPPRESSED_K10", "SUPPRESSED_SECONDARY"]
+    },
+    "bastirilabilir_sayi": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        { "$ref": "#/$defs/bastirma_kodu" }
+      ]
+    },
+    "bastirilabilir_skor": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 5.0
+        },
+        { "$ref": "#/$defs/bastirma_kodu" }
+      ]
+    },
+    "bastirilabilir_ondalik": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0.0
+        },
+        { "$ref": "#/$defs/bastirma_kodu" }
+      ]
+    },
+    "bastirilabilir_oran": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0
+        },
+        { "$ref": "#/$defs/bastirma_kodu" }
+      ]
+    },
+    "sure_dagilimi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hedef_is_gunu",
+        "orneklem_sayisi",
+        "medyan",
+        "iqr",
+        "p90",
+        "ortalama"
+      ],
+      "properties": {
+        "hedef_is_gunu": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "orneklem_sayisi": { "$ref": "#/$defs/bastirilabilir_sayi" },
+        "medyan": {
+          "oneOf": [
+            { "type": "number", "minimum": 0.0 },
+            { "type": "null" },
+            { "$ref": "#/$defs/bastirma_kodu" }
+          ]
+        },
+        "iqr": {
+          "oneOf": [
+            { "type": "number", "minimum": 0.0 },
+            { "type": "null" },
+            { "$ref": "#/$defs/bastirma_kodu" }
+          ]
+        },
+        "p90": {
+          "oneOf": [
+            { "type": "number", "minimum": 0.0 },
+            { "type": "null" },
+            { "$ref": "#/$defs/bastirma_kodu" }
+          ]
+        },
+        "ortalama": {
+          "oneOf": [
+            { "type": "number", "minimum": 0.0 },
+            { "type": "null" },
+            { "$ref": "#/$defs/bastirma_kodu" }
+          ]
+        }
+      }
+    }
+  }
+}

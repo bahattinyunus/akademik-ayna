@@ -1,0 +1,6 @@
+rapor_donemi,eksen_kodu,eksen_adi,toplam_basvuru,onleyici_kanal_cozulen,resmi_kurula_yonlendirilen,acik_dosya,kapsam_disi_kapanan,on_degerlendirme_medyan_gun,on_degerlendirme_iqr_gun,on_degerlendirme_p90_gun,arabuluculuk_medyan_gun,arabuluculuk_p90_gun,bastirma_durumu,not
+2025-2026,OA,Akademisyen -> Ogrenci,52,36,11,3,2,5.0,3.0,8.0,15.5,23.0,YAYIMLANDI,Kurgusal ornek veri
+2025-2026,AA,Akademisyen <-> Akademisyen,31,19,9,2,1,6.0,3.5,9.0,17.0,25.0,YAYIMLANDI,Kurgusal ornek veri
+2025-2026,AD,Ogrenci <-> Ogrenci ve Dijital Ortamlar,26,20,4,1,1,4.5,2.5,7.0,14.0,20.5,YAYIMLANDI,Kurgusal ornek veri
+2025-2026,ID,Idari Surecler ve Kurumsal Yapi,19,12,5,1,1,6.5,3.0,9.5,18.0,26.0,YAYIMLANDI,Kurgusal ornek veri
+2025-2026,TOPLAM,Tum Eksenler Toplami,128,87,29,7,5,5.5,3.0,8.5,16.0,24.0,YAYIMLANDI,Kurgusal ornek toplam (n=128)
