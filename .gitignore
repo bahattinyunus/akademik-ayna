@@ -1,5 +1,7 @@
 # Kişisel ve doldurulmuş olay günlüklerinin yanlışlıkla commit edilmesini önle
 *ozel*
+!rol-rehberleri/idari-ve-destek-personeli-ozel-rehberi.md
+!docs/s/rol-rehberleri/idari-ve-destek-personeli-ozel-rehberi.html
 *.private.md
 *.private.*
 olay-gunlugu-doldurulmus*
