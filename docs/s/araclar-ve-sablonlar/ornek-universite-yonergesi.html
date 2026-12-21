@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MADDE 1 – (1) Bu Yönergenin amacı; [Üniversite Adı] bünyesinde insan onuruna saygılı, eşitlikçi, güvenli ve kapsayıcı bir eğitim, araştırma ve çalışma ortamı oluşturmak; psikolojik taciz…">
+  <title>Yükseköğretim Kurumlarında Psikolojik Tacizi (Mobbing) Önleme, Destek ve Bağımsız Ombudsmanlık Yönergesi (Örnek Senato Taslağı) — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araçlar ve Şablonlar</span><span aria-hidden="true">/</span><span>Yükseköğretim Kurumlarında Psikolojik Tacizi (Mobbing) Önleme, Destek ve Bağımsız Ombudsmanlık Yönergesi (Örnek Senato Taslağı)</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araçlar ve Şablonlar</span>
+            <span class="source-pill">araclar-ve-sablonlar/ornek-universite-yonergesi.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#birinci-bölüm">BİRİNCİ BÖLÜM</a></li>
+<li class="toc-h3"><a href="#amaç-kapsam-dayanak-ve-tanımlar">Amaç, Kapsam, Dayanak ve Tanımlar</a></li>
+<li class="toc-h2"><a href="#ikinci-bölüm">İKİNCİ BÖLÜM</a></li>
+<li class="toc-h3"><a href="#temel-ilkeler-ve-ioa-uyumlu-bağımsızlık">Temel İlkeler ve IOA Uyumlu Bağımsızlık</a></li>
+<li class="toc-h2"><a href="#üçüncü-bölüm">ÜÇÜNCÜ BÖLÜM</a></li>
+<li class="toc-h3"><a href="#ofis-yapılanması-kurul-ve-görevler">Ofis Yapılanması, Kurul ve Görevler</a></li>
+<li class="toc-h2"><a href="#dördüncü-bölüm">DÖRDÜNCÜ BÖLÜM</a></li>
+<li class="toc-h3"><a href="#başvuru-inceleme-ve-sla-süreleri">Başvuru, İnceleme ve SLA Süreleri</a></li>
+<li class="toc-h2"><a href="#beşinci-bölüm">BEŞİNCİ BÖLÜM</a></li>
+<li class="toc-h3"><a href="#gizlilik-misilleme-koruması-ve-geçici-tedbirler">Gizlilik, Misilleme Koruması ve Geçici Tedbirler</a></li>
+<li class="toc-h2"><a href="#altinci-bölüm">ALTINCI BÖLÜM</a></li>
+<li class="toc-h3"><a href="#önleyici-eğitim-iklim-ölçümü-ve-yıllık-şeffaflık-raporu">Önleyici Eğitim, İklim Ölçümü ve Yıllık Şeffaflık Raporu</a></li>
+<li class="toc-h2"><a href="#yedinci-bölüm">YEDİNCİ BÖLÜM</a></li>
+<li class="toc-h3"><a href="#çeşitli-ve-son-hükümler">Çeşitli ve Son Hükümler</a></li>
+<li class="toc-h2"><a href="#senato-uyarlama-notları-tablosu-devlet-vs-vakıf-üniversitesi">Senato Uyarlama Notları Tablosu (Devlet vs. Vakıf Üniversitesi)</a></li>
+<li class="toc-h2"><a href="#ilgili-belgeler-ve-kaynaklar">İlgili Belgeler ve Kaynaklar</a></li>
+</ul></details>
+          <h1 id="yükseköğretim-kurumlarında-psikolojik-tacizi-mobbing-önleme-destek-ve-bağımsız-ombudsmanlık-yönergesi-örnek-senato-taslağı">Yükseköğretim Kurumlarında Psikolojik Tacizi (Mobbing) Önleme, Destek ve Bağımsız Ombudsmanlık Yönergesi (Örnek Senato Taslağı) <a class="heading-anchor" href="#yükseköğretim-kurumlarında-psikolojik-tacizi-mobbing-önleme-destek-ve-bağımsız-ombudsmanlık-yönergesi-örnek-senato-taslağı" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<figure class="content-figure"><img src="../../assets/gorseller/mevzuat-ve-reform-mimarisi.jpg" alt="Mevzuat ve reform mimarisi illüstrasyonu" loading="lazy"></figure>
+
+<blockquote>
+<p><strong>Hukuki Bilgilendirme Uyarısı:</strong> Bu metin, üniversite senatoları ve mütevelli heyetlerinin kendi kurumsal yapılarına uyarlayarak değerlendirebilmesi amacıyla hazırlanmış <strong>örnek model yönerge taslağıdır</strong>; yürürlükteki bağlayıcı bir mevzuat veya hukuki görüş niteliği taşımaz. <code>[Üniversite Adı]</code> tarafından kabul edilip yürürlüğe alınmadan önce; <strong>Hukuk Müşavirliği</strong>, ilgili kurullar ve güncel resmî mevzuat metinleri (<a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a>, <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a>) üzerinden devlet veya vakıf üniversitesi statüsüne göre teyit ve revize edilmesi zorunludur.</p>
+
+<p><strong>Yer Tutucu Kuralı:</strong> Metin içindeki <code>[Üniversite Adı]</code>, <code>[GG.AA.YYYY]</code>, <code>[Sayı]</code>, <code>[Onay Mercii]</code>, <code>[Güvenli Başvuru Portalı Adresi]</code> ve <code>[Ofis Resmî İletişim Adresi]</code> ifadeleri kurumsal uyarlama sırasında doldurulacak alanlardır; örnek taslakta herhangi bir gerçek kişiye veya kuruma ait kişisel veri (PII) bulunmamaktadır.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="birinci-bölüm">BİRİNCİ BÖLÜM <a class="heading-anchor" href="#birinci-bölüm" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="amaç-kapsam-dayanak-ve-tanımlar">Amaç, Kapsam, Dayanak ve Tanımlar <a class="heading-anchor" href="#amaç-kapsam-dayanak-ve-tanımlar" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="amaç">Amaç <a class="heading-anchor" href="#amaç" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 1 –</strong> (1) Bu Yönergenin amacı; <code>[Üniversite Adı]</code> bünyesinde insan onuruna saygılı, eşitlikçi, güvenli ve kapsayıcı bir eğitim, araştırma ve çalışma ortamı oluşturmak; psikolojik taciz (mobbing) ve misilleme davranışlarını önlemek; hiyerarşik baskı ve çıkar çatışmasından arınmış, <strong>bağımsız, tarafsız, gizli ve çift kanallı</strong> bir Kampüs Ombudsmanlık ve Psikolojik Taciz Önleme Ofisi'nin kuruluş, görev, yetki, işleyiş ve şeffaf raporlama esaslarını düzenlemektir.</p>
+
+<h4 id="kapsam">Kapsam <a class="heading-anchor" href="#kapsam" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 2 –</strong> (1) Bu Yönerge; a) <code>[Üniversite Adı]</code>'na kayıtlı tüm ön lisans, lisans ve lisansüstü (yüksek lisans, doktora, sanatta yeterlik, tıpta/diş hekimliğinde uzmanlık) <strong>öğrencilerini</strong> ve değişim/özel öğrencilerini, b) Kadrolu, sözleşmeli, yabancı uyruklu, ders ücretli veya misafir tüm <strong>akademik personeli</strong> (doktora sonrası araştırmacılar dâhil), c) Memur, sürekli işçi, sözleşmeli ve belirli/belirsiz süreli iş sözleşmesiyle çalışan tüm <strong>idari ve destek personelini</strong>, ç) Proje kapsamında görev alan tüm <strong>bursiyerleri</strong>, araştırma asistanlarını ve <strong>kısmi zamanlı çalışanları</strong>, d) Üniversite kampüslerinde veya üniversiteye bağlı birimlerde görev yapan yüklenici/alt işveren çalışanları, stajyerler, iş/program başvuru sahipleri ile resmî konuk/ziyaretçilerin üniversite bileşenleriyle olan etkileşimlerini, e) Eğitim, araştırma, idari görev ve temsil süreçleriyle bağlantılı <strong>yüz yüze alanları</strong> (derslik, laboratuvar, ofis, klinik, atölye, yurt, saha çalışması, kongre/toplantı) ile <strong>dijital ve sanal kanalları</strong> (kurumsal e-posta, uzaktan eğitim platformları, ortak kod/veri/proje depoları, anlık mesajlaşma grupları ve sosyal medya üzerinden kampüs ilişkisine yansıyan davranışları) kapsar.</p>
+
+<p>(2) Kampüs dışında gerçekleşmekle birlikte eğitim, araştırma, iş veya görev ilişkisi üzerinde devam eden olumsuz etki doğuran eylem ve davranışlar da bu Yönerge kapsamındadır.</p>
+
+<p>(3) Taraflardan birinin öğrenci, diğerinin akademik/idari personel veya yüklenici çalışanı olduğu <strong>çapraz statü vakalarında</strong> bu Yönerge hükümleri, ilgili kişilerin tabi olduğu özel mevzuat saklı kalmak üzere birlikte uygulanır.</p>
+
+<h4 id="dayanak">Dayanak <a class="heading-anchor" href="#dayanak" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 3 –</strong> (1) Bu Yönerge; a) <strong>2547 sayılı Yükseköğretim Kanunu</strong>'nun özellikle <strong>14 üncü</strong> (Senato ve yönetim organlarının yetkileri), <strong>53 üncü</strong> (personel disiplin işleri ve bilimsel araştırma ve yayın etiği ön incelemesi) ve <strong>54 üncü</strong> (öğrenci disiplin işleri) maddelerine, b) <strong>6 Mart 2025 tarihli ve 32833 sayılı Resmî Gazete</strong>'de yayımlanarak <code>2011/2</code> sayılı genelgeyi yürürlükten kaldıran <em><strong>İşyerlerinde Psikolojik Tacizin (Mobbing) Önlenmesi</em> konulu <code>2025/3</code> sayılı Cumhurbaşkanlığı Genelgesi</strong>'ne, c) <strong>657 sayılı Devlet Memurları Kanunu</strong>'na (devlet üniversiteleri bakımından özellikle m. 21 ve m. 125), ç) <strong>4857 sayılı İş Kanunu</strong>'na (iş sözleşmesine tabi çalışanlar bakımından), d) <strong>6098 sayılı Türk Borçlar Kanunu</strong>'nun <strong>417 nci maddesine</strong> (işverenin işçinin kişiliğini koruma ve psikolojik tacize karşı önlem alma yükümlülüğü), e) <strong>6701 sayılı Türkiye İnsan Hakları ve Eşitlik Kurumu Kanunu</strong>'na (ayrımcılık temellerine bağlı işyerinde yıldırma ve eşitlik ilkesi), f) <strong>6698 sayılı Kişisel Verilerin Korunması Kanunu</strong>'na (KVKK) dayanılarak hazırlanmıştır.</p>
+
+<p>(2) Uygulamada ayrıca T.C. Anayasası'nın 17 nci ve 129 uncu maddeleri, 4721 sayılı Türk Medeni Kanunu'nun 23–25 inci maddeleri, 6328 sayılı Kamu Denetçiliği Kurumu Kanunu, 4982 sayılı Bilgi Edinme Hakkı Kanunu ve suç teşkil eden fiiller yönünden 5237 sayılı Türk Ceza Kanunu hükümleri gözetilir.</p>
+
+<p>(3) Bu Yönergenin kurumsal tasarım ve etik standartlarında; karşılaştırmalı iyi uygulama referansı olarak <em>Uluslararası Ombudsmanlık Derneği</em> (<strong>IOA</strong>) Etik Kuralları ve Uygulama Standartları, <em>ILO 190 sayılı Sözleşme ve 206 sayılı Tavsiye Kararı (R206)</em> ilkeleri <em>(Türkiye tarafından onaylanmış bağlayıcı bir sözleşme olarak değil, kurum içi iyi uygulama rehberi niteliğinde)</em> ile <em>ALLEA 2023 Avrupa Araştırma Bütünlüğü Kodu</em> ilkelerinden yararlanılır. Statüye göre mevzuat özeti için bkz. <a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">mevzuat-ozeti.md</a>.</p>
+
+<h4 id="tanımlar">Tanımlar <a class="heading-anchor" href="#tanımlar" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 4 –</strong> (1) Bu Yönergede geçen; a) <strong>Anonim rapor (veya bildirim):</strong> Kimlik bilgisi paylaşılmadan iletilen; doğrudan resmî disiplin soruşturması başlatmak için tek başına yeterli olmayabilen ancak yapısal risk izleme, erken uyarı ve yönlendirme değerlendirmesinde kullanılabilen bildirim türünü, b) <strong>Başvuru sahibi:</strong> Önleyici destek, bilgilendirme, arabuluculuk veya resmî yönlendirme amacıyla Ofis'e başvuran kişiyi, c) <strong>Bilgilendirilmiş rıza:</strong> Kişinin, süreci, haklarını, gizlilik sınırlarını ve resmî kanalın hukuki sonuçlarını açıkça öğrendikten sonra özgür iradesiyle verdiği, her aşamada geri çekilebilir onayını, ç) <strong>Çıkar çatışması:</strong> Ofis çalışanı veya Kurul üyesinin; başvuru sahibi, karşı taraf veya ilgili birimle doğrudan ya da dolaylı hiyerarşik, ailevi, ekonomik, kişisel, ortak proje/yayın, tez danışmanlığı veya jüri üyeliği gibi bağımsızlık ve tarafsızlığını zedeleyebilecek ya da böyle bir algı yaratabilecek her türlü bağını, d) <strong>Gizlilik:</strong> Görüşme içeriği, başvuru sahibinin, karşı tarafın ve tanıkların kimlikleri ile sürece ilişkin kayıtların, yalnızca bu Yönergede belirtilen dar istisnalar ve bilgilendirilmiş rıza çerçevesinde korunmasını ve yetkisiz üçüncü kişilerle paylaşılmamasını, e) <strong>Karşı taraf:</strong> Başvuruya konu eylem veya tutumları gerçekleştirdiği ileri sürülen kişiyi ya da ilgili birim/süreci, f) <strong>Kurul:</strong> Bu Yönergenin Üçüncü Bölümünde tanımlanan Karma Danışma ve Denetim Kurulu'nu, g) <strong>Misilleme:</strong> İyi niyetle başvuru yapan, destek alan, bildirimde bulunan, tanıklık yapan veya Ofis/Kurul görevi yürüten kişiye yönelik doğrudan ya da dolaylı cezalandırma, yıldırma, dışlama, haksız not/jüri/değerlendirme değişikliği, görev/burs/ders yükü kısıtlaması, sözleşme yenilememe veya benzeri olumsuz işlem ve tutumları, ğ) <strong>Ofis:</strong> <code>[Üniversite Adı]</code> Kampüs Ombudsmanlık ve Psikolojik Taciz Önleme Ofisi'ni, h) <strong>Önleyici arabuluculuk (gayriresmî çözüm):</strong> Tarafların gönüllü rızasıyla, karar ve yaptırım yetkisi olmayan tarafsız kolaylaştırıcı eşliğinde iletişim kopukluğunu gidermeye, beklentileri netleştirmeye ve sorunun büyümesini önlemeye yönelik gizli görüşme ve mutabakat sürecini, ı) <strong>Psikolojik taciz (mobbing):</strong> Eğitim, araştırma veya çalışma ilişkilerinde, dikey (üstten asta/alttan üste) ya da yatay (akranlar arası) biçimde; bir veya birden fazla kişi tarafından kasıtlı ve <strong>sistematik</strong> olarak yinelenen, hedef kişinin onurunu zedeleyen, aşağılayan, dışlayan, yıldırıcı veya düşmanca bir ortam yaratan, eğitim/çalışma hakkını ya da akademik/mesleki gelişimini engelleyen davranışlar bütününü, i) <strong>Resmî yönlendirme:</strong> Önleyici/gayriresmî kanalla çözülemeyen, ağır ihlal, ayrımcılık, suç şüphesi veya tekrarlayan sistemik örüntü içeren başvuruların —kural olarak başvuru sahibinin bilgilendirilmiş rızasıyla— yetkili etik, disiplin, insan kaynakları veya üst idari/yargı mercilerine yapılandırılmış dosya hâlinde iletilmesini, j) <strong>Tanık / Bildirimci:</strong> Doğrudan hedef olmamakla birlikte olaya tanıklık eden, bilgi veren veya iyi niyetle kurumsal risk bildiriminde bulunan kişiyi, k) <strong>Üniversite / Kurum:</strong> <code>[Üniversite Adı]</code>'nı, l) <strong>Üst Yönetim / Onay Mercii:</strong> Devlet üniversitelerinde Senato'yu, vakıf üniversitelerinde Mütevelli Heyeti (ilgili hâllerde Senato ile eş güdümlü) yapısını ifade eder.</p>
+
+<p>(2) <strong>Mobbing dışı durumlar:</strong> Hukuka, etik ilkelere ve önceden duyurulmuş nesnel ölçütlere uygun yapılan <strong>meşru performans değerlendirmesi</strong>, yapıcı akademik eleştiri, ders/sınav/tez ölçütlerinin uygulanması, tek seferlik ve süreklilik arz etmeyen iletişim anlaşmazlıkları (suç, ağır hakaret veya ayrımcılık içermemek kaydıyla) tek başına psikolojik taciz sayılmaz. Ancak bu süreçlerin orantısız, aşağılayıcı veya ayrımcı biçimde kullanılması inceleme kapsamındadır.</p>
+
+<hr>
+
+<h2 id="ikinci-bölüm">İKİNCİ BÖLÜM <a class="heading-anchor" href="#ikinci-bölüm" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="temel-ilkeler-ve-ioa-uyumlu-bağımsızlık">Temel İlkeler ve IOA Uyumlu Bağımsızlık <a class="heading-anchor" href="#temel-ilkeler-ve-ioa-uyumlu-bağımsızlık" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="bağımsızlık">Bağımsızlık <a class="heading-anchor" href="#bağımsızlık" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 5 –</strong> (1) Ofis; yapısal, işlevsel ve görünüm itibarıyla <code>[Üniversite Adı]</code> içindeki fakülte, enstitü, yüksekokul, meslek yüksekokulu, bölüm, anabilim dalı, İnsan Kaynakları, Hukuk Müşavirliği ve disiplin mercilerinden bağımsız olarak çalışır.</p>
+
+<p>(2) Rektörlük dâhil hiçbir akademik veya idari birim, devam eden bir dosya hakkında Ofis'e talimat veremez, görüşme kaydı talep edemez, inceleme kapsamını daraltamaz veya dosya kapatma yönünde baskı kuramaz.</p>
+
+<p>(3) Ofis; hangi konulara öncelik vereceğini, arabuluculuk oturumlarının yöntemini ve sistemik eğilim raporlarının içeriğini bu Yönerge sınırları içinde özerk biçimde belirler.</p>
+
+<h4 id="tarafsızlık-ve-yansızlık">Tarafsızlık ve Yansızlık <a class="heading-anchor" href="#tarafsızlık-ve-yansızlık" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 6 –</strong> (1) Ofis çalışanları ve Kurul üyeleri; bireysel tarafların (başvuru sahibi, karşı taraf veya yönetimin) savunucusu değil, <strong>adil, eşit, saygılı ve öngörülebilir süreçlerin</strong> güvencesidir.</p>
+
+<p>(2) Taraflara yönelik önyargısız dinleme, eşit bilgilendirme ve olgulara dayalı değerlendirme esastır. Algılanan veya gerçek her türlü çıkar çatışmasından kaçınılır.</p>
+
+<h4 id="gayriresmîlik-ve-resmî-bildirim-notice-oluşturmama-ayrımı">Gayriresmîlik ve Resmî Bildirim (<em>Notice</em>) Oluşturmama Ayrımı <a class="heading-anchor" href="#gayriresmîlik-ve-resmî-bildirim-notice-oluşturmama-ayrımı" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 7 –</strong> (1) Ofis'in önleyici/gayriresmî kanalı; resmî disiplin, idari soruşturma veya yargı süreçlerinin dışında (<em>off-the-record</em>) faaliyet gösteren bir erken çözüm alanıdır.</p>
+
+<p>(2) <strong>Resmî bildirim (<em>notice</em>) oluşturmama kuralı:</strong> Başvuru sahibinin yalnızca önleyici/gayriresmî kanala başvurması, kurum açısından <strong>hukuki tebligat, resmî şikâyet dilekçesi, disiplin soruşturması başlangıcı veya zamanaşımı/hak düşürücü süreleri kesen işlem (<em>notice</em>) anlamına gelmez</strong>.</p>
+
+<p>(3) Ofis bu ayrımı ilk görüşmede ve alındı bildiriminde başvuru sahibine yazılı ve açık biçimde bildirir. Resmî soruşturma başlatılması, hak düşürücü sürelere uyulması veya hukuki koruma talep edilmesi hâlinde başvuru sahibi resmî yönlendirme kanalına ve yetkili dış mercilere ilişkin olarak bilgilendirilir.</p>
+
+<h4 id="gizlilik-ve-dar-istisna-ilkesi">Gizlilik ve Dar İstisna İlkesi <a class="heading-anchor" href="#gizlilik-ve-dar-istisna-ilkesi" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 8 –</strong> (1) Ofis ile yürütülen tüm görüşmeler, yazışmalar, anonim notlar ve arabuluculuk oturumları; kanunların izin verdiği azami ölçüde gizlidir. Başvuru sahibinin açık ve bilgilendirilmiş rızası olmadan kimliği, beyanları veya başvuru yaptığı bilgisi hiçbir birim yöneticisi, danışman, öğretim elemanı, insan kaynakları birimi veya üçüncü kişiyle paylaşılmaz.</p>
+
+<p>(2) Ofis çalışanları, mesleki bağımsızlıklarını korumak amacıyla yürütülen iç idari veya disiplin soruşturmalarında, kanuni zorunluluk bulunmadıkça gizli görüşme içeriklerine ilişkin tanıklık yapmaktan kaçınır.</p>
+
+<p>(3) <strong>Dar istisna:</strong> Gizlilik yükümlülüğü yalnızca aşağıdaki hâllerle sınırlı olarak ve asgari bilgi paylaşımı ilkesiyle aşılabilir: a) Kişinin kendisine veya başkalarına yönelik <strong>önlenemeyen yakın ve ciddi zarar riski</strong> (fiziksel şiddet, ağır tehdit, acil güvenlik tehlikesi vb.) bulunması, b) Yürürlükteki kanunlar uyarınca bildirimi zorunlu ağır suç şüphesi doğması, c) Ofis çalışanı hakkında görevden kaynaklı resmî bir suçlama veya dava açılması nedeniyle savunma hakkının kullanılmasının zorunlu olması.</p>
+
+<p>(4) Dar istisnanın devreye alınması hâlinde, güvenlik riskini artırmadıkça başvuru sahibine mümkün olan en kısa sürede bilgi verilir ve yapılan istisna paylaşımı gerekçesiyle birlikte şifreli kayıt altına alınır.</p>
+
+<h4 id="insan-onuru-masumiyet-karinesi-ve-travmaya-duyarlı-yaklaşım">İnsan Onuru, Masumiyet Karinesi ve Travmaya Duyarlı Yaklaşım <a class="heading-anchor" href="#insan-onuru-masumiyet-karinesi-ve-travmaya-duyarlı-yaklaşım" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 9 –</strong> (1) Sürecin her aşamasında insan onuru, eşitlik, gizlilik, itibar hassasiyeti ve <strong>masumiyet karinesi</strong> gözetilir. Hiçbir kişi, yetkili mercice kesinleşmiş bir karar olmadıkça suçlu ilan edilemez veya damgalanmaz.</p>
+
+<p>(2) Ofis ve Kurul, özellikle güç asimetrisinin yoğun olduğu ve duygusal yıpranma riski taşıyan başvurularda <strong>travmaya duyarlı yaklaşım</strong> (yargılamama, ikincil mağduriyeti önleme, güvenli iletişim ve gerektiğinde psikososyal desteğe yönlendirme) uygular.</p>
+
+<hr>
+
+<h2 id="üçüncü-bölüm">ÜÇÜNCÜ BÖLÜM <a class="heading-anchor" href="#üçüncü-bölüm" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="ofis-yapılanması-kurul-ve-görevler">Ofis Yapılanması, Kurul ve Görevler <a class="heading-anchor" href="#ofis-yapılanması-kurul-ve-görevler" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="kampüs-ombudsmanlık-ve-psikolojik-taciz-önleme-ofisi-ve-raporlama-hattı">Kampüs Ombudsmanlık ve Psikolojik Taciz Önleme Ofisi ve Raporlama Hattı <a class="heading-anchor" href="#kampüs-ombudsmanlık-ve-psikolojik-taciz-önleme-ofisi-ve-raporlama-hattı" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 10 –</strong> (1) <code>[Üniversite Adı]</code> bünyesinde, <strong>Kampüs Ombudsmanlık ve Psikolojik Taciz Önleme Ofisi</strong> kurulur.</p>
+
+<p>(2) Ofis, idari hiyerarşi bakımından herhangi bir fakülte, enstitü, daire başkanlığı veya Rektör Yardımcılığı'na değil; doğrudan <strong>Senato</strong>'ya <em>(vakıf üniversitelerinde Senato ile eş güdümlü olarak <strong>Mütevelli Heyeti</strong>'ne)</em> raporlar.</p>
+
+<p>(3) Ofis, görev alanına giren konularda faaliyet ve sistemik eğilim raporlarını Kurul üzerinden doğrudan Senato / Mütevelli Heyeti'ne sunar. Örnek organizasyon mimarisi için bkz. <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlik-modeli.md</a>.</p>
+
+<h4 id="karma-danışma-ve-denetim-kurulu">Karma Danışma ve Denetim Kurulu <a class="heading-anchor" href="#karma-danışma-ve-denetim-kurulu" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 11 –</strong> (1) Ofis'in bağımsızlığını gözetmek, yıllık anonim şeffaflık raporunu onaylamak, görev süresi ve etik uyum denetimini yürütmek ve sistemik düzeltici önerileri takip etmek üzere <strong>Karma Danışma ve Denetim Kurulu</strong> oluşturulur.</p>
+
+<p>(2) Kurul en az <strong>7 (yedi) en fazla 9 (dokuz) üyeden</strong> oluşur ve aşağıdaki temsil dengesini sağlar: a) Farklı temel alanlardan (mümkünse hukuk, örgütsel psikoloji/psikiyatri, sosyal hizmet veya yönetim bilimleri uzmanlığı bulunan) en az <strong>2 akademik personel temsilcisi</strong>, b) <strong>1 idari personel temsilcisi</strong> (sendika/çalışan temsilciliği mekanizmaları varsa istişare edilerek), c) <strong>1 lisans ve 1 lisansüstü öğrenci temsilcisi</strong> (ilgili öğrenci temsil kurullarınca şeffaf usulle önerilen), ç) Ofis ile doğrudan bağı bulunmayan, yükseköğretim, arabuluculuk, insan hakları veya etik alanında yetkin en az <strong>1 kurum dışı bağımsız gözlemci</strong>, d) Üniversite içinde görev yapan ve aktif yöneticilik/disiplin görevi taşımayan <strong>1 uzman üye</strong> (ihtiyaç hâlinde yedek üyelerle birlikte).</p>
+
+<p>(3) Kurul üyelerinde; kasten işlenmiş bir suçtan mahkûm olmamış olma ve son 5 (beş) yıl içinde disiplin cezası almamış olma şartı aranır. Kurul kararlarında cinsiyet dengesi ve kapsayıcı temsil gözetilir.</p>
+
+<p>(4) Kurul, <strong>bireysel dosyaların gizli içeriklerine veya kimlik bilgilerine erişmez</strong>; yalnızca Ofis'in usul uyumunu, SLA performansını, çıkar çatışması bildirimlerini ve anonimleştirilmiş/toplulaştırılmış sistemik çıktıları denetler.</p>
+
+<h4 id="çift-görev-yasağı-görev-süresi-ve-güvenceler">Çift Görev Yasağı, Görev Süresi ve Güvenceler <a class="heading-anchor" href="#çift-görev-yasağı-görev-süresi-ve-güvenceler" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 12 –</strong> (1) <strong>Çift görev yasağı:</strong> Ofis Başkanı/Ombudsman, Ofis uzmanları ve Kurul üyeleri; görevleri süresince eş zamanlı olarak Rektör, Rektör Yardımcısı, Genel Sekreter, Dekan, Enstitü/Yüksekokul Müdürü, Bölüm/Anabilim Dalı Başkanı, İnsan Kaynakları Yöneticisi, Hukuk Müşaviri, Disiplin Kurulu/Etik Kurul üyesi veya soruşturmacı olarak görev yapamazlar.</p>
+
+<p>(2) Ofis Başkanı/Ombudsman ve Kurul üyeleri <strong>3 (üç) yıl</strong> süreyle seçilir ve en fazla bir dönem daha yeniden seçilebilirler. Görev sürelerinin yarısını aynı anda doldurmamaları için kademeli yenileme (rotasyon) uygulanır.</p>
+
+<p>(3) <strong>Görevden alınmama güvencesi:</strong> Ofis Başkanı/Ombudsman ve Kurul üyeleri, görev süreleri dolmadan gerekçesiz olarak görevden alınamazlar. Görevden alma yalnızca ağır etik ihlal, gizlilik ihlali, görevi kötüye kullanma veya kanuni engelin doğması hâlinde, savunma hakkı tanınarak Kurul'un ve <code>[Onay Mercii]</code>'nin nitelikli çoğunluk (<strong>üçte iki</strong>) kararıyla gerçekleştirilebilir.</p>
+
+<p>(4) Üst düzey yöneticilerin kendisi veya doğrudan yakın çevresi hakkında başvuru yapılması hâlinde; ilgili yönetici Ofis bütçesi, personel değerlendirmesi veya dosya sürecine ilişkin hiçbir karara katılamaz ve Madde 20'deki bağımsız alternatif yönlendirme yolu işletilir.</p>
+
+<h4 id="bütçe-sekreterya-ve-çalışma-mekânı-güvencesi">Bütçe, Sekreterya ve Çalışma Mekânı Güvencesi <a class="heading-anchor" href="#bütçe-sekreterya-ve-çalışma-mekânı-güvencesi" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 13 –</strong> (1) <code>[Üniversite Adı]</code>, Ofis'in bağımsız ve kesintisiz çalışabilmesi için yıllık bütçede <strong>müstakil bir bütçe kalemi</strong> ayırır; bu kalem Ofis'in gizlilik ve arabuluculuk faaliyetleri, eğitim programları, iklim anketi ve gerekli hâlde dış uzman/çevirmen/arabulucu desteği için kullanılır.</p>
+
+<p>(2) Ofis'e; ana yönetim ve İnsan Kaynakları koridorlarından mümkün olduğunca ayrışmış, ses yalıtımlı, engelli erişimine uygun, güvenli ve mahrem görüşme yapılabilecek bir fiziksel mekân ile güvenli çevrim içi görüşme/başvuru altyapısı tahsis edilir.</p>
+
+<p>(3) Ofis'in kendine ait <strong>bağımsız sekreteryası</strong> ve yalnızca Ofis personelinin erişebileceği şifreli/kilitli arşivi bulunur; üniversitenin genel EBYS/ortak sürücü sisteminde başvuru sahibi kimliği içeren gayriresmî kayıt tutulmaz.</p>
+
+<h4 id="ofisin-ve-kurulun-görev-yetki-ve-sınırları">Ofis'in ve Kurul'un Görev, Yetki ve Sınırları <a class="heading-anchor" href="#ofisin-ve-kurulun-görev-yetki-ve-sınırları" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 14 –</strong> (1) Ofis'in görev ve yetkileri şunlardır: a) Gizli, yargılamayan ve tarafsız dinleme, seçenek analizi, hak ve mevzuat bilgilendirmesi sunmak, b) Başvuru sahibinin ve karşı tarafın gönüllü rızasıyla önleyici arabuluculuk ve kolaylaştırıcı iletişim yürütmek, c) Psikolojik danışmanlık, hukuki destek, akademik/tez danışmanlığı veya güvenli barınma/çalışma düzenlemesi ihtiyaçlarında ilgili destek birimlerine koordineli yönlendirme yapmak, ç) Ağır ihlal, ayrımcılık, suç şüphesi veya tekrarlayan örüntü hâllerinde başvuru sahibinin bilgilendirilmiş rızasıyla yapılandırılmış <strong>resmî yönlendirme</strong> dosyası hazırlayıp ilgili yetkili kurullara iletmek, d) 60 ve 180. gün misilleme kontrol takiplerini yürütmek ve geçici koruyucu tedbir önerilerini ilgili tarafsız makamlara iletmek, e) Yıllık zorunlu farkındalık eğitimlerini, anonim kampüs iklim anketini ve yıllık kamuya açık anonim şeffaflık raporunu koordine etmek.</p>
+
+<p>(2) <strong>Yetki sınırları:</strong> Ofis; <strong>disiplin soruşturması açamaz</strong>, tanık veya sanık sıfatıyla zorunlu ifade alamaz, <strong>disiplin/idari ceza veremez</strong>, idari işlemleri doğrudan iptal edemez ve yargı makamları yerine geçerek hukuki karar üretemez.</p>
+
+<hr>
+
+<h2 id="dördüncü-bölüm">DÖRDÜNCÜ BÖLÜM <a class="heading-anchor" href="#dördüncü-bölüm" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="başvuru-inceleme-ve-sla-süreleri">Başvuru, İnceleme ve SLA Süreleri <a class="heading-anchor" href="#başvuru-inceleme-ve-sla-süreleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="çift-kanallı-başvuru-mimarisi">Çift Kanallı Başvuru Mimarisi <a class="heading-anchor" href="#çift-kanallı-başvuru-mimarisi" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 15 –</strong> (1) <code>[Üniversite Adı]</code>'nda başvurular birbirinden kesin çizgilerle ayrılmış iki kanal üzerinden yönetilir: a) <strong>Birinci Kanal — Önleyici, Gizli ve Gayriresmî Çözüm Kanalı:</strong> Hak bilgilendirmesi, iletişim koçluğu, mekik diplomasisi, taraf rızasıyla önleyici arabuluculuk ve erken destek yönlendirmesini kapsar. Kurum açısından <em>notice</em> oluşturmaz ve disiplin siciline işlenmez. b) <strong>İkinci Kanal — Resmî Disiplin ve Etik Yönlendirme Kanalı:</strong> Ağır psikolojik taciz örüntüleri, ayrımcılık, fiziksel/sözel tehdit, araştırma etiği ihlali, misilleme veya önleyici kanalda çözülemeyen uyuşmazlıkların; başvuru sahibinin bilgilendirilmiş rızasıyla yetkili etik, disiplin veya üst inceleme mercilerine iletilmesini kapsar.</p>
+
+<p>(2) Başvuru sahibi, birinci kanalı denemeksizin doğrudan ikinci kanala veya kurum dışı yasal mercilere başvurma hakkına sahiptir. Önleyici kanalda yapılan bir başvuru, başvuru sahibinin sonradan resmî kanala geçmesine engel oluşturmaz.</p>
+
+<h4 id="başvuru-usulü-anonim-bildirim-ve-çapraz-statü-kuralları">Başvuru Usulü, Anonim Bildirim ve Çapraz Statü Kuralları <a class="heading-anchor" href="#başvuru-usulü-anonim-bildirim-ve-çapraz-statü-kuralları" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 16 –</strong> (1) Başvurular; <code>[Güvenli Başvuru Portalı Adresi]</code>, <code>[Ofis Resmî İletişim Adresi]</code>, randevulu yüz yüze görüşme veya kapalı/gizli posta kanalıyla yapılabilir.</p>
+
+<p>(2) Başvuruda şekil şartı aranmaksızın; olayların zaman çizelgesi, varsa iletişim kayıtları/belge özetleri, başvuru sahibinin tercih ettiği kanal ve güvenlik/erişim hassasiyetleri alınır. Yasal süreçler açısından hukuka aykırı ses/görüntü kaydı alınmaması yönünde bilgilendirme yapılır.</p>
+
+<p>(3) <strong>Anonim bildirimler:</strong> Kimlik bilgisi verilmeksizin yapılan bildirimler Ofis tarafından <strong>risk sinyali ve yapısal örüntü izleme</strong> amacıyla kaydedilir. Ancak kimliği belirsiz bir bildirim, tek başına somut savunma hakkını kullanmayı imkânsız kıldığından doğrudan kişi hakkında disiplin cezası üretmez; aynı birimde tekrarlayan anonim sinyaller biriktiğinde Ofis, kimlik ifşa etmeksizin birim düzeyinde önleyici iklim değerlendirmesi ve eğitim müdahalesi önerir.</p>
+
+<p>(4) <strong>Çapraz statü vakaları:</strong> Öğrenci-akademik personel, öğrenci-idari personel veya bursiyer-proje yürütücüsü arasındaki başvurularda; tarafların tabi olduğu farklı mevzuatlar (<code>2547</code> m. 53, m. 54, <code>657</code>, <code>4857</code>, burs şartnamesi) nedeniyle dosyanın iki farklı merciye yönlendirilmesi gerekiyorsa, Ofis koordinasyon ve gizlilik uyum notu ekleyerek mükerrer travmayı azaltır.</p>
+
+<h4 id="ilk-alındı-bildirimi-ve-ön-değerlendirme-sla-2-ve-7-iş-günü">İlk Alındı Bildirimi ve Ön Değerlendirme (SLA: 2 ve 7 İş Günü) <a class="heading-anchor" href="#ilk-alındı-bildirimi-ve-ön-değerlendirme-sla-2-ve-7-iş-günü" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 17 –</strong> (1) <strong>İlk alındı bildirimi (2 iş günü):</strong> Ofis, başvurunun ulaşmasından itibaren en geç <strong>2 (iki) iş günü</strong> içinde başvuru sahibine; <strong>gizli takip numarası</strong>, atanan bağımsız temsilci/uzman bilgisi, Madde 7 kapsamındaki <em>notice</em> ayrımı uyarısı, gizlilik sınırları ve acil destek/yasal süre özetini içeren yazılı alındı bildirimini iletir.</p>
+
+<p>(2) <strong>Ön değerlendirme (7 iş günü):</strong> Ofis, başvurunun ulaşmasından itibaren en geç <strong>7 (yedi) iş günü</strong> içinde ilk görüşmeyi ve ön değerlendirmeyi tamamlayarak aşağıdaki kararlardan birini gerekçesiyle başvuru sahibine bildirir: a) Önleyici danışma, koçluk veya <strong>arabuluculuk sürecinin</strong> başlatılması, b) Eksik bilgi/belge tamamlanması talebi (en fazla 5 iş günü ek süreyle), c) Başvuru sahibinin bilgilendirilmiş rızasıyla <strong>resmî yönlendirme</strong> kanalına aktarım, ç) Başvurunun Yönerge kapsamı dışında kalması hâlinde uygun kurum içi/dışı mercilere rehberlik yapılarak dosyanın kapatılması.</p>
+
+<p>(3) Yakın güvenlik riski, acil sağlık tehdidi veya zamanaşımı süresi dolmak üzere olan vakalarda 2 ve 7 iş günlük süreler beklenmeksizin <strong>ivedilikle</strong> işlem yapılır.</p>
+
+<h4 id="önleyici-arabuluculuk-ve-çözüm-süreci-sla-20-iş-günü">Önleyici Arabuluculuk ve Çözüm Süreci (SLA: 20 İş Günü) <a class="heading-anchor" href="#önleyici-arabuluculuk-ve-çözüm-süreci-sla-20-iş-günü" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 18 –</strong> (1) Önleyici arabuluculuk yalnızca her iki tarafın özgür iradesiyle ve bilgilendirilmiş rızasıyla başlatılır. Ağır şiddet, tehdit, cinsel taciz veya telafisi güç ağır güç asimetrisi bulunan dosyalarda arabuluculuk önerilmez ve taraflar hiçbir biçimde arabuluculuğa zorlanamaz.</p>
+
+<p>(2) Arabuluculuk oturumları, başlangıç kararından itibaren en geç <strong>20 (yirmi) iş günü</strong> içinde tamamlanır (tarafların ortak yazılı rızasıyla bir defaya mahsus en fazla 10 iş günü uzatılabilir).</p>
+
+<p>(3) Süreç sonunda; a) Mutabakat sağlanması hâlinde, tarafların onayladığı ve yalnızca gelecekteki çalışma/iletişim düzenini tanımlayan <strong>gizli mutabakat özeti</strong> hazırlanır; bu belge disiplin suçu ikrarı olarak kullanılamaz. b) Mutabakat sağlanamaması veya taraflardan birinin çekilmesi hâlinde, gerekçesiz olarak <strong>kapanış notu</strong> düzenlenir ve başvuru sahibine resmî yönlendirme ile dış başvuru hakları yeniden hatırlatılır.</p>
+
+<h4 id="resmî-disiplin-ve-etik-yönlendirmesi">Resmî Disiplin ve Etik Yönlendirmesi <a class="heading-anchor" href="#resmî-disiplin-ve-etik-yönlendirmesi" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 19 –</strong> (1) Resmî yönlendirme tercih edildiğinde veya önleyici kanalda ağır ihlal/tekrarlayan örüntü saptandığında Ofis; başvuru sahibinin bilgilendirilmiş rızasıyla yalnızca gerekli olguları, tarih dizinini, risk/tedbir önerisini ve ilgili mevzuat atfını içeren <strong>yapılandırılmış yönlendirme dosyasını</strong> yetkili mercilere (<code>2547</code> m. 53/53-A/54 uyarınca disiplin veya Bilimsel Araştırma ve Yayın Etiği Kurulu; <code>657</code>/<code>4857</code> kapsamında ilgili yetkili makamlar) gizli zarf/şifreli kanal üzerinden iletir.</p>
+
+<p>(2) Ofis, gayriresmî görüşme sırasında alınan kişisel notları ve duygusal aktarım kayıtlarını resmî yönlendirme dosyasına <strong>dâhil etmez</strong>.</p>
+
+<p>(3) <strong>Zamanaşımı ve süre hatırlatması:</strong> Ofis, resmî yönlendirme veya kapanış bildiriminde başvuru sahibine ilgili kanunlardaki hak düşürücü ve zamanaşımı sürelerini <em>(ör. <code>2547</code> sayılı Kanun m. 53/C uyarınca uyarma, kınama, aylıktan/ücretten kesme ve kademe ilerlemesinin durdurulmasında öğrenmeden itibaren <strong>1 ay</strong>, öğretim mesleğinden/kamu görevinden çıkarmada <strong>6 ay</strong> soruşturmaya başlama süresi ile fiilden itibaren <strong>2 yıl / 6 yıl</strong> ceza zamanaşımı; idari yargı ve iş hukuku arabuluculuk/dava süreleri)</em> yazılı olarak hatırlatır ve güncel süreleri hukukçudan/resmî mevzuattan teyit etmesini önerir.</p>
+
+<h4 id="çıkar-çatışmasında-otomatik-çekilme">Çıkar Çatışmasında Otomatik Çekilme <a class="heading-anchor" href="#çıkar-çatışmasında-otomatik-çekilme" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 20 –</strong> (1) Ofis çalışanı veya Kurul üyesi, bir dosya hakkında Madde 4(1)(ç) kapsamında gerçek veya algılanan çıkar çatışması bulunduğunu fark ettiğinde —tarafların itirazını beklemeksizin— <strong>derhâl ve otomatik olarak çekilir</strong>.</p>
+
+<p>(2) Taraflar da somut gerekçeyle reddi hâkimi andıran tarafsızlık çekincesini Kurul'a iletebilir. Çekilme veya çekince kabulü hâlinde dosya yedek uzman/üyeye devredilir.</p>
+
+<p>(3) Şikâyetin <strong>Ofis Başkanı/Ombudsman, Kurul üyesi, Rektör veya üst yönetim üyesi</strong> hakkında olması hâlinde; ilgili kişi süreçten tamamen dışlanır ve dosya, Kurul'un çatışmasız üyeleri ile <strong>kurum dışı bağımsız gözlemcinin</strong> gözetiminde özel olarak görevlendirilen bağımsız arabulucu/uzman tarafından yürütülür veya doğrudan üst yetkili dış/yargısal mekanizmalar hakkında bilgilendirme yapılır.</p>
+
+<h4 id="iyi-niyetli-başvuru-güvencesi-ve-kötü-niyetli-bildirimler">İyi Niyetli Başvuru Güvencesi ve Kötü Niyetli Bildirimler <a class="heading-anchor" href="#iyi-niyetli-başvuru-güvencesi-ve-kötü-niyetli-bildirimler" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 21 –</strong> (1) <strong>İyi niyet güvencesi:</strong> İyi niyetle yapılan bir başvurunun delil yetersizliği, hukuki eşiğe ulaşmama veya farklı yorumlanma nedeniyle reddedilmesi hâlinde başvuru sahibi, bildirimci veya tanıklar <strong>kesinlikle cezalandırılamaz</strong>, olumsuz sicil/değerlendirme notu alamaz ve herhangi bir idari/akademik baskıya maruz bırakılamaz.</p>
+
+<p>(2) <strong>Asılsız / kötü niyetli bildirimler:</strong> Yalnızca kasten uydurulmuş, gerçeğe aykırı olduğu somut kanıtlarla ortaya konulmuş ve karşı tarafa zarar verme amacı taşıyan <strong>kötü niyetli (iftira niteliğinde)</strong> bildirimler bakımından; ilgili kişiye tam savunma hakkı tanınarak genel disiplin hükümlerinin uygulanması ve karşı tarafın yasal hakları saklıdır. Ofis bu tespiti tek başına yapıp ceza veremez; yalnızca yetkili disiplin merciine bildirimde bulunabilir.</p>
+
+<hr>
+
+<h2 id="beşinci-bölüm">BEŞİNCİ BÖLÜM <a class="heading-anchor" href="#beşinci-bölüm" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="gizlilik-misilleme-koruması-ve-geçici-tedbirler">Gizlilik, Misilleme Koruması ve Geçici Tedbirler <a class="heading-anchor" href="#gizlilik-misilleme-koruması-ve-geçici-tedbirler" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="geçici-koruyucu-ve-izleme-tedbirleri">Geçici Koruyucu ve İzleme Tedbirleri <a class="heading-anchor" href="#geçici-koruyucu-ve-izleme-tedbirleri" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 22 –</strong> (1) Başvuru sahibinin veya tanıkların; a) <strong>Notlandırma, sınav, ödev, staj veya laboratuvar değerlendirmesi</strong>, b) <strong>Tez konusu, yeterlik sınavı, tez izleme komitesi veya savunma jürisi</strong>, c) <strong>Ders yükü, nöbet, görevlendirme, proje rolü veya burs sürekliliği</strong>, ç) <strong>Akademik/idari performans değerlendirmesi, kadro/yükseltilme veya sözleşme yenileme</strong> süreçlerinde olağan dışı veya cezalandırıcı değişiklik riskiyle karşılaşması hâlinde, Ofis'in önerisiyle <strong>geçici izleme veya koruyucu tedbir</strong> devreye alınabilir.</p>
+
+<p>(2) Geçici tedbirler; karşı tarafı cezalandırma veya peşinen suçlu ilan etme amacı taşımaz; eğitim ve çalışma sürekliliğini korumaya yönelik geçici ve orantılı düzenlemelerdir <em>(ör. bağımsız ikinci okuyucu/değerlendirici atanması, jüri bileşiminin gözden geçirilmesi, iletişim kanallarının yazılı ve şeffaf hâle getirilmesi, danışman/çalışma grubu değişikliği kolaylaştırması, geçici mekân veya mesai düzenlemesi)</em>.</p>
+
+<p>(3) Geçici tedbirler en fazla <strong>90 (doksan) gün</strong> için önerilir; gerektiğinde gerekçe yenilenerek gözden geçirilir ve nihai sonuç kesinleştiğinde yeniden değerlendirilir.</p>
+
+<h4 id="misilleme-yasağı-ve-korunan-kişiler">Misilleme Yasağı ve Korunan Kişiler <a class="heading-anchor" href="#misilleme-yasağı-ve-korunan-kişiler" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 23 –</strong> (1) İyi niyetle başvuru yapan, danışma/destek alan, bildirimde bulunan, tanıklık yapan, geçici tedbir talep eden veya Ofis/Kurul görevi yürüten hiç kimseye karşı doğrudan ya da dolaylı <strong>misilleme</strong> yapılamaz.</p>
+
+<p>(2) Sosyal/akademik dışlama, bilgi ve veri erişiminin kesilmesi, haksız iş yükü artışı veya görevden el çektirme, yazarlık/katkı hakkının yok sayılması, olumsuz referans verme tehdidi veya haklı/nesnel gerekçe sunulmaksızın sözleşme yenilememe girişimleri misilleme şüphesi oluşturur.</p>
+
+<p>(3) Misilleme iddiaları, <strong>asıl başvurudan bağımsız olarak ve öncelikli biçimde</strong> incelenir. Misilleme yasağını ihlal edenler hakkında tabi oldukları disiplin mevzuatı (<code>2547</code> m. 53/54, <code>657</code> m. 125, <code>4857</code> ve sözleşme hükümleri) uyarınca süreç başlatılır.</p>
+
+<h4 id="60-ve-180-gün-takip-kontrolleri">60. ve 180. Gün Takip Kontrolleri <a class="heading-anchor" href="#60-ve-180-gün-takip-kontrolleri" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 24 –</strong> (1) Dosyanın kapanmasından, mutabakat özetinin imzalanmasından veya resmî yönlendirmeden itibaren <strong>60 ıncı ve 180 inci günlerde</strong> Ofis; başvuru sahibinin onayladığı güvenli iletişim kanalı üzerinden kısa ve gizli bir <strong>misilleme kontrol takibi</strong> gerçekleştirir.</p>
+
+<p>(2) Bu kontrolde özellikle Madde 22(1)'de sayılan not, tez/jüri, görev, burs, performans ve sözleşme süreçlerinde olağan dışı bir değişiklik olup olmadığı sorulur; gerekli hâllerde tanıklar için de anonim güven kontrolü yapılır.</p>
+
+<p>(3) Risk sinyali saptanması hâlinde Ofis, yeniden önleyici koruma, geçici izleme tedbiri veya resmî yönlendirme adımlarını ivedilikle devreye alır.</p>
+
+<h4 id="kişisel-verilerin-korunması-kvkk-saklama-imha-ve-erişim-kısıtı">Kişisel Verilerin Korunması (KVKK), Saklama, İmha ve Erişim Kısıtı <a class="heading-anchor" href="#kişisel-verilerin-korunması-kvkk-saklama-imha-ve-erişim-kısıtı" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 25 –</strong> (1) Ofis ve Kurul tarafından işlenen tüm kişisel ve özel nitelikli kişisel veriler, <strong>6698 sayılı KVKK</strong>'ya uygun olarak; belirli, açık ve meşru amaçlar doğrultusunda, amaçla bağlantılı, sınırlı ve ölçülü biçimde işlenir. Veri sorumlusu yükümlülükleri ve aydınlatma metinleri <code>[Üniversite Adı]</code> Veri Saklama ve İmha Politikası ile uyumlu yürütülür.</p>
+
+<p>(2) <strong>Erişim kısıtı ("bilmesi gereken" ilkesi):</strong> Başvuru dosyalarına yalnızca dosya ile görevlendirilen Ofis çalışanı ve zorunlu yedek görevli, <strong>çok faktörlü kimlik doğrulamalı ve erişim loglu</strong> şifreli ortamda erişebilir. Bilgi İşlem veya sistem yöneticileri dahi düz metin hâlindeki başvuru içeriklerine erişemez.</p>
+
+<p>(3) <strong>Saklama ve imha süreleri:</strong> a) <strong>Gayriresmî/önleyici kanal ham notları:</strong> Arabuluculuk veya danışma oturumlarına ait geçici çalışma notları, dosya kapanışından sonra —mevzuatta daha uzun zorunlu süre yoksa— en geç <strong>30 (otuz) iş günü</strong> içinde güvenli biçimde imha edilir; yalnızca kimlikten arındırılmış istatistiksel özet (eksen kodu, SLA süresi, kanal ve sonuç türü) tutulur. b) <strong>Yapılandırılmış yönlendirme ve arşiv kayıtları:</strong> Resmî yönlendirmeye konu dosya özetleri, alındı/kapanış kayıtları, gizlilik istisnası tutanakları ve 60./180. gün takip sonuçları, özel korunaklı ve erişim kısıtlı arşivde <strong>en az 5 (beş) yıl</strong> <em>(daha uzun yasal zamanaşımı veya devam eden yargı süreci bulunması hâlinde süreç kesinleşinceye kadar)</em> saklanır; sürenin sonunda KVKK'ya uygun olarak silinir, yok edilir veya geri döndürülemez biçimde anonimleştirilir.</p>
+
+<p>(4) Yıllık şeffaflık raporu ve iklim anketi verileri hiçbir koşulda kişisel veri veya tekilleştirilebilir meta veri (IP adresi, kesin saat damgası, cihaz bilgisi, benzersiz program-yıl-danışman kesişimi vb.) içermez.</p>
+
+<hr>
+
+<h2 id="altinci-bölüm">ALTINCI BÖLÜM <a class="heading-anchor" href="#altinci-bölüm" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="önleyici-eğitim-iklim-ölçümü-ve-yıllık-şeffaflık-raporu">Önleyici Eğitim, İklim Ölçümü ve Yıllık Şeffaflık Raporu <a class="heading-anchor" href="#önleyici-eğitim-iklim-ölçümü-ve-yıllık-şeffaflık-raporu" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="yıllık-zorunlu-farkındalık-oryantasyon-ve-uzmanlık-eğitimleri">Yıllık Zorunlu Farkındalık, Oryantasyon ve Uzmanlık Eğitimleri <a class="heading-anchor" href="#yıllık-zorunlu-farkındalık-oryantasyon-ve-uzmanlık-eğitimleri" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 26 –</strong> (1) <code>[Üniversite Adı]</code>, <strong>2025/3 sayılı Cumhurbaşkanlığı Genelgesi</strong> ve yürütülen uluslararası araştırma fonu/Cinsiyet Eşitliği Planı (<em>Horizon Europe GEP</em> vb.) taahhütleriyle uyumlu olarak her akademik yılda aşağıdaki eğitimleri düzenler: a) <strong>Öğrenci oryantasyon modülü:</strong> Kayıt yaptıran tüm ön lisans, lisans ve lisansüstü öğrencilere; psikolojik taciz, sınır ihlali, dijital saygınlık, başvuru kanalları ve misilleme korumasına ilişkin erişilebilir eğitim, b) <strong>Personel yıllık farkındalık eğitimi:</strong> Tüm akademik, idari, sözleşmeli, kısmi zamanlı personel ve bursiyerlere yönelik yıllık zorunlu farkındalık modülü, c) <strong>Yönetici ve tez danışmanı eğitimi:</strong> Bölüm/anabilim dalı başkanları, dekanlar, enstitü yöneticileri, laboratuvar sorumluları ve lisansüstü tez danışmanlarına yönelik güç asimetrisi, yapıcı geri bildirim, mentorluk sözleşmesi ve erken çatışma yönetimi eğitimi, ç) <strong>Ofis ve Kurul üyeleri uzmanlık eğitimi:</strong> Göreve başlayan tüm Ofis çalışanları ve Kurul üyelerine yönelik vaka yönetimi, tarafsızlık, travmaya duyarlı yaklaşım, KVKK ve istatistiksel gizlilik (<code>k &gt;= 10</code>) eğitimi.</p>
+
+<p>(2) Eğitimlere katılım oranları ve içerik güncellemeleri yıllık şeffaflık raporunda toplulaştırılmış biçimde yayımlanır.</p>
+
+<h4 id="anonim-kampüs-iklim-anketi">Anonim Kampüs İklim Anketi <a class="heading-anchor" href="#anonim-kampüs-iklim-anketi" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 27 –</strong> (1) Tekil ihbar kanallarının misilleme kaygısı nedeniyle yakalayamadığı yapısal riskleri erken tespit etmek amacıyla, yılda en az bir kez (tercihen sınav haftaları dışında) <strong>anonim kampüs iklim anketi</strong> uygulanır. Örnek ölçüm havuzu için bkz. <a href="kampus-iklim-anketi.html">kampus-iklim-anketi.md</a>.</p>
+
+<p>(2) Anket bireyleri veya tekil sorumluları tespit etme amacıyla değil, birim düzeyindeki <strong>yapısal ve kültürel risk eğilimlerini</strong> izlemek amacıyla tasarlanır. Ad-soyad, e-posta, öğrenci/sicil numarası, IP adresi veya tek kişiyi işaret edebilecek dar demografik kesişimler toplanmaz.</p>
+
+<p>(3) Ham verilere yalnızca Ofis bünyesindeki bağımsız analiz ekibi erişir. Birim ortalamalarının kutuplaşmayı gizlemesini önlemek için ortalamanın yanında <strong>medyan, çeyrekler arası aralık (IQR) ve düşük skor oranı (<em>Bottom-2-Box</em>)</strong> birlikte değerlendirilir. Güvenlik ve misilleme boyutlarında tanımlanan kritik eşiklerin altına düşen birimlerde, bireysel suçlama yapılmaksızın bağımsız süreç iyileştirme ve eğitim görüşmesi başlatılır.</p>
+
+<h4 id="yıllık-kamuya-açık-anonim-şeffaflık-raporu-k-10-ve-ikincil-hücre-bastırma">Yıllık Kamuya Açık Anonim Şeffaflık Raporu (<code>k &gt;= 10</code> ve İkincil Hücre Bastırma) <a class="heading-anchor" href="#yıllık-kamuya-açık-anonim-şeffaflık-raporu-k-10-ve-ikincil-hücre-bastırma" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 28 –</strong> (1) Ofis, her akademik yılın bitimini izleyen en geç <strong>90 (doksan) gün</strong> içinde, Kurul tarafından incelenip onaylanan <strong>Yıllık Anonim Şeffaflık Raporu</strong>'nu <code>[Üniversite Adı]</code> resmî web sitesinde kamuoyuna açık ve makinece okunabilir (CSV/JSON) biçimde yayımlar. İstatistiksel ifşa kontrolü ve açık veri şeması standartları için bkz. <a href="../arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.html">olcum-metodolojisi-ve-acik-veri-standardi.md</a>.</p>
+
+<p>(2) Raporda asgari olarak şu başlıklar yer alır: a) <strong>Eksen bazlı</strong> başvuru sayıları (<code>OA</code> Öğrenci-Akademisyen, <code>AA</code> Akademisyen-Akademisyen, <code>AD</code> Akran/Dijital, <code>ID</code> İdari/İşyeri İlişkileri), b) Önleyici kanal ile resmî yönlendirme kanalı dağılımları ve arabuluculuk/kapanış oranları, c) İlk yanıt, ön değerlendirme ve sonuçlandırma sürelerinin uç değerlerden arındırılmış dağılımları (<strong>medyan, IQR ve p90</strong>), ç) Gizlilik ihlali ve misilleme şikâyeti sayıları ile 60./180. gün takip tamamlama oranları, d) Anonim kampüs iklim anketinin toplulaştırılmış boyut skorları, katılım oranları ve önceki yılla eğilim karşılaştırması, e) Tekrarlayan yapısal kök nedenler, Üst Yönetime sunulan düzeltici önlem önerileri ve bunların tamamlanma durumu.</p>
+
+<p>(3) <strong>k-Anonimlik (<code>k &gt;= 10</code>) ve hücre bastırma kuralları:</strong> a) <strong>Üst birim birleştirme:</strong> <code>10</code>'un altında başvuru veya anket yanıtı bulunan bölüm, anabilim dalı, laboratuvar veya alt gruplar tek başına raporlanmaz; mantıksal bir üst kümeye (<code>DIGER-BIRLESTIRILMIS</code> veya fakülte/kampüs düzeyi) birleştirilir. b) <strong>Birincil bastırma:</strong> <code>0 &lt; n &lt; 10</code> olan tüm sayım ve kırılım hücreleri bastırılır. Sıfır (<code>n = 0</code>) hücreleri de satır/sütun toplamlarından sızıntı doğurup doğurmadığı yönünden denetlenir. c) <strong>İkincil (tamamlayıcı) bastırma:</strong> Bastırılmış bir hücrenin bulunduğu her satır ve sütunda, gizli değerin toplamdan çıkarma yoluyla geri hesaplanmasını (<em>residual disclosure</em>) engellemek amacıyla <strong>en az bir ek hücre daha</strong> (mümkünse 2×2 blok deseninde) bastırılır. ç) <strong>Homojenlik kuralı:</strong> <code>n &gt;= 10</code> olsa dahi tüm yanıtların tek bir kategoride toplandığı (%100 veya karşı kategorilerin toplam <code>&lt; 5</code> kişi olduğu) hâllerde kesin yüzde yerine <code>&gt; %90</code> veya <code>&lt; %10</code> aralığı yayımlanır. d) <strong>Tek tip bastırma etiketi ve statik yayın:</strong> Kamuya açık dosyalarda birincil ve ikincil bastırma ayrı etiketlenmez; tamamı tek tip kodla (<code>SUPPRESSED_K10</code> / <code>*</code>) işaretlenir ve yıllar arası fark saldırısını önlemek için etkileşimli dar filtreli panolar yerine denetlenmiş statik yıllık tablolar yayımlanır. e) <strong>Açık uçlu metin koruması:</strong> Serbest metin yanıtları veya başvuru özetleri hiçbir koşulda ham hâliyle yayımlanmaz; PII temizliği yapıldıktan sonra yalnızca en az <code>k &gt;= 10</code> farklı kayıtta tekrarlanan temalar anonim olarak özetlenir.</p>
+
+<hr>
+
+<h2 id="yedinci-bölüm">YEDİNCİ BÖLÜM <a class="heading-anchor" href="#yedinci-bölüm" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="çeşitli-ve-son-hükümler">Çeşitli ve Son Hükümler <a class="heading-anchor" href="#çeşitli-ve-son-hükümler" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="disiplin-ve-yargı-yollarının-saklılığı">Disiplin ve Yargı Yollarının Saklılığı <a class="heading-anchor" href="#disiplin-ve-yargı-yollarının-saklılığı" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 29 –</strong> (1) Bu Yönerge kapsamındaki Ofis mekanizması, kişilerin anayasal ve kanuni başvuru haklarını hiçbir biçimde kısıtlamaz, ertelemez veya tüketme şartına bağlamaz.</p>
+
+<p>(2) Başvuru sahibinin; kurum içi resmî disiplin/etik mercilerine, <strong>Yükseköğretim Kurulu (YÖK)</strong>'na, <strong>CİMER</strong>'e, <strong>ALO 170</strong>'e, <strong>TBMM Dilekçe Komisyonu</strong>'na, ayrımcılık temelli hâllerde <strong>6701 sayılı Kanun</strong> kapsamında <strong>Türkiye İnsan Hakları ve Eşitlik Kurumu (TİHEK)</strong>'na, devlet üniversitesi işlemleri bakımından <strong>6328 sayılı Kanun</strong> kapsamında <strong>Kamu Denetçiliği Kurumu (KDK)</strong>'na, iş hukuku kapsamındaki çalışanlar için <strong>zorunlu/ihtiyari arabuluculuk ve İş Mahkemelerine</strong>, idari işlemler için <strong>İdare Mahkemelerine</strong> ve suç teşkil eden fiillerde <strong>Cumhuriyet Başsavcılıklarına</strong> başvurma hakları saklıdır.</p>
+
+<h4 id="gözden-geçirme-ve-hüküm-bulunmayan-hâller">Gözden Geçirme ve Hüküm Bulunmayan Hâller <a class="heading-anchor" href="#gözden-geçirme-ve-hüküm-bulunmayan-hâller" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 30 –</strong> (1) Bu Yönerge; paydaş geri bildirimleri, yıllık anonim şeffaflık raporu bulguları ve güncel mevzuat değişiklikleri ışığında en geç <strong>2 (iki) yılda bir</strong> Kurul ve <code>[Onay Mercii]</code> tarafından gözden geçirilir.</p>
+
+<p>(2) Bu Yönergede hüküm bulunmayan hâllerde; <code>2547</code> sayılı Yükseköğretim Kanunu, <code>2025/3</code> sayılı Cumhurbaşkanlığı Genelgesi, ilgili disiplin/iş/idare/KVKK mevzuatı ve <code>[Üniversite Adı]</code>'nın ilgili diğer düzenlemeleri uygulanır.</p>
+
+<h4 id="geçiş-hükmü">Geçiş Hükmü <a class="heading-anchor" href="#geçiş-hükmü" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>GEÇİCİ MADDE 1 –</strong> (1) Bu Yönergenin yürürlüğe girdiği tarihten önce <code>[Üniversite Adı]</code> bünyesinde kurulmuş bulunan psikolojik taciz destek birimi veya benzeri kurullarda görülmekte olan mevcut başvurular, ilgili başvuru sahibinin yazılı tercihi doğrultusunda mevcut usulle sonuçlandırılır veya yeni Ofis'e gizlilik güvenceleri korunarak devredilir.</p>
+
+<p>(2) Kampüs Ombudsmanlık ve Psikolojik Taciz Önleme Ofisi ile Karma Danışma ve Denetim Kurulu, bu Yönergenin yürürlüğe girmesinden itibaren en geç <strong>90 (doksan) gün</strong> içinde oluşturulur; ilk yıllık anonim şeffaflık raporu takip eden akademik yıl sonunda yayımlanır.</p>
+
+<p>(3) Mevcut öğrenci toplulukları davranış kuralları, lisansüstü danışmanlık/mentorluk yönergeleri ve varsa toplu iş sözleşmeleri, bu Yönergenin yürürlüğe girmesini izleyen <strong>6 (altı) ay</strong> içinde gözden geçirilerek uyumlu hâle getirilir.</p>
+
+<h4 id="yürürlük">Yürürlük <a class="heading-anchor" href="#yürürlük" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 31 –</strong> (1) Bu Yönerge, <code>[Üniversite Adı]</code> <code>[Senatosu&#x27;nun / Mütevelli Heyeti&#x27;nin]</code> <code>[GG.AA.YYYY]</code> tarihli ve <code>[Sayı]</code> sayılı kararı ile kabul edildiği tarihte yürürlüğe girer.</p>
+
+<h4 id="yürütme">Yürütme <a class="heading-anchor" href="#yürütme" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p><strong>MADDE 32 –</strong> (1) Bu Yönerge hükümlerini; Ofis'in bağımsızlık, gizlilik ve çift görev yasağı güvencelerine halel getirmeksizin, idari koordinasyon ve kaynak sağlama yönünden <code>[Üniversite Adı]</code> Rektörü, denetim ve gözetim yönünden ise Senato / Mütevelli Heyeti adına Karma Danışma ve Denetim Kurulu yürütür.</p>
+
+<hr>
+
+<h2 id="senato-uyarlama-notları-tablosu-devlet-vs-vakıf-üniversitesi">Senato Uyarlama Notları Tablosu (Devlet vs. Vakıf Üniversitesi) <a class="heading-anchor" href="#senato-uyarlama-notları-tablosu-devlet-vs-vakıf-üniversitesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Uyarlama öncesinde her üniversitenin hukuki statüsüne göre aşağıdaki farklar mutlaka <a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">mevzuat-ozeti.md</a> ve <a href="../arastirmalar/turkiye-universite-politika-ve-birimleri.html">turkiye-universite-politika-ve-birimleri.md</a> ile karşılaştırılmalıdır:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Uyarlama Başlığı</th><th style="text-align:left">Devlet Üniversitesi Uyarlaması</th><th style="text-align:left">Vakıf Üniversitesi Uyarlaması</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Onay ve Raporlama Hattı (m. 10, 31, 32)</strong></td><td style="text-align:left">Senato kararıyla yürürlüğe alınır (<code>2547</code> m. 14). Ofis doğrudan <strong>Senato</strong>'ya raporlar; Rektörlük talimat veremez.</td><td style="text-align:left">Senato'nun önerisi ve <strong>Mütevelli Heyeti</strong>'nin bütçe/kuruluş onayıyla yürürlüğe alınır; Ofis, İK ve Mütevelli/Rektör günlük yönetiminden ayrık olarak Senato + Mütevelli eş güdümünde raporlar.</td></tr>
+<tr><td style="text-align:left"><strong>Personel Mevzuatı ve Disiplin (m. 3, 19, 23)</strong></td><td style="text-align:left">Akademik personel: <code>2547</code> m. 53 (m. 53/A araştırma etiği, m. 53/C zamanaşımı). İdari personel: <code>657</code> m. 21 ve m. 125.</td><td style="text-align:left">Akademik personel: <code>2547</code> (kamu görevi ve disiplin yönleri) + <code>6098</code> TBK m. 417. İdari/destek personel: <code>4857</code> İş Kanunu + <code>6098</code> TBK m. 417.</td></tr>
+<tr><td style="text-align:left"><strong>Yargı ve Dış Denetim Kanalları (m. 29)</strong></td><td style="text-align:left">İptal/tam yargı davaları <strong>İdare Mahkemesi</strong> (Anayasa m. 129); ücretsiz hakkaniyet incelemesi için <strong>KDK (6328)</strong>; ayrımcılıkta <strong>TİHEK (6701)</strong>.</td><td style="text-align:left">Akademik personel uyuşmazlıklarında <strong>İdare Mahkemesi</strong> <em>(yerleşik Uyuşmazlık Mahkemesi içtihadı)</em>; idari/destek personelde <strong>Arabuluculuk ve İş Mahkemesi</strong>; KDK erişimi işlem niteliğine göre sınırlı olabilir; ayrımcılıkta <strong>TİHEK (6701)</strong>.</td></tr>
+<tr><td style="text-align:left"><strong>Sözleşme Güvencesi ve Misilleme Koruması (m. 22–24)</strong></td><td style="text-align:left">Atama, kadro, görevlendirme, tez jürisi, ders yükü ve sicil/disiplin zamanaşımı riskleri öncelikli izlenir.</td><td style="text-align:left">Belirli süreli sözleşme yenilememe, performans primi kesintisi veya proje/burs fonu kesilmesi risklerine karşı <strong>nesnel gerekçe ve üst kurul inceleme</strong> şartı eklenmesi önerilir.</td></tr>
+<tr><td style="text-align:left"><strong>Müstakil Bütçe ve Arşiv (m. 13, 25)</strong></td><td style="text-align:left">Strateji Geliştirme Daire Başkanlığı bütçe kodunda müstakil ödenek tanımlanır; genel EBYS yerine ayrı erişim kısıtlı arşiv kullanılır.</td><td style="text-align:left">Mütevelli bütçesinde ayrı onaylı kalem açılır; İK/kurumsal bulut sistemlerinden mantıksal olarak izole edilmiş şifreli arşiv ve KVKK sorumluluk dağılımı tanımlanır.</td></tr>
+<tr><td style="text-align:left"><strong>Toplu İş Sözleşmesi ve Mevcut Birimler (Geçici m. 1)</strong></td><td style="text-align:left">Varsa sürekli işçi TİS hükümlerine ve mevcut CİTÖK/CİTÖB veya Etik/Araştırma Etiği kurullarına açık köprü kurulur.</td><td style="text-align:left">Mevcut Etik Hat, İK davranış kuralları veya CİTÖB/SHARP/Esenlik ofisleri ile yetki çakışması giderilir; gayriresmî dinleme ile resmî disiplin hattı ayrıştırılır.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="ilgili-belgeler-ve-kaynaklar">İlgili Belgeler ve Kaynaklar <a class="heading-anchor" href="#ilgili-belgeler-ve-kaynaklar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli</a></li>
+<li><a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Güncel Mevzuat Özeti</a></li>
+<li><a href="../arastirmalar/uluslararasi-modeller-ve-kiyaslama.html">Uluslararası Modeller ve Türkiye (2547 / YÖK) Uyarlama Raporu</a></li>
+<li><a href="../arastirmalar/turkiye-universite-politika-ve-birimleri.html">Türkiye'deki Üniversitelerde Psikolojik Taciz Politikaları ve Birimleri Kıyaslaması</a></li>
+<li><a href="../arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.html">Ölçüm Metodolojisi, k-Anonimlik (<code>k &gt;= 10</code>) ve Yıllık Şeffaflık Raporu Açık Veri Şeması</a></li>
+<li><a href="kampus-iklim-anketi.html">Anonim Kampüs İklim Anketi (Erken Uyarı Aracı)</a></li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="olay-gunlugu-sablonu.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Olay Günlüğü Şablonu</span></a><a class="pager-next" href="proje-yazarlik-ve-katki-protokolu.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Proje Yazarlık, Katkı ve Veri Erişim Protokolü</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#birinci-bölüm">BİRİNCİ BÖLÜM</a></li>
+<li class="toc-h3"><a href="#amaç-kapsam-dayanak-ve-tanımlar">Amaç, Kapsam, Dayanak ve Tanımlar</a></li>
+<li class="toc-h2"><a href="#ikinci-bölüm">İKİNCİ BÖLÜM</a></li>
+<li class="toc-h3"><a href="#temel-ilkeler-ve-ioa-uyumlu-bağımsızlık">Temel İlkeler ve IOA Uyumlu Bağımsızlık</a></li>
+<li class="toc-h2"><a href="#üçüncü-bölüm">ÜÇÜNCÜ BÖLÜM</a></li>
+<li class="toc-h3"><a href="#ofis-yapılanması-kurul-ve-görevler">Ofis Yapılanması, Kurul ve Görevler</a></li>
+<li class="toc-h2"><a href="#dördüncü-bölüm">DÖRDÜNCÜ BÖLÜM</a></li>
+<li class="toc-h3"><a href="#başvuru-inceleme-ve-sla-süreleri">Başvuru, İnceleme ve SLA Süreleri</a></li>
+<li class="toc-h2"><a href="#beşinci-bölüm">BEŞİNCİ BÖLÜM</a></li>
+<li class="toc-h3"><a href="#gizlilik-misilleme-koruması-ve-geçici-tedbirler">Gizlilik, Misilleme Koruması ve Geçici Tedbirler</a></li>
+<li class="toc-h2"><a href="#altinci-bölüm">ALTINCI BÖLÜM</a></li>
+<li class="toc-h3"><a href="#önleyici-eğitim-iklim-ölçümü-ve-yıllık-şeffaflık-raporu">Önleyici Eğitim, İklim Ölçümü ve Yıllık Şeffaflık Raporu</a></li>
+<li class="toc-h2"><a href="#yedinci-bölüm">YEDİNCİ BÖLÜM</a></li>
+<li class="toc-h3"><a href="#çeşitli-ve-son-hükümler">Çeşitli ve Son Hükümler</a></li>
+<li class="toc-h2"><a href="#senato-uyarlama-notları-tablosu-devlet-vs-vakıf-üniversitesi">Senato Uyarlama Notları Tablosu (Devlet vs. Vakıf Üniversitesi)</a></li>
+<li class="toc-h2"><a href="#ilgili-belgeler-ve-kaynaklar">İlgili Belgeler ve Kaynaklar</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

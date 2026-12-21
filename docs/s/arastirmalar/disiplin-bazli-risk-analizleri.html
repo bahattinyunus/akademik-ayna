@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Üniversitelerde psikolojik taciz (mobbing) ve güç kötüye kullanımı yalnızca bireylerin kişilik özelliklerinden değil, her akademik alanın üretim biçimi, değerlendirme yöntemi, hiyerarşi…">
+  <title>Türkiye Yükseköğretiminde Disiplin Bazlı Akademik Mobbing Risk Analizleri — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araştırmalar ve Analizler</span><span aria-hidden="true">/</span><span>Türkiye Yükseköğretiminde Disiplin Bazlı Akademik Mobbing Risk Analizleri</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araştırmalar ve Analizler</span>
+            <span class="source-pill">arastirmalar/disiplin-bazli-risk-analizleri.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#giriş-ve-analitik-çerçeve">Giriş ve Analitik Çerçeve</a></li>
+<li class="toc-h2"><a href="#1-tıp-ve-sağlık-bilimleri">1. Tıp ve Sağlık Bilimleri</a></li>
+<li class="toc-h3"><a href="#a-özgün-yapısal-risk-profili">(a) Özgün Yapısal Risk Profili</a></li>
+<li class="toc-h3"><a href="#b-ilişkili-taksonomi-kodları">(b) İlişkili Taksonomi Kodları</a></li>
+<li class="toc-h3"><a href="#c-doğrulanmış-literatür-ve-düzenleme-bulguları">(c) Doğrulanmış Literatür ve Düzenleme Bulguları</a></li>
+<li class="toc-h3"><a href="#d-disipline-özel-önleyici-tasarım-müdahaleleri">(d) Disipline Özel Önleyici Tasarım Müdahaleleri</a></li>
+<li class="toc-h2"><a href="#2-mühendislik-ve-doğa-bilimleri-laboratuvarları">2. Mühendislik ve Doğa Bilimleri Laboratuvarları</a></li>
+<li class="toc-h3"><a href="#a-özgün-yapısal-risk-profili-1">(a) Özgün Yapısal Risk Profili</a></li>
+<li class="toc-h3"><a href="#b-ilişkili-taksonomi-kodları-1">(b) İlişkili Taksonomi Kodları</a></li>
+<li class="toc-h3"><a href="#c-doğrulanmış-literatür-ve-düzenleme-bulguları-1">(c) Doğrulanmış Literatür ve Düzenleme Bulguları</a></li>
+<li class="toc-h3"><a href="#d-disipline-özel-önleyici-tasarım-müdahaleleri-1">(d) Disipline Özel Önleyici Tasarım Müdahaleleri</a></li>
+<li class="toc-h2"><a href="#3-sosyal-ve-beşeri-bilimler">3. Sosyal ve Beşeri Bilimler</a></li>
+<li class="toc-h3"><a href="#a-özgün-yapısal-risk-profili-2">(a) Özgün Yapısal Risk Profili</a></li>
+<li class="toc-h3"><a href="#b-ilişkili-taksonomi-kodları-2">(b) İlişkili Taksonomi Kodları</a></li>
+<li class="toc-h3"><a href="#c-doğrulanmış-literatür-ve-düzenleme-bulguları-2">(c) Doğrulanmış Literatür ve Düzenleme Bulguları</a></li>
+<li class="toc-h3"><a href="#d-disipline-özel-önleyici-tasarım-müdahaleleri-2">(d) Disipline Özel Önleyici Tasarım Müdahaleleri</a></li>
+<li class="toc-h2"><a href="#4-mimarlık-tasarım-güzel-sanatlar-ve-konservatuvar">4. Mimarlık, Tasarım, Güzel Sanatlar ve Konservatuvar</a></li>
+<li class="toc-h3"><a href="#a-özgün-yapısal-risk-profili-3">(a) Özgün Yapısal Risk Profili</a></li>
+<li class="toc-h3"><a href="#b-ilişkili-taksonomi-kodları-3">(b) İlişkili Taksonomi Kodları</a></li>
+<li class="toc-h3"><a href="#c-doğrulanmış-literatür-ve-düzenleme-bulguları-3">(c) Doğrulanmış Literatür ve Düzenleme Bulguları</a></li>
+<li class="toc-h3"><a href="#d-disipline-özel-önleyici-tasarım-müdahaleleri-3">(d) Disipline Özel Önleyici Tasarım Müdahaleleri</a></li>
+<li class="toc-h2"><a href="#5-hukuk-ve-iibf-iktisadi-ve-idari-bilimler">5. Hukuk ve İİBF (İktisadi ve İdari Bilimler)</a></li>
+<li class="toc-h3"><a href="#a-özgün-yapısal-risk-profili-4">(a) Özgün Yapısal Risk Profili</a></li>
+<li class="toc-h3"><a href="#b-ilişkili-taksonomi-kodları-4">(b) İlişkili Taksonomi Kodları</a></li>
+<li class="toc-h3"><a href="#c-doğrulanmış-literatür-ve-düzenleme-bulguları-4">(c) Doğrulanmış Literatür ve Düzenleme Bulguları</a></li>
+<li class="toc-h3"><a href="#d-disipline-özel-önleyici-tasarım-müdahaleleri-4">(d) Disipline Özel Önleyici Tasarım Müdahaleleri</a></li>
+<li class="toc-h2"><a href="#6-disiplin-bazlı-risk-ve-müdahale-matrisi-tablosu">6. Disiplin Bazlı Risk ve Müdahale Matrisi Tablosu</a></li>
+<li class="toc-h2"><a href="#sonuç-ve-ortak-tasarım-ilkesi">Sonuç ve Ortak Tasarım İlkesi</a></li>
+</ul></details>
+          <h1 id="türkiye-yükseköğretiminde-disiplin-bazlı-akademik-mobbing-risk-analizleri">Türkiye Yükseköğretiminde Disiplin Bazlı Akademik Mobbing Risk Analizleri <a class="heading-anchor" href="#türkiye-yükseköğretiminde-disiplin-bazlı-akademik-mobbing-risk-analizleri" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<figure class="content-figure"><img src="../../assets/gorseller/disiplinler-arasi-kampus.svg" alt="Disiplinler arası kampüs kesiti illüstrasyonu" loading="lazy"></figure>
+
+<blockquote>
+<p>[!NOTE] <strong>Kapsam, Yöntem ve Etik Notu:</strong> Bu rapor, Türkiye yükseköğretiminde <strong>beş farklı akademik disiplin kültürünün</strong> özgül yapısal mobbing risklerini kamuya açık mevzuat, resmî yönetmelikler, hakemli dergi yayınları ve doğrulanmış saha raporları üzerinden inceler. Hiçbir tekil üniversite, fakülte, kürsü veya kişi hedef gösterilmez; hiçbir kişisel veri (e-posta, telefon, TCKN) içermez. Kaynak başlıklarında veya araştırma özetlerinde geçen kurum adları yalnızca yayımlanmış bilimsel çalışmaların bibliyografik künyesini yansıtır. Rapor doğrulanmamış karar numarası, uydurma DOI veya tahmini istatistik içermez ve hukuki mütalaa yerine geçmez.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="giriş-ve-analitik-çerçeve">Giriş ve Analitik Çerçeve <a class="heading-anchor" href="#giriş-ve-analitik-çerçeve" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Üniversitelerde psikolojik taciz (mobbing) ve güç kötüye kullanımı yalnızca bireylerin kişilik özelliklerinden değil, her akademik alanın <strong>üretim biçimi, değerlendirme yöntemi, hiyerarşi yapısı ve çıkış maliyeti</strong> tarafından şekillenen yapısal koşullardan beslenir. Tek tip bir "kampüs içi mobbing politikası", cerrahi nöbet zincirindeki kıdem baskısı ile mimarlık stüdyosundaki kamusal jüri kritiğini ya da laboratuvardaki ekipman tekelini aynı araçlarla çözemez.</p>
+
+<p>Bu raporda beş disiplin kümesi;</p>
+
+<ol>
+<li><strong>(a) Özgün Yapısal Risk Profili</strong>,</li>
+<li><strong>(b) İlişkili Taksonomi Kodları</strong> (<a href="../vaka-taksonomisi/README.html">Vaka Taksonomisi README</a> içindeki <code>OA</code>, <code>AA</code>, <code>AD</code> ve <code>ID</code> eksenleri),</li>
+<li><strong>(c) Doğrulanmış Literatür ve Düzenleme Bulguları</strong>,</li>
+<li><strong>(d) Disipline Özel Önleyici Tasarım Müdahaleleri</strong> (<a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a>, <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Değişiklik Protokolü</a> ve <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a> uyarlamaları)</li>
+</ol>
+
+<p>başlıkları altında sistematik olarak analiz edilmiştir. Raporun sonunda beş alanı tek bakışta kıyaslayan bir <strong>Disiplin Bazlı Risk ve Müdahale Matrisi Tablosu</strong> yer alır.</p>
+
+<hr>
+
+<h2 id="1-tıp-ve-sağlık-bilimleri">1. Tıp ve Sağlık Bilimleri <a class="heading-anchor" href="#1-tıp-ve-sağlık-bilimleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="a-özgün-yapısal-risk-profili">(a) Özgün Yapısal Risk Profili <a class="heading-anchor" href="#a-özgün-yapısal-risk-profili" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Tıp ve sağlık bilimleri (özellikle üniversite hastanelerindeki uzmanlık eğitimi), Türkiye yükseköğretiminde <strong>hizmet üretimi ile eğitimin aynı mekân ve hiyerarşide iç içe geçtiği</strong> en yüksek yoğunluklu risk alanıdır. Asistan hekimler (tıpta uzmanlık öğrencileri) bir yandan uzmanlık eğitimi alan öğrenci, diğer yandan hastanenin kesintisiz sağlık hizmeti sunumunu taşıyan fiilî iş gücüdür. Bu ikili konum dört özgül risk üretir:</p>
+
+<ul>
+<li><strong>Nöbet yükü ve uyku yoksunluğu döngüsü:</strong> Uzun ve sık nöbetler ile nöbet ertesi dinlenme hakkının "hizmetin aksamaması" gerekçesiyle fiilen aşındırılması, fiziksel/bilişsel tükenmişliği artırarak asistanın itiraz kapasitesini düşürür.</li>
+<li><strong>Kıdemli–çömez hiyerarşisi (yatay–dikey zincirleme aktarım):</strong> Eğitim sorumluluğunun öğretim üyesinden kıdemli asistana devredildiği kliniklerde, devrecilik ve keyfi nöbet/görev yazımı kuşaktan kuşağa "normal" olarak aktarılır.</li>
+<li><strong>Klinik ve cerrahi bağımlılık:</strong> Ameliyat/vaka sayılarını tamamlama, uzmanlık karnesi onayı, rotasyon ve tez jürisi süreçlerinin dar bir klinik kadrosunun onayına bağlı olması, özellikle cerrahi branşlarda çıkış maliyetini aşırı yükseltir.</li>
+<li><strong>İdari kadro kırılganlığı:</strong> Tıp, diş hekimliği, eczacılık ve veterinerlikte uzmanlık eğitimi alanlar, 7437 sayılı Kanun kapsamındaki tek seferlik <code>33/a</code> geçiş düzenlemesinin dışındadır; uzmanlık öğrenciliği süresi ve TUK yerleştirme mekanizması alan içi geçişi maliyetli kılar.</li>
+</ul>
+
+<h3 id="b-ilişkili-taksonomi-kodları">(b) İlişkili Taksonomi Kodları <a class="heading-anchor" href="#b-ilişkili-taksonomi-kodları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong><code>OA-03</code> (Kapsam Dışı Angarya):</strong> Uzmanlık eğitimi dışı rutin evrak, özel hizmet veya cezalandırıcı nöbet/görev yüklemesi.</li>
+<li><strong><code>OA-04</code> (Kamusal Aşağılama ve Hedef Alma):</strong> Vizit, konsey veya ameliyathane ortamında hasta ve ekip önünde yeterlilik üzerinden küçük düşürme.</li>
+<li><strong><code>OA-02</code> (Tez ve Danışmanlık Kilidi):</strong> Uzmanlık karnesi, vaka kotası veya uzmanlık tez sürecinin keyfi geciktirilmesi.</li>
+<li><strong><code>AA-04</code> (Orantısız Ders ve Komisyon / Nöbet Yükü):</strong> Birim içi nöbet, poliklinik ve acil iş yükünün yazılı ölçüt olmadan dengesiz dağıtılması.</li>
+<li><strong><code>AD-01</code> (Devrecilik ve Kıdem Baskısı):</strong> Kıdemli–çömez asistan ilişkisinde görev yıkma, söz hakkı kısıtlama ve aşağılayıcı ritüeller.</li>
+<li><strong><code>ID-02</code> (Belirsiz Görev Tanımı ve Sınırsız Talep):</strong> Eğitim ile hizmet sunumu sınırının muğlak bırakılması ve "nöbet ertesi izin" uygulamasında fiilî çifte standart.</li>
+</ul>
+
+<h3 id="c-doğrulanmış-literatür-ve-düzenleme-bulguları">(c) Doğrulanmış Literatür ve Düzenleme Bulguları <a class="heading-anchor" href="#c-doğrulanmış-literatür-ve-düzenleme-bulguları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kaynak / Düzenleme</th><th style="text-align:left">Tür ve Kapsam</th><th style="text-align:left">Doğrulanmış Bulgu / Hüküm</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Tıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliği (TUEY)</strong> — RG: 3 Eylül 2022, Sayı: 31942</td><td style="text-align:left">Resmî Yönetmelik (<strong>m. 11/5</strong>)</td><td style="text-align:left">Uzmanlık öğrencilerinin nöbet uygulaması <strong>üç günde birden daha sık olmayacak</strong> ve <strong>ayda en fazla 8 nöbet</strong> olacak şekilde düzenlenir. Gece nöbeti tutan uzmanlık öğrencileri <strong>nöbetin ertesi günü sağlık hizmeti sunumunda görev almaz</strong>. İhlal hâlinde Tıpta Uzmanlık Kurulu (TUK) programı incelemeye alabilir; uyarıdan eğitim yetkisinin kaldırılmasına kadar yaptırım gündeme gelebilir.</td></tr>
+<tr><td style="text-align:left"><strong>TUEY Değişiklikleri</strong> — RG: 7 Ekim 2023 (Sayı: 32332) ve 16 Mayıs 2024 (Sayı: 32548)</td><td style="text-align:left">Resmî Yönetmelik</td><td style="text-align:left">2023 değişikliği uzmanlık eğitimi kurulları ve birim eğitim sorumlusu işleyişini güncellerken; 2024 değişikliği <strong>m. 13/3</strong> kapsamındaki eczacı/kimyager/veteriner kontenjan oranını <code>%2</code>'den <code>%5</code>'e çıkarmıştır. Nöbet sınırı ve nöbet ertesi dinlenme hakkı (m. 11/5) geçerliliğini korur.</td></tr>
+<tr><td style="text-align:left"><strong>7437 sayılı Kanun</strong> — RG: 9 Şubat 2023, Sayı: 32099</td><td style="text-align:left">Kanun (2547 s.K. <strong>Geçici Madde 84</strong>)</td><td style="text-align:left"><code>50/d</code> araştırma görevlilerine tek seferlik <code>33/a</code> geçiş hakkı tanınmış; ancak <strong>tıp, diş hekimliği, eczacılık ve veteriner hekimlikte uzmanlık eğitimi alanlar kapsam dışı</strong> bırakılmıştır.</td></tr>
+<tr><td style="text-align:left"><strong>Dikmetaş, Top ve Ergin (2011)</strong> — <em>Türk Psikiyatri Dergisi</em>, 22(3), 137–149 (<a href="https://pubmed.ncbi.nlm.nih.gov/21870303/" target="_blank" rel="noopener noreferrer">PMID: 21870303</a>)</td><td style="text-align:left">Kesitsel araştırma; <code>n = 270</code> asistan hekim (evren: 510; yanıt: <code>%52,94</code>; <code>%34,07</code> kadın; <code>%57,77</code> dahili, <code>%36,31</code> cerrahi, <code>%5,92</code> temel tıp)</td><td style="text-align:left">Leymann Psikolojik Terör Envanteri (ort. <code>1,87</code>) ve Maslach Tükenmişlik Ölçeği (duygusal tükenme <code>2,99</code>, duyarsızlaşma <code>2,95</code>, kişisel başarı <code>2,94</code>) kullanılmış; algılanan mobbing ile duygusal tükenme ve duyarsızlaşma arasında anlamlı pozitif ilişki saptanmıştır. <em>(Dergi arşiv politikası gereği DOI atanmamıştır.)</em></td></tr>
+<tr><td style="text-align:left"><strong>Acar (Demirpençe), Turunç ve Uçku (2020)</strong> — <em>Turkish Journal of Public Health</em>, 18(3) (<a href="https://doi.org/10.20518/tjph.578011" target="_blank" rel="noopener noreferrer">doi:10.20518/tjph.578011</a>)</td><td style="text-align:left">1 yıllık prospektif kohort; <code>n = 102</code> tıpta uzmanlık öğrencisi (katılım: <code>%63,0</code>)</td><td style="text-align:left">Bir yıllık izlemde depresyon belirti insidansı <strong><code>%8,8</code></strong> bulunmuştur. Son bir yılda <strong>mobbing algısı artan</strong> hekimlerde depresyon gelişme riski <strong>8,3 kat</strong> yüksektir (<code>RR = 8,3</code>; <code>%95 GA = 2,69–25,41</code>; <code>p = 0,003</code>).</td></tr>
+<tr><td style="text-align:left"><strong>Kayğusuz ve Demirer (2024)</strong> — <em>KSÜ Tıp Fakültesi Dergisi</em>, 19(1), 77–84 (<a href="https://doi.org/10.17517/ksutfd.1195269" target="_blank" rel="noopener noreferrer">doi:10.17517/ksutfd.1195269</a>)</td><td style="text-align:left">Kesitsel araştırma; LIPT ve Maslach Tükenmişlik Ölçeği (<code>%75,8</code> dahili, <code>%24,2</code> cerrahi tıp bilimleri)</td><td style="text-align:left">Hiyerarşik klinik ortam ve yoğun çalışma koşullarında algılanan mobbing ile duygusal tükenme ve duyarsızlaşma puanları arasında anlamlı ilişki tespit edilmiş; nöbet yükü yüksek birimlerde ve branş memnuniyetsizliğinde tükenmişlik yükselmiştir.</td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p>[!IMPORTANT] <strong>Mevzuat–Uygulama Boşluğu:</strong> TUEY m. 11/5 açık biçimde ayda en fazla 8 nöbet ve nöbet ertesi dinlenme kuralı getirmesine rağmen, Türk Tabipleri Birliği (TTB) ve uzmanlık dernekleri raporları uygulamada personel yetersizliği veya ek ödeme dengesizliği (ücret/izin ikilemi) nedeniyle bu güvencelerin fiilen aşındırıldığını ortaya koymaktadır.</p>
+</blockquote>
+
+<h3 id="d-disipline-özel-önleyici-tasarım-müdahaleleri">(d) Disipline Özel Önleyici Tasarım Müdahaleleri <a class="heading-anchor" href="#d-disipline-özel-önleyici-tasarım-müdahaleleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Otomatik ve şeffaf nöbet uyum denetimi:</strong> Hastane vardiya/HBYS sisteminde aylık 8 nöbet ve 3 günde 1 sınırını aşan veya gece nöbeti ertesi poliklinik/ameliyat görevi tanımlayan çizelgelerin sistem tarafından işaretlenmesi; klinik içi aylık nöbet ve vaka dağılım tablolarının tüm asistanlara açık tutulması.</li>
+<li><strong>Dış gözlemci ve TUK bağlantılı anonim bildirim:</strong> Hastane başhekimliği ve anabilim dalı hiyerarşisinden bağımsız <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a> üzerinden TUEY m. 11/5 ihlallerinin ve kıdem baskısının misilleme korumalı biçimde raporlanması.</li>
+<li><strong>Asistan karnesi ve vaka erişim standardizasyonu:</strong> Cerrahi ve girişimsel branşlarda vaka/rotasyon dağıtımının kıdemli takdirine değil, şeffaf rotasyon algoritmasına ve <a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a> mantığıyla yapılandırılmış yetkinlik kontrol listelerine bağlanması.</li>
+<li><strong>Yapılandırılmış eğitim–hizmet ayrımı:</strong> Asistanların eğitim saatlerinin (makale saati, seminer, simülasyon) haftalık çalışma takviminde korunması ve vizit/konsey geri bildirim ilkelerinin yazılı hâle getirilmesi.</li>
+</ol>
+
+<hr>
+
+<h2 id="2-mühendislik-ve-doğa-bilimleri-laboratuvarları">2. Mühendislik ve Doğa Bilimleri Laboratuvarları <a class="heading-anchor" href="#2-mühendislik-ve-doğa-bilimleri-laboratuvarları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="a-özgün-yapısal-risk-profili-1">(a) Özgün Yapısal Risk Profili <a class="heading-anchor" href="#a-özgün-yapısal-risk-profili-1" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Mühendislik, fen ve yaşam bilimleri laboratuvarları; araştırmanın <strong>fiziksel cihaz, sarf malzemesi, deneysel veri, hesaplama kümesi ve dış proje fonu</strong> etrafında merkezileştiği yüksek sermaye yoğunluklu birimlerdir. Bu yapı dört özgül risk üretir:</p>
+
+<ul>
+<li><strong>Ekipman, örnek ve veri tekeli:</strong> Laboratuvar erişimi, deney düzeneği sırası, lisanslı yazılım ve kimyasal/biyolojik örneklerin tek bir proje yürütücüsü (PI) veya laboratuvar sorumlusu tarafından yönetilmesi; muhalefet eden araştırmacının fiilen üretimsiz bırakılmasını ("laboratuvar ablukası") kolaylaştırır.</li>
+<li><strong>Proje bursiyerliği (TÜBİTAK/BAP) kırılganlığı:</strong> Bursiyerler uzun vadeli iş güvencesinden ve sosyal sigorta kollarından yoksundur; burs yenileme ve çıkış bildiriminin yürütücü inisiyatifinde olması, sessiz kalma baskısını artırır.</li>
+<li><strong>Takım liderliği ve çok yazarlı üretimde haksız yazarlık:</strong> Deneyleri tasarlayıp yürüten lisansüstü öğrenci/bursiyerin yazar listesinden çıkarılması (<em>hayalet yazarlık</em>) veya fiilî katkısı olmayan yürütücü/kıdemlilerin eklenmesi (<em>hediye/onursal yazarlık</em>) en sık karşılaşılan etik ve mobbing kesişimidir.</li>
+<li><strong>Çıktı ve teşvik baskısı:</strong> Q1/SCI-E yayın sayısı, patent ve proje kapatma hedefleri; mesai dışı deney zorlamasını ve veri sahipliği çatışmalarını tırmandırır.</li>
+</ul>
+
+<h3 id="b-ilişkili-taksonomi-kodları-1">(b) İlişkili Taksonomi Kodları <a class="heading-anchor" href="#b-ilişkili-taksonomi-kodları-1" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong><code>OA-05</code> (Burs, Laboratuvar ve Referans Baskısı):</strong> Cihaz rezervasyonu, sarf malzeme onayı, proje bursu veya yurt dışı referans mektubunun kişisel itaat şartına bağlanması.</li>
+<li><strong><code>OA-06</code> (Öğrenci Emeğinin Haksız Sahiplenilmesi):</strong> Öğrencinin topladığı ham veri, ürettiği kod/tasarım veya deney sonuçlarının adı çıkarılarak ya da alt sıraya itilerek yayımlanması.</li>
+<li><strong><code>AA-03</code> (Haksız Yazarlık ve Proje Emeği Gaspı):</strong> Katkısız kişilerin hiyerarşik baskıyla yazar listesine eklenmesi veya yürütücü/ekip içi yazar sırası manipülasyonu.</li>
+<li><strong><code>AD-03</code> (Kulüp ve Proje Takımlarında Klikleşme):</strong> Yarışma takımları veya araştırma gruplarında bütçe, cihaz ve karar yetkisinin dar bir grupta kilitlenmesi.</li>
+<li><strong><code>ID-01</code> (Geçici ve Sözleşmeli Statü Kırılganlığı):</strong> Süreli proje bursiyerliği sözleşmelerinin belirsiz yenileme koşulları üzerinden baskı aracına dönüşmesi.</li>
+<li><strong><code>ID-05</code> (Çalışma ve Erişim İmkânlarının Keyfi Kısıtlanması):</strong> Laboratuvar kartı, sunucu hesabı veya veri tabanı erişiminin yazılı gerekçe olmaksızın kapatılması.</li>
+</ul>
+
+<h3 id="c-doğrulanmış-literatür-ve-düzenleme-bulguları-1">(c) Doğrulanmış Literatür ve Düzenleme Bulguları <a class="heading-anchor" href="#c-doğrulanmış-literatür-ve-düzenleme-bulguları-1" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kaynak / Düzenleme</th><th style="text-align:left">Tür ve Kapsam</th><th style="text-align:left">Doğrulanmış Bulgu / Hüküm</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>TÜBİTAK Araştırma ve Yayın Etiği Kurulu (AYEK) Yönetmeliği</strong></td><td style="text-align:left">Kurum Yönetmeliği (<strong>m. 9/1-f</strong> ve <strong>m. 10</strong>)</td><td style="text-align:left">Birden fazla araştırmacıyla yapılan çalışmalarda katkısı bulunanın ismini çıkarmak, katkısı olmayanı yazar olarak eklemek veya yazar sıralamasını uygun olmayan biçimde düzenlemek <strong>"haksız yazarlık"</strong> sayılır. Kasıt veya ağır ihmal ispatlandığında Bilim Kurulu tarafından süreli destek/projelerden men yaptırımı uygulanabilir; kasıt/ağır ihmal yoksa yazılı uyarı verilir.</td></tr>
+<tr><td style="text-align:left"><strong>Yükseköğretim Kurumları Bilimsel Araştırma ve Yayın Etiği Yönergesi</strong></td><td style="text-align:left">ÜAK / YÖK Yönergesi (<strong>m. 4/1-e</strong> ve zamanaşımı hükümleri)</td><td style="text-align:left">Haksız yazarlık; aktif katkısı olmayanları dâhil etmek, olanları çıkarmak, sıralamayı gerekçesiz değiştirmek ve nüfuz kullanarak ismini yazdırmak fiillerini kapsar. <strong>Asıl müellifin rıza göstermiş olması ilgilileri etik sorumluluktan kurtarmaz.</strong> İntihal ve sahtecilik dışındaki eylemlerde eylem tarihinden itibaren 10 yıl, öğrenmeden itibaren 2 yıl zamanaşımı uygulanır.</td></tr>
+<tr><td style="text-align:left"><strong>5510 sayılı Kanun m. 5/b</strong> (6676 sayılı Kanun ile)</td><td style="text-align:left">Kanun (Proje bursiyerleri sosyal güvencesi)</td><td style="text-align:left">Kamu destekli proje bursiyerleri (TÜBİTAK ARDEB, BAP vb.) yalnızca kısa vadeli sigorta kollarına (iş kazası ve meslek hastalığı) tabidir; uzun vadeli sigorta ve iş güvencesi bulunmamaktadır.</td></tr>
+<tr><td style="text-align:left"><strong>Yılmaz (2023)</strong> — <em>İş Ahlakı Dergisi</em>, 16(1), 102–136 (<a href="https://doi.org/10.12711/tjbe/m3991" target="_blank" rel="noopener noreferrer">doi:10.12711/tjbe/m3991</a>)</td><td style="text-align:left">Nitel araştırma (COPE kriterleri çerçevesinde Türkiye akademisi)</td><td style="text-align:left">Hediye, onursal, konuk ve hayalet yazarlık pratikleri; nicel yükselme/teşvik baskısı, "hocayı kırmama / akademik vefa" normu ve yayın etiği eğitim eksikliği ile ilişkilendirilmiştir.</td></tr>
+<tr><td style="text-align:left"><strong>Kalkan ve Karaaslan (2023)</strong> — <em>İş Ahlakı Dergisi</em>, 16(2), 66–100 (<a href="https://doi.org/10.12711/tjbe/m4019" target="_blank" rel="noopener noreferrer">doi:10.12711/tjbe/m4019</a>)</td><td style="text-align:left">Ampirik inceleme (2015–2019 dönemi doktora tezleri ve üretilen yayınlar; işletme/yönetim ve organizasyon alanı)</td><td style="text-align:left">Tamamen öğrenci tarafından yürütülen doktora tezlerinden üretilen yayınlarda yazar sıralamasından kaynaklı etik ihlali oranı yaklaşık <strong><code>%17</code></strong> olarak tespit edilmiştir. <em>(Doğrudan mühendislik dışı bir alanda ölçülmüş olmakla birlikte Türkiye'de tez–yayın yazarlık riskinin somut bir göstergesidir.)</em></td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p>[!NOTE] <strong>Veri Doğrulama Sınırı:</strong> Türkiye'de yalnızca mühendislik ve doğa bilimleri laboratuvarlarında <code>TÜBİTAK/BAP</code> bursiyerlerinin mobbing maruziyetini ölçen geniş ölçekli ulusal bir prevalans çalışmasına bu taramada rastlanmamıştır. Bu nedenle uluslararası karşılaştırma ve bursiyer güvencesizliği analizi için <code>lisansustu-ve-arastirma-gorevlisi-raporu.md</code> dosyasındaki <em>Nature</em> PhD anketleri ve <code>5510 m. 5/b</code> çerçevesi birlikte okunmalıdır.</p>
+</blockquote>
+
+<h3 id="d-disipline-özel-önleyici-tasarım-müdahaleleri-1">(d) Disipline Özel Önleyici Tasarım Müdahaleleri <a class="heading-anchor" href="#d-disipline-özel-önleyici-tasarım-müdahaleleri-1" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Proje başlangıcında imzalı katkı ve veri mutabakatı:</strong> Deney, kodlama ve yazım başlamadan önce rol bazlı katkı tablosu (ör. CRediT taksonomisi) imzalanarak sürüm kontrollü kurumsal depoya işlenir; değişiklikler yazılı gerekçe gerektirir.</li>
+<li><strong>Merkezi ve rol temelli laboratuvar erişim sistemi:</strong> Cihaz randevuları ve sunucu/veri tabanı erişimleri yürütücünün sözlü onayına değil, çevrim içi rezervasyon kaydına bağlanır; erişim iptali yalnızca yazılı gerekçe ve birim onayıyla yapılır.</li>
+<li><strong>Eş-yürütücülük ve veri güvencesi:</strong> Tez öğrencilerinin ve bursiyerlerin <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Değişiklik Protokolü</a> uyarınca ürettikleri ham verinin zaman damgalı kopyasını koruma ve anlaşmazlık hâlinde bağımsız ikinci değerlendiriciye başvurma hakkı güvenceye alınır.</li>
+<li><strong>Bursiyer fesih/çıkış incelemesi:</strong> Burs kesintisi veya proje dışı bırakılma taleplerinde yürütücü tek taraflı işlem yapmadan önce enstitü/BAP/ARDEB proje yöneticisine somut gerekçe sunulması ve <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a> üzerinden 60/180. gün misilleme takibi işletilmesi.</li>
+</ol>
+
+<hr>
+
+<h2 id="3-sosyal-ve-beşeri-bilimler">3. Sosyal ve Beşeri Bilimler <a class="heading-anchor" href="#3-sosyal-ve-beşeri-bilimler" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="a-özgün-yapısal-risk-profili-2">(a) Özgün Yapısal Risk Profili <a class="heading-anchor" href="#a-özgün-yapısal-risk-profili-2" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Tarih, sosyoloji, felsefe, edebiyat, siyaset bilimi, iletişim ve eğitim bilimleri gibi alanlarda araştırma nesnesi çoğunlukla <strong>metin, kuram, yorum ve nitel saha verisi</strong> olduğundan "tek doğru deneysel çıktı" ölçütü bulunmaz. Bu epistemolojik özellik, dört yapısal kırılganlık üretir:</p>
+
+<ul>
+<li><strong>Öznel değerlendirme ağırlığı:</strong> Tez yeterliliği, kuramsal derinlik ve argüman kalitesi büyük ölçüde danışmanın veya jüri üyesinin kişisel kanaatine açık olduğundan, geri bildirimler nesnel hata düzeltmesinden kişisel tercihlere kayabilir.</li>
+<li><strong>Ekol ve görüş dışlaması:</strong> Belirli bir kuramsal ekolün veya kürsü geleneğinin baskın olduğu birimlerde, farklı yöntem (ör. nitel/nicel, eleştirel/ana akım) seçen öğrencilerin tez önerileri sistematik olarak reddedilebilir ya da yayın/sempozyum ağlarından dışlanabilir.</li>
+<li><strong>Tekil ve dar tez jürileri:</strong> Az sayıda uzmanın bulunduğu alt alanlarda danışman, Tez İzleme Komitesi (TİK) üyeleri ve savunma jürisinin aynı dar akademik çevreden oluşması, bağımsız ikinci bakış imkânını zayıflatır.</li>
+<li><strong>Uzun doktora süreçleri ve azami süre baskısı:</strong> 4–6 yıllık doktora süreçlerinde danışmanın taslaklara geç dönüş yapması veya kapsamı tekrar tekrar değiştirmesi, öğrenciyi yönetmelikteki azami süre sınırıyla (ilişik kesilme riski) baş başa bırakarak psikolojik teslimiyeti artırır.</li>
+</ul>
+
+<h3 id="b-ilişkili-taksonomi-kodları-2">(b) İlişkili Taksonomi Kodları <a class="heading-anchor" href="#b-ilişkili-taksonomi-kodları-2" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong><code>OA-01</code> (Keyfi ve Gerekçesiz Notlandırma):</strong> Makale/seminer ödevleri ve doktora yeterlik yazılı/sözlü sınavlarında önceden tanımlanmamış ölçütlerle tutarsız puanlama.</li>
+<li><strong><code>OA-02</code> (Tez ve Danışmanlık Kilidi):</strong> Taslaklara aylarca dönüş yapılmaması, onaylanmış tez başlığının gerekçesiz değiştirilmesi ve azami süre baskısı.</li>
+<li><strong><code>OA-06</code> (Öğrenci Emeğinin Haksız Sahiplenilmesi):</strong> Arşiv taraması, çeviri, saha mülakatı veya literatür sentezinin tez/makale dışı yayınlarda atıfsız kullanılması.</li>
+<li><strong><code>AA-02</code> (Jüri ve Değerlendirme Manipülasyonu):</strong> Yeterlik, tez savunma veya akademik yükselme jürilerinde çıkar çatışmalı/ekol içi kapalı ağların tekrarlanması.</li>
+<li><strong><code>AA-05</code> (Akademik İzolasyon ve Karar Dışına İtme):</strong> Farklı ekol veya eleştirel yaklaşım benimseyen araştırmacının sempozyum, panel, ortak kitap veya bölüm kurullarından dışlanması.</li>
+<li><strong><code>ID-04</code> (Başvuruların Cevapsız Bırakılması):</strong> Danışman değişikliği, jüri itirazı veya ek süre taleplerinin enstitü aşamasında gerekçesiz bekletilmesi.</li>
+</ul>
+
+<h3 id="c-doğrulanmış-literatür-ve-düzenleme-bulguları-2">(c) Doğrulanmış Literatür ve Düzenleme Bulguları <a class="heading-anchor" href="#c-doğrulanmış-literatür-ve-düzenleme-bulguları-2" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kaynak / Düzenleme</th><th style="text-align:left">Tür ve Kapsam</th><th style="text-align:left">Doğrulanmış Bulgu / Hüküm</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Lisansüstü Eğitim ve Öğretim Yönetmeliği</strong> — RG: 20 Nisan 2016, Sayı: 29690</td><td style="text-align:left">Resmî Yönetmelik (<strong>m. 17</strong> ve <strong>m. 22</strong>)</td><td style="text-align:left"><strong>m. 17:</strong> Doktora normal/azami süreleri; tezli yüksek lisans ile kabul edilenlerde <strong>8 / 12 yarıyıl</strong> (kredili dersler azami 4 yarıyıl), lisans ile kabul edilenlerde <strong>10 / 14 yarıyıl</strong> (kredili dersler azami 6 yarıyıl) olarak belirlenmiştir; süreyi aşanların ilişiği kesilir. <strong>m. 22:</strong> Tez İzleme Komitesi (TİK) üç öğretim üyesinden oluşur ve <strong>yılda en az iki kez</strong> (Ocak–Haziran ve Temmuz–Aralık) toplanır; <strong>ikinci tez danışmanı</strong> atanmışsa dilerse komite toplantılarına katılabilir (asıl oy hakkı olan üç üyeden biri değildir).</td></tr>
+<tr><td style="text-align:left"><strong>Güler, Güler ve Tuncel (2021)</strong> — <em>Education &amp; Youth Research</em>, 1(1), 21–30</td><td style="text-align:left">Nitel durum çalışması; 5 farklı üniversiteden <code>n = 10</code> lisansüstü öğrenci (9 doktora, 1 YL)</td><td style="text-align:left">Danışman kaynaklı etik dışı davranışlar üç ana temada toplanmıştır: <strong>(1) Tutum ve davranışlar</strong>, <strong>(2) Mesleki sorumluluk</strong> (aşırı ders/idari yük ve yükselme baskısı nedeniyle danışmanlık ihmali), <strong>(3) Bilimsel yanıltma ve faydalanma</strong> (öğrenci emeğinden haksız yararlanma). <em>(DergiPark kayıtlı; DOI atanmamıştır.)</em></td></tr>
+<tr><td style="text-align:left"><strong>Öztürk ve Şahbudak (2017)</strong> — <em>Sosyoloji Araştırmaları Dergisi</em>, 20(2), 200–228 (<a href="https://doi.org/10.18490/sosars.345512" target="_blank" rel="noopener noreferrer">doi:10.18490/sosars.345512</a>)</td><td style="text-align:left">Nicel araştırma; <code>n = 147</code> araştırma görevlisi (devlet üniversitesi)</td><td style="text-align:left">Araştırma görevlilerinin psikolojik taciz algısı orta düzeyde, iş doyumu ise ortalamanın altında bulunmuş; mobbing ile iş doyumu arasında negatif yönlü anlamlı ilişki tespit edilmiştir.</td></tr>
+<tr><td style="text-align:left"><strong>Seçkin-Çelik ve Minibaş-Poussard (2017)</strong> — <em>Finans Politik &amp; Ekonomik Yorumlar</em>, 54(629), 103–119</td><td style="text-align:left">Nicel anket (NAQ-R ve WAR-Q temelli); <code>n = 481</code> (<code>%70,7</code> Arş. Gör.; <code>%68</code> devlet, <code>%32</code> vakıf)</td><td style="text-align:left">Yaklaşık <strong><code>%26</code></strong> kariyeri boyunca mobbinge maruz kaldığını bildirmiştir. Failler çoğunlukla hiyerarşik üstlerdir; işle ilgili olumsuz davranışlar en yaygın türdür ve devlet üniversitelerinde vakıflara göre anlamlı düzeyde daha yüksek maruziyet saptanmıştır. <em>(DOI atanmamıştır.)</em></td></tr>
+<tr><td style="text-align:left"><strong>Koç ve Keklik (2020)</strong> — <em>Hacettepe Üni. Eğitim Fakültesi Dergisi</em>, 35(1), 107–119 (<a href="https://doi.org/10.16986/HUJE.2018045370" target="_blank" rel="noopener noreferrer">doi:10.16986/HUJE.2018045370</a>)</td><td style="text-align:left">Nicel yordayıcı çalışma; <code>n = 293</code> araştırma görevlisi (NAQ, örgütsel sinizm, psikolojik iyi oluş)</td><td style="text-align:left">Mobbing maruziyeti, örgütsel sinizm ve kadro türü/güvence değişkenlerinin araştırma görevlilerinin psikolojik iyi oluş düzeyini yordama ilişkileri gösterilmiştir.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="d-disipline-özel-önleyici-tasarım-müdahaleleri-2">(d) Disipline Özel Önleyici Tasarım Müdahaleleri <a class="heading-anchor" href="#d-disipline-özel-önleyici-tasarım-müdahaleleri-2" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Yapılandırılmış ve zaman damgalı TİK tutanakları:</strong> Yılda iki kez toplanan TİK süreçlerinde (<code>m. 22</code>) muğlak "geliştirilmeli" notları yerine; tamamlanan bölümler, bir sonraki 6 ayın ölçülebilir hedefleri ve <strong>danışmanın yazılı geri bildirim azami süresi (SLA)</strong> tutanağa bağlanır.</li>
+<li><strong>Sürtünmesiz danışman değişikliği ve mevcut emeğin korunması:</strong> Ekol veya yöntem uyuşmazlığında suçlama savaşına girilmeden <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Değişiklik Protokolü</a> uygulanır; mevcut danışmanın "onay" değil "bilgilendirme" imzası esas alınır ve eski danışman öğrencinin rızası olmaksızın savunma jürisine atanmaz.</li>
+<li><strong>Kurum dışı ve çoğulcu jüri havuzu:</strong> Doktora yeterlik ve savunma jürilerinde aynı dar ekolün tekrarını önlemek için dış üniversite üyeliklerinde çeşitlilik ve çıkar çatışması beyanı zorunlu tutulur.</li>
+<li><strong>Yazılı rubrikli yeterlik ve dönem ödevleri:</strong> Kuramsal/nitel sınavlarda <a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a> uyarınca argümantasyon, kaynak kullanımı ve yöntemsel tutarlılık ölçütleri önceden ilan edilir; ikinci okuyucu mekanizması başarısızlık sınırındaki sınavlarda otomatikleştirilir.</li>
+</ol>
+
+<hr>
+
+<h2 id="4-mimarlık-tasarım-güzel-sanatlar-ve-konservatuvar">4. Mimarlık, Tasarım, Güzel Sanatlar ve Konservatuvar <a class="heading-anchor" href="#4-mimarlık-tasarım-güzel-sanatlar-ve-konservatuvar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="a-özgün-yapısal-risk-profili-3">(a) Özgün Yapısal Risk Profili <a class="heading-anchor" href="#a-özgün-yapısal-risk-profili-3" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Uygulamalı tasarım ve icra temelli disiplinler, <strong>ürünün kamusal alanda ve bedensel/estetik performansla sergilenmesi</strong> bakımından geleneksel amfi veya laboratuvar ortamlarından kökten ayrılır. Bu alanlarda mobbing çoğu zaman "stüdyo geleneği", "eleştiriye dayanıklılık kazandırma" veya "sanatsal disiplin" söylemiyle meşrulaştırılır:</p>
+
+<ul>
+<li><strong>Stüdyo/jüri kritiği ve kamusal sert eleştiri kültürü:</strong> Mimarlık ve tasarım stüdyolarında haftalarca süren proje üretimi ve teslim öncesi uykusuzluk ("geceleme" kültürü) sonrasında öğrencinin tüm sınıf ve jüri önünde ağır, alaycı veya kişiliğe yönelen eleştiriye maruz bırakılması, yapıcı pedagojik kritik ile psikolojik şiddet arasındaki sınırı siler.</li>
+<li><strong>Öznel estetik değerlendirme:</strong> Resim, heykel, grafik, iç mimarlık, müzik ve sahne sanatlarında estetik beğeni ile teknik yeterlilik ölçütlerinin birbirinden ayrıştırılmaması, notlandırmayı jüri üyelerinin kişisel üslup tercihlerine aşırı bağımlı kılar.</li>
+<li><strong>Usta–çırak bağımlılığı ve bire bir icra dersleri:</strong> Konservatuvarlardaki bire bir çalgı, şan, bale veya oyunculuk dersleri, sınıfın kapalı ve tanıklıksız yapısıyla yüksek güç asimetrisi barındırır; eleştirinin fiziksel görünüm, beden veya duygusal ifade alanlarına taşma riski yüksektir.</li>
+<li><strong>Performans kaygısı ve öğrenilmiş çaresizlik:</strong> Sürekli gözetim, sahne sınavları ve kıyaslayıcı jüri tepkileri, yüksek performans kaygısı yaratarak öğrencinin özgüvenini ve itiraz iradesini aşındırır.</li>
+</ul>
+
+<h3 id="b-ilişkili-taksonomi-kodları-3">(b) İlişkili Taksonomi Kodları <a class="heading-anchor" href="#b-ilişkili-taksonomi-kodları-3" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong><code>OA-01</code> (Keyfi ve Gerekçesiz Notlandırma):</strong> Jüri puanlarının yazılı tasarım/icra rubriğine dayanmaması, "hissettiremedi", "olmamış" gibi muğlak gerekçelerle not verilmesi.</li>
+<li><strong><code>OA-04</code> (Kamusal Aşağılama ve Hedef Alma):</strong> Jüri önünde maket/pafta yırtma, alaycı üslup, sahne performansının kişilik veya fiziksel özellikler üzerinden aşağılanması.</li>
+<li><strong><code>OA-03</code> (Kapsam Dışı Angarya):</strong> Atölye/sergi düzenleme, sahne hazırlığı veya öğretim elemanının özel ofis/yarışma işlerinde öğrenci emeğinin ders dışı kullanılması.</li>
+<li><strong><code>OA-02</code> (Tez / Sanatta Yeterlik ve Atölye Kilidi):</strong> Bire bir atölye veya çalgı hocası değişikliğinin fiilen imkânsız hâle getirilmesi, "bu hocadan ayrılırsan sahne/jüri bulamazsın" algısı.</li>
+<li><strong><code>AD-01</code> (Devrecilik ve Kıdem Baskısı):</strong> Stüdyo içi üst dönem baskısı ve "biz de uykusuz kaldık, biz de ağladık" söylemiyle yıpratıcı kültürün normalleştirilmesi.</li>
+<li><strong><code>AD-05</code> (Çevrim İçi İfşa ve Linç Sarmalı):</strong> Jüri gerilimlerinin veya atölye kayıtlarının sosyal medya/itiraf sayfalarına taşarak bağlam dışı ifşa döngüsü yaratması.</li>
+</ul>
+
+<h3 id="c-doğrulanmış-literatür-ve-düzenleme-bulguları-3">(c) Doğrulanmış Literatür ve Düzenleme Bulguları <a class="heading-anchor" href="#c-doğrulanmış-literatür-ve-düzenleme-bulguları-3" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kaynak / Düzenleme</th><th style="text-align:left">Tür ve Kapsam</th><th style="text-align:left">Doğrulanmış Bulgu / Hüküm</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Tok (2016)</strong> — Gebze Teknik Üniversitesi Fen Bilimleri Enstitüsü (Yüksek Lisans Tezi)</td><td style="text-align:left"><em>Mimari tasarım eğitiminde bir öğrenme süreci ve değerlendirme aracı olarak jüri sistemi</em></td><td style="text-align:left">Jüri sisteminin pedagojik ve eleştirel öğrenme işlevinin yanı sıra; öğrencilerde yüksek psikolojik baskı, yıkıcı eleştiri korkusu ve performans kaygısı yaratabildiğini incelemiş; şeffaf ve yapıcı eleştiri ortamının gerekliliğini ortaya koymuştur.</td></tr>
+<tr><td style="text-align:left"><strong>Aydın ve İşgörür (2018)</strong> — <em>AKÜ Akademik Müzik Araştırmaları Dergisi (AMADER)</em>, 4(7), 1–20 (<a href="https://doi.org/10.5578/amrj.66241" target="_blank" rel="noopener noreferrer">doi:10.5578/amrj.66241</a>)</td><td style="text-align:left">Nicel tarama; 10 devlet üniversitesinin konservatuvarı (<code>n = 840</code> toplanan, <code>791</code> analiz edilen müzik öğrencisi)</td><td style="text-align:left">Konservatuvar öğrencilerinin müzik performans kaygıları; sınıf düzeyi, çalgı türü ve cinsiyet gibi değişkenlere göre anlamlı farklılık göstermiştir.</td></tr>
+<tr><td style="text-align:left"><strong>Çarkçı ve Sertelin Mercan (2020)</strong> — <em>Konservatoryum</em> (<a href="https://doi.org/10.26650/CONS2020-0020" target="_blank" rel="noopener noreferrer">doi:10.26650/CONS2020-0020</a>)</td><td style="text-align:left">Ölçek geliştirme ve psikometrik doğrulama (<em>Bale Lisans Öğrencileri Performans Kaygısı Ölçeği</em>)</td><td style="text-align:left">Bale eğitiminde sahne performans kaygısını teknik özgüven, adaptasyon ve dayanıklılık alt boyutlarıyla ölçen Türkiye'ye özgü geçerli ve güvenilir araç geliştirilmiştir.</td></tr>
+<tr><td style="text-align:left"><strong>Çarkçı ve Sertelin Mercan (2021)</strong> — <em>Konservatoryum</em> (<a href="https://doi.org/10.26650/CONS2021-993015" target="_blank" rel="noopener noreferrer">doi:10.26650/CONS2021-993015</a>)</td><td style="text-align:left">Ölçek geliştirme ve psikometrik doğrulama (<em>Tiyatro Lisans Öğrencileri Performans Kaygısı Ölçeği</em>)</td><td style="text-align:left">Sahne sanatları ve konservatuvar tiyatro eğitiminde sınav ve temsil kaygısının ölçülebilir psikolojik boyutlarını ortaya koymuştur.</td></tr>
+<tr><td style="text-align:left"><strong>Türkmen (2016)</strong> — <em>AKÜ Sosyal Bilimler Dergisi</em> (DergiPark kayıtlı)</td><td style="text-align:left">Nitel görüşme ve içerik analizi (<em>Konservatuvar Öğrencilerinde Görülen Frustrasyon Neticelerinin Değerlendirilmesi</em>)</td><td style="text-align:left">Konservatuvar eğitim ortamında başarıyı ve motivasyonu engelleyen unsurlar (engellenme/frustrasyon) ile eğitimcilerin aktardığı başa çıkma deneyimlerini tematik olarak analiz etmiştir. <em>(Nitel çalışma; istatistiksel yüzde içermez.)</em></td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p>[!NOTE] <strong>Literatür Boşluğu:</strong> Türkiye'de mimarlık jürileri ve konservatuvar bire bir derslerinde <strong>mobbing ölçeği (LIPT/NAQ-R/AYMÖ)</strong> kullanan doğrudan prevalans çalışmaları hâlen sınırlıdır; mevcut literatür daha çok <em>jüri/eleştiri pedagojisi</em>, <em>performans kaygısı</em> ve <em>engellenme (frustrasyon)</em> eksenindedir. Bu boşluk, alan içi iklim ölçümlerinde özel jüri/stüdyo maddelerine duyulan ihtiyacı göstermektedir.</p>
+</blockquote>
+
+<h3 id="d-disipline-özel-önleyici-tasarım-müdahaleleri-3">(d) Disipline Özel Önleyici Tasarım Müdahaleleri <a class="heading-anchor" href="#d-disipline-özel-önleyici-tasarım-müdahaleleri-3" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Analitik jüri ve icra rubriği:</strong> <a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a> tasarım ve sanat alanına uyarlanarak teknik yeterlilik, kavramsal tutarlılık, işlevsellik/icra doğruluğu ve sunum ağırlıkları dönem başında ilan edilir; jüri üyeleri puanlarını sözlü tartışma öncesi bağımsız girerek sürü etkisini azaltır.</li>
+<li><strong>Stüdyo ve jüri iletişim sözleşmesi:</strong> Eleştirinin <strong>kişiliğe, bedene veya yeteneğe değil esere/karara</strong> yönelmesi, maket/çalışma tahribinin kesin yasak olması ve yazılı geri bildirim özeti verilmesi bölüm davranış kuralına bağlanır.</li>
+<li><strong>Kapalı bire bir derslerde şeffaflık ve değişim hakkı:</strong> Konservatuvar ve atölye eğitimlerinde cam/yarı açık prova mekânı, dönem içi dış gözlemci dinlemesi ve stüdyo/çalgı öğretim elemanı değişiminde <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Değişiklik Protokolü</a> ilkelerinin (vetosuz geçiş, misilleme izlemesi) işletilmesi.</li>
+<li><strong>Sağlıklı teslim ve çalışma saati standardı:</strong> Stüdyo teslim saatlerinin gece yarısı yerine mesai içi saatlere çekilmesi, geceleme kültürünün "özveri ölçütü" olarak ödüllendirilmesinden vazgeçilmesi ve jüri travmaları için <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a> kapsamında gizli psikososyal destek yönlendirmesi sağlanması.</li>
+</ol>
+
+<hr>
+
+<h2 id="5-hukuk-ve-iibf-iktisadi-ve-idari-bilimler">5. Hukuk ve İİBF (İktisadi ve İdari Bilimler) <a class="heading-anchor" href="#5-hukuk-ve-iibf-iktisadi-ve-idari-bilimler" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="a-özgün-yapısal-risk-profili-4">(a) Özgün Yapısal Risk Profili <a class="heading-anchor" href="#a-özgün-yapısal-risk-profili-4" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Hukuk Fakülteleri ve İİBF'ler, Türkiye'de <strong>köklü kürsü/anabilim dalı hiyerarşisi</strong> ile <strong>yüksek öğrenci sayısının</strong> birleştiği disiplin alanlarıdır. Araştırma görevlileri ve öğrenciler açısından dört özgül risk öne çıkar:</p>
+
+<ul>
+<li><strong>Kürsü hiyerarşisi ve dikey bağımlılık:</strong> Özellikle hukuk fakültelerinde Medeni Hukuk, Ceza Hukuku, İdare Hukuku gibi geleneksel kürsü yapılanmaları; araştırma görevlilerinin ders asistanlığı, sınav kâğıdı okuma, idari yazışma, kitap/makale tashihi ve tez onayının aynı kıdemli profesör/kürsü başkanı çevresinde toplanmasına yol açar.</li>
+<li><strong>Kalabalık sınıf sınavlarında şeffaflık ve kör okuma ihtiyacı:</strong> Yüzlerce öğrencinin girdiği klasik/açık uçlu sınavlarda cevap anahtarının ve soru bazlı puan baremlerinin yayımlanmaması, kâğıt okuma yükünün araştırma görevlilerine devredilmesi ve itiraz kanallarının tıkanması, hem öğrenciler için keyfi notlandırma riskini hem de asistanlar için aşırı iş yükünü büyütür.</li>
+<li><strong>Kadro ve giriş sınavı dinamikleri:</strong> <code>33/a</code> veya <code>50/d</code> araştırma görevlisi alımlarında bilim sınavlarının (özellikle sözlü ağırlıklı uygulamaların) sübjektif değerlendirme iddialarına açık olması ve <code>33/a</code> görev süresi uzatım kararlarında anabilim dalı kurul görüşlerinin belirleyici gücü, itiraz etmeyi caydırıcı hâle getirir.</li>
+<li><strong>Hukuk bilgisi paradoksu ve sessizleştirme:</strong> Hukuk/İİBF ortamında aktörlerin mevzuata hâkimiyeti yüksek olmasına rağmen, idari işlemlerin "takdir yetkisi" veya "usulüne uygun disiplin/görevlendirme" kılıfı altında yürütülmesi ve üniversite içi mobbing kurullarının yalnızca istişari nitelikte kalması, yargı dışı hızlı çözüm beklentisini düşürür.</li>
+</ul>
+
+<h3 id="b-ilişkili-taksonomi-kodları-4">(b) İlişkili Taksonomi Kodları <a class="heading-anchor" href="#b-ilişkili-taksonomi-kodları-4" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong><code>OA-01</code> (Keyfi ve Gerekçesiz Notlandırma):</strong> Kalabalık klasik sınavlarda soru bazlı barem/cevap anahtarı paylaşılmaması, kör okuma yapılmaması ve kâğıt inceleme taleplerinin geciktirilmesi.</li>
+<li><strong><code>AA-01</code> (Kadro ve İlan Engelleme):</strong> Araştırma görevlisi veya doktor öğretim üyesi ilanlarında nesnel koşullar sağlanmasına rağmen sürecin ertelenmesi veya kişiye özel daraltılmış şartlar.</li>
+<li><strong><code>AA-02</code> (Jüri ve Değerlendirme Manipülasyonu):</strong> Bilim sınavı ve yükselme jürilerinde çıkar çatışması gözetilmeden yapılan raporlamalar.</li>
+<li><strong><code>AA-04</code> (Orantısız Ders ve Komisyon Yükü ile Yıldırma):</strong> Yüzlerce sınav kâğıdı, gözetmenlik, kürsü tashihi ve idari evrakın belirli bir araştırma görevlisine yığılması veya ders/kurul görevlerinin tamamen alınması.</li>
+<li><strong><code>AA-06</code> (Misilleme Amaçlı Disiplin Soruşturması):</strong> Hak arama, yazılı itiraz veya görev dağılımı sorgulaması sonrasında şekli/muğlak gerekçelerle disiplin süreci başlatılması.</li>
+<li><strong><code>ID-03</code> (Bürokratik Oyalama ve Evrak Kayıtsızlığı):</strong> Not itirazı, kadro talebi veya bilgi edinme dilekçelerinin EBYS kaydına alınmadan bekletilmesi.</li>
+</ul>
+
+<h3 id="c-doğrulanmış-literatür-ve-düzenleme-bulguları-4">(c) Doğrulanmış Literatür ve Düzenleme Bulguları <a class="heading-anchor" href="#c-doğrulanmış-literatür-ve-düzenleme-bulguları-4" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kaynak / Düzenleme</th><th style="text-align:left">Tür ve Kapsam</th><th style="text-align:left">Doğrulanmış Bulgu / Hüküm</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Öğretim Üyesi Dışındaki Öğretim Elemanı Kadrolarına Yapılacak Atamalarda... Yönetmelik</strong> — RG: 9 Kasım 2018, Sayı: 30590</td><td style="text-align:left">Resmî Yönetmelik (<strong>m. 4</strong>, <strong>m. 8/2</strong>, <strong>m. 15/3</strong>)</td><td style="text-align:left">Yabancı dille eğitim verilen programlarda ve öncelikli alan araştırma görevlisi seçimlerinde yazılı sınav esasları (öncelikli alanlarda merkezi yazılı sınavdan <strong>en az 70 puan</strong> şartı dâhil) ile ilan metninde sınav takviminin açıkça duyurulması kuralını düzenler. Bilim sınavlarında nesnel kayıt/rubrik eksikliği uygulamada iptal davası tartışmalarının merkezindedir.</td></tr>
+<tr><td style="text-align:left"><strong>2547 sayılı Kanun m. 33/a, 50/d ve 7417 sayılı Kanun</strong> — RG: 5 Temmuz 2022, Sayı: 31887</td><td style="text-align:left">Kanun (Kadro güvencesi katmanlaşması)</td><td style="text-align:left"><code>7033</code> sayılı Kanun sonrası alımların ağırlıklı olarak <code>50/d</code>'ye kayması ve <strong>7417 sayılı Kanun</strong> ile Ek m. 38 kapsamında doktora sonrası <code>1 + 1</code> yıl ek süre imkânı getirilmesi; <code>33/a</code> kadrosundaki periyodik yenileme kararlarında anabilim dalı görüşünün gücü, genç akademisyen kırılganlığını şekillendiren temel hukuki çerçevedir.</td></tr>
+<tr><td style="text-align:left"><strong>EBSAM Saha Raporu (Nisan 2021)</strong></td><td style="text-align:left">Saha anketi; <code>n = 1.122</code> (<code>50/d</code> araştırma görevlisi)</td><td style="text-align:left">Katılımcıların <strong><code>%91,8</code></strong>'i doktora sonrası işsizlik kaygısı taşıdığını, <strong><code>%86,1</code></strong>'i bu kaygı nedeniyle akademik çalışmalarına odaklanamadığını ve <strong><code>%81,3</code></strong>'ü özlük haklarından memnun olmadığını bildirmiştir.</td></tr>
+<tr><td style="text-align:left"><strong>Öztürk (2019)</strong> — <em>IBAD Sosyal Bilimler Dergisi</em> (<a href="https://doi.org/10.21733/ibad.618393" target="_blank" rel="noopener noreferrer">doi:10.21733/ibad.618393</a>)</td><td style="text-align:left">Nicel araştırma; <code>n = 90</code> akademisyen (AYMÖ ve MTÖ)</td><td style="text-align:left">Katılımcıların <strong><code>%54,4</code></strong>'ü mobbinge maruz kaldığını; faillerin <strong><code>%68,8</code></strong>'inin yöneticilik görevi (bölüm başkanı, müdür, dekan vb.) taşıdığını belirtmiştir. <strong><code>%55,6</code></strong>'sı sessiz kalmış, <strong><code>%24,4</code></strong>'ü işi bırakmak istemiştir.</td></tr>
+<tr><td style="text-align:left"><strong>Çapar (2025)</strong> — <em>Yıldırım Beyazıt Hukuk Dergisi</em>, 10(2), 419–451 (<a href="https://doi.org/10.33432/ybuhukuk.1708223" target="_blank" rel="noopener noreferrer">doi:10.33432/ybuhukuk.1708223</a>)</td><td style="text-align:left">Hukuki / kurumsal inceleme (üniversite mobbing kurulları ve yönergeleri)</td><td style="text-align:left">Üniversite bünyesindeki mobbing kurullarının kararlarının <strong>istişari nitelikte (bağlayıcı olmayan)</strong> olduğu; zamanaşımı, fiillerin zaman dilimi ve failin birim değiştirmesi gibi usul sorunlarının etkin koruma ve yaptırımı sınırladığı ortaya konulmuştur.</td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p>[!NOTE] <strong>Hukuki Bilgilendirme Notu:</strong> İdari yargı ve Danıştay uygulamalarında sınav değerlendirmeleri ve <code>33/a</code> görev süresi uzatılmaması işlemlerinde idarenin takdir yetkisinin nesnel gerekçe, cevap anahtarı/rubrik ve kamu yararı ölçütleriyle denetlendiği bilinmektedir; bu raporda doğrulanmamış hiçbir esas/karar numarası kullanılmamıştır. Ayrıntılı içtihat taraması depo içindeki diğer araştırma raporlarında ele alınmaktadır.</p>
+</blockquote>
+
+<h3 id="d-disipline-özel-önleyici-tasarım-müdahaleleri-4">(d) Disipline Özel Önleyici Tasarım Müdahaleleri <a class="heading-anchor" href="#d-disipline-özel-önleyici-tasarım-müdahaleleri-4" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Zorunlu kör okuma ve soru bazlı puanlama:</strong> Kalabalık Hukuk ve İİBF sınavlarında <a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a> kapsamında isimlerin kapatıldığı kör okuma, tüm şubelerde aynı sorunun aynı okuyucu tarafından okunması ve sınav sonrasında özet cevap anahtarı/puan dağılımı yayımlanması.</li>
+<li><strong>Giriş ve görev süresi kararlarında yazılı rubrik:</strong> Araştırma görevlisi bilim sınavlarında soru–cevap anahtarı, önceden belirlenmiş alt puan baremi ve jüri üyelerinin ayrı ayrı imzaladığı gerekçeli tutanak standardı; <code>33/a</code> süre uzatımında nesnel performans/yayın/görev ölçütlerinin dönem başında duyurulması.</li>
+<li><strong>Açık kürsü/anabilim dalı iş yükü tablosu:</strong> Sınav okuma, gözetmenlik, ders asistanlığı ve komisyon görevlerinin araştırma görevlileri arasında ağırlık katsayısıyla eşitlendiği ve tüm birim üyelerine açık paylaşıldığı dönemlik çizelgeler.</li>
+<li><strong>Bağlayıcı takip ve EBYS izlenebilirliği:</strong> Tüm itiraz ve dilekçelerin zorunlu evrak kayıt numarasıyla alınması ve istişari kurulların sınırlılıklarını aşmak üzere <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a> kapsamında 2/7/20 iş günü SLA taahhütleri ile yıllık anonim şeffaflık raporu yayımlanması.</li>
+</ol>
+
+<hr>
+
+<h2 id="6-disiplin-bazlı-risk-ve-müdahale-matrisi-tablosu">6. Disiplin Bazlı Risk ve Müdahale Matrisi Tablosu <a class="heading-anchor" href="#6-disiplin-bazlı-risk-ve-müdahale-matrisi-tablosu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Beş akademik disiplin kültürünün temel güç odağı, baskın taksonomi örüntüleri, en yüksek kırılganlık grubu ve öncelikli önleyici müdahaleleri aşağıda karşılaştırılmıştır:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Disiplin Alanı</th><th style="text-align:left">Baskın Güç Asimetrisi / Kültür</th><th style="text-align:left">Öncelikli Taksonomi Kodları</th><th style="text-align:left">En Kırılgan Grup</th><th style="text-align:left">Öne Çıkan Düzenleme / Kanıt Dayanağı</th><th style="text-align:left">Öncelikli Önleyici Tasarım Müdahalesi</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>1. Tıp ve Sağlık Bilimleri</strong></td><td style="text-align:left">Eğitim–hizmet iç içeliği, 36 saate varabilen vardiya baskısı, kıdemli–çömez ve cerrahi vaka bağımlılığı</td><td style="text-align:left"><code>OA-03</code>, <code>OA-04</code>, <code>OA-02</code>, <code>AA-04</code>, <code>AD-01</code>, <code>ID-02</code></td><td style="text-align:left">Asistan hekimler (özellikle çömez ve cerrahi branş asistanları; <code>7437</code> dışı)</td><td style="text-align:left">TUEY m. 11/5 (3 günde 1 / ayda max 8 nöbet; nöbet ertesi izin); Acar vd. (2020) <code>RR=8,3</code>; Dikmetaş vd. (2011); Kayğusuz &amp; Demirer (2024)</td><td style="text-align:left">Otomatik HBYS nöbet sınır denetimi + <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık</a> / TUK bağlantılı anonim bildirim + şeffaf vaka/rotasyon algoritması</td></tr>
+<tr><td style="text-align:left"><strong>2. Mühendislik ve Doğa Bilimleri Lab.</strong></td><td style="text-align:left">Cihaz/veri/sarf tekeli, yürütücü merkezli fon ve burs yönetimi, çok yazarlı çıktı baskısı</td><td style="text-align:left"><code>OA-05</code>, <code>OA-06</code>, <code>AA-03</code>, <code>AD-03</code>, <code>ID-01</code>, <code>ID-05</code></td><td style="text-align:left">TÜBİTAK/BAP proje bursiyerleri (<code>5510 m. 5/b</code>), yüksek lisans/doktora öğrencileri</td><td style="text-align:left">TÜBİTAK AYEK m. 9/1-f &amp; m. 10; ÜAK/YÖK Etik Yönergesi m. 4/1-e; Yılmaz (2023); Kalkan &amp; Karaaslan (2023) <code>~%17</code></td><td style="text-align:left">Proje başı imzalı katkı/CRediT mutabakatı + rol temelli merkezi cihaz rezervasyonu + <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Değişiklik Protokolü</a></td></tr>
+<tr><td style="text-align:left"><strong>3. Sosyal ve Beşeri Bilimler</strong></td><td style="text-align:left">Öznel/yorumsamacı değerlendirme, ekol ve yöntem dışlaması, dar tez jürisi ve uzun doktora</td><td style="text-align:left"><code>OA-01</code>, <code>OA-02</code>, <code>OA-06</code>, <code>AA-02</code>, <code>AA-05</code>, <code>ID-04</code></td><td style="text-align:left">Doktora öğrencileri (azami süre baskısı altındakiler) ve araştırma görevlileri</td><td style="text-align:left">Lisansüstü Yön. m. 17 (<code>8/12</code> ve <code>10/14</code> yarıyıl) &amp; m. 22 (TİK); Güler vd. (2021); Öztürk &amp; Şahbudak (2017); Seçkin-Çelik &amp; Minibaş-Poussard (2017)</td><td style="text-align:left">Zaman damgalı TİK hedefleri ve danışman SLA + vetosuz <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">danışman değişikliği</a> + kurum dışı çoğulcu jüri havuzu</td></tr>
+<tr><td style="text-align:left"><strong>4. Mimarlık, Tasarım, Güzel Sanatlar &amp; Konservatuvar</strong></td><td style="text-align:left">Kamusal jüri kritiği, "geceleme" kültürü, öznel estetik beğeni ve bire bir usta–çırak bağımlılığı</td><td style="text-align:left"><code>OA-01</code>, <code>OA-04</code>, <code>OA-03</code>, <code>OA-02</code>, <code>AD-01</code>, <code>AD-05</code></td><td style="text-align:left">Stüdyo öğrencileri ve bire bir çalgı/sahne dersi alan konservatuvar öğrencileri</td><td style="text-align:left">Tok (2016); Aydın &amp; İşgörür (2018) <code>n=791</code>; Çarkçı &amp; Sertelin Mercan (2020, 2021); Türkmen (2016)</td><td style="text-align:left">Bağımsız puanlanan <a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">analitik jüri/icra rubriği</a> + stüdyo eleştiri sözleşmesi + mesai içi teslim standardı</td></tr>
+<tr><td style="text-align:left"><strong>5. Hukuk ve İİBF</strong></td><td style="text-align:left">Geleneksel kürsü hiyerarşisi, kalabalık klasik sınavlarda şeffaflık açığı, kadro/sınav takdir yetkisi</td><td style="text-align:left"><code>OA-01</code>, <code>AA-01</code>, <code>AA-02</code>, <code>AA-04</code>, <code>AA-06</code>, <code>ID-03</code></td><td style="text-align:left">Araştırma görevlileri (<code>50/d</code> ve yenileme bağımlı <code>33/a</code>) ve kalabalık sınıf öğrencileri</td><td style="text-align:left">RG 30590 (giriş sınavı yönetmeliği); <code>7417</code> s.K.; EBSAM (2021) <code>%91,8</code>; Öztürk (2019) <code>%54,4</code>; Çapar (2025)</td><td style="text-align:left">Zorunlu <a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">kör okuma ve cevap anahtarı</a> + açık iş yükü çizelgesi + EBYS izlenebilirliği ve <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">bağımsız ombudsmanlık</a></td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="sonuç-ve-ortak-tasarım-ilkesi">Sonuç ve Ortak Tasarım İlkesi <a class="heading-anchor" href="#sonuç-ve-ortak-tasarım-ilkesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Beş disiplinin tamamında tekrar eden ortak yapısal kök neden, <strong>tek kişiye veya dar bir zümreye yoğunlaşmış denetimsiz karar gücü ile yüksek çıkış maliyetinin birleşmesidir.</strong> Buna karşılık önleyici müdahaleler disiplinin üretim ritmine göre farklılaşmak zorundadır:</p>
+
+<ul>
+<li><strong>Tıpta</strong> vardiya/nöbet sınırlarının teknik otomasyonu ve bağımsız klinik dışı bildirim,</li>
+<li><strong>Mühendislik ve fen laboratuvarlarında</strong> veri/cihaz erişiminin kişiden alınıp role ve yazılı katkı protokolüne devredilmesi,</li>
+<li><strong>Sosyal ve beşeri bilimlerde</strong> uzun doktora süreçlerinin ara hedefler ve çoğulcu jürilerle görünür kılınması,</li>
+<li><strong>Mimarlık, tasarım ve sanatta</strong> kamusal eleştirinin esere odaklanan analitik rubrik ve davranış kurallarıyla çerçevelenmesi,</li>
+<li><strong>Hukuk ve İİBF'de</strong> ise sınav, kadro ve iş yükü kararlarının kör okuma ve gerekçeli yazılı kayıtla izlenebilir hâle getirilmesi</li>
+</ul>
+
+<p>tekil şikâyetleri çözmenin ötesinde, mobbingi üreten kurumsal ekosistemi kaynağında zayıflatır.</p>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="akran-ve-dijital-zorbalik-raporu.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Üniversitelerde Akran Zorbalığı, Devrecilik ve Dijital/Siber Zorbalık Araştırma Raporu</span></a><a class="pager-next" href="kdk-ve-tihek-emsal-kararlari.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Kamu Denetçiliği Kurumu (KDK) ve TİHEK Emsal Kararları, İspat Standartları ve Rehberler Raporu</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#giriş-ve-analitik-çerçeve">Giriş ve Analitik Çerçeve</a></li>
+<li class="toc-h2"><a href="#1-tıp-ve-sağlık-bilimleri">1. Tıp ve Sağlık Bilimleri</a></li>
+<li class="toc-h3"><a href="#a-özgün-yapısal-risk-profili">(a) Özgün Yapısal Risk Profili</a></li>
+<li class="toc-h3"><a href="#b-ilişkili-taksonomi-kodları">(b) İlişkili Taksonomi Kodları</a></li>
+<li class="toc-h3"><a href="#c-doğrulanmış-literatür-ve-düzenleme-bulguları">(c) Doğrulanmış Literatür ve Düzenleme Bulguları</a></li>
+<li class="toc-h3"><a href="#d-disipline-özel-önleyici-tasarım-müdahaleleri">(d) Disipline Özel Önleyici Tasarım Müdahaleleri</a></li>
+<li class="toc-h2"><a href="#2-mühendislik-ve-doğa-bilimleri-laboratuvarları">2. Mühendislik ve Doğa Bilimleri Laboratuvarları</a></li>
+<li class="toc-h3"><a href="#a-özgün-yapısal-risk-profili-1">(a) Özgün Yapısal Risk Profili</a></li>
+<li class="toc-h3"><a href="#b-ilişkili-taksonomi-kodları-1">(b) İlişkili Taksonomi Kodları</a></li>
+<li class="toc-h3"><a href="#c-doğrulanmış-literatür-ve-düzenleme-bulguları-1">(c) Doğrulanmış Literatür ve Düzenleme Bulguları</a></li>
+<li class="toc-h3"><a href="#d-disipline-özel-önleyici-tasarım-müdahaleleri-1">(d) Disipline Özel Önleyici Tasarım Müdahaleleri</a></li>
+<li class="toc-h2"><a href="#3-sosyal-ve-beşeri-bilimler">3. Sosyal ve Beşeri Bilimler</a></li>
+<li class="toc-h3"><a href="#a-özgün-yapısal-risk-profili-2">(a) Özgün Yapısal Risk Profili</a></li>
+<li class="toc-h3"><a href="#b-ilişkili-taksonomi-kodları-2">(b) İlişkili Taksonomi Kodları</a></li>
+<li class="toc-h3"><a href="#c-doğrulanmış-literatür-ve-düzenleme-bulguları-2">(c) Doğrulanmış Literatür ve Düzenleme Bulguları</a></li>
+<li class="toc-h3"><a href="#d-disipline-özel-önleyici-tasarım-müdahaleleri-2">(d) Disipline Özel Önleyici Tasarım Müdahaleleri</a></li>
+<li class="toc-h2"><a href="#4-mimarlık-tasarım-güzel-sanatlar-ve-konservatuvar">4. Mimarlık, Tasarım, Güzel Sanatlar ve Konservatuvar</a></li>
+<li class="toc-h3"><a href="#a-özgün-yapısal-risk-profili-3">(a) Özgün Yapısal Risk Profili</a></li>
+<li class="toc-h3"><a href="#b-ilişkili-taksonomi-kodları-3">(b) İlişkili Taksonomi Kodları</a></li>
+<li class="toc-h3"><a href="#c-doğrulanmış-literatür-ve-düzenleme-bulguları-3">(c) Doğrulanmış Literatür ve Düzenleme Bulguları</a></li>
+<li class="toc-h3"><a href="#d-disipline-özel-önleyici-tasarım-müdahaleleri-3">(d) Disipline Özel Önleyici Tasarım Müdahaleleri</a></li>
+<li class="toc-h2"><a href="#5-hukuk-ve-iibf-iktisadi-ve-idari-bilimler">5. Hukuk ve İİBF (İktisadi ve İdari Bilimler)</a></li>
+<li class="toc-h3"><a href="#a-özgün-yapısal-risk-profili-4">(a) Özgün Yapısal Risk Profili</a></li>
+<li class="toc-h3"><a href="#b-ilişkili-taksonomi-kodları-4">(b) İlişkili Taksonomi Kodları</a></li>
+<li class="toc-h3"><a href="#c-doğrulanmış-literatür-ve-düzenleme-bulguları-4">(c) Doğrulanmış Literatür ve Düzenleme Bulguları</a></li>
+<li class="toc-h3"><a href="#d-disipline-özel-önleyici-tasarım-müdahaleleri-4">(d) Disipline Özel Önleyici Tasarım Müdahaleleri</a></li>
+<li class="toc-h2"><a href="#6-disiplin-bazlı-risk-ve-müdahale-matrisi-tablosu">6. Disiplin Bazlı Risk ve Müdahale Matrisi Tablosu</a></li>
+<li class="toc-h2"><a href="#sonuç-ve-ortak-tasarım-ilkesi">Sonuç ve Ortak Tasarım İlkesi</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

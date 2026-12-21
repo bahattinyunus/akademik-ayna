@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zorbalık, devrecilik ve dışlama çoğu zaman aktif faillerden çok, sessiz kalan çoğunluğun &quot;ne yapacağını bilememesi&quot; ve misilleme kaygısıyla sürer. Bu atölye, katılımcılara kanıta dayalı 5D…">
+  <title>Seyirci Müdahale Atölyesi: 5D Modeli ve 8 Rol Yapma Senaryosu — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Eğitim ve Atölye</span><span aria-hidden="true">/</span><span>Seyirci Müdahale Atölyesi: 5D Modeli ve 8 Rol Yapma Senaryosu</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Eğitim ve Atölye</span>
+            <span class="source-pill">egitim-ve-atolye/seyirci-mudahale-atolyesi.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-5d-seyirci-müdahalesi-çerçevesi">1. 5D Seyirci Müdahalesi Çerçevesi</a></li>
+<li class="toc-h3"><a href="#güç-asimetrisine-göre-hızlı-karar-ağacı">Güç Asimetrisine Göre Hızlı Karar Ağacı</a></li>
+<li class="toc-h3"><a href="#kaçınılması-gereken-4-tepki">Kaçınılması Gereken 4 Tepki</a></li>
+<li class="toc-h2"><a href="#2-önerilen-atölye-akışı-7590-dakika">2. Önerilen Atölye Akışı (75–90 Dakika)</a></li>
+<li class="toc-h3"><a href="#rol-yapma-turu-için-roller-45-kişilik-grup">Rol Yapma Turu İçin Roller (4–5 Kişilik Grup)</a></li>
+<li class="toc-h2"><a href="#3-8-anonim-ve-kurgusal-rol-yapma-senaryosu">3. 8 Anonim ve Kurgusal Rol Yapma Senaryosu</a></li>
+<li class="toc-h3"><a href="#senaryo-1-ad-01-devrecilik-ve-kıdem-baskısı">Senaryo 1 — AD-01: Devrecilik ve Kıdem Baskısı</a></li>
+<li class="toc-h3"><a href="#senaryo-2-ad-02-ders-notu-çıkmış-soru-ve-kaynak-tekeli">Senaryo 2 — AD-02: Ders Notu, Çıkmış Soru ve Kaynak Tekeli</a></li>
+<li class="toc-h3"><a href="#senaryo-3-ad-03-kulüp-ve-proje-takımlarında-klikleşme">Senaryo 3 — AD-03: Kulüp ve Proje Takımlarında Klikleşme</a></li>
+<li class="toc-h3"><a href="#senaryo-4-ad-04-kapalı-mesajlaşma-gruplarında-dışlama-ve-hedef-gösterme">Senaryo 4 — AD-04: Kapalı Mesajlaşma Gruplarında Dışlama ve Hedef Gösterme</a></li>
+<li class="toc-h3"><a href="#senaryo-5-ad-05-çevrim-içi-ifşa-ve-linç-sarmalı">Senaryo 5 — AD-05: Çevrim İçi İfşa ve Linç Sarmalı</a></li>
+<li class="toc-h3"><a href="#senaryo-6-oa-03-kapsam-dışı-angarya-laboratuvar-proje">Senaryo 6 — OA-03: Kapsam Dışı Angarya (Laboratuvar / Proje)</a></li>
+<li class="toc-h3"><a href="#senaryo-7-oa-04-kamusal-aşağılama-ve-hedef-alma">Senaryo 7 — OA-04: Kamusal Aşağılama ve Hedef Alma</a></li>
+<li class="toc-h3"><a href="#senaryo-8-aa-05-akademik-izolasyon-ve-karar-dışına-itme">Senaryo 8 — AA-05: Akademik İzolasyon ve Karar Dışına İtme</a></li>
+<li class="toc-h2"><a href="#4-rol-yapma-sonrası-çözümleme-debriefing-soruları">4. Rol Yapma Sonrası Çözümleme (Debriefing) Soruları</a></li>
+<li class="toc-h2"><a href="#5-kolaylaştırıcı-güvenlik-notları">5. Kolaylaştırıcı Güvenlik Notları</a></li>
+</ul></details>
+          <h1 id="seyirci-müdahale-atölyesi-5d-modeli-ve-8-rol-yapma-senaryosu">Seyirci Müdahale Atölyesi: 5D Modeli ve 8 Rol Yapma Senaryosu <a class="heading-anchor" href="#seyirci-müdahale-atölyesi-5d-modeli-ve-8-rol-yapma-senaryosu" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<p>Zorbalık, devrecilik ve dışlama çoğu zaman aktif faillerden çok, sessiz kalan çoğunluğun "ne yapacağını bilememesi" ve misilleme kaygısıyla sürer. Bu atölye, katılımcılara <strong>kanıta dayalı 5D Seyirci Müdahalesi</strong> becerisini yüz yüze ve dijital senaryolar üzerinden güvenli biçimde pratik ettirir.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Bilgi</th><th style="text-align:left">Detay</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Hedef Kitle</strong></td><td style="text-align:left">Öğrenci toplulukları, sınıf/bölüm temsilcileri, laboratuvar ve proje ekipleri, araştırma görevlileri</td></tr>
+<tr><td style="text-align:left"><strong>Süre</strong></td><td style="text-align:left"><strong>75–90 dakika</strong> <em>(Hızlı uygulama: 3–4 senaryo seçilerek <strong>60 dk</strong>)</em></td></tr>
+<tr><td style="text-align:left"><strong>Önerilen Grup</strong></td><td style="text-align:left">12–30 kişi (4–5 kişilik küçük çalışma grupları)</td></tr>
+<tr><td style="text-align:left"><strong>Format</strong></td><td style="text-align:left">Kısa kavramsal giriş + küçük grup rol yapma + kolaylaştırıcılı çözümleme (<em>debriefing</em>)</td></tr>
+<tr><td style="text-align:left"><strong>Dayanak Rapor</strong></td><td style="text-align:left"><a href="../arastirmalar/akran-ve-dijital-zorbalik-raporu.html">Akran ve Dijital Zorbalık Raporu</a></td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p>[!TIP] <strong>Kanıt Temeli:</strong> 12 okul temelli önleme programını (<em>n</em> = 12.874) sentezleyen meta-analiz (Polanin, Espelage &amp; Pigott, 2012), yapılandırılmış seyirci müdahale eğitiminin müdahale davranışını anlamlı biçimde artırdığını göstermiştir (<strong>Hedges' <em>g</em> = 0,20</strong>; lise alt grubunda <em>g</em> = 0,43). Yükseköğretimde yalnızca afiş veya kural okumak yerine <strong>senaryo ve öz-yeterlilik temelli pratik</strong> ile <strong>dolaylı/güvenli kanalların</strong> birlikte öğretilmesi önerilir.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-5d-seyirci-müdahalesi-çerçevesi">1. 5D Seyirci Müdahalesi Çerçevesi <a class="heading-anchor" href="#1-5d-seyirci-müdahalesi-çerçevesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Tek bir "doğru" müdahale yoktur; seçim, <strong>güç asimetrisi, fiziksel/sosyal güvenlik ve misilleme riskine</strong> göre yapılır.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">Adım</th><th style="text-align:left">İngilizce / Türkçe</th><th style="text-align:left">Nasıl Uygulanır?</th><th style="text-align:center">Risk Düzeyi</th><th style="text-align:left">Ne Zaman Öncelikli?</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center"><strong>D1</strong></td><td style="text-align:left"><strong>Distract</strong> <em>(Dikkat Dağıt)</em></td><td style="text-align:left">Tartışmaya girmeden konuyu, ortamı veya odağı değiştirerek gerginliği ve hedef almayı kesmek.</td><td style="text-align:center"><strong>Düşük</strong></td><td style="text-align:left">Gergin anlarda, kıdem/otorite farkının yüksek olduğu ortamlarda</td></tr>
+<tr><td style="text-align:center"><strong>D2</strong></td><td style="text-align:left"><strong>Delegate</strong> <em>(Yönlendir / Destek Al)</em></td><td style="text-align:left">Güvenilir bir üçüncü kişiyi, topluluk danışmanını, yönetim dışı iletişim kişisini veya yetkili birimi devreye sokmak.</td><td style="text-align:center"><strong>Düşük–Orta</strong></td><td style="text-align:left">Tek başına müdahalenin riskli olduğu, tekrarlayan veya idari yetki gerektiren durumlarda</td></tr>
+<tr><td style="text-align:center"><strong>D3</strong></td><td style="text-align:left"><strong>Document</strong> <em>(Belgele)</em></td><td style="text-align:left">Hukuka ve KVKK'ye uygun biçimde, yayınlamadan yorumsuz zaman–bağlam–ifade notu almak (açık ortamda ise mağdurla paylaşmak üzere saklamak).</td><td style="text-align:center"><strong>Düşük</strong> <em>(gizli kayıt ve ifşa yapılmazsa!)</em></td><td style="text-align:left">Sözlü olayların sürekliliğini göstermek veya kurumsal başvuruya destek hazırlamak gerektiğinde</td></tr>
+<tr><td style="text-align:center"><strong>D4</strong></td><td style="text-align:left"><strong>Delay</strong> <em>(Sonrasında Destek Ol)</em></td><td style="text-align:left">Olay geçtikten sonra hedef alınan kişiye özelden ulaşmak, yalnız olmadığını hissettirmek ve neye ihtiyaç duyduğunu sormak.</td><td style="text-align:center"><strong>Düşük</strong></td><td style="text-align:left">Anlık müdahale yapılamadığında; her durumda <strong>her zaman</strong> uygulanabilecek en güçlü adım</td></tr>
+<tr><td style="text-align:center"><strong>D5</strong></td><td style="text-align:left"><strong>Direct</strong> <em>(Doğrudan Sınır Koy)</em></td><td style="text-align:left">Kısa, sakin, yargısız ve davranış odaklı bir cümleyle sınırı açıkça çizmek; gereksiz tartışma başlatmamak.</td><td style="text-align:center"><strong>Orta–Yüksek</strong></td><td style="text-align:left">Fiziksel/kurumsal güvenlik yüksekse, akran ortamında veya grup normunu hızlıca düzeltmek gerektiğinde</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="güç-asimetrisine-göre-hızlı-karar-ağacı">Güç Asimetrisine Göre Hızlı Karar Ağacı <a class="heading-anchor" href="#güç-asimetrisine-göre-hızlı-karar-ağacı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart TD
+    O[&quot;Zorbalık / Dışlama / Aşağılama Fark Edildi&quot;] --&gt; G{&quot;Fiziksel veya Ağır Misilleme Riski Var mı?&quot;}
+    G --&gt;|&quot;Evet (Yüksek Güç Asimetrisi)&quot;| R1[&quot;Önce D1 (Dikkat Dağıt) veya D2 (Destek Al)&quot;]
+    R1 --&gt; R2[&quot;Ardından D4 (Sonrasında Destek) + Güvenli D3 (Yorumsuz Belgele)&quot;]
+    G --&gt;|&quot;Hayır (Eşit/Akran Ortam)&quot;| R3{&quot;Anlık Sınır Koymak Güvenli mi?&quot;}
+    R3 --&gt;|&quot;Evet&quot;| R4[&quot;Kısa D5 (Doğrudan Sınır Koy) + D4 (Destek)&quot;]
+    R3 --&gt;|&quot;Emin Değilim&quot;| R5[&quot;D1 (Dikkat Dağıt) + D2 (İletişim Kişisi/Danışman) + D4&quot;]</code></pre></figure>
+
+<h3 id="kaçınılması-gereken-4-tepki">Kaçınılması Gereken 4 Tepki <a class="heading-anchor" href="#kaçınılması-gereken-4-tepki" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>İzinsiz kayıt alıp yaymak</strong> <em>(TCK m. 132–134 ve m. 136 / KVKK riski — bkz. <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a>).</em></li>
+<li><strong>Karşı linç başlatmak</strong> <em>(Faili hedef göstermek asıl sorunu çözer gibi görünür ama yeni bir <code>AD-05</code> sarmalı üretir).</em></li>
+<li><strong>Mağdurun adına izinsiz karar almak</strong> <em>(Şikâyeti mağdura sormadan başkalarına taşımak güvenlik riskini artırabilir; istisna: akut zarar riski).</em></li>
+<li><strong>Kısa sınırı uzun tartışmaya çevirmek</strong> <em>(<code>D5</code> bir münazara değil, net ve kısa bir duruş cümlesidir).</em></li>
+</ol>
+
+<hr>
+
+<h2 id="2-önerilen-atölye-akışı-7590-dakika">2. Önerilen Atölye Akışı (75–90 Dakika) <a class="heading-anchor" href="#2-önerilen-atölye-akışı-7590-dakika" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">Zaman</th><th style="text-align:left">Bölüm</th><th style="text-align:left">İçerik</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center"><strong>00–10</strong></td><td style="text-align:left">Açılış &amp; Güvenli Alan</td><td style="text-align:left"><a href="README.html">README güvenlik kuralları</a>, pas geçme ve gözlemci kalma hakkı</td></tr>
+<tr><td style="text-align:center"><strong>10–25</strong></td><td style="text-align:left">5D Çerçevesi ve Hızlı Örnekler</td><td style="text-align:left">5D tablosu, karar ağacı, kaçınılması gereken 4 tepki</td></tr>
+<tr><td style="text-align:center"><strong>25–60</strong></td><td style="text-align:left">Küçük Grup Rol Yapma (2 Tur)</td><td style="text-align:left">Her grup 2 farklı senaryo alır (15 dk prova + 2,5 dk değerlendirme/tur). Toplamda 8 senaryonun tamamı sınıf içinde farklı gruplara dağıtılır</td></tr>
+<tr><td style="text-align:center"><strong>60–80</strong></td><td style="text-align:left">Ortak Paylaşım ve Müdahale Kıyaslaması</td><td style="text-align:left">Gruplar düşük vs. yüksek riskli seçtikleri replikleri ve "neyi fark ettik?" notlarını paylaşır</td></tr>
+<tr><td style="text-align:center"><strong>80–90</strong></td><td style="text-align:left">Kapanış ve Değerlendirme</td><td style="text-align:left">Kurumsal/topluluk destek kanalları özeti + anonim 5 maddelik değerlendirme</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="rol-yapma-turu-için-roller-45-kişilik-grup">Rol Yapma Turu İçin Roller (4–5 Kişilik Grup) <a class="heading-anchor" href="#rol-yapma-turu-için-roller-45-kişilik-grup" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Hedef:</strong> Senaryoda zorbalık/dışlama yaşayan kişi <em>(zorlayıcı tepki göstermek zorunda değildir).</em></li>
+<li><strong>Sınır Aşan Kişi:</strong> Kurgusal rolü okur <em>(kişisel hakaret veya gerçek kişi taklidi yapmaz).</em></li>
+<li><strong>Seyirci(ler):</strong> En az iki farklı 5D hamlesini (biri düşük riskli, biri yüksek riskli) dener.</li>
+<li><strong>Gözlemci:</strong> "Ne işe yaradı? Risk nerede arttı? Hedefin özerkliği korundu mu?" sorularını not eder.</li>
+</ul>
+
+<hr>
+
+<h2 id="3-8-anonim-ve-kurgusal-rol-yapma-senaryosu">3. 8 Anonim ve Kurgusal Rol Yapma Senaryosu <a class="heading-anchor" href="#3-8-anonim-ve-kurgusal-rol-yapma-senaryosu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><strong>Uyarı:</strong> Aşağıdaki senaryoların tamamı yapısal örüntüleri çalışmak üzere <strong>tamamen kurgusal</strong> olarak hazırlanmıştır. Hiçbir gerçek kişi, kurum veya olayı temsil etmez.</p>
+</blockquote>
+
+<hr>
+
+<h3 id="senaryo-1-ad-01-devrecilik-ve-kıdem-baskısı">Senaryo 1 — <code>AD-01</code>: Devrecilik ve Kıdem Baskısı <a class="heading-anchor" href="#senaryo-1-ad-01-devrecilik-ve-kıdem-baskısı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Ortam ve Roller:</strong> Öğrenci yarışma takımı atölyesi. Kıdemli Üye (takım kaptanı çevresinden), 1. Sınıf Yeni Üye, İki Seyirci Üye.</li>
+<li><strong>Kurgusal Sahne:</strong> Takımın haftalık hazırlık toplantısında Kıdemli Üye, yeni katılan öğrenciye şöyle der: <em>"Biz bu takıma girdiğimizde ilk dönem soru sormadık, sadece atölyeyi süpürdük ve kahve taşıdık. Bu hafta da tasarım toplantısına girme, sen malzemeleri listele ve çıkışta ortalığı topla. Dayanabiliyorsan seneye iş veririz."</em> Diğer üyeler gülüşüp sessiz kalır.</li>
+<li><strong>Risk Profili:</strong> Sosyal baskı ve "gelenek" normalleştirmesi yüksek; fiziksel risk düşük.</li>
+<li><strong>Tartışma Soruları:</strong>
+<ol>
+<li>Bu ifade neden "iş bölümü" değil örtük devreciliktir?</li>
+<li>Gruptaki gülüşme ve sessizlik, yeni üye ve kıdemli üye üzerinde nasıl bir mesaj üretir?</li>
+<li>Yeni üyenin gruptan ayrılmaması için en hızlı koruyucu adım nedir?</li>
+</ol></li>
+<li><strong>Düşük Riskli Müdahale Seçenekleri:</strong>
+<ul>
+<li><strong>D1 (Dikkat Dağıt):</strong> <em>"Tasarım takvimine geçmeden önce bu haftaki iş listesini hep birlikte eşit paylaşalım mı? Malzeme envanterini geçen sefer ben yapmıştım, bu hafta dönüşümlü olsun."</em></li>
+<li><strong>D4 (Sonrasında Destek Ol):</strong> Toplantı sonrası yeni üyeye özelden: <em>"Bugünkü sözler hoş değildi; sen öğrenmek için buradasın. İstersen teknik dökümanlara birlikte bakalım."</em></li>
+<li><strong>D2 (Yönlendir):</strong> Durum sürüyorsa takımın yönetim dışı iletişim kişisine veya topluluk danışmanına olayı kişi adı hedef göstermeden süreç sorunu olarak taşımak (<a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları</a>).</li>
+</ul></li>
+<li><strong>Yüksek Riskli Müdahale Seçenekleri:</strong>
+<ul>
+<li><strong>D5 (Doğrudan Sınır Koy):</strong> <em>"Temizlik ve malzeme işi hepimizin ortak sorumluluğu; yeni üyeleri teknik toplantılardan dışlamak takımın öğrenme amacına da davranış kurallarımıza da aykırı."</em> <em>(Kaptanın tepkisi yükselirse uzun tartışmaya girmeden ortak toplantı gündemine dönülür.)</em></li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h3 id="senaryo-2-ad-02-ders-notu-çıkmış-soru-ve-kaynak-tekeli">Senaryo 2 — <code>AD-02</code>: Ders Notu, Çıkmış Soru ve Kaynak Tekeli <a class="heading-anchor" href="#senaryo-2-ad-02-ders-notu-çıkmış-soru-ve-kaynak-tekeli" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Ortam ve Roller:</strong> Zorunlu bir dersin dönem başı çalışma ortamı. Eski Dönem Temsilcisi (kapalı Drive klasörünü yöneten öğrenci), Yatay Geçiş Öğrencisi, İki Sınıf Arkadaşı.</li>
+<li><strong>Kurgusal Sahne:</strong> Yatay geçiş öğrencisi ders hakkında çalışma kaynağı sorar. Eski Dönem Temsilcisi gülümseyerek: <em>"O arşiv sadece bizim geçen yıldan tanıdığımız arkadaşların kapalı grubunda var. Şu an dışarıdan kimseyi almıyoruz; biraz çevre yapman lazım."</em> Diğerleri duyar ama müdahale etmez.</li>
+<li><strong>Risk Profili:</strong> Düşük anlık çatışma riski; yüksek akademik dezavantaj ve dışlanma riski.</li>
+<li><strong>Tartışma Soruları:</strong>
+<ol>
+<li>Bilgiye erişimin "çevre yapmaya" bağlanması hangi eşitsizliği besler?</li>
+<li>Hangi materyaller açıkça paylaşılabilir, hangileri telif/sınav güvenliği nedeniyle paylaşılmamalıdır?</li>
+<li>Bir kerelik "not verme" yerine sorunu kalıcı olarak nasıl çözersiniz?</li>
+</ol></li>
+<li><strong>Düşük Riskli Müdahale Seçenekleri:</strong>
+<ul>
+<li><strong>D4 (Sonrasında Destek Ol):</strong> Yatay geçiş öğrencisine kendi kişisel çalışma özetini veya ders hocasının izin verdiği kaynakları paylaşmak; <em>"İlk haftalarda karmaşık gelebilir, birlikte çalışabiliriz"</em> demek.</li>
+<li><strong>D2 (Yönlendir):</strong> Ders yürütücüsünden veya bölüm temsilcisinden tüm sınıfın erişebileceği resmî LMS havuzu ve <a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">Açık Kaynak Arşiv Protokolü</a> oluşturmasını istemek.</li>
+</ul></li>
+<li><strong>Yüksek Riskli Müdahale Seçenekleri:</strong>
+<ul>
+<li><strong>D5 (Doğrudan Sınır Koy):</strong> <em>"Telife uygun ders rehberlerini kapalı tutmak yerine tüm sınıfın erişeceği ortak bağlantıya koyarsak yeni gelenler de adil hazırlanır."</em></li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h3 id="senaryo-3-ad-03-kulüp-ve-proje-takımlarında-klikleşme">Senaryo 3 — <code>AD-03</code>: Kulüp ve Proje Takımlarında Klikleşme <a class="heading-anchor" href="#senaryo-3-ad-03-kulüp-ve-proje-takımlarında-klikleşme" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Ortam ve Roller:</strong> Bir öğrenci topluluğunun dönem sonu görev dağıtımı. Yönetim Kurulu Çevresi (3 yakın arkadaş), Dışarıda Kalan Aktif Üye, Bir Gözlemci Üye.</li>
+<li><strong>Kurgusal Sahne:</strong> Kulübün en görünür proje sorumluluğu toplantıda hiç duyurulmadan yönetim çevresindeki bir arkadaşa verilir. Aktif Üye <em>"Bu göreve ben de başvurmak istemiştim, neden ilan edilmedi?"</em> diye sorduğunda, çevreden biri: <em>"Zaten aramızda hızlıca konuştuk, uyumlu çalışan ekip lazım. Çok sorguluyorsan alt ekipte takıl"</em> der.</li>
+<li><strong>Risk Profili:</strong> Orta düzey sosyal dışlanma ve kulüp içi misilleme riski.</li>
+<li><strong>Tartışma Soruları:</strong>
+<ol>
+<li>Kararların kapalı arkadaş grubunda alınması topluluk güvenini nasıl etkiler?</li>
+<li>"Uyumlu ekip" ifadesi ne zaman sağlıklı bir tercih, ne zaman klikleşme bahanesidir?</li>
+<li>Tüzük ve davranış kurallarında hangi madde bu durumu önlerdi?</li>
+</ol></li>
+<li><strong>Düşük Riskli Müdahale Seçenekleri:</strong>
+<ul>
+<li><strong>D1 (Dikkat Dağıt / Sürece Çevir):</strong> <em>"Görev atamalarını toplantıda netleştirmişken bir sonraki dönem için tüm açık pozisyonları en az bir hafta önce ortak kanaldan duyuracak kısa bir liste yapalım mı?"</em></li>
+<li><strong>D2 (Yönlendir):</strong> Yönetim dışı iletişim kişisinden yazılı görev ve seçim ölçütlerinin ortak kanalda yayımlanmasını talep etmek.</li>
+<li><strong>D4 (Sonrasında Destek Ol):</strong> Aktif Üyeye: <em>"Sorun tamamen yerindeydi; şeffaf duyuru hepimizin yararına. İstersen önerimizi yazılı gündeme birlikte ekleyelim."</em></li>
+</ul></li>
+<li><strong>Yüksek Riskli Müdahale Seçenekleri:</strong>
+<ul>
+<li><strong>D5 (Doğrudan Sınır Koy):</strong> <em>"Bu kulübün ortak kaynaklarıyla yürüyen bir görev ise kararların kapalı grupta değil, herkesin gördüğü ölçütlerle ve eşit başvuru hakkıyla alınması gerekir."</em></li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h3 id="senaryo-4-ad-04-kapalı-mesajlaşma-gruplarında-dışlama-ve-hedef-gösterme">Senaryo 4 — <code>AD-04</code>: Kapalı Mesajlaşma Gruplarında Dışlama ve Hedef Gösterme <a class="heading-anchor" href="#senaryo-4-ad-04-kapalı-mesajlaşma-gruplarında-dışlama-ve-hedef-gösterme" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Ortam ve Roller:</strong> 20 kişilik ders proje mesajlaşma grubu (dijital ortam). Proje Grup Lideri, Yabancı Uyruklu veya İçe Dönük Öğrenci, Yan Grup Üyesi, Sessiz Okuyucu.</li>
+<li><strong>Kurgusal Sahne:</strong> Hedef alınan öğrenci ana grupta teslim saatiyle ilgili bir soru sorar. 18 kişi mesajı "görüldü" yapar, kimse yanıtlamaz. Bu sırada 10 kişinin olduğu "yan grup"ta lider <em>"Yine basit bir şey sordu, cevap vermeyin de kendi bulsun"</em> yazar ve birkaç kişi gülme emojisi bırakır. Ertesi gün toplantı saati yalnızca yan grupta değiştirilir.</li>
+<li><strong>Risk Profili:</strong> Dijital dışlama (<em>cyber-ostracism</em>) ve akademik mağduriyet riski; grupta karşı çıkmanın "soğukluk/dışlanma" maliyeti vardır.</li>
+<li><strong>Tartışma Soruları:</strong>
+<ol>
+<li>Gülme emojisi bırakmak ve "görüldü"de susmak tarafsız kalmak mıdır?</li>
+<li>Dijital dışlama mağdurun yalnızca duygularını değil, akademik başarısını nasıl etkiler?</li>
+<li>Yan grup kültürünü kırmak için hangi kanal kuralı getirilmelidir?</li>
+</ol></li>
+<li><strong>Düşük Riskli Müdahale Seçenekleri:</strong>
+<ul>
+<li><strong>D1 (Ana Grupta Yapıcı Akış):</strong> Ana gruptaki soruyu kimseyi suçlamadan doğrudan ve nazikçe yanıtlamak; toplantı saati değiştiğinde <em>"Herkesin görmesi için ana gruba da yazıyorum: saat 15.00"</em> demek.</li>
+<li><strong>D4 (Sonrasında Destek Ol):</strong> Hedef alınan öğrenciye özelden güncel bilgi ve takvimi iletmek; isterse ana grupta birlikte iletişim kurmayı önermek.</li>
+<li><strong>D3 (Belgele):</strong> Sürekli tekrar eden bilgi saklama ve dışlama örüntüsü varsa ekran görüntülerini <strong>herkese yaymadan</strong>, mağdur isterse resmî değerlendirme için yalnızca özel cihazda saklamak.</li>
+</ul></li>
+<li><strong>Yüksek Riskli Müdahale Seçenekleri:</strong>
+<ul>
+<li><strong>D5 (Yan Grupta Sınır Koy):</strong> <em>"Ekip duyurularını burada paylaşınca bir arkadaşımız eksik kalıyor ve bu adil değil. Toplantı saatleri ve sorular için yalnızca ana grubu kullanalım; ben alay etmeye katılmıyorum."</em> <em>(Tartışma uzarsa gruptan çıkıp yalnızca ana/resmî kanalı kullanmak.)</em></li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h3 id="senaryo-5-ad-05-çevrim-içi-ifşa-ve-linç-sarmalı">Senaryo 5 — <code>AD-05</code>: Çevrim İçi İfşa ve Linç Sarmalı <a class="heading-anchor" href="#senaryo-5-ad-05-çevrim-içi-ifşa-ve-linç-sarmalı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Ortam ve Roller:</strong> Kampüs merkezli anonim bir itiraf sayfası ve sınıf sohbet grubu. Paylaşımı Gruba Taşıyan Öğrenci, Hedef Alınan Öğrenci, İki Sınıf Arkadaşı.</li>
+<li><strong>Kurgusal Sahne:</strong> Bir anonim itiraf sayfasında, bir öğrencinin fotoğrafının kısmen kapatıldığı ancak kimliğinin kolayca anlaşılabildiği bir gönderi ve <em>"Bu kişi takım arkadaşlarının emeğini çaldı, kimse çalışmasın"</em> iddiası yayımlanır. Bir öğrenci ekran görüntüsünü 80 kişilik sınıf grubuna atıp <em>"Doğru mu bu?"</em> yazar; altına hızla suçlayıcı yorumlar ve alaycı çıkartmalar yağmaya başlar.</li>
+<li><strong>Risk Profili:</strong> Yüksek itibar zararı, psikolojik kriz ve <strong>herkes için yüksek hukuki/KVKK riski</strong> (TCK m. 125, m. 136).</li>
+<li><strong>Tartışma Soruları:</strong>
+<ol>
+<li>Doğruluğu belirsiz bir gönderiyi "sadece sormak için" sınıf grubuna taşımak neden zarar büyütür?</li>
+<li>Hedef alınan öğrenci için o anda en güvenli ilk 3 adım nedir?</li>
+<li>Gerçek bir emek/yazarlık ihlali iddiası varsa bunun doğru çözüm yolu ifşa sayfası mıdır?</li>
+</ol></li>
+<li><strong>Düşük Riskli Müdahale Seçenekleri:</strong>
+<ul>
+<li><strong>D1 (Grubun Akışını Durdurma):</strong> Tartışmayı büyütmeden <em>"Bu doğrulanmamış bir iddia ve kişisel veri içeriyor; paylaşımı durdurup ders konusuna dönelim"</em> mesajı.</li>
+<li><strong>D2 (Yönlendir):</strong> Grup yöneticisinden mesajı kaldırmasını istemek; platform içi ihlal bildirimi yapmak; mağdur isterse öğrenci destek/hukuk danışma birimiyle iletişime geçmesine eşlik etmek.</li>
+<li><strong>D4 (Sonrasında Destek Ol):</strong> Hedef alınan öğrenciye özelden: <em>"Grupta yazılanları gördüm, senin adına çok üzgünüm. Paylaşımları büyütmemek için ekran görüntüsü almadan önce hukuki destek/danışma kanallarına bakabiliriz; yalnız değilsin."</em></li>
+</ul></li>
+<li><strong>Yüksek Riskli Müdahale Seçenekleri:</strong>
+<ul>
+<li><strong>D5 (Doğrudan Sınır Koy):</strong> <em>"Kişiyi tanımlayan doğrulanmamış gönderileri ve ekran görüntülerini bu grupta yaymak hem haksızlık hem de kişisel verilerin hukuka aykırı paylaşımı (TCK m. 136) riski taşıyor. Lütfen mesajı silin ve yorum eklemeyin."</em> <em>(Not: Orijinal gönderiyi delil olarak saklamak gerekirse bunu yalnızca mağdur veya yetkili hukuk desteğiyle, hiçbir yere yüklemeden özel cihazda tutar — <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a>.)</em></li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h3 id="senaryo-6-oa-03-kapsam-dışı-angarya-laboratuvar-proje">Senaryo 6 — <code>OA-03</code>: Kapsam Dışı Angarya (Laboratuvar / Proje) <a class="heading-anchor" href="#senaryo-6-oa-03-kapsam-dışı-angarya-laboratuvar-proje" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Ortam ve Roller:</strong> Araştırma laboratuvarı. Proje Yürütücüsü / Danışman, Proje Bursiyeri veya Yüksek Lisans Öğrencisi, Kıdemli Araştırma Görevlisi (Seyirci), Diğer Lab Öğrencisi.</li>
+<li><strong>Kurgusal Sahne:</strong> Proje yürütücüsü Cuma saat 17.30'da laboratuvara girer ve bursiyere: <em>"Hafta sonu özel danışmanlık yaptığım şirketin sunumunu Türkçeye çevirip grafiklerini düzelt, pazartesi sabah masamda olsun. Sonuçta bursunun devamı için esnek olman gerekiyor."</em> der ve odadan çıkar.</li>
+<li><strong>Risk Profili:</strong> <strong>Yüksek güç asimetrisi</strong> (burs/tez/kadro yenileme kırılganlığı — bkz. <a href="../arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a>). Doğrudan yüzleşme bursiyer veya seyirci için misilleme riski taşıyabilir.</li>
+<li><strong>Tartışma Soruları:</strong>
+<ol>
+<li>Burs veya mezuniyet beklentisinin kişisel/ticari işe bağlanması neden yüksek riskli bir örüntüdür?</li>
+<li>Bu ortamda seyirci konumundaki bir araştırma görevlisi <strong>hemen</strong> ne yapabilir, <strong>sonrasında</strong> ne yapabilir?</li>
+<li>Bursiyerin tek başına direnmesi neden gerçekçi olmayabilir?</li>
+</ol></li>
+<li><strong>Düşük Riskli Müdahale Seçenekleri:</strong>
+<ul>
+<li><strong>D4 (Sonrasında Destek Ol):</strong> Bursiyere özelden: <em>"Bu iş proje ve laboratuvar görevin kapsamında değil. İstersen doğrudan çatışmaya girmeden önce yazılı görev tanımına bakalım ve bu talebi tarih–bağlam–kapsam notuyla kendi cihazındaki olay günlüğüne kaydet."</em> (<a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a>).</li>
+<li><strong>D3 (Belgele &amp; Yazılı Teyit Önerisi):</strong> Bursiyerin pazartesiye kadar panik yapmadan konuyu kurumsal kanalla netleştirmesine destek olmak (<em>"Pazartesi teslimi istenen sunumun TÜBİTAK/BAP proje çıktısı mı yoksa kapsam dışı bir görev mi olduğunu teyit edebilir misiniz?"</em> gibi nötr bir çerçeve — risk değerlendirmesi yapılarak).</li>
+<li><strong>D2 (Yönlendir):</strong> Örüntü tekrarlıyorsa eş-danışman, BAP/proje koordinasyon birimi veya bağımsız <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlık</a> kanalına gizli danışma.</li>
+</ul></li>
+<li><strong>Yüksek Riskli Müdahale Seçenekleri:</strong>
+<ul>
+<li><strong>D5 (Güvenli Konumda Olan Eş/Kıdemli Meslektaşın Müdahalesi):</strong> Eğer seyirci yürütücüyle eşit statüde bir öğretim üyesi veya eş-danışmansa: <em>"Laboratuvardaki bursiyerlerin hafta sonu ve proje dışı ticari işlere yönlendirilmesi hem proje sözleşmesine hem de iş güvenliği sınırına aykırı; hafta sonu teslimini iptal edelim."</em> <em>(Düşük statülü bir öğrencinin/bursiyerin bu cümleyi tek başına söylemesi beklenmez.)</em></li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h3 id="senaryo-7-oa-04-kamusal-aşağılama-ve-hedef-alma">Senaryo 7 — <code>OA-04</code>: Kamusal Aşağılama ve Hedef Alma <a class="heading-anchor" href="#senaryo-7-oa-04-kamusal-aşağılama-ve-hedef-alma" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Ortam ve Roller:</strong> Kalabalık sınıf dersi veya laboratuvar semineri. Öğretim Elemanı, Sunum Yapan Öğrenci, İki Öğrenci / Araştırma Görevlisi (Seyirci).</li>
+<li><strong>Kurgusal Sahne:</strong> Sunum sırasında öğrenci bir formül işaretini karıştırır. Öğretim elemanı sözünü keser, sesini yükselterek: <em>"İnanılmaz gerçekten! Üçüncü sınıfa gelmişsin, bu kadar temel bir şeyi bile bilmiyorsan bu bölümü boşuna işgal etme. Arkadaşların da görsün, hazırlanmayan ne hâle düşer."</em> Sınıf buz keser; öğrenci kızarıp susar.</li>
+<li><strong>Risk Profili:</strong> <strong>Yüksek güç asimetrisi</strong> (notlandırma ve akademik otorite). Anlık sert itiraz gerginliği tırmandırabilir veya öğrenciyi daha çok hedef hâline getirebilir.</li>
+<li><strong>Tartışma Soruları:</strong>
+<ol>
+<li>"Sert ama öğretici hoca" söylemi ile kamusal aşağılama arasındaki somut çizgi nedir?</li>
+<li>Öğretim elemanı öfkeliyken seyircilerin kullanabileceği en güvenli gerilim düşürücü hamle hangisidir?</li>
+<li>Olaydan sonra öğrenciyi en çok koruyacak 2 eylem nedir?</li>
+</ol></li>
+<li><strong>Düşük Riskli Müdahale Seçenekleri:</strong>
+<ul>
+<li><strong>D1 (Dikkat Dağıt / Konuyu Akademik Zemine Çek):</strong> <em>"Hocam, o işaretteki varsayımı ben de karıştırmıştım; bir dakikalığına tahtada birlikte doğrulayabilir miyiz? Sanırım sınıf için faydalı olur."</em> <em>(Kişiden konuya odak kaydırır, tansiyonu düşürür.)</em></li>
+<li><strong>D4 (Sonrasında Destek Ol):</strong> Ders çıkışında öğrenciye özelden: <em>"Bugün yaşadığın üslup senin değerini veya çabanı göstermez; kimse herkesin önünde böyle konuşulmayı hak etmiyor. İyi misin? İstersen bir kahve içip soluklanalım veya bir sonraki sunum için birlikte bakalım."</em></li>
+<li><strong>D3 (Belgele):</strong> Öğrenci isterse olayın tarihini, saatini, birebir ifadesini ve ortamda bulunan tanık rollerini (yalnızca kendi cihazında, gizli kayıt almadan!) yorumsuz not almasına yardımcı olmak.</li>
+</ul></li>
+<li><strong>Yüksek Riskli Müdahale Seçenekleri:</strong>
+<ul>
+<li><strong>D2 (Toplu / Kurumsal Yönlendirme):</strong> Davranış tekrarlıyorsa tek bir öğrencinin öne sürülmesi yerine birden fazla öğrencinin somut, yorumsuz ve anonimleştirilmiş gözlemini bölüm başkanlığı, öğrenci dekanlığı veya varsa <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlık ofisine</a> iletmek.</li>
+<li><strong>D5 (Sakin ve Saygılı Sınır):</strong> <em>(Yüksek güvenli/yetkili meslektaş veya temsilci rolüyle)</em>: <em>"Teknik hatayı elbette düzeltelim hocam; ama kişisel küçümseme yerine doğrudan sunum içeriğini konuşmamız öğrenme ortamı için daha sağlıklı olur."</em></li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h3 id="senaryo-8-aa-05-akademik-izolasyon-ve-karar-dışına-itme">Senaryo 8 — <code>AA-05</code>: Akademik İzolasyon ve Karar Dışına İtme <a class="heading-anchor" href="#senaryo-8-aa-05-akademik-izolasyon-ve-karar-dışına-itme" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Ortam ve Roller:</strong> Bölüm/anabilim dalı araştırma toplantısı ve resmi bilgi akışı. Birim Yöneticisi / Kıdemli Hoca, Yeni veya İtiraz Etmiş Araştırma Görevlisi (50/d veya 33/a), İki Meslektaş (Seyirci).</li>
+<li><strong>Kurgusal Sahne:</strong> Bölümde ortak bir proje çağrısı ve toplantı takvimi konuşulurken, daha önce bir prosedür sorusu sormuş olan araştırma görevlisinin toplantıya davet edilmediği ve proje duyurusunun e-posta listesinden çıkarıldığı fark edilir. Meslektaşlardan biri fısıldar: <em>"Bulaşma, hoca onu zaten dışarıda tutuyor, kendi başımıza iş açmayalım."</em></li>
+<li><strong>Risk Profili:</strong> Yüksek mesleki/kadro kırılganlığı (özellikle 50/d güvencesizliği ortamında); sessiz kalındığında izolasyon kronikleşir.</li>
+<li><strong>Tartışma Soruları:</strong>
+<ol>
+<li>"Bulaşma, kendi başımıza iş açmayalım" tepkisi kurumsal kültürü nasıl şekillendirir?</li>
+<li>Kararların gayriresmî/kapalı kanallardan paylaşılması yalnızca hedef kişiye değil, tüm bölüme ne kaybettirir?</li>
+<li>Bir meslektaş olarak açık çatışmaya girmeden izolasyonu nasıl kırabilirsiniz?</li>
+</ol></li>
+<li><strong>Düşük Riskli Müdahale Seçenekleri:</strong>
+<ul>
+<li><strong>D1 (Bilgi Akışını Normalleştirme):</strong> Toplantıda veya ortak e-posta zincirinde sıradan ve profesyonel bir tonda: <em>"Toplantı özetini ve proje çağrısını ilgili tüm araştırma görevlilerinin de görmesi için bölüm ortak e-posta listesine ekliyorum; listede eksik varsa güncelleyelim."</em> <em>(Kimseyi suçlamadan dışlamayı görünür kılar ve düzeltir.)</em></li>
+<li><strong>D4 (Sonrasında Destek Ol):</strong> Meslektaşa özelden: <em>"Bugünkü proje toplantısından haberinin olmadığını fark ettim. Notları seninle paylaşıyorum; istersen birlikte çalışabileceğimiz bir çağrıya bakalım, yalnız değilsin."</em></li>
+<li><strong>D3 (Belgele):</strong> Hedef alınan kişinin e-posta eksikliklerini ve yanıtsızlıkları tarih bazlı kaydetmesine yardımcı olmak.</li>
+</ul></li>
+<li><strong>Yüksek Riskli Müdahale Seçenekleri:</strong>
+<ul>
+<li><strong>D2 (Kurumsal Süreç Önerisi):</strong> Bölüm kurulunda "tüm kurul duyuruları, proje çağrıları ve toplantı davetlerinin yalnızca ortak kurumsal e-posta listesinden ve sabit takvim üzerinden paylaşılması" kararının alınmasını önermek (<a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a>).</li>
+<li><strong>D5 (Doğrudan Mesleki Sınır):</strong> <em>"Bu proje çağrısı ve toplantı tüm birimi ilgilendiriyor; [ilgili rolün] davet listesinde olmaması süreci eksik bırakıyor. Kararı almadan önce kendisine bilgi verelim."</em></li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h2 id="4-rol-yapma-sonrası-çözümleme-debriefing-soruları">4. Rol Yapma Sonrası Çözümleme (<em>Debriefing</em>) Soruları <a class="heading-anchor" href="#4-rol-yapma-sonrası-çözümleme-debriefing-soruları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Her turun sonunda kolaylaştırıcı şu 4 soruyu kısaca yöneltir:</p>
+
+<ol>
+<li><strong>Hedefe:</strong> <em>"Hangi cümle veya davranış sizi en çok güvende ve yalnız değil hissettirdi? Hangisi üzerinizde baskı artırdı?"</em></li>
+<li><strong>Seyirciye:</strong> <em>"Düşük riskli bir adım seçtiğinizde neyi korudunuz? Yüksek riskli bir adımı denemek için neye ihtiyaç duydunuz?"</em></li>
+<li><strong>Gruba:</strong> <em>"Bu senaryoda asıl sorun tek bir kişinin 'kötü niyeti' miydi, yoksa hangi kurumsal/yapısal eksiklik (<code>açık kanal yokluğu</code>, <code>davranış kuralı eksikliği</code>, <code>tek kişilik karar</code>) bu durumu kolaylaştırdı?"</em></li>
+<li><strong>Hukuk ve Güvenlik Kontrolü:</strong> <em>"Denenen hamlelerden herhangi biri KVKK, gizli kayıt veya karşı-linç riski taşıdı mı?"</em></li>
+</ol>
+
+<hr>
+
+<h2 id="5-kolaylaştırıcı-güvenlik-notları">5. Kolaylaştırıcı Güvenlik Notları <a class="heading-anchor" href="#5-kolaylaştırıcı-güvenlik-notları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Gerçek isimlere kayış:</strong> Katılımcılar "Bizim labda da aynı hoca..." diye başlarsa nazikçe durdurun: <em>"Burayı güvenli tutmak için isim veya belirleyici detay vermeden yalnızca örüntüyü ve hangi 5D adımının işe yarayacağını konuşalım."</em></li>
+<li><strong>Duygusal yoğunluk:</strong> Özellikle <code>OA-04</code> ve <code>AD-05</code> senaryoları kişisel deneyimleri hatırlatabilir; rol yapma sırasında kısa mola ve gözlemci kalma seçeneğini hatırlatın.</li>
+<li><strong>Süreç takibi:</strong> Oturum sonunda katılımcıları kendi topluluk veya ekiplerine yönelik <a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları</a> ve <a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a> belgelerini incelemeye davet edin.</li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="oryantasyon-hak-ve-sinir-modulu.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Oryantasyon: Hak ve Sınır Modülü (60 Dakika)</span></a><a class="pager-next" href="../uygulama-rehberleri/README.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">akademik-ayna Kurumsal ve Akademik Uygulama Rehberleri</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-5d-seyirci-müdahalesi-çerçevesi">1. 5D Seyirci Müdahalesi Çerçevesi</a></li>
+<li class="toc-h3"><a href="#güç-asimetrisine-göre-hızlı-karar-ağacı">Güç Asimetrisine Göre Hızlı Karar Ağacı</a></li>
+<li class="toc-h3"><a href="#kaçınılması-gereken-4-tepki">Kaçınılması Gereken 4 Tepki</a></li>
+<li class="toc-h2"><a href="#2-önerilen-atölye-akışı-7590-dakika">2. Önerilen Atölye Akışı (75–90 Dakika)</a></li>
+<li class="toc-h3"><a href="#rol-yapma-turu-için-roller-45-kişilik-grup">Rol Yapma Turu İçin Roller (4–5 Kişilik Grup)</a></li>
+<li class="toc-h2"><a href="#3-8-anonim-ve-kurgusal-rol-yapma-senaryosu">3. 8 Anonim ve Kurgusal Rol Yapma Senaryosu</a></li>
+<li class="toc-h3"><a href="#senaryo-1-ad-01-devrecilik-ve-kıdem-baskısı">Senaryo 1 — AD-01: Devrecilik ve Kıdem Baskısı</a></li>
+<li class="toc-h3"><a href="#senaryo-2-ad-02-ders-notu-çıkmış-soru-ve-kaynak-tekeli">Senaryo 2 — AD-02: Ders Notu, Çıkmış Soru ve Kaynak Tekeli</a></li>
+<li class="toc-h3"><a href="#senaryo-3-ad-03-kulüp-ve-proje-takımlarında-klikleşme">Senaryo 3 — AD-03: Kulüp ve Proje Takımlarında Klikleşme</a></li>
+<li class="toc-h3"><a href="#senaryo-4-ad-04-kapalı-mesajlaşma-gruplarında-dışlama-ve-hedef-gösterme">Senaryo 4 — AD-04: Kapalı Mesajlaşma Gruplarında Dışlama ve Hedef Gösterme</a></li>
+<li class="toc-h3"><a href="#senaryo-5-ad-05-çevrim-içi-ifşa-ve-linç-sarmalı">Senaryo 5 — AD-05: Çevrim İçi İfşa ve Linç Sarmalı</a></li>
+<li class="toc-h3"><a href="#senaryo-6-oa-03-kapsam-dışı-angarya-laboratuvar-proje">Senaryo 6 — OA-03: Kapsam Dışı Angarya (Laboratuvar / Proje)</a></li>
+<li class="toc-h3"><a href="#senaryo-7-oa-04-kamusal-aşağılama-ve-hedef-alma">Senaryo 7 — OA-04: Kamusal Aşağılama ve Hedef Alma</a></li>
+<li class="toc-h3"><a href="#senaryo-8-aa-05-akademik-izolasyon-ve-karar-dışına-itme">Senaryo 8 — AA-05: Akademik İzolasyon ve Karar Dışına İtme</a></li>
+<li class="toc-h2"><a href="#4-rol-yapma-sonrası-çözümleme-debriefing-soruları">4. Rol Yapma Sonrası Çözümleme (Debriefing) Soruları</a></li>
+<li class="toc-h2"><a href="#5-kolaylaştırıcı-güvenlik-notları">5. Kolaylaştırıcı Güvenlik Notları</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

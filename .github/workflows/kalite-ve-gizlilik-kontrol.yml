@@ -27,8 +27,14 @@ jobs:
       - name: Statik web portali senkronizasyon kontrolu
         run: python araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py --check
 
+      - name: Aranabilir statik dokuman sitesi (docs/s) guncellik kontrolu
+        run: python araclar-ve-sablonlar/dogrulama-araclari/site_uret.py --check
+
       - name: Dosya adlari, UTF-8, PII, Markdown baglantilari, YAML, JSON ve HTML kontrolleri
         run: python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py
+
+      - name: Harici baglanti listeleme smoke testi (agsiz)
+        run: python araclar-ve-sablonlar/dogrulama-araclari/harici_link_kontrol.py --list-only > /dev/null
 
       - name: iklim_analiz.py CLI smoke testi (markdown ve json)
         run: |

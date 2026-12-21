@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vaka analizleri, bu deponun anonim taksonomi standardı (vaka-taksonomisi/README.md) ile uyumlu dört ilişki ekseni üzerinden etiketlenmiştir:">
+  <title>Basına, TBMM Kayıtlarına ve Meslek Örgütü Açıklamalarına Yansımış Üniversite Mobbing Vakaları: Yapısal Analiz Raporu — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Saha İstihbaratı</span><span aria-hidden="true">/</span><span>Basına, TBMM Kayıtlarına ve Meslek Örgütü Açıklamalarına Yansımış Üniversite Mobbing Vakaları: Yapısal Analiz Raporu</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Saha İstihbaratı</span>
+            <span class="source-pill">saha-istihbarati/basina-yansimis-vakalar-analizi.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-eksen-kodlama-çerçevesi-ve-kapsam">1. Eksen Kodlama Çerçevesi ve Kapsam</a></li>
+<li class="toc-h3"><a href="#kategori-ve-doğrulanan-sonuç-özeti-21-vaka-dosyası">Kategori ve Doğrulanan Sonuç Özeti (21 Vaka Dosyası)</a></li>
+<li class="toc-h2"><a href="#2-yapısal-vaka-dosyaları">2. Yapısal Vaka Dosyaları</a></li>
+<li class="toc-h3"><a href="#bölüm-a-2547-sayılı-kanun-m-13b-4-geçici-görevlendirme-sürgün-vakaları">Bölüm A: 2547 Sayılı Kanun m. 13/b-4 Geçici Görevlendirme / &quot;Sürgün&quot; Vakaları</a></li>
+<li class="toc-h3"><a href="#bölüm-b-asistan-hekim-tıp-fakültesi-nöbet-ve-mobbing-vakaları">Bölüm B: Asistan Hekim / Tıp Fakültesi Nöbet ve Mobbing Vakaları</a></li>
+<li class="toc-h3"><a href="#bölüm-c-50d-araştırma-görevlisi-ve-vakıf-üniversitesi-sözleşme-işten-çıkarma-vakaları">Bölüm C: 50/d Araştırma Görevlisi ve Vakıf Üniversitesi Sözleşme / İşten Çıkarma Vakaları</a></li>
+<li class="toc-h3"><a href="#bölüm-d-kadro-jüri-veya-doçentlik-atanma-engelleme-vakaları">Bölüm D: Kadro, Jüri veya Doçentlik / Atanma Engelleme Vakaları</a></li>
+<li class="toc-h3"><a href="#bölüm-e-tez-danışman-çatışması-ağır-tükenmişlik-ve-istifa-vakaları">Bölüm E: Tez / Danışman Çatışması, Ağır Tükenmişlik ve İstifa Vakaları</a></li>
+<li class="toc-h3"><a href="#bölüm-f-öğrenci-kulüp-ve-burs-kaynaklı-basına-yansıyan-şikâyet-olayları">Bölüm F: Öğrenci, Kulüp ve Burs Kaynaklı Basına Yansıyan Şikâyet Olayları</a></li>
+<li class="toc-h2"><a href="#3-çapraz-vaka-örüntü-analizi">3. Çapraz Vaka Örüntü Analizi</a></li>
+<li class="toc-h2"><a href="#4-ilgili-depo-belgeleri-ve-önleyici-bağlantılar">4. İlgili Depo Belgeleri ve Önleyici Bağlantılar</a></li>
+</ul></details>
+          <h1 id="basına-tbmm-kayıtlarına-ve-meslek-örgütü-açıklamalarına-yansımış-üniversite-mobbing-vakaları-yapısal-analiz-raporu">Basına, TBMM Kayıtlarına ve Meslek Örgütü Açıklamalarına Yansımış Üniversite Mobbing Vakaları: Yapısal Analiz Raporu <a class="heading-anchor" href="#basına-tbmm-kayıtlarına-ve-meslek-örgütü-açıklamalarına-yansımış-üniversite-mobbing-vakaları-yapısal-analiz-raporu" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p><strong>Metodoloji, Sorumluluk Reddi ve Gizlilik Uyarısı</strong></p>
+
+<ul>
+<li><strong>Amaç ve Kapsam:</strong> Bu rapor, Türkiye'de ulusal basına, Türkiye Büyük Millet Meclisi (TBMM) kayıtlarına, sendika/tabip odası açıklamalarına, Sayıştay denetim bulgularına, Kamu Denetçiliği Kurumu (KDK) tavsiye kararlarına ve idari yargı/Danıştay karar bültenlerine yansımış <strong>doğrulanmış kamuya açık vakaları</strong> kişi hedef göstermeden <strong>yapısal vaka dosyaları</strong> (<code>VAKA-01</code>–<code>VAKA-21</code>) biçiminde analiz etmek için hazırlanmıştır.</li>
+<li><strong>Kişi Hedef Göstermeme İlkesi:</strong> Bu belgede <strong>hiçbir özel şahıs ismi, baş harf, kullanıcı adı, e-posta, telefon numarası, TCKN veya doğrulanmamış bireysel itham</strong> yer almaz. Yargı veya idari makamlarca kesinleştirilmemiş süreçler ile sendika/basın açıklamalarında aktarılan iddialar her vaka kartında açıkça <em>iddia</em>, <em>sendika/meslek örgütü tespiti</em> veya <em>resmî karar</em> ayrımıyla sunulmuştur.</li>
+<li><strong>Hukuki Sorumluluk Reddi:</strong> Bu metin yalnızca araştırma, kurumsal farkındalık ve politika tasarımı amaçlıdır; <strong>hukuki danışmanlık, yargısal tespit veya suçlama belgesi yerine geçmez</strong>. İdari/yargısal süreçler için güncel mevzuatın <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a>, <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a>, <a href="https://www.ombudsman.gov.tr" target="_blank" rel="noopener noreferrer">ombudsman.gov.tr</a> ve yetkili hukukçular üzerinden teyit edilmesi gerekir.</li>
+<li><strong>Doğrulama Yöntemi ve Zaman Damgası:</strong> Tüm vaka kartları <code>21 Aralık 2026</code> tarihi itibarıyla erişilen kamuya açık kaynak URL'leri ve karar/haber başlıkları üzerinden doğrulanmıştır. Nihai yargı veya soruşturma sonucu açık kaynaklarda teyit edilemeyen dosyalarda bu durum özellikle belirtilmiş, hiçbir varsayım veya kurgu detay eklenmemiştir.</li>
+</ul>
+</blockquote>
+
+<hr>
+
+<h2 id="1-eksen-kodlama-çerçevesi-ve-kapsam">1. Eksen Kodlama Çerçevesi ve Kapsam <a class="heading-anchor" href="#1-eksen-kodlama-çerçevesi-ve-kapsam" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Vaka analizleri, bu deponun anonim taksonomi standardı (<a href="../vaka-taksonomisi/README.html">vaka-taksonomisi/README.md</a>) ile uyumlu dört ilişki ekseni üzerinden etiketlenmiştir:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kod</th><th style="text-align:left">İlişki Ekseni</th><th style="text-align:left">Rapor Kapsamındaki Tipik Örnekler</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><code>OA</code></td><td style="text-align:left">Akademisyen → Öğrenci (Lisans / Lisansüstü)</td><td style="text-align:left">Tez/etik kurul sürecinin geciktirilmesi, danışmanlık ihmali</td></tr>
+<tr><td style="text-align:left"><code>AA</code></td><td style="text-align:left">Akademisyen ↔ Akademisyen (Dikey ve Yatay)</td><td style="text-align:left">Klinik/bölüm içi kıdem baskısı, jüri tarafsızlığı ihlali, istifaya zorlama</td></tr>
+<tr><td style="text-align:left"><code>AD</code></td><td style="text-align:left">Öğrenci ↔ Öğrenci ve Dijital Ortamlar</td><td style="text-align:left">Doğrudan bu rapordaki basına yansıyan dosyalarda birincil eksen değildir; kurumsal yansımalar için <code>ID</code> ile birlikte izlenir</td></tr>
+<tr><td style="text-align:left"><code>ID</code></td><td style="text-align:left">İdari Süreçler ve Kurumsal Yapı</td><td style="text-align:left"><code>13/b-4</code> geçici görevlendirme, <code>50/d</code> ilişik kesme, vakıf sözleşme feshi, kişiye özel ilan, kulüp/burs kısıtları</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="kategori-ve-doğrulanan-sonuç-özeti-21-vaka-dosyası">Kategori ve Doğrulanan Sonuç Özeti (<code>21</code> Vaka Dosyası) <a class="heading-anchor" href="#kategori-ve-doğrulanan-sonuç-özeti-21-vaka-dosyası" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Vaka Grubu</th><th style="text-align:left">Vaka Kodları</th><th style="text-align:center">Adet</th><th style="text-align:left">Kurum Türü Dağılımı</th><th style="text-align:left">Başlıca Doğrulanan Sonuç Türleri</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">1. <code>2547</code> m. <code>13/b-4</code> Geçici Görevlendirme / "Sürgün"</td><td style="text-align:left"><code>VAKA-01</code> – <code>VAKA-03</code></td><td style="text-align:center">3</td><td style="text-align:left">3 Devlet</td><td style="text-align:left">2 İdare Mahkemesi iptal/YD, 1 sendika davası ile iptal</td></tr>
+<tr><td style="text-align:left">2. Asistan Hekim / Tıp Fakültesi Nöbet ve Mobbing</td><td style="text-align:left"><code>VAKA-04</code> – <code>VAKA-07</code></td><td style="text-align:center">4</td><td style="text-align:left">4 Devlet / EAH</td><td style="text-align:left">1 yönetmelik değişikliği, 1 toplu istifa/kriz bildirimi, 1 yönetici istifası iddiası, 1 ağır kayıp ve yargı/soruşturma talebi</td></tr>
+<tr><td style="text-align:left">3. <code>50/d</code> ve Vakıf Üniversitesi Sözleşme / İşten Çıkarma</td><td style="text-align:left"><code>VAKA-08</code> – <code>VAKA-11</code></td><td style="text-align:center">4</td><td style="text-align:left">1 Devlet, 3 Vakıf (genel + tekil)</td><td style="text-align:left">1 Danıştay onaması, 1 TBMM soru önergesi + ortak rapor, 2 toplu fesih ve protesto süreci</td></tr>
+<tr><td style="text-align:left">4. Kadro, Jüri ve Doçentlik / Atanma Engelleme</td><td style="text-align:left"><code>VAKA-12</code> – <code>VAKA-14</code></td><td style="text-align:center">3</td><td style="text-align:left">3 Devlet</td><td style="text-align:left">2 Danıştay bozma/iptal içtihadı, 1 Sayıştay denetim bulgusu</td></tr>
+<tr><td style="text-align:left">5. Tez/Danışman Çatışması, Tükenmişlik ve İstifa</td><td style="text-align:left"><code>VAKA-15</code> – <code>VAKA-16</code></td><td style="text-align:center">2</td><td style="text-align:left">2 Devlet</td><td style="text-align:left">1 KDK tavsiye kararı, 1 istifa + TBMM gündemi</td></tr>
+<tr><td style="text-align:left">6. Öğrenci, Kulüp ve Burs Kaynaklı Şikâyetler</td><td style="text-align:left"><code>VAKA-17</code> – <code>VAKA-21</code></td><td style="text-align:center">5</td><td style="text-align:left">4 Devlet / Kamu, 1 Vakıf</td><td style="text-align:left">2 idari yargı iptal/emsal kararı, 3 kulüp kapatma / oda tahliyesi / askıya alma olayı</td></tr>
+<tr><td style="text-align:left"><strong>Toplam</strong></td><td style="text-align:left"><strong><code>VAKA-01</code> – <code>VAKA-21</code></strong></td><td style="text-align:center"><strong>21</strong></td><td style="text-align:left"><strong>17 Devlet/Kamu, 4 Vakıf</strong></td><td style="text-align:left"><strong>10 yargı/KDK/Sayıştay tespiti, 1 mevzuat reformu, 10 idari kriz/TBMM/sendika gündemi</strong></td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p>[!NOTE] <code>AD</code> (akran/dijital zorbalık) eksenindeki olayların önemli bölümü adli gizlilik veya bireysel gizlilik kararları nedeniyle ulusal basına anonimleştirilebilir biçimde yansımadığından bu raporda yer almamaktadır. Akademik-akran dijital zorbalık analizi için <a href="../arastirmalar/akran-ve-dijital-zorbalik-raporu.html">akran-ve-dijital-zorbalik-raporu.md</a> incelenebilir.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="2-yapısal-vaka-dosyaları">2. Yapısal Vaka Dosyaları <a class="heading-anchor" href="#2-yapısal-vaka-dosyaları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="bölüm-a-2547-sayılı-kanun-m-13b-4-geçici-görevlendirme-sürgün-vakaları">Bölüm A: <code>2547</code> Sayılı Kanun m. <code>13/b-4</code> Geçici Görevlendirme / "Sürgün" Vakaları <a class="heading-anchor" href="#bölüm-a-2547-sayılı-kanun-m-13b-4-geçici-görevlendirme-sürgün-vakaları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="vaka-01-süre-belirtilmeksizin-uzak-birime-13b-4-görevlendirmesi"><code>VAKA-01</code> — Süre Belirtilmeksizin Uzak Birime <code>13/b-4</code> Görevlendirmesi <a class="heading-anchor" href="#vaka-01-süre-belirtilmeksizin-uzak-birime-13b-4-görevlendirmesi" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2026</li>
+<li><strong>Kurum Türü:</strong> Devlet Üniversitesi</li>
+<li><strong>Eksen:</strong> <code>ID</code> (birincil), <code>AA</code> (ikincil risk)</li>
+<li><strong>Yıldırma Mekanizması:</strong> İdari personel statüsündeki bir yüksekokul sekreterinin, <code>2547</code> sayılı Kanun'un <code>13/b-4</code> maddesine dayanılarak görev süresine dair herhangi bir sınır belirtilmeksizin görev yerinin değiştirilmesi; işlemin fiilen naklen atama ve kadrodan koparma sonucu doğurması.</li>
+<li><strong>Kurumsal Tepki:</strong> Rektörlük, <code>13/b-4</code> kapsamındaki görevlendirme yetkisine dayanarak işlemi tesis etti; ancak idari yargı sürecinde geçicilik ölçütü ve süre unsuru karşılanmadı.</li>
+<li><strong>Doğrulanan Sonuç:</strong> <strong>Konya 2. İdare Mahkemesi</strong>, <code>13/b-4</code> yetkisinin zorunlu ve <em>geçici</em> ihtiyaç hâlleriyle sınırlı olduğuna, süre belirtilmeden yapılan işlemin fiilen naklen atama sonucunu doğuracağına ve telafisi güç zarar oluşturacağına hükmederek <strong>yürütmenin durdurulması</strong> kararı verdi.</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Süresiz <code>13/b-4</code> görevlendirmeleri, personel için fiilî yer değiştirme/cezalandırma aracına dönüşmektedir; mevzuatta açık azami süre, nesnel ihtiyaç raporu ve yazılı gerekçe zorunluluğu bulunmalıdır.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://www.turkegitimsen.org.tr/haberler/13b-4e-yargi-engeli" target="_blank" rel="noopener noreferrer">Türk Eğitim-Sen — <code>13/b-4</code>'e Yargı Engeli (09.11.2026)</a></li>
+</ul>
+
+<h4 id="vaka-02-rıza-dışı-1-yıllık-13b-4-meslek-yüksekokulu-görevlendirmesi"><code>VAKA-02</code> — Rıza Dışı 1 Yıllık <code>13/b-4</code> Meslek Yüksekokulu Görevlendirmesi <a class="heading-anchor" href="#vaka-02-rıza-dışı-1-yıllık-13b-4-meslek-yüksekokulu-görevlendirmesi" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2026</li>
+<li><strong>Kurum Türü:</strong> Devlet Üniversitesi</li>
+<li><strong>Eksen:</strong> <code>ID</code></li>
+<li><strong>Yıldırma Mekanizması:</strong> Personel Daire Başkanlığında bilgisayar işletmeni olarak çalışan bir sendika üyesinin, rızası dışında 1 yıl süreyle Meslek Yüksekokulu Müdürlüğü emrine geçici olarak görevlendirilmesi; idarenin savunmasında soyut "personel ihtiyacı ve tecrübe" ifadelerine dayanması.</li>
+<li><strong>Kurumsal Tepki:</strong> Rektörlük takdir yetkisinin kapsamını geniş yorumlayarak işlemi savundu.</li>
+<li><strong>Doğrulanan Sonuç:</strong> <strong>Amasya İdare Mahkemesi</strong> (<code>2026/343 E., 2026/449 K.</code>), rektörlerin <code>13/b-4</code> kapsamındaki yetkisinin mutlak ve sınırsız olmadığını; somut kamu yararı, hizmet gerekleri ve nesnel ölçütlerle desteklenmeyen işlemin hukuka aykırı olduğunu belirterek görevlendirmeyi <strong>oy birliğiyle iptal etti</strong>.</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> "Hizmet gereği" ibaresi tek başına hukuka uygunluk sağlamaz; kurumların görevlendirme öncesinde kadro açığı, iş yükü ve aday seçim ölçütlerini belgeleyen denetlenebilir gerekçe dosyası oluşturması şarttır.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://www.turkegitimsen.org.tr/haberler/universitelerde-13b-4-maddesine-dayanan-keyfi-gorevlendirmeye-yargi-engeli" target="_blank" rel="noopener noreferrer">Türk Eğitim-Sen — Üniversitelerde <code>13/b-4</code> Maddesine Dayanan Keyfi Görevlendirmeye Yargı Engeli (07.10.2026)</a></li>
+</ul>
+
+<h4 id="vaka-03-üniversite-hastanesi-çalışanlarına-yönelik-13b-4-sürgün-iptali"><code>VAKA-03</code> — Üniversite Hastanesi Çalışanlarına Yönelik <code>13/b-4</code> "Sürgün" İptali <a class="heading-anchor" href="#vaka-03-üniversite-hastanesi-çalışanlarına-yönelik-13b-4-sürgün-iptali" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> Sendika açıklaması tarihi açık kaynak başlığında yer almamaktadır (güncel kurumsal arşiv kaydı)</li>
+<li><strong>Kurum Türü:</strong> Devlet Üniversitesi (Uygulama ve Araştırma Hastanesi)</li>
+<li><strong>Eksen:</strong> <code>ID</code> (birincil), <code>AA</code> (ikincil)</li>
+<li><strong>Yıldırma Mekanizması:</strong> Üniversite hastanesi personelinin rızası dışında <code>13/b-4</code> maddesi gerekçe gösterilerek farklı birimlere gönderilmesi; sendika açıklamasında uygulamanın tekrarlayan bir cezalandırma ve yıldırma ("sürgün") pratiğine dönüştüğünün belirtilmesi.</li>
+<li><strong>Kurumsal Tepki:</strong> Yönetim işlemi rektörlük takdir yetkisi kapsamında tesis etti; sendika hukuki süreci başlattı.</li>
+<li><strong>Doğrulanan Sonuç:</strong> İdari yargı, somut hizmet ihtiyacı ve kamu yararı ortaya konulamadığı gerekçesiyle sendikanın açtığı davada <strong>iptal kararı</strong> verdi.</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Tek bir kurumda <code>13/b-4</code> iptallerinin yinelenmesi, bireysel uyuşmazlık değil <em>kurumsal denetim açığı</em> işaretidir; mahkemece iptal edilen işlemlerin yıllık şeffaflık raporlarında izlenmesi caydırıcılığı artırır.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://www.genelsaglikis.org.tr/dokuz-eylul-universitesi-rektorunun-bir-surgununu-daha-iptal-ettirdik" target="_blank" rel="noopener noreferrer">Genel Sağlık-İş — Üniversite Rektörlüğü <code>13/b-4</code> İptal Açıklaması</a></li>
+</ul>
+
+<blockquote>
+<p>[!TIP] <code>13/b-4</code> maddesinin mobbing ve tasfiye aracı olarak kullanılmasına ilişkin komisyon düzeyindeki çerçeve değerlendirmesi TBMM Kadın Erkek Fırsat Eşitliği Komisyonu'nun <em>İşyerinde Psikolojik Taciz (Mobbing) ve Çözüm Önerileri</em> raporunda da yer almaktadır: <a href="https://cdn.tbmm.gov.tr/TbmmWeb/IhtisasKomisyonlari/Kefek/komisyon_rapor_no_6.pdf" target="_blank" rel="noopener noreferrer">TBMM KEFEK Rapor No. 6 (PDF)</a>.</p>
+</blockquote>
+
+<hr>
+
+<h3 id="bölüm-b-asistan-hekim-tıp-fakültesi-nöbet-ve-mobbing-vakaları">Bölüm B: Asistan Hekim / Tıp Fakültesi Nöbet ve Mobbing Vakaları <a class="heading-anchor" href="#bölüm-b-asistan-hekim-tıp-fakültesi-nöbet-ve-mobbing-vakaları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="vaka-04-36-saatlik-nöbet-sonrası-ölümlü-trafik-kazası-ve-yönetmelik-reformu"><code>VAKA-04</code> — 36 Saatlik Nöbet Sonrası Ölümlü Trafik Kazası ve Yönetmelik Reformu <a class="heading-anchor" href="#vaka-04-36-saatlik-nöbet-sonrası-ölümlü-trafik-kazası-ve-yönetmelik-reformu" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2021–2022 (Olay: 23 Ekim 2021; Yönetmelik değişikliği: 3 Eylül 2022)</li>
+<li><strong>Kurum Türü:</strong> Kamu Eğitim ve Araştırma Hastanesi (Tıpta Uzmanlık Eğitimi)</li>
+<li><strong>Eksen:</strong> <code>ID</code> (birincil), <code>AA</code> (yapısal çalışma düzeni)</li>
+<li><strong>Yıldırma Mekanizması:</strong> 36 saate varan kesintisiz nöbet ve uykusuz çalışma düzeni; uzmanlık öğrencilerinin eğitim odaklı kadrolar yerine sağlık hizmeti açığını kapatan iş gücü olarak çalıştırılması ve nöbet ertesi izin hakkının fiilen uygulanmaması.</li>
+<li><strong>Kurumsal Tepki:</strong> Olay sonrasında Türk Tabipleri Birliği (TTB) Asistan ve Genç Uzman Hekimler Kolu ile tabip odaları ulusal çapta açıklamalar ve hak mücadelesi başlattı.</li>
+<li><strong>Doğrulanan Sonuç:</strong> <strong>3 Eylül 2022</strong> tarihli <em>Tıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliği</em> değişikliğiyle, gece nöbeti tutan uzmanlık öğrencilerinin <strong>ertesi gün sağlık hizmeti sunumunda görev alamayacağı</strong> hükmü ve uyulmaması hâlinde Tıpta Uzmanlık Kurulu (TUK) yaptırımı yürürlüğe girdi. Buna karşın TTB, ücret kesintisi veya eğitim tehdidi üzerinden kuralın yer yer fiilen aşındırıldığı uyarısını sürdürmektedir.</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Yalnızca yönetmelik metni yeterli değildir; nöbet ertesi iznin ücret kesintisiz, anonim denetime açık dijital vardiya kayıtlarıyla izlenmesi gerekir.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://www.ttb.org.tr/kollar/aguh/haber_goster.php?Guid=335fbf10-d108-11f1-a93a-42010a9c0017" target="_blank" rel="noopener noreferrer">TTB Asistan ve Genç Uzman Hekimler Kolu — Nöbet Ertesi İzin ve Anma Açıklaması</a></li>
+</ul>
+
+<h4 id="vaka-05-asistan-eylemlerine-destek-sonrası-anabilim-dalı-başkanının-istifaya-zorlanma-iddiası"><code>VAKA-05</code> — Asistan Eylemlerine Destek Sonrası Anabilim Dalı Başkanının İstifaya Zorlanma İddiası <a class="heading-anchor" href="#vaka-05-asistan-eylemlerine-destek-sonrası-anabilim-dalı-başkanının-istifaya-zorlanma-iddiası" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2022 (Eylül 2022)</li>
+<li><strong>Kurum Türü:</strong> Devlet Üniversitesi (Tıp Fakültesi)</li>
+<li><strong>Eksen:</strong> <code>AA</code> (birincil), <code>ID</code> (ikincil)</li>
+<li><strong>Yıldırma Mekanizması:</strong> Bir anabilim dalı başkanının, asistan hekimlerin çalışma koşullarına yönelik eylem ve hak taleplerine baskı uygulamaması ve destek vermesi sonrasında yönetim baskısıyla istifaya zorlandığı yönündeki iddialar.</li>
+<li><strong>Kurumsal Tepki:</strong> Klinikteki asistan hekimler alkışlarla dayanışma gösterdi; tabip odası ve TTB birimleri karara karşı açıklamalar yaptı.</li>
+<li><strong>Doğrulanan Sonuç:</strong> Anabilim dalı başkanı <strong>istifa ederek</strong> görevinden ayrıldı; basın ve meslek örgütleri olayı akademik özerklik ve klinik içi baskı örüntüsü kapsamında gündeme taşıdı. (Disiplin/yargısal bir nihai karar açık kaynakta doğrulanmamıştır.)</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Mobbing yalnızca alt kademedeki asistanlara değil, koruyucu tutum alan orta kademe yöneticilere de yönelebilmektedir; bu nedenle birim dışı bağımsız ihbar ve koruma mekanizması gereklidir.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://www.birgun.net/haber/baski-istifa-getirdi-403030" target="_blank" rel="noopener noreferrer">BirGün — Baskı, istifa getirdi (18.09.2022)</a></li>
+</ul>
+
+<h4 id="vaka-06-acil-tıp-anabilim-dalında-1-yıl-içinde-19-hekim-istifası"><code>VAKA-06</code> — Acil Tıp Anabilim Dalında 1 Yıl İçinde 19 Hekim İstifası <a class="heading-anchor" href="#vaka-06-acil-tıp-anabilim-dalında-1-yıl-içinde-19-hekim-istifası" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2023–2024 (Basın yansıması: Ocak 2024)</li>
+<li><strong>Kurum Türü:</strong> Devlet Üniversitesi (Tıp Fakültesi Acil Tıp Anabilim Dalı)</li>
+<li><strong>Eksen:</strong> <code>ID</code> (birincil), <code>AA</code> (ikincil)</li>
+<li><strong>Yıldırma Mekanizması:</strong> Meslek odası ve milletvekili açıklamalarında aktarıldığı üzere; aşırı iş yükü, yönetimsel baskı, mobbing ve liyakatsiz uygulama iddialarının birikmesiyle kitlesel tükenmişlik ve ayrılma dalgası oluşması; ardından doğan kadro açığını kapatmak için geçici görevlendirme tartışmalarının yaşanması.</li>
+<li><strong>Kurumsal Tepki:</strong> İzmir Tabip Odası ve TBMM temsilcileri krizi kamuoyuna duyurdu; TUS kadrolarında boşluk ve acil servis işleyişinde ciddi aksama bildirildi.</li>
+<li><strong>Doğrulanan Sonuç:</strong> Kamuya açık haberlere göre 1 yıl içinde <strong>2 öğretim üyesi ve 17 asistan hekim olmak üzere toplam 19 hekim</strong> istifa etti. (İdari soruşturma/yaptırım sonucu açık kaynaklarda teyit edilmemiştir.)</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Bir anabilim dalındaki ani ve yüksek istifa oranı ("turnover" sıçraması), tekil uyumsuzluk değil kritik <strong>erken uyarı göstergesidir</strong>; rektörlük ve YÖK/TUK düzeyinde otomatik bağımsız iklim incelemesi tetiklenmelidir.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://t24.com.tr/gundem/deu-tip-fakultesi-acil-servisinde-1-yil-icinde-19-istifa,1149148" target="_blank" rel="noopener noreferrer">T24 — DEÜ Tıp Fakültesi acil servisinde 1 yıl içinde 19 istifa</a></li>
+</ul>
+
+<h4 id="vaka-07-cerrahi-klinik-asistan-hekim-kaybı-ve-cezalandırıcı-görevlendirme-iddiaları"><code>VAKA-07</code> — Cerrahi Klinik Asistan Hekim Kaybı ve Cezalandırıcı Görevlendirme İddiaları <a class="heading-anchor" href="#vaka-07-cerrahi-klinik-asistan-hekim-kaybı-ve-cezalandırıcı-görevlendirme-iddiaları" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2024 (Temmuz 2024)</li>
+<li><strong>Kurum Türü:</strong> Devlet Üniversitesi (Tıp Fakültesi Hastanesi)</li>
+<li><strong>Eksen:</strong> <code>AA</code> / <code>ID</code></li>
+<li><strong>Yıldırma Mekanizması:</strong> Sendika ve meslek örgütü açıklamalarına yansıyan iddialara göre; cerrahi klinikte görev yapan bir asistan hekimin yoğun baskı ve cezalandırma amaçlı acil servis görevlendirmesine maruz kalması sonrasında yaşamını yitirmesi.</li>
+<li><strong>Kurumsal Tepki:</strong> Olayın ardından sendikalar ve tabip odaları sorumlular hakkında etkin ve bağımsız soruşturma yürütülmesini ve çalışma koşullarının denetlenmesini talep etti.</li>
+<li><strong>Doğrulanan Sonuç:</strong> Ağır insan kaybı kamuoyuna yansıdı; <strong>sendika açıklaması ile iddia ve soruşturma talebi kayıt altına alındı</strong>. (Kesinleşmiş adli veya disiplin sonucu bu raporun doğrulama tarihinde açık kaynaklarda teyit edilememiştir.)</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Cezalandırma amaçlı birim kaydırmaları ve yüksek stresli klinik ortamlar, psikososyal güvenlik riskini hayati düzeye taşır; rotasyon ve nöbet kararlarının şeffaf, eşit ve bağımsız psikolojik destek mekanizmasıyla eş zamanlı yürütülmesi zorunludur.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://ankahaber.net/haber/detay/asistan_doktorun_mobbing_nedeniyle_intihar_ettigi_iddiasi_genel_saglikis_sendikasi_genel_baskani_ugur_sorumlularin_cezalandirilmasini_istiyoruz_187333" target="_blank" rel="noopener noreferrer">ANKA Haber Ajansı — Asistan hekim kaybı ve sendika açıklaması (10.07.2024)</a></li>
+</ul>
+
+<hr>
+
+<h3 id="bölüm-c-50d-araştırma-görevlisi-ve-vakıf-üniversitesi-sözleşme-işten-çıkarma-vakaları">Bölüm C: <code>50/d</code> Araştırma Görevlisi ve Vakıf Üniversitesi Sözleşme / İşten Çıkarma Vakaları <a class="heading-anchor" href="#bölüm-c-50d-araştırma-görevlisi-ve-vakıf-üniversitesi-sözleşme-işten-çıkarma-vakaları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="vaka-08-50d-statüsünde-yatay-geçiş-sonrası-kadro-ilişiğinin-kesilmesi"><code>VAKA-08</code> — <code>50/d</code> Statüsünde Yatay Geçiş Sonrası Kadro İlişiğinin Kesilmesi <a class="heading-anchor" href="#vaka-08-50d-statüsünde-yatay-geçiş-sonrası-kadro-ilişiğinin-kesilmesi" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2022 (Haber tarihi: 4 Haziran 2022)</li>
+<li><strong>Kurum Türü:</strong> Devlet Üniversitesi</li>
+<li><strong>Eksen:</strong> <code>ID</code></li>
+<li><strong>Yıldırma Mekanizması (Yapısal Güvencesizlik):</strong> <code>2547</code> sayılı Kanun'un <code>50/d</code> maddesi kapsamındaki istihdamın lisansüstü öğrencilik statüsüne sıkı biçimde bağlanması nedeniyle, eğitim kurumunu değiştirmek (yatay geçiş) isteyen araştırma görevlisinin aynı anda mesleki kadro güvencesini kaybetmesi.</li>
+<li><strong>Kurumsal Tepki:</strong> Üniversite, öğrencilik bağının sona erdiği gerekçesiyle kadro ilişiğini kesti; konu idari yargıya ve Danıştay'a taşındı.</li>
+<li><strong>Doğrulanan Sonuç:</strong> <strong>Danıştay</strong> içtihadına yansıyan uyuşmazlıkta, <code>50/d</code> kadrosunun öğrencilikle doğrudan bağlantılı olması nedeniyle yatay geçiş yapan araştırma görevlisinin ilişiğinin kesilmesi <strong>hukuka uygun bulundu</strong>. Öte yandan sendikalar, <code>50/d</code> güvencesizliğinin akademik hareketliliği ve itiraz kapasitesini daralttığını vurgulayarak kalıcı kadro reformu talep etmeyi sürdürdü.</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Danışman veya bölümle anlaşmazlık yaşayan bir <code>50/d</code> araştırma görevlisi için kurum değiştirme, fiilen <em>işsiz kalma</em> anlamına gelebilmektedir; bu yapısal bağımlılık, yıldırma karşısında suskunluk sarmalını besleyen temel etkenlerdendir.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://www.memurlar.net/haber/1028760/yatay-gecis-yapan-50-d-arastirma-gorevlisinin-ilisigi-kesilmesi-hakli-bulundu.html" target="_blank" rel="noopener noreferrer">Memurlar.net — Yatay geçiş yapan <code>50/d</code> araştırma görevlisinin ilişiği kesilmesi (04.06.2022)</a> · <a href="https://www.egitimsen.org.tr/yuksekogretim-basin-aciklamalari/tbmmye-sunulan-kanun-teklifi-50-dli-arastirma-gorevlerinin-sorunlarina-kalici-cozum-uretmeyecektir-2051" target="_blank" rel="noopener noreferrer">Eğitim Sen — <code>50/d</code> Kanun Teklifi Değerlendirmesi</a></li>
+</ul>
+
+<h4 id="vaka-09-vakıf-üniversitelerinde-dönemsel-toplu-işten-çıkarma-örüntüsü"><code>VAKA-09</code> — Vakıf Üniversitelerinde Dönemsel Toplu İşten Çıkarma Örüntüsü <a class="heading-anchor" href="#vaka-09-vakıf-üniversitelerinde-dönemsel-toplu-işten-çıkarma-örüntüsü" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2024–2026 (1 Ocak 2024 – 8 Temmuz 2026 derlemesi)</li>
+<li><strong>Kurum Türü:</strong> Vakıf Üniversiteleri (Sektör Geneli)</li>
+<li><strong>Eksen:</strong> <code>ID</code> (birincil), <code>AA</code> (ikincil)</li>
+<li><strong>Yıldırma Mekanizması:</strong> Akademik yıl sonlarında "norm kadro fazlası", "ekonomik daralma", "bölüm kapatma" ve "sözleşme süresinin dolması" gerekçeleriyle belirli süreli sözleşmelerin yenilenmemesi; sendikal örgütlenme veya hak arama girişimlerinde bulunan akademisyenler için güvencesizlik üzerinden caydırıcı iklim yaratılması iddiası.</li>
+<li><strong>Kurumsal Tepki:</strong> Vakıf üniversitesi yönetimleri kararları mali/idari gerekçelerle savundu; akademisyen dernekleri, sendikalar ve meslek kuruluşları ortak rapor yayımladı ve konu TBMM yazılı soru önergelerine taşındı.</li>
+<li><strong>Doğrulanan Sonuç:</strong> Basına yansıyan vakalardan derlenen ortak açıklamaya göre bu zaman aralığında <strong>en az 446 akademisyen</strong> işten çıkarıldı; yalnızca 2026 yaz başındaki bir aylık dönemde İstanbul'daki vakıf üniversitelerinde 150'den fazla sözleşmenin yenilenmediği raporlandı.</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Vakıf üniversitelerinde yıllık yenilenen sözleşmeler ve YÖK denetiminin zayıflığı, akademik özgürlük ve iş güvencesini aşındırmaktadır; belirsiz süreli sözleşme güvencesi ve yıllık fesih oranlarının kamuya açık raporlanması temel önlemdir.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://bianet.org/haber/446-akademisyen-isten-cikarildi-vakif-universitelerinde-ne-oluyor-321420" target="_blank" rel="noopener noreferrer">Bianet — 446 akademisyen işten çıkarıldı (12.07.2026)</a> · <a href="https://cdn.tbmm.gov.tr/KKBSPublicFile/D28/Y4/T7/WebOnergeMetni/04a0511e-29e2-425f-aade-30653fe72b21.pdf" target="_blank" rel="noopener noreferrer">TBMM Yazılı Soru Önergesi (28. Dönem, 4. Yasama Yılı, PDF)</a></li>
+</ul>
+
+<h4 id="vaka-10-dönem-sonunda-gerekçesiz-ve-ebys-üzerinden-toplu-sözleşme-feshi"><code>VAKA-10</code> — Dönem Sonunda Gerekçesiz ve EBYS Üzerinden Toplu Sözleşme Feshi <a class="heading-anchor" href="#vaka-10-dönem-sonunda-gerekçesiz-ve-ebys-üzerinden-toplu-sözleşme-feshi" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2026 (Haziran–Temmuz 2026)</li>
+<li><strong>Kurum Türü:</strong> Vakıf Üniversitesi (İstanbul)</li>
+<li><strong>Eksen:</strong> <code>ID</code></li>
+<li><strong>Yıldırma Mekanizması:</strong> 2025–2026 eğitim-öğretim yılının bitiminde öğretim elemanları ve araştırma görevlilerinin ilişkilerinin önceden yazılı performans/uyarı süreci yürütülmeksizin Elektronik Belge Yönetim Sistemi (EBYS) veya e-posta üzerinden kesilmesi; artan ders yükleri ve liyakat sorunlarıyla birleşen ani güvencesizlik.</li>
+<li><strong>Kurumsal Tepki:</strong> Akademisyenler kampüs önünde ortak basın açıklamaları düzenleyerek işe iade ve şeffaf gerekçe talep etti.</li>
+<li><strong>Doğrulanan Sonuç:</strong> Çok sayıda akademisyenin (basın ve akademisyen ağı açıklamalarında yaklaşık 100 kişi olarak aktarılan) iş sözleşmesi sonlandırıldı; mücadele ve hukuki süreçler kamuoyuna taşındı. (Bireysel işe iade davalarının toplu nihai sonuçları açık kaynakta teyit edilmemiştir.)</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Dijital sistemler üzerinden ani ve yüz yüze süreçsiz fesih bildirimleri kurumsal adalet algısını ağır biçimde zedeler; fesih öncesinde nesnel kriter, yazılı bildirim ve itiraz komitesi adımları zorunlu olmalıdır.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://www.evrensel.net/haber/5993196/isten-cikarilan-akademisyenler-universitelerde-piyasalasmaya-karsi-birlikte-mucadele-etmeliyiz" target="_blank" rel="noopener noreferrer">Evrensel — İşten çıkarılan akademisyenlerden ortak açıklama (22.07.2026)</a></li>
+</ul>
+
+<h4 id="vaka-11-kadro-daraltma-yüksek-ders-yükü-ve-dijital-mesai-takibi-baskısı"><code>VAKA-11</code> — Kadro Daraltma, Yüksek Ders Yükü ve Dijital Mesai Takibi Baskısı <a class="heading-anchor" href="#vaka-11-kadro-daraltma-yüksek-ders-yükü-ve-dijital-mesai-takibi-baskısı" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2025 (Haber tarihi: 17 Ekim 2025)</li>
+<li><strong>Kurum Türü:</strong> Vakıf Üniversitesi (İstanbul)</li>
+<li><strong>Eksen:</strong> <code>ID</code> / <code>AA</code></li>
+<li><strong>Yıldırma Mekanizması:</strong> Öğrenci ücret artışları ve kontenjan değişimleri gerekçesiyle kadro daraltmasına gidilmesi; kalan öğretim elemanlarına yoğun ders yükü (haberlere yansıyan iddialara göre haftalık 18 saat zorunluluğu), katı mesai/kartlı geçiş takibi ve akademik izin kısıtlamaları uygulanması.</li>
+<li><strong>Kurumsal Tepki:</strong> Basına ve sendikal tepkilere yansıyan iddialara karşı kurum içi bağımsız bir uzlaşma mekanizması raporlanmadı.</li>
+<li><strong>Doğrulanan Sonuç:</strong> Akademik personel tasfiyeleri ve çalışma koşullarına yönelik tepkiler ulusal basında haberleştirildi. (Yargısal nihai karar açık kaynakta doğrulanmamıştır.)</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Akademik emeğin fabrika tipi zaman/turnike kontrolü ve aşırı ders yüküyle baskılanması, araştırma üretimini ve kurum sağlığını sistematik olarak bozar; bu durum açıkça psikososyal risk faktörü olarak ölçülmelidir.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://www.birgun.net/haber/istanbul-gelisim-universitesinde-akademik-kiyim-661589" target="_blank" rel="noopener noreferrer">BirGün — Vakıf üniversitesinde akademik kıyım (17.10.2025)</a></li>
+</ul>
+
+<hr>
+
+<h3 id="bölüm-d-kadro-jüri-veya-doçentlik-atanma-engelleme-vakaları">Bölüm D: Kadro, Jüri veya Doçentlik / Atanma Engelleme Vakaları <a class="heading-anchor" href="#bölüm-d-kadro-jüri-veya-doçentlik-atanma-engelleme-vakaları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="vaka-12-alan-dışı-jüri-ve-birim-yöneticisinin-dışlanması-nedeniyle-atama-iptali"><code>VAKA-12</code> — Alan Dışı Jüri ve Birim Yöneticisinin Dışlanması Nedeniyle Atama İptali <a class="heading-anchor" href="#vaka-12-alan-dışı-jüri-ve-birim-yöneticisinin-dışlanması-nedeniyle-atama-iptali" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2025 (Danıştay kararı: Aralık 2025; Haber tarihi: 2 Mayıs 2026)</li>
+<li><strong>Kurum Türü:</strong> Devlet Üniversitesi</li>
+<li><strong>Eksen:</strong> <code>AA</code> (birincil), <code>ID</code> (ikincil)</li>
+<li><strong>Yıldırma Mekanizması:</strong> Havacılık Yönetimi Bölümü doçentlik kadrosu için oluşturulan jüride, ilgili birim yöneticisine yer verilmemesi ve jüri üyelerinin ilan edilen bilim alanıyla doğrudan örtüşmeyen farklı bir alandan (İşletme) seçilmesi suretiyle adayın başvurusunun reddedilmesi.</li>
+<li><strong>Kurumsal Tepki:</strong> Üniversite yönetimi başka bir adayı kadroya atadı; ilk derece ve bölge idare mahkemeleri ilk aşamada idare lehine ret kararı verdi.</li>
+<li><strong>Doğrulanan Sonuç:</strong> <strong>Danıştay 8. Dairesi</strong> (<code>2025/2493 E., 2025/9627 K.</code>), hem birim yöneticisinin jüride bulunmamasını hem de alan dışı jüri teşkilini hukuka aykırı bularak alt mahkeme kararını <strong>bozdu</strong> ve işlemin iptali yönünde içtihat oluşturdu.</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Akademik kadro jürilerinde uzmanlık alanı uyumsuzluğu, nesnel bilimsel değerlendirmeyi devre dışı bırakır; jüri atamalarında otomatik alan eşleşme doğrulaması ve yazılı gerekçe yayımlanmalıdır.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://www.memurlar.net/haber/1165730/juri-tespitinde-danistay-dan-kritik-karar.html" target="_blank" rel="noopener noreferrer">Memurlar.net — Jüri tespitinde Danıştay'dan kritik karar (02.05.2026)</a></li>
+</ul>
+
+<h4 id="vaka-13-jüri-üyesi-ile-aday-arasında-ortak-yayın-çıkar-çatışması-denetimi"><code>VAKA-13</code> — Jüri Üyesi ile Aday Arasında Ortak Yayın / Çıkar Çatışması Denetimi <a class="heading-anchor" href="#vaka-13-jüri-üyesi-ile-aday-arasında-ortak-yayın-çıkar-çatışması-denetimi" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2025 (Haber tarihi: 18 Mart 2025)</li>
+<li><strong>Kurum Türü:</strong> Devlet Üniversitesi</li>
+<li><strong>Eksen:</strong> <code>AA</code> / <code>ID</code></li>
+<li><strong>Yıldırma Mekanizması:</strong> Akademik kadro değerlendirmesinde, jüride yer alması öngörülen bölüm başkanı veya jüri üyesi ile adaylardan biri arasında geçmiş ortak yayın / akademik iş birliği bulunmasına rağmen tarafsızlık ilkesinin güvence altına alınmaması riski.</li>
+<li><strong>Kurumsal Tepki:</strong> Uyuşmazlık yargı denetimine taşınarak jüri üyelerinin çıkar çatışması hâlinde çekilme/ikame mekanizması değerlendirildi.</li>
+<li><strong>Doğrulanan Sonuç:</strong> <strong>Danıştay</strong> içtihadı, sadece puan üstünlüğüne değil jüri teşkilindeki <strong>tarafsızlık ve etik ilkelere</strong> de uyulmasının zorunlu olduğunu; ortak yayın veya çıkar çatışması bulunan zorunlu üyelerin yerine vekâlet edecek başka bir üyenin görevlendirilmesi gerektiğini teyit etti.</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Jüri süreçlerinde çıkar çatışması beyanı ("conflict of interest disclosure") yazılı ve zorunlu olmalıdır; aksi hâlde tüm atama süreci hukuka aykırı hâle gelir ve diğer adaylarda ağır güvensizlik yaratır.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://www.memurlar.net/haber/1130209/bolum-baskani-juri-uyeliginden-cekilebilir-mi.html" target="_blank" rel="noopener noreferrer">Memurlar.net — Bölüm Başkanı Jüri Üyeliğinden Çekilebilir Mi? (18.03.2025)</a></li>
+</ul>
+
+<h4 id="vaka-14-sayıştay-raporlarına-yansıyan-kişiye-özel-akademik-kadro-ilanları"><code>VAKA-14</code> — Sayıştay Raporlarına Yansıyan "Kişiye Özel" Akademik Kadro İlanları <a class="heading-anchor" href="#vaka-14-sayıştay-raporlarına-yansıyan-kişiye-özel-akademik-kadro-ilanları" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2026 (Haber tarihi: 29 Eylül 2026)</li>
+<li><strong>Kurum Türü:</strong> Devlet Üniversiteleri (Çoklu Kurum Denetimi)</li>
+<li><strong>Eksen:</strong> <code>ID</code> (birincil), <code>AA</code> (ikincil)</li>
+<li><strong>Yıldırma Mekanizması:</strong> <code>2547</code> sayılı Kanun'un öngördüğü "münhasıran bilimsel kaliteyi artırma" şartına aykırı olarak, belirli bir adayın tez konusu, kitabı veya dar sertifikalarıyla birebir örtüşen ek koşullarla kadro ilanı yayımlanması; diğer nitelikli adayların başvuru hakkının fiilen engellenmesi.</li>
+<li><strong>Kurumsal Tepki:</strong> Birçok ilana yalnızca tarif edilen tek bir adayın başvurduğu ve atandığı belgelendi; YÖK'ün konuya ilişkin uyarı bilgi notuna rağmen benzer ilanlar denetimlere yansıdı.</li>
+<li><strong>Doğrulanan Sonuç:</strong> <strong>Sayıştay denetim raporları</strong>, söz konusu ilanları mevzuata ve rekabet/eşitlik ilkelerine aykırı bulgu olarak kayda geçirdi; yargısal iptal riskine ve imzacı yetkililer açısından idari/cezai sorumluluk doğabileceğine dikkat çekildi.</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> "Adrese teslim" ilanlar, yalnızca dışlanan adaylara değil kurum içi terfi bekleyen liyakatli akademisyenlere de uygulanan <em>yapısal kariyer engelleme</em> biçimidir; şeffaf değerlendirme rubriği (<a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">seffaf-degerlendirme-rubrigi.md</a>) ve otomatik metin benzerlik kontrolü uygulanmalıdır.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://www.memurlar.net/haber/1179470/universitelerin-kisiye-ozel-akademik-ilanlari-sayistaya-da-takildi.html" target="_blank" rel="noopener noreferrer">Memurlar.net — Üniversitelerin kişiye özel akademik ilanları Sayıştay'a da takıldı (29.09.2026)</a></li>
+</ul>
+
+<hr>
+
+<h3 id="bölüm-e-tez-danışman-çatışması-ağır-tükenmişlik-ve-istifa-vakaları">Bölüm E: Tez / Danışman Çatışması, Ağır Tükenmişlik ve İstifa Vakaları <a class="heading-anchor" href="#bölüm-e-tez-danışman-çatışması-ağır-tükenmişlik-ve-istifa-vakaları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="vaka-15-tez-ve-etik-kurul-sürecinin-geciktirilmesi-ve-eksik-ön-inceleme"><code>VAKA-15</code> — Tez ve Etik Kurul Sürecinin Geciktirilmesi ve Eksik Ön İnceleme <a class="heading-anchor" href="#vaka-15-tez-ve-etik-kurul-sürecinin-geciktirilmesi-ve-eksik-ön-inceleme" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2026 (KDK Kararı: 16 Eylül 2026; Haber tarihi: 18 Eylül 2026)</li>
+<li><strong>Kurum Türü:</strong> Devlet Üniversitesi (Eğitim Bilimleri Enstitüsü)</li>
+<li><strong>Eksen:</strong> <code>OA</code> (birincil), <code>ID</code> (ikincil)</li>
+<li><strong>Yıldırma Mekanizması:</strong> Tezli yüksek lisans öğrencisinin beyanına göre; eski tez danışmanının etik kurul sürecini başlatmaması ve süreci hareketsiz bırakarak tez ilerlemesini ve eğitim hakkını geciktirmesi (görevi ihmal / akademik mobbing iddiası).</li>
+<li><strong>Kurumsal Tepki:</strong> Üniversite yönetimi öğrencinin talebi üzerine danışman değişikliğini gerçekleştirdi (Ocak 2026), ancak eski danışman hakkında disiplin soruşturması açılması talebini <em>şikâyet edilen öğretim üyesinin ifadesi dahi alınmadan</em> reddetti.</li>
+<li><strong>Doğrulanan Sonuç:</strong> <strong>KDK (<code>2026/18490-S.26.25203</code>)</strong>, ön incelemenin eksik ve yetersiz yürütüldüğünü tespit ederek üniversiteye <strong>tavsiye kararı</strong> verdi ve iddiaların ilgilinin savunması alınarak bütüncül biçimde yeniden incelenmesini önerdi.</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Kurumların "sorunu örtbas etme / danışman değiştirip dosyayı kapatma" pratiği cezasızlık kültürünü besler; ayrıntılı karar bağlamı için bkz. <a href="../arastirmalar/kdk-ve-tihek-emsal-kararlari.html">kdk-ve-tihek-emsal-kararlari.md</a> ve <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">es-danismanlik-ve-degisiklik-protokolu.md</a>.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://www.memurlar.net/haber/1178420/kdk-den-tez-danismani-sorusturmadan-kurtulamaz-karari.html" target="_blank" rel="noopener noreferrer">Memurlar.net — KDK'den 'tez danışmanı soruşturmadan kurtulamaz' kararı (18.09.2026)</a></li>
+</ul>
+
+<h4 id="vaka-16-sosyoloji-bölümünde-mobbing-ve-doktora-engelleme-iddiasıyla-istifa"><code>VAKA-16</code> — Sosyoloji Bölümünde Mobbing ve Doktora Engelleme İddiasıyla İstifa <a class="heading-anchor" href="#vaka-16-sosyoloji-bölümünde-mobbing-ve-doktora-engelleme-iddiasıyla-istifa" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2024 (Basın yansıması: Eylül 2024; TBMM gündemi: Kasım 2024)</li>
+<li><strong>Kurum Türü:</strong> Devlet Üniversitesi (İzmir — Sosyal ve Beşerî Bilimler Fakültesi)</li>
+<li><strong>Eksen:</strong> <code>AA</code> (birincil), <code>OA</code> / <code>ID</code> (ikincil)</li>
+<li><strong>Yıldırma Mekanizması:</strong> Sendika açıklamalarına yansıyan iddialara göre; bir araştırma görevlisinin uzun süreli sistematik mobbinge, doktora eğitiminin engellenmesine, yoğun idari iş yüküne ve mesnetsiz soruşturma baskısına maruz kalması; aynı bölümde başka bir araştırma görevlisinin kadro yenilememe/iş akdi uyuşmazlığıyla karşılaşması.</li>
+<li><strong>Kurumsal Tepki:</strong> Eğitim-Sen İzmir Üniversiteler Şubesi basın açıklamaları yaparak "korku iklimi" uyarısında bulundu; süreç muhalefet milletvekillerince TBMM gündemine taşındı.</li>
+<li><strong>Doğrulanan Sonuç:</strong> Araştırma görevlisi <strong>görevinden istifa etti</strong>; vaka hem ulusal basına hem de TBMM soru önergesi/gündemine yansıdı. (Üniversite içi disiplin veya kesinleşmiş yargı kararı açık kaynaklarda teyit edilmemiştir.)</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> İstifa, mobbingin "sona erdiği" değil kurumsal kaybın somutlaştığı aşamadır; çıkış görüşmelerinin anonim biçimde İK dışı bir ombudsmanlık birimi tarafından raporlanması ve TBMM düzeyinde şeffaflık takibi gerekir.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://www.birgun.net/haber/mobbing-ikcuyu-sardi-562265" target="_blank" rel="noopener noreferrer">BirGün — Mobbing, İKÇÜ'yü sardı (27.09.2024)</a> · <a href="https://www.izgazete.net/meclis-gundemine-tasindi-izmir-katip-celebi-universitesinde-mobbing-iddiasi" target="_blank" rel="noopener noreferrer">İz Gazete — Meclis gündemine taşındı (08.11.2024)</a></li>
+</ul>
+
+<hr>
+
+<h3 id="bölüm-f-öğrenci-kulüp-ve-burs-kaynaklı-basına-yansıyan-şikâyet-olayları">Bölüm F: Öğrenci, Kulüp ve Burs Kaynaklı Basına Yansıyan Şikâyet Olayları <a class="heading-anchor" href="#bölüm-f-öğrenci-kulüp-ve-burs-kaynaklı-basına-yansıyan-şikâyet-olayları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="vaka-17-11-öğrenci-kulübünün-kapatılması-faaliyetlerinin-askıya-alınması"><code>VAKA-17</code> — 11 Öğrenci Kulübünün Kapatılması / Faaliyetlerinin Askıya Alınması <a class="heading-anchor" href="#vaka-17-11-öğrenci-kulübünün-kapatılması-faaliyetlerinin-askıya-alınması" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2025 (Eylül 2025 — 2025–2026 akademik yılı başlangıcı)</li>
+<li><strong>Kurum Türü:</strong> Devlet Üniversitesi (İstanbul)</li>
+<li><strong>Eksen:</strong> <code>ID</code> (birincil), <code>OA</code> (ikincil etki)</li>
+<li><strong>Yıldırma Mekanizması:</strong> Önceden bildirim yapılmaksızın aralarında kültür-sanat, bilim ve kadın çalışmaları topluluklarının da bulunduğu en az <strong>11 öğrenci kulüp ve topluluğunun</strong> kapatılması veya faaliyetlerinin bir yarıyıl askıya alınması; öğrencilere göre kararın toplumsal hak taleplerine yönelik caydırıcı nitelik taşıması.</li>
+<li><strong>Kurumsal Tepki:</strong> Üniversite yönetimi kararı <em>Öğrenci Kulüpleri Yönergesi</em> ve "tüzük dışı faaliyet" gerekçesine dayandırdı; öğrenciler protesto ve ortak basın açıklamaları yaptı (yerel basında protestolara yönelik disiplin soruşturmaları açıldığı aktarıldı).</li>
+<li><strong>Doğrulanan Sonuç:</strong> En az 11 kulübün faaliyetleri kesintiye uğradı; süreç öğrenci örgütlenmeleri tarafından kamuoyuna taşındı. (İdari yargıda sonuçlanmış toplu iptal kararı açık kaynakta teyit edilmemiştir.)</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Belirsiz "amaç dışı faaliyet" ifadeleri keyfî kulüp kapatmalarına zemin hazırlar; kapatma öncesinde yazılı uyarı, savunma hakkı ve bağımsız öğrenci-öğretim üyesi değerlendirme kurulu öngörülmelidir.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://aposto.com/s/ytude-ogrenci-kulupleri-kapatildi-ogrenciler-ne-diyor" target="_blank" rel="noopener noreferrer">Aposto — YTÜ'de öğrenci kulüpleri kapatıldı (24.09.2025)</a></li>
+</ul>
+
+<h4 id="vaka-18-kampüs-içi-kulüp-odalarının-tahliyesi-ve-faaliyet-alanının-daraltılması"><code>VAKA-18</code> — Kampüs İçi Kulüp Odalarının Tahliyesi ve Faaliyet Alanının Daraltılması <a class="heading-anchor" href="#vaka-18-kampüs-içi-kulüp-odalarının-tahliyesi-ve-faaliyet-alanının-daraltılması" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2026 (Şubat 2026)</li>
+<li><strong>Kurum Türü:</strong> Devlet Üniversitesi (İstanbul)</li>
+<li><strong>Eksen:</strong> <code>ID</code></li>
+<li><strong>Yıldırma Mekanizması:</strong> Birçok öğrenci kulübü ve spor kurulunun kampüsteki tarihî binada yer alan odalarının güvenlik/kolluk eşliğinde tahliye edilmesi, eşyaların taşınması ve kilitlerin değiştirilmesi; kampüs girişlerinin öğrencilere geçici olarak kapatılması.</li>
+<li><strong>Kurumsal Tepki:</strong> Yönetim, odaların dersliğe dönüştürüleceğini ve kulüplerin başka yerleşkeye taşınacağını belirtti; öğrenciler, akademisyenler ve mezunlar kararın kampüs içi özerk yaşamı daralttığını belirterek tepki gösterdi.</li>
+<li><strong>Doğrulanan Sonuç:</strong> Kulüp odaları fiilen boşaltıldı ve kampüs içi öğrenci etkinlik alanlarının daraltılması ulusal basında geniş yankı buldu.</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Mekânsal kararlar (oda tahliyesi, kilit değiştirme), yazılı ve katılımcı müzakere olmaksızın uygulandığında kurumsal güveni ve kampüs iklimini ağır biçimde yıpratır; eşdeğer alan teslimi yapılmadan tahliye uygulanmamalıdır.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://bianet.org/haber/ogrenci-faaliyetlerinden-arindirma-devam-ediyor-316722" target="_blank" rel="noopener noreferrer">Bianet — Öğrenci faaliyetlerinden arındırma devam ediyor (15.02.2026)</a></li>
+</ul>
+
+<h4 id="vaka-19-vakıf-üniversitesinde-öğrenci-topluluğu-faaliyetlerinin-askıya-alınması"><code>VAKA-19</code> — Vakıf Üniversitesinde Öğrenci Topluluğu Faaliyetlerinin Askıya Alınması <a class="heading-anchor" href="#vaka-19-vakıf-üniversitesinde-öğrenci-topluluğu-faaliyetlerinin-askıya-alınması" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2026 (Haber tarihi: 23 Kasım 2026)</li>
+<li><strong>Kurum Türü:</strong> Vakıf Üniversitesi (İstanbul)</li>
+<li><strong>Eksen:</strong> <code>ID</code></li>
+<li><strong>Yıldırma Mekanizması:</strong> Öğrenci kulübünün etkinlik başvurularının ve raporlanan atölyelerinin kısıtlanması, ardından kulüp faaliyetlerinin askıya alınması; kampüs içi ifade ve örgütlenme özgürlüğünün idari yönergeler üzerinden daraltılması.</li>
+<li><strong>Kurumsal Tepki:</strong> Üniversite yönetimi idari askıya alma kararı aldı; hak savunuculuğu ve öğrenci ağları olayı kamuoyuna duyurdu.</li>
+<li><strong>Doğrulanan Sonuç:</strong> Kulüp faaliyetleri <strong>askıya alındı</strong>. (Olası yargı başvurusu sonucu açık kaynakta doğrulanmamıştır.)</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Vakıf üniversitelerinde de öğrenci topluluğu kısıtlamaları ayrımcılık ve ifade özgürlüğü boyutu taşır; bu nedenle <code>6701</code> sayılı Kanun kapsamındaki TİHEK başvuru kanalları ile şeffaf kulüp tüzükleri kritik önemdedir.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://bianet.org/haber/bilgi-universitesi-lgbti-ogrenci-kulubunun-faaliyetlerini-askiya-aldi-325667" target="_blank" rel="noopener noreferrer">Bianet — Bilgi Üniversitesi, LGBTİ+ öğrenci kulübünün faaliyetlerini askıya aldı (23.11.2026)</a></li>
+</ul>
+
+<h4 id="vaka-20-kesinleşmiş-mahkûmiyet-olmadan-kyk-öğrenim-bursunun-kesilmesi"><code>VAKA-20</code> — Kesinleşmiş Mahkûmiyet Olmadan KYK Öğrenim Bursunun Kesilmesi <a class="heading-anchor" href="#vaka-20-kesinleşmiş-mahkûmiyet-olmadan-kyk-öğrenim-bursunun-kesilmesi" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2022 (İlk derece kararı: 11 Ocak 2022; BİM emsal haberi: 4 Ekim 2022)</li>
+<li><strong>Kurum Türü:</strong> Devlet Üniversitesi / Gençlik ve Spor Bakanlığı (KYK)</li>
+<li><strong>Eksen:</strong> <code>ID</code></li>
+<li><strong>Yıldırma Mekanizması:</strong> Bir üniversite öğrencisinin barışçıl etkinliğe/yürüyüşe katıldığı iddiasıyla gözaltına alınmasının ardından, hakkında kesinleşmiş mahkûmiyet kararı veya üniversiteden uzaklaştırma cezası bulunmadan öğrenim bursunun kesilmesi (ekonomik sindirme riski).</li>
+<li><strong>Kurumsal Tepki:</strong> İdare, emniyet bildirimine dayanarak bursu sonlandırdı; öğrenci iptal davası açtı.</li>
+<li><strong>Doğrulanan Sonuç:</strong> <strong>Ankara 23. İdare Mahkemesi</strong> (11 Ocak 2022), kesinleşmiş mahkûmiyet veya okuldan uzaklaştırma cezası olmadan bursun kesilmesini hukuka aykırı bularak işlemi <strong>iptal etti</strong>; <strong>Ankara Bölge İdare Mahkemesi</strong> düzeyindeki emsal kararlar da (Ekim 2022) bu içtihadı pekiştirdi.</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Öğrencilerin barınma ve burs güvenceleri, kesinleşmemiş kolluk bildirimleriyle askıya alındığında orantısız bir ekonomik yıldırma aracına dönüşür; burs iptali yalnızca kesin yargı/disiplin kriterine bağlanmalıdır.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://www.indyturk.com/node/458451/haber/mahkemeden-emsal-karar-mahk%C3%BBmiyet-karar%C4%B1-olmadan-%C3%B6%C4%9Frenim-bursu-kesilemez" target="_blank" rel="noopener noreferrer">Independent Türkçe — Mahkemeden emsal karar: Mahkûmiyet kararı olmadan öğrenim bursu kesilemez</a> · <a href="https://www.gazeteduvar.com.tr/mahkemeden-emsal-karar-eyleme-katildigi-icin-ogrencinin-kyk-bursu-kesilemez-haber-1583507" target="_blank" rel="noopener noreferrer">Gazete Duvar — Eyleme katıldığı için öğrencinin KYK bursu kesilemez (04.10.2022)</a></li>
+</ul>
+
+<h4 id="vaka-21-bildirimsiz-biçimde-karşılıksız-bursun-krediye-çevrilmesi-ve-borçlandırma"><code>VAKA-21</code> — Bildirimsiz Biçimde Karşılıksız Bursun Krediye Çevrilmesi ve Borçlandırma <a class="heading-anchor" href="#vaka-21-bildirimsiz-biçimde-karşılıksız-bursun-krediye-çevrilmesi-ve-borçlandırma" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Yıl:</strong> 2018 (Haber tarihi: 28 Temmuz 2018)</li>
+<li><strong>Kurum Türü:</strong> Devlet Üniversitesi / Gençlik ve Spor Bakanlığı (KYK)</li>
+<li><strong>Eksen:</strong> <code>ID</code></li>
+<li><strong>Yıldırma Mekanizması (İdari Usul İhlali):</strong> Üniversiteden gönderilen "başarısız" bildirimi sonrasında öğrencinin karşılıksız bursunun, kendisine önceden hiçbir tebligat yapılmadan geriye dönük öğrenim kredisine çevrilmesi ve adına borç/ödeme emri çıkarılması.</li>
+<li><strong>Kurumsal Tepki:</strong> Kurum doğrudan borç tahsilatına yöneldi; öğrenci idari yargıda dava açtı.</li>
+<li><strong>Doğrulanan Sonuç:</strong> <strong>İstanbul 6. İdare Mahkemesi</strong>, bildirim yapılmadan bursun krediye dönüştürülmesinin öğrencinin itiraz hakkını ortadan kaldırdığına ve bilmediği bir borç yükü altına sokulmasının hukuka aykırı olduğuna hükmederek ödeme emrini <strong>iptal etti</strong>.</li>
+<li><strong>Çıkarılan Yapısal Ders:</strong> Usulsüz tebligat ve sessiz borçlandırma, öğrencinin eğitim hakkı ve ekonomik güvenliği üzerinde ani şok etkisi yaratır; her statü değişikliğinde zaman damgalı dijital tebligat ve açık itiraz süresi zorunludur.</li>
+<li><strong>Kamuya Açık Kaynak URL:</strong> <a href="https://www.diken.com.tr/kyk-karsiliksiz-bursu-krediye-cevirmisti-mahkeme-borcu-iptal-etti/" target="_blank" rel="noopener noreferrer">Diken — KYK karşılıksız bursu krediye çevirmişti: Mahkeme borcu iptal etti (28.07.2018)</a></li>
+</ul>
+
+<hr>
+
+<h2 id="3-çapraz-vaka-örüntü-analizi">3. Çapraz Vaka Örüntü Analizi <a class="heading-anchor" href="#3-çapraz-vaka-örüntü-analizi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>İncelenen <strong>21 doğrulanmış yapısal vaka dosyası</strong> birlikte değerlendirildiğinde beş belirgin örüntü öne çıkmaktadır:</p>
+
+<ol>
+<li><strong>İdari Takdir Yetkisinin Araçsallaştırılması (<code>ID</code> Ekseninin Baskınlığı):</strong>
+<p>Vakaların tamamında (<code>21/21</code> vakada birincil veya ikincil eksen olarak <code>ID</code>) bireysel sürtüşmeden çok <strong>mevzuattaki esnek idari yetkilerin</strong> (<code>2547</code> m. <code>13/b-4</code>, <code>50/d</code>, belirli süreli vakıf sözleşmesi, kulüp yönergeleri, burs kesintisi, kadro ek koşulları) geniş ve gerekçesiz kullanılması göze çarpmaktadır.</p></li>
+<li><strong>Güvencesizlik ve Çıkış Maliyetinin Yıldırmayı Beslemesi:</strong>
+<p><code>50/d</code> araştırma görevlileri (<code>VAKA-08</code>), vakıf üniversitesi akademisyenleri (<code>VAKA-09</code>–<code>VAKA-11</code>) ve asistan hekimler (<code>VAKA-04</code>–<code>VAKA-07</code>) için hak aramanın maliyeti doğrudan <strong>gelir, eğitim veya uzmanlık kaybıdır</strong>. Bu yapısal kırılganlık, şikâyet yerine sessiz tükenişi veya toplu istifayı (<code>VAKA-06</code>, <code>VAKA-16</code>) tetiklemektedir.</p></li>
+<li><strong>Kurum İçi Soruşturmalarda "Süreç Kapatma" Eğilimi:</strong>
+<p><code>VAKA-15</code> (KDK tavsiye kararı) ve <code>VAKA-16</code> örneklerinde görüldüğü üzere, kurum içi mekanizmalar kimi zaman şikâyet edilen kişinin ifadesini dahi almadan dosyayı kapatabilmekte ya da yalnızca danışman/yer değişikliğiyle yapısal sorumluluğu araştırmamaktadır.</p></li>
+<li><strong>Yargı ve Dış Denetimin Etkin Ama Yavaş Olması:</strong>
+<p>İdare mahkemeleri, Danıştay, KDK ve Sayıştay kararları (<code>VAKA-01</code>, <code>VAKA-02</code>, <code>VAKA-03</code>, <code>VAKA-12</code>, <code>VAKA-13</code>, <code>VAKA-14</code>, <code>VAKA-15</code>, <code>VAKA-20</code>, <code>VAKA-21</code>) hukuka aykırılıkları net biçimde saptamaktadır. Ancak iptal kararlarının çoğu aylara veya yıllara yayıldığı için mağdur üzerindeki psikolojik ve kariyer maliyeti yargı zaferiyle tamamen telafi edilememektedir.</p></li>
+<li><strong>Toplu Krizlerin ve Meslek Örgütü Takibinin Görünürlük Etkisi:</strong>
+<p>Münferit vakaların önemli kısmı basına yansımazken; sendika davaları (<code>Türk Eğitim-Sen</code>, <code>Genel Sağlık-İş</code>, <code>Eğitim Sen</code>), meslek odası açıklamaları (<code>TTB</code>, tabip odaları), TBMM soru önergeleri ve Sayıştay raporları vakaları görünür kılan başlıca kurumsal kaldıraçlardır.</p></li>
+</ol>
+
+<hr>
+
+<h2 id="4-ilgili-depo-belgeleri-ve-önleyici-bağlantılar">4. İlgili Depo Belgeleri ve Önleyici Bağlantılar <a class="heading-anchor" href="#4-ilgili-depo-belgeleri-ve-önleyici-bağlantılar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li>Emsal yargı ve kurul kararlarının teknik özeti: <a href="../arastirmalar/yargi-kararlari-ve-ictihat-analizi.html">yargi-kararlari-ve-ictihat-analizi.md</a> · <a href="../arastirmalar/kdk-ve-tihek-emsal-kararlari.html">kdk-ve-tihek-emsal-kararlari.md</a></li>
+<li>Mevzuat ve başvuru yol haritası: <a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">mevzuat-ozeti.md</a> · <a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">basvuru-yol-haritasi.md</a></li>
+<li>Yapısal çözüm modelleri: <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlik-modeli.md</a> · <a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">seffaf-degerlendirme-rubrigi.md</a> · <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">es-danismanlik-ve-degisiklik-protokolu.md</a></li>
+<li>Hukuka uygun belgeleme: <a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">olay-gunlugu-sablonu.md</a> · <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">delil-ve-kvkk-rehberi.md</a></li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="akademisyen-ve-asistan-tanikliklari.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Akademisyen ve Asistan Tanıklıkları: Sendika, TTB ve Mesleki Saha Raporlarından Yıldırma Taktikleri</span></a><a class="pager-next" href="basvuru-basari-ve-basarisizlik-otopsisi.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Mobbing Başvurularında Başarı ve Başarısızlık Otopsisi: Üniversite Kurulları, KDK, TİHEK ve Yargı Mercileri</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-eksen-kodlama-çerçevesi-ve-kapsam">1. Eksen Kodlama Çerçevesi ve Kapsam</a></li>
+<li class="toc-h3"><a href="#kategori-ve-doğrulanan-sonuç-özeti-21-vaka-dosyası">Kategori ve Doğrulanan Sonuç Özeti (21 Vaka Dosyası)</a></li>
+<li class="toc-h2"><a href="#2-yapısal-vaka-dosyaları">2. Yapısal Vaka Dosyaları</a></li>
+<li class="toc-h3"><a href="#bölüm-a-2547-sayılı-kanun-m-13b-4-geçici-görevlendirme-sürgün-vakaları">Bölüm A: 2547 Sayılı Kanun m. 13/b-4 Geçici Görevlendirme / &quot;Sürgün&quot; Vakaları</a></li>
+<li class="toc-h3"><a href="#bölüm-b-asistan-hekim-tıp-fakültesi-nöbet-ve-mobbing-vakaları">Bölüm B: Asistan Hekim / Tıp Fakültesi Nöbet ve Mobbing Vakaları</a></li>
+<li class="toc-h3"><a href="#bölüm-c-50d-araştırma-görevlisi-ve-vakıf-üniversitesi-sözleşme-işten-çıkarma-vakaları">Bölüm C: 50/d Araştırma Görevlisi ve Vakıf Üniversitesi Sözleşme / İşten Çıkarma Vakaları</a></li>
+<li class="toc-h3"><a href="#bölüm-d-kadro-jüri-veya-doçentlik-atanma-engelleme-vakaları">Bölüm D: Kadro, Jüri veya Doçentlik / Atanma Engelleme Vakaları</a></li>
+<li class="toc-h3"><a href="#bölüm-e-tez-danışman-çatışması-ağır-tükenmişlik-ve-istifa-vakaları">Bölüm E: Tez / Danışman Çatışması, Ağır Tükenmişlik ve İstifa Vakaları</a></li>
+<li class="toc-h3"><a href="#bölüm-f-öğrenci-kulüp-ve-burs-kaynaklı-basına-yansıyan-şikâyet-olayları">Bölüm F: Öğrenci, Kulüp ve Burs Kaynaklı Basına Yansıyan Şikâyet Olayları</a></li>
+<li class="toc-h2"><a href="#3-çapraz-vaka-örüntü-analizi">3. Çapraz Vaka Örüntü Analizi</a></li>
+<li class="toc-h2"><a href="#4-ilgili-depo-belgeleri-ve-önleyici-bağlantılar">4. İlgili Depo Belgeleri ve Önleyici Bağlantılar</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

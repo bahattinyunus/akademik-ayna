@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bu modül, üniversiteye yeni başlayan lisans/lisansüstü birinci sınıf ve yatay geçiş öğrencilerinin ilk haftalarda akademik haklarını, sağlıklı sınırlarını, dijital güvenlik ilkelerini ve…">
+  <title>Oryantasyon: Hak ve Sınır Modülü (60 Dakika) — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Eğitim ve Atölye</span><span aria-hidden="true">/</span><span>Oryantasyon: Hak ve Sınır Modülü (60 Dakika)</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Eğitim ve Atölye</span>
+            <span class="source-pill">egitim-ve-atolye/oryantasyon-hak-ve-sinir-modulu.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-öğrenme-kazanımları">1. Öğrenme Kazanımları</a></li>
+<li class="toc-h2"><a href="#2-dakika-dakika-oturum-akışı-60-dakika">2. Dakika Dakika Oturum Akışı (60 Dakika)</a></li>
+<li class="toc-h2"><a href="#3-kolaylaştırıcı-konuşma-ipuçları-ve-geçiş-rehberi">3. Kolaylaştırıcı Konuşma İpuçları ve Geçiş Rehberi</a></li>
+<li class="toc-h3"><a href="#0005-dk-açılış">00–05 dk — Açılış</a></li>
+<li class="toc-h3"><a href="#0512-dk-isınma-oylaması-gelenek-normal-mi-sınır-ihlali-mi">05–12 dk — Isınma Oylaması (&quot;Gelenek / Normal&quot; mi, &quot;Sınır İhlali&quot; mi?)</a></li>
+<li class="toc-h3"><a href="#1222-dk-akademik-haklar-ve-görünmez-engeller">12–22 dk — Akademik Haklar ve Görünmez Engeller</a></li>
+<li class="toc-h3"><a href="#2234-dk-dijital-kampüs-ve-ifşa-sarmalı">22–34 dk — Dijital Kampüs ve İfşa Sarmalı</a></li>
+<li class="toc-h3"><a href="#3444-dk-güvenli-belgeleme-ve-kademeli-yol-haritası">34–44 dk — Güvenli Belgeleme ve Kademeli Yol Haritası</a></li>
+<li class="toc-h3"><a href="#yaygın-katılımcı-tepkilerine-kısa-yanıt-ipuçları">Yaygın Katılımcı Tepkilerine Kısa Yanıt İpuçları</a></li>
+<li class="toc-h2"><a href="#4-tek-sayfalık-yazdırılabilir-hak-ve-sınır-özeti">4. Tek Sayfalık Yazdırılabilir Hak ve Sınır Özeti</a></li>
+<li class="toc-h3"><a href="#üniversite-yaşaminda-haklarim-ve-sinirlarim-hızlı-başvuru-kartı">🧭 ÜNİVERSİTE YAŞAMINDA HAKLARIM VE SINIRLARIM (Hızlı Başvuru Kartı)</a></li>
+<li class="toc-h2"><a href="#5-sıkça-karşılaşılan-sorular-8-maddelik-sc-rehberi">5. Sıkça Karşılaşılan Sorular (8 Maddelik S&amp;C Rehberi)</a></li>
+<li class="toc-h2"><a href="#6-kapanış-ve-değerlendirme-5260-dk">6. Kapanış ve Değerlendirme (52–60 dk)</a></li>
+</ul></details>
+          <h1 id="oryantasyon-hak-ve-sınır-modülü-60-dakika">Oryantasyon: Hak ve Sınır Modülü (60 Dakika) <a class="heading-anchor" href="#oryantasyon-hak-ve-sınır-modülü-60-dakika" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<p>Bu modül, üniversiteye yeni başlayan lisans/lisansüstü birinci sınıf ve yatay geçiş öğrencilerinin ilk haftalarda <strong>akademik haklarını, sağlıklı sınırlarını, dijital güvenlik ilkelerini ve güvenli başvuru kanallarını</strong> sade ve uygulanabilir biçimde öğrenmeleri için tasarlanmıştır.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Bilgi</th><th style="text-align:left">Detay</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Hedef Kitle</strong></td><td style="text-align:left">Lisans ve lisansüstü 1. sınıf öğrencileri, yatay geçiş öğrencileri (yeni laboratuvar/kulüp üyeleri dâhil)</td></tr>
+<tr><td style="text-align:left"><strong>Süre</strong></td><td style="text-align:left"><strong>60 dakika</strong> (tek oturum)</td></tr>
+<tr><td style="text-align:left"><strong>Önerilen Grup</strong></td><td style="text-align:left">20–60 katılımcı (küçük grup tartışmaları 4–5 kişilik kümelerle)</td></tr>
+<tr><td style="text-align:left"><strong>Format</strong></td><td style="text-align:left">Etkileşimli yüz yüze sunum veya çevrim içi görüntülü toplantı (sohbet/anket araçlarıyla)</td></tr>
+<tr><td style="text-align:left"><strong>Gerekli Materyaller</strong></td><td style="text-align:left">Aşağıdaki <em>Tek Sayfalık Yazdırılabilir Hak ve Sınır Özeti</em> çıktısı (veya PDF/Markdown paylaşımı), kurumsal LMS/arşiv bağlantısı, anonim ön-son anket</td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p>[!NOTE] <strong>Giriş Bilgilendirmesi:</strong> Bu modüldeki bilgiler genel süreç farkındalığı amaçlıdır; hukuki danışmanlık yerine geçmez. Kurum içi yönetmelikler ve güncel mevzuat ayrıca kontrol edilmelidir.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-öğrenme-kazanımları">1. Öğrenme Kazanımları <a class="heading-anchor" href="#1-öğrenme-kazanımları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Oturum sonunda katılımcılar:</p>
+
+<ol>
+<li>Yapıcı akademik beklenti ile <strong>devrecilik (<code>AD-01</code>), kaynak tekeli (<code>AD-02</code>), dijital dışlama (<code>AD-04</code>) ve kapsam dışı talep (<code>OA-03</code>)</strong> arasındaki farkı ayırt edebilir.</li>
+<li>Kişisel bilgi ve yazışmaları sosyal medyada veya itiraf sayfalarında paylaşmanın <strong>KVKK ve hukuki risklerini</strong> açıklayabilir.</li>
+<li>Yorumsuz <strong>olay günlüğü</strong> tutma ve kurumsal e-posta ile yazılı teyit alma alışkanlığını tanımlar.</li>
+<li>Sorun yaşandığında hangi <strong>kademeli başvuru kanallarını</strong> ve destek birimlerini kullanacağını bilir.</li>
+</ol>
+
+<hr>
+
+<h2 id="2-dakika-dakika-oturum-akışı-60-dakika">2. Dakika Dakika Oturum Akışı (60 Dakika) <a class="heading-anchor" href="#2-dakika-dakika-oturum-akışı-60-dakika" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">Zaman</th><th style="text-align:center">Süre</th><th style="text-align:left">Bölüm</th><th style="text-align:left">Yöntem</th><th style="text-align:left">Amaç / Çıktı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center"><strong>00–05</strong></td><td style="text-align:center">5 dk</td><td style="text-align:left"><strong>Açılış ve Güvenli Alan Sözleşmesi</strong></td><td style="text-align:left">Kısa sunum + sözlü mutabakat</td><td style="text-align:left">Gerçek kişi/olay paylaşmama, gönüllü katılım ve kayıt yasağı kurallarını koymak</td></tr>
+<tr><td style="text-align:center"><strong>05–12</strong></td><td style="text-align:center">7 dk</td><td style="text-align:left"><strong>Isınma: "Normal mi, Sınır İhlali mi?"</strong></td><td style="text-align:left">4 hızlı oylama (el kaldırma / çevrim içi anket)</td><td style="text-align:left">Etiketleme açığını görünür kılmak ve katılımcıları konuya çekmek</td></tr>
+<tr><td style="text-align:center"><strong>12–22</strong></td><td style="text-align:center">10 dk</td><td style="text-align:left"><strong>Akademik Haklar ve Görünmez Engeller</strong></td><td style="text-align:left">Etkileşimli mini anlatım</td><td style="text-align:left">Şeffaf değerlendirme, devrecilik, kaynak tekeli ve açık arşiv kavramlarını aktarmak</td></tr>
+<tr><td style="text-align:center"><strong>22–34</strong></td><td style="text-align:center">12 dk</td><td style="text-align:left"><strong>Dijital Kampüs, Kapalı Gruplar ve İfşa Sarmalı</strong></td><td style="text-align:left">İkili/küçük grup tartışma (6 dk) + özet (6 dk)</td><td style="text-align:left">Mesajlaşma grubu dışlaması, itiraf sayfaları ve hukuki/KVKK risklerini kavramak</td></tr>
+<tr><td style="text-align:center"><strong>34–44</strong></td><td style="text-align:center">10 dk</td><td style="text-align:left"><strong>Güvenli Belgeleme ve Kademeli Yol Haritası</strong></td><td style="text-align:left">Adım adım şema anlatımı</td><td style="text-align:left">Olay günlüğü, yazılı teyit ve kademeli başvuru kanallarını göstermek</td></tr>
+<tr><td style="text-align:center"><strong>44–52</strong></td><td style="text-align:center">8 dk</td><td style="text-align:left"><strong>Tek Sayfalık Özet İnceleme ve Hızlı S&amp;C</strong></td><td style="text-align:left">Katılımcı soruları + S&amp;C rehberi</td><td style="text-align:left">Yazdırılabilir özeti dağıtmak ve en kritik soruları yanıtlamak</td></tr>
+<tr><td style="text-align:center"><strong>52–60</strong></td><td style="text-align:center">8 dk</td><td style="text-align:left"><strong>Kapanış, Aksiyon Kartı ve Anonim Değerlendirme</strong></td><td style="text-align:left">Kısa bireysel not + 5 maddelik anket</td><td style="text-align:left">Tek bir somut alışkanlık belirlemek ve oturum etkisini ölçmek</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="3-kolaylaştırıcı-konuşma-ipuçları-ve-geçiş-rehberi">3. Kolaylaştırıcı Konuşma İpuçları ve Geçiş Rehberi <a class="heading-anchor" href="#3-kolaylaştırıcı-konuşma-ipuçları-ve-geçiş-rehberi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="0005-dk-açılış">00–05 dk — Açılış <a class="heading-anchor" href="#0005-dk-açılış" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><em>Örnek cümle:</em> "Bu 60 dakika size 'şikâyet edin' ya da 'herkesten şüphelenin' demek için değil; üniversitedeki kuralları, haklarınızı ve kendinizi riske atmadan koyabileceğiniz sağlıklı sınırları ilk haftadan bilmeniz için var. Bugün hiçbir gerçek kişinin, hocanın veya kulübün adını anmıyoruz; örüntüleri konuşuyoruz."</li>
+<li><em>Vurgu:</em> İsteyen her zaman "pas" diyebilir; oturum kaydedilmez.</li>
+</ul>
+
+<h3 id="0512-dk-isınma-oylaması-gelenek-normal-mi-sınır-ihlali-mi">05–12 dk — Isınma Oylaması ("Gelenek / Normal" mi, "Sınır İhlali" mi?) <a class="heading-anchor" href="#0512-dk-isınma-oylaması-gelenek-normal-mi-sınır-ihlali-mi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Katılımcılara şu 4 kısa örneği okuyun ve tek kelimelik değerlendirme alın (<em>Normal / Emin değilim / Sınır ihlali</em>):</p>
+
+<ol>
+<li><em>"Yeni katılan kulüp üyelerine ilk dönem sadece malzeme taşıtmak ve toplantı notu yazdırmak."</em></li>
+<li><em>"Ders notlarını ve çalışma sorularını yalnızca aynı gruptaki yakın arkadaşlarla paylaşıp yatay geçiş öğrencisini gruba almamak."</em></li>
+<li><em>"Bir proje tesliminde hocanın 'Bu bölümdeki kanıt yetersiz, şu kaynağa bakın' demesi."</em> <em>(Kontrol maddesi: yapıcı eleştiri.)</em></li>
+<li><em>"Saat 23.30'da grup sohbetinden 'Sabaha kadar bu kişisel sunumu bitir, yoksa projede işin zorlaşır' mesajı gelmesi."</em></li>
+</ol>
+
+<ul>
+<li><em>Veri ipucu (bkz. <a href="../arastirmalar/akran-ve-dijital-zorbalik-raporu.html">Akran ve Dijital Zorbalık Raporu</a>):</em> Uluslararası bir geniş örneklem çalışmasında (Allan &amp; Madden, 2008, <em>n</em> = 11.482) kulüp ve takım üyelerinin <strong>%55</strong>'i devrecilik tanımına giren davranışlara maruz kaldığı hâlde, büyük çoğunluğu (<strong>%90–%95</strong> bandı) bunu "devrecilik" olarak değil "gelenek/şaka" olarak etiketlemektedir.</li>
+<li><em>Geçiş sorusu:</em> "Bir şeyi 'herkes öyle yapıyor' diye kabul etmek, onu sağlıklı veya hukuka uygun hâle getirir mi?"</li>
+</ul>
+
+<h3 id="1222-dk-akademik-haklar-ve-görünmez-engeller">12–22 dk — Akademik Haklar ve Görünmez Engeller <a class="heading-anchor" href="#1222-dk-akademik-haklar-ve-görünmez-engeller" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Şeffaf ders başı beklentilerini vurgulayın (<a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a>): Not ağırlıkları, mazeret/telafi koşulları, rubrik ve itiraz süresi dönem başında ilan edilmesi gereken temel ölçütlerdir.</li>
+<li>Yatay geçiş ve 1. sınıf öğrencilerinin en çok karşılaştığı <strong>kaynak tekeli (<code>AD-02</code>)</strong> riskini anlatın; varsa bölümünüzün açık ders/süreç arşivini paylaşın (<a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">Açık Kaynak Arşiv Protokolü</a>).</li>
+<li>Lisansüstü öğrencilerin bulunduğu gruplarda tek danışmana bağımlılık yerine <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Değişiklik Protokolü</a> ilkesine (dönemlik yazılı tutanak, nesnel geçiş hakkı) kısaca değinin.</li>
+</ul>
+
+<h3 id="2234-dk-dijital-kampüs-ve-ifşa-sarmalı">22–34 dk — Dijital Kampüs ve İfşa Sarmalı <a class="heading-anchor" href="#2234-dk-dijital-kampüs-ve-ifşa-sarmalı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><em>Türkiye verisi:</em> Üniversite öğrencileriyle yürütülen bir araştırmada (Dursun, Gökçe &amp; Aytaç, 2020, <em>n</em> = 610) katılımcıların <strong>%41,8</strong>'i son 6 ayda en az bir kez siber mağduriyet yaşadığını, yaklaşık <strong>%47</strong>'si ise siber zorbalığa tanık olduğunu bildirmiştir.</li>
+<li><em>Tartışma görevi (6 dk):</em> "Bir öğrenci, kapalı grup dışlamasını veya haksız olduğunu düşündüğü bir davranışı anonim bir kampüs itiraf sayfasına yazmak istiyor. Bu adımın <strong>(a)</strong> mağdura, <strong>(b)</strong> tanıklara ve <strong>(c)</strong> sorunun çözümüne ne gibi kısa/uzun vadeli riskleri olur?"</li>
+<li><em>Toparlama vurguları:</em>
+<ul>
+<li>Ekran görüntüsü ve kişisel veri (isim, fotoğraf, sohbet dökümü) yaymak, mağduru dahi <strong>TCK m. 136</strong> (2–4 yıl hapis; resen soruşturma) ve KVKK kapsamında ağır hukuki riske sokabilir.</li>
+<li>Kapalı sohbet yerine kurumsal e-posta ve LMS gibi kayıtlı kanallar şeffaflık sağlar (<a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları</a>).</li>
+</ul></li>
+</ul>
+
+<h3 id="3444-dk-güvenli-belgeleme-ve-kademeli-yol-haritası">34–44 dk — Güvenli Belgeleme ve Kademeli Yol Haritası <a class="heading-anchor" href="#3444-dk-güvenli-belgeleme-ve-kademeli-yol-haritası" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>3 adımlı özet</strong> çizin: <strong>(1)</strong> Yorumsuz kayıt tut → <strong>(2)</strong> Yazılı teyit al → <strong>(3)</strong> Kademeli kanalla başvur.</li>
+<li>Kişisel ses/görüntü kaydı almanın ve yaymanın ciddi hukuki risk taşıdığını (TCK m. 132–134) mutlaka hatırlatın (<a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a>).</li>
+<li><a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a> içinden bir "yorum vs. somut gözlem" örneği okuyun.</li>
+</ul>
+
+<h3 id="yaygın-katılımcı-tepkilerine-kısa-yanıt-ipuçları">Yaygın Katılımcı Tepkilerine Kısa Yanıt İpuçları <a class="heading-anchor" href="#yaygın-katılımcı-tepkilerine-kısa-yanıt-ipuçları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><em>"Hocamızı şikâyet edersek notumuzu kırar mı?"</em> → Önce notun/ölçütün yazılı rubriğe ve kayıtlı teslimlere bağlanmasını hedefleyin; tekil itirazlarda gerekçeli yazılı yanıt ve bağımsız ikinci okuyucu prosedürünü kullanın. Çıkar çatışması şüphesi varsa üst idari kanalları (<a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a>) değerlendirin.</li>
+<li><em>"İtiraf sayfası olmasa kimse duymaz ki?"</em> → Anlık görünürlük gerçek bir çözüm üretmez; çoğu zaman linç sarmalına, hukuki riske ve asıl yapısal sorunun gölgelenmesine yol açar. Güvenli kanallar ne kadar çok bilinir ve işletilirse ifşa ihtiyacı o kadar azalır.</li>
+</ul>
+
+<hr>
+
+<h2 id="4-tek-sayfalık-yazdırılabilir-hak-ve-sınır-özeti">4. Tek Sayfalık Yazdırılabilir Hak ve Sınır Özeti <a class="heading-anchor" href="#4-tek-sayfalık-yazdırılabilir-hak-ve-sınır-özeti" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><em>(Kolaylaştırıcı notu: Aşağıdaki bölümü tek bir A4 sayfası olarak yazdırıp öğrencilere dağıtabilir veya kurumsal öğrenme platformuna PDF olarak yükleyebilirsiniz.)</em></p>
+</blockquote>
+
+<hr>
+
+<h3 id="üniversite-yaşaminda-haklarim-ve-sinirlarim-hızlı-başvuru-kartı">🧭 ÜNİVERSİTE YAŞAMINDA HAKLARIM VE SINIRLARIM (Hızlı Başvuru Kartı) <a class="heading-anchor" href="#üniversite-yaşaminda-haklarim-ve-sinirlarim-hızlı-başvuru-kartı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="1-temel-akademik-haklarım">1. Temel Akademik Haklarım <a class="heading-anchor" href="#1-temel-akademik-haklarım" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Şeffaf Değerlendirme:</strong> Sınav/proje/sunum ağırlıklarını, mazeret ve telafi koşullarını, rubrik ölçütlerini ve itiraz süresini <strong>dönem başında yazılı</strong> görme hakkım vardır.</li>
+<li><strong>Gerekçeli Geri Bildirim:</strong> Notuma veya akademik çalışmama yönelik itirazım, muğlak ifadelerle değil ölçütlere dayalı <strong>yazılı gerekçeyle</strong> yanıtlanmalıdır.</li>
+<li><strong>Eşit Bilgi ve Kaynak Erişimi:</strong> Ders duyuruları, laboratuvar güvenlik kuralları ve temel çalışma yönergeleri kapalı arkadaş gruplarında değil <strong>herkese açık kurumsal kanallarda</strong> paylaşılmalıdır.</li>
+<li><strong>Saygılı Öğrenme Ortamı:</strong> Eleştiri fikrime veya iş çıktıma yapılabilir; kişiliğime, kökenime, görünümüme veya deneyimsizliğime yönelik küçümseme kabul edilemez.</li>
+<li><strong>Katkı ve Emeğin Korunması:</strong> Ürettiğim veri, kod, tasarım ve metinlerde adil atıf/yazarlık hakkım ve zaman damgalı yedek tutma hakkım vardır.</li>
+</ul>
+
+<h4 id="2-sağlıklı-sınırlarım-kırmızı-çizgiler">2. Sağlıklı Sınırlarım (Kırmızı Çizgiler) <a class="heading-anchor" href="#2-sağlıklı-sınırlarım-kırmızı-çizgiler" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li>❌ <strong>Devrecilik / kıdem baskısı:</strong> "Gelenek" adı altında angarya, aşağılama veya söz hakkı kısıtlama.</li>
+<li>❌ <strong>Kaynak tekeli:</strong> Not, ekipman veya bilgi erişimini kişisel onaya/itaate bağlama.</li>
+<li>❌ <strong>Kapsam dışı ve mesai dışı baskı:</strong> Ders, tez veya görev tanımı dışındaki kişisel işler; sürekli gece yanıt zorunluluğu.</li>
+<li>❌ <strong>Dijital dışlama ve hedef gösterme:</strong> Kapalı "yan gruplar", alay, izinsiz fotoğraf/sohbet dökümü paylaşımı veya anonim ifşa sayfaları.</li>
+<li>❌ <strong>Misilleme:</strong> Soru sordum, itiraz ettim veya sınır koydum diye not, görev, burs ya da ekip üyeliği üzerinden cezalandırılma.</li>
+</ul>
+
+<h4 id="3-zorlayıcı-bir-durumda-4-altın-güvenlik-kuralı">3. Zorlayıcı Bir Durumda 4 Altın Güvenlik Kuralı <a class="heading-anchor" href="#3-zorlayıcı-bir-durumda-4-altın-güvenlik-kuralı" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ol>
+<li><strong>Kendi cihazında yorumsuz kayıt tut:</strong> Tarih, saat, yer, somut ifade/eylem ve varsa tanık rolü. <em>(Açık depolara veya sosyal medyaya yükleme.)</em></li>
+<li><strong>Sözlü talebi yazılı teyit et:</strong> Kurumsal e-postayla kısa ve nötr bir özet gönder (<em>"Bugünkü görüşmede belirttiğiniz üzere teslim kapsamı..."</em>).</li>
+<li><strong>Sürüm ve teslim izini koru:</strong> Taslaklarını tarihli bulut/Git yedeğinde, dilekçelerini <strong>evrak kayıt numarasıyla (EBYS)</strong> sakla.</li>
+<li><strong>Hukuki riskten kaçın:</strong> İzinsiz ses/görüntü kaydı alma/yayma (TCK m. 132–134) ve özel sohbet/ekran görüntüsü ifşasından (TCK m. 136 / KVKK) uzak dur.</li>
+</ol>
+
+<h4 id="4-kademeli-başvuru-ve-destek-haritası">4. Kademeli Başvuru ve Destek Haritası <a class="heading-anchor" href="#4-kademeli-başvuru-ve-destek-haritası" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">Aşama</th><th style="text-align:left">Ne Zaman?</th><th style="text-align:left">Başvurulabilecek Kanal (Statüye Göre)</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center"><strong>1</strong></td><td style="text-align:left">İlk belirsizlik / iletişim kopukluğu</td><td style="text-align:left">Ders yürütücüsü / topluluk danışmanı / kulübün <strong>yönetim dışı iletişim kişisi</strong></td></tr>
+<tr><td style="text-align:center"><strong>2</strong></td><td style="text-align:left">Çözülmeyen akademik veya davranışsal sorun</td><td style="text-align:left">Bölüm Başkanlığı · Dekanlık · Enstitü Müdürlüğü · Psikolojik Danışma Birimi · <em>(varsa)</em> Etik / Ombudsmanlık Ofisi</td></tr>
+<tr><td style="text-align:center"><strong>3</strong></td><td style="text-align:left">Kurum içi yanıtsızlık / çıkar çatışması</td><td style="text-align:left">YÖK · CİMER · ALO 170 <em>(işyerinde psikolojik taciz rehberliği)</em> · KDK <em>(kamu üniversiteleri)</em> · TİHEK <em>(ayrımcılık temelli)</em></td></tr>
+<tr><td style="text-align:center"><strong>4</strong></td><td style="text-align:left">Hak ihlali, tazminat veya suç şüphesi</td><td style="text-align:left">Avukat desteğiyle İdari / İş / Hukuk Mahkemeleri veya Cumhuriyet Başsavcılığı</td></tr>
+</tbody>
+</table></div>
+
+<p><em>(Bu kart genel bilgilendirme amaçlıdır; hukuki danışmanlık değildir. Güncel mevzuat her zaman <code>mevzuat.gov.tr</code> üzerinden kontrol edilir.)</em></p>
+
+<hr>
+
+<h2 id="5-sıkça-karşılaşılan-sorular-8-maddelik-sc-rehberi">5. Sıkça Karşılaşılan Sorular (8 Maddelik S&amp;C Rehberi) <a class="heading-anchor" href="#5-sıkça-karşılaşılan-sorular-8-maddelik-sc-rehberi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><strong>1. Bir sınav veya proje notumun haksız verildiğini düşünüyorum; ne yapmalıyım?</strong> Önce ders izlencesindeki ağırlık ve rubrik ölçütleriyle kendi çalışmanızı karşılaştırın. İtirazınızı duygusal ifadeler yerine <strong>hangi soru/ölçüt</strong> için inceleme istediğinizi belirterek süresi içinde kurumsal e-posta veya evrak kayıtlı dilekçeyle iletin. Yazılı gerekçeli yanıt gelmezse veya anlaşmazlık sürerse bölüm başkanlığından bağımsız ikinci okuyucu incelemesi talep edin (<a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a>).</p>
+
+<p><strong>2. Öğrenci kulübünde "yeni üyeler ilk yıl her işi yapar, soru sormaz" deniyor. Bu normal mi?</strong> Hayır. İş bölümü ve öğrenme amaçlı görev dağılımı sağlıklıdır; ancak yeni üyeyi küçük düşürmek, sürekli angarya yüklemek veya söz hakkını kıdem şartına bağlamak örtük devreciliktir (<code>AD-01</code>). Kulübünüzden dijital ortamları da kapsayan yazılı <a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları</a> ve yönetim kurulu dışı en az bir iletişim kişisi belirlenmesini talep edebilirsiniz.</p>
+
+<p><strong>3. Yatay geçişle geldim; ders notları ve geçmiş sınav soruları sadece kapalı arkadaş gruplarında dolaşıyor. Ne yapabilirim?</strong> Önce ders yürütücüsünden resmî öğrenme yönetim sistemi (LMS) üzerinde tüm sınıfın erişebileceği temel çalışma materyallerini paylaşmasını rica edebilirsiniz. Bölüm içinde gönüllü öğrencilerle sürdürülen ve telife uygun materyal barındıran bir açık arşiv başlatmak da kaynak tekelini kalıcı olarak kırar (<a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">Açık Kaynak Arşiv Protokolü</a>).</p>
+
+<p><strong>4. Mesajlaşma grubunda gece geç saatlerde kapsam dışı görev veriliyor veya yanıt vermediğimde iğneleniyorum. Nasıl sınır koymalıyım?</strong> Öncelikle yanıtlarınızı sakin ve kısa biçimde resmî kanala taşıyın: <em>"Bu talebi kaçırmamak için kurumsal e-posta üzerinden iletebilir misiniz; yarın mesai saatinde inceleyip döneyim."</em> Tekrarlayan baskılarda mesajları silmeden <strong>yalnızca kendi cihazınızda</strong> saklayın ve tarih/saat/bağlam bilgisiyle olay günlüğüne işleyin.</p>
+
+<p><strong>5. Kapalı bir grupta veya kampüs itiraf sayfasında hakkımda alaycı/ifşa edici bir paylaşım yapıldı. Ekran görüntüsünü ben de paylaşıp kendimi savunmalı mıyım?</strong> Hayır. Karşı ifşa, olayı büyütür ve sizi de kişisel veri yayma (TCK m. 136 / KVKK) veya hakaret (TCK m. 125) uyuşmazlığıyla karşı karşıya bırakabilir. Bunun yerine: (1) Tarih, bağlantı ve kullanıcı bilgisini yalnızca resmî makamlara sunmak üzere özel cihazınızda yedekleyin, (2) platform içi ihlal bildirimi yapın, (3) gerekiyorsa kurum içi yetkili birime başvurun ve hukuki destek alın (<a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a>).</p>
+
+<p><strong>6. Sözlü aşağılamayı ispatlamak için gizlice ses veya video kaydı alabilir miyim?</strong> Büyük hukuki risk taşır. Kişiler arasındaki konuşmaların rıza dışı kaydedilmesi ve paylaşılması TCK m. 132–134 kapsamında cezai sorumluluk doğurabilir; sınırlı istisnai yargı kararları her olaya otomatik koruma sağlamaz. Uzman bir avukattan görüş almadan gizli kayıt almayın ve asla yayımlamayın. Bunun yerine olayın hemen sonrasında yorumsuz <a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a> kaydı tutun ve tanık rollerini özel notunuzda listeleyin.</p>
+
+<p><strong>7. Lisansüstü öğrencisiyim; danışmanımla ciddi bir çalışma uyuşmazlığı yaşıyorum ama "iznim olmadan geçemezsin" diyor. Hakkım var mı?</strong> Lisansüstü yönetmeliklerde danışman değişikliği genellikle enstitü yönetim kurulu kararıyla yürürlüğe girer; sürecin tek bir kişinin keyfi vetosuna kilitlenmemesi esastır. Görüşmelerinizi ve taslak gönderimlerinizi yazılı teyit altında tutun; değişiklik talebinizi enstitüye evrak kayıt numarasıyla ileterek ürettiğiniz emeğin ve verinin korunmasını yazılı olarak talep edin (<a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Değişiklik Protokolü</a>).</p>
+
+<p><strong>8. Kurum içi başvurum yanıtsız kaldı ya da çıkar çatışması olduğundan şüpheleniyorum. Başka hangi yollar var?</strong> Statünüze (öğrenci, kamu/vakıf personeli, bursiyer) bağlı olarak kurum içi yollar denendikten sonra YÖK, CİMER, ALO 170 (psikolojik taciz rehberliği), kamu üniversiteleri için KDK (Kamu Denetçiliği Kurumu) ve ayrımcılık temelli durumlarda TİHEK gibi üst denetim kanalları değerlendirilebilir. Süre kaçırmamak ve doğru merciye başvurmak için <a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a> belgesini inceleyin ve gerekirse hukuki destek alın.</p>
+
+<hr>
+
+<h2 id="6-kapanış-ve-değerlendirme-5260-dk">6. Kapanış ve Değerlendirme (52–60 dk) <a class="heading-anchor" href="#6-kapanış-ve-değerlendirme-5260-dk" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ol>
+<li>Katılımcılardan bir kâğıda veya dijital nota yalnızca kendilerinin göreceği <strong>"Bu dönem koruyacağım 1 sınır / alışkanlık"</strong> cümlesini yazmalarını isteyin <em>(ör. "Sözlü kapsam değişikliğini e-postayla teyit edeceğim", "İtiraf sayfasına ekran görüntüsü göndermeyeceğim")</em>.</li>
+<li><a href="README.html">Kolaylaştırıcı İndeksindeki</a> 5 maddelik anonim oturum sonu değerlendirmesini uygulayın.</li>
+<li>Yazdırılabilir özetin ve bölüm açık arşivinin kalıcı bağlantısını paylaşarak oturumu kapatın.</li>
+</ol>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="etik-mentorluk-ve-danismanlik-modulu.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Etik Mentorluk, Şeffaf Değerlendirme ve Danışmanlık Modülü (90 Dakika)</span></a><a class="pager-next" href="seyirci-mudahale-atolyesi.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Seyirci Müdahale Atölyesi: 5D Modeli ve 8 Rol Yapma Senaryosu</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-öğrenme-kazanımları">1. Öğrenme Kazanımları</a></li>
+<li class="toc-h2"><a href="#2-dakika-dakika-oturum-akışı-60-dakika">2. Dakika Dakika Oturum Akışı (60 Dakika)</a></li>
+<li class="toc-h2"><a href="#3-kolaylaştırıcı-konuşma-ipuçları-ve-geçiş-rehberi">3. Kolaylaştırıcı Konuşma İpuçları ve Geçiş Rehberi</a></li>
+<li class="toc-h3"><a href="#0005-dk-açılış">00–05 dk — Açılış</a></li>
+<li class="toc-h3"><a href="#0512-dk-isınma-oylaması-gelenek-normal-mi-sınır-ihlali-mi">05–12 dk — Isınma Oylaması (&quot;Gelenek / Normal&quot; mi, &quot;Sınır İhlali&quot; mi?)</a></li>
+<li class="toc-h3"><a href="#1222-dk-akademik-haklar-ve-görünmez-engeller">12–22 dk — Akademik Haklar ve Görünmez Engeller</a></li>
+<li class="toc-h3"><a href="#2234-dk-dijital-kampüs-ve-ifşa-sarmalı">22–34 dk — Dijital Kampüs ve İfşa Sarmalı</a></li>
+<li class="toc-h3"><a href="#3444-dk-güvenli-belgeleme-ve-kademeli-yol-haritası">34–44 dk — Güvenli Belgeleme ve Kademeli Yol Haritası</a></li>
+<li class="toc-h3"><a href="#yaygın-katılımcı-tepkilerine-kısa-yanıt-ipuçları">Yaygın Katılımcı Tepkilerine Kısa Yanıt İpuçları</a></li>
+<li class="toc-h2"><a href="#4-tek-sayfalık-yazdırılabilir-hak-ve-sınır-özeti">4. Tek Sayfalık Yazdırılabilir Hak ve Sınır Özeti</a></li>
+<li class="toc-h3"><a href="#üniversite-yaşaminda-haklarim-ve-sinirlarim-hızlı-başvuru-kartı">🧭 ÜNİVERSİTE YAŞAMINDA HAKLARIM VE SINIRLARIM (Hızlı Başvuru Kartı)</a></li>
+<li class="toc-h2"><a href="#5-sıkça-karşılaşılan-sorular-8-maddelik-sc-rehberi">5. Sıkça Karşılaşılan Sorular (8 Maddelik S&amp;C Rehberi)</a></li>
+<li class="toc-h2"><a href="#6-kapanış-ve-değerlendirme-5260-dk">6. Kapanış ve Değerlendirme (52–60 dk)</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="akademik-ayna deposunun mevcut belgeleri güçlü bir biçimde akademik hiyerarşi (OA, AA), lisansüstü/50/d kırılganlığı ve akran/dijital zorbalık (AD) eksenlerine odaklanmaktadır. Buna…">
+  <title>Üniversitelerde İdari Personel ve Kırılgan Gruplar: Şikâyet Örüntüleri, Sendika/Rapor Bulguları ve Korunma Açıkları — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Saha İstihbaratı</span><span aria-hidden="true">/</span><span>Üniversitelerde İdari Personel ve Kırılgan Gruplar: Şikâyet Örüntüleri, Sendika/Rapor Bulguları ve Korunma Açıkları</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Saha İstihbaratı</span>
+            <span class="source-pill">saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-yönetici-özeti">1. Yönetici Özeti</a></li>
+<li class="toc-h3"><a href="#öne-çıkan-çapraz-bulgular">Öne Çıkan Çapraz Bulgular</a></li>
+<li class="toc-h2"><a href="#2-kapsam-yöntem-ve-karşılaştırmalı-çerçeve">2. Kapsam, Yöntem ve Karşılaştırmalı Çerçeve</a></li>
+<li class="toc-h3"><a href="#21-yöntem-ve-doğrulama-sınırları">2.1. Yöntem ve Doğrulama Sınırları</a></li>
+<li class="toc-h3"><a href="#22-sekiz-grup-için-karşılaştırmalı-kırılganlık-ve-korunma-açığı-matrisi">2.2. Sekiz Grup İçin Karşılaştırmalı Kırılganlık ve Korunma Açığı Matrisi</a></li>
+<li class="toc-h2"><a href="#3-grup-bazlı-ayrıntılı-analiz">3. Grup Bazlı Ayrıntılı Analiz</a></li>
+<li class="toc-h3"><a href="#31-memur-657-sayılı-kanun-4a-idari-personel">3.1. Memur (657 Sayılı Kanun 4/A İdari Personel)</a></li>
+<li class="toc-h3"><a href="#32-4b-sözleşmeli-personel">3.2. 4/B Sözleşmeli Personel</a></li>
+<li class="toc-h3"><a href="#33-sürekli-işçi-4d-ve-vakıf-üniversitesi-idaridestek-işçileri">3.3. Sürekli İşçi (4/D) ve Vakıf Üniversitesi İdari/Destek İşçileri</a></li>
+<li class="toc-h3"><a href="#34-tübitak-ve-bap-proje-bursiyerleri">3.4. TÜBİTAK ve BAP Proje Bursiyerleri</a></li>
+<li class="toc-h3"><a href="#35-kısmi-zamanlı-öğrenciler-2547-sayılı-kanun-m-46">3.5. Kısmi Zamanlı Öğrenciler (2547 Sayılı Kanun m. 46)</a></li>
+<li class="toc-h3"><a href="#36-kadın-akademisyen-ve-öğrenciler-annelik-cinsiyet-temelli-yıldırma-ve-cinsel-taciz">3.6. Kadın Akademisyen ve Öğrenciler (Annelik, Cinsiyet Temelli Yıldırma ve Cinsel Taciz)</a></li>
+<li class="toc-h3"><a href="#37-engelli-öğrenciler-ve-personel">3.7. Engelli Öğrenciler ve Personel</a></li>
+<li class="toc-h3"><a href="#38-uluslararası-yabancı-uyruklu-öğrenciler">3.8. Uluslararası (Yabancı Uyruklu) Öğrenciler</a></li>
+<li class="toc-h2"><a href="#4-kesişimsellik-çoklu-kırılganlık-analizi">4. Kesişimsellik (Çoklu Kırılganlık) Analizi</a></li>
+<li class="toc-h2"><a href="#5-önceliklendirilmiş-repo-güncelleme-yol-haritası">5. Önceliklendirilmiş Repo Güncelleme Yol Haritası</a></li>
+<li class="toc-h2"><a href="#6-doğrulanmış-resmî-portallar-ve-kaynakça">6. Doğrulanmış Resmî Portallar ve Kaynakça</a></li>
+</ul></details>
+          <h1 id="üniversitelerde-idari-personel-ve-kırılgan-gruplar-şikâyet-örüntüleri-sendikarapor-bulguları-ve-korunma-açıkları">Üniversitelerde İdari Personel ve Kırılgan Gruplar: Şikâyet Örüntüleri, Sendika/Rapor Bulguları ve Korunma Açıkları <a class="heading-anchor" href="#üniversitelerde-idari-personel-ve-kırılgan-gruplar-şikâyet-örüntüleri-sendikarapor-bulguları-ve-korunma-açıkları" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p><strong>Hukuki Bilgilendirme ve Gizlilik Notu:</strong> Bu rapor yalnızca açık kaynak araştırması, yapısal risk haritalaması ve kurumsal çözüm tasarımı amacıyla hazırlanmıştır; <strong>hukuki danışmanlık veya bağlayıcı mütalaa yerine geçmez</strong>. Mevzuat ve içtihatlar zaman içinde değişebileceğinden resmî işlemler öncesinde güncel metinler <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> ve <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a> üzerinden teyit edilmelidir.</p>
+
+<p><strong>Sıfır Kişisel Veri (PII) ve Doğrulama İlkesi:</strong> Bu belgede hiçbir gerçek şahıs adı (şikâyetçi, araştırmacı, sendika yetkilisi veya kamu yöneticisi dâhil), e-posta, telefon numarası, TCKN veya kullanıcı adı yer almaz. Uydurma istatistik veya doğrulanmamış oran eklenmemiştir; açık kaynak taramasında kesin yüzdesi teyit edilemeyen bulgular niteliksel örüntü olarak aktarılmış, ikincil özetlere dayanan veriler ise açıkça işaretlenmiştir.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-yönetici-özeti">1. Yönetici Özeti <a class="heading-anchor" href="#1-yönetici-özeti" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><code>akademik-ayna</code> deposunun mevcut belgeleri güçlü bir biçimde akademik hiyerarşi (<code>OA</code>, <code>AA</code>), lisansüstü/50/d kırılganlığı ve akran/dijital zorbalık (<code>AD</code>) eksenlerine odaklanmaktadır. Buna karşılık yükseköğretim kurumlarının gündelik işleyişini taşıyan <strong>idari/destek personeli</strong> ile <strong>hukuki, fiziksel, toplumsal cinsiyet veya dil/ikamet temelli ek kırılganlığa sahip gruplar</strong>, kampüs içi güç asimetrisine farklı ve çoğu zaman daha yüksek çıkış maliyetiyle maruz kalmaktadır.</p>
+
+<p>Bu rapor sekiz grubu aynı analitik şablonla — <strong>(a) doğrulanmış şikâyet/saha örüntüleri, (b) özgül yapısal kırılganlık, (c) kamuya açık rapor/mevzuat referansları, (d) eksik kalan kurumsal korunma ve önerilen depo güncellemesi</strong> — incelemektedir:</p>
+
+<ol>
+<li><strong>Memur (<code>657</code> sayılı Kanun <code>4/A</code> idari personel)</strong></li>
+<li><strong><code>4/B</code> sözleşmeli personel</strong></li>
+<li><strong>İşçi (<code>4/D</code> sürekli işçi ve vakıf üniversitesi <code>4857</code> sayılı Kanun çalışanları)</strong></li>
+<li><strong>TÜBİTAK / BAP proje bursiyerleri</strong></li>
+<li><strong>Kısmi zamanlı öğrenciler (<code>2547</code> sayılı Kanun m. 46)</strong></li>
+<li><strong>Kadın akademisyen ve öğrenciler (annelik, cinsiyet temelli yıldırma ve cinsel taciz)</strong></li>
+<li><strong>Engelli öğrenciler ve personel</strong></li>
+<li><strong>Uluslararası (yabancı uyruklu) öğrenciler</strong></li>
+</ol>
+
+<h3 id="öne-çıkan-çapraz-bulgular">Öne Çıkan Çapraz Bulgular <a class="heading-anchor" href="#öne-çıkan-çapraz-bulgular" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Ortak idari baskı araçları:</strong> İdari personel bakımından en kritik üç mekanizma; (i) merkezi tayin yönetmeliğinin bulunmaması ve <strong>muvafakat engeli</strong>, (ii) <strong><code>2547</code> sayılı Kanun m. 13/b-4</strong> görevlendirme yetkisinin somut ihtiyaç ve süre sınırı gözetilmeksizin "idari sürgün"e dönüşmesi, (iii) <strong>görevde yükselme ve unvan değişikliği (<code>GYS</code>)</strong> süreçlerindeki periyot ve liyakat sorunlarıdır.</li>
+<li><strong>2025–2026 dönemindeki kritik hukuki eşikler:</strong>
+<ul>
+<li><strong>6 Mart 2025 tarihli ve 32833 sayılı Resmî Gazete</strong>'de yayımlanan <strong><code>2025/3</code> sayılı Cumhurbaşkanlığı Genelgesi</strong> (<code>2011/2</code>'yi yürürlükten kaldırmış, işveren/yönetici sorumluluğunu ve toplu sözleşmelere mobbing önleyici hüküm eklenmesini öne çıkarmıştır).</li>
+<li><strong>2025–2026 döneminde YÖK PBS</strong> (<code>pbs.yok.gov.tr</code>) üzerinden devreye alınan merkezi <strong>karşılıklı naklen atanma (becayiş)</strong> sistemi, yalnızca aynı unvanlı <code>657</code> memurları kapsadığı için tek taraflı mazeret/hizmet puanı temelli tayin sorununu çözmemiştir.</li>
+<li><strong>9 Mart 2026 tarihli ve 33191 sayılı Resmî Gazete</strong>'de yayımlanan Anayasa Mahkemesi kararı (<strong>E.2025/100, K.2025/242</strong>, yürürlük <strong>9 Aralık 2026</strong>), <code>375</code> sayılı KHK Geçici m. 23'teki <em>"...çalıştırıldıkları teşkilat ve birimde..."</em> ibaresini iptal ederek <code>4/D</code> sürekli işçilerin tayin başvurularına yönelik kategorik ret zeminini sona erdirmiş; ancak henüz ortak bir uygulama yönetmeliği oluşmamıştır.</li>
+</ul></li>
+<li><strong>Sosyal güvenlik ve statü boşluğu:</strong> <code>TÜBİTAK</code>/<code>BAP</code> proje bursiyerleri (<code>5510</code> m. 5/b) ve kısmi zamanlı öğrenciler (<code>2547</code> m. 46) yalnızca <strong>kısa vadeli sigorta kolları</strong> (iş kazası ve meslek hastalığı; bakmakla yükümlü olunmayanlarda GSS) kapsamındadır; uzun vadeli sigorta (emeklilik) ve <code>4857</code> İş Kanunu güvencelerinden yararlanamazlar.</li>
+<li><strong>Kapsamlı koruma açığı:</strong> Üniversite yönergelerinin çoğu (<code>turkiye-universite-politika-ve-birimleri.md</code>) hâlen yalnızca kadrolu personel veya dar kapsamlı cinsel taciz birimlerine (<code>CİTÖK</code>/<code>CİTÖB</code>) odaklanmakta; <strong>proje bursiyerleri, kısmi zamanlı öğrenciler, <code>4/D</code> işçiler, engelli personel ve uluslararası öğrenciler</strong> (çok dilli erişim ve ikamet güvencesi bakımından) sıklıkla koruma mimarisinin dışında kalmaktadır.</li>
+</ul>
+
+<hr>
+
+<h2 id="2-kapsam-yöntem-ve-karşılaştırmalı-çerçeve">2. Kapsam, Yöntem ve Karşılaştırmalı Çerçeve <a class="heading-anchor" href="#2-kapsam-yöntem-ve-karşılaştırmalı-çerçeve" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="21-yöntem-ve-doğrulama-sınırları">2.1. Yöntem ve Doğrulama Sınırları <a class="heading-anchor" href="#21-yöntem-ve-doğrulama-sınırları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Açık kaynak taraması; mevzuat bilgi sistemleri, Resmî Gazete duyuruları, Anayasa Mahkemesi/KDK/TİHEK karar özetleri, YÖK ve Göç İdaresi resmî portalları, üniversite sendikalarının (ÜNİ-PER-SEN, Eğitim Sen, Türk Eğitim-Sen, Eğitim-Bir-Sen, Koop-İş) kamuya açık rapor/açıklamaları ile akademik ve sivil toplum yayınları üzerinden yapılmıştır.</li>
+<li>Kişi odaklı hiçbir şikâyet aktarımı veya anonimleştirilmemiş vaka örneği kullanılmamıştır.</li>
+<li><strong>Öncelikli repo bağlamı:</strong> Bu rapor; <a href="../vaka-taksonomisi/idari-surecler.html"><code>vaka-taksonomisi/idari-surecler.md</code></a>, <a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html"><code>hukuki-ve-idari-rehber/mevzuat-ozeti.md</code></a>, <a href="../arastirmalar/kdk-ve-tihek-emsal-kararlari.html"><code>arastirmalar/kdk-ve-tihek-emsal-kararlari.md</code></a>, <a href="../arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html"><code>arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md</code></a> ve <a href="../arastirmalar/turkiye-universite-politika-ve-birimleri.html"><code>arastirmalar/turkiye-universite-politika-ve-birimleri.md</code></a> belgelerindeki doğrulanmış zemini tamamlar.</li>
+</ul>
+
+<h3 id="22-sekiz-grup-için-karşılaştırmalı-kırılganlık-ve-korunma-açığı-matrisi">2.2. Sekiz Grup İçin Karşılaştırmalı Kırılganlık ve Korunma Açığı Matrisi <a class="heading-anchor" href="#22-sekiz-grup-için-karşılaştırmalı-kırılganlık-ve-korunma-açığı-matrisi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Grup</th><th style="text-align:left">Temel Hukuki Statü</th><th style="text-align:left">Başlıca Baskı / Şikâyet Mekanizması</th><th style="text-align:left">Görevli Yargı / Ana Denetim</th><th style="text-align:left">En Kritik Kurumsal Korunma Açığı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>1. Memur (<code>4/A</code>)</strong></td><td style="text-align:left"><code>657</code> DMK (<code>4/A</code>), <code>2547</code> m. 13/b-4</td><td style="text-align:left">Muvafakat engeli, <code>13/b-4</code> sürgün, <code>GYS</code> tıkanıklığı, akademik-idari hiyerarşi</td><td style="text-align:left">İdare Mahkemesi, KDK, TİHEK (<code>6701</code> temelli ise)</td><td style="text-align:left">Merkezi tayin yönetmeliği ve <code>13/b-4</code> gerekçe/süre standardının yokluğu</td></tr>
+<tr><td style="text-align:left"><strong>2. <code>4/B</code> Sözleşmeli</strong></td><td style="text-align:left"><code>657</code> DMK (<code>4/B</code>), <code>7433</code> s.K. (geçişte 4 yıl nakil kısıtı)</td><td style="text-align:left">Sözleşme yenilememe algısı, unvan dışı görev, eş durumu/sendikal baskı</td><td style="text-align:left">İdare Mahkemesi, KDK, TİHEK</td><td style="text-align:left">Pozisyon-görev tanımı netliği, 4 yıllık kısıtta istisna ve yenileme ölçütü boşluğu</td></tr>
+<tr><td style="text-align:left"><strong>3. Sürekli İşçi (<code>4/D</code> &amp; Vakıf İdari)</strong></td><td style="text-align:left"><code>4857</code> İş K., TİS, <code>375</code> KHK Geçici m. 23 (<code>AYM</code> iptali sonrası)</td><td style="text-align:left">Tayin yasağı mirası, esaslı iş değişikliği, sendikal mobbing, tutanak baskısı</td><td style="text-align:left">Arabuluculuk + İş Mahkemesi, ALO 170, TİHEK (<code>6701</code>)</td><td style="text-align:left"><code>AYM E.2025/100</code> sonrası ortak tayin yönetmeliği eksikliği ve taşeron/kadro kültürü</td></tr>
+<tr><td style="text-align:left"><strong>4. TÜBİTAK / BAP Bursiyeri</strong></td><td style="text-align:left"><code>5510</code> m. 5/b (<code>6676</code> s.K.), proje şartnamesi</td><td style="text-align:left">Güvencesiz emek, yürütücüye tekil bağımlılık, uzun vadeli prim yokluğu</td><td style="text-align:left">Sözleşme/kurum niteliğine göre İdare veya Hukuk; fon kurumu; TİHEK</td><td style="text-align:left">Çoğu mobbing yönergesi dışında kalma; emeklilik primi ve bağımsız çıkış kanalı yokluğu</td></tr>
+<tr><td style="text-align:left"><strong>5. Kısmi Zamanlı Öğrenci</strong></td><td style="text-align:left"><code>2547</code> m. 46 (<code>4857</code> dışı), <code>5510</code> kısa vade</td><td style="text-align:left">"İşçi sayılmama", düşük saatlik ücret tavanı, kota/kayırma, ders-mesai çatışması</td><td style="text-align:left">Kurum içi, CİMER, KDK (devlet), TİHEK (<code>6701</code>)</td><td style="text-align:left">Yıllık izin/tazminat/işçi koruması dışı bırakılma; adil atama ve şikâyet güvencesi</td></tr>
+<tr><td style="text-align:left"><strong>6. Kadın Akademisyen ve Öğrenci</strong></td><td style="text-align:left">Anayasa m. 10, <code>657</code> m. 104/108, <code>2547</code>, <code>6701</code></td><td style="text-align:left">"Annelik cezası", cam tavan, doğum izni sonrası pasifize etme, cinsel taciz</td><td style="text-align:left">Statüye göre İdare/İş, <strong>TİHEK</strong>, KDK, <code>TCK</code></td><td style="text-align:left">YÖK Tutum Belgesi'nin (2019) geri çekilmesi; zayıflayan <code>CİTÖK</code>/<code>CTS</code> özerkliği</td></tr>
+<tr><td style="text-align:left"><strong>7. Engelli Öğrenci ve Personel</strong></td><td style="text-align:left"><code>5378</code>, <code>657</code> m. 53 (<code>EKPSS</code>), <code>27672</code> RG Yönetmeliği, <code>6701</code> m. 5</td><td style="text-align:left">Mimari/dijital erişim engeli, sınav uyarlama eksikliği, tutumsal önyargı</td><td style="text-align:left">İdare/İş, <strong>TİHEK (makul düzenleme)</strong>, KDK</td><td style="text-align:left">Engelli <em>personel</em> için kurumsal destek birimi açığı; uygulama birliği yokluğu</td></tr>
+<tr><td style="text-align:left"><strong>8. Uluslararası Öğrenci</strong></td><td style="text-align:left"><code>6458</code> m. 41, <code>6735</code> m. 19, <code>2547</code>, <code>6701</code></td><td style="text-align:left">Ayrımcılık, dil bariyeri, barınma krizi, <code>e-ikamet</code> ve çalışma izni bağımlılığı</td><td style="text-align:left">İdare Mahkemesi, KDK (devlet), TİHEK (<code>6701</code>)</td><td style="text-align:left">Çok dilli başvuru/danışma altyapısı yokluğu; ikamet kaybı korkusuyla suskunluk</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="3-grup-bazlı-ayrıntılı-analiz">3. Grup Bazlı Ayrıntılı Analiz <a class="heading-anchor" href="#3-grup-bazlı-ayrıntılı-analiz" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="31-memur-657-sayılı-kanun-4a-idari-personel">3.1. Memur (<code>657</code> Sayılı Kanun <code>4/A</code> İdari Personel) <a class="heading-anchor" href="#31-memur-657-sayılı-kanun-4a-idari-personel" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="a-doğrulanmış-şikâyet-ve-saha-örüntüleri">(a) Doğrulanmış şikâyet ve saha örüntüleri <a class="heading-anchor" href="#a-doğrulanmış-şikâyet-ve-saha-örüntüleri" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Tayin, nakil ve muvafakat çıkmazı:</strong> Üniversite idari personeli <code>657</code> sayılı Kanun'a tabi olmasına rağmen MEB veya Sağlık Bakanlığı gibi merkezi bir yer değiştirme yönetmeliğine sahip değildir. ÜNİ-PER-SEN, Türk Eğitim-Sen ve Eğitim Sen açıklamalarında muvafakat yetkisinin rektörlüklerce reddedilmesi nedeniyle eş, sağlık ve aile birliği mazeretlerinin karşılanmadığı ve personelin "çakılı kadro" mağduriyetine sürüklendiği tekrarlanmaktadır.</li>
+<li><strong><code>2547</code> m. 13/b-4 görevlendirmelerinin cezalandırma aracı olarak kullanılması:</strong> Sendikal açıklamalara ve Danıştay uyuşmazlıklarına göre, eğitim ve unvanla bağdaşmayan birimlere gerekçesiz veya uzun süreli görevlendirmeler (ör. uzman/büro personelinin uzak MYO'lara veya alt düzey görevlere gönderilmesi) "idari sürgün" ve mobbing örüntüsü oluşturmaktadır.</li>
+<li><strong>Görevde yükselme ve unvan değişikliği (<code>GYS</code>) sorunları:</strong> Sınavların düzenli aralıklarla merkezi yapılmaması, mülakat süreçlerine dair güvensizlik ve fakülte/enstitü sekreterliği gibi yönetici kadrolara sınavsız/takdiri atama eleştirileri Eğitim Sen ve ÜNİ-PER-SEN raporlarında öne çıkmaktadır.</li>
+<li><strong>Akademik–idari hiyerarşi baskısı ve pasifize etme:</strong> İdari personelin kurul/karar süreçlerinden dışlanması, unvan dışı iş yüklemesi, tutanak tutma ve disiplin soruşturmalarının baskı unsuru hâline getirilmesi başlıca saha şikâyetleridir. KDK'nın <strong>2015/4226</strong> sayılı kararında da (bkz. <a href="../arastirmalar/kdk-ve-tihek-emsal-kararlari.html"><code>kdk-ve-tihek-emsal-kararlari.md</code></a>) görev tanımının soruşturma başladıktan sonra tebliğ edilmesi gibi usul hataları tespit edilmiştir.</li>
+<li><strong>YÖK PBS becayiş sisteminin sınırları:</strong> 2025 yılında <code>pbs.yok.gov.tr</code> üzerinden başlatılan merkezi karşılıklı yer değiştirme (becayiş) uygulaması yalnızca <strong>aynı unvanlı</strong> memurlar arasında, <strong>en fazla 3 tercih</strong> ile ve İstanbul dışındaki üniversitelerde <strong>il içi geçiş yasağıyla</strong> yürütülmektedir. Taraflardan birinin vazgeçmesi (bir sonraki dönem tercih yasağı doğursa da) veya unvan uyuşmazlığı mağduriyeti gidermemektedir.</li>
+</ul>
+
+<h4 id="b-özgül-yapısal-kırılganlık-hukuki-sözleşmesel-dil-erişim">(b) Özgül yapısal kırılganlık (hukuki / sözleşmesel / dil / erişim) <a class="heading-anchor" href="#b-özgül-yapısal-kırılganlık-hukuki-sözleşmesel-dil-erişim" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><code>657</code> sayılı Kanun m. 74'teki <strong>muvafakat şartı</strong> ve <code>2547</code> sayılı Kanun m. 13/b-4'teki <strong>açık süre sınırı içermeyen</strong> görevlendirme yetkisi, rektörlüklere son derece geniş bir takdir alanı tanır.</li>
+<li>Kamu görevlileri <code>657</code> m. 21 kapsamında silsile yoluyla başvuru yaptığında şikâyetin doğrudan aynı hiyerarşik zincire düşmesi, misilleme ve <strong>çıkar çatışması</strong> (Makro 3) riskini büyütür.</li>
+<li>Yargı yolu açık olmakla birlikte iptal davalarının süresi ve yürütmenin durdurulması belirsizliği, memuru dava açmadan boyun eğmeye itebilir.</li>
+</ul>
+
+<h4 id="c-kamuya-açık-rapor-ve-mevzuat-referansları">(c) Kamuya açık rapor ve mevzuat referansları <a class="heading-anchor" href="#c-kamuya-açık-rapor-ve-mevzuat-referansları" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><code>657</code> sayılı Devlet Memurları Kanunu (m. 21 müracaat/şikâyet, m. 74 nakil/muvafakat, m. 125 disiplin) — <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a></li>
+<li><code>2547</code> sayılı Yükseköğretim Kanunu (m. 13/b-4 görevlendirme yetkisi) — <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a></li>
+<li><code>2025/3</code> sayılı Cumhurbaşkanlığı Genelgesi (6 Mart 2025, Resmî Gazete sayı 32833) — <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a></li>
+<li>YÖK Personel Bilgi Sistemi (PBS) — Karşılıklı Naklen Atanma (Becayiş) — <a href="https://pbs.yok.gov.tr" target="_blank" rel="noopener noreferrer">pbs.yok.gov.tr</a></li>
+<li>Sendika rapor ve açıklamaları: <a href="https://www.unipersen.org.tr" target="_blank" rel="noopener noreferrer">ÜNİ-PER-SEN</a>, <a href="https://www.turkegitimsen.org.tr" target="_blank" rel="noopener noreferrer">Türk Eğitim-Sen</a>, <a href="https://egitimsen.org.tr" target="_blank" rel="noopener noreferrer">Eğitim Sen</a>, <a href="https://www.ebs.org.tr" target="_blank" rel="noopener noreferrer">Eğitim-Bir-Sen</a></li>
+<li>KDK Kararlar Bilgi Bankası (muvafakat ve idari usul kararları) — <a href="https://kararlar.ombudsman.gov.tr" target="_blank" rel="noopener noreferrer">kararlar.ombudsman.gov.tr</a></li>
+</ul>
+
+<h4 id="d-eksik-kalan-kurumsal-korunma-ve-önerilen-repo-güncellemesi">(d) Eksik kalan kurumsal korunma ve önerilen repo güncellemesi <a class="heading-anchor" href="#d-eksik-kalan-kurumsal-korunma-ve-önerilen-repo-güncellemesi" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Kurumsal açık:</strong> Becayiş dışında puan ve mazeret esaslı merkezi tayin yönetmeliğinin bulunmaması; <code>2547</code> m. 13/b-4 görevlendirmelerinde <em>yazılı somut ihtiyaç gerekçesi + azami süre + objektif havuz</em> şartının aranmaması; <code>GYS</code> takviminin yasal güvenceden yoksun olması.</li>
+<li><strong>Önerilen repo güncellemesi:</strong>
+<ul>
+<li><a href="../vaka-taksonomisi/idari-surecler.html"><code>vaka-taksonomisi/idari-surecler.md</code></a> dosyasına <strong><code>ID-06</code>: Gerekçesiz Görev Yeri Değişikliği (<code>13/b-4</code>) ve Muvafakat Engeli</strong> kodu eklenmeli.</li>
+<li><a href="../araclar-ve-sablonlar/dilekce-iskeletleri.html"><code>araclar-ve-sablonlar/dilekce-iskeletleri.md</code></a> içine <strong><code>13/b-4</code> görevlendirme gerekçesi / itiraz</strong> ve <strong>muvafakat talebi (<code>657</code> m. 74)</strong> dilekçe şablonları eklenmeli.</li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h3 id="32-4b-sözleşmeli-personel">3.2. <code>4/B</code> Sözleşmeli Personel <a class="heading-anchor" href="#32-4b-sözleşmeli-personel" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="a-doğrulanmış-şikâyet-ve-saha-örüntüleri-1">(a) Doğrulanmış şikâyet ve saha örüntüleri <a class="heading-anchor" href="#a-doğrulanmış-şikâyet-ve-saha-örüntüleri-1" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Görev tanımı belirsizliği ve "destek personeli" baskısı:</strong> Özellikle büro, koruma-güvenlik, teknik hizmet ve destek pozisyonlarındaki <code>4/B</code> personelinin ilan/sözleşme kapsamı dışındaki işlerde çalıştırıldığı ve "ne iş verilirse yapmakla yükümlü" yaklaşımıyla esnek mesaiye zorlandığı sendika ve saha bildirimlerinde sıkça görülmektedir.</li>
+<li><strong>Sözleşme güvencesi kaygısı ve sendikal mobbing:</strong> Kadrolu memurlara kıyasla sözleşmenin yenilenmemesi tehdidinin örtük baskı aracı olarak kullanıldığı; <code>4688</code> sayılı Kanun kapsamında muhalif veya bağımsız sendikalara üye olan personelin birim değişikliği, tutanak ve sosyal tecritle karşılaştığı raporlanmaktadır.</li>
+<li><strong>Kariyer tıkanıklığı ve unvan değişikliği yokluğu:</strong> <code>4/B</code> statüsündeki personelin görevde yükselme ve unvan değişikliği sınavlarından yararlanamaması uzun süreli motivasyon kaybı ve tükenmişlik üretmektedir.</li>
+<li><strong>Nakil ve eş durumu mağduriyeti:</strong> <code>4/B</code>'de kurumlar arası geçişin fiilen kapalı olması ve eş durumu/sağlık özrü istisnalarının dar yorumlanması, aile birliğini zedelemektedir.</li>
+</ul>
+
+<h4 id="b-özgül-yapısal-kırılganlık-hukuki-sözleşmesel-dil-erişim-1">(b) Özgül yapısal kırılganlık (hukuki / sözleşmesel / dil / erişim) <a class="heading-anchor" href="#b-özgül-yapısal-kırılganlık-hukuki-sözleşmesel-dil-erişim-1" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong><code>7433</code> sayılı Kanun (26 Ocak 2023, RG 32085) sonrası 4 yıllık nakil kısıtı:</strong> <code>657</code> sayılı Kanun'a eklenen Geçici m. 48 kapsamında <code>4/B</code>'den <code>4/A</code> kadrosuna geçen personel, sözleşmeli geçen süreler dâhil <strong>4 yıl süreyle</strong> başka bir kuruma naklen atanamamaktadır. KDK incelemelerinde bu emredici süre dolmadan yapılan muvafakat başvurularında idarenin bağlı yetki gereği ret kararları hukuka uygun bulunabilmektedir.</li>
+<li>Sözleşmeli personel rejiminde uyuşmazlıklar idari yargıya tabi olsa da, yıllık yenileme ve bireysel hizmet sözleşmesi dili çalışan üzerinde psikolojik boyun eğme baskısı (<code>ID-01</code>) yaratır.</li>
+<li><em>Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar</em>'daki pozisyon/unvan çerçevesinin idari birimlerce geniş yorumlanması, <code>ID-02</code> riskini derinleştirir.</li>
+</ul>
+
+<h4 id="c-kamuya-açık-rapor-ve-mevzuat-referansları-1">(c) Kamuya açık rapor ve mevzuat referansları <a class="heading-anchor" href="#c-kamuya-açık-rapor-ve-mevzuat-referansları-1" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><code>657</code> sayılı Kanun m. 4/B ve Geçici m. 48 (<code>7433</code> sayılı Kanun, 26 Ocak 2023, Resmî Gazete sayı 32085) — <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> · <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a></li>
+<li><code>4688</code> sayılı Kamu Görevlileri Sendikaları ve Toplu Sözleşme Kanunu — <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a></li>
+<li><code>2025/3</code> sayılı Cumhurbaşkanlığı Genelgesi — <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a></li>
+<li>Sendika görüş ve talepleri: <a href="https://www.unipersen.org.tr" target="_blank" rel="noopener noreferrer">ÜNİ-PER-SEN</a>, <a href="https://www.turkegitimsen.org.tr" target="_blank" rel="noopener noreferrer">Türk Eğitim-Sen</a>, <a href="https://egitimsen.org.tr" target="_blank" rel="noopener noreferrer">Eğitim Sen</a></li>
+<li>KDK Kararları — <a href="https://kararlar.ombudsman.gov.tr" target="_blank" rel="noopener noreferrer">kararlar.ombudsman.gov.tr</a></li>
+</ul>
+
+<h4 id="d-eksik-kalan-kurumsal-korunma-ve-önerilen-repo-güncellemesi-1">(d) Eksik kalan kurumsal korunma ve önerilen repo güncellemesi <a class="heading-anchor" href="#d-eksik-kalan-kurumsal-korunma-ve-önerilen-repo-güncellemesi-1" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Kurumsal açık:</strong> İşe girişte unvan bazlı net, yazılı ve imzalı görev matrisinin verilmemesi; <code>7433</code> sonrası 4 yıllık nakil kısıtına ilişkin ağır sağlık/aile mazereti istisnalarının geliştirilmemiş olması; sözleşmeli/yeni kadrolu ayrımına dayalı ikinci sınıf muamele riski.</li>
+<li><strong>Önerilen repo güncellemesi:</strong>
+<ul>
+<li><a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html"><code>hukuki-ve-idari-rehber/mevzuat-ozeti.md</code></a> tablosuna <strong><code>4/B</code> sözleşmeli personel</strong> ve <strong><code>7433</code> sayılı Kanun (Geçici m. 48)</strong> satırı/özeti eklenmeli.</li>
+<li><a href="../rol-rehberleri/akademisyen-ve-idari-personel-rehberi.html"><code>rol-rehberleri/akademisyen-ve-idari-personel-rehberi.md</code></a> bölüm 4'te <code>4/B</code> ile <code>4/A</code> arasındaki görev tanımı ve nakil kısıtı farkları netleştirilmeli.</li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h3 id="33-sürekli-işçi-4d-ve-vakıf-üniversitesi-idaridestek-işçileri">3.3. Sürekli İşçi (<code>4/D</code>) ve Vakıf Üniversitesi İdari/Destek İşçileri <a class="heading-anchor" href="#33-sürekli-işçi-4d-ve-vakıf-üniversitesi-idaridestek-işçileri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="a-doğrulanmış-şikâyet-ve-saha-örüntüleri-2">(a) Doğrulanmış şikâyet ve saha örüntüleri <a class="heading-anchor" href="#a-doğrulanmış-şikâyet-ve-saha-örüntüleri-2" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Tayin ve yer değişikliği yasağı (çakılı kadro):</strong> <code>696</code> sayılı KHK ile taşerondan sürekli işçi (<code>4/D</code>) kadrosuna geçirilen üniversite çalışanları yıllarca eş durumu, sağlık ve ağır mazeret hâllerinde dahi kategorik tayin retleriyle karşılaşmıştır. Koop-İş ve kamu işçisi sendikalarının raporları bu yasağın aile bütünlüğünü ve çalışma barışını bozduğunu vurgulamıştır.</li>
+<li><strong>Esaslı iş değişikliği ve angarya:</strong> Temizlik, bakım-onarım, güvenlik veya yemekhane işçilerinin yazılı rıza alınmaksızın farklı vasıf/birimlere kaydırılması, ağır vardiyalar veya idari işlerin üzerine yıkılması (<code>4857</code> sayılı İş Kanunu m. 22 ihlali riski) yaygın şikâyet başlıklarıdır.</li>
+<li><strong>Sendikal baskı ve mobbing:</strong> <code>6356</code> sayılı Kanun kapsamındaki sendika tercihine yönelik baskılar, sürekli tutanak tutulması, disiplin kurulu tehdidi ve sosyal tecrit sendikal uyuşmazlıklara konu olmaktadır.</li>
+<li><strong>Vakıf üniversitesi destek personeli:</strong> Sürekli yenilenen performans değerlendirmeleri, düşük ücret artışı ve <code>4857</code> fesih riski karşısında ses çıkarma maliyeti yüksektir.</li>
+</ul>
+
+<h4 id="b-özgül-yapısal-kırılganlık-hukuki-sözleşmesel-dil-erişim-2">(b) Özgül yapısal kırılganlık (hukuki / sözleşmesel / dil / erişim) <a class="heading-anchor" href="#b-özgül-yapısal-kırılganlık-hukuki-sözleşmesel-dil-erişim-2" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>AYM E.2025/100, K.2025/242 kararı ve uygulama boşluğu:</strong> <code>375</code> sayılı KHK'ya eklenen Geçici m. 23'ün beşinci fıkrasındaki <em>"...çalıştırıldıkları teşkilat ve birimde..."</em> ibaresi, <strong>Anayasa Mahkemesi'nin 26 Kasım 2025 tarihli ve E.2025/100, K.2025/242 sayılı kararıyla</strong> (9 Mart 2026 tarihli ve 33191 sayılı Resmî Gazete) iptal edilmiş; 9 aylık erteleme <strong>9 Aralık 2026</strong> itibarıyla dolmuştur. Bu karar kategorik retleri sonlandırmış olsa da otomatik/koşulsuz atama hakkı doğurmamakta ve <strong>ortak uygulama yönetmeliği</strong> eksikliği belirsizliği sürdürmektedir.</li>
+<li><strong>Çift yargı kolu ve bilgi asimetrisi:</strong> <code>4/D</code> ve vakıf üniversitesi işçileri <code>657</code> memurlarından farklı olarak <strong>İş Mahkemesi</strong> ve dava şartı <strong>arabuluculuk</strong> rejimine tabidir; <code>KDK</code> kapsamı bakımından da özel hukuk sözleşmesi niteliği nedeniyle sınırlar bulunur. Bu ayrımın bilinmemesi hak düşürücü/görev retlerine yol açabilir.</li>
+<li><strong>Dijital/kurumsal kanallara erişim:</strong> Kampüs içi e-posta/EBYS erişimi kısıtlı olabilen temizlik, güvenlik ve teknik işçiler, anonim anket ve yönergelere ulaşmada belirgin dezavantaj taşır.</li>
+</ul>
+
+<h4 id="c-kamuya-açık-rapor-ve-mevzuat-referansları-2">(c) Kamuya açık rapor ve mevzuat referansları <a class="heading-anchor" href="#c-kamuya-açık-rapor-ve-mevzuat-referansları-2" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li>Anayasa Mahkemesi <strong>E.2025/100, K.2025/242</strong> (26 Kasım 2025; 9 Mart 2026, Resmî Gazete sayı 33191; yürürlük: 9 Aralık 2026) — <a href="https://www.anayasa.gov.tr" target="_blank" rel="noopener noreferrer">anayasa.gov.tr</a> · <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a></li>
+<li><code>4857</code> sayılı İş Kanunu (m. 22 çalışma koşullarında esaslı değişiklik), <code>6098</code> TBK m. 417 ve <code>6356</code> sayılı Sendikalar ve Toplu İş Sözleşmesi Kanunu — <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a></li>
+<li><code>2025/3</code> sayılı Cumhurbaşkanlığı Genelgesi (TİS'lere mobbing önleyici hüküm eklenmesi vurgusu) — <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a></li>
+<li>Koop-İş Sendikası değerlendirmeleri — <a href="https://www.koopis.org.tr" target="_blank" rel="noopener noreferrer">koopis.org.tr</a></li>
+<li>ALO 170 (ÇSGB çalışma hayatı ve mobbing hattı) — <a href="https://www.alo170.gov.tr" target="_blank" rel="noopener noreferrer">alo170.gov.tr</a> · <a href="https://www.csgb.gov.tr" target="_blank" rel="noopener noreferrer">csgb.gov.tr</a></li>
+</ul>
+
+<h4 id="d-eksik-kalan-kurumsal-korunma-ve-önerilen-repo-güncellemesi-2">(d) Eksik kalan kurumsal korunma ve önerilen repo güncellemesi <a class="heading-anchor" href="#d-eksik-kalan-kurumsal-korunma-ve-önerilen-repo-güncellemesi-2" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Kurumsal açık:</strong> <code>AYM</code> iptali sonrası boş norm kadro/mazeret esaslı yazılı tayin prosedürünün üniversitelerde ilan edilmemiş olması; TİS'lerde mobbing önleyici ve <strong>misilleme karşıtı</strong> maddelerin yaygınlaşmamış olması (örnek iyi uygulama olarak Ege Üniversitesi TİS vurgusu için bkz. <a href="../arastirmalar/turkiye-universite-politika-ve-birimleri.html"><code>turkiye-universite-politika-ve-birimleri.md</code></a>); alt işveren/yüklenici işçilerin mobbing yönergelerinin dışında kalması.</li>
+<li><strong>Önerilen repo güncellemesi:</strong>
+<ul>
+<li><a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html"><code>hukuki-ve-idari-rehber/mevzuat-ozeti.md</code></a> içine <strong><code>4/D</code> sürekli işçi</strong> satırı ile <strong>AYM E.2025/100, K.2025/242</strong> özeti eklenmeli.</li>
+<li><a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html"><code>araclar-ve-sablonlar/ornek-universite-yonergesi.md</code></a> ve <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html"><code>kampus-iklim-anketi.md</code></a> araçlarına <strong>fiziki/kâğıt erişim</strong> (EBYS/e-posta kullanmayan işçiler için) ve <strong>alt işveren kapsamı</strong> eklenmeli.</li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h3 id="34-tübitak-ve-bap-proje-bursiyerleri">3.4. TÜBİTAK ve BAP Proje Bursiyerleri <a class="heading-anchor" href="#34-tübitak-ve-bap-proje-bursiyerleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="a-doğrulanmış-şikâyet-ve-saha-örüntüleri-3">(a) Doğrulanmış şikâyet ve saha örüntüleri <a class="heading-anchor" href="#a-doğrulanmış-şikâyet-ve-saha-örüntüleri-3" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Öğrenci statüsü altında tam zamanlı emek:</strong> Proje bursiyerleri laboratuvar, deney, saha ve raporlama yükünün önemli bölümünü taşıdığı hâlde "öğrenci/burslu" olarak sınıflandırılmakta; kadrolu araştırma görevlisi eksikliği bursiyerler üzerinden ikame edilmektedir.</li>
+<li><strong>Emeklilik ve sosyal güvence boşluğu:</strong> Uzun yıllar projelerde çalışan lisansüstü/doktora araştırmacıları uzun vadeli sigorta primi biriktirememektedir. Başka bir işte çalışmama şartları ile enflasyon karşısında aşınan burs tutarları geçim sıkışıklığını büyütmektedir.</li>
+<li><strong>Tekil yürütücü bağımlılığı ve çıkış maliyeti:</strong> Proje Takip Sistemi (PTS) tanımlamaları, devamlılık onayı, görevden çıkarma bildirimleri ve burs yenilemesinin proje yürütücüsünün takdirinde olması; kapsam dışı angarya, yazarlık baskısı (<code>OA-06</code>/<code>AA-03</code>) ve itiraz edememe döngüsünü beslemektedir. (Ayrıntılı analiz için bkz. <a href="../arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html"><code>lisansustu-ve-arastirma-gorevlisi-raporu.md</code></a>.)</li>
+</ul>
+
+<h4 id="b-özgül-yapısal-kırılganlık-hukuki-sözleşmesel-dil-erişim-3">(b) Özgül yapısal kırılganlık (hukuki / sözleşmesel / dil / erişim) <a class="heading-anchor" href="#b-özgül-yapısal-kırılganlık-hukuki-sözleşmesel-dil-erişim-3" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Kısa vadeli sigorta sınırı:</strong> <code>6676</code> sayılı Kanun (1 Mart 2016) ile <strong><code>5510</code> sayılı Kanun m. 5/b</strong> kapsamına alınan kamu destekli proje bursiyerleri yalnızca <strong>iş kazası ve meslek hastalığı sigortası (%1)</strong> ile bakmakla yükümlü olunmayanlar için <strong>GSS (%5)</strong> primine tabidir; prim matrahı burs tutarından bağımsız olarak prime esas günlük kazanç alt sınırıdır. <strong>Malullük, yaşlılık ve ölüm (emeklilik)</strong> prim kolları kapsam dışıdır.</li>
+<li><strong>Bireysel burs ayrımı:</strong> Doğrudan öğrenciye verilen bireysel burslarda (ör. TÜBİTAK BİDEB 2210/2211) kurum aracılığıyla SGK bildirimi dahi yapılmaz.</li>
+<li><strong>Hukuki gri alan:</strong> Bursiyerler ne <code>657</code> memur ne <code>4857</code> işçi statüsündedir; mobbing, ücret/burs kesintisi veya iş kazası bildirimi uyuşmazlıklarında görevli mahkeme belirlenirken sözleşme ve kurum niteliğinin ayrı ayrı incelenmesi gerekir.</li>
+</ul>
+
+<h4 id="c-kamuya-açık-rapor-ve-mevzuat-referansları-3">(c) Kamuya açık rapor ve mevzuat referansları <a class="heading-anchor" href="#c-kamuya-açık-rapor-ve-mevzuat-referansları-3" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><code>6676</code> sayılı Kanun ve <code>5510</code> sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu (m. 5/b, m. 7, m. 80, m. 87) — <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a></li>
+<li>TÜBİTAK bursiyer sigorta uygulama duyuruları — <a href="https://www.tubitak.gov.tr" target="_blank" rel="noopener noreferrer">tubitak.gov.tr</a></li>
+<li>Depo içi sentez: <a href="../arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html"><code>arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md</code></a></li>
+</ul>
+
+<h4 id="d-eksik-kalan-kurumsal-korunma-ve-önerilen-repo-güncellemesi-3">(d) Eksik kalan kurumsal korunma ve önerilen repo güncellemesi <a class="heading-anchor" href="#d-eksik-kalan-kurumsal-korunma-ve-önerilen-repo-güncellemesi-3" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Kurumsal açık:</strong> Birçok üniversite mobbing yönergesi proje bursiyerlerini kapsamamaktadır (GTÜ'nün açıkça kapsama alması istisnai bir iyi uygulamadır; bkz. <a href="../arastirmalar/turkiye-universite-politika-ve-birimleri.html"><code>turkiye-universite-politika-ve-birimleri.md</code></a>). Ayrıca yürütücü onayına bağlı olmayan <strong>bağımsız BAP/fon kurumu çıkış ve şikâyet kanalı</strong> ile uzun vadeli sigorta/araştırmacı sözleşmesi statüsü eksiktir.</li>
+<li><strong>Önerilen repo güncellemesi:</strong>
+<ul>
+<li><a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html"><code>hukuki-ve-idari-rehber/mevzuat-ozeti.md</code></a> içine <strong><code>5510</code> m. 5/b (<code>6676</code> s.K.)</strong> açıkça eklenmeli.</li>
+<li><a href="../araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.html"><code>araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md</code></a> veya yeni bir ek madde ile <strong>bursiyer görev kapsamı, çalışma saati ve yürütücü dışı çıkış bildirimi</strong> standardı tanımlanmalı.</li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h3 id="35-kısmi-zamanlı-öğrenciler-2547-sayılı-kanun-m-46">3.5. Kısmi Zamanlı Öğrenciler (<code>2547</code> Sayılı Kanun m. 46) <a class="heading-anchor" href="#35-kısmi-zamanlı-öğrenciler-2547-sayılı-kanun-m-46" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="a-doğrulanmış-şikâyet-ve-saha-örüntüleri-4">(a) Doğrulanmış şikâyet ve saha örüntüleri <a class="heading-anchor" href="#a-doğrulanmış-şikâyet-ve-saha-örüntüleri-4" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Ücret yetersizliği ve eşitsiz saat kotası:</strong> Kanunun belirlediği saatlik ücret tavanının enflasyon karşısında yetersiz kalması ve SKS bütçe ödeneklerine göre üniversiteler arasında farklı saat sınırları uygulanması geçim sıkıntısını gidermekte yetersiz kalmaktadır.</li>
+<li><strong>Kayıt dışı kayırma / kota darlığı:</strong> Kontenjanların başvuran ihtiyacının gerisinde kalması nedeniyle seçim süreçlerinde nesnel ölçüt yerine kişisel tanışıklık/kayırma şüphesi dile getirilmektedir.</li>
+<li><strong>Ders programı–mesai çatışması ve angarya:</strong> Kütüphane, laboratuvar ve idari birimlerde fiilen memur/destek personelinin rutin iş yükünü üstlenen öğrenciler, ders/sınav haftalarında esnek olmayan mesai talepleriyle karşılaşmaktadır.</li>
+</ul>
+
+<h4 id="b-özgül-yapısal-kırılganlık-hukuki-sözleşmesel-dil-erişim-4">(b) Özgül yapısal kırılganlık (hukuki / sözleşmesel / dil / erişim) <a class="heading-anchor" href="#b-özgül-yapısal-kırılganlık-hukuki-sözleşmesel-dil-erişim-4" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Açık yasal dışlama:</strong> <code>2547</code> sayılı Kanun m. 46 uyarınca kısmi zamanlı çalıştırılan öğrenciler <em>"bu çalışmalarından dolayı işçi olarak kabul edilmez"</em>. Bu nedenle <code>4857</code> sayılı İş Kanunu'nun <strong>kıdem/ihbar tazminatı, yıllık izin, fazla mesai ve iş güvencesi</strong> hükümlerinden yararlanamazlar.</li>
+<li><strong>Çalışma süresi ve ücret tavanı:</strong> Uygulama esaslarına göre haftalık çalışma süresi <strong>en fazla 15 saat</strong> (günlük ve aylık üst sınırlar üniversite yönergelerine göre değişmekle birlikte çoğunlukla günlük en fazla 3–5 saat, aylık en fazla 40–60 saat) olup, bir saatlik ücret <strong>günlük brüt asgari ücretin dörtte birini</strong> aşamaz.</li>
+<li><strong>Kısa vadeli sigorta:</strong> Yalnızca iş kazası ve meslek hastalığı sigortası (bakmakla yükümlü olunmayanlarda GSS) yapılır; uzun vadeli emeklilik prim gününe eklenmez.</li>
+</ul>
+
+<h4 id="c-kamuya-açık-rapor-ve-mevzuat-referansları-4">(c) Kamuya açık rapor ve mevzuat referansları <a class="heading-anchor" href="#c-kamuya-açık-rapor-ve-mevzuat-referansları-4" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><code>2547</code> sayılı Yükseköğretim Kanunu m. 46 (Kısmi zamanlı öğrenci çalıştırma) — <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a></li>
+<li>YÖK kısmi zamanlı öğrenci çalıştırma usul ve esasları — <a href="https://www.yok.gov.tr" target="_blank" rel="noopener noreferrer">yok.gov.tr</a></li>
+<li><code>5510</code> sayılı Kanun (kısa vadeli sigorta hükümleri) — <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a></li>
+</ul>
+
+<h4 id="d-eksik-kalan-kurumsal-korunma-ve-önerilen-repo-güncellemesi-4">(d) Eksik kalan kurumsal korunma ve önerilen repo güncellemesi <a class="heading-anchor" href="#d-eksik-kalan-kurumsal-korunma-ve-önerilen-repo-güncellemesi-4" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Kurumsal açık:</strong> Kontenjan seçiminin kör/puan esaslı ve denetlenebilir olmaması; öğrencilerin "işçi sayılmama" nedeniyle birim amirine karşı sözleşme feshi/yenilememe kaygısı yaşaması; ders/sınav döneminde izin ve görev kapsamı sınırlarının güvenceye bağlanmaması.</li>
+<li><strong>Önerilen repo güncellemesi:</strong>
+<ul>
+<li><a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html"><code>hukuki-ve-idari-rehber/mevzuat-ozeti.md</code></a> içine <strong><code>2547</code> m. 46</strong> özeti (15 saat/hafta ve asgari ücretin 1/4'ü sınırı, işçi sayılmama hükmü) eklenmeli.</li>
+<li><a href="../rol-rehberleri/lisans-ogrencisi-rehberi.html"><code>rol-rehberleri/lisans-ogrencisi-rehberi.md</code></a> içine <strong>kısmi zamanlı öğrenci hakları ve sınır koyma</strong> alt başlığı eklenmeli.</li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h3 id="36-kadın-akademisyen-ve-öğrenciler-annelik-cinsiyet-temelli-yıldırma-ve-cinsel-taciz">3.6. Kadın Akademisyen ve Öğrenciler (Annelik, Cinsiyet Temelli Yıldırma ve Cinsel Taciz) <a class="heading-anchor" href="#36-kadın-akademisyen-ve-öğrenciler-annelik-cinsiyet-temelli-yıldırma-ve-cinsel-taciz" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="a-doğrulanmış-şikâyet-ve-saha-örüntüleri-5">(a) Doğrulanmış şikâyet ve saha örüntüleri <a class="heading-anchor" href="#a-doğrulanmış-şikâyet-ve-saha-örüntüleri-5" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>"Annelik cezası" ve bakım yükü:</strong> Akademik dergi yayınları ve saha analizlerinde, gebelik, doğum izni, süt izni ve bakım sorumluluklarının "kesintisiz yayın/mesai" baskısıyla çatıştığı; bu dönemlerin atama, yükseltme ve proje değerlendirmelerinde örtük veya açık bir dezavantaj olarak işlediği belgelenmektedir.</li>
+<li><strong>Doğum izni sonrası yıldırma ve sözleşme/atama engeli:</strong> TİHEK'in <strong>2020/1065 E., 2020/267 K.</strong> sayılı emsal kararında (bkz. <a href="../arastirmalar/kdk-ve-tihek-emsal-kararlari.html"><code>kdk-ve-tihek-emsal-kararlari.md</code></a>) hamilelikte sözleşme feshi, dönüş sonrası uzak birimlere görevlendirme ve süt izninin engellenmesi <strong>cinsiyet temelinde ayrımcılık ve işyerinde yıldırma ihlali</strong> olarak cezalandırılmıştır. Ayrıca TİHEK'in yükseköğretim/hastane dosyalarında (<strong>2022/840 E., 2023/460 K.</strong> gibi) eğitim/konferans engeli, küçük düşürücü dil ve eşitsiz görev dağılımı gündeme gelmiştir.</li>
+<li><strong>Cam tavan ve akademik yabancılaşma:</strong> Akademik literatür, kadın akademisyenlerin yönetim pozisyonları ve yükseltme süreçlerinde örtük engellerle karşılaştığını ve cinsiyet temelli mobbingin kurumsal yabancılaşmayı artırdığını ortaya koymaktadır.</li>
+<li><strong>Cinsel taciz ve hiyerarşik güç suistimali:</strong> Öğrenci ve genç araştırmacıların not, tez, referans ve laboratuvar erişimi üzerinden sözlü/cinsiyetçi baskı veya cinsel tacizle karşılaştığı, <code>CİTÖK</code>/<code>CİTÖB</code>/<code>CTS</code> ağı raporlarında ve bağımsız haber kaynaklarında yer almaktadır.</li>
+</ul>
+
+<h4 id="b-özgül-yapısal-kırılganlık-hukuki-sözleşmesel-dil-erişim-5">(b) Özgül yapısal kırılganlık (hukuki / sözleşmesel / dil / erişim) <a class="heading-anchor" href="#b-özgül-yapısal-kırılganlık-hukuki-sözleşmesel-dil-erişim-5" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Politika gerilemesi ve özerklik erozyonu:</strong> YÖK'ün 2015–2016'da kabul edip üniversitelere gönderdiği <em>Toplumsal Cinsiyet Eşitliği Tutum Belgesi</em> Şubat 2019'da geri çekilmiştir. Sivil toplum ve akademisyen ağlarının raporlarında, son yıllarda bazı üniversitelerde <code>CİTÖK</code>/<code>CTS</code> benzeri birimlerin bütçesizleştirildiği, yetkisinin daraltıldığı veya karar süreçlerinden dışlandığı bildirilmektedir.</li>
+<li><strong>Mevzuat boşluğu:</strong> <code>657</code> sayılı Kanun m. 104 (8+8 hafta analık izni ve süt izni) ve m. 108 (24 aya kadar aylıksız izin) ile lisansüstü eğitimde doğum sonrası <strong>iki dönem ek süre</strong> hakları mevcut olmakla birlikte, <strong>üniversite atama/yükseltme yönergelerinde ve <code>ÜAK</code>/proje değerlendirmelerinde</strong> bakım/doğum sürelerinin faaliyet hesabından otomatik düşülmesi ülke genelinde standartlaştırılmamıştır.</li>
+<li><strong>Çoklu kırılganlık:</strong> Kadın akademisyen/öğrenci aynı zamanda <strong><code>50/d</code>, <code>4/B</code>, bursiyer veya kısmi zamanlı</strong> olduğunda hem cinsiyet/annelik temelli baskıya hem güvencesizlik baskısına eş zamanlı maruz kalır.</li>
+</ul>
+
+<h4 id="c-kamuya-açık-rapor-ve-mevzuat-referansları-5">(c) Kamuya açık rapor ve mevzuat referansları <a class="heading-anchor" href="#c-kamuya-açık-rapor-ve-mevzuat-referansları-5" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li>T.C. Anayasası m. 10 (eşitlik ilkesi) ve <code>6701</code> sayılı TİHEK Kanunu m. 3, m. 5, m. 21/1 (cinsiyet/gebelik ayrımcılığı ve paylaştırılmış ispat yükü) — <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> · <a href="https://www.tihek.gov.tr" target="_blank" rel="noopener noreferrer">tihek.gov.tr</a></li>
+<li><code>657</code> sayılı Kanun m. 104 (analık/süt izni) ve m. 108 (aylıksız izin) — <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a></li>
+<li>YÖK lisansüstü doğum ek süresi duyuruları ve mevzuatı — <a href="https://www.yok.gov.tr" target="_blank" rel="noopener noreferrer">yok.gov.tr</a></li>
+<li>YÖK 2015–2019 <em>Toplumsal Cinsiyet Eşitliği Tutum Belgesi</em> süreci ve <code>CİTÖK</code>/<code>CTS</code> izleme haberleri — <a href="https://bianet.org" target="_blank" rel="noopener noreferrer">bianet.org</a></li>
+<li>Akademik çalışmalar (cam tavan, annelik ve cinsiyet temelli mobbing) — <a href="https://dergipark.org.tr" target="_blank" rel="noopener noreferrer">dergipark.org.tr</a></li>
+<li>TİHEK <code>2020/267</code> ve yükseköğretim dosyaları — <a href="../arastirmalar/kdk-ve-tihek-emsal-kararlari.html"><code>arastirmalar/kdk-ve-tihek-emsal-kararlari.md</code></a></li>
+</ul>
+
+<h4 id="d-eksik-kalan-kurumsal-korunma-ve-önerilen-repo-güncellemesi-5">(d) Eksik kalan kurumsal korunma ve önerilen repo güncellemesi <a class="heading-anchor" href="#d-eksik-kalan-kurumsal-korunma-ve-önerilen-repo-güncellemesi-5" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Kurumsal açık:</strong> Atama/yükseltme ve proje değerlendirme takvimlerinde <em>zorunlu "saati durdurma" (stop-the-clock)</em> kuralının ulusal standart olmaması; <code>CİTÖK</code>/<code>CİTÖB</code> ile genel mobbing kurullarının kesişen vakalarda <strong>tek kapı / travma duyarlı yönlendirme</strong> eksikliği; kreş/bakım desteği yetersizliği.</li>
+<li><strong>Önerilen repo güncellemesi:</strong>
+<ul>
+<li><a href="../vaka-taksonomisi/idari-surecler.html"><code>vaka-taksonomisi/idari-surecler.md</code></a> (veya <code>akademisyen-akademisyen.md</code>) içine <strong>doğum/annelik ve bakım izni sonrası dezavantajlı değerlendirme/dışlama</strong> alt örüntüsü eklenmeli.</li>
+<li><a href="../arastirmalar/politika-ve-mevzuat-reform-onerileri.html"><code>arastirmalar/politika-ve-mevzuat-reform-onerileri.md</code></a> içinde <strong>atama-yükseltme ölçütlerinde doğum/bakım süresi muafiyeti ("stop-the-clock")</strong> ve <code>CİTÖK</code>/<code>CTS</code> özerklik güvencesi somut reform maddesi olarak genişletilmeli.</li>
+<li><a href="../araclar-ve-sablonlar/dilekce-iskeletleri.html"><code>araclar-ve-sablonlar/dilekce-iskeletleri.md</code></a> içine <strong><code>6701</code> cinsiyet/gebelik/annelik ön başvuru</strong> örneği eklenmeli.</li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h3 id="37-engelli-öğrenciler-ve-personel">3.7. Engelli Öğrenciler ve Personel <a class="heading-anchor" href="#37-engelli-öğrenciler-ve-personel" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="a-doğrulanmış-şikâyet-ve-saha-örüntüleri-6">(a) Doğrulanmış şikâyet ve saha örüntüleri <a class="heading-anchor" href="#a-doğrulanmış-şikâyet-ve-saha-örüntüleri-6" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Fiziksel ve mimari engeller:</strong> Eski kampüs binalarında standart dışı rampalar, sık arızalanan asansörler, işlevsiz bırakılan (depo olarak kullanılan) engelli tuvaletleri ve hatalı/eksik kılavuz yollar raporlanmaktadır.</li>
+<li><strong>Eğitim, materyal ve sınav uyarlama sorunları:</strong> Ders materyallerinin ve uzaktan eğitim platformlarının ekran okuyucularla uyumsuzluğu; okuyucu/işaretleyici ve ek süre uygulamalarında fakülte/öğretim üyesi bazında keyfi farklılıklar; laboratuvar ve uygulamalı derslerde yardımcı teknoloji eksikliği öne çıkmaktadır.</li>
+<li><strong>TİHEK'e yansıyan makul düzenleme ihlalleri:</strong> Görme engelli bir öğrencinin ara sınavında okuyucu/ek süre ve uygun sınav koşullarının sağlanmaması, üstüne kopya teşebbüsü gerekçesiyle disiplin soruşturması açılması üzerine TİHEK'in <strong>engellilik temelinde makul düzenleme yapmama suretiyle ayrımcılık</strong> tespit edip üniversiteye idari para cezası uyguladığı kamuoyuna yansımıştır. Benzer biçimde üniversite hastanesinde sağlık durumu nedeniyle uygun birim değişikliği yapılmayan personel dosyası da TİHEK incelemesine taşınmıştır (<strong>B. No: 2025/535, K. No: 2025/907</strong>; bkz. <a href="../arastirmalar/kdk-ve-tihek-emsal-kararlari.html"><code>kdk-ve-tihek-emsal-kararlari.md</code></a>).</li>
+<li><strong>Tutumsal engeller ve birim kapasite eksikliği:</strong> Akademik ve idari personelde hak temelli engellilik farkındalığının yetersiz olması; Engelli Öğrenci Birimlerinin uzman personel ve bütçe kısıtlarıyla çalışması.</li>
+</ul>
+
+<h4 id="b-özgül-yapısal-kırılganlık-hukuki-sözleşmesel-dil-erişim-6">(b) Özgül yapısal kırılganlık (hukuki / sözleşmesel / dil / erişim) <a class="heading-anchor" href="#b-özgül-yapısal-kırılganlık-hukuki-sözleşmesel-dil-erişim-6" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Öğrenci odaklı mevzuatın personeli dışarıda bırakması:</strong> <code>5378</code> sayılı Kanun m. 15 ve <code>14 Ağustos 2010</code> tarihli, <code>27672</code> sayılı Resmî Gazete'de yayımlanan <em>Yükseköğretim Kurumları Engelliler Danışma ve Koordinasyon Yönetmeliği</em> esas olarak <strong>engelli öğrencilere</strong> odaklanır. <strong><code>657</code> sayılı Kanun m. 53</strong> ve <strong><code>EKPSS</code></strong> ile atanan <strong>engelli idari/akademik personel</strong> için benzer bir kurumsal destek ve makul düzenleme takip birimi çoğu üniversitede tanımlı değildir.</li>
+<li><strong>Dijital erişilebilirlik açığı:</strong> Mevcut kampüs başvuru portalları, EBYS ara yüzleri, PDF yönergeler ve anket formları ekran okuyucu uyumlu (WCAG) değilse engelli bireyin şikâyet mekanizmasına <strong>erişimi</strong> bizzat engellenmiş olur.</li>
+<li><strong>Gönüllülük vs. bağlayıcılık:</strong> YÖK'ün <em>Engelsiz Üniversite Ödülleri</em> (Turuncu/Yeşil/Mavi Bayrak) teşvik edici olmakla birlikte, ihlal durumunda otomatik yaptırım mekanizması oluşturmaz; yaptırım büyük ölçüde bireysel TİHEK/yargı başvurularına kalır.</li>
+</ul>
+
+<h4 id="c-kamuya-açık-rapor-ve-mevzuat-referansları-6">(c) Kamuya açık rapor ve mevzuat referansları <a class="heading-anchor" href="#c-kamuya-açık-rapor-ve-mevzuat-referansları-6" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><code>5378</code> sayılı Engelliler Hakkında Kanun (m. 14 istihdamda ayrımcılık yasağı, m. 15 yükseköğretim) — <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a></li>
+<li><code>657</code> sayılı Kanun m. 53 (engelli personel istihdam yükümlülüğü ve çalışma koşullarının uyarlanması) — <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a></li>
+<li><em>Yükseköğretim Kurumları Engelliler Danışma ve Koordinasyon Yönetmeliği</em> (14 Ağustos 2010, Resmî Gazete sayı 27672) — <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> · <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a></li>
+<li>Engelsiz YÖK Portalı ve Engelsiz Üniversite Ödülleri — <a href="https://engelsiz.yok.gov.tr" target="_blank" rel="noopener noreferrer">engelsiz.yok.gov.tr</a> · <a href="https://www.yok.gov.tr" target="_blank" rel="noopener noreferrer">yok.gov.tr</a></li>
+<li><code>6701</code> sayılı TİHEK Kanunu (m. 5 makul düzenleme yükümlülüğü) ve Kurul kararları — <a href="https://www.tihek.gov.tr" target="_blank" rel="noopener noreferrer">tihek.gov.tr</a></li>
+</ul>
+
+<h4 id="d-eksik-kalan-kurumsal-korunma-ve-önerilen-repo-güncellemesi-6">(d) Eksik kalan kurumsal korunma ve önerilen repo güncellemesi <a class="heading-anchor" href="#d-eksik-kalan-kurumsal-korunma-ve-önerilen-repo-güncellemesi-6" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Kurumsal açık:</strong> Engelli <em>personel</em> için standart makul düzenleme talep/izleme protokolünün eksikliği; sınav ve laboratuvar uyarlamalarının bireysel akademisyen takdirine bırakılması; dijital şikâyet/anket araçlarının erişilebilirlik denetiminden geçirilmemesi.</li>
+<li><strong>Önerilen repo güncellemesi:</strong>
+<ul>
+<li><a href="../vaka-taksonomisi/idari-surecler.html"><code>vaka-taksonomisi/idari-surecler.md</code></a> içine <strong><code>ID-07</code>: Makul Düzenleme ve Erişilebilirlik Engeli</strong> örüntüsü eklenmeli.</li>
+<li><a href="../araclar-ve-sablonlar/dilekce-iskeletleri.html"><code>araclar-ve-sablonlar/dilekce-iskeletleri.md</code></a> içine <strong><code>6701</code> / <code>5378</code> engelli makul düzenleme (sınav, materyal, çalışma ortamı) talep ve ön başvuru</strong> şablonu eklenmeli.</li>
+<li><a href="../araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html"><code>araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/</code></a> içindeki çevrimdışı HTML aracı için <strong>WCAG / klavye ve ekran okuyucu erişilebilirlik denetimi</strong> yol haritasına eklenmeli.</li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h3 id="38-uluslararası-yabancı-uyruklu-öğrenciler">3.8. Uluslararası (Yabancı Uyruklu) Öğrenciler <a class="heading-anchor" href="#38-uluslararası-yabancı-uyruklu-öğrenciler" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="a-doğrulanmış-şikâyet-ve-saha-örüntüleri-7">(a) Doğrulanmış şikâyet ve saha örüntüleri <a class="heading-anchor" href="#a-doğrulanmış-şikâyet-ve-saha-örüntüleri-7" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Ölçek:</strong> YÖK'ün 2024–2025 verilerine atıf yapan <strong>İLKE Vakfı ve UDEF</strong> ortak araştırma raporuna göre (<em>Türkiye'de Uluslararası Öğrencilerin Eğitim ve Yaşam Deneyimleri</em>, 2026; <code>n = 551</code> anket), Türkiye'de 198 ülkeden <strong>337.119</strong> uluslararası öğrenci bulunmakta olup bu sayı toplam yükseköğretim öğrencilerinin <strong>%7,7</strong>'sine karşılık gelmektedir.</li>
+<li><strong>Eğitimi bırakma eğilimi ve memnuniyet açığı:</strong> Aynı rapora ilişkin ikincil yayın özetlerine göre katılımcıların <strong>%61,5</strong>'i yaşadıkları zorluklar nedeniyle eğitimini yarıda bırakıp ülkesine dönmeyi düşündüğünü bildirmiştir <em>(Not: Birincil PDF tam metnindeki soru ifadesi ve bölgesel alt kırılımlar ayrıca teyit edilmelidir)</em>. İkincil haber özetlerinde genel yaşam memnuniyetinin yaklaşık %55 civarında seyrettiği ve özellikle günlük yaşamda ayrımcılık deneyiminin yüksek olduğu aktarılmaktadır.</li>
+<li><strong>Kampüs dışı ayrımcılık, barınma ve dil bariyeri:</strong> Akademik imkânlardan duyulan memnuniyet görece yüksekken; <strong>barınma</strong> (ev kiralamada yabancı öğrencilere yönelik retler, yurt kapasitesi ve yüksek kira), <strong>ekonomik geçim sıkıntısı</strong>, <strong>günlük hayatta dil bariyeri</strong> ve <strong>sosyal dışlanma/ayrımcılık</strong> en baskın sorun başlıklarıdır.</li>
+<li><strong>Bürokrasi ve <code>e-ikamet</code> süreçleri:</strong> Evrak eksikliği, sigorta prosedürleri, adres kaydı ve randevu aksaklıkları öğrencinin akademik odağını ve yasal statü güvenliğini zedelemektedir.</li>
+</ul>
+
+<h4 id="b-özgül-yapısal-kırılganlık-hukuki-sözleşmesel-dil-erişim-7">(b) Özgül yapısal kırılganlık (hukuki / sözleşmesel / dil / erişim) <a class="heading-anchor" href="#b-özgül-yapısal-kırılganlık-hukuki-sözleşmesel-dil-erişim-7" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>İkamet ve çalışma izni bağımlılığı:</strong> <code>6458</code> sayılı Kanun m. 41 ve <code>6735</code> sayılı Kanun m. 19 uyarınca yabancı öğrenciler yalnızca <strong>çalışma izni almak kaydıyla</strong> çalışabilir. Ön lisans ve lisans öğrencileri ilk yıl tamamlanmadan başvuramaz ve yalnızca kısmi süreli çalışabilir; lisansüstü öğrencilerde ilk yıl şartı ve bu düzeyde kısmi süreli kısıt uygulanmaz. Yalnızca öğrenci ikamet kartıyla çalışmak ağır idari para cezası ve sınır dışı riski doğurduğu için, öğrenciler <strong>kayıt dışı sömürüye veya kötü muameleye itiraz edememe</strong> kırılganlığı taşır.</li>
+<li><strong>Üniversite aracılı ikamet süreci:</strong> Göç İdaresi Başkanlığı ile YÖK protokolü gereği <code>e-ikamet</code> evrakları birçok üniversitede <strong>Öğrenci İşleri</strong> üzerinden toplanıp İl Göç İdaresi'ne iletilir; bu idari aracılık aksadığında öğrencinin yasal kalış süresi riske girer.</li>
+<li><strong>Dil bariyeri ve başvuru erişimi:</strong> Türkiye'deki üniversite mobbing/disiplin yönergeleri, <code>CİMER</code>, <code>KDK</code>, <code>TİHEK</code> ve <code>ALO 170</code> başvuru formları ağırlıklı olarak Türkçe yürütülür. İkamet/burs kaybı korkusu dil bariyeriyle birleştiğinde şikâyet eşiği neredeyse aşılamaz hâle gelir.</li>
+</ul>
+
+<h4 id="c-kamuya-açık-rapor-ve-mevzuat-referansları-7">(c) Kamuya açık rapor ve mevzuat referansları <a class="heading-anchor" href="#c-kamuya-açık-rapor-ve-mevzuat-referansları-7" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><code>6458</code> sayılı Yabancılar ve Uluslararası Koruma Kanunu (m. 41 öğrenci ikamet ve çalışma) — <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a></li>
+<li><code>6735</code> sayılı Uluslararası İşgücü Kanunu (m. 19 yabancı öğrenci çalışma izni) — <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> · <a href="https://www.csgb.gov.tr" target="_blank" rel="noopener noreferrer">csgb.gov.tr</a></li>
+<li>Göç İdaresi Başkanlığı <code>e-İkamet</code> sistemi ve YÖK–Göç İdaresi iş birliği protokolü duyuruları — <a href="https://e-ikamet.goc.gov.tr" target="_blank" rel="noopener noreferrer">e-ikamet.goc.gov.tr</a> · <a href="https://www.goc.gov.tr" target="_blank" rel="noopener noreferrer">goc.gov.tr</a> · <a href="https://www.yok.gov.tr" target="_blank" rel="noopener noreferrer">yok.gov.tr</a></li>
+<li><code>6701</code> sayılı TİHEK Kanunu (dil, ırk, renk, etnik köken, din/inanç temellerinde ayrımcılık yasağı) — <a href="https://www.tihek.gov.tr" target="_blank" rel="noopener noreferrer">tihek.gov.tr</a></li>
+<li>İLKE Vakfı &amp; UDEF (2026), <em>Türkiye'de Uluslararası Öğrencilerin Eğitim ve Yaşam Deneyimleri</em> (<code>n = 551</code>) — <a href="https://ilke.org.tr" target="_blank" rel="noopener noreferrer">ilke.org.tr</a></li>
+</ul>
+
+<h4 id="d-eksik-kalan-kurumsal-korunma-ve-önerilen-repo-güncellemesi-7">(d) Eksik kalan kurumsal korunma ve önerilen repo güncellemesi <a class="heading-anchor" href="#d-eksik-kalan-kurumsal-korunma-ve-önerilen-repo-güncellemesi-7" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Kurumsal açık:</strong> Kampüs içi destek ve şikâyet birimlerinde çok dilli (İngilizce, Arapça, Farsça, Rusça/Fransızca vb.) başvuru/danışma altyapısının eksikliği; <code>e-ikamet</code> evrak gecikmelerine karşı öğrenciyi koruyan SLA/hizmet taahhüdü olmaması; barınma/kampüs dışı ayrımcılık vakalarında üniversite hukuk/sosyal destek yönlendirmesinin bulunmaması.</li>
+<li><strong>Önerilen repo güncellemesi:</strong>
+<ul>
+<li><code>rol-rehberleri/</code> altında <strong>İngilizce/çok dilli uluslararası öğrenci hak ve başvuru rehberi</strong> (<code>uluslararasi-ogrenci-rehberi.md</code> veya <code>README.en.md</code> genişletmesi) oluşturulmalı.</li>
+<li><a href="../vaka-taksonomisi/idari-surecler.html"><code>vaka-taksonomisi/idari-surecler.md</code></a> içine <strong><code>ID-08</code>: Dil Bariyeri, İkamet/Statü Bağımlılığı ve Çok Dilli Erişim Eksikliği</strong> örüntüsü eklenmeli.</li>
+<li><a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html"><code>araclar-ve-sablonlar/kampus-iklim-anketi.md</code></a> içine <strong>dil erişimi ve uluslararası öğrenci kapsayıcılık modülü</strong> eklenmeli.</li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h2 id="4-kesişimsellik-çoklu-kırılganlık-analizi">4. Kesişimsellik (Çoklu Kırılganlık) Analizi <a class="heading-anchor" href="#4-kesişimsellik-çoklu-kırılganlık-analizi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Sahadaki en ağır ve en az raporlanan vakalar, birden fazla kırılganlık ekseninin <strong>üst üste bindiği</strong> noktalarda oluşmaktadır:</p>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart TD
+    G1[&quot;Hukuki Güvencesizlik\n(4/B, 4/D, 50/d, Bursiyer, Kısmi Zamanlı)&quot;]
+    G2[&quot;Kimlik / Bedensel Ayrımcılık Riski\n(Kadın/Annelik, Engellilik)&quot;]
+    G3[&quot;Dil ve Yasal Kalış Bağımlılığı\n(Uluslararası Öğrenci)&quot;]
+
+    G1 --&gt; X[&quot;Katlanmış Çıkış Maliyeti ve\nSuskunluk Sarmalı&quot;]
+    G2 --&gt; X
+    G3 --&gt; X
+
+    X --&gt; R1[&quot;Kadın + 4/B / Bursiyer:\nGebelikte sözleşme yenilememe / izole edilme&quot;]
+    X --&gt; R2[&quot;Engelli + 4/D / Öğrenci:\nErişilebilir olmayan şikâyet kanalı&quot;]
+    X --&gt; R3[&quot;Uluslararası + Kısmi Zamanlı / Bursiyer:\nİkamet/çalışma izni kaybı korkusuyla angaryaya sessizlik&quot;]</code></pre></figure>
+
+<p>Bu kesişimlerde yalnızca genel bir "mobbing yasağı" yeterli değildir; <strong>misillemeye karşı fiili koruma</strong>, <strong>erişilebilir/çok dilli ilk temas noktası</strong> ve <strong>karar vericiden bağımsız geçici tedbir</strong> (bkz. <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html"><code>cozum-tasarimlari/ombudsmanlik-modeli.md</code></a>) zorunludur.</p>
+
+<hr>
+
+<h2 id="5-önceliklendirilmiş-repo-güncelleme-yol-haritası">5. Önceliklendirilmiş Repo Güncelleme Yol Haritası <a class="heading-anchor" href="#5-önceliklendirilmiş-repo-güncelleme-yol-haritası" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">Öncelik</th><th style="text-align:left">Hedef Dosya</th><th style="text-align:left">Önerilen Somut Güncelleme</th><th style="text-align:left">İlgili Grup(lar)</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center"><strong>P1</strong></td><td style="text-align:left"><a href="../vaka-taksonomisi/idari-surecler.html"><code>vaka-taksonomisi/idari-surecler.md</code></a></td><td style="text-align:left"><code>ID-06</code> (<code>13/b-4</code> sürgün ve muvafakat engeli), <code>ID-07</code> (makul düzenleme ve erişilebilirlik engeli) ve <code>ID-08</code> (dil/ikamet bağımlılığı) kodlarını eklemek</td><td style="text-align:left">Memur, <code>4/B</code>, <code>4/D</code>, Engelli, Uluslararası</td></tr>
+<tr><td style="text-align:center"><strong>P1</strong></td><td style="text-align:left"><a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html"><code>hukuki-ve-idari-rehber/mevzuat-ozeti.md</code></a></td><td style="text-align:left"><code>7433</code> (Geçici m. 48), <code>375</code> KHK / <strong>AYM E.2025/100</strong>, <code>2547</code> m. 13/b-4 ve m. 46, <code>5510</code> m. 5/b (<code>6676</code>), <code>657</code> m. 53/104/108, <code>5378</code> &amp; <code>27672</code> RG, <code>6458</code> m. 41 &amp; <code>6735</code> m. 19 maddelerini matrise işlemek</td><td style="text-align:left">Tümü</td></tr>
+<tr><td style="text-align:center"><strong>P1</strong></td><td style="text-align:left"><a href="../araclar-ve-sablonlar/dilekce-iskeletleri.html"><code>araclar-ve-sablonlar/dilekce-iskeletleri.md</code></a></td><td style="text-align:left"><code>13/b-4</code> gerekçe/itiraz, <code>657</code> m. 74 muvafakat, <code>6701</code> cinsiyet/annelik ve engellilik <strong>makul düzenleme</strong> ön başvuru iskeletlerini eklemek</td><td style="text-align:left">Memur, <code>4/B</code>, Kadın, Engelli</td></tr>
+<tr><td style="text-align:center"><strong>P2</strong></td><td style="text-align:left"><a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html"><code>araclar-ve-sablonlar/ornek-universite-yonergesi.md</code></a></td><td style="text-align:left">Kapsam maddesine <code>4/D</code>/alt işveren, proje bursiyeri ve kısmi zamanlı öğrencileri açıkça yazmak; çok dilli ve erişilebilir başvuru taahhüdü eklemek</td><td style="text-align:left"><code>4/D</code>, Bursiyer, Kısmi zamanlı, Engelli, Uluslararası</td></tr>
+<tr><td style="text-align:center"><strong>P2</strong></td><td style="text-align:left"><a href="../arastirmalar/politika-ve-mevzuat-reform-onerileri.html"><code>arastirmalar/politika-ve-mevzuat-reform-onerileri.md</code></a></td><td style="text-align:left">Merkezi idari personel tayin yönetmeliği, <code>AYM E.2025/100</code> sonrası <code>4/D</code> uygulama yönetmeliği, atama/yükseltmede <em>stop-the-clock</em> ve <code>CİTÖK</code>/<code>CTS</code> özerklik güvencesini genişletmek</td><td style="text-align:left">Memur, <code>4/D</code>, Kadın</td></tr>
+<tr><td style="text-align:center"><strong>P2</strong></td><td style="text-align:left"><a href="../rol-rehberleri/README.html"><code>rol-rehberleri/</code></a></td><td style="text-align:left">Uluslararası öğrenciler için kısa <strong>EN/TR hak ve <code>e-ikamet</code>/çalışma izni rehberi</strong> ile <a href="../rol-rehberleri/lisans-ogrencisi-rehberi.html"><code>lisans-ogrencisi-rehberi.md</code></a> içinde kısmi zamanlı öğrenci bölümü eklemek</td><td style="text-align:left">Uluslararası, Kısmi zamanlı</td></tr>
+<tr><td style="text-align:center"><strong>P3</strong></td><td style="text-align:left"><a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html"><code>araclar-ve-sablonlar/kampus-iklim-anketi.md</code></a></td><td style="text-align:left">EBYS/e-posta dışı işçi erişimi (kâğıt/QR/kiosk), uluslararası öğrenci dil erişimi ve engelli uyarlama sorularını eklemek</td><td style="text-align:left"><code>4/D</code>, Engelli, Uluslararası</td></tr>
+<tr><td style="text-align:center"><strong>P3</strong></td><td style="text-align:left"><a href="../kaynakca/resmi-raporlar-ve-makaleler.html"><code>kaynakca/resmi-raporlar-ve-makaleler.md</code></a></td><td style="text-align:left">İLKE/UDEF 2026 raporu, <code>AYM E.2025/100</code>, <code>7433</code> s.K., <code>27672</code> RG yönetmeliği ve sendika portallarını kaynakçaya eklemek</td><td style="text-align:left">Tümü</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="6-doğrulanmış-resmî-portallar-ve-kaynakça">6. Doğrulanmış Resmî Portallar ve Kaynakça <a class="heading-anchor" href="#6-doğrulanmış-resmî-portallar-ve-kaynakça" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Cumhurbaşkanlığı Mevzuat Bilgi Sistemi:</strong> <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">https://www.mevzuat.gov.tr</a> (<code>2547</code>, <code>657</code>, <code>4857</code>, <code>6098</code>, <code>5510</code>, <code>6676</code>, <code>7433</code>, <code>4688</code>, <code>6356</code>, <code>5378</code>, <code>6458</code>, <code>6735</code>, <code>6701</code>, <code>6328</code>)</li>
+<li><strong>Resmî Gazete:</strong> <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">https://www.resmigazete.gov.tr</a> (<code>2025/3</code> Genelgesi — 6 Mart 2025 / s. 32833; <code>7433</code> s.K. — 26 Ocak 2023 / s. 32085; AYM <code>E.2025/100, K.2025/242</code> — 9 Mart 2026 / s. 33191; <em>Engelliler Danışma ve Koordinasyon Yönetmeliği</em> — 14 Ağustos 2010 / s. 27672)</li>
+<li><strong>Anayasa Mahkemesi:</strong> <a href="https://www.anayasa.gov.tr" target="_blank" rel="noopener noreferrer">https://www.anayasa.gov.tr</a></li>
+<li><strong>Yükseköğretim Kurulu (YÖK):</strong> <a href="https://www.yok.gov.tr" target="_blank" rel="noopener noreferrer">https://www.yok.gov.tr</a> · <strong>Engelsiz YÖK:</strong> <a href="https://engelsiz.yok.gov.tr" target="_blank" rel="noopener noreferrer">https://engelsiz.yok.gov.tr</a> · <strong>YÖK PBS (Becayiş):</strong> <a href="https://pbs.yok.gov.tr" target="_blank" rel="noopener noreferrer">https://pbs.yok.gov.tr</a></li>
+<li><strong>Kamu Denetçiliği Kurumu (KDK):</strong> <a href="https://www.ombudsman.gov.tr" target="_blank" rel="noopener noreferrer">https://www.ombudsman.gov.tr</a> · <a href="https://kararlar.ombudsman.gov.tr" target="_blank" rel="noopener noreferrer">https://kararlar.ombudsman.gov.tr</a></li>
+<li><strong>Türkiye İnsan Hakları ve Eşitlik Kurumu (TİHEK):</strong> <a href="https://www.tihek.gov.tr" target="_blank" rel="noopener noreferrer">https://www.tihek.gov.tr</a></li>
+<li><strong>Çalışma ve Sosyal Güvenlik Bakanlığı &amp; ALO 170:</strong> <a href="https://www.csgb.gov.tr" target="_blank" rel="noopener noreferrer">https://www.csgb.gov.tr</a> · <a href="https://www.alo170.gov.tr" target="_blank" rel="noopener noreferrer">https://www.alo170.gov.tr</a></li>
+<li><strong>TÜBİTAK (Proje Bursiyerleri ve <code>5510</code> m. 5/b):</strong> <a href="https://www.tubitak.gov.tr" target="_blank" rel="noopener noreferrer">https://www.tubitak.gov.tr</a></li>
+<li><strong>Göç İdaresi Başkanlığı &amp; <code>e-İkamet</code>:</strong> <a href="https://www.goc.gov.tr" target="_blank" rel="noopener noreferrer">https://www.goc.gov.tr</a> · <a href="https://e-ikamet.goc.gov.tr" target="_blank" rel="noopener noreferrer">https://e-ikamet.goc.gov.tr</a></li>
+<li><strong>Sendikalar:</strong> <a href="https://www.unipersen.org.tr" target="_blank" rel="noopener noreferrer">https://www.unipersen.org.tr</a> · <a href="https://www.turkegitimsen.org.tr" target="_blank" rel="noopener noreferrer">https://www.turkegitimsen.org.tr</a> · <a href="https://egitimsen.org.tr" target="_blank" rel="noopener noreferrer">https://egitimsen.org.tr</a> · <a href="https://www.ebs.org.tr" target="_blank" rel="noopener noreferrer">https://www.ebs.org.tr</a> · <a href="https://www.koopis.org.tr" target="_blank" rel="noopener noreferrer">https://www.koopis.org.tr</a></li>
+<li><strong>Araştırma, Sivil Toplum ve Akademik Platformlar:</strong> <a href="https://ilke.org.tr" target="_blank" rel="noopener noreferrer">https://ilke.org.tr</a> · <a href="https://dergipark.org.tr" target="_blank" rel="noopener noreferrer">https://dergipark.org.tr</a> · <a href="https://bianet.org" target="_blank" rel="noopener noreferrer">https://bianet.org</a></li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="dijital-sikayet-ve-kampus-dinamikleri.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Dijital Şikâyet, İtiraf Sayfaları ve Kampüs Dinamikleri: Türkiye Saha İstihbarat Raporu</span></a><a class="pager-next" href="ogrenci-sikayet-ve-yorum-analizi.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Açık Platformlarda Öğrenci Şikâyet ve Yorum Analizi (Saha İstihbaratı Raporu)</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-yönetici-özeti">1. Yönetici Özeti</a></li>
+<li class="toc-h3"><a href="#öne-çıkan-çapraz-bulgular">Öne Çıkan Çapraz Bulgular</a></li>
+<li class="toc-h2"><a href="#2-kapsam-yöntem-ve-karşılaştırmalı-çerçeve">2. Kapsam, Yöntem ve Karşılaştırmalı Çerçeve</a></li>
+<li class="toc-h3"><a href="#21-yöntem-ve-doğrulama-sınırları">2.1. Yöntem ve Doğrulama Sınırları</a></li>
+<li class="toc-h3"><a href="#22-sekiz-grup-için-karşılaştırmalı-kırılganlık-ve-korunma-açığı-matrisi">2.2. Sekiz Grup İçin Karşılaştırmalı Kırılganlık ve Korunma Açığı Matrisi</a></li>
+<li class="toc-h2"><a href="#3-grup-bazlı-ayrıntılı-analiz">3. Grup Bazlı Ayrıntılı Analiz</a></li>
+<li class="toc-h3"><a href="#31-memur-657-sayılı-kanun-4a-idari-personel">3.1. Memur (657 Sayılı Kanun 4/A İdari Personel)</a></li>
+<li class="toc-h3"><a href="#32-4b-sözleşmeli-personel">3.2. 4/B Sözleşmeli Personel</a></li>
+<li class="toc-h3"><a href="#33-sürekli-işçi-4d-ve-vakıf-üniversitesi-idaridestek-işçileri">3.3. Sürekli İşçi (4/D) ve Vakıf Üniversitesi İdari/Destek İşçileri</a></li>
+<li class="toc-h3"><a href="#34-tübitak-ve-bap-proje-bursiyerleri">3.4. TÜBİTAK ve BAP Proje Bursiyerleri</a></li>
+<li class="toc-h3"><a href="#35-kısmi-zamanlı-öğrenciler-2547-sayılı-kanun-m-46">3.5. Kısmi Zamanlı Öğrenciler (2547 Sayılı Kanun m. 46)</a></li>
+<li class="toc-h3"><a href="#36-kadın-akademisyen-ve-öğrenciler-annelik-cinsiyet-temelli-yıldırma-ve-cinsel-taciz">3.6. Kadın Akademisyen ve Öğrenciler (Annelik, Cinsiyet Temelli Yıldırma ve Cinsel Taciz)</a></li>
+<li class="toc-h3"><a href="#37-engelli-öğrenciler-ve-personel">3.7. Engelli Öğrenciler ve Personel</a></li>
+<li class="toc-h3"><a href="#38-uluslararası-yabancı-uyruklu-öğrenciler">3.8. Uluslararası (Yabancı Uyruklu) Öğrenciler</a></li>
+<li class="toc-h2"><a href="#4-kesişimsellik-çoklu-kırılganlık-analizi">4. Kesişimsellik (Çoklu Kırılganlık) Analizi</a></li>
+<li class="toc-h2"><a href="#5-önceliklendirilmiş-repo-güncelleme-yol-haritası">5. Önceliklendirilmiş Repo Güncelleme Yol Haritası</a></li>
+<li class="toc-h2"><a href="#6-doğrulanmış-resmî-portallar-ve-kaynakça">6. Doğrulanmış Resmî Portallar ve Kaynakça</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

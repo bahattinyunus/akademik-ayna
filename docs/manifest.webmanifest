@@ -1,0 +1,22 @@
+{
+  "name": "akademik-ayna — Yükseköğretimde Yapısal Kök Nedenler ve Çözüm Portalı",
+  "short_name": "akademik-ayna",
+  "description": "Türkiye'de yükseköğretimde psikolojik taciz (mobbing) için doğrulanmış veriler, 30 anonim örüntü kodu, S1–S4 olgunluk ölçeri ve çevrimdışı tanı aracı.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0F172A",
+  "background_color": "#F8FAFC",
+  "categories": ["education", "reference", "utilities"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

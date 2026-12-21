@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="color-scheme" content="light dark">
+  <title>Çevrimdışı — akademik-ayna</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("akademik-ayna-theme");
+        var dark = saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      } catch (_e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --navy: #0F172A;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --amber: #D97706;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.09);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1220;
+      --surface: #131E32;
+      --navy: #F8FAFC;
+      --teal: #14B8A6;
+      --teal-dark: #5EEAD4;
+      --amber: #F59E0B;
+      --border: #26354D;
+      --text: #E2E8F0;
+      --muted: #94A3B8;
+      --shadow: 0 18px 42px rgba(2, 6, 23, 0.55);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0B1220;
+        --surface: #131E32;
+        --navy: #F8FAFC;
+        --teal: #14B8A6;
+        --teal-dark: #5EEAD4;
+        --amber: #F59E0B;
+        --border: #26354D;
+        --text: #E2E8F0;
+        --muted: #94A3B8;
+        --shadow: 0 18px 42px rgba(2, 6, 23, 0.55);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      line-height: 1.6;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 620px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--teal);
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(217, 119, 6, 0.14);
+      color: var(--amber);
+      margin-bottom: 16px;
+    }
+
+    .icon-wrap {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      border-radius: 16px;
+      background: rgba(13, 148, 136, 0.12);
+      display: grid;
+      place-items: center;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0 auto 24px;
+      max-width: 50ch;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .links a:hover {
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+
+    .links a.primary {
+      background: #0D9488;
+      border-color: #0D9488;
+      color: #FFFFFF;
+    }
+
+    .links a.primary:hover {
+      background: #0F766E;
+      color: #FFFFFF;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 26px 20px; }
+      .links { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="icon-wrap" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="2" y1="2" x2="22" y2="22"/>
+        <path d="M8.5 16.5a5 5 0 0 1 7 0"/>
+        <path d="M2 8.82a15 15 0 0 1 4.17-2.65"/>
+        <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/>
+        <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/>
+        <path d="M5 12.86a10 10 0 0 1 5.17-2.69"/>
+        <line x1="12" y1="20" x2="12.01" y2="20"/>
+      </svg>
+    </div>
+    <div class="badge">Çevrimdışı Mod</div>
+    <h1>İnternet bağlantısı bulunamadı</h1>
+    <p>
+      İstediğiniz sayfa henüz cihazınızın önbelleğinde değil. Daha önce ziyaret ettiğiniz ve önbelleğe alınan <strong>akademik-ayna</strong> sayfalarını aşağıdaki bağlantılardan açabilirsiniz.
+    </p>
+    <nav class="links" aria-label="Çevrimdışı gezinme bağlantıları">
+      <a class="primary" href="./index.html">Ana Portal (index.html)</a>
+      <a href="./arac.html">Çevrimdışı Tanı Aracı</a>
+      <a href="./karar-agaci.html">Hangi Yol? Karar Ağacı</a>
+      <a href="./quiz.html">Bilgi Sınavı</a>
+    </nav>
+    <p class="note">Gizlilik: izleyici/çerez yok, veriler tarayıcıda kalır.</p>
+  </main>
+</body>
+</html>

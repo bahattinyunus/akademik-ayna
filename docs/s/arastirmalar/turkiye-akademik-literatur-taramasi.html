@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bu literatür taraması, Türkiye&#x27;deki yükseköğretim kurumlarında psikolojik taciz (mobbing / işyerinde yıldırma) olgusunu dört temel paydaş ekseninde ampirik, metodolojik ve kurumsal…">
+  <title>Türkiye&#x27;deki Üniversitelerde Mobbing: Doğrulanmış Akademik Literatür Taraması — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araştırmalar ve Analizler</span><span aria-hidden="true">/</span><span>Türkiye&#x27;deki Üniversitelerde Mobbing: Doğrulanmış Akademik Literatür Taraması</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araştırmalar ve Analizler</span>
+            <span class="source-pill">arastirmalar/turkiye-akademik-literatur-taramasi.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-özet-ve-tarama-kapsamı">1. Özet ve Tarama Kapsamı</a></li>
+<li class="toc-h3"><a href="#temel-tarama-veritabanları-ve-anahtar-kelimeler">Temel Tarama Veritabanları ve Anahtar Kelimeler</a></li>
+<li class="toc-h2"><a href="#2-doğrulanmış-ampirik-makaleler-ve-tezler-tablosu">2. Doğrulanmış Ampirik Makaleler ve Tezler Tablosu</a></li>
+<li class="toc-h2"><a href="#3-öne-çıkan-temalar-ve-tekrarlayan-yapısal-bulgular">3. Öne Çıkan Temalar ve Tekrarlayan Yapısal Bulgular</a></li>
+<li class="toc-h3"><a href="#31-hiyerarşik-dikey-mobbingin-baskınlığı">3.1. Hiyerarşik / Dikey Mobbingin Baskınlığı</a></li>
+<li class="toc-h3"><a href="#32-erken-kariyer-doktora-ve-idari-statü-kırılganlığı">3.2. Erken Kariyer, Doktora ve İdari Statü Kırılganlığı</a></li>
+<li class="toc-h3"><a href="#33-danışmanlık-ihmali-kaynak-esirgenmesi-ve-emek-istismarı">3.3. Danışmanlık İhmali, Kaynak Esirgenmesi ve Emek İstismarı</a></li>
+<li class="toc-h3"><a href="#34-psikolojik-sağlık-tükenmişlik-sessizlik-ve-sessiz-istifa">3.4. Psikolojik Sağlık, Tükenmişlik, Sessizlik ve &quot;Sessiz İstifa&quot;</a></li>
+<li class="toc-h3"><a href="#35-kurumsal-başvuru-mekanizmalarındaki-etkinlik-sorunu-ve-siber-boyut">3.5. Kurumsal Başvuru Mekanizmalarındaki Etkinlik Sorunu ve Siber Boyut</a></li>
+<li class="toc-h2"><a href="#4-ölçüm-yöntemleri-ve-literatürdeki-boşluklar">4. Ölçüm Yöntemleri ve Literatürdeki Boşluklar</a></li>
+<li class="toc-h3"><a href="#41-kullanılan-başlıca-ölçüm-araçları">4.1. Kullanılan Başlıca Ölçüm Araçları</a></li>
+<li class="toc-h3"><a href="#42-literatürdeki-başlıca-boşluklar">4.2. Literatürdeki Başlıca Boşluklar</a></li>
+<li class="toc-h2"><a href="#5-depodaki-kök-neden-ve-taksonomi-kodlarıyla-çapraz-bağlantılar">5. Depodaki Kök Neden ve Taksonomi Kodlarıyla Çapraz Bağlantılar</a></li>
+</ul></details>
+          <h1 id="türkiyedeki-üniversitelerde-mobbing-doğrulanmış-akademik-literatür-taraması">Türkiye'deki Üniversitelerde Mobbing: Doğrulanmış Akademik Literatür Taraması <a class="heading-anchor" href="#türkiyedeki-üniversitelerde-mobbing-doğrulanmış-akademik-literatür-taraması" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p><strong>Kapsam ve Etik Notu:</strong> Bu rapor yalnızca hakemli ulusal/uluslararası dergilerde (DergiPark, TR Dizin, PubMed, uluslararası indeksler) ve YÖK Ulusal Tez Merkezi kayıtlarında doğrulanmış yayınlara dayanır. Hiçbir hayali yazar, uydurma DOI, teyit edilmemiş URL veya kişisel veri içermez. Kaynak başlıklarında yer alan kurum adları yalnızca yayımlanmış bilimsel çalışmaların bibliyografik künyesini yansıtır; bu rapor hiçbir tekil kurumu veya kişiyi hedef göstermez.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-özet-ve-tarama-kapsamı">1. Özet ve Tarama Kapsamı <a class="heading-anchor" href="#1-özet-ve-tarama-kapsamı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu literatür taraması, Türkiye'deki yükseköğretim kurumlarında psikolojik taciz (mobbing / işyerinde yıldırma) olgusunu dört temel paydaş ekseninde ampirik, metodolojik ve kurumsal boyutlarıyla özetlemektedir:</p>
+
+<ol>
+<li><strong>Öğretim üyeleri ve akademik kadrolar</strong> (kadın akademisyenler ve toplumsal cinsiyet boyutu dâhil),</li>
+<li><strong>Araştırma görevlileri ve asistan hekimler</strong>,</li>
+<li><strong>Lisansüstü öğrenciler</strong> (özellikle danışman–öğrenci ilişkisi),</li>
+<li><strong>İdari personel</strong> ve karşılaştırmalı kurumsal süreçler.</li>
+</ol>
+
+<p>Taramaya <strong>20 doğrulanmış çalışma</strong> dâhil edilmiştir: <strong>17 hakemli makale</strong> (14'ü aktif DOI ile, 3'ü DergiPark/TR Dizin künyesi ile teyit edilmiş) ve <strong>3 lisansüstü tez</strong> (2006–2012 dönemi öncü YÖK tezleri). Ek olarak, 2006–2016 yılları arasındaki <strong>26 lisansüstü tezin</strong> içerik analizini sunan sentez çalışması (Erdemir, 2019) ve Türkiye'ye özgü ölçek geliştirme/doğrulama çalışmaları (Çögenli ve Asunakutlu, 2014; Önder ve Cemaloğlu, 2025) ile üniversite mobbing kurullarını hukuki açıdan inceleyen güncel araştırma (Çapar, 2025) tabloda yer almaktadır.</p>
+
+<h3 id="temel-tarama-veritabanları-ve-anahtar-kelimeler">Temel Tarama Veritabanları ve Anahtar Kelimeler <a class="heading-anchor" href="#temel-tarama-veritabanları-ve-anahtar-kelimeler" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Ulusal:</strong> DergiPark, TR Dizin, YÖK Ulusal Tez Merkezi (<code>https://tez.yok.gov.tr</code>)</li>
+<li><strong>Uluslararası:</strong> PubMed (<code>https://pubmed.ncbi.nlm.nih.gov</code>), DOI kayıtları (Crossref / yayıncı sayfaları)</li>
+<li><strong>Anahtar kelimeler:</strong> <code>&quot;mobbing&quot;</code>, <code>&quot;psikolojik taciz&quot;</code>, <code>&quot;psikolojik yıldırma&quot;</code>, <code>&quot;akademik mobbing&quot;</code>, <code>&quot;öğretim elemanları&quot;</code>, <code>&quot;araştırma görevlisi&quot;</code>, <code>&quot;lisansüstü&quot;</code>, <code>&quot;idari personel&quot;</code>, <code>&quot;LIPT&quot;</code>, <code>&quot;NAQ-R&quot;</code>, <code>&quot;AYMÖ&quot;</code>, <code>&quot;Turkish universities&quot;</code>, <code>&quot;academic mobbing&quot;</code></li>
+</ul>
+
+<hr>
+
+<h2 id="2-doğrulanmış-ampirik-makaleler-ve-tezler-tablosu">2. Doğrulanmış Ampirik Makaleler ve Tezler Tablosu <a class="heading-anchor" href="#2-doğrulanmış-ampirik-makaleler-ve-tezler-tablosu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><strong>Doğrulama Notu:</strong> Arama özetlerinde tam örneklem sayısı (<code>n</code>) doğrudan teyit edilemeyen çalışmalarda tahmin yürütülmemiş, durum açıkça belirtilmiştir. <code>DOI</code> atanmamış eski DergiPark/TR Dizin yayınları ve YÖK tezleri için yalnızca doğrulanmış ana portal bağlantısı verilmiştir.</p>
+</blockquote>
+
+<p>| # | Yazar / Yıl | Hedef Grup | Örneklem / Yöntem / Ölçek | Temel Bulgu | Doğrulanmış URL / DOI | | :-: | :--- | :--- | :--- | :--- | :--- | | 1 | <strong>Yıldırım, Yıldırım ve Timuçin (2007)</strong> — <em>Nursing Ethics</em>, 14(4), 447–463 | Öğretim elemanları (hemşirelik okulu akademik kadrosu) | <code>n = 210</code>; kesitsel/tanımlayıcı; Leymann çerçevesi ve işyerinde psikolojik şiddet davranışları envanteri | Katılımcıların <strong>%91'i</strong> işyerinde mobbing davranışlarıyla karşılaştığını/gözlemlediğini, <strong>%17'si</strong> doğrudan maruz kaldığını, <strong>%9'u</strong> zaman zaman intiharı düşündüğünü bildirmiştir. Başa çıkma yöntemi olarak "daha çok, düzenli ve dikkatli çalışma" öne çıkmıştır. | https://doi.org/10.1177/0969733007077879 <br> https://pubmed.ncbi.nlm.nih.gov/17615174/ | | 2 | <strong>Çögenli ve Asunakutlu (2014)</strong> — <em>Uşak Üni. Sosyal Bilimler Dergisi</em>, 7(2), 92–105 | Akademisyenler (ölçek geliştirme) | Metodolojik; geçerlik ve güvenirlik çalışması — <strong>Akademisyenlere Yönelik Mobbing Ölçeği (AYMÖ)</strong> | Türkiye yükseköğretim ortamına özgü, sonraki pek çok ampirik çalışmada temel alınan geçerli ve güvenilir ölçme aracı (AYMÖ) geliştirilmiştir. | https://doi.org/10.12780/UUSBD302 | | 3 | <strong>Öztürk ve Şahbudak (2017)</strong> — <em>Sosyoloji Araştırmaları Dergisi</em>, 20(2), 200–228 | Araştırma görevlileri (devlet üniversitesi) | <code>n = 147</code> araştırma görevlisi; nicel anket; psikolojik taciz (mobbing) ve iş doyumu ölçekleri | Araştırma görevlilerinin psikolojik taciz algısı orta düzeyde, iş doyumu ise ortalamanın altında bulunmuştur. Mobbing ile iş doyumu arasında negatif yönlü anlamlı ilişki tespit edilmiştir. | https://doi.org/10.18490/sosars.345512 | | 4 | <strong>Seçkin-Çelik ve Minibaş-Poussard (2017)</strong> — <em>Finans Politik &amp; Ekonomik Yorumlar</em>, 54(629), 103–119 | Araştırma görevlileri (%70,7) ve yardımcı doçentler (3 büyük il) | <code>n = 481</code> (%68 devlet, %32 vakıf; %60,9 kadın); <strong>NAQ-R</strong> (Einarsen vd., 2009) ve WAR-Q (Neuman ve Keashly, 2004) temelli 35 maddelik 5'li Likert form | Yaklaşık <strong>%26</strong> kariyeri boyunca mobbinge maruz kaldığını bildirmiştir. Failler çoğunlukla hiyerarşik üstlerdir; işle ilgili olumsuz davranışlar en yaygın türdür. <strong>Devlet üniversitelerinde</strong> vakıf üniversitelerine göre anlamlı düzeyde daha fazla maruziyet saptanmış; unvan, cinsiyet ve yaşla anlamlı ilişki bulunmamıştır. | DOI atanmamış (TR Dizin / DergiPark kayıtlı: https://dergipark.org.tr) | | 5 | <strong>Sart, Sezgin ve Demir (2018)</strong> — <em>Beykoz Akademi Dergisi</em>, 6(1), 118–135 | Kadın akademisyenler (4 büyük devlet üniversitesi) | Nicel (yapısal eşitlik modeli); mobbing ve mesleki tükenmişlik ölçekleri <em>(kesin <code>n</code> tarama özetinde teyit edilemedi)</em> | Kadın akademisyenlerin maruz kaldığı mobbing algısı ile mesleki tükenmişlik düzeyleri arasında pozitif yönlü ve anlamlı bir ilişki saptanmıştır. | https://doi.org/10.14514/BYK.m.21478082.2018.6/1.118-135 | | 6 | <strong>Fırat, Ceyhan, Çiçek ve Şanlı (2018)</strong> — <em>Researcher</em>, 6(4), 153–167 | Akademik ve idari personel | <code>n = 305</code>; basit tesadüfi örnekleme; Yıldırım ve Yıldırım (2010) uyarlaması Psikolojik Taciz Davranışları ve Etkileri Ölçeği | <strong>İdari personelin akademik personele kıyasla daha fazla</strong> mobbinge maruz kaldığı saptanmıştır. Bekârların, lisans mezunlarının ve haftalık çalışma saati en yüksek olanların anlamlı düzeyde daha yüksek mağduriyet bildirdiği; cinsiyet, yaş ve toplam çalışma süresi açısından anlamlı fark olmadığı raporlanmıştır. | DOI atanmamış (DergiPark kayıtlı: https://dergipark.org.tr) | | 7 | <strong>Erdemir (2019)</strong> — <em>Yükseköğretim Dergisi</em>, 9(2), 213–233 | Akademisyenler üzerine lisansüstü tezler (sentez) | YÖK Ulusal Tez Merkezi taraması: 655 mobbing tezinden 29'u akademisyen odaklı (2005–2017); <strong>26 tez (2006–2016)</strong> içerik analizine dâhil | İncelenen tezlerde mağduriyet oranı <strong>%4 ile %100</strong> arasında değişmiştir. Gençler, bekârlar ve kadınlar iletişim ve sosyal ilişkiler boyutlarında daha kırılgan bulunmuştur. Mobbing; örgütsel adalet, güven, bağlılık ve iş tatminiyle negatif ilişkilidir. Temel nedenler: kayırmacılık (nepotizm), zayıf liderlik, sağlıksız örgüt kültürü ve iletişim eksikliği. | https://doi.org/10.2399/yod.18.034 | | 8 | <strong>Öztürk (2019)</strong> — <em>IBAD Sosyal Bilimler Dergisi</em> | Akademisyenler (devlet üniversitesi) | <code>n = 90</code> akademisyen; nicel; <strong>AYMÖ</strong> + <strong>Maslach Tükenmişlik Ölçeği (MTÖ)</strong> | Katılımcıların <strong>%54,4'ü</strong> daha önce mobbinge maruz kaldığını; faillerin <strong>%68,8'inin</strong> yöneticilik görevi (bölüm başkanı, müdür, dekan vb.) taşıdığını belirtmiştir. <strong>%55,6'sı</strong> sessiz kalmış, <strong>%24,4'ü</strong> işi bırakmak istemiştir. Kıdem yılı ile mobbing (<code>p = 0,017</code>) ve tükenmişlik (<code>p = 0,001</code>) anlamlı biçimde farklılaşmıştır (AYMÖ ort.: <code>56,76</code>; duygusal tükenme: <code>17,36</code>; duyarsızlaşma: <code>12,37</code>). | https://doi.org/10.21733/ibad.618393 | | 9 | <strong>Koç ve Keklik (2020)</strong> — <em>Hacettepe Üni. Eğitim Fakültesi Dergisi</em>, 35(1), 107–119 <em>(erken görünüm: 2018)</em> | Araştırma görevlileri | <code>n = 293</code> (180 kadın, %61,4; 113 erkek, %38,6); nicel yordayıcı; <strong>NAQ (Olumsuz Davranışlar Ölçeği)</strong>, Örgütsel Sinizm Ölçeği, Psikolojik İyi Oluş Ölçeği | Araştırma görevlilerinin psikolojik iyi oluş düzeylerinin mobbing (NAQ), örgütsel sinizm, örgütsel bağlılık, cinsiyet ve kadro türü tarafından yordanma düzeyi incelenmiştir. | https://doi.org/10.16986/HUJE.2018045370 | | 10 | <strong>İnce-Yenilmez (2021)</strong> — <em>Rev. Investigaciones Univ. Quindío</em>, 33(2) | Akademisyenler (toplumsal cinsiyet ekseni) | Türkiye üniversitelerinde cinsiyet temelli akademik mobbing analizi <em>(kesin <code>n</code> tarama özetinde teyit edilemedi)</em> | Kurumsal güç dinamikleri ve liderlik yapılarının toplumsal cinsiyet temelli akademik mobbing kırılganlığını nasıl yeniden ürettiğini incelemiştir. | https://doi.org/10.33975/riuq.vol33n2.544 | | 11 | <strong>Güler, Güler ve Tuncel (2021)</strong> — <em>Education &amp; Youth Research</em>, 1(1), 21–30 | Lisansüstü öğrenciler (yüksek lisans ve doktora) | <code>n = 10</code> (5 farklı üniversiteden 9 doktora, 1 yüksek lisans öğrencisi; 6 erkek, 4 kadın); nitel durum çalışması, kartopu örnekleme, içerik analizi | Danışman kaynaklı etik dışı davranışlar üç ana temada toplanmıştır: <strong>(1) Tutum ve davranışlar</strong>, <strong>(2) Mesleki sorumluluk</strong> (ders/idari yük ve yükselme baskısı nedeniyle danışmanlık ihmali), <strong>(3) Bilimsel yanıltma ve faydalanma</strong> (öğrenci emeğinden haksız yararlanma). | DOI atanmamış (DergiPark kayıtlı: https://dergipark.org.tr) | | 12 | <strong>Duman ve Şahin (2024)</strong> — <em>Yükseköğretim Dergisi</em> <em>(cilt yılı: 2023)</em> | İdari personel (devlet üniversiteleri) | <code>n = 928</code> idari personel (evren <code>N = 169.322</code>); nicel tarama; <strong>Korku Kültürü Ölçeği</strong> | İdari personel <strong>yönetici korkusunu</strong> ortalama düzeyde "bazen", <strong>meslektaş korkusu</strong> ve <strong>yasal süreç korkusunu</strong> ise "nadiren" hissettiğini bildirmiştir. | https://doi.org/10.53478/yuksekogretim.1159129 | | 13 | <strong>Kayğusuz ve Demirer (2024)</strong> — <em>KSÜ Tıp Fakültesi Dergisi</em>, 19(1), 77–84 | Araştırma görevlisi doktorlar (üniversite hastanesi) | Kesitsel anket; <strong>LIPT (Leymann Psikolojik Terör Ölçeği)</strong> + <strong>Maslach Tükenmişlik Ölçeği</strong> <em>(kesin <code>n</code> tarama özetinde teyit edilemedi)</em> | Hiyerarşik yapı ve yoğun çalışma koşullarında algılanan mobbing ile yüksek tükenmişlik düzeyleri (duygusal tükenme, duyarsızlaşma) arasında anlamlı ilişki tespit edilmiştir. | https://doi.org/10.17517/ksutfd.1195269 | | 14 | <strong>Çapar (2025)</strong> — <em>Yıldırım Beyazıt Hukuk Dergisi</em>, 10(2), 419–451 | Akademik ve idari personel (kurumsal başvuru mekanizmaları) | Hukuki/kurumsal inceleme; üniversite mobbing kurulları, yönergeler ve yargı kararları | Üniversite mobbing kurullarının kararlarının <strong>istişari nitelikte</strong> (bağlayıcı olmayan) olduğu; zamanaşımı, fiillerin zaman dilimi ve failin birim değiştirmesi gibi usul sorunlarının etkin koruma ve yaptırımı sınırladığı ortaya konulmuştur. | https://doi.org/10.33432/ybuhukuk.1708223 | | 15 | <strong>Önder ve Cemaloğlu (2025)</strong> — <em>Int. J. Contemporary Educational Research</em>, 12(4) | Akademisyenler (devlet üniversiteleri; ölçek geliştirme) | Doktora tezinden üretilmiş; tabakalı ve basit tesadüfi örnekleme; açımlayıcı/doğrulayıcı faktör analizi — <strong>Akademik Mobbing Ölçeği (AMS)</strong> | 32 maddelik 6 boyutlu yapı doğrulanmıştır: iletişim/ilişki engelleri, akademik çalışma/sorumluluk engelleri, aşağılama ve ayrımcılık, kaynakların esirgenmesi, şiddet ve taciz, <strong>siber mobbing</strong>. Toplam Cronbach alfa <strong><code>0,95</code></strong> (alt boyutlar: <code>0,93; 0,91; 0,88; 0,80; 0,83; 0,72</code>). | https://doi.org/10.52380/ijcer.2025.12.4.861 | | 16 | <strong>Bilgiç, Ay, Ulaşlı Kaban ve Arıkan (2026)</strong> — <em>Journal of Advanced Nursing</em>, 82(6), 6095–6106 | Hemşirelik ve ebelik akademisyenleri | <code>n = 209</code> akademisyen (Haziran–Aralık 2024 çevrim içi kesitsel); <strong>AYMÖ (AMS)</strong> + Sessiz İstifa Tutum Ölçeği (<strong>QQAS</strong>) | Mobbing maruziyeti ile <strong>sessiz istifa</strong> tutumları arasında güçlü pozitif ilişki (<code>t = 24,239, p &lt; 0,001</code>) saptanmıştır. Kariyerinin başındaki akademisyenler ve doktora öğrencileri mesleki saldırılara ve psikolojik zorlanmaya karşı özellikle kırılgan bulunmuştur. | https://doi.org/10.1111/jan.70257 <br> https://pubmed.ncbi.nlm.nih.gov/41093445/ | | 17 | <strong>Özcan, Erden ve Çiftçi (2026)</strong> — <em>BMC Medical Education</em> | Lisansüstü hemşirelik öğrencileri | <strong>Karma yöntem:</strong> nicel <code>n = 209</code>; nitel <code>n = 20</code> (yarı yapılandırılmış görüşme, Colaizzi betimleyici fenomenoloji) | <strong>Doktora öğrencileri ve araştırma görevlileri</strong> anlamlı düzeyde daha yüksek toplam mobbing puanı bildirmiştir. Fail profilinde yöneticiler ve kıdemli akademisyenler öne çıkmış; iletişim engelleri, mesleki izolasyon, dijital/çevrim içi baskı ve aşırı iş yükü belgelenmiştir. | https://doi.org/10.1186/s12909-026-09561-5 <br> https://pubmed.ncbi.nlm.nih.gov/42237116/ | | 18 | <strong>Aktop (2006)</strong> — <em>Yüksek Lisans Tezi</em> (Anadolu Üni., SBE) | Öğretim elemanları | Lisansüstü tez; erken dönem akademik duygusal taciz görüş ve deneyimleri | Erdemir (2019) vd. tarafından Türkiye'de akademide mobbing literatürünün öncü lisansüstü tezlerinden biri olarak referans verilmiştir <em>(tam istatistiksel değerler için YÖK Tez Merkezi tam metni incelenmelidir)</em>. | YÖK Ulusal Tez Merkezi: https://tez.yok.gov.tr | | 19 | <strong>Çayvarlı (2012)</strong> — <em>Yüksek Lisans Tezi</em> (Dokuz Eylül Üni.) | Akademisyenler | Lisansüstü tez; akademisyen algılarına göre psikolojik yıldırma | YÖK Ulusal Tez Merkezi ve sonraki literatürde araştırma görevlileri/öğretim elemanları algısı bağlamında atıf alan temel tezlerden biridir. | YÖK Ulusal Tez Merkezi: https://tez.yok.gov.tr | | 20 | <strong>Altınkurt (2012)</strong> — <em>Yüksek Lisans Tezi</em> (Balıkesir Üni., SBE) | Üniversite çalışanları | Lisansüstü tez; psikolojik yıldırma algısı ve denetim odağı ilişkisi | Üniversite çalışanlarında bireysel denetim odağı ile yıldırma algısı arasındaki ilişkiyi ele alan lisansüstü çalışmadır. | YÖK Ulusal Tez Merkezi: https://tez.yok.gov.tr |</p>
+
+<hr>
+
+<h2 id="3-öne-çıkan-temalar-ve-tekrarlayan-yapısal-bulgular">3. Öne Çıkan Temalar ve Tekrarlayan Yapısal Bulgular <a class="heading-anchor" href="#3-öne-çıkan-temalar-ve-tekrarlayan-yapısal-bulgular" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="31-hiyerarşik-dikey-mobbingin-baskınlığı">3.1. Hiyerarşik / Dikey Mobbingin Baskınlığı <a class="heading-anchor" href="#31-hiyerarşik-dikey-mobbingin-baskınlığı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>İncelenen ampirik çalışmalarda mobbingin ağırlıklı olarak yatay değil <strong>dikey (üstten asta)</strong> gerçekleştiği tekrarlanmaktadır. Öztürk (2019) failin <strong>%68,8</strong> oranında yöneticilik görevi (bölüm başkanı, müdür, dekan vb.) taşıyan kişilerden oluştuğunu bildirirken; Seçkin-Çelik ve Minibaş-Poussard (2017) ile Özcan, Erden ve Çiftçi (2026) de hiyerarşik üstlerin ve kıdemli akademisyenlerin başlıca kaynak olduğunu doğrulamaktadır. Benzer şekilde Duman ve Şahin (2024), idari personelde <strong>yönetici korkusunun</strong> meslektaş ve yasal süreç korkusundan daha yüksek seyrettiğini göstermiştir.</p>
+
+<h3 id="32-erken-kariyer-doktora-ve-idari-statü-kırılganlığı">3.2. Erken Kariyer, Doktora ve İdari Statü Kırılganlığı <a class="heading-anchor" href="#32-erken-kariyer-doktora-ve-idari-statü-kırılganlığı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Literatür, güç asimetrisinin yüksek olduğu grupların sistematik biçimde daha kırılgan olduğuna işaret etmektedir:</p>
+
+<ul>
+<li><strong>Araştırma görevlileri ve doktora öğrencileri:</strong> Özcan, Erden ve Çiftçi (2026) doktora öğrencileri ile araştırma görevlilerinde anlamlı düzeyde daha yüksek mobbing puanı raporlamıştır. Bilgiç vd. (2026) kariyerinin başındaki akademisyenlerin mesleki saldırılara açık olduğunu göstermiştir.</li>
+<li><strong>İdari personel:</strong> Fırat, Ceyhan, Çiçek ve Şanlı (2018), akademik ve idari personeli doğrudan karşılaştıran örnekleminde (<code>n = 305</code>) idari personelin daha yüksek mobbinge maruz kaldığını saptamıştır.</li>
+<li><strong>Demografik nüanslar:</strong> Erdemir'in (2019) 26 tezlik sentezinde genç, bekâr ve kadın akademisyenler iletişim/sosyal ilişkiler boyutlarında daha kırılgan görünmekle birlikte; Seçkin-Çelik ve Minibaş-Poussard (2017) ile Öztürk (2019) gibi bazı tekil kesitsel çalışmalarda cinsiyet değişkeni açısından istatistiksel olarak anlamlı fark bulunmamıştır. Bu ayrışma, mobbingin alt boyutlarına ve örgütsel bağlama (fakülte/kadro türü) duyarlı olduğunu gösterir.</li>
+</ul>
+
+<h3 id="33-danışmanlık-ihmali-kaynak-esirgenmesi-ve-emek-istismarı">3.3. Danışmanlık İhmali, Kaynak Esirgenmesi ve Emek İstismarı <a class="heading-anchor" href="#33-danışmanlık-ihmali-kaynak-esirgenmesi-ve-emek-istismarı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Lisansüstü düzeydeki nitel bulgular (Güler, Güler ve Tuncel, 2021), danışman üzerindeki aşırı ders/idari yük ve akademik yükselme baskısının danışmanlık sorumluluğunun ihmaline ve öğrenci emeğinden haksız yararlanma riskine yol açabildiğini ortaya koymuştur. Önder ve Cemaloğlu'nun (2025) doğruladığı 6 boyutlu Akademik Mobbing Ölçeği (AMS) de <strong>"akademik çalışma ve sorumluluk engelleri"</strong> ile <strong>"kaynakların esirgenmesi"</strong> boyutlarını bağımsız faktörler olarak doğrulamıştır.</p>
+
+<h3 id="34-psikolojik-sağlık-tükenmişlik-sessizlik-ve-sessiz-istifa">3.4. Psikolojik Sağlık, Tükenmişlik, Sessizlik ve "Sessiz İstifa" <a class="heading-anchor" href="#34-psikolojik-sağlık-tükenmişlik-sessizlik-ve-sessiz-istifa" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Tükenmişlik ve ağır psikolojik etki:</strong> Yıldırım, Yıldırım ve Timuçin (2007), doğrudan mobbinge uğrayan akademisyenlerde ağır duygusal/fizyolojik etkilerin yanı sıra <code>%9</code> oranında intihar düşüncesi bildirilmiş olmasıyla erken dönemde kritik bir halk sağlığı uyarısı yapmıştır. Sart vd. (2018), Öztürk (2019) ve Kayğusuz ve Demirer (2024) tükenmişlik (duygusal tükenme ve duyarsızlaşma) artışını doğrulamaktadır.</li>
+<li><strong>Örgütsel sessizlik ve kopuş:</strong> Öztürk (2019) katılımcıların <strong>%55,6'sının</strong> sessiz kaldığını, <strong>%24,4'ünün</strong> işi bırakmak istediğini tespit etmiştir. Güncel uluslararası yayınlarda bu örüntü <strong>"sessiz istifa"</strong> (<em>quiet quitting</em>) kavramıyla ilişkilendirilmekte; Bilgiç vd. (2026) mobbing maruziyeti ile sessiz istifa tutumları arasında güçlü pozitif korelasyon (<code>p &lt; 0,001</code>) raporlamaktadır.</li>
+<li><strong>İş doyumu ve kurumsal güven erozyonu:</strong> Öztürk ve Şahbudak (2017) ile Erdemir (2019), mobbing ile iş doyumu, örgütsel adalet, örgütsel güven ve bağlılık arasında negatif ilişkiler ortaya koymaktadır.</li>
+</ul>
+
+<h3 id="35-kurumsal-başvuru-mekanizmalarındaki-etkinlik-sorunu-ve-siber-boyut">3.5. Kurumsal Başvuru Mekanizmalarındaki Etkinlik Sorunu ve Siber Boyut <a class="heading-anchor" href="#35-kurumsal-başvuru-mekanizmalarındaki-etkinlik-sorunu-ve-siber-boyut" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Çapar (2025), üniversite bünyesindeki mobbing kurullarının kararlarının <strong>istişari</strong> niteliğinin ve usul boşluklarının (zamanaşımı, failin birim değiştirmesi vb.) caydırıcılığı zayıflattığına dikkat çekmektedir. Öte yandan Önder ve Cemaloğlu (2025) ile Özcan, Erden ve Çiftçi (2026), çevrim içi kanallar üzerinden yürütülen <strong>siber mobbing / dijital baskı</strong> boyutunun geleneksel kampüs sınırlarını aştığını doğrulamaktadır.</p>
+
+<hr>
+
+<h2 id="4-ölçüm-yöntemleri-ve-literatürdeki-boşluklar">4. Ölçüm Yöntemleri ve Literatürdeki Boşluklar <a class="heading-anchor" href="#4-ölçüm-yöntemleri-ve-literatürdeki-boşluklar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="41-kullanılan-başlıca-ölçüm-araçları">4.1. Kullanılan Başlıca Ölçüm Araçları <a class="heading-anchor" href="#41-kullanılan-başlıca-ölçüm-araçları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Ölçek / Çerçeve</th><th style="text-align:left">Kaynak / Uyarlama</th><th style="text-align:left">İncelenen Çalışmalardaki Kullanımı</th><th style="text-align:left">Güçlü Yön / Sınırlılık</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>LIPT</strong> (<em>Leymann Inventory of Psychological Terror</em>)</td><td style="text-align:left">Heinz Leymann (1990'lar) tipolojisi ve Türkçe uyarlamaları</td><td style="text-align:left">Kayğusuz ve Demirer (2024); Yıldırım vd. (2007) kavramsal çerçeve</td><td style="text-align:left">Uluslararası karşılaştırılabilirlik yüksektir; ancak akademik hayata özgü danışmanlık, jüri, yazarlık ve siber baskı boyutlarını doğrudan kapsamaz.</td></tr>
+<tr><td style="text-align:left"><strong>NAQ / NAQ-R</strong> (<em>Negative Acts Questionnaire-Revised</em>)</td><td style="text-align:left">Einarsen ve Raknes (1997) / Einarsen vd. (2009)</td><td style="text-align:left">Seçkin-Çelik ve Minibaş-Poussard (2017); Koç ve Keklik (2020)</td><td style="text-align:left">İşle ilgili ve kişisel olumsuz davranış ayrımı güçlüdür; "en az 6 ay / haftada 1" eşiği örtük/dönemsel akademik engellemeleri gözden kaçırabilir.</td></tr>
+<tr><td style="text-align:left"><strong>AYMÖ</strong> (<em>Akademisyenlere Yönelik Mobbing Ölçeği</em>)</td><td style="text-align:left">Çögenli ve Asunakutlu (2014)</td><td style="text-align:left">Öztürk (2019); Bilgiç vd. (2026)</td><td style="text-align:left">Doğrudan Türkiye akademik ortamına göre geliştirilmiştir; güncel dijital/siber boyutları sınırlı ölçebilir.</td></tr>
+<tr><td style="text-align:left"><strong>AMS</strong> (<em>Academic Mobbing Scale</em>)</td><td style="text-align:left">Önder ve Cemaloğlu (2025)</td><td style="text-align:left">Ölçek geliştirme ve doğrulama (<code>α = 0,95</code>, 32 madde, 6 boyut)</td><td style="text-align:left">Kaynak esirgeme ve <strong>siber mobbing</strong> boyutlarını kapsaması önemli bir yeniliktir; farklı disiplin ve vakıf üniversitesi örneklemlerinde yaygınlaştırılması beklenmektedir.</td></tr>
+<tr><td style="text-align:left"><strong>Yıldırım ve Yıldırım (2010)</strong> &amp; <strong>Korku Kültürü Ölçeği</strong></td><td style="text-align:left">Ulusal uyarlama/geliştirme</td><td style="text-align:left">Fırat vd. (2018); Duman ve Şahin (2024)</td><td style="text-align:left">Sağlık/üniversite çalışanları ve idari personel iklimini ölçer; nedensel tasarım eksikliği taşır.</td></tr>
+<tr><td style="text-align:left"><strong>Nitel / Karma Yöntem</strong></td><td style="text-align:left">Colaizzi fenomenolojisi, durum çalışması, içerik analizi</td><td style="text-align:left">Güler vd. (2021); Özcan vd. (2026); Erdemir (2019)</td><td style="text-align:left">Sayısal ölçeklerin kaçırdığı danışmanlık ihmali ve emek sömürüsü gibi bağlamsal örüntüleri görünür kılar; genellenebilirlik sınırlıdır.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="42-literatürdeki-başlıca-boşluklar">4.2. Literatürdeki Başlıca Boşluklar <a class="heading-anchor" href="#42-literatürdeki-başlıca-boşluklar" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Kesitsel tasarım ağırlığı:</strong> Çalışmaların büyük çoğunluğu tek zamanlı anketlere dayanmaktadır; boylamsal (<em>longitudinal</em>) ve müdahale öncesi/sonrası (<em>pre/post</em>) kurumsal iyileştirme çalışmaları yok denecek kadar azdır.</li>
+<li><strong>Sağlık ve eğitim bilimleri yoğunlaşması:</strong> Güncel uluslararası ve nitel yayınların önemli bölümü hemşirelik, ebelik ve tıp fakültelerine odaklanmaktadır. Mühendislik, temel bilimler, güzel sanatlar, hukuk ve meslek yüksekokulları için karşılaştırmalı ampirik veri görece zayıftır.</li>
+<li><strong>Lisans ve öğrenci–öğrenci (akran) ekseninde veri eksikliği:</strong> Akademisyenler üzerine onlarca nicel çalışma bulunmasına karşın lisans öğrencileri, öğrenci toplulukları, laboratuvar takımları ve dijital/kapalı mesajlaşma gruplarındaki akran zorbalığına odaklanan doğrulanmış ampirik çalışmalar oldukça sınırlıdır.</li>
+<li><strong>Vakıf üniversiteleri ve güvencesiz kadrolarda temsil açığı:</strong> Çoğu çalışma devlet üniversiteleri üzerine yoğunlaşmıştır; vakıf üniversitelerinde sözleşmeli/bursiyer statüdeki personelin, misilleme kaygısı nedeniyle araştırmalara katılım eşiği daha yüksektir.</li>
+<li><strong>Bildirim sonrası koruma ve yaptırım etkinliği verisi:</strong> Çapar (2025) gibi hukuki incelemeler usul sorunlarını göstermekle birlikte, üniversite mobbing kurullarının yıllık anonim başvuru/sonuç istatistikleri büyük ölçüde kamuya açık değildir.</li>
+<li><strong>Standartlaşmamış eşik ve yaygınlık raporlaması:</strong> Erdemir'in (2019) aktardığı <strong>%4 ile %100</strong> arasındaki geniş mağduriyet aralığı, çalışmalar arasında kullanılan ölçek ve kesim noktası farklılıklarından kaynaklanmaktadır; meta-analitik karşılaştırılabilirlik düşüktür.</li>
+</ol>
+
+<hr>
+
+<h2 id="5-depodaki-kök-neden-ve-taksonomi-kodlarıyla-çapraz-bağlantılar">5. Depodaki Kök Neden ve Taksonomi Kodlarıyla Çapraz Bağlantılar <a class="heading-anchor" href="#5-depodaki-kök-neden-ve-taksonomi-kodlarıyla-çapraz-bağlantılar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Doğrulanmış literatür bulguları, bu depodaki yapısal taksonomi ve kök neden çerçevesiyle aşağıdaki biçimde örtüşmektedir:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Literatürdeki Tekrarlayan Bulgu</th><th style="text-align:left">Depodaki Taksonomi Kodu ve Dosyası</th><th style="text-align:left">Bağlantılı Kök Neden</th><th style="text-align:left">İlgili Çözüm Tasarımı / Araç</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">Danışmanlık ihmali, yük/yükselme baskısı kaynaklı süreç aksamaları ve doktora öğrencilerinde yüksek mobbing (Güler vd., 2021; Özcan vd., 2026)</td><td style="text-align:left"><code>OA-02</code> (Tez ve Danışmanlık Kilidi), <code>OA-03</code> (Kapsam Dışı Angarya) — <a href="../vaka-taksonomisi/ogrenci-akademisyen.html">Öğrenci–Akademisyen Ekseni</a></td><td style="text-align:left">Makro 1 (Tekelci bağımlılık), Makro 4 (Nicel baskı ve güvencesizlik) — <a href="../kok-neden-analizi/makro-yapisal-faktorler.html">Makro Faktörler</a></td><td style="text-align:left"><a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Değişiklik Protokolü</a></td></tr>
+<tr><td style="text-align:left">Öğrenci/asistan emeğinden haksız yararlanma ve bilimsel yanıltma (Güler vd., 2021)</td><td style="text-align:left"><code>OA-06</code> (Öğrenci Emeğinin Haksız Sahiplenilmesi) — <a href="../vaka-taksonomisi/ogrenci-akademisyen.html">Öğrenci–Akademisyen Ekseni</a>; <code>AA-03</code> (Haksız Yazarlık ve Proje Emeği Gaspı) — <a href="../vaka-taksonomisi/akademisyen-akademisyen.html">Akademisyen–Akademisyen Ekseni</a></td><td style="text-align:left">Makro 2 (Şeffaflık boşluğu), Makro 4 (Nicel yayın baskısı) — <a href="../kok-neden-analizi/makro-yapisal-faktorler.html">Makro Faktörler</a></td><td style="text-align:left"><a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a></td></tr>
+<tr><td style="text-align:left">Dikey/yönetici kaynaklı mobbing (%68,8; Öztürk, 2019), izolasyon, kaynak esirgenmesi ve araştırma görevlilerinde yüksek risk (Seçkin-Çelik ve Minibaş-Poussard, 2017; Önder ve Cemaloğlu, 2025; Özcan vd., 2026)</td><td style="text-align:left"><code>AA-01</code>, <code>AA-02</code>, <code>AA-04</code>, <code>AA-05</code> — <a href="../vaka-taksonomisi/akademisyen-akademisyen.html">Akademisyen–Akademisyen Ekseni</a></td><td style="text-align:left">Makro 1 (Güç yoğunlaşması), Makro 3 (Çıkar çatışmalı denetim), Mikro 1 (Geleneksel otorite) — <a href="../kok-neden-analizi/mikro-davranissal-faktorler.html">Mikro Faktörler</a></td><td style="text-align:left"><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a>, <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">Kampüs İklim Anketi</a></td></tr>
+<tr><td style="text-align:left">İdari personelde yüksek mağduriyet, uzun çalışma saati ve yönetici korkusu (Fırat vd., 2018; Duman ve Şahin, 2024)</td><td style="text-align:left"><code>ID-01</code> (Statü kırılganlığı), <code>ID-02</code> (Belirsiz görev tanımı), <code>ID-05</code> (Erişim kısıtlaması) — <a href="../vaka-taksonomisi/idari-surecler.html">İdari Süreçler</a></td><td style="text-align:left">Makro 2 (Şeffaflık boşluğu), Makro 4 (Kaynak darlığı), Mikro 5 (Misilleme kaygısı)</td><td style="text-align:left"><a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">Kampüs İklim Anketi</a>, <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a></td></tr>
+<tr><td style="text-align:left">Sessiz kalma (%55,6; Öztürk, 2019), sessiz istifa (Bilgiç vd., 2026) ve üniversite mobbing kurullarının istişari/etkisiz niteliği (Çapar, 2025)</td><td style="text-align:left"><code>ID-03</code>, <code>ID-04</code> (Bürokratik oyalama / cevapsız bırakma) — <a href="../vaka-taksonomisi/idari-surecler.html">İdari Süreçler</a>; <code>AA-06</code> (Misilleme soruşturması) — <a href="../vaka-taksonomisi/akademisyen-akademisyen.html">Akademisyen–Akademisyen Ekseni</a></td><td style="text-align:left">Makro 3 (Çıkar çatışmalı denetim ve cezasızlık algısı), Mikro 5 (Seyirci etkisi ve misilleme kaygısı)</td><td style="text-align:left"><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a></td></tr>
+<tr><td style="text-align:left">Siber mobbing ve çevrim içi kanallardan baskı (Önder ve Cemaloğlu, 2025; Özcan vd., 2026)</td><td style="text-align:left"><code>AD-04</code> (Kapalı mesajlaşma gruplarında dışlama), <code>AD-05</code> (Çevrim içi ifşa) — <a href="../vaka-taksonomisi/akran-ve-dijital-zorbalik.html">Akran ve Dijital Zorbalık</a></td><td style="text-align:left">Makro 5 (Dijital ortamların denetimsizliği) — <a href="../kok-neden-analizi/makro-yapisal-faktorler.html">Makro Faktörler</a></td><td style="text-align:left"><a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları</a></td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<p><em>İlgili birincil mevzuat ve tarama portalları için <a href="../kaynakca/resmi-raporlar-ve-makaleler.html">Resmî Kaynaklar, Mevzuat ve Araştırma Rehberi</a> belgesine bakabilirsiniz.</em></p>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="psikolojik-etki-ve-kurumsal-maliyet.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Akademik Mobbing: Ölçüm Ölçekleri, Bireysel Etkiler ve Kurumsal/Makroekonomik Maliyetler</span></a><a class="pager-next" href="turkiye-universite-politika-ve-birimleri.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Türkiye&#x27;deki Üniversitelerde Psikolojik Taciz (Mobbing) ile Mücadele Politikaları, Birimleri ve Yapısal Kıyaslama Raporu</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-özet-ve-tarama-kapsamı">1. Özet ve Tarama Kapsamı</a></li>
+<li class="toc-h3"><a href="#temel-tarama-veritabanları-ve-anahtar-kelimeler">Temel Tarama Veritabanları ve Anahtar Kelimeler</a></li>
+<li class="toc-h2"><a href="#2-doğrulanmış-ampirik-makaleler-ve-tezler-tablosu">2. Doğrulanmış Ampirik Makaleler ve Tezler Tablosu</a></li>
+<li class="toc-h2"><a href="#3-öne-çıkan-temalar-ve-tekrarlayan-yapısal-bulgular">3. Öne Çıkan Temalar ve Tekrarlayan Yapısal Bulgular</a></li>
+<li class="toc-h3"><a href="#31-hiyerarşik-dikey-mobbingin-baskınlığı">3.1. Hiyerarşik / Dikey Mobbingin Baskınlığı</a></li>
+<li class="toc-h3"><a href="#32-erken-kariyer-doktora-ve-idari-statü-kırılganlığı">3.2. Erken Kariyer, Doktora ve İdari Statü Kırılganlığı</a></li>
+<li class="toc-h3"><a href="#33-danışmanlık-ihmali-kaynak-esirgenmesi-ve-emek-istismarı">3.3. Danışmanlık İhmali, Kaynak Esirgenmesi ve Emek İstismarı</a></li>
+<li class="toc-h3"><a href="#34-psikolojik-sağlık-tükenmişlik-sessizlik-ve-sessiz-istifa">3.4. Psikolojik Sağlık, Tükenmişlik, Sessizlik ve &quot;Sessiz İstifa&quot;</a></li>
+<li class="toc-h3"><a href="#35-kurumsal-başvuru-mekanizmalarındaki-etkinlik-sorunu-ve-siber-boyut">3.5. Kurumsal Başvuru Mekanizmalarındaki Etkinlik Sorunu ve Siber Boyut</a></li>
+<li class="toc-h2"><a href="#4-ölçüm-yöntemleri-ve-literatürdeki-boşluklar">4. Ölçüm Yöntemleri ve Literatürdeki Boşluklar</a></li>
+<li class="toc-h3"><a href="#41-kullanılan-başlıca-ölçüm-araçları">4.1. Kullanılan Başlıca Ölçüm Araçları</a></li>
+<li class="toc-h3"><a href="#42-literatürdeki-başlıca-boşluklar">4.2. Literatürdeki Başlıca Boşluklar</a></li>
+<li class="toc-h2"><a href="#5-depodaki-kök-neden-ve-taksonomi-kodlarıyla-çapraz-bağlantılar">5. Depodaki Kök Neden ve Taksonomi Kodlarıyla Çapraz Bağlantılar</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

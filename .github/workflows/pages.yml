@@ -10,6 +10,12 @@ on:
       - gorseller/**
       - araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/cevrimdisi-olay-gunlugu-ve-tani-araci.html
       - araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py
+      - araclar-ve-sablonlar/dogrulama-araclari/site_uret.py
+      - ornek-vaka-calismalari/**
+      - hizli-basvuru-kartlari/**
+      - SECURITY.md
+      - SUPPORT.md
+      - CHANGELOG.md
       - .github/workflows/pages.yml
   workflow_dispatch:
 

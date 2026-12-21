@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bu dizin, Türkiye&#x27;deki üniversitelerde mobbing üzerine kamuya açık resmî şikâyet istatistiklerini, basına ve TBMM/yargı kayıtlarına yansımış yaşanmış vakaları, anonimleştirilmiş…">
+  <title>Saha İstihbaratı, Şikâyet Analizi ve Veri Değerlendirme Sentezi (saha-istihbarati/) — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Saha İstihbaratı</span><span aria-hidden="true">/</span><span>Saha İstihbaratı, Şikâyet Analizi ve Veri Değerlendirme Sentezi (saha-istihbarati/)</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Saha İstihbaratı</span>
+            <span class="source-pill">saha-istihbarati/README.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-8-saha-istihbaratı-raporu-indeksi">1. 8 Saha İstihbaratı Raporu İndeksi</a></li>
+<li class="toc-h2"><a href="#2-saha-verilerinden-çıkan-en-baskın-10-bulgu">2. Saha Verilerinden Çıkan En Baskın 10 Bulgu</a></li>
+<li class="toc-h2"><a href="#3-saha-verisinde-tespit-edilen-boşluk-repoda-yapılan-somut-güncelleme">3. Saha Verisinde Tespit Edilen Boşluk → Repoda Yapılan Somut Güncelleme</a></li>
+</ul></details>
+          <h1 id="saha-istihbaratı-şikâyet-analizi-ve-veri-değerlendirme-sentezi-saha-istihbarati">Saha İstihbaratı, Şikâyet Analizi ve Veri Değerlendirme Sentezi (<code>saha-istihbarati/</code>) <a class="heading-anchor" href="#saha-istihbaratı-şikâyet-analizi-ve-veri-değerlendirme-sentezi-saha-istihbarati" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<p>Bu dizin, Türkiye'deki üniversitelerde mobbing üzerine kamuya açık <strong>resmî şikâyet istatistiklerini, basına ve TBMM/yargı kayıtlarına yansımış yaşanmış vakaları, anonimleştirilmiş öğrenci/akademisyen/idari personel şikâyet kümelerini, nicel saha anketlerini, dijital itiraf/linç dinamiklerini ve başvuru başarı–başarısızlık otopsisini</strong> bir araya getiren <strong>8 saha istihbaratı raporunu</strong> içerir.</p>
+
+<blockquote>
+<p><strong>KVKK, Anonimlik ve Doğruluk İlkesi:</strong> Tüm raporlarda sıfır PII (<code>@handle</code>, şahıs adı, e-posta, telefon, TCKN yok) ve sıfır uydurma veri kuralı uygulanmıştır. Açık platformlardaki şikâyetler kullanıcı kimliği ifşa edilmeden tematik kümeler hâlinde sentezlenmiş; basına yansımış vakalar kişi hedef göstermeden yapısal vaka dosyaları (<code>VAKA-01</code>–<code>VAKA-21</code>) olarak modellenmiştir.</p>
+</blockquote>
+
+<h2 id="1-8-saha-istihbaratı-raporu-indeksi">1. 8 Saha İstihbaratı Raporu İndeksi <a class="heading-anchor" href="#1-8-saha-istihbaratı-raporu-indeksi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">#</th><th style="text-align:left">Rapor</th><th style="text-align:left">Kapsam ve Öne Çıkan Veri Hacmi</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center">1</td><td style="text-align:left"><a href="resmi-sikayet-istatistikleri.html">resmi-sikayet-istatistikleri.md</a></td><td style="text-align:left">ALO 170 (<code>2011–2025</code>), KDK (<code>2020–2025</code>), TİHEK (<code>2021–2025</code>), CİMER (<code>2020–2025</code>) ve TBMM Dilekçe Komisyonu'ndan <strong>61 doğrulanmış resmî veri satırı</strong>.</td></tr>
+<tr><td style="text-align:center">2</td><td style="text-align:left"><a href="basina-yansimis-vakalar-analizi.html">basina-yansimis-vakalar-analizi.md</a></td><td style="text-align:left"><code>13/b-4</code> sürgün, asistan hekim nöbet, <code>50/d</code> &amp; vakıf işten çıkarma, kadro/jüri, tez/danışman ve öğrenci/burs eksenlerinde <strong>21 yapısal vaka dosyası</strong> (<code>VAKA-01</code>–<code>VAKA-21</code>).</td></tr>
+<tr><td style="text-align:center">3</td><td style="text-align:left"><a href="ogrenci-sikayet-ve-yorum-analizi.html">ogrenci-sikayet-ve-yorum-analizi.md</a></td><td style="text-align:left">Ekşi Sözlük, Şikayetvar, Reddit ve öğrenci basınında <strong>7 anonimleştirilmiş şikâyet kümesi</strong>, 7 başa çıkma stratejisi ve 22 kodluk taksonomide tespit edilen kör noktalar.</td></tr>
+<tr><td style="text-align:center">4</td><td style="text-align:left"><a href="akademisyen-ve-asistan-tanikliklari.html">akademisyen-ve-asistan-tanikliklari.md</a></td><td style="text-align:left">Eğitim-Sen, EBSAM, Türk Eğitim-Sen, TTB/tabip odaları ve Mobbing ile Mücadele Derneği kaynaklı <strong>7 yıldırma taktiği kümesi</strong> ve 8 öncelikli politika ihtiyacı.</td></tr>
+<tr><td style="text-align:center">5</td><td style="text-align:left"><a href="idari-personel-ve-kirilgan-gruplar-raporu.html">idari-personel-ve-kirilgan-gruplar-raporu.md</a></td><td style="text-align:left"><strong>8 kırılgan grup:</strong> Memur (<code>4/A</code>), <code>4/B</code> sözleşmeli, sürekli işçi (<code>4/D</code>/vakıf), TÜBİTAK/BAP bursiyer, kısmi zamanlı öğrenci, kadın akademisyen/öğrenci, engelli ve uluslararası öğrenci/personel.</td></tr>
+<tr><td style="text-align:center">6</td><td style="text-align:left"><a href="saha-anketleri-ve-nicel-bulgular.html">saha-anketleri-ve-nicel-bulgular.md</a></td><td style="text-align:left"><strong>20 nicel saha çalışması</strong> (8 sendika/meslek örgütü + 12 akademik/tıpta uzmanlık çalışması, <code>2009–2026</code>), metodolojik karşılaştırma ve CSV özet tablosu.</td></tr>
+<tr><td style="text-align:center">7</td><td style="text-align:left"><a href="dijital-sikayet-ve-kampus-dinamikleri.html">dijital-sikayet-ve-kampus-dinamikleri.md</a></td><td style="text-align:left">İtiraf sayfaları, WhatsApp/Telegram/Discord dinamikleri, KVKK Kurul kararları, <code>TCK m. 125/134/135–136/217-A</code>, <code>5651 m. 9</code> iptali sonrası hukuki yollar ve 6 iletişim önerisi.</td></tr>
+<tr><td style="text-align:center">8</td><td style="text-align:left"><a href="basvuru-basari-ve-basarisizlik-otopsisi.html">basvuru-basari-ve-basarisizlik-otopsisi.md</a></td><td style="text-align:left">Başvuruların <strong>en sık 10 ret/başarısızlık nedeni</strong>, kazanan dosyaların <strong>8 ortak özelliği</strong> ve merci bazlı öz-değerlendirme tablosu.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="2-saha-verilerinden-çıkan-en-baskın-10-bulgu">2. Saha Verilerinden Çıkan En Baskın 10 Bulgu <a class="heading-anchor" href="#2-saha-verilerinden-çıkan-en-baskın-10-bulgu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ol>
+<li><strong>Üniversiteler resmî şikâyet sıralamasında ilk üçtedir:</strong> ALO 170 kamu içi mobbing dağılımında üniversite personeli <strong>%6,85</strong> ile hastaneler ve MEB'in ardından 3. sırada; KDK'de "Üniversite ve Fakülteler" idare bazlı olarak 2022'de <strong>1.185 (%6,65)</strong> ve 2024'te <strong>987 (%6,69)</strong> başvuruyla en çok şikâyet edilen 3. idare grubudur (<code>2011–Ağustos 2025</code> ALO 170 toplamı: <strong>164.355</strong> mobbing başvurusu).</li>
+<li><strong>Büyük sessizlik makası:</strong> Geniş örneklemli anketlerde öz-bildirim/davranışsal mağduriyet yüksek (<code>%37–%69</code>; itiraz eden asistan hekim alt grubunda <code>%93</code>) iken <strong>sessiz kalma (<code>%55,6–%82</code>)</strong> ve <strong>etik ihlal bildirmeme (<code>%67</code>)</strong> nedeniyle resmî başvurular buzdağının ucunda kalmaktadır.</li>
+<li><strong>İdari takdir yetkisinin araçsallaştırılması:</strong> İncelenen 21 yapısal vaka dosyasının tamamında (<code>21/21</code>) <code>ID</code> ekseni yer almakta; <code>13/b-4</code> görevlendirme, <code>50/d</code> süre sonu, yıllık sözleşme, ek kadro şartı, burs ve kulüp yönergesi gibi esnek araçlar gerekçesiz kullanılabilmektedir.</li>
+<li><strong>Dikey / yönetici kaynaklı baskı baskındır:</strong> Hem akademik literatür hem sendika verileri, faillerin çoğunluğunun hiyerarşik üstlerden oluştuğunu göstermektedir.</li>
+<li><strong>Kırılganlık güvencesizlikle katlanmaktadır:</strong> <code>50/d</code> araştırma görevlileri, vakıf üniversitesi akademisyenleri (<code>2024–2026</code> gündemine yansıyan toplu fesihler), <code>4/B</code> sözleşmeliler (<code>4</code> yıllık nakil kısıtı), sürekli işçiler, TÜBİTAK/BAP bursiyerleri (<code>5510 m. 5/b</code>), kısmi zamanlı öğrenciler ve uluslararası öğrenciler (<code>337.119</code>, <code>%7,7</code>) çıkış maliyeti en yüksek gruplardır.</li>
+<li><strong>Doğum, hastalık ve bakım izni sonrası yıldırma sistematik risk alanıdır:</strong> İzin dönüşü ders/görev değişikliği, ödenek kesintisi veya dışlama sendika ve TİHEK kayıtlarına defalarca yansımıştır.</li>
+<li><strong>Öğrencilerin görünmez bürokratik ve yoklama/mazeret darboğazları:</strong> Açık platform şikâyetlerinde yoklama/rapor/mazeret sınavı baskısı, öğrenci işleri/enstitü/intibak iletişimsizliği, grup ödevi emeği sömürüsü ve anket/CİMER anonimliği kaygısı tekrarlayan başlıklardır.</li>
+<li><strong>Resmî kanala güvensizlik dijital ifşayı büyütmektedir:</strong> "Ancak viral olunca çözülüyor" algısı öğrencileri itiraf sayfalarına iterken <code>TCK m. 134–136</code> ve <code>KVKK</code> kapsamında ağır karşı hukuki risk üretmektedir.</li>
+<li><strong>Dış denetim etkin ama yavaştır:</strong> Yargı, Danıştay, KDK ve Sayıştay açık hukuka aykırılıkları saptamakta; ancak süreçler uzadığı için kariyer ve psikolojik kayıp tam telafi edilememektedir.</li>
+<li><strong>Usul hataları haklı dosyaları kaybettirmektedir:</strong> EBYS kayıtsızlığı, <code>İYUK</code>/dava/zamanaşımı sürelerinin kaçırılması, vakıf üniversitesi akademik vs. idari görevli mahkeme karışıklığı, TİHEK'te ön başvuru/ayrımcılık temeli eksikliği ve iptal edilmeyen seri işlemler en sık ret nedenleridir.</li>
+</ol>
+
+<h2 id="3-saha-verisinde-tespit-edilen-boşluk-repoda-yapılan-somut-güncelleme">3. Saha Verisinde Tespit Edilen Boşluk → Repoda Yapılan Somut Güncelleme <a class="heading-anchor" href="#3-saha-verisinde-tespit-edilen-boşluk-repoda-yapılan-somut-güncelleme" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Tespit Edilen Saha Boşluğu</th><th style="text-align:left">Repoda Gerçekleştirilen Güncelleme (<code>v1.1</code>)</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">Yoklama, devamsızlık ve mazeret sınavının baskı aracına dönüşmesi</td><td style="text-align:left"><code>OA-07</code> kodu <a href="../vaka-taksonomisi/ogrenci-akademisyen.html">ogrenci-akademisyen.md</a> içine eklendi</td></tr>
+<tr><td style="text-align:left">Görüş, kimlik veya şikâyet/anket geçmişi temelli ayrımcılık ve fişleme kaygısı</td><td style="text-align:left"><code>OA-08</code> kodu <a href="../vaka-taksonomisi/ogrenci-akademisyen.html">ogrenci-akademisyen.md</a> içine eklendi</td></tr>
+<tr><td style="text-align:left"><code>2547</code> m. <code>13/b-4</code> geçici görevlendirme / "sürgün" taktiğinin ayrı kodlanmaması ve dilekçe eksikliği</td><td style="text-align:left"><code>AA-07</code> kodu <a href="../vaka-taksonomisi/akademisyen-akademisyen.html">akademisyen-akademisyen.md</a> içine + <strong>9. dilekçe iskeleti</strong> <a href="../araclar-ve-sablonlar/dilekce-iskeletleri.html">dilekce-iskeletleri.md</a> içine eklendi</td></tr>
+<tr><td style="text-align:left">Doğum, hastalık veya bakım izni sonrası dışlama ve istifaya zorlama</td><td style="text-align:left"><code>AA-08</code> kodu <a href="../vaka-taksonomisi/akademisyen-akademisyen.html">akademisyen-akademisyen.md</a> içine eklendi</td></tr>
+<tr><td style="text-align:left">Grup ödevi/proje emeği sömürüsü ("bedavacılık") ve sosyal izolasyon</td><td style="text-align:left"><code>AD-06</code> kodu <a href="../vaka-taksonomisi/akran-ve-dijital-zorbalik.html">akran-ve-dijital-zorbalik.md</a> içine eklendi</td></tr>
+<tr><td style="text-align:left">Yurt, kampüs ve sınav/kopya ithamı kaynaklı dijital kutuplaşma ve ifşa dalgaları</td><td style="text-align:left"><code>AD-07</code> kodu <a href="../vaka-taksonomisi/akran-ve-dijital-zorbalik.html">akran-ve-dijital-zorbalik.md</a> içine eklendi</td></tr>
+<tr><td style="text-align:left">Öğrenci işleri/enstitü iletişimsizliği, intibak/belge gecikmesi</td><td style="text-align:left"><code>ID-06</code> kodu <a href="../vaka-taksonomisi/idari-surecler.html">idari-surecler.md</a> içine eklendi</td></tr>
+<tr><td style="text-align:left">Engelli (<code>5378</code>/<code>27672</code> RG) ve uluslararası öğrenci/personel erişim ve uyum ihmali</td><td style="text-align:left"><code>ID-07</code> kodu <a href="../vaka-taksonomisi/idari-surecler.html">idari-surecler.md</a> içine eklendi</td></tr>
+<tr><td style="text-align:left">Usul hataları nedeniyle kaybedilen başvurular</td><td style="text-align:left"><a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">basvuru-yol-haritasi.md</a> içine <strong>"Başvuruların En Sık Reddedilme Nedenleri"</strong> kontrol bölümü eklendi</td></tr>
+<tr><td style="text-align:left">Çevrimdışı web aracının yeni örüntü kodlarıyla senkron olması</td><td style="text-align:left"><a href="../../arac.html">cevrimdisi-olay-gunlugu-ve-tani-araci.html</a> <strong>30 kodla</strong> (<code>OA-01..08</code>, <code>AA-01..08</code>, <code>AD-01..07</code>, <code>ID-01..07</code>) güncellendi</td></tr>
+<tr><td style="text-align:left">Doğrulanmış verilerin makinece okunabilir açık veri olarak sunulmaması</td><td style="text-align:left"><a href="../veri-setleri/README.html">veri-setleri/</a> altında 2 doğrulanmış CSV veri seti ve sıfır bağımlılıklı <code>veri_ozetleyici.py</code> CLI aracı oluşturuldu</td></tr>
+</tbody>
+</table></div>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="../arastirmalar/zaman-cizelgesi-ve-donum-noktalari.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Türkiye Yükseköğretiminde Mobbingle Mücadele: Doğrulanmış Mevzuat ve Dönüm Noktaları Zaman Çizelgesi (1981–2026)</span></a><a class="pager-next" href="akademisyen-ve-asistan-tanikliklari.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Akademisyen ve Asistan Tanıklıkları: Sendika, TTB ve Mesleki Saha Raporlarından Yıldırma Taktikleri</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-8-saha-istihbaratı-raporu-indeksi">1. 8 Saha İstihbaratı Raporu İndeksi</a></li>
+<li class="toc-h2"><a href="#2-saha-verilerinden-çıkan-en-baskın-10-bulgu">2. Saha Verilerinden Çıkan En Baskın 10 Bulgu</a></li>
+<li class="toc-h2"><a href="#3-saha-verisinde-tespit-edilen-boşluk-repoda-yapılan-somut-güncelleme">3. Saha Verisinde Tespit Edilen Boşluk → Repoda Yapılan Somut Güncelleme</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

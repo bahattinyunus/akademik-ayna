@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bu kılavuz, tek bir bölümde veya lisansüstü enstitüde büyük bir yeniden yapılanma ya da ek bütçe gerektirmeden 1 akademik dönemlik (14 hafta) önleyici şeffaflık ve iklim iyileştirme…">
+  <title>Bölüm ve Enstitü Pilot Uygulama Kılavuzu (14 Hafta / 1 Akademik Dönem) — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Uygulama Rehberleri</span><span aria-hidden="true">/</span><span>Bölüm ve Enstitü Pilot Uygulama Kılavuzu (14 Hafta / 1 Akademik Dönem)</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Uygulama Rehberleri</span>
+            <span class="source-pill">uygulama-rehberleri/bolum-ve-enstitu-pilot-uygulama-kilavuzu.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-pilotun-genel-yol-haritası-hafta-0-hafta-14">1. Pilotun Genel Yol Haritası (Hafta 0 – Hafta 14)</a></li>
+<li class="toc-h3"><a href="#pilot-asgari-kapsamı">Pilot Asgari Kapsamı</a></li>
+<li class="toc-h2"><a href="#2-hafta-hafta-14-haftalık-uygulama-planı">2. Hafta Hafta 14 Haftalık Uygulama Planı</a></li>
+<li class="toc-h2"><a href="#3-dönem-sonu-k-10-iklim-ölçümü-ve-iklimanalizpy-kullanımı">3. Dönem Sonu k &gt;= 10 İklim Ölçümü ve iklimanaliz.py Kullanımı</a></li>
+<li class="toc-h3"><a href="#31-komut-örnekleri">3.1 Komut Örnekleri</a></li>
+<li class="toc-h3"><a href="#32-k-10-bastırma-ve-çıktı-yorumlama-kuralları">3.2 k &gt;= 10 Bastırma ve Çıktı Yorumlama Kuralları</a></li>
+<li class="toc-h2"><a href="#4-başarı-ölçütleri-kpi-tablosu">4. Başarı Ölçütleri (KPI) Tablosu</a></li>
+<li class="toc-h2"><a href="#5-risk-azaltma-tablosu">5. Risk Azaltma Tablosu</a></li>
+<li class="toc-h2"><a href="#6-dönem-sonu-1-sayfalık-kapanış-raporu-şablonu-özet-iskelet">6. Dönem Sonu 1 Sayfalık Kapanış Raporu Şablonu (Özet İskelet)</a></li>
+</ul></details>
+          <h1 id="bölüm-ve-enstitü-pilot-uygulama-kılavuzu-14-hafta-1-akademik-dönem">Bölüm ve Enstitü Pilot Uygulama Kılavuzu (14 Hafta / 1 Akademik Dönem) <a class="heading-anchor" href="#bölüm-ve-enstitü-pilot-uygulama-kılavuzu-14-hafta-1-akademik-dönem" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<figure class="content-figure"><img src="../../assets/gorseller/seffaf-degerlendirme-ve-es-danismanlik.jpg" alt="Şeffaf değerlendirme rubriği ve eş-danışmanlık illüstrasyonu" loading="lazy"></figure>
+
+<p>Bu kılavuz, tek bir <strong>bölümde veya lisansüstü enstitüde</strong> büyük bir yeniden yapılanma ya da ek bütçe gerektirmeden <strong>1 akademik dönemlik (14 hafta)</strong> önleyici şeffaflık ve iklim iyileştirme pilotunun nasıl kurulacağını, ölçüleceğini ve dönem sonunda Senato'ya nasıl raporlanacağını tanımlar.</p>
+
+<blockquote>
+<p>[!NOTE] Pilot tasarımının temel ilkesi <strong>kişileri denetlemek değil, belirsiz ve kırılgan süreçleri görünür kılmaktır</strong>. Pilot süresince toplanan hiçbir anket veya nabız verisi bireysel performans değerlendirmesi ya da disiplin soruşturması aracı olarak kullanılmaz.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-pilotun-genel-yol-haritası-hafta-0-hafta-14">1. Pilotun Genel Yol Haritası (Hafta 0 – Hafta 14) <a class="heading-anchor" href="#1-pilotun-genel-yol-haritası-hafta-0-hafta-14" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart LR
+    W0[&quot;Hafta 0: Hazırlık ve Kapsam&quot;] --&gt; W1[&quot;Hafta 1–2: Rubrik İlanı ve Açık Arşiv&quot;]
+    W1 --&gt; W3[&quot;Hafta 3–4: Danışman Mutabakatı&quot;]
+    W3 --&gt; W7[&quot;Hafta 7–8: Dönem Ortası Nabız&quot;]
+    W7 --&gt; W12[&quot;Hafta 12–13: k &gt;= 10 İklim Ölçümü&quot;]
+    W12 --&gt; W14[&quot;Hafta 14: iklim_analiz.py ve Kapanış Raporu&quot;]</code></pre></figure>
+
+<h3 id="pilot-asgari-kapsamı">Pilot Asgari Kapsamı <a class="heading-anchor" href="#pilot-asgari-kapsamı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>En az 3–5 ders</strong> (tercihen hem zorunlu hem seçmeli / proje ağırlıklı dersler) — <a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">seffaf-degerlendirme-rubrigi.md</a> uygulaması için.</li>
+<li><strong>Gönüllü lisansüstü danışman–öğrenci çiftleri</strong> (veya enstitü pilotunda ilk yıl/tez başlangıç kohortu) — <a href="../araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.html">danisman-ogrenci-mutabakat-metni.md</a> uygulaması için.</li>
+<li><strong>1 ortak bölüm/enstitü açık arşivi</strong> — <a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">acik-kaynak-arsiv-protokolu.md</a> standardında.</li>
+<li><strong>En az 10 (mümkünse her alt birimde 12+) katılımcılık</strong> anonim iklim anketi havuzu — <code>k &gt;= 10</code> bastırma kurallarının sağlıklı çalışması için.</li>
+</ul>
+
+<hr>
+
+<h2 id="2-hafta-hafta-14-haftalık-uygulama-planı">2. Hafta Hafta 14 Haftalık Uygulama Planı <a class="heading-anchor" href="#2-hafta-hafta-14-haftalık-uygulama-planı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Zaman Aralığı</th><th style="text-align:left">Aşama</th><th style="text-align:left">Somut Eylemler</th><th style="text-align:left">Sorumlu</th><th style="text-align:left">Doğrulama Çıktısı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Hafta 0</strong></td><td style="text-align:left"><strong>Hazırlık ve Yetkilendirme</strong></td><td style="text-align:left">Pilot kapsamı ve gönüllü ders/danışman listesini belirle. Hukuk/ETİK uyumu için <a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html">ornek-universite-yonergesi.md</a> ile çelişmeyen tek sayfalık pilot duyurusunu onayla. Veri toplayacak anket aracında IP, e-posta, öğrenci no ve saat damgası kaydını kapat. <code>k &gt;= 10</code> analizini yürütecek <strong>hiyerarşik çıkar çatışması olmayan</strong> 1–2 kişilik analiz sorumlusunu görevlendir.</td><td style="text-align:left">Bölüm Başkanı / Enstitü Müdürü + Pilot Koordinatörü</td><td style="text-align:left">İmzalı pilot kapsam notu ve anonim anket test çıktısı</td></tr>
+<tr><td style="text-align:left"><strong>Hafta 1</strong></td><td style="text-align:left"><strong>Rubrik ve İtiraz İlanı</strong></td><td style="text-align:left">Pilot derslerin izlencelerinde bileşen ağırlıklarını, mazeret/telafi şartlarını, proje/sunum analitik rubriğini, ekip projelerinde bireysel katkı yöntemini ve gerekçeli not itiraz kanalını yazılı ilan et (<a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">seffaf-degerlendirme-rubrigi.md</a>).</td><td style="text-align:left">İlgili öğretim elemanları</td><td style="text-align:left">LMS'e yüklenmiş eksiksiz ders başı kontrol listeleri</td></tr>
+<tr><td style="text-align:left"><strong>Hafta 2</strong></td><td style="text-align:left"><strong>Açık Kaynak Arşiv Kurulumu</strong></td><td style="text-align:left"><a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">acik-kaynak-arsiv-protokolu.md</a> dizin yapısıyla (<code>oryantasyon/</code>, <code>dersler/</code>, <code>laboratuvar-ve-araclar/</code>, <code>proje-ders-cikarimlari/</code>) arşivi aç. Telif/PII kontrolü yap ve bağlantıyı tüm öğrencilere kapalı mesajlaşma grubu dışı <strong>resmî kurumsal kanalla</strong> duyur.</td><td style="text-align:left">Arşiv gönüllüleri + Bölüm temsilcisi</td><td style="text-align:left">Erişime açık, devir takvimli arşiv bağlantısı</td></tr>
+<tr><td style="text-align:left"><strong>Hafta 3–4</strong></td><td style="text-align:left"><strong>Danışman–Öğrenci Mutabakatı</strong></td><td style="text-align:left">Gönüllü lisansüstü çiftlerle <a href="../araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.html">danisman-ogrenci-mutabakat-metni.md</a> oturumunu tamamla: görüşme sıklığı, geri dönüş SLA'sı, çalışma saatleri/izin sınırları ve varsa eş-danışman / ikinci okuyucu bilgisini yazılılaştır. Enstitüde <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">es-danismanlik-ve-degisiklik-protokolu.md</a> kapsamındaki "onay değil bilgilendirme imzası" ilkesini duyur.</td><td style="text-align:left">Tez danışmanları + Öğrenciler + Enstitü</td><td style="text-align:left">Taraflarca saklanan (açık depoya yüklenmeyen!) mutabakat sayısı</td></tr>
+<tr><td style="text-align:left"><strong>Hafta 5–6</strong></td><td style="text-align:left"><strong>İlk Uygulama ve İletişim Kontrolü</strong></td><td style="text-align:left">Pilot derslerdeki ilk ödev/ara çıktıda rubrik geri bildirimini ve mümkün olan yazılılarda <strong>kör okuma</strong> akışını dene. İlk danışmanlık görüşmesi sonrasında en fazla yarım sayfalık kısa yazılı tutanak rutininin çalışıp çalışmadığını kontrol et (içerik <strong>değil</strong>, yalnızca süreç uyumu izlenir).</td><td style="text-align:left">Pilot Koordinatörü</td><td style="text-align:left">Kısa süreç uyum özeti (PII yok)</td></tr>
+<tr><td style="text-align:left"><strong>Hafta 7–8</strong></td><td style="text-align:left"><strong>Dönem Ortası Nabız (Hızlı Kontrol)</strong></td><td style="text-align:left">3–5 soruluk <strong>tamamen anonim</strong> nabız yoklaması yap: (1) Rubrikler açık ve ulaşılabilir mi? (2) Duyurular kapalı grup dışından paylaşılıyor mu? (3) İtiraz veya danışmanlık destek kanalını biliyor musunuz? (4) Görünür bir darboğaz var mı? Yanıtlar <code>k &gt;= 10</code> sağlanmadan alt kırılımda paylaşılmaz.</td><td style="text-align:left">Bağımsız analiz sorumlusu</td><td style="text-align:left">1 sayfalık dönem ortası iyileştirme notu</td></tr>
+<tr><td style="text-align:left"><strong>Hafta 9–11</strong></td><td style="text-align:left"><strong>Ara Düzeltme ve İtiraz Akışı</strong></td><td style="text-align:left">Dönem ortası nabızda öne çıkan süreç aksaklıklarını (ör. eksik rubrik açıklaması, geciken geri dönüş SLA'sı, arşivde eksik ders rehberi) düzelt. Vize/ara değerlendirme itirazlarında rubrik maddelerine atıflı <strong>yazılı gerekçeli yanıt</strong> standardını işlet.</td><td style="text-align:left">Bölüm / Enstitü yönetimi + Ders sorumluları</td><td style="text-align:left">Kapanan süreç aksaklıkları kaydı</td></tr>
+<tr><td style="text-align:left"><strong>Hafta 12–13</strong></td><td style="text-align:left"><strong>Dönem Sonu <code>k &gt;= 10</code> İklim Ölçümü</strong></td><td style="text-align:left">Final haftası yoğunluğundan hemen önce (sınav haftaları dışında) <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">Anonim Kampüs İklim Anketi</a>'ni (25 Likert madde + 3 isteğe bağlı açık uçlu soru) en az 10 iş günü açık tut. Katılımı artırmak için sınav/not baskısı yaratmadan tarafsız duyuru ve QR bağlantı kullan.</td><td style="text-align:left">Bağımsız analiz sorumlusu</td><td style="text-align:left">Ham anonim CSV (yalnızca analiz sorumlusunda tutulur)</td></tr>
+<tr><td style="text-align:left"><strong>Hafta 14</strong></td><td style="text-align:left"><strong><code>iklim_analiz.py</code> Raporu ve Kapanış</strong></td><td style="text-align:left">Ham CSV'den PII arındırıldığını doğrula; <code>iklim_analiz.py</code> ile Markdown/JSON raporunu üret. Açık uçlu metinlerde yalnızca <code>k &gt;= 10</code> kez tekrarlanan temaları anonim özetle. Sonuçları ve bir sonraki dönem ölçekleme önerisini bölüm kurulu ve gerekiyorsa Senato ile paylaş (<a href="senato-sunum-ve-ikna-paketi.html">senato-sunum-ve-ikna-paketi.md</a>).</td><td style="text-align:left">Bağımsız analiz sorumlusu + Bölüm Başkanı</td><td style="text-align:left">Statik anonim dönem sonu pilot raporu</td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p>[!IMPORTANT] <strong>Hafta 3–4 Gizlilik Uyarısı:</strong> Doldurulmuş <a href="../araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.html">danisman-ogrenci-mutabakat-metni.md</a> belgeleri gerçek ad-soyad ve kurumsal e-posta içerir. Bu belgeler <strong>asla</strong> açık arşivlere, Git depolarına veya herkese açık klasörlere yüklenmez; yalnızca taraflar ve yetkili enstitü birimi tarafından korunaklı ortamda saklanır. Pilot takibinde yalnızca <em>"X / Y çift mutabakat tamamladı"</em> şeklinde toplulaştırılmış sayı tutulur.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="3-dönem-sonu-k-10-iklim-ölçümü-ve-iklimanalizpy-kullanımı">3. Dönem Sonu <code>k &gt;= 10</code> İklim Ölçümü ve <code>iklim_analiz.py</code> Kullanımı <a class="heading-anchor" href="#3-dönem-sonu-k-10-iklim-ölçümü-ve-iklimanalizpy-kullanımı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Dönem sonunda toplanan 25 maddelik (<code>q01</code>–<code>q25</code>, 1–5 Likert) anonim CSV dosyası, sıfır dış bağımlılıklı <a href="../araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html">iklim_analiz.py</a> aracıyla işlenir (<code>pip install</code> gerekmez, Python 3.10+ standart kütüphanesi yeterlidir).</p>
+
+<h3 id="31-komut-örnekleri">3.1 Komut Örnekleri <a class="heading-anchor" href="#31-komut-örnekleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Depo kök dizininde <strong>örnek/kurgusal veriyle</strong> test etmek için:</p>
+
+<p><strong>Windows PowerShell:</strong></p>
+
+<pre class="code-block" data-lang="powershell"><code class="language-powershell">python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv --min-k 10 --format markdown</code></pre>
+
+<p><strong>macOS / Linux / Bash:</strong></p>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py \
+  araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv \
+  --min-k 10 --format markdown</code></pre>
+
+<p><strong>Makinece okunabilir JSON çıktısı</strong> (dönem sonu arşivi ve Senato özeti için):</p>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py \
+  &lt;anonim-pilot-dosyasi.csv&gt; \
+  --min-k 10 --format json</code></pre>
+
+<h3 id="32-k-10-bastırma-ve-çıktı-yorumlama-kuralları">3.2 <code>k &gt;= 10</code> Bastırma ve Çıktı Yorumlama Kuralları <a class="heading-anchor" href="#32-k-10-bastırma-ve-çıktı-yorumlama-kuralları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Birincil bastırma (<code>SUPPRESSED_K10</code>):</strong> Yanıt sayısı <code>n &lt; 10</code> olan birim/alt grup ayrı raporlanmaz; skorları ve tam katılımcı sayısı gizlenir.</li>
+<li><strong>İkincil (tamamlayıcı) bastırma (<code>SUPPRESSED_SECONDARY</code>):</strong> Tam olarak <strong>1 birim</strong> birincil bastırmaya düştüğünde, <code>TUM_BIRIMLER</code> toplamından çıkarma yapılarak gizli birimin geri hesaplanmasını önlemek için <strong>en küçük ikinci birim</strong> araç tarafından otomatik bastırılır.</li>
+<li><strong>Sadece ortalamaya bakma:</strong> Her boyut (<code>A</code>–<code>E</code> ve <code>GENEL</code>) için <strong>Ortalama</strong> yanında <strong>Standart Sapma (<code>SD</code>)</strong>, <strong>Medyan</strong>, <strong><code>IQR</code> (<code>Q3 - Q1</code>)</strong>, <strong><code>Bottom-2-Box</code> (<code>1</code> veya <code>2</code> seçilme yüzdesi)</strong> ve iç tutarlılık için <strong>Cronbach Alfa (<code>α</code>)</strong> birlikte yorumlanır. Yüksek <code>Bottom-2-Box</code> oranı, ortalama yüksek görünse bile belirli bir alt kümede ciddi sorun sinyali verebilir.</li>
+<li><strong>Eylem eşikleri</strong> (<a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">kampus-iklim-anketi.md</a>):</li>
+</ol>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">Boyut Ortalaması ($S$)</th><th style="text-align:left">Risk Düzeyi</th><th style="text-align:left">Pilot Sonrası Önerilen Adım</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center"><strong>4.00 – 5.00</strong></td><td style="text-align:left">Düşük risk (sağlıklı)</td><td style="text-align:left">İyi uygulamayı belgele; diğer bölüm/enstitülere yaygınlaştır.</td></tr>
+<tr><td style="text-align:center"><strong>3.00 – 3.99</strong></td><td style="text-align:left">Orta / İzleme</td><td style="text-align:left">İlgili boyutta (rubrik, arşiv, görev adaleti vb.) hedefe yönelik iyileştirme yap; 1 dönem sonra yeniden ölç.</td></tr>
+<tr><td style="text-align:center"><strong>2.00 – 2.99</strong></td><td style="text-align:left">Yüksek risk</td><td style="text-align:left">Bağımsız <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlık/destek kanalı</a> eşliğinde gizli odak grup, prosedür denetimi ve eğitim başlat.</td></tr>
+<tr><td style="text-align:center"><strong>1.00 – 1.99</strong></td><td style="text-align:left">Kritik sistemik sinyal</td><td style="text-align:left">Üst yönetim ve bağımsız kurul müdahalesi, geçici koruyucu tedbirler ve yapısal yeniden tasarım (ör. zorunlu eş-danışmanlık, dış jüri).</td></tr>
+</tbody>
+</table></div>
+
+<ol>
+<li><strong>Açık uçlu yanıtlar (<code>q26</code>–<code>q28</code>):</strong> Ham metinler hiçbir kurula veya öğretim elemanına verilmez. Yalnızca <code>k &gt;= 10</code> farklı katılımcıda tekrarlayan yapısal temalar anonim olarak özetlenir; kişi veya laboratuvar tahmin ettiren ayrıntılar çıkarılır.</li>
+</ol>
+
+<hr>
+
+<h2 id="4-başarı-ölçütleri-kpi-tablosu">4. Başarı Ölçütleri (KPI) Tablosu <a class="heading-anchor" href="#4-başarı-ölçütleri-kpi-tablosu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p>Pilot başarısını değerlendirirken uydurma hedef yüzdeler yerine <strong>başlangıç ölçümü (baseline) → iyileşme yönü / süreç bütünlüğü</strong> izlenir. Kurum isterse kendi başlangıç verisine göre ikinci dönem için sayısal eşikler belirler.</p>
+</blockquote>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">KPI Alanı</th><th style="text-align:left">Gösterge Tanımı</th><th style="text-align:left">Veri Kaynağı / Hesaplama</th><th style="text-align:left">Sıklık</th><th style="text-align:left">Hedef Yön / Pilot Eşiği</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Rubrik Şeffaflığı</strong></td><td style="text-align:left">Dönem başında eksiksiz kontrol listesi ve rubrik yayımlanan pilot ders oranı</td><td style="text-align:left">LMS / bölüm koordinasyonu kaydı</td><td style="text-align:left">Hafta 1</td><td style="text-align:left">Pilot kapsamındaki derslerin tamamında ilan</td></tr>
+<tr><td style="text-align:left"><strong>İtiraz Kalitesi</strong></td><td style="text-align:left">Süresi içinde ve rubrik maddelerine atıflı <strong>yazılı gerekçeli</strong> yanıtlanan not itirazı oranı</td><td style="text-align:left">Bölüm sekreteryası anonim süreç özeti (kişi adı olmadan)</td><td style="text-align:left">Ara ve dönem sonu</td><td style="text-align:left">Önceki döneme göre artış; muğlak ("yetersiz") yanıtın sıfırlanması</td></tr>
+<tr><td style="text-align:left"><strong>İkinci Okuyucu Kalibrasyonu</strong></td><td style="text-align:left">Anlaşmazlık sonrası bağımsız ikinci okuyucuya giden dosya sayısı ve not değişim oranı</td><td style="text-align:left">Anonim özet tablo (<code>k &gt;= 10</code> sağlanmazsa yalnız genel sayı)</td><td style="text-align:left">Dönem sonu</td><td style="text-align:left">Kalibrasyon sinyali olarak izleme (ceza aracı değil)</td></tr>
+<tr><td style="text-align:left"><strong>Danışmanlık Mutabakatı</strong></td><td style="text-align:left">Yazılı mutabakat tamamlayan ve dönem sonu en az 1 yazılı ilerleme tutanağı düzenleyen gönüllü çift oranı</td><td style="text-align:left">Enstitü toplulaştırılmış takip çizelgesi (belge içeriği hariç)</td><td style="text-align:left">Hafta 4 ve Hafta 14</td><td style="text-align:left">Gönüllü grupta yüksek tamamlama ve SLA netliği</td></tr>
+<tr><td style="text-align:left"><strong>Danışman Değişikliği Süreç Hızı</strong></td><td style="text-align:left">Talep varsa "onay değil bilgilendirme" ilkesiyle sonuçlanma süresi (<code>&lt;= 15 iş günü</code> hedefi)</td><td style="text-align:left">Enstitü anonim süreç kaydı</td><td style="text-align:left">Talep oldukça</td><td style="text-align:left">Tıkanan dosya sayısının azalması; 60./180. gün takip planlaması</td></tr>
+<tr><td style="text-align:left"><strong>Açık Arşiv Erişimi</strong></td><td style="text-align:left">Güncel rehberi bulunan zorunlu ders sayısı ve devir-teslim sorumlusu tanımlama durumu</td><td style="text-align:left">Açık arşiv <code>README.md</code> ve dizin kontrolü</td><td style="text-align:left">Hafta 2 ve Hafta 14</td><td style="text-align:left">Pilot dönem sonunda ≥ 2 yeni gönüllüye devir hazırlığı</td></tr>
+<tr><td style="text-align:left"><strong>İklim Skoru — Şeffaflık &amp; Güven</strong></td><td style="text-align:left">Boyut A (<code>q01</code>–<code>q05</code>), Boyut D (<code>q16</code>–<code>q20</code>) ve Boyut E (<code>q21</code>–<code>q25</code>) ortalama, medyan, <code>IQR</code> ve <code>Bottom-2-Box</code> değerleri</td><td style="text-align:left"><code>iklim_analiz.py</code> (<code>--min-k 10</code>)</td><td style="text-align:left">Dönem sonu (sonraki dönemlerle kıyas)</td><td style="text-align:left">Baz ölçümün oluşması; takip dönemlerinde <code>Bottom-2-Box</code> düşüşü</td></tr>
+<tr><td style="text-align:left"><strong>Gizlilik &amp; Misilleme Güvencesi</strong></td><td style="text-align:left">Gizlilik ihlali, anonimlik şikâyeti veya pilot kaynaklı misilleme bildirimi sayısı</td><td style="text-align:left">Bağımsız analiz sorumlusu / destek kanalı</td><td style="text-align:left">Pilot boyunca</td><td style="text-align:left"><strong>0</strong> gizlilik ihlali</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="5-risk-azaltma-tablosu">5. Risk Azaltma Tablosu <a class="heading-anchor" href="#5-risk-azaltma-tablosu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Risk</th><th style="text-align:center">Olasılık / Etki</th><th style="text-align:left">Belirti</th><th style="text-align:left">Önleyici Kontrol</th><th style="text-align:left">Müdahale / Eskalasyon</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>1. Katılımın <code>n &lt; 10</code> kalması</strong></td><td style="text-align:center">Orta / Yüksek</td><td style="text-align:left">Anket kapanışına 3 gün kala yanıt sayısının 10'un altında olması</td><td style="text-align:left">Süreçte IP/e-posta kapalı olduğunu açıkça duyur; sınav dışı zamanda 10 iş günü pencere aç; küçük alt grupları en baştan bölüm/enstitü düzeyinde birleştir.</td><td style="text-align:left">Anket süresini 5 iş günü uzat. Yine <code>n &lt; 10</code> kalırsa alt birim skorunu <strong>kesinlikle yayımlama</strong>; yalnız katılım darboğazını raporla.</td></tr>
+<tr><td style="text-align:left"><strong>2. İkincil bastırma yoluyla geri hesaplama</strong></td><td style="text-align:center">Orta / Yüksek</td><td style="text-align:left">1 alt birim bastırıldığı hâlde genel toplamın ve diğer birimlerin açık olması</td><td style="text-align:left">Raporlamayı manuel Excel yerine doğrudan <code>iklim_analiz.py --min-k 10</code> ile üret; 2×2 çapraz tablo gerekiyorsa üst birime birleştir.</td><td style="text-align:left">Eksik maskeleme şüphesi varsa raporu yayımlamadan durdur; yalnızca <code>TUM_BIRIMLER</code> özetini yayınla.</td></tr>
+<tr><td style="text-align:left"><strong>3. Anketin "şikâyet kutusuna" dönüşmesi / kişi hedef gösterme</strong></td><td style="text-align:center">Orta / Orta</td><td style="text-align:left">Açık uçlu metinlerde (<code>q26</code>–<code>q28</code>) öğretim elemanı veya öğrenci adı yazılması</td><td style="text-align:left">Soru metinlerine açık uyarı ekle: <em>"Kişi adı veya kimliği açığa çıkarıcı ayrıntı yazmayın."</em> Ham metinlere sadece bağımsız analiz ekibi erişsin.</td><td style="text-align:left">Ad/kimlik içeren kısımları analiz öncesi maskele veya rapordan tamamen çıkar; ciddi ihlal şüphesi varsa resmî yönlendirme bilgilerini genel kanaldan hatırlat.</td></tr>
+<tr><td style="text-align:left"><strong>4. "Fazla bürokrasi / angarya" tepkisi</strong></td><td style="text-align:center">Yüksek / Orta</td><td style="text-align:left">Öğretim elemanlarının rubrik veya mutabakat doldurmaktan çekinmesi</td><td style="text-align:left">Tüm bölüm yerine <strong>3–5 gönüllü dersle</strong> başla; yarım sayfalık sade şablonlar kullan; eski belgeleri sıfırdan yazmak yerine mevcut izlenceye rubrik eki yap.</td><td style="text-align:left">Dönem ortası nabızda en çok zaman alan adımı sadeleştir; kazanılan itiraz/tekrar açıklama zamanını paylaş.</td></tr>
+<tr><td style="text-align:left"><strong>5. Misilleme algısı veya güvensizlik</strong></td><td style="text-align:center">Düşük–Orta / Yüksek</td><td style="text-align:left">"Bunu doldurursam notum/tezim etkilenir" kaygısıyla düşük katılım veya kaçınma</td><td style="text-align:left">Ham veriyi bölüm başkanına/danışmana açma; anketi not ilan döneminden önce uygula; mutabakat veya itiraz sonrası olası değişikliklerde bağımsız ikinci okuyucu güvencesini duyur.</td><td style="text-align:left">Somut misilleme şüphesi bildirilirse süreci derhâl <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlık modeli</a> ilkelerine göre bağımsız üst merciye / destek kanalına yönlendir.</td></tr>
+<tr><td style="text-align:left"><strong>6. Açık arşive telifli veya PII içerikli dosya yüklenmesi</strong></td><td style="text-align:center">Orta / Yüksek</td><td style="text-align:left">İzinsiz sınav kâğıdı, öğrenci numaralı liste veya ad-soyadlı tutanak eklenmesi</td><td style="text-align:left">Yükleme öncesi kısa telif/PII kontrol listesi uygula; yöneticilik yetkisini tek kişide toplama; her dosya için kaynak/izin notu iste.</td><td style="text-align:left">İlgili dosyayı derhâl yayından kaldır, sürüm geçmişini temizle ve telif/gizlilik kuralını arşiv <code>README.md</code> dosyasında yenile.</td></tr>
+<tr><td style="text-align:left"><strong>7. Dönem sonu devir kopukluğu</strong></td><td style="text-align:center">Orta / Orta</td><td style="text-align:left">Pilot bittikten sonra rubrik ve açık arşivin takip edilmemesi</td><td style="text-align:left">Hafta 14 kapanış toplantısında bir sonraki dönemin koordinatörünü ve en az 2 arşiv gönüllüsünü yazılı belirle.</td><td style="text-align:left">Başarılı pratikleri bölüm kalite/akreditasyon öz değerlendirme raporuna ve Senato gündemine bağla.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="6-dönem-sonu-1-sayfalık-kapanış-raporu-şablonu-özet-iskelet">6. Dönem Sonu 1 Sayfalık Kapanış Raporu Şablonu (Özet İskelet) <a class="heading-anchor" href="#6-dönem-sonu-1-sayfalık-kapanış-raporu-şablonu-özet-iskelet" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Pilot sonunda bölüm kurulu veya Senato'ya sunulacak raporda şu 6 başlık yer almalıdır (sıfır PII, <code>k &gt;= 10</code> uyumlu):</p>
+
+<ol>
+<li><strong>Pilot Kapsamı:</strong> Pilot birimi, dönem, kapsanan ders sayısı ve gönüllü danışman–öğrenci çift sayısı (yalnızca toplam sayı).</li>
+<li><strong>Tamamlanan Süreç Çıktıları:</strong> Rubrik ilan oranı, açık arşiv dizin durumu, dönem ortası nabızda kapatılan aksaklıklar.</li>
+<li><strong>İklim Anketi Özeti:</strong> <code>iklim_analiz.py --min-k 10</code> çıktısından alınan boyut bazlı Ortalama / <code>SD</code> / Medyan / <code>IQR</code> / <code>Bottom-2-Box</code> / <code>α</code> tablosu ve bastırılan birimlerin <code>SUPPRESSED_K10</code> / <code>SUPPRESSED_SECONDARY</code> notu.</li>
+<li><strong>Açık Uçlu Tema Özeti:</strong> Yalnızca <code>k &gt;= 10</code> farklı yanıtta tekrarlanan yapısal temalar (ham alıntı yok).</li>
+<li><strong>Alınan Dersler ve Risk Kaydı:</strong> Çalışan uygulamalar, sadeleştirilmesi gereken adımlar, varsa gizlilik/süreç notları.</li>
+<li><strong>Sonraki Dönem Karar Önerisi:</strong> Devam / düzeltme / fakülte veya üniversite geneline yayılım önerisi (ilgili sunum için bkz. <a href="senato-sunum-ve-ikna-paketi.html">senato-sunum-ve-ikna-paketi.md</a>).</li>
+</ol>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="README.html"><span class="pager-dir">← Önceki</span><span class="pager-title">akademik-ayna Kurumsal ve Akademik Uygulama Rehberleri</span></a><a class="pager-next" href="kriz-ve-basvuru-akisi-protokolu.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Kampüs Ombudsmanlığı ve Destek Birimi Kriz ve Başvuru Akışı Protokolü (0–180. Gün SOP)</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-pilotun-genel-yol-haritası-hafta-0-hafta-14">1. Pilotun Genel Yol Haritası (Hafta 0 – Hafta 14)</a></li>
+<li class="toc-h3"><a href="#pilot-asgari-kapsamı">Pilot Asgari Kapsamı</a></li>
+<li class="toc-h2"><a href="#2-hafta-hafta-14-haftalık-uygulama-planı">2. Hafta Hafta 14 Haftalık Uygulama Planı</a></li>
+<li class="toc-h2"><a href="#3-dönem-sonu-k-10-iklim-ölçümü-ve-iklimanalizpy-kullanımı">3. Dönem Sonu k &gt;= 10 İklim Ölçümü ve iklimanaliz.py Kullanımı</a></li>
+<li class="toc-h3"><a href="#31-komut-örnekleri">3.1 Komut Örnekleri</a></li>
+<li class="toc-h3"><a href="#32-k-10-bastırma-ve-çıktı-yorumlama-kuralları">3.2 k &gt;= 10 Bastırma ve Çıktı Yorumlama Kuralları</a></li>
+<li class="toc-h2"><a href="#4-başarı-ölçütleri-kpi-tablosu">4. Başarı Ölçütleri (KPI) Tablosu</a></li>
+<li class="toc-h2"><a href="#5-risk-azaltma-tablosu">5. Risk Azaltma Tablosu</a></li>
+<li class="toc-h2"><a href="#6-dönem-sonu-1-sayfalık-kapanış-raporu-şablonu-özet-iskelet">6. Dönem Sonu 1 Sayfalık Kapanış Raporu Şablonu (Özet İskelet)</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

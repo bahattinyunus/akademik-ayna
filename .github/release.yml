@@ -1,0 +1,34 @@
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+      - duplicate
+      - invalid
+  categories:
+    - title: İçerik
+      labels:
+        - icerik
+        - dokumantasyon
+        - documentation
+        - oruntu
+        - cozum-onerisi
+    - title: Araçlar
+      labels:
+        - araclar
+        - scripts
+        - enhancement
+        - bug
+    - title: Veri
+      labels:
+        - veri
+        - veri-duzeltme
+        - kaynak
+    - title: Altyapı
+      labels:
+        - altyapi
+        - ci
+        - github-actions
+        - dependencies
+    - title: Diğer Değişiklikler
+      labels:
+        - "*"

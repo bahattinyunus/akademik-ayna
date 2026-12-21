@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bu uygulama rehberi; öğrenci kulüpleri, yarışma/proje takımları ve laboratuvar gruplarının devrecilik, kaynak tekeli, dijital hedef gösterme ve keyfî görev dağılımını (AD-01, AD-02, AD-03,…">
+  <title>Öğrenci Kulübü, Proje Takımı ve Laboratuvar Grubu Kurulum Kiti — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Uygulama Rehberleri</span><span aria-hidden="true">/</span><span>Öğrenci Kulübü, Proje Takımı ve Laboratuvar Grubu Kurulum Kiti</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Uygulama Rehberleri</span>
+            <span class="source-pill">uygulama-rehberleri/ogrenci-kulubu-kurulum-kiti.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-hızlı-kurulum-özeti-7-günlük-plan">1. Hızlı Kurulum Özeti: 7 Günlük Plan</a></li>
+<li class="toc-h2"><a href="#2-davranış-kurallarını-tüzüğe-uyarlama">2. Davranış Kurallarını Tüzüğe Uyarlama</a></li>
+<li class="toc-h2"><a href="#3-yönetim-kurulu-dışı-güvenilir-iletişim-kişisi-seçimi-ve-ilanı">3. Yönetim Kurulu Dışı Güvenilir İletişim Kişisi Seçimi ve İlanı</a></li>
+<li class="toc-h3"><a href="#seçim-ölçütleri">Seçim Ölçütleri</a></li>
+<li class="toc-h3"><a href="#görev-sınırları-ve-duyuru-şablonu">Görev Sınırları ve Duyuru Şablonu</a></li>
+<li class="toc-h2"><a href="#4-dijital-kanal-kuralları">4. Dijital Kanal Kuralları</a></li>
+<li class="toc-h2"><a href="#5-açık-arşiv-başlatma">5. Açık Arşiv Başlatma</a></li>
+<li class="toc-h3"><a href="#açılışta-3-zorunlu-kontrol">Açılışta 3 Zorunlu Kontrol</a></li>
+<li class="toc-h2"><a href="#6-görev-devir-teslim-takvimi">6. Görev Devir-Teslim Takvimi</a></li>
+<li class="toc-h2"><a href="#7-dönemlik-5-soruluk-anonim-nabız-yoklaması">7. Dönemlik 5 Soruluk Anonim Nabız Yoklaması</a></li>
+<li class="toc-h3"><a href="#form-ayarları-ve-gizlilik-kuralları">Form Ayarları ve Gizlilik Kuralları</a></li>
+<li class="toc-h3"><a href="#5-soru-1-kesinlikle-katılmıyorum-5-kesinlikle-katılıyorum">5 Soru (1: Kesinlikle Katılmıyorum — 5: Kesinlikle Katılıyorum)</a></li>
+<li class="toc-h2"><a href="#ilgili-proje-belgeleri">İlgili Proje Belgeleri</a></li>
+</ul></details>
+          <h1 id="öğrenci-kulübü-proje-takımı-ve-laboratuvar-grubu-kurulum-kiti">Öğrenci Kulübü, Proje Takımı ve Laboratuvar Grubu Kurulum Kiti <a class="heading-anchor" href="#öğrenci-kulübü-proje-takımı-ve-laboratuvar-grubu-kurulum-kiti" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<p>Bu uygulama rehberi; öğrenci kulüpleri, yarışma/proje takımları ve laboratuvar gruplarının devrecilik, kaynak tekeli, dijital hedef gösterme ve keyfî görev dağılımını (<code>AD-01</code>, <code>AD-02</code>, <code>AD-03</code>, <code>AD-04</code>, <code>OA-03</code>) önlemek amacıyla <strong>7 günde</strong> temel güven ve şeffaflık altyapısını kurması için hazırlanmış operasyonel bir kittir.</p>
+
+<blockquote>
+<p><strong>Kapsam ve Gizlilik Notu:</strong> Bu belge yalnızca gönüllü topluluk yönetişimi ve önleyici iklim tasarımı sunar; disiplin cezası veya hukuki mütalaa yerine geçmez. Metindeki tüm şablonlar yer tutucu niteliğindedir; gerçek kişi, öğrenci numarası, ekran görüntüsü veya kişisel veri (PII) içermez.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-hızlı-kurulum-özeti-7-günlük-plan">1. Hızlı Kurulum Özeti: 7 Günlük Plan <a class="heading-anchor" href="#1-hızlı-kurulum-özeti-7-günlük-plan" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Gün</th><th style="text-align:left">Aşama ve Somut Aksiyon</th><th style="text-align:left">Sorumlu Rol</th><th style="text-align:left">Çıktı (Doğrulanabilir Teslim)</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Gün 1</strong></td><td style="text-align:left"><a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Davranış Kuralları</a> şablonunu topluluk/takım tüzüğüne uyarla; kapsam, kademeli yanıt ve yönetim çekilme maddelerini ekle.</td><td style="text-align:left">Topluluk Başkanı / Takım Kaptanı + 1 Yönetim Dışı Üye</td><td style="text-align:left">Tarihli ve sürümlü <code>davranis-kurallari.md</code> taslağı (genel onay gündemine hazır).</td></tr>
+<tr><td style="text-align:left"><strong>Gün 2</strong></td><td style="text-align:left"><strong>Yönetim kurulu dışı</strong> en az 1 (toplamda en az 2) güvenilir iletişim kişisi seç; görev sınırlarını, gizlilik ilkesini ve çıkar çatışmasında çekilme kuralını yazılılaştır.</td><td style="text-align:left">Tüm Üyeler (oylama/mutabakat) + Akademik Danışman bilgilendirmesi</td><td style="text-align:left">İsim/rol ve güvenli iletişim kanalı yazılı tek sayfalık duyuru metni.</td></tr>
+<tr><td style="text-align:left"><strong>Gün 3</strong></td><td style="text-align:left">Tüm dijital kanalları (mesajlaşma, e-posta, Git deposu, ortak sürücü) envantere al; dijital kanal kurallarını ve mesai/sınav haftası iletişim sınırlarını belirle.</td><td style="text-align:left">İletişim / Medya Sorumlusu + Depo Yöneticisi</td><td style="text-align:left">Sabitlenmiş dijital kanal kural kartı ve açık yetki listesi (kim hangi kanala yönetici?).</td></tr>
+<tr><td style="text-align:left"><strong>Gün 4</strong></td><td style="text-align:left"><a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">Açık Kaynak Arşiv Protokolü</a> yapısına uygun sürüm kontrollü depoyu başlat; <code>README.md</code>, oryantasyon özeti ve ilk telifsiz/izinsiz veri içermeyen rehberleri yükle.</td><td style="text-align:left">Arşiv Bakım Gönüllüleri (en az 2 kişi)</td><td style="text-align:left">Erişimi "sadece kapalı grup" şartına bağlı olmayan, herkese/tüm üyelere açık arşiv bağlantısı.</td></tr>
+<tr><td style="text-align:left"><strong>Gün 5</strong></td><td style="text-align:left">Akademik yıl bazlı görev devir-teslim takvimini, yönetici yetki devri listesini ve açık karar kayıt klasörünü oluştur (tek kişide kilitlenmeyi önle).</td><td style="text-align:left">Genel Sekreter + Bölüm/Alan Koordinatörleri</td><td style="text-align:left">12 aylık devir-teslim kontrol tablosu ve yedekli yetki (en az 2 sorumlu) matrisi.</td></tr>
+<tr><td style="text-align:left"><strong>Gün 6</strong></td><td style="text-align:left">Tüm eski ve yeni üyelerle 30 dakikalık kısa uyum oturumu yap; davranış kurallarını, yönetim dışı iletişim kişilerini, açık arşivi ve kampüs destek kanallarını paylaş.</td><td style="text-align:left">Topluluk Yönetimi + Güvenilir İletişim Kişileri</td><td style="text-align:left">Sabit duyuru bağlantısı ve yeni üye oryantasyon paketine eklenmiş kontrol listesi.</td></tr>
+<tr><td style="text-align:left"><strong>Gün 7</strong></td><td style="text-align:left">Dönemlik <strong>5 soruluk anonim nabız yoklaması</strong> formunu kurulumdan 4–6 hafta sonra ve her dönem sonunda uygulanacak şekilde hazırla; küçük ekipler için gizlilik eşiğini (<code>k &gt;= 10</code>) yapılandır.</td><td style="text-align:left">Güvenilir İletişim Kişisi (yönetim dışı) + 1 Gönüllü</td><td style="text-align:left">Kimlik/e-posta/IP toplamayan hazır anket bağlantısı ve yıllık gözden geçirme tarihi.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="2-davranış-kurallarını-tüzüğe-uyarlama">2. Davranış Kurallarını Tüzüğe Uyarlama <a class="heading-anchor" href="#2-davranış-kurallarını-tüzüğe-uyarlama" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Kurallar yalnızca afişte kalmamalı; topluluk tüzüğüne, laboratuvar güvenlik el kitabına veya proje takım sözleşmesine eklenmelidir. Temel metin için doğrudan <a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Öğrenci Toplulukları ve Proje Takımları için Davranış Kuralları</a> şablonunu uyarlayın:</p>
+
+<ol>
+<li><strong>Kapsamı açık yazın:</strong> Yüz yüze toplantı, atölye, laboratuvar, yarışma kampı, saha/sosyal etkinlik ve tüm dijital kanallar (mesajlaşma grupları, e-posta, Git depoları, ortak dokümanlar) kapsam içinde olmalıdır.</li>
+<li><strong>Kıdem ve görev sınırını netleştirin:</strong> Yeni üyelere angarya yükleme, bilgi/ekipman saklama veya görevden dışlama açık ihlal olarak tanımlanır.</li>
+<li><strong>Kademeli yanıtı tüzüğe bağlayın:</strong> Özel yazılı uyarı → belirli görev/iletişim yetkisinin geçici kısıtlanması → geçici uzaklaştırma → tüzüğe uygun üyelik sonlandırma ve gerekirse kurum danışmanına/<a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">kampüs ombudsmanlığına</a> yönlendirme.</li>
+<li><strong>Otomatik çekilme maddesini ekleyin:</strong> Bildirim yönetim kurulu üyesi, takım kaptanı veya laboratuvar kıdemlisi hakkındaysa ilgili kişi inceleme, oylama ve karar sürecine katılamaz.</li>
+<li><strong>Yıllık onay ve güncelleme:</strong> Metin her akademik yıl başında eski/yeni tüm üyelerle yeniden paylaşılır ve yılda bir kez anonim geri bildirimle revize edilir.</li>
+</ol>
+
+<hr>
+
+<h2 id="3-yönetim-kurulu-dışı-güvenilir-iletişim-kişisi-seçimi-ve-ilanı">3. Yönetim Kurulu Dışı Güvenilir İletişim Kişisi Seçimi ve İlanı <a class="heading-anchor" href="#3-yönetim-kurulu-dışı-güvenilir-iletişim-kişisi-seçimi-ve-ilanı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Mevcut yönetim üyeleriyle ilgili bir sorun çıktığında, yalnızca yönetim kuruluna başvurmak çıkar çatışması yaratır ve bildirimi caydırır.</p>
+
+<h3 id="seçim-ölçütleri">Seçim Ölçütleri <a class="heading-anchor" href="#seçim-ölçütleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Topluluk içinde dönem başında <strong>en az 2 güvenilir iletişim kişisi</strong> belirlenir; <strong>en az 1'i doğrudan yönetim kurulu, kaptanlık ve finans/oy kararı yetkisi dışında</strong> olmalıdır.</li>
+<li>Yönetim rolü olan biriyle ortak ev arkadaşı, yakın akraba veya aynı kritik değerlendirme/not zincirinde doğrudan bağımlı olan kişiler arasında denge gözetilir.</li>
+<li>Rol her akademik yıl sonunda yenilenir; tek kişi art arda uzun süre aynı yükü taşımaz.</li>
+</ul>
+
+<h3 id="görev-sınırları-ve-duyuru-şablonu">Görev Sınırları ve Duyuru Şablonu <a class="heading-anchor" href="#görev-sınırları-ve-duyuru-şablonu" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Güvenilir iletişim kişisi <strong>soruşturmacı veya yargıç değildir</strong>; gizli dinleme, yorumsuz kayıt tutma, seçenek bilgisi verme ve gerekirse kurumsal destek kanalına yönlendirme yapar.</p>
+
+<pre class="code-block" data-lang="text"><code class="language-text">[Topluluk / Takım Adı] — Güvenilir İletişim Kişileri ([Akademik Dönem])
+
+Eğitim, proje, yarışma veya dijital kanal süreçlerinde saygı sınırı ihlali,
+dışlama, kıdem baskısı ya da misilleme kaygısı yaşarsanız doğrudan aşağıdaki
+kişilere gizlilik içinde ulaşabilirsiniz:
+
+1. Yönetim Kurulu Dışı İletişim Kişisi: [Rol / Birim] — [İletişim Kanalı]
+2. İkinci İletişim Kişisi: [Rol / Birim] — [İletişim Kanalı]
+
+İlkeler:
+- Bildirimler gizli ve yorumsuz kayıt altına alınır; rızanız olmadan paylaşılmaz.
+- Bildirim bir yönetici hakkındaysa ilgili kişi tüm inceleme ve karardan çekilir.
+- Kendi kişisel kaydınızı tutmak için [Olay Günlüğü] yönteminden yararlanabilirsiniz.
+- Kurum içi bağımsız destek / resmî başvuru haklarınız her zaman saklıdır.</code></pre>
+
+<blockquote>
+<p>Kişisel kayıt tutma ihtiyacı doğduğunda topluluk üyeleri açık gruplara yazmak yerine yorumsuz gözlem ilkelerini içeren <a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a> ve <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Hukuka Uygun Delil, Kayıt ve KVKK Rehberi</a> belgelerine yönlendirilir.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="4-dijital-kanal-kuralları">4. Dijital Kanal Kuralları <a class="heading-anchor" href="#4-dijital-kanal-kuralları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Kapalı mesajlaşma grupları en sık akran zorbalığı, mesai dışı baskı ve izinsiz veri paylaşımı üretilen alanlardır. Aşağıdaki 7 kural tüm dijital grupların sabit açıklamasına eklenir:</p>
+
+<ol>
+<li><strong>Kararlar kapalı sohbette değil açık yazılı alanda:</strong> Görev dağılımı, toplantı kararı, bütçe/ekipman tahsisi ve teslim ölçütleri yalnızca kapalı mesajlaşmada bırakılmaz; ortak klasör, Git <em>issue</em> veya duyuru panosunda özetlenir.</li>
+<li><strong>Hedef gösterme ve küçümseme yasağı:</strong> Kişiyi etiketleyerek alay etme, ekran görüntüsüyle utandırma, lakap takma veya gruptan habersiz dışlama kabul edilmez.</li>
+<li><strong>İzinsiz veri ve görüntü paylaşımı yasağı:</strong> Üyelerin telefon numarası, e-postası, fotoğrafı, özel sohbet dökümü veya ses/görüntü kaydı rıza dışında paylaşılamaz ve açık platformlara yüklenemez (<a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">KVKK Rehberi</a>).</li>
+<li><strong>Duyuru ve tartışma kanallarını ayırın:</strong> Tek yönlü duyuru kanalı ile serbest sohbet kanalı ayrılır; önemli tarih ve kurallar sohbet akışında kaybolmaz.</li>
+<li><strong>İletişim saati ve sınav haftası sınırı:</strong> Acil güvenlik/altyapı arızası dışında gece saatlerinde ve resmî sınav haftalarında anlık yanıt baskısı kurulmaz.</li>
+<li><strong>Gereksiz yetki yoğunlaşmasını önleyin:</strong> Her dijital kanalda (Git organizasyonu, ortak sürücü, mesajlaşma grubu, sosyal medya hesabı) en az <strong>2 yetkili</strong> bulunur; kişisel telefon/hesap üzerine tekil sahiplik bırakılmaz.</li>
+<li><strong>Moderasyon ve kayıt ilkesi:</strong> Bir kural ihlali oluştuğunda müdahale herkese açık tartışmayla değil, özel yazılı uyarı ve tüzükteki kademeli adımlarla yürütülür; tartışmayı uzatmak yerine konu ilgili iletişim kişisine taşınır.</li>
+</ol>
+
+<hr>
+
+<h2 id="5-açık-arşiv-başlatma">5. Açık Arşiv Başlatma <a class="heading-anchor" href="#5-açık-arşiv-başlatma" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>"Eski ekip notları yalnızca seçilmiş kişilere verilir" pratiği devreciliğin ana kaynağıdır. İlk haftada <a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">Açık Kaynak Arşiv Protokolü</a> uyumlu asgari dizin yapısını kurun:</p>
+
+<pre class="code-block" data-lang="text"><code class="language-text">topluluk-acik-arsiv/
+├── README.md                  # Katkı kuralları, telif/KVKK uyarısı, bakım sorumluları
+├── yonetisim/
+│   ├── davranis-kurallari.md  # Güncel tüzük eki ve iletişim kişisi duyurusu
+│   ├── dijital-kurallar.md    # Kanal listesi ve yetki matrisi (PII içermez)
+│   └── devir-teslim.md        # Yıllık takvim ve kontrol listesi
+├── oryantasyon/               # Yeni üyeler için tek sayfalık başlangıç özeti
+├── egitim-ve-araclar/         # Lab güvenliği, kurulum ve çalışma rehberleri
+└── proje-ders-cikarimlari/    # Kişi hedef göstermeyen teknik hata/ders notları</code></pre>
+
+<h3 id="açılışta-3-zorunlu-kontrol">Açılışta 3 Zorunlu Kontrol <a class="heading-anchor" href="#açılışta-3-zorunlu-kontrol" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Telif ve KVKK filtresi:</strong> Paylaşımı yasak sınav kâğıtları, izinsiz öğretim elemanı slaytları, öğrenci numarası, özel mesaj ekran görüntüsü veya kişisel iletişim bilgisi <strong>yüklenmez</strong>.</li>
+<li><strong>Eşit erişim:</strong> Kaynaklar "önceki dönemden onay alma" veya "kapalı gruba eklenme" şartına bağlanmaz.</li>
+<li><strong>Sürüm ve güncellik:</strong> Her rehber dosyasının üstünde <code>Son Güncelleme: [Ay Yıl]</code> bilgisi bulunur.</li>
+</ul>
+
+<hr>
+
+<h2 id="6-görev-devir-teslim-takvimi">6. Görev Devir-Teslim Takvimi <a class="heading-anchor" href="#6-görev-devir-teslim-takvimi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Tek kişinin ayrılmasıyla arşivin, hesapların veya bilginin kaybolmasını önlemek için her akademik yıl aşağıdaki takvim uygulanır:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Dönem / Zaman</th><th style="text-align:left">Somut Devir-Teslim Eylemi</th><th style="text-align:left">Zorunlu Kanıt / Çıktı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Güz — Hafta 1–2</strong></td><td style="text-align:left">Davranış kurallarını, yönetim dışı iletişim kişilerini ve açık arşiv linkini yeni üye oryantasyonunda duyur.</td><td style="text-align:left">Duyuru metni + güncellenmiş <code>README.md</code>.</td></tr>
+<tr><td style="text-align:left"><strong>Güz — Dönem Sonu</strong></td><td style="text-align:left">5 soruluk anonim nabız yoklamasını uygula; toplulaştırılmış sonuçları (<code>k &gt;= 10</code> uyumlu) aksiyon notuyla paylaş.</td><td style="text-align:left">3 maddelik "Dönem İyileştirme Özeti".</td></tr>
+<tr><td style="text-align:left"><strong>Bahar — Hafta 1–2</strong></td><td style="text-align:left">İlk dönemden devreden açık işleri, ekipman/bütçe durumunu ve kanal yetki listesini doğrula.</td><td style="text-align:left">Güncel yetki matrisi (en az 2 yedekli sahip).</td></tr>
+<tr><td style="text-align:left"><strong>Bahar — Dönem Sonu (Mezuniyet Öncesi En Az 3 Hafta)</strong></td><td style="text-align:left">Eski ve yeni sorumlularla <strong>ortak devir oturumu</strong> yap; Git, ortak sürücü, duyuru kanalları, arşiv ve şifre yöneticisi/kurumsal e-posta yetkilerini en az 2 yeni gönüllüye devret.</td><td style="text-align:left">İmzalı/onaylı <code>devir-teslim.md</code> kontrol listesi.</td></tr>
+<tr><td style="text-align:left"><strong>Yaz / Yeni Yıl Hazırlığı</strong></td><td style="text-align:left">Eski yöneticilerin gereksiz yönetici yetkilerini kaldır; yeni dönemin davranış kuralları ve iletişim kişisi güncelleme tarihini takvime ekle.</td><td style="text-align:left">Temizlenmiş erişim listesi.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="7-dönemlik-5-soruluk-anonim-nabız-yoklaması">7. Dönemlik 5 Soruluk Anonim Nabız Yoklaması <a class="heading-anchor" href="#7-dönemlik-5-soruluk-anonim-nabız-yoklaması" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Uzun anketler katılımı düşürür. Her dönem sonunda (tercihen sınav haftaları dışında) uygulanacak <strong>5 soruluk anonim yoklama</strong>, bireyleri hedef almadan erken uyarı sinyali üretir.</p>
+
+<h3 id="form-ayarları-ve-gizlilik-kuralları">Form Ayarları ve Gizlilik Kuralları <a class="heading-anchor" href="#form-ayarları-ve-gizlilik-kuralları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Sıfır tanımlayıcı veri:</strong> Ad-soyad, e-posta, öğrenci numarası, IP adresi, cihaz bilgisi ve kesin gönderim saati toplanmaz; alt grup/birim kırılımı sorulmaz.</li>
+<li><strong>Küçük ekip / <code>k &gt;= 10</code> kuralı:</strong> Yanıt sayısı <strong>10'un altındaysa</strong> (<code>n &lt; 10</code>) kesin yüzde, alt kırılım veya grafik yayımlanmaz; yalnızca yönetim dışı iletişim kişisi tarafından tekil risk taraması yapılır ve gerektiğinde genel iyileştirme hatırlatması paylaşılır. <code>n &gt;= 10</code> olduğunda ortalama yerine/yanında <strong>medyan</strong> ve düşük skor (1–2) oranı özetlenir.</li>
+</ul>
+
+<h3 id="5-soru-1-kesinlikle-katılmıyorum-5-kesinlikle-katılıyorum">5 Soru (1: Kesinlikle Katılmıyorum — 5: Kesinlikle Katılıyorum) <a class="heading-anchor" href="#5-soru-1-kesinlikle-katılmıyorum-5-kesinlikle-katılıyorum" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Kaynak ve görev eşitliği:</strong> "Topluluk/takım içindeki bilgi, doküman, ekipman ve görevlere yeni ya da eski üye ayrımı olmaksızın eşit erişebiliyorum."</li>
+<li><strong>Güvenli eleştiri ve saygı:</strong> "Toplantılarda ve dijital kanallarda fikrime veya hatama yönelik eleştiriler kişisel aşağılama yerine yapıcı biçimde yapılıyor."</li>
+<li><strong>Dijital sınırlar:</strong> "Dijital gruplarda hedef gösterilme, izinsiz veri paylaşımı veya sınav/gece saatlerinde haksız yanıt baskısı yaşamıyorum."</li>
+<li><strong>Başvuru kanalına güven:</strong> "Bir sorun yaşarsam yönetim kurulu dışı güvenilir iletişim kişisine ya da kurum destek birimine misilleme korkusu olmadan ulaşabilirim."</li>
+<li><strong>Açık uçlu erken uyarı (isteğe bağlı):</strong> "Önümüzdeki dönem iyileştirilmesi gereken en önemli yapısal veya iletişim sorunu nedir? <em>(Lütfen isim, tarih veya kimlik ortaya çıkaran bilgi yazmayın.)</em>"</li>
+</ol>
+
+<blockquote>
+<p><strong>Sonuçları Değerlendirme Notu:</strong> 1–4. sorularda belirgin düşüş veya 5. soruda tekrarlayan yapısal tema görülürse, bireysel suçlama aranmaksızın görev dağılımı, dijital kanal kuralları veya açık arşiv güncellenir; ağır ihlal/misilleme şüphesi varsa doğrudan <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">kampüs ombudsmanlığı / destek birimi</a> kanalı hakkında tüm üyelere toplu bilgilendirme yapılır.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="ilgili-proje-belgeleri">İlgili Proje Belgeleri <a class="heading-anchor" href="#ilgili-proje-belgeleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Öğrenci Toplulukları ve Proje Takımları için Davranış Kuralları</a></li>
+<li><a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">Açık Kaynak Bölüm ve Topluluk Arşiv Protokolü</a></li>
+<li><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli</a></li>
+<li><a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a></li>
+<li><a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Hukuka Uygun Delil, Kayıt ve KVKK Rehberi</a></li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="kriz-ve-basvuru-akisi-protokolu.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Kampüs Ombudsmanlığı ve Destek Birimi Kriz ve Başvuru Akışı Protokolü (0–180. Gün SOP)</span></a><a class="pager-next" href="senato-sunum-ve-ikna-paketi.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Üniversite Senatosu ve Mütevelli Heyeti İçin Sunum ve İkna Paketi</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-hızlı-kurulum-özeti-7-günlük-plan">1. Hızlı Kurulum Özeti: 7 Günlük Plan</a></li>
+<li class="toc-h2"><a href="#2-davranış-kurallarını-tüzüğe-uyarlama">2. Davranış Kurallarını Tüzüğe Uyarlama</a></li>
+<li class="toc-h2"><a href="#3-yönetim-kurulu-dışı-güvenilir-iletişim-kişisi-seçimi-ve-ilanı">3. Yönetim Kurulu Dışı Güvenilir İletişim Kişisi Seçimi ve İlanı</a></li>
+<li class="toc-h3"><a href="#seçim-ölçütleri">Seçim Ölçütleri</a></li>
+<li class="toc-h3"><a href="#görev-sınırları-ve-duyuru-şablonu">Görev Sınırları ve Duyuru Şablonu</a></li>
+<li class="toc-h2"><a href="#4-dijital-kanal-kuralları">4. Dijital Kanal Kuralları</a></li>
+<li class="toc-h2"><a href="#5-açık-arşiv-başlatma">5. Açık Arşiv Başlatma</a></li>
+<li class="toc-h3"><a href="#açılışta-3-zorunlu-kontrol">Açılışta 3 Zorunlu Kontrol</a></li>
+<li class="toc-h2"><a href="#6-görev-devir-teslim-takvimi">6. Görev Devir-Teslim Takvimi</a></li>
+<li class="toc-h2"><a href="#7-dönemlik-5-soruluk-anonim-nabız-yoklaması">7. Dönemlik 5 Soruluk Anonim Nabız Yoklaması</a></li>
+<li class="toc-h3"><a href="#form-ayarları-ve-gizlilik-kuralları">Form Ayarları ve Gizlilik Kuralları</a></li>
+<li class="toc-h3"><a href="#5-soru-1-kesinlikle-katılmıyorum-5-kesinlikle-katılıyorum">5 Soru (1: Kesinlikle Katılmıyorum — 5: Kesinlikle Katılıyorum)</a></li>
+<li class="toc-h2"><a href="#ilgili-proje-belgeleri">İlgili Proje Belgeleri</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

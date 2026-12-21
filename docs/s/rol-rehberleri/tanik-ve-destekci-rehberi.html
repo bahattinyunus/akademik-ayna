@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Yükseköğretim kurumlarında psikolojik taciz ve dışlama örüntüleri çoğu zaman yalnızca fail ile mağdur arasında değil, sessiz kalan çevrenin yarattığı iklim içinde sürer. Tanıkların sessiz…">
+  <title>Tanık, Meslektaş ve Destekçi İçin Saha Rehberi — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Rol Rehberleri</span><span aria-hidden="true">/</span><span>Tanık, Meslektaş ve Destekçi İçin Saha Rehberi</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Rol Rehberleri</span>
+            <span class="source-pill">rol-rehberleri/tanik-ve-destekci-rehberi.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-seyirci-etkisi-neden-kırılmalı-hiyerarşide-güvenli-duruş">1. Seyirci Etkisi Neden Kırılmalı? (Hiyerarşide Güvenli Duruş)</a></li>
+<li class="toc-h2"><a href="#2-güvenli-müdahale-çerçevesi-5d-yaklaşımına-giriş">2. Güvenli Müdahale Çerçevesi: 5D Yaklaşımına Giriş</a></li>
+<li class="toc-h2"><a href="#3-mağduru-yalnızlaştırmama-ve-aktif-dinleme">3. Mağduru Yalnızlaştırmama ve Aktif Dinleme</a></li>
+<li class="toc-h2"><a href="#4-aktif-dinleme-kullanılması-önerilen-ve-kaçınılması-gereken-cümleler">4. Aktif Dinleme: Kullanılması Önerilen ve Kaçınılması Gereken Cümleler</a></li>
+<li class="toc-h2"><a href="#5-özel-tanık-notu-tutma-kvkk-ve-gizli-kayıt-riskleri">5. Özel Tanık Notu Tutma, KVKK ve Gizli Kayıt Riskleri</a></li>
+<li class="toc-h3"><a href="#51-güvenli-tanık-notu-kuralları">5.1. Güvenli Tanık Notu Kuralları</a></li>
+<li class="toc-h3"><a href="#52-yüksek-hukuki-riskler-gizli-kayıt-ve-kvkk">5.2. Yüksek Hukuki Riskler: Gizli Kayıt ve KVKK</a></li>
+<li class="toc-h2"><a href="#6-misilleme-riskini-yöneterek-yapısal-destek-vermek">6. Misilleme Riskini Yöneterek Yapısal Destek Vermek</a></li>
+<li class="toc-h3"><a href="#destekçi-için-kendi-sınırlarını-koruma-kontrol-listesi">Destekçi İçin Kendi Sınırlarını Koruma Kontrol Listesi</a></li>
+<li class="toc-h2"><a href="#ilgili-kaynaklar-ve-araçlar">İlgili Kaynaklar ve Araçlar</a></li>
+</ul></details>
+          <h1 id="tanık-meslektaş-ve-destekçi-için-saha-rehberi">Tanık, Meslektaş ve Destekçi İçin Saha Rehberi <a class="heading-anchor" href="#tanık-meslektaş-ve-destekçi-için-saha-rehberi" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<figure class="content-figure"><img src="../../assets/gorseller/seyirci-mudahalesi-dayanisma.svg" alt="Seyirci müdahalesi ve dayanışma illüstrasyonu" loading="lazy"></figure>
+
+<blockquote>
+<p><strong>Bilgilendirme Uyarısı:</strong> Bu rehber genel destek, güvenli müdahale ve hukuka uygun belgeleme ilkelerini özetler; <strong>hukuki danışmanlık veya klinik/psikolojik terapi yerine geçmez</strong>. İzinsiz kayıt veya kişisel veri paylaşımı ciddi hukuki riskler doğurabilir; şüpheli durumlarda <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Hukuka Uygun Delil, Kayıt ve KVKK Rehberi</a> incelenmeli ve gerekiyorsa bir uzmandan görüş alınmalıdır. Bu belgede hiçbir kişisel veri (PII) yer almamaktadır.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-seyirci-etkisi-neden-kırılmalı-hiyerarşide-güvenli-duruş">1. Seyirci Etkisi Neden Kırılmalı? (Hiyerarşide Güvenli Duruş) <a class="heading-anchor" href="#1-seyirci-etkisi-neden-kırılmalı-hiyerarşide-güvenli-duruş" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Yükseköğretim kurumlarında psikolojik taciz ve dışlama örüntüleri çoğu zaman yalnızca fail ile mağdur arasında değil, <strong>sessiz kalan çevrenin</strong> yarattığı iklim içinde sürer. Tanıkların sessiz kalması genellikle duyarsızlıktan değil;</p>
+
+<ul>
+<li>Not, tez, burs, kadro veya sözleşme üzerinden <strong>misilleme kaygısından</strong>,</li>
+<li>"Bu benim yetki alanım değil / yanlış anlıyor olabilirim" <strong>sorumluluk dağılmasından</strong>,</li>
+<li>Doğrudan müdahalenin durumu daha da kötüleştireceği korkusundan kaynaklanır.</li>
+</ul>
+
+<p>Bu rehberin temel ilkesi <strong>kendinizi riske atan kahramanlık değil, güvenli ve yapısal destektir.</strong> Mağduru yalnızlaştırmamak için mutlaka yüksek sesle tartışmaya girmek gerekmez; küçük, tutarlı ve güvenli adımlar güç dengesini görünür biçimde değiştirir.</p>
+
+<hr>
+
+<h2 id="2-güvenli-müdahale-çerçevesi-5d-yaklaşımına-giriş">2. Güvenli Müdahale Çerçevesi: 5D Yaklaşımına Giriş <a class="heading-anchor" href="#2-güvenli-müdahale-çerçevesi-5d-yaklaşımına-giriş" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Dünyada yaygın olarak kullanılan <strong>5D aktif tanıklık (bystander intervention)</strong> modeli, hiyerarşik üniversite ortamına aşağıdaki biçimde uyarlanabilir:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Adım</th><th style="text-align:left">İngilizce / Anlam</th><th style="text-align:left">Üniversite Ortamında Güvenli Örnek</th><th style="text-align:left">Ne Zaman Tercih Edilir?</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>1. Dikkat Dağıtma</strong></td><td style="text-align:left"><em>Distract</em> — Akışı güvenli biçimde kesmek</td><td style="text-align:left">Toplantıda gerginlik tırmanıp aşağılama başladığında konuyu nötr bir başlığa çekmek: <em>"Bir sonraki gündem maddesine/veriye geçmeden kısa bir ara verebilir miyiz?"</em> veya elindeki bir soru/evrak için hedef alınan kişiyi ortamdan çıkarmak.</td><td style="text-align:left">Yüksek güç asimetrisi varsa ve doğrudan itiraz misilleme riski taşıyorsa.</td></tr>
+<tr><td style="text-align:left"><strong>2. Yetkiliye Yönlendirme</strong></td><td style="text-align:left"><em>Delegate</em> — Güçlü/tarafsız merciyi devreye almak</td><td style="text-align:left">Durumu birim içi güvenilir temsilciye, fakülte/enstitü yönetimine, etik/psikolojik taciz birimine, <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a> kapsamındaki gizli danışma noktasına veya kulüp yönetim kurulu dışı temsilcisine (<a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Davranış Kuralları</a>) aktarmak.</td><td style="text-align:left">Tekrarlayan örüntü, çıkar çatışması veya sizin müdahale gücünüzün yetersiz olduğu durumlarda.</td></tr>
+<tr><td style="text-align:left"><strong>3. Belgeleme</strong></td><td style="text-align:left"><em>Document</em> — Hukuka uygun gözlem kaydı tutmak</td><td style="text-align:left">Tanık olduğunuz olayı yorumsuz, tarih-saat-yer ve somut ifadelerle kendi özel cihazınıza kaydetmek; mağdur isterse yazılı tutanak/tanıklık için tarih tutarlılığını korumak (bkz. Bölüm 5).</td><td style="text-align:left">Güvenliğiniz el verdiğinde, özellikle sözlü ve kanıt izi bırakmayan olaylarda.</td></tr>
+<tr><td style="text-align:left"><strong>4. Olay Sonrası Destek</strong></td><td style="text-align:left"><em>Delay</em> — Mağduru yalnızlaştırmamak</td><td style="text-align:left">Olay bittikten sonra uygun ve özel bir anda mağdurun yanına gidip <em>"Az önce yaşananlara tanık oldum, bu kabul edilebilir değildi; nasıl hissediyorsun, sana nasıl destek olabilirim?"</em> diyerek yanında olduğunuzu belirtmek ve hak/başvuru rehberlerini paylaşmak.</td><td style="text-align:left">Olay anında müdahale edemediyseniz (hiçbir zaman geç değildir).</td></tr>
+<tr><td style="text-align:left"><strong>5. Doğrudan Müdahale</strong></td><td style="text-align:left"><em>Direct</em> — Sakin ve net sınır koymak</td><td style="text-align:left">Sesi yükseltmeden, kişiyi değil davranışı hedef alarak kısa bir sınır cümlesi kurmak: <em>"Bu konuyu kişisel ifadeler olmadan, yalnızca iş/değerlendirme ölçütleri üzerinden konuşalım."</em></td><td style="text-align:left">Eşit/yatay ilişkide veya güç dengesinin görece güvenli olduğu ortamlarda.</td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p><strong>Altın Kural:</strong> Müdahalenizin odak noktası <strong>faille tartışmayı kazanmak değil</strong>, mağdurun yalnız olmadığını göstermek ve ortamı güvenli/ölçütlü bir zemine geri çekmektir.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="3-mağduru-yalnızlaştırmama-ve-aktif-dinleme">3. Mağduru Yalnızlaştırmama ve Aktif Dinleme <a class="heading-anchor" href="#3-mağduru-yalnızlaştırmama-ve-aktif-dinleme" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Akademik ve idari izolasyon (<code>AA-05</code>) mağdurun özgüvenini ve gerçeklik algısını zedeleyen en ağır etkilerden biridir. Destekçi olarak yapabilecekleriniz:</p>
+
+<ul>
+<li><strong>Resmî ve sosyal akışta tutun:</strong> Ortak toplantı saatlerini, duyuruları ve çalışma notlarını kapalı gruplar yerine şeffaf kanallardan paylaşmaya devam edin.</li>
+<li><strong>Kararı mağdura bırakın:</strong> Mağdurun rızası olmadan onun adına şikâyet açmayın, yöneticisiyle konuşmayın veya hikâyesini başkalarıyla paylaşmayın. "Kurtarıcı" olmak yerine <strong>bilgi ve seçenek sunan eşlikçi</strong> olun.</li>
+<li><strong>Duyguyu doğrulayın, niyet okumayın:</strong> Yaşadığı yıpranmayı küçümsemeden dinleyin; ancak hukuki/idari tavsiye vermekten veya kanıtlanmamış kesin hükümler kurmaktan kaçının.</li>
+<li><strong>Somut destek teklif edin:</strong> <em>"İstersen olay günlüğünü düzenlerken yanında olabilirim"</em>, <em>"Resmî görüşmeye giderken dışarıda bekleyebilirim"</em>, <em>"İstersen birlikte <a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Kademeli Başvuru Yol Haritası</a> adımlarını okuyabiliriz"</em> gibi net ve düşük baskılı teklifler sunun.</li>
+</ul>
+
+<hr>
+
+<h2 id="4-aktif-dinleme-kullanılması-önerilen-ve-kaçınılması-gereken-cümleler">4. Aktif Dinleme: Kullanılması Önerilen ve Kaçınılması Gereken Cümleler <a class="heading-anchor" href="#4-aktif-dinleme-kullanılması-önerilen-ve-kaçınılması-gereken-cümleler" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kaçınılması Gereken Cümle</th><th style="text-align:left">Neden Zarar Verir?</th><th style="text-align:left">Tercih Edilen Destekleyici İfade</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><em>"Abartıyorsun, herkes aynı şeyi yaşıyor."</em></td><td style="text-align:left">Olayı normalleştirir; mağdurun izolasyonunu ve suçluluk duygusunu derinleştirir.</td><td style="text-align:left"><em>"Bunun seni ne kadar yıprattığını duyuyorum. Tekrarlayan bir durum olup olmadığını birlikte görebiliriz."</em></td></tr>
+<tr><td style="text-align:left"><em>"Hoca/amir çok yoğun, öyle demek istememiştir."</em></td><td style="text-align:left">Failin davranışını mazeretlendirir ve güç asimetrisini görünmez kılar.</td><td style="text-align:left"><em>"Niyetinden bağımsız olarak o ifade/uygulama seni rahatsız etmiş ve çalışma koşullarını etkilemiş."</em></td></tr>
+<tr><td style="text-align:left"><em>"Sen de biraz fazla alıngansın / daha sabırlı ol."</em></td><td style="text-align:left">Sorumluluğu mağdura yükler; sessizliği ve kabullenmeyi teşvik eder.</td><td style="text-align:left"><em>"Nasıl tepki vereceğin senin kararın; istersen seçenekleri sakin biçimde gözden geçirebiliriz."</em></td></tr>
+<tr><td style="text-align:left"><em>"Şikâyet etsen hiçbir şey değişmez, boşuna uğraşma."</em></td><td style="text-align:left">Umutsuzluğu ve <code>R1</code> suskunluk sarmalını besler; hak arama yollarını kapatır.</td><td style="text-align:left"><em>"Süreçlerin zorlayıcı olabileceğini biliyorum; kurum içi ve dışı hangi kanallar olduğunu birlikte kontrol edelim."</em></td></tr>
+<tr><td style="text-align:left"><em>"Bana anlatma, ben bu işe karışmak istemiyorum."</em></td><td style="text-align:left">Mağduru tamamen yalnız bırakır (sınır koymak meşrudur ama reddedici dil yıkıcıdır).</td><td style="text-align:left"><em>"Resmî bir süreçte aktif rol alamayabilirim ama seni dinleyebilir ve başvurabileceğin güvenli rehberleri paylaşabilirim."</em></td></tr>
+<tr><td style="text-align:left"><em>"Hemen sosyal medyada ifşa et / gizlice ses kaydı al."</em></td><td style="text-align:left">Mağduru TCK ve KVKK riskine sokar; haklı pozisyonunu hukuken zayıflatır.</td><td style="text-align:left"><em>"Önce hukuka uygun belgeleme adımlarını ve KVKK/kayıt risklerini kontrol edelim; gerekirse bir avukata danış."</em></td></tr>
+<tr><td style="text-align:left"><em>"Merak etme, ben senin yerine gidip konuşurum."</em></td><td style="text-align:left">Mağdurun özerkliğini alır ve habersiz tırmanma nedeniyle misilleme riskini artırabilir.</td><td style="text-align:left"><em>"Senin onayın olmadan kimseyle bir şey paylaşmayacağım. Nasıl ilerlemek istersin?"</em></td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="5-özel-tanık-notu-tutma-kvkk-ve-gizli-kayıt-riskleri">5. Özel Tanık Notu Tutma, KVKK ve Gizli Kayıt Riskleri <a class="heading-anchor" href="#5-özel-tanık-notu-tutma-kvkk-ve-gizli-kayıt-riskleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Yüksek yargı kararlarında (<em>Yargıtay HGK 2016/1427 E., 2021/53 K.</em> ve KDK incelemelerinde) <em>"kötü davranıyordu"</em> gibi soyut ifadeler yerine <strong>tarih, yer ve somut gözlem içeren görgüye dayalı tanıklık</strong> önem taşır.</p>
+
+<h3 id="51-güvenli-tanık-notu-kuralları">5.1. Güvenli Tanık Notu Kuralları <a class="heading-anchor" href="#51-güvenli-tanık-notu-kuralları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Olayın hemen sonrasında</strong> yalnızca kendi şahsi cihazınızda veya şifreli klasörünüzde tutun (kurumsal bilgisayarda veya açık bulut bağlantısında saklamayın).</li>
+<li><strong>Yorum yerine gözlem yazın:</strong> <em>"Kasıtlı eziyet etti"</em> değil; <em>"GG.AA.YYYY saat SS:DD'de X kişisinin katıldığı toplantıda, Y cümlesi yüksek sesle kuruldu"</em> biçiminde kaydedin. Format için <a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a> yapısını kullanabilirsiniz.</li>
+<li><strong>Emsal farkı not edin:</strong> Aynı ortamda benzer durumdaki kişilere farklı muamele uygulandığını gördüyseniz bunu nesnel olarak kaydedin.</li>
+<li><strong>Kendi sınırınızı ve gizliliği koruyun:</strong> Notlarınızı açık mesajlaşma gruplarında, sosyal medyada veya herkese açık Git depolarında kesinlikle paylaşmayın.</li>
+</ol>
+
+<h3 id="52-yüksek-hukuki-riskler-gizli-kayıt-ve-kvkk">5.2. Yüksek Hukuki Riskler: Gizli Kayıt ve KVKK <a class="heading-anchor" href="#52-yüksek-hukuki-riskler-gizli-kayıt-ve-kvkk" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>İzinsiz ses ve görüntü kaydı (<code>TCK m. 132–134</code>):</strong> Bir konuşmayı veya özel ortamı tarafların rızası dışında kaydetmek, haberleşmenin ve özel hayatın gizliliğini ihlal suçları kapsamında ciddi cezai sorumluluk doğurabilir. Somut yargı içtihatlarındaki dar istisnalar her olayda otomatik koruma sağlamaz. <strong>Uzman bir avukat görüşü olmadan gizli kayıt almayın ve başkasına da önermeyin.</strong></li>
+<li><strong>KVKK ve ifşa yasağı (<code>6698</code> sayılı Kanun):</strong> Kapalı sohbet gruplarındaki ekran görüntülerini, e-postaları veya kişi/birim adı içeren tanık notlarını sosyal medyaya, itiraf sayfalarına ya da açık arşivlere yüklemek kişisel verilerin hukuka aykırı yayılması anlamına gelebilir.</li>
+<li><strong>Tanığın kimliğini izinsiz açıklamama:</strong> Bir mağdura tanıklık desteği sunsanız dahi, adınızın hangi resmi kanalda (kapalı soruşturma dosyası mı, ön görüşme mi) ve ne zaman paylaşılacağını önceden netleştirin.</li>
+</ul>
+
+<p>Ayrıntılı tablo ve anonimleştirme örnekleri için bkz. <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Hukuka Uygun Delil, Kayıt ve KVKK Rehberi</a>.</p>
+
+<hr>
+
+<h2 id="6-misilleme-riskini-yöneterek-yapısal-destek-vermek">6. Misilleme Riskini Yöneterek Yapısal Destek Vermek <a class="heading-anchor" href="#6-misilleme-riskini-yöneterek-yapısal-destek-vermek" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bireysel olarak tek bir kişiye karşı çıkmak kırılgan olabilir; oysa <strong>yapısal kuralları normalleştirmek</strong> hem mağduru hem tanığı misilleme riskinden korur:</p>
+
+<ul>
+<li><strong>Bilgi tekelini kırın:</strong> Ders, laboratuvar, proje veya idari süreç rehberlerini kapalı gruplar yerine herkesin eşit erişebildiği <a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">Açık Kaynak Bölüm ve Topluluk Arşiv Protokolü</a> yapısına taşıyın.</li>
+<li><strong>Standartları görünür kılın:</strong> Öğrenci kulüpleri ve proje takımlarında dönem başında yazılı <a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları</a> kabul edilmesini ve yönetim kurulu dışından en az bir güvenilir iletişim kişisi seçilmesini destekleyin.</li>
+<li><strong>Şeffaf değerlendirmeyi talep edin:</strong> Ders/proje başında açık rubrik ve gerekçeli itiraz hakkının standartlaşması için <a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a> belgesini paylaşın.</li>
+<li><strong>Kolektif ve anonim ölçüm kullanın:</strong> Tekil ihbar baskısını azaltmak için biriminizde <code>n &gt;= 10</code> anonimlik eşikli <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">Kampüs İklim Anketi</a> uygulanmasını önerin.</li>
+<li><strong>Kurum içi güvenceleri güçlendirin:</strong> Tanıklar için açık misilleme yasağının yönergelere eklenmesini savunun (bkz. <a href="../arastirmalar/turkiye-universite-politika-ve-birimleri.html">Türkiye Üniversite Politikaları ve Birimleri</a> ve <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a>).</li>
+</ul>
+
+<h3 id="destekçi-için-kendi-sınırlarını-koruma-kontrol-listesi">Destekçi İçin Kendi Sınırlarını Koruma Kontrol Listesi <a class="heading-anchor" href="#destekçi-için-kendi-sınırlarını-koruma-kontrol-listesi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul class="contains-task-list">
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Mağdurun rızası olmadan üçüncü kişilere bilgi aktarmadım.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Psikolojik/hukuki uzmanlık gerektiren konularda kendi sınırımı belirtip doğru kaynaklara yönlendirdim.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Yalnızca gözlemlediğim somut olguları, özel ve güvenli cihazımda kaydettim; gizli ses/görüntü kaydı almadım.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Kendi güvenlik, zaman ve duygusal dayanıklılık sınırlarımı gözettim; gerektiğinde güvenilir bir destek ağıyla paylaştım.</li>
+</ul>
+
+<hr>
+
+<h2 id="ilgili-kaynaklar-ve-araçlar">İlgili Kaynaklar ve Araçlar <a class="heading-anchor" href="#ilgili-kaynaklar-ve-araçlar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Hukuka Uygun Delil, Kayıt ve KVKK Rehberi</a></li>
+<li><a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a></li>
+<li><a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Kademeli Başvuru Yol Haritası</a></li>
+<li><a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Öğrenci Toplulukları ve Proje Takımları Davranış Kuralları</a></li>
+<li><a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">Anonim Kampüs İklim Anketi</a></li>
+<li><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli</a></li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="lisansustu-ve-arastirma-gorevlisi-rehberi.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Lisansüstü Öğrenci, Araştırma Görevlisi ve Bursiyer Saha Rehberi</span></a><a class="pager-next" href="yonetici-ve-bolum-baskani-rehberi.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Yönetici, Bölüm Başkanı ve Ekip Lideri İçin Saha Rehberi</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-seyirci-etkisi-neden-kırılmalı-hiyerarşide-güvenli-duruş">1. Seyirci Etkisi Neden Kırılmalı? (Hiyerarşide Güvenli Duruş)</a></li>
+<li class="toc-h2"><a href="#2-güvenli-müdahale-çerçevesi-5d-yaklaşımına-giriş">2. Güvenli Müdahale Çerçevesi: 5D Yaklaşımına Giriş</a></li>
+<li class="toc-h2"><a href="#3-mağduru-yalnızlaştırmama-ve-aktif-dinleme">3. Mağduru Yalnızlaştırmama ve Aktif Dinleme</a></li>
+<li class="toc-h2"><a href="#4-aktif-dinleme-kullanılması-önerilen-ve-kaçınılması-gereken-cümleler">4. Aktif Dinleme: Kullanılması Önerilen ve Kaçınılması Gereken Cümleler</a></li>
+<li class="toc-h2"><a href="#5-özel-tanık-notu-tutma-kvkk-ve-gizli-kayıt-riskleri">5. Özel Tanık Notu Tutma, KVKK ve Gizli Kayıt Riskleri</a></li>
+<li class="toc-h3"><a href="#51-güvenli-tanık-notu-kuralları">5.1. Güvenli Tanık Notu Kuralları</a></li>
+<li class="toc-h3"><a href="#52-yüksek-hukuki-riskler-gizli-kayıt-ve-kvkk">5.2. Yüksek Hukuki Riskler: Gizli Kayıt ve KVKK</a></li>
+<li class="toc-h2"><a href="#6-misilleme-riskini-yöneterek-yapısal-destek-vermek">6. Misilleme Riskini Yöneterek Yapısal Destek Vermek</a></li>
+<li class="toc-h3"><a href="#destekçi-için-kendi-sınırlarını-koruma-kontrol-listesi">Destekçi İçin Kendi Sınırlarını Koruma Kontrol Listesi</a></li>
+<li class="toc-h2"><a href="#ilgili-kaynaklar-ve-araçlar">İlgili Kaynaklar ve Araçlar</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bu analiz, Türkiye&#x27;de yükseköğretim kurumları ve genel çalışma hayatında psikolojik taciz (mobbing) iddialarına ilişkin Anayasa Mahkemesi (AYM), Danıştay (2. Daire, 8. Daire ve İDDK),…">
+  <title>Türkiye&#x27;de Yükseköğretim ve İşyerinde Mobbing: Doğrulanmış Yargı Kararları ve İçtihat Analizi — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araştırmalar ve Analizler</span><span aria-hidden="true">/</span><span>Türkiye&#x27;de Yükseköğretim ve İşyerinde Mobbing: Doğrulanmış Yargı Kararları ve İçtihat Analizi</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araştırmalar ve Analizler</span>
+            <span class="source-pill">arastirmalar/yargi-kararlari-ve-ictihat-analizi.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-yönetici-özeti-ve-kapsam">1. Yönetici Özeti ve Kapsam</a></li>
+<li class="toc-h3"><a href="#raporun-ana-bulguları">Raporun Ana Bulguları</a></li>
+<li class="toc-h2"><a href="#2-yargı-kollarına-göre-karşılaştırmalı-çerçeve">2. Yargı Kollarına Göre Karşılaştırmalı Çerçeve</a></li>
+<li class="toc-h2"><a href="#3-anayasa-mahkemesi-aym-bireysel-başvuru-içtihatları">3. Anayasa Mahkemesi (AYM) Bireysel Başvuru İçtihatları</a></li>
+<li class="toc-h3"><a href="#aym-içtihadından-öne-çıkan-çizgi">AYM İçtihadından Öne Çıkan Çizgi</a></li>
+<li class="toc-h2"><a href="#4-danıştay-ve-iddk-içtihatları-yükseköğretim-ve-kamu-görevlileri">4. Danıştay ve İDDK İçtihatları (Yükseköğretim ve Kamu Görevlileri)</a></li>
+<li class="toc-h3"><a href="#yükseköğretimde-idari-yargı-stratejisi-açısından-kritik-ders">Yükseköğretimde İdari Yargı Stratejisi Açısından Kritik Ders</a></li>
+<li class="toc-h2"><a href="#5-yargıtay-9-hd-22-hd-ve-hgk-içtihatları">5. Yargıtay (9. HD, 22. HD ve HGK) İçtihatları</a></li>
+<li class="toc-h2"><a href="#6-temel-hukuki-ilkelerin-tematik-analizi">6. Temel Hukuki İlkelerin Tematik Analizi</a></li>
+<li class="toc-h3"><a href="#61-yaklaşık-ispat-standardı-ve-ispat-yükünün-yer-değiştirmesi">6.1. &quot;Yaklaşık İspat&quot; Standardı ve İspat Yükünün Yer Değiştirmesi</a></li>
+<li class="toc-h3"><a href="#62-süreklilik-sistematiklik-ve-yönetim-hakkı-sınırı">6.2. Süreklilik, Sistematiklik ve &quot;Yönetim Hakkı&quot; Sınırı</a></li>
+<li class="toc-h3"><a href="#63-devlet-vs-vakıf-üniversitesi-görevli-mahkeme-ayrımı">6.3. Devlet vs. Vakıf Üniversitesi Görevli Mahkeme Ayrımı</a></li>
+<li class="toc-h3"><a href="#64-ispat-araçlarının-yargıdaki-ağırlığı">6.4. İspat Araçlarının Yargıdaki Ağırlığı</a></li>
+<li class="toc-h3"><a href="#65-manevi-ve-maddi-tazminat-ölçütleri">6.5. Manevi ve Maddi Tazminat Ölçütleri</a></li>
+<li class="toc-h2"><a href="#7-yükseköğretim-uygulamasına-yönelik-çıkarımlar">7. Yükseköğretim Uygulamasına Yönelik Çıkarımlar</a></li>
+<li class="toc-h2"><a href="#8-doğrulanmış-karar-dizini-ve-kaynak-bağlantıları">8. Doğrulanmış Karar Dizini ve Kaynak Bağlantıları</a></li>
+<li class="toc-h3"><a href="#anayasa-mahkemesi-aym">Anayasa Mahkemesi (AYM)</a></li>
+<li class="toc-h3"><a href="#danıştay-ve-iddk">Danıştay ve İDDK</a></li>
+<li class="toc-h3"><a href="#yargıtay-9-hd-22-hd-ve-hgk">Yargıtay (9. HD, 22. HD ve HGK)</a></li>
+<li class="toc-h3"><a href="#uyuşmazlık-mahkemesi-vakıf-üniversitesi-görevli-mahkeme-ayrımı">Uyuşmazlık Mahkemesi (Vakıf Üniversitesi Görevli Mahkeme Ayrımı)</a></li>
+</ul></details>
+          <h1 id="türkiyede-yükseköğretim-ve-işyerinde-mobbing-doğrulanmış-yargı-kararları-ve-içtihat-analizi">Türkiye'de Yükseköğretim ve İşyerinde Mobbing: Doğrulanmış Yargı Kararları ve İçtihat Analizi <a class="heading-anchor" href="#türkiyede-yükseköğretim-ve-işyerinde-mobbing-doğrulanmış-yargı-kararları-ve-içtihat-analizi" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<figure class="content-figure"><img src="../../assets/gorseller/hukuki-yol-haritasi.jpg" alt="Dört teraslı hukuki başvuru yol haritası illüstrasyonu" loading="lazy"></figure>
+
+<blockquote>
+<p><strong>Hukuki Sorumluluk Reddi:</strong> Bu rapor yalnızca genel bilgilendirme ve araştırma amacıyla hazırlanmıştır; <strong>hukuki danışmanlık, avukatlık hizmeti veya bağlayıcı hukuki mütalaa yerine geçmez</strong>. Yüksek mahkeme içtihatları zaman içinde değişebilir ve her somut uyuşmazlık kendi delil yapısına, görevli yargı koluna ve güncel mevzuata göre farklı sonuç doğurabilir. Resmi başvuru veya dava açmadan önce karar metinlerinin ilgili yargı mercilerinin resmi karar bilgi bankalarından teyit edilmesi ve bir avukattan destek alınması önerilir. Bu belgede kişi veya kurum hedef gösterilmemekte, hiçbir gerçek e-posta, telefon numarası veya T.C. kimlik numarasına yer verilmemektedir.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-yönetici-özeti-ve-kapsam">1. Yönetici Özeti ve Kapsam <a class="heading-anchor" href="#1-yönetici-özeti-ve-kapsam" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu analiz, Türkiye'de yükseköğretim kurumları ve genel çalışma hayatında psikolojik taciz (<strong>mobbing</strong>) iddialarına ilişkin <strong>Anayasa Mahkemesi (AYM)</strong>, <strong>Danıştay (2. Daire, 8. Daire ve İDDK)</strong>, <strong>Yargıtay (9. Hukuk Dairesi, 22. Hukuk Dairesi ve Hukuk Genel Kurulu)</strong> ile görevli yargı kolu uyuşmazlıklarında <strong>Uyuşmazlık Mahkemesi</strong> tarafından verilmiş, web araştırmasıyla doğrulanmış <strong>22 yüksek yargı kararı</strong> (ve bu kararlarla doğrudan bağlantılı <strong>2 ilk derece mahkemesi kararı</strong>) üzerinden hazırlanmıştır.</p>
+
+<p>İlgili proje belgeleri için bkz.:</p>
+
+<ul>
+<li><a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Güncel Mevzuat Özeti</a></li>
+<li><a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Hukuka Uygun Delil, Kayıt ve KVKK Rehberi</a></li>
+<li><a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Kademeli Başvuru Yol Haritası</a></li>
+</ul>
+
+<h3 id="raporun-ana-bulguları">Raporun Ana Bulguları <a class="heading-anchor" href="#raporun-ana-bulguları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Bütüncül değerlendirme esastır:</strong> Gerek AYM (<em>2018/27032</em>) gerekse Danıştay (<em>8. Daire 2012/5245 E., 2018/3740 K.</em>) ve Yargıtay (<em>9. HD 2021/12218 E., 2021/16601 K.</em>), mobbing iddiasının tek tek münferit olaylar halinde değil, <strong>belirli bir döneme yayılan kümülatif/bütüncül bir süreç</strong> olarak incelenmesi gerektiğini vurgulamaktadır.</li>
+<li><strong>"Yaklaşık ispat" iş hukukunda yerleşiktir, ancak soyut iddia yetmez:</strong> Yargıtay uygulamasında kesin ve şüpheden uzak delil aranmaz; güçlü emarelerin sunulması halinde ispat yükü işverene geçer. Buna karşılık AYM ve Danıştay, somut delil eşiği aşılmadığında veya salt reddedilmiş/dava edilmemiş işlemlere dayanıldığında talepleri reddetmektedir.</li>
+<li><strong>İptal edilen her idari işlem otomatik manevi tazminat doğurmaz:</strong> Danıştay İDDK'nın 2025 tarihli kararı (<em>2024/657 E., 2025/692 K.</em>), seri disiplin süreçlerinde dahi idarenin kusur ağırlığının ve taraflar arasındaki <strong>etki-tepki dengesinin</strong> ayrıca tartıldığını göstermektedir.</li>
+<li><strong>Vakıf üniversitelerinde görevli mahkeme ayrımı kritiktir:</strong> Uyuşmazlık Mahkemesi'nin 2012'den 2026'ya uzanan yerleşik içtihadı, <strong>vakıf üniversitesi akademik personeli</strong> uyuşmazlıklarında <strong>idari yargıyı</strong>, <strong>idari/destek personeli</strong> uyuşmazlıklarında ise <strong>iş mahkemelerini (adli yargı)</strong> görevli saymaktadır.</li>
+</ol>
+
+<hr>
+
+<h2 id="2-yargı-kollarına-göre-karşılaştırmalı-çerçeve">2. Yargı Kollarına Göre Karşılaştırmalı Çerçeve <a class="heading-anchor" href="#2-yargı-kollarına-göre-karşılaştırmalı-çerçeve" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Boyut</th><th style="text-align:left">Anayasa Yargısı (AYM)</th><th style="text-align:left">İdari Yargı (Danıştay / İDDK)</th><th style="text-align:left">Adli Yargı (Yargıtay)</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Temel Norm / Hak</strong></td><td style="text-align:left">Anayasa m. 17 (maddi/manevi varlığı koruma), m. 36 (mahkemeye erişim)</td><td style="text-align:left">Anayasa m. 17 ve m. 129, hizmet kusuru, 2547 / 657 sayılı Kanun</td><td style="text-align:left">4857 sayılı İş Kanunu, 6098 sayılı TBK m. 417 (işçiyi gözetme borcu)</td></tr>
+<tr><td style="text-align:left"><strong>İspat Standardı</strong></td><td style="text-align:left">İddianın derece mahkemelerince makul ve bütüncül değerlendirilmesi; açık keyfilik / bariz takdir hatası denetimi</td><td style="text-align:left">Hukuka aykırılığı yargı kararıyla saptanmış işlemler, somut belge ve bütüncül inceleme</td><td style="text-align:left"><strong>Yaklaşık ispat</strong> (kuşku uyandıracak güçlü emarelerin sunulması halinde ispat yükünün işverene geçmesi)</td></tr>
+<tr><td style="text-align:left"><strong>Süreklilik &amp; Sistematiklik</strong></td><td style="text-align:left">Ardışık/sistematik işlemlerin kümülatif etkisinin incelenmesi</td><td style="text-align:left">Münferit işlem değil, kasıtlı ve sistematik yıldırma süreci + asgari ağırlık düzeyi</td><td style="text-align:left">Belirli hedefe yönelmiş, süreye yayılan, sistematik davranışlar; münferit kabalık dışlanır</td></tr>
+<tr><td style="text-align:left"><strong>Tazminat / Sonuç</strong></td><td style="text-align:left">Hak ihlali tespiti, yeniden yargılama ve/veya ihlal giderimi</td><td style="text-align:left">Tam yargı davasında manevi (ve koşulları varsa maddi) tazminat</td><td style="text-align:left">Haklı fesih + kıdem tazminatı, manevi tazminat (ayrı koşullarla maddi / ayrımcılık tazminatı)</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="3-anayasa-mahkemesi-aym-bireysel-başvuru-içtihatları">3. Anayasa Mahkemesi (AYM) Bireysel Başvuru İçtihatları <a class="heading-anchor" href="#3-anayasa-mahkemesi-aym-bireysel-başvuru-içtihatları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>AYM, işyerinde ve üniversitelerde psikolojik taciz iddialarını kural olarak Anayasa'nın <strong>17. maddesinde</strong> güvence altına alınan <em>maddi ve manevi varlığı koruma ve geliştirme hakkı</em> ile devletin pozitif yükümlülükleri kapsamında; usule ilişkin şekli engeller söz konusu olduğunda ise Anayasa'nın <strong>36. maddesindeki</strong> <em>mahkemeye erişim hakkı</em> kapsamında incelemektedir.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Başvuru Adı</th><th style="text-align:left">Başvuru No</th><th style="text-align:left">Karar Tarihi</th><th style="text-align:left">Resmî Gazete</th><th style="text-align:left">Konu / Bağlam</th><th style="text-align:left">Sonuç ve Temel İlke</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Zülküf Kılıç</strong></td><td style="text-align:left"><code>2018/27032</code></td><td style="text-align:left">14/09/2022</td><td style="text-align:left">11/10/2022 - 31980</td><td style="text-align:left">Devlet üniversitesinde görev yapan öğretim üyesine 2011–2013 döneminde 9 disiplin cezası verilmesi, doktora tezinin iptali, hakaret davasından beraat, sözleşme yenilememe ve bunların yargıdan dönmesi; eş zamanlı psikiyatri/sağlık raporları</td><td style="text-align:left"><strong>Anayasa m. 17 İhlali (Oy birliği).</strong> Olayların tek tek değil bütüncül/kümülatif değerlendirilmesi gerekir; kamusal makamlar psikolojik tacize karşı kayıtsız kalamaz.</td></tr>
+<tr><td style="text-align:left"><strong>Levent Tütüncü (2)</strong></td><td style="text-align:left"><code>2015/7108</code></td><td style="text-align:left">08/09/2020</td><td style="text-align:left">23/10/2020 - 31283</td><td style="text-align:left">Psikolojik taciz (mobbing) iddiasıyla açılan tam yargı davasında dilekçe reddi kararı verilmesi</td><td style="text-align:left"><strong>Anayasa m. 36 İhlali (Mahkemeye erişim).</strong> Mobbinge dayalı tam yargı davalarının şekli gerekçelerle kapatılması adil yargılanma hakkını zedeler; yeniden yargılama için görevli idari yargı merciine gönderilmiştir.</td></tr>
+<tr><td style="text-align:left"><strong>Ersoy Saklıca</strong></td><td style="text-align:left"><code>2019/39548</code></td><td style="text-align:left">18/10/2022</td><td style="text-align:left">—</td><td style="text-align:left">Üniversite konservatuvarında sözleşmeli öğretim görevlisinin olumsuz sicil, disiplin cezaları ve sözleşmenin uzatılmamasına bağlı mobbing iddiaları (Anayasa m. 17)</td><td style="text-align:left"><strong>Kabul Edilemezlik.</strong> Her olumsuz idari işlem ve sözleşme sona ermesi otomatik olarak anayasal ihlal eşiğine ulaşmaz.</td></tr>
+<tr><td style="text-align:left"><strong>Yasemin Demir</strong></td><td style="text-align:left"><code>2015/19519</code></td><td style="text-align:left">17/04/2019</td><td style="text-align:left">—</td><td style="text-align:left">Çalışma ortamında mobbing iddiasıyla açılan tazminat davalarının reddi</td><td style="text-align:left"><strong>Kabul Edilemezlik (Açıkça dayanaktan yoksunluk).</strong> Somut delil eşiğinin aşılamaması ve derece mahkemesi kararlarında açık keyfilik veya bariz takdir hatası bulunmaması halinde AYM kanun yolu mercii gibi hareket etmez.</td></tr>
+<tr><td style="text-align:left"><strong>Aslı Kırmızı Demirseren</strong></td><td style="text-align:left"><code>2013/5680</code></td><td style="text-align:left">15/04/2014</td><td style="text-align:left">—</td><td style="text-align:left">Öğretmene yönelik sistematik baskı, aşağılama ve idari soruşturma iddiaları; suç duyurusunda KYOK kararı (Anayasa m. 17 ve m. 36)</td><td style="text-align:left"><strong>Kabul Edilemezlik.</strong> İddiaların kanun yolu şikâyeti niteliğinde kalması veya bireysel başvuru şartlarını sağlamaması nedeniyle ret.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="aym-içtihadından-öne-çıkan-çizgi">AYM İçtihadından Öne Çıkan Çizgi <a class="heading-anchor" href="#aym-içtihadından-öne-çıkan-çizgi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><em>Zülküf Kılıç (<code>2018/27032</code>)</em> kararını kabul edilemez bulunan diğer başvurulardan ayıran en kritik farklar şunlardır:</p>
+
+<ul>
+<li>Çok kısa zaman diliminde <strong>seri ve orantısız</strong> idari işlemlerin (9 disiplin cezası, unvan iptali, sözleşme yenilememe) bulunması,</li>
+<li>Bu işlemlerin büyük bölümünün veya tamamının <strong>yargı ve üst kurul kararlarıyla hukuka aykırı bulunarak iptal edilmiş</strong> olması,</li>
+<li>Psikolojik etkilerin <strong>eş zamanlı klinik tanı ve sağlık raporlarıyla</strong> (depresif duygu durumu, anhedoni, insomnia, depresif nöbet vb.) belgelenmesi,</li>
+<li>Derece mahkemelerinin bu kümülatif tabloyu ve sağlık raporlarını tartışmadan genel gerekçelerle davayı reddetmesi.</li>
+</ul>
+
+<hr>
+
+<h2 id="4-danıştay-ve-iddk-içtihatları-yükseköğretim-ve-kamu-görevlileri">4. Danıştay ve İDDK İçtihatları (Yükseköğretim ve Kamu Görevlileri) <a class="heading-anchor" href="#4-danıştay-ve-iddk-içtihatları-yükseköğretim-ve-kamu-görevlileri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>İdari yargıda akademik personel ve kamu görevlilerinin mobbing iddiaları; idari işlemlerin iptali davalarının yanında, ağırlıklı olarak <strong>tam yargı (manevi/maddi tazminat)</strong> davalarında ele alınmaktadır.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Merci</th><th style="text-align:left">Esas No</th><th style="text-align:left">Karar No</th><th style="text-align:left">Karar Tarihi</th><th style="text-align:left">Öne Çıkan Olay ve İçtihat İlkesi</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Danıştay 8. Daire</strong></td><td style="text-align:left"><code>2008/10606</code></td><td style="text-align:left"><code>2012/1736</code></td><td style="text-align:left">16.04.2012</td><td style="text-align:left">Tıp fakültesi öğretim üyesine yargı kararlarıyla iptal edilen 3 disiplin cezası verilmesi ve sistematik baskı. İlk derece kararı (<em>Erzurum 2. İdare Mahkemesi, E. 2007/1642, K. 2008/688</em>), İl İnsan Hakları Kurulu raporu ve iptal edilen cezaları birlikte değerlendirip manevi tazminata hükmetmiş; Danıştay 8. Daire onamıştır. <strong>İdari yargıda mobbingin manevi tazminata esas alındığı öncü akademisyen kararlarındandır.</strong></td></tr>
+<tr><td style="text-align:left"><strong>Danıştay 2. Daire</strong></td><td style="text-align:left"><code>2015/6046</code></td><td style="text-align:left"><code>2017/6537</code></td><td style="text-align:left">25.10.2017</td><td style="text-align:left">İdari yargıda mobbingin yerleşik tanımını ve Anayasa m. 17 bağlantısını ortaya koyan temel karardır. Belirli süre sistematik biçimde devam etme, yıldırma/pasifize etme kastı ve asgari ağırlık düzeyi ölçütlerini; çalışma koşullarını çekilmez hale getiren (ör. ders programlarının yıpratıcı biçimde dağıtılması, aynı gün uzak yerlerde görevlendirme) idari uygulamalar üzerinden somutlaştırmıştır.</td></tr>
+<tr><td style="text-align:left"><strong>Danıştay 8. Daire</strong></td><td style="text-align:left"><code>2012/5245</code></td><td style="text-align:left"><code>2018/3740</code></td><td style="text-align:left">28.06.2018</td><td style="text-align:left">Bir akademisyenin görevden çekilmiş sayılma ve disiplin süreçlerine dayalı manevi tazminat davasında; ilk derece mahkemesinin olayları tek tek ele alıp "şikâyet üzerine soruşturma yasal zorunluluktur" gerekçesiyle verdiği ret kararını bozmuştur. <strong>Olayların bir bütün olarak mobbing ve ağır hizmet kusuru kapsamında tartışılması</strong> gerektiğini hükme bağlamıştır.</td></tr>
+<tr><td style="text-align:left"><strong>Danıştay 2. Daire</strong></td><td style="text-align:left"><code>2018/708</code></td><td style="text-align:left"><code>2020/3225</code></td><td style="text-align:left">04.11.2020</td><td style="text-align:left">Üniversite bünyesinde şube müdürü olarak görev yapan idari personelin mobbing tazminat davasında; daha önce açılan davaları reddedilen, süre aşımına uğrayan veya süresinde dava edilmeyen işlemler üzerinden ve salt soyut iddialarla mobbingin kanıtlanamayacağı yaklaşımını ortaya koymuştur.</td></tr>
+<tr><td style="text-align:left"><strong>Danıştay İDDK</strong></td><td style="text-align:left"><code>2024/657</code></td><td style="text-align:left"><code>2025/692</code></td><td style="text-align:left">26.03.2025</td><td style="text-align:left">Danıştay 8. Daire'nin bozma hattındaki akademisyen uyuşmazlığının ısrar/kurul aşamasında <strong>oy çokluğuyla</strong> verilen karardır. Yasal şikâyet üzerine yürütülen bazı işlemlerin ve "fiil-ceza uyumsuzluğu" veya "eleştiri sınırı" gerekçeli iptallerin, <strong>taraflar arasındaki etki-tepki ilişkisi</strong> baskın görüldüğünde her zaman manevi tazminat gerektirecek ağırlıkta ağır hizmet kusuru oluşturmayabileceğini vurgulamıştır.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="yükseköğretimde-idari-yargı-stratejisi-açısından-kritik-ders">Yükseköğretimde İdari Yargı Stratejisi Açısından Kritik Ders <a class="heading-anchor" href="#yükseköğretimde-idari-yargı-stratejisi-açısından-kritik-ders" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><em>Danıştay 2. Daire (2018/708 E., 2020/3225 K.)</em> kararının gösterdiği üzere, mobbinge konu edilen idari işlemlere (geçici görevlendirme, disiplin cezası, sözleşme feshi, ders yükü değişikliği) <strong>süresinde iptal davası açılması</strong> ve hukuka aykırılığın yargı kararıyla sabit hale getirilmesi, sonraki tam yargı (tazminat) davasında belirleyici avantaj sağlar.</li>
+<li><em>Danıştay İDDK (2024/657 E., 2025/692 K.)</em> kararı ise iptal kararının <strong>tek başına otomatik tazminat garantisi olmadığını</strong>, idarenin kusur ağırlığının ve davacının davranışlarıyla kurulan etki-tepki dengesinin de titizlikle incelendiğini göstermektedir.</li>
+</ul>
+
+<hr>
+
+<h2 id="5-yargıtay-9-hd-22-hd-ve-hgk-içtihatları">5. Yargıtay (9. HD, 22. HD ve HGK) İçtihatları <a class="heading-anchor" href="#5-yargıtay-9-hd-22-hd-ve-hgk-içtihatları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>İş hukuku yargısında mobbing kavramı; <strong>TBK m. 417</strong> (işçinin kişiliğini koruma ve psikolojik tacize karşı önlem alma borcu), eşit davranma borcu ve <strong>4857 sayılı İş Kanunu</strong> çerçevesinde gelişmiştir.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Merci</th><th style="text-align:left">Esas No</th><th style="text-align:left">Karar No</th><th style="text-align:left">Karar Tarihi</th><th style="text-align:left">Öne Çıkan Olgu ve Hukuki İlke</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Yargıtay 9. HD</strong></td><td style="text-align:left"><code>2007/9154</code></td><td style="text-align:left"><code>2008/13307</code></td><td style="text-align:left">30.05.2008</td><td style="text-align:left">Türkiye'de mobbingin mahkeme kararında açıkça tanımlanıp hükme bağlandığı milat karar (<em>onanan ilk derece: Ankara 8. İş Mahkemesi, E. 2006/19, K. 2006/625, T. 20.12.2006</em>). Bir yıl içinde 5 kez yazılı savunma istenmesi, aşağılama, iş arkadaşları önünde bağırma, ağlama krizleri ve psikolojik tedavi raporu üzerine manevi tazminat onanmıştır.</td></tr>
+<tr><td style="text-align:left"><strong>Yargıtay HGK</strong></td><td style="text-align:left"><code>2012/9-1925</code></td><td style="text-align:left"><code>2013/1407</code></td><td style="text-align:left">25.09.2013</td><td style="text-align:left">14 yıllık kıdemli çalışanın 9 aylık sürede 30'dan fazla kez farklı yerlerde görevlendirilmesi. Mobbing; hedef alma, belirli süreye yayılma ve sistematiklik unsurlarıyla tanımlanmış; <strong>işverenin koruma/gözetme ve eşit davranma borcuna aykırılık</strong> sayılmıştır. İşçinin haklı fesih veya işine devam edip tazminat talep etme konusunda <strong>seçimlik hakkı</strong> olduğu vurgulanarak maddi ve manevi tazminata hükmedilmiştir.</td></tr>
+<tr><td style="text-align:left"><strong>Yargıtay 22. HD</strong></td><td style="text-align:left"><code>2013/693</code></td><td style="text-align:left"><code>2013/30811</code></td><td style="text-align:left">27.12.2013</td><td style="text-align:left">İşyerinde mobbing iddialarında işçiden <strong>şüpheden uzak, kesin deliller aranmaz</strong>. Kuşku uyandıracak olguların/emarelerin ileri sürülmesi yeterlidir; sonrasında mobbingin gerçekleşmediğini ispat yükü işverene geçer. Kişilik haklarının <em>ağır</em> ihlali aranmaksızın, haksızlığın yapılmış olması yeterlidir.</td></tr>
+<tr><td style="text-align:left"><strong>Yargıtay 9. HD</strong></td><td style="text-align:left"><code>2015/30391</code></td><td style="text-align:left"><code>2017/16011</code></td><td style="text-align:left">17.10.2017</td><td style="text-align:left">Dar anlamda "mobbing" hukuki sebebi tam olarak ispatlanamasa bile, dava dilekçesinde <strong>genel olarak kişilik haklarının zedelendiği</strong> ileri sürülmüşse, hakarete varan haksız ve kaba tutumlar nedeniyle işverenin gözetme borcunu ihlal ettiğinin ve manevi tazminata hükmedilmesi gerektiğinin altı çizilmiştir.</td></tr>
+<tr><td style="text-align:left"><strong>Yargıtay HGK</strong></td><td style="text-align:left"><code>2017/3017</code></td><td style="text-align:left"><code>2018/99</code></td><td style="text-align:left">24.01.2018</td><td style="text-align:left"><strong>Yaklaşık ispat ve ispat yükünün yer değiştirmesi</strong> ilkesini pekiştiren direnme kararıdır. İstirahatli çalışanın masasının/çekmecelerinin aranması, küçük düşürülmesi ve üniversite hastanesinden alınan ruh sağlığı raporları birlikte değerlendirilmiş; TBK m. 417 kapsamında işverenin önlem almaktan sorumlu olduğu kabul edilip manevi tazminat yerinde görülmüştür.</td></tr>
+<tr><td style="text-align:left"><strong>Yargıtay 9. HD</strong></td><td style="text-align:left"><code>2016/9885</code></td><td style="text-align:left"><code>2019/17630</code></td><td style="text-align:left">08.10.2019</td><td style="text-align:left">Yargı kararıyla atandığı kadroda yaklaşık 5 yıl unvanına uygun olmayan alt düzey işlerde çalıştırılma <strong>mobbing ve manevi tazminat</strong> sebebi sayılmıştır. Ancak 4857 sayılı Kanun m. 5'teki (dil, ırk, cinsiyet, siyasal düşünce vb.) temeller ispatlanmadıkça <strong>ayrımcılık tazminatına</strong> hükmedilemez. Ayrıca <em>"emekli olmasaydım çalışmaya devam ederdim"</em> biçimindeki varsayımsal gelecek kazanç maddi tazminat olarak istenemez.</td></tr>
+<tr><td style="text-align:left"><strong>Yargıtay HGK</strong></td><td style="text-align:left"><code>2016/1427</code></td><td style="text-align:left"><code>2021/53</code></td><td style="text-align:left">09.02.2021</td><td style="text-align:left">Mobbingin üçlü şartını (<strong>hedef alınma + süreklilik/belli süreye yayılma + sistematik hal alma</strong>) netleştiren karardır. Münferit kabalık, gerginlik veya olağan yönetim talimatları mobbing sayılmaz; soyut ve somut olaylarla desteklenmeyen genel tanık anlatımları tek başına yeterli değildir.</td></tr>
+<tr><td style="text-align:left"><strong>Yargıtay 9. HD</strong></td><td style="text-align:left"><code>2021/12218</code></td><td style="text-align:left"><code>2021/16601</code></td><td style="text-align:left">15.12.2021</td><td style="text-align:left">AYM içtihatlarına atıfla; mobbingin çoğu zaman kapalı kapılar ardında gerçekleşmesi nedeniyle olayların tipik akışı ve tecrübe kurallarına göre <strong>yaklaşık ispat</strong> yaklaşımını uygulamıştır. Tanık beyanları, e-posta yazışmaları, tayin talepleri ve sağlık raporlarının <strong>bütüncül olarak</strong> değerlendirilmesini ve güçlü emareler karşısında ispat yükünün işverene geçmesini teyit etmiştir.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="6-temel-hukuki-ilkelerin-tematik-analizi">6. Temel Hukuki İlkelerin Tematik Analizi <a class="heading-anchor" href="#6-temel-hukuki-ilkelerin-tematik-analizi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="61-yaklaşık-ispat-standardı-ve-ispat-yükünün-yer-değiştirmesi">6.1. "Yaklaşık İspat" Standardı ve İspat Yükünün Yer Değiştirmesi <a class="heading-anchor" href="#61-yaklaşık-ispat-standardı-ve-ispat-yükünün-yer-değiştirmesi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Genel usul kuralına (HMK m. 190) göre iddia eden taraf iddiasını ispatla yükümlüdür. Ancak mobbing genellikle doğrudan tanıkların bulunmadığı kapalı ortamlarda, üstü örtülü idari kararlar veya uzun zamana yayılan dolaylı dışlama biçiminde gerçekleştiğinden, yüksek yargı mutlak/matematiksel ispat aramayı işin doğasına aykırı görmüştür:</p>
+
+<ol>
+<li><strong>Emare sunma aşaması (davacı):</strong> İşçi/mağdur, psikolojik tacizin varlığına dair <strong>kuşku uyandıracak güçlü olguları</strong> (tutarlı kronoloji, yazışmalar, sağlık kayıtları, tanık, iptal edilen işlemler) ortaya koyar (<em>Yargıtay 22. HD 2013/693 E., 2013/30811 K.</em>; <em>HGK 2017/3017 E., 2018/99 K.</em>).</li>
+<li><strong>İspat yükünün yer değiştirmesi (işveren):</strong> Bu eşik aşıldığında işveren; iddia edilen olayların yaşanmadığını ya da alınan kararların <strong>nesnel, haklı ve meşru yönetim hakkı</strong> sınırları içinde kaldığını ispatlamak zorundadır (<em>Yargıtay 9. HD 2021/12218 E., 2021/16601 K.</em>).</li>
+<li><strong>Sınır:</strong> Yaklaşık ispat, "hiç delil sunmadan soyut beyanla dava kazanılabileceği" anlamına gelmez (<em>Yargıtay HGK 2016/1427 E., 2021/53 K.</em>; <em>Danıştay 2. Daire 2018/708 E., 2020/3225 K.</em>; <em>AYM 2015/19519</em>).</li>
+</ol>
+
+<h3 id="62-süreklilik-sistematiklik-ve-yönetim-hakkı-sınırı">6.2. Süreklilik, Sistematiklik ve "Yönetim Hakkı" Sınırı <a class="heading-anchor" href="#62-süreklilik-sistematiklik-ve-yönetim-hakkı-sınırı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Hem Yargıtay (<em>HGK 2012/9-1925 E., 2013/1407 K.</em>; <em>HGK 2016/1427 E., 2021/53 K.</em>) hem de Danıştay (<em>2. Daire 2015/6046 E., 2017/6537 K.</em>) içtihatlarında üç temel ölçüt ortaktır:</p>
+
+<ul>
+<li><strong>Belirli bir kişi veya grubu hedef alma:</strong> Genel ve herkese eşit uygulanan sert yönetim tarzı ya da kurumsal kriz yönetimi, kural olarak tek başına mobbing sayılmaz. (Buna karşılık hakaret ve aşağılama varsa <em>9. HD 2015/30391 E., 2017/16011 K.</em> uyarınca kişilik hakkı ihlalinden manevi tazminat doğabilir.)</li>
+<li><strong>Süreklilik ve tekrarlanma:</strong> Tek seferlik tartışma, münferit kabalık veya nezaketsizlik mobbing eşiğini aşmaz.</li>
+<li><strong>Sistematiklik ve amaç:</strong> Eylemler; yıldırma, pasifize etme, itibarsızlaştırma veya istifaya/emekliliğe zorlama amacı taşıyan bir örüntü oluşturmalıdır (ör. 9 ayda 30'u aşkın görevlendirme, 2 yılda iptal edilen 9 disiplin cezası, 5 yıl unvan dışı alt görevde çalıştırma).</li>
+</ul>
+
+<h3 id="63-devlet-vs-vakıf-üniversitesi-görevli-mahkeme-ayrımı">6.3. Devlet vs. Vakıf Üniversitesi Görevli Mahkeme Ayrımı <a class="heading-anchor" href="#63-devlet-vs-vakıf-üniversitesi-görevli-mahkeme-ayrımı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Türkiye'de yükseköğretim kurumlarında yaşanan mobbing, fesih, disiplin ve tazminat uyuşmazlıklarında <strong>görevsizlik nedeniyle usulden ret ve zaman kaybı</strong> riskinin en yüksek olduğu alan vakıf üniversiteleridir.</p>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart TD
+    A[&quot;Yükseköğretim Mobbing / Özlük / Tazminat Uyuşmazlığı&quot;] --&gt; B{&quot;Kurum Türü&quot;}
+    B --&gt;|Devlet Üniversitesi| C[&quot;İdari Yargı (İdare Mahkemesi)&quot;]
+    B --&gt;|Vakıf Üniversitesi| D{&quot;Personel Statüsü&quot;}
+    D --&gt;|&quot;Akademik Personel (Öğretim Üyesi, Öğr. Gör., Arş. Gör. vb.)&quot;| E[&quot;İdari Yargı (İdare Mahkemesi) — Uyuşmazlık Mah. Yerleşik İçtihadı&quot;]
+    D --&gt;|&quot;İdari / Destek Personeli (Büro, Sekreter, İK vb.)&quot;| F[&quot;Adli Yargı (İş Mahkemesi) — 4857 / Arabuluculuk&quot;]</code></pre></figure>
+
+<p><strong>Uyuşmazlık Mahkemesi'nin Doğrulanmış Kararları (Akademik Personel):</strong></p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Merci</th><th style="text-align:left">Esas No</th><th style="text-align:left">Karar No</th><th style="text-align:left">Karar Tarihi</th><th style="text-align:left">Uyuşmazlık Konusu</th><th style="text-align:left">Görevli Yargı Kolu</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Uyuşmazlık Mahkemesi (HB)</strong></td><td style="text-align:left"><code>2012/189</code></td><td style="text-align:left"><code>2012/234</code></td><td style="text-align:left">05.11.2012</td><td style="text-align:left">Vakıf üniversitesi öğretim elemanının sözleşmesinin feshi / işe iade talebi</td><td style="text-align:left"><strong>İdari Yargı</strong> (kamu hizmeti ve idari statü gerekçesiyle)</td></tr>
+<tr><td style="text-align:left"><strong>Uyuşmazlık Mahkemesi (HB)</strong></td><td style="text-align:left"><code>2020/479</code></td><td style="text-align:left"><code>2020/626</code></td><td style="text-align:left">26.10.2020</td><td style="text-align:left">Vakıf üniversitesi öğretim elemanının sözleşme feshi ve parasal hak/tazminat talepleri</td><td style="text-align:left"><strong>İdari Yargı</strong> (idari sözleşme niteliği gerekçesiyle)</td></tr>
+<tr><td style="text-align:left"><strong>Uyuşmazlık Mahkemesi (HB)</strong></td><td style="text-align:left"><code>2024/155</code></td><td style="text-align:left"><code>2024/413</code></td><td style="text-align:left">07.10.2024</td><td style="text-align:left">Vakıf üniversitesi akademik personelinin kıdem tazminatı, fazla çalışma, UBGT ve ücret farkı alacakları</td><td style="text-align:left"><strong>İdari Yargı</strong> (Anayasa m. 130, kamu tüzel kişiliği ve 2547 sayılı Kanun kapsamında)</td></tr>
+<tr><td style="text-align:left"><strong>Uyuşmazlık Mahkemesi (HB)</strong></td><td style="text-align:left"><code>2025/626</code></td><td style="text-align:left"><code>2026/153</code></td><td style="text-align:left">13.04.2026</td><td style="text-align:left">Vakıf üniversitesi öğretim görevlisinin 2547 sayılı Kanun Ek m. 8 emsal ücret farkı alacağı</td><td style="text-align:left"><strong>İdari Yargı</strong> (oy çokluğu; 3 üye ücret alacağı gerekçesiyle iş mahkemesi yönünde karşı oy)</td></tr>
+</tbody>
+</table></div>
+
+<ul>
+<li><strong>Vakıf üniversitesi idari ve destek personeli:</strong> Anayasa m. 130 uyarınca mali ve idari işleri özel hukuk hükümlerine tabi olduğundan, bireysel iş sözleşmesine dayalı çalışan idari/büro/destek personeli uyuşmazlıklarında <strong>İş Mahkemeleri (adli yargı)</strong> ve dava şartı arabuluculuk süreci gündeme gelir.</li>
+<li><strong>Akademik personel yönünden önemli uyarı:</strong> Uygulamada geçmişte adli yargıya açılan davalara ve doktrindeki eleştirilere karşın, görev uyuşmazlıklarında son sözü söyleyen Uyuşmazlık Mahkemesi <strong>2012'den 2026'ya kadar istikrarlı biçimde idari yargıyı</strong> görevli görmektedir. (Bu nedenle <a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Mevzuat Özeti</a> içindeki vakıf üniversitesi satırının akademik personel vs. idari personel ayrımı gözetilerek okunması ve güncellenmesi gerekir.)</li>
+</ul>
+
+<h3 id="64-ispat-araçlarının-yargıdaki-ağırlığı">6.4. İspat Araçlarının Yargıdaki Ağırlığı <a class="heading-anchor" href="#64-ispat-araçlarının-yargıdaki-ağırlığı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Hukuka uygun delil toplama ve KVKK sınırları için bkz. <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Hukuka Uygun Delil, Kayıt ve KVKK Rehberi</a>. İçtihatlarda öne çıkan başlıca ispat araçları:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">İspat Aracı</th><th style="text-align:left">Yargısal Değeri ve Kullanımı</th><th style="text-align:left">Kritik Dikkat Noktası</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Kronolojik Günlük / Olay Güncesi</strong></td><td style="text-align:left">Tarih, saat, yer, olay ve olası tanıkları içeren düzenli kayıtlar, tutarlı bir zaman çizelgesi kurarak yaklaşık ispatın <strong>yardımcı emaresi</strong> işlevi görür.</td><td style="text-align:left">Tek başına kesin ispat sayılmaz; resmi yazışma, rapor ve tanıklarla desteklendiğinde güç kazanır.</td></tr>
+<tr><td style="text-align:left"><strong>Kurumsal E-posta ve Yazılı Talimatlar</strong></td><td style="text-align:left">Yıpratıcı, küçük düşürücü, rutin dışı takip içeren veya keyfi görevlendirme/uyarı barındıran yazışmalar güçlü dolaylı delildir (<em>Yargıtay 9. HD 2021/12218 E., 2021/16601 K.</em>).</td><td style="text-align:left">Olağan iş akışı ve nezaket sınırları içindeki yönetim talimatları mobbing delili sayılmaz.</td></tr>
+<tr><td style="text-align:left"><strong>Tanık Beyanları</strong></td><td style="text-align:left">Tecrit, aşağılama, yüksek sesle azarlama ve iş yükü adaletsizliğini gözlemleyen iş arkadaşları/ilgililerin somut beyanları etkilidir.</td><td style="text-align:left"><em>"Kötü davranıyordu"</em> gibi genel ve soyut ifadeler yerine, tarih/olay belirten görgüye dayalı beyan gerekir (<em>HGK 2016/1427 E., 2021/53 K.</em>).</td></tr>
+<tr><td style="text-align:left"><strong>Sağlık ve Psikiyatri Raporları</strong></td><td style="text-align:left">Depresyon, anksiyete, uyku bozukluğu gibi klinik kayıtlar <strong>nedensellik bağını</strong> ve psikolojik etkiyi güçlendirir (<em>AYM 2018/27032</em>; <em>HGK 2017/3017 E., 2018/99 K.</em>; <em>9. HD 2007/9154 E., 2008/13307 K.</em>).</td><td style="text-align:left">Olay tarihleriyle örtüşen, süreklilik gösteren hastane/uzman raporları tek seferlik istirahat raporuna göre çok daha kuvvetlidir.</td></tr>
+<tr><td style="text-align:left"><strong>İptal Edilen İdari İşlemler ve Kurul Raporları</strong></td><td style="text-align:left">İdari yargı ve AYM önünde en güçlü nesnel delildir (<em>AYM 2018/27032</em>; <em>Danıştay 8. Daire 2008/10606 E., 2012/1736 K.</em>).</td><td style="text-align:left">Yalnızca dava edilip iptal edilen veya resmi inceleme raporuyla tespit edilen işlemler kesinlik taşır; süresinde itiraz edilmemiş işlemler zayıf kalır (<em>Danıştay 2. Daire 2018/708 E., 2020/3225 K.</em>).</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="65-manevi-ve-maddi-tazminat-ölçütleri">6.5. Manevi ve Maddi Tazminat Ölçütleri <a class="heading-anchor" href="#65-manevi-ve-maddi-tazminat-ölçütleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Yargı içtihatlarına göre tazminat hukuki bir zenginleşme aracı değil; mağdurun yaşadığı elem ve yıpranmayı kısmen tatmin etme ve işveren/idare üzerinde caydırıcı etki doğurma amacı taşır:</p>
+
+<ul>
+<li><strong>Manevi tazminat takdir kriterleri:</strong>
+<ol>
+<li>Eylemlerin niteliği, onur kırıcılık ve ağırlık düzeyi,</li>
+<li>Mobbingin süresi ve sistematiklik derecesi,</li>
+<li>Tarafların kusur oranı ve kurum içindeki konumları,</li>
+<li>Tarafların sosyal ve ekonomik durumları,</li>
+<li>Mağdurun ruhsal ve bedensel sağlığı üzerindeki belgelenmiş etki.</li>
+</ol></li>
+<li><strong>Kişilik hakkı ihlali penceresi:</strong> Mobbingin tüm şartları sabit olmasa bile, hakaret/aşağılama gibi fiillerle kişilik hakları zedelendiyse genel hükümlere göre manevi tazminata hükmedilebilir (<em>Yargıtay 9. HD 2015/30391 E., 2017/16011 K.</em>).</li>
+<li><strong>Ayrımcılık tazminatı ayrımı:</strong> Her mobbing otomatik olarak 4857 sayılı Kanun m. 5'teki ayrımcılık tazminatını doğurmaz; kanunda sayılan ayrımcılık temellerinden (dil, ırk, cinsiyet, siyasal düşünce, felsefi inanç, din, mezhep vb.) biri ayrıca iddia ve ispat edilmelidir (<em>Yargıtay 9. HD 2016/9885 E., 2019/17630 K.</em>). (Benzer şekilde TİHEK başvurularında da 6701 sayılı Kanun'daki ayrımcılık temelleri aranır; bkz. <a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Mevzuat Özeti</a>.)</li>
+<li><strong>Maddi tazminat sınırları:</strong> Doğrudan ve belgelenebilir zararlar (ör. sürekli yer değiştirmelere bağlı yol/konaklama masrafları; <em>HGK 2012/9-1925 E., 2013/1407 K.</em>) talep edilebilir. Buna karşılık <em>"mobbing olmasaydı emekli olmaz, daha uzun süre çalışırdım"</em> gibi varsayımsal gelecek kazanç kayıpları maddi tazminat kapsamında kabul edilmemiştir (<em>Yargıtay 9. HD 2016/9885 E., 2019/17630 K.</em>).</li>
+<li><strong>İdari yargıda kusur ağırlığı süzgeci:</strong> İdari işlemlerin iptali her zaman manevi tazminat doğurmaz; ağır hizmet kusuru, etki-tepki dengesi ve kasıt/sistematiklik birlikte aranır (<em>Danıştay İDDK 2024/657 E., 2025/692 K.</em>).</li>
+</ul>
+
+<hr>
+
+<h2 id="7-yükseköğretim-uygulamasına-yönelik-çıkarımlar">7. Yükseköğretim Uygulamasına Yönelik Çıkarımlar <a class="heading-anchor" href="#7-yükseköğretim-uygulamasına-yönelik-çıkarımlar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu içtihatların <a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Kademeli Başvuru Yol Haritası</a> ile birlikte okunması şu pratik ilkeleri öne çıkarır:</p>
+
+<ol>
+<li><strong>Disiplin ve görevlendirme işlemlerine süresinde itiraz/dava:</strong> İptal edilmemiş veya dava dışı bırakılmış işlemler sonradan mobbingin kanıtı olarak kullanılmakta zorlanmaktadır (<em>Danıştay 2. Daire 2018/708 E., 2020/3225 K.</em>).</li>
+<li><strong>Belge setini bütüncül kurma:</strong> Tarihli olay günlüğü + kurumsal e-posta/resmi yazışma zinciri + eş zamanlı klinik sağlık kayıtları + somut olaya dayalı tanık listesi birlikte sunulduğunda yaklaşık ispat ve AYM nezdinde bütüncül inceleme şansı belirgin şekilde yükselmektedir.</li>
+<li><strong>Görevli mahkemeyi baştan doğru belirleme:</strong> Vakıf üniversitesi akademik personelinde Uyuşmazlık Mahkemesi'nin istikrarlı idari yargı içtihadı (<code>2012/189–2012/234</code> → <code>2025/626–2026/153</code>), dava açmadan önce güncel uzman görüşüyle mutlaka kontrol edilmelidir.</li>
+<li><strong>Hukuki nitelemeyi dar tutmama:</strong> Adli yargıda yalnızca "mobbing" etiketi yerine, somut olaydaki kişilik haklarına saldırı olgularının da açıkça ileri sürülmesi koruma kapsamını genişletmektedir (<em>Yargıtay 9. HD 2015/30391 E., 2017/16011 K.</em>).</li>
+</ol>
+
+<hr>
+
+<h2 id="8-doğrulanmış-karar-dizini-ve-kaynak-bağlantıları">8. Doğrulanmış Karar Dizini ve Kaynak Bağlantıları <a class="heading-anchor" href="#8-doğrulanmış-karar-dizini-ve-kaynak-bağlantıları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><strong>Kaynak Doğrulama Notu:</strong> Aşağıdaki bağlantılar, bu araştırma sırasında <code>search_web</code> aracından birebir elde edilen kaynak yönlendirme adresleridir. Yönlendirme adresleri zaman içinde değişebileceği veya sona erebileceği için, kalıcı ve resmi metin doğrulaması adına her kararın ilgili yüksek mahkemenin resmi karar arama portalında yukarıdaki <strong>esas/karar/başvuru numaralarıyla</strong> sorgulanması önerilir.</p>
+</blockquote>
+
+<h3 id="anayasa-mahkemesi-aym">Anayasa Mahkemesi (AYM) <a class="heading-anchor" href="#anayasa-mahkemesi-aym" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Zülküf Kılıç (B. No: 2018/27032, T. 14/09/2022, RG: 11/10/2022 - 31980):</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFbqNJ3patv-WavZZgIApnAUhc7JOvnjxp8z6hnnX2gjhcL6lGwjuqZ_ClW0P_1RVoquqjrsP2cLEWJidK9ZvEzatzKKh94zieGcX0tDh859Y1Oj4iB-8TPf5ddwJJ5tPQFq-gE9d9o0RirMv-XALyZs_HP7gXiXk_S2SIscM62lCm-VsYMI8lAvS7JBL5W0T70q4m1lqcinPMtONgBQFxYPul5PnHjltasm5nc299k8ZfL1qQx2AuTcSOHzRmU-trD3gOMoXivJDdqhgeEdBH6GGbYgn9lf4jC0yHu8phNc_gOVRkXUw==" target="_blank" rel="noopener noreferrer">anayasa.gov.tr (karar/duyuru)</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGOjmBlzgWHnhUVK9l2S7NktaZHwxD92zchPtdysuQ7hsho75EVgL7NOPN36v42F0JktTFtERyIJEFH_1jZNtx3Fstt9Unlx1IKh8UZtddFnOWRNXMPtlnTunyQXHKihTXfBQX6ei9JNnRW8vtuA0oOjbSV" target="_blank" rel="noopener noreferrer">anayasa.gov.tr (Resmî Gazete bilgisi)</a></li>
+<li><strong>Levent Tütüncü (2) (B. No: 2015/7108, T. 08/09/2020, RG: 23/10/2020 - 31283):</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHQp3ZHc34QYDnk3Gb8P1NOxWjVkhgfeark1wGh0FY-efivZT-NcliXeqMpOa5o9TGRAWhwPjBJPy5_-Ajy7E3hS-PEtxKT0WvwRk4u95GAQB2QYTlc-MD05vdSVH7WATPb2Vnb5dP9NIiRpRTi59huh0=" target="_blank" rel="noopener noreferrer">anayasa.gov.tr</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFQWaw4u7Bpvn7-JkVUzFhsGOiIvlKn-4bzNtDg7JZQPcOk4s42B8gaY2sarA3tpgNvliggsJmhbf80PfADHBgbNz2CVNQPsZf7FuJtTJbX5Zx9FsF5gFy21hpy8ECssfeTgjgXvLLJi3PCcN1QIlp534TcJRXy5pXYyNlxt7-cHY0=" target="_blank" rel="noopener noreferrer">insanhaklari.gen.tr</a></li>
+<li><strong>Ersoy Saklıca (B. No: 2019/39548, T. 18/10/2022):</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEeDIyzMnSHJ4xQinVEPCCz0UJl7T0ZE6nSUSO3v8Rgb2VC6UEzsNHGovS8TMZ6exiY2ZdqtO_mB1KPbWxoa4W4YEwYbwwcG_dXkdiXiFxmKX7j2aN0x0mZcGiPYgpvF11qRiFYQZZqHDOCkox-0YNAM73tdtqkvo-_KzHgoHOpIyqoPD4KSPP7Io6nnouW8stY9ixvfzzQrzqlvwz6_6Y=" target="_blank" rel="noopener noreferrer">anayasa.gov.tr</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFB7irxirbtFYyOuJW1BnHtQgtxuRpjvtu90CbX3RDOD3d7aYc8IoF68Y9l9cQUaBKZUu0EA0iuyfCVuOOozuoD4d3ZBW06bJxKUyTdXJJ2SVvp7oYJHN7SlEBQ7TXyK4rRx0r7rUpVCirCam7SX8ghNSoRLmnk4AwLleSt5aRyeBy91FrixkrIeT3IDocGytwyL1PCFaNRARQlOEHv9xPFM=" target="_blank" rel="noopener noreferrer">hukas.com.tr</a></li>
+<li><strong>Yasemin Demir (B. No: 2015/19519, T. 17/04/2019):</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGCaSsodj_HSZQC7TVciFF2TMBskGhq8e6eb2gOG8C0Lh0NGsdUAbYeoEVGv1Ex6uUXLqNCevqVKQWrEQ_gXyLu1P0SKNxLz-xdJen4O_70rQ8CTZbr8egbah9RHBdobzjFafd71yTa_sD6zH1apz_zceTskwxVHB74sYPsXdFJP_kKSeY2xVtZ4YroUjrp9lf9aPjh_bGy_4LQN5zT3kY=" target="_blank" rel="noopener noreferrer">anayasa.gov.tr</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEOHG-t9DtSjS55TyQ0wwuJ6EgxKdsCip-kqCoewMfXNuPdWwvalf6btA8BHKZ5vX6uB0yMBC0TMVcFYjTvcjjjw2Sy1HGZajgEuILKFMUrHLzsjy_mZM9xwsEphWeR0LVxvAkm-LMrBfU71jEMIFtKgUQD7yzv1rMQOA4pRxN49oB8XLlJ3dumDBtB9BfP9I8XTs_Ek8a-8ttH9oUVflil" target="_blank" rel="noopener noreferrer">hukas.com.tr</a></li>
+<li><strong>Aslı Kırmızı Demirseren (B. No: 2013/5680, T. 15/04/2014):</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEXXNyiJCDV6qkEhk__Ij0X2KBThJSEJPuWaNlXIxxv9Qoq_rH4s8DAAszlPR0A9C8nsH6VI7Wg4ngo0isbaraVCdEphbKGWGCk_fXczWoBeCArW9SnNxUecf0a" target="_blank" rel="noopener noreferrer">mobbing.org.tr</a></li>
+</ol>
+
+<h3 id="danıştay-ve-iddk">Danıştay ve İDDK <a class="heading-anchor" href="#danıştay-ve-iddk" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Danıştay 8. Daire, E. 2008/10606, K. 2012/1736, T. 16.04.2012:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFGjfA8EYS4sISMf0F_ow6jHP79e_l1q45udvoJ3mO1YHRMOW6fA535E_XLQtqPB13OuvHV-4Hx6VEWei9Okk1sFPWVBkJvkUu7BFpOmShT5UYds2NjDt-NalV7b2ujfvVz3YE4s2gpvRG0aqStWhRzF3UohIK_lyi0WrkRu6MSOhSkiq4PZLgPX8Kw50ngBkfMxLE=" target="_blank" rel="noopener noreferrer">ayhed.org.tr</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHo7DmJD30QfS1qztdE-1YMMouAodOBiPkngbyxOmNoGvzqmhjcsCYW5dYlhH12JqMdZQ-8EkWc8CWJyP4mqgG1t5yF1Lgck-4e7WFrwOL6xLuLyty5UiQDsq9iNw-LiA==" target="_blank" rel="noopener noreferrer">mobbing.org.tr</a></li>
+<li><strong>Danıştay 2. Daire, E. 2015/6046, K. 2017/6537, T. 25.10.2017:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQES7LGBFtgcQP04cRnUzJCrgrAwI6PU6TYrsJnMvT5PkbwxSexuYWnsC14AOBrhV0unTHvAa7IparH6PAE0nacoZcagYoNdAVr-suwuHt1fSBVI0qaMcaGdSawyFdX-wPcfeRbRB-idSfXgioKT-Zo10Sw=" target="_blank" rel="noopener noreferrer">anayasa.gov.tr (atıf)</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE9r4e5YTYljDwl1VsuBWR1qtKbylhlUADWI2B0Hzx2JeRGkAUA6nFAOMZVLc4g3SADS2d_6_J1gDhxvbiWy6DnEgilPkV-4xEE87o0HcdTAWyX_VKTWQIQF_APfhu3_NY=" target="_blank" rel="noopener noreferrer">mobbing.org.tr</a></li>
+<li><strong>Danıştay 8. Daire, E. 2012/5245, K. 2018/3740, T. 28.06.2018:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE8N6CSIdWeZXRFGh1mKZv49OLT0diiu_KqtVym6neGiY4QefjHNaAUl4BUbrs0kNlEFXUyjYqQ0RFkhO6dFyixSCNE7UA72XEZ-zNmu3PDT_EOO7RVE84DcWgfA8wk8L7Lz0FO90x0cDMOHDAEvXpmjqD4dDFJkHNbLq1kMGBToKfY28g995Y=" target="_blank" rel="noopener noreferrer">karahanbayri.com</a></li>
+<li><strong>Danıştay 2. Daire, E. 2018/708, K. 2020/3225, T. 04.11.2020:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFdwLeCuWcBBQGcagxO7yL3h5PD-pVPU1f7_gCeOzQsG8StFIVeJmE1moK0m9uICMruIWohB3Uyf1i8EIkHpKWyAjusAR8U1beaZLlx8yY6CDar8Mhnx541NM0m-ai81pGO_GQRYYnvyb6C6zS3qRgAw0Jm1kbC8NvvfIsnFoQnm2_WIfMDImaeNMgOd3OJyz6zkIYwyWQFVeaM6nfCJB" target="_blank" rel="noopener noreferrer">avevrak.com</a></li>
+<li><strong>Danıştay İDDK, E. 2024/657, K. 2025/692, T. 26.03.2025:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFUTTDKGF2lHu98F-1QpOTq7sgNt6NPLkEEk5tL5SYKSILjcWIittMOLb-AkzOSfLSRwI8mIJwyAtlUEk7Lt1sPbI0FnpINVkzuuxKAFRmzd4dgw-bSrBSNif4f2BgJAZ6drQbiWXgxhhMA-tPXSS_BQh-rX6nuvbfOV5gl7ED0v95OgTV31sLpdJBpt8RIRUs2AQre" target="_blank" rel="noopener noreferrer">karahanbayri.com</a></li>
+</ol>
+
+<h3 id="yargıtay-9-hd-22-hd-ve-hgk">Yargıtay (9. HD, 22. HD ve HGK) <a class="heading-anchor" href="#yargıtay-9-hd-22-hd-ve-hgk" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Yargıtay 9. HD, E. 2007/9154, K. 2008/13307, T. 30.05.2008 (Ankara 8. İş Mah. E. 2006/19, K. 2006/625):</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEi9-GSqqlqIcNwQ7xOuFJoxAcYxdw4pYyFX5J4rlT9ESWNF47doKApRH8SYE-WwZzirnsH2PNuZUyTYBm24ikwOTVfismR-GnqUTiFAKr_paKkvDJrZKf1uFZSNAqQT7w=" target="_blank" rel="noopener noreferrer">mobbing.org.tr</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJF5PPISzmpubXY5QkuMFaIsjFy0WBiLot9r9C432WughqF4mbQF_ettODCVbc1SBY2Q0335WXU4ZjRp9frC2d1FLey1FA4r2rPR5It9uxtYymcEw5bRAT6QZgrwa4F64Lub72rqFfgOK2t-18rQ==" target="_blank" rel="noopener noreferrer">dergipark.org.tr</a></li>
+<li><strong>Yargıtay HGK, E. 2012/9-1925, K. 2013/1407, T. 25.09.2013:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFF8mMcfaN22F-NPaH41AQMkQsbl7kNuO3VEmUVi_5_vMogObcT-eKMAdx3AXyq58fOaoRETOIuk8vyiqVf7i0BhaJGLDwcLmF5TxiTRcSD2JvNDEVWsx8_gn8YiGiCYsA=" target="_blank" rel="noopener noreferrer">calismatoplum.org</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHklCV1mQ7_0bbdBxzoKjK-MsAnFVeDLpsxrXeXzBKmQmY8eEi9xKX2CDd_V9FZbyA_JCdq3vikqBQs86V_HdfVgtRq8sLBcgLGybWDfw580apg3kXhAqihaEKEcHGa9eGQe_EkaEo_" target="_blank" rel="noopener noreferrer">kazanci.com.tr</a></li>
+<li><strong>Yargıtay 22. HD, E. 2013/693, K. 2013/30811, T. 27.12.2013:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFh8zZFRv3uV4JmZHZgvv9xPtPay65AzuIB36puW1BAXLMF2mTiHIO5vA3EfVflvvslXawAZNOB__q55cogdzt4fkwRK9lsUrurqGlIQvf4sGJwVQC9kfMg6vYX2VhA0-LuVKB_8g==" target="_blank" rel="noopener noreferrer">kazanci.com.tr</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQES8Va4TX063L0-Ii3wm5NPjgSQDCIxmWaEjXEI1RMeH3tVxoIEaAkThnizPXI3IU6mjHmEU8fAKPiP2Kc8Erg5OMggSjJsQt5MsdvNujHCw0dOEm6wvU43GsAlC2som-Kj5Gppf1I9b1fS6e09QGobsW_CX6Qct4CILmP7U0iCotJjXFIRbb1QLyngTz92CFdp1gzMomiU" target="_blank" rel="noopener noreferrer">lexpera.com.tr</a></li>
+<li><strong>Yargıtay 9. HD, E. 2015/30391, K. 2017/16011, T. 17.10.2017:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHW2lcSIkS1M4guDnP927jrRrP8XOjZvWZ5cGfIyx8BGZstLKxgTvFubAPC9lN57cg3MatnNDToU8vXKnmo7cxdhndIfCo4UliMydPwFiyLTDDD6Fl2mZiyESqWMdnQ_lQhLH0pYtA=" target="_blank" rel="noopener noreferrer">kazanci.com.tr</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHI9FIAyvi4Oc2YZZtIWEv5mgnYFTzcUY8qn9cJ6vzXFI6u9Ni0RdEZBR54vSYdvExB03TyyvmWT5R7Y6-8y54Hyy_z77PVF2Pc4KGLWTNUFTdjc8A8CivkSHURIhMUD8_ksqgIfIL45SctshUBgzOQekByIaq_XDPEmOKYFWyNcQ74JZhMq-kS9MJX_w9FYu4eRSip4HPDVkAhK0nHiqGsQRPCEfIZj4q23lD-YT910cqofOv3T7zsC3xou8ltvkCsA_TsKvTt82JAej0Dnw==" target="_blank" rel="noopener noreferrer">legalbank.net</a></li>
+<li><strong>Yargıtay HGK, E. 2017/3017, K. 2018/99, T. 24.01.2018:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHS2IIq0pACmZufxTPmD5zfnLseSakdH0itx6b8Ahs_JjwGID-u8k_p7rj_xquYR5a15G-PNnYn0-AX5QkFgAvJDht_WV9h3l0xfliVsA2DhJhLS_i9wqXV1nQqSxv8M9O_sCGhHyhJNoQgLST1PpZgbR1EY00PNLXTb85L79SayXLk1kq4F6-eq4GxBxAQf9oCM2sY6dU=" target="_blank" rel="noopener noreferrer">lexpera.com.tr</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFTcSr_9XC9oKhAihMkRTLNJ9gBishFO0l1zB7K1GxP9yCIaUhGb-DTw3vSAHrn2aU2U-QCGlkSLedA1JuJ1GxhCMZQ70jnHbisIxwhYrhh192QanTGzvN11CFqXEcWmp19" target="_blank" rel="noopener noreferrer">buken.av.tr</a></li>
+<li><strong>Yargıtay 9. HD, E. 2016/9885, K. 2019/17630, T. 08.10.2019:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGs_ImrOc7JJnPqhrTaqEeJrFjOpE_L43MYTSgmQ1XqVEIZUGcWLP3w1yUe75UaTyQpY_7_UV6qfqniMKSLJadJrXnyk2wrliG7zdAXAOcymYvZ89ksxAnCPtf7_uF8nApxMGW51xSTQxCqgyuYY-RlVx5kdRMF2L8RMnJBwg==" target="_blank" rel="noopener noreferrer">calismatoplum.org</a></li>
+<li><strong>Yargıtay HGK, E. 2016/1427, K. 2021/53, T. 09.02.2021:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGa7XpuSjv_ZQvLbDeBSwkiMFz1iD5a8in7oeWPy987tXU2ix3pvy5RmzWKxgxmNxdNKUx2bycRY4jzzduVODSnbuuVw8Q12yEKPCSyPupWcyYpmy-BslSPizVa5pSFDa9Nn1m3qJ6IgtD50R4WERESUUWk7G5KYAQH7BKe60kDNn8_uMB3Wmeox5t01gVeWKC_PvOJxRP9" target="_blank" rel="noopener noreferrer">vergimerkezi.com.tr</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFrVNVRGCh-KWxGQ15G8zIzr2hgnuZ3pW69AltqNkCfn8ozcsr_Wh2iTh_It1leaYeXK-g8ezdfF4njwBhcjJpZUyOPbLG2GcnRGf_aD8kdcEDeibDKMppBmmRHh1JkQuZOyr39n7O4DhIR440ncSnKwm6t5dMx5Q4xUqrSLDtyLOJnOzJy7BDIhUToKL2iRRFH" target="_blank" rel="noopener noreferrer">avbeyhancaymaz.com.tr</a></li>
+<li><strong>Yargıtay 9. HD, E. 2021/12218, K. 2021/16601, T. 15.12.2021:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGw1-Fvj3oIn7IRHJ5wTrTeskBFKziixPbIFl396e47tPEubvgmd7FdiIzTOC80FR4qJI2U6o17UzPCISIi2hPQ6kBBG3o9IY9TB5fcAgtyELUCrHFGgcPoe1DX_gH9sJzsnb9GTfdVbSHHAj4A2xeapFig5zbdjwYF860=" target="_blank" rel="noopener noreferrer">calismatoplum.org</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE3168vLqRyn9Tx4zeyO2OsJpq-mFEx_UHDQhYFdbBvJ0Zt72tRssJt_R3FduPiTm-vXgb_l0Fh6rmZqUAhjbEdhFTPXc3WZaK_Eh0_BDSBIKkYLQuxXpP9odiVUR6rmD3aV3laobjBanYI_85ifFHc_ETtm44PtUpci8wi4yzwgwav60W_fLuuIwm11m48oK9YYuraXbKb8f5JENlfmIvC2swlZqHG4WE8bAt099TulAmDhxN8_jWPIGaQsIlaE0r7" target="_blank" rel="noopener noreferrer">tes-is.org.tr</a></li>
+</ol>
+
+<h3 id="uyuşmazlık-mahkemesi-vakıf-üniversitesi-görevli-mahkeme-ayrımı">Uyuşmazlık Mahkemesi (Vakıf Üniversitesi Görevli Mahkeme Ayrımı) <a class="heading-anchor" href="#uyuşmazlık-mahkemesi-vakıf-üniversitesi-görevli-mahkeme-ayrımı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Uyuşmazlık Mahkemesi HB, E. 2012/189, K. 2012/234, T. 05.11.2012:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFF0Ak0qOBEcfSKxnPk__ThVLQf3B2njl7Y-WTpbyj6cP8b0WiMLfPtQ1xBMZ9IE7CaYFc3cccdSgIhImrWLKknUEbTep30EQTj6jiYIYg6Fj0Mf11g1Jd9N3zH57naCiAPcXoR_iQzJ5SsoJJlzg==" target="_blank" rel="noopener noreferrer">dergipark.org.tr</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHr1RpD1nc3KqrBpnHuTUjpEzwqRnHhiL1UCzwuqEPLW482WXohiP6m5v7uEX380CPMf1uFcw0r5QLDVZjWLKEGIjCQTJKIhliFVg2-HxpGJMWpDcwuKcc_pjoAkn5V85EDRtSVrKPajY-KiKiQ" target="_blank" rel="noopener noreferrer">uyusmazlik.gov.tr</a></li>
+<li><strong>Uyuşmazlık Mahkemesi HB, E. 2020/479, K. 2020/626, T. 26.10.2020:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGKRg95DVauGwTN0WmTx9YvFUOPVwZe5lsb9R2lJ125sxnCkPsrpgF8PsOxzcVUzEbDFVAL0U-9vfMJ-Lcc-wp26ouCEtafAKWslRyeA0kL3jiEFMTU6VfvGw_UIZ8qQwjnIi3DjJtW7LNKeMJixaXbGMgg6T-YY5Onc3mJtl88W9gYHBzLyZS-6a05ZdrOCEYpuPXE96EI93Qg3ul4U91Nm-aOlxqoWLVomeGnZThdyeXmqfihEu9ONR-WRs-Wzg==" target="_blank" rel="noopener noreferrer">calismatoplum.org</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGwl-3TEB-aanQ608bdtLo9tuzuBckkTN7hl1pbcNaGGZCm6A4HwaAQZ2WIFLqKWbfxxbyWJN-Rk2biIjiV8zCxZbxMoh7Vhqbu2ukBiWhn_tgYRdAkku0_gXQyK0kQa1j1ZrlLbP7_hJjRMDs=" target="_blank" rel="noopener noreferrer">uyusmazlik.gov.tr</a></li>
+<li><strong>Uyuşmazlık Mahkemesi HB, E. 2024/155, K. 2024/413, T. 07.10.2024:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEn-uqaOCJAY8qGtW5b2iq58o4EdBHktiLVKJ5KMWmhKyD5L3JuR8Q_31aKZhKGlp5_TyPYNMZLU2A1lxomtPMtBXgSMoJq30Ob33KH5k4lCvsiqu1qnAZ2TG2fG1XDael1Q0B91MIsTdk63AzE" target="_blank" rel="noopener noreferrer">uyusmazlik.gov.tr</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXuhp3wKVVcuje8TS4AN-72E5tLVmcsCvdGF0Mk17omWMViFN9QzJ5L_FCuDt0mwaydIYyo8CIap4lBeKiCpnXxFgv5lGGgpr_Etb5rz7V1a-YTMniyg8_24wh71ywheBhrEK8tE-O-MkkgLKB8RctO8OiAbVBUVko5cGbtS7_YhDqAxRrIa6X58cYznpJO2nMx4Z6gHhoyRdrTCZ4vjJKLrtJ23gOD_EGieQ=" target="_blank" rel="noopener noreferrer">avevrak.com</a></li>
+<li><strong>Uyuşmazlık Mahkemesi HB, E. 2025/626, K. 2026/153, T. 13.04.2026:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHnNIzx5qtx1s0x8kCymCHAiiunS1QBUcEngKDNH55SOrXK_y1df62kwWIZIfP2l9qOD53bkDhjz0N25Ol7hmlJVy_yVVddTJunGj8AQKfcX5F9A5BY0d_kCHGkHMdm1xowzDFF0IlMC-AxIPGoeCG_b76tCU5ZW1kHkXyqPkEqSUXKGDxzJg==" target="_blank" rel="noopener noreferrer">aki.av.tr</a> · <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFM8ARS48PhGZ00Bax7cPd-aE6ANbvCwGD84KmCrHCZXI-5M7giHoHG_NwWYMNBtQ8zh8s9xma1YQvq7PXewkvrEpXZJF703EmcrK_8ax9UtF82xedlAh4ao7MbLm3q1q9sTb4xBbG2lC__H9UyobqawIhMHp9HIwF5VS2iUY_l6dnQXqQf_U5d0vxO2jooJDMED7FTmg==" target="_blank" rel="noopener noreferrer">halilbakirci.av.tr</a></li>
+</ol>
+
+<ul>
+<li><strong>Vakıf üniversitesi akademik vs. idari personel görev ayrımı değerlendirmesi:</strong> <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGjoNLbVuOXam7XWr7azQ5z-NccMmpUOnzwjJVOElSTBWol3jt8bAu4TMbWzf7ua65Qapup1nu7Pn0RecO5Z8Fl3iGmtzSOlAKUZdSI3njaxnBn9GgOVN5OrN4NcYXxNHroAfZY7K_XUJGyzndAGlo9oOTsjYw2miyySZKuXqhd0LzlOLy23h3RD0OohndP" target="_blank" rel="noopener noreferrer">akademikhukuk.org</a></li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="uluslararasi-modeller-ve-kiyaslama.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Yükseköğretimde Mobbing Önleme ve Bağımsız Ombudsmanlık: Uluslararası Modeller ve Türkiye (2547 / YÖK) Uyarlama Raporu</span></a><a class="pager-next" href="zaman-cizelgesi-ve-donum-noktalari.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Türkiye Yükseköğretiminde Mobbingle Mücadele: Doğrulanmış Mevzuat ve Dönüm Noktaları Zaman Çizelgesi (1981–2026)</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-yönetici-özeti-ve-kapsam">1. Yönetici Özeti ve Kapsam</a></li>
+<li class="toc-h3"><a href="#raporun-ana-bulguları">Raporun Ana Bulguları</a></li>
+<li class="toc-h2"><a href="#2-yargı-kollarına-göre-karşılaştırmalı-çerçeve">2. Yargı Kollarına Göre Karşılaştırmalı Çerçeve</a></li>
+<li class="toc-h2"><a href="#3-anayasa-mahkemesi-aym-bireysel-başvuru-içtihatları">3. Anayasa Mahkemesi (AYM) Bireysel Başvuru İçtihatları</a></li>
+<li class="toc-h3"><a href="#aym-içtihadından-öne-çıkan-çizgi">AYM İçtihadından Öne Çıkan Çizgi</a></li>
+<li class="toc-h2"><a href="#4-danıştay-ve-iddk-içtihatları-yükseköğretim-ve-kamu-görevlileri">4. Danıştay ve İDDK İçtihatları (Yükseköğretim ve Kamu Görevlileri)</a></li>
+<li class="toc-h3"><a href="#yükseköğretimde-idari-yargı-stratejisi-açısından-kritik-ders">Yükseköğretimde İdari Yargı Stratejisi Açısından Kritik Ders</a></li>
+<li class="toc-h2"><a href="#5-yargıtay-9-hd-22-hd-ve-hgk-içtihatları">5. Yargıtay (9. HD, 22. HD ve HGK) İçtihatları</a></li>
+<li class="toc-h2"><a href="#6-temel-hukuki-ilkelerin-tematik-analizi">6. Temel Hukuki İlkelerin Tematik Analizi</a></li>
+<li class="toc-h3"><a href="#61-yaklaşık-ispat-standardı-ve-ispat-yükünün-yer-değiştirmesi">6.1. &quot;Yaklaşık İspat&quot; Standardı ve İspat Yükünün Yer Değiştirmesi</a></li>
+<li class="toc-h3"><a href="#62-süreklilik-sistematiklik-ve-yönetim-hakkı-sınırı">6.2. Süreklilik, Sistematiklik ve &quot;Yönetim Hakkı&quot; Sınırı</a></li>
+<li class="toc-h3"><a href="#63-devlet-vs-vakıf-üniversitesi-görevli-mahkeme-ayrımı">6.3. Devlet vs. Vakıf Üniversitesi Görevli Mahkeme Ayrımı</a></li>
+<li class="toc-h3"><a href="#64-ispat-araçlarının-yargıdaki-ağırlığı">6.4. İspat Araçlarının Yargıdaki Ağırlığı</a></li>
+<li class="toc-h3"><a href="#65-manevi-ve-maddi-tazminat-ölçütleri">6.5. Manevi ve Maddi Tazminat Ölçütleri</a></li>
+<li class="toc-h2"><a href="#7-yükseköğretim-uygulamasına-yönelik-çıkarımlar">7. Yükseköğretim Uygulamasına Yönelik Çıkarımlar</a></li>
+<li class="toc-h2"><a href="#8-doğrulanmış-karar-dizini-ve-kaynak-bağlantıları">8. Doğrulanmış Karar Dizini ve Kaynak Bağlantıları</a></li>
+<li class="toc-h3"><a href="#anayasa-mahkemesi-aym">Anayasa Mahkemesi (AYM)</a></li>
+<li class="toc-h3"><a href="#danıştay-ve-iddk">Danıştay ve İDDK</a></li>
+<li class="toc-h3"><a href="#yargıtay-9-hd-22-hd-ve-hgk">Yargıtay (9. HD, 22. HD ve HGK)</a></li>
+<li class="toc-h3"><a href="#uyuşmazlık-mahkemesi-vakıf-üniversitesi-görevli-mahkeme-ayrımı">Uyuşmazlık Mahkemesi (Vakıf Üniversitesi Görevli Mahkeme Ayrımı)</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

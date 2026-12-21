@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Canlı Portal: akademik-ayna Web Portalı · Tüm Dokümanlar &amp; Arama · Karar Ağacı · Bilgi Sınavı · Çevrimdışı Günlük &amp; Tanı Aracı">
+  <title>akademik-ayna — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../index.html">Portal</a><a href="index.html" class="active">Dokümanlar</a><a href="../arac.html">Olay Günlüğü</a><a href="../karar-agaci.html">Karar Ağacı</a><a href="../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../index.html">Portal</a><span aria-hidden="true">/</span><a href="index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Genel Bakış ve Başvuru</span><span aria-hidden="true">/</span><span>akademik-ayna</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Genel Bakış ve Başvuru</span>
+            <span class="source-pill">README.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#içindekiler">İçindekiler</a></li>
+<li class="toc-h2"><a href="#projenin-amacı-ve-kapsamı">Projenin Amacı ve Kapsamı</a></li>
+<li class="toc-h2"><a href="#kavramsal-çerçeve-mobbing-nedir-ne-değildir">Kavramsal Çerçeve: Mobbing Nedir, Ne Değildir?</a></li>
+<li class="toc-h2"><a href="#kapsanan-ilişki-eksenleri">Kapsanan İlişki Eksenleri</a></li>
+<li class="toc-h2"><a href="#kök-neden-analizi-makro-ve-mikro-katmanlar">Kök Neden Analizi (Makro ve Mikro Katmanlar)</a></li>
+<li class="toc-h2"><a href="#kök-nedenden-çözüme-dönüşüm-matrisi">Kök Nedenden Çözüme Dönüşüm Matrisi</a></li>
+<li class="toc-h2"><a href="#kapsamlı-araştırma-raporları">Kapsamlı Araştırma Raporları</a></li>
+<li class="toc-h2"><a href="#saha-istihbaratı-ve-doğrulanmış-veri-setleri">Saha İstihbaratı ve Doğrulanmış Veri Setleri</a></li>
+<li class="toc-h2"><a href="#rol-rehberleri-atölyeler-ve-çalıştırılabilir-araçlar">Rol Rehberleri, Atölyeler ve Çalıştırılabilir Araçlar</a></li>
+<li class="toc-h2"><a href="#hukuki-ve-idari-başvuru-çerçevesi">Hukuki ve İdari Başvuru Çerçevesi</a></li>
+<li class="toc-h2"><a href="#depo-yapısı">Depo Yapısı</a></li>
+<li class="toc-h2"><a href="#yerel-doğrulama">Yerel Doğrulama</a></li>
+<li class="toc-h2"><a href="#yol-haritası">Yol Haritası</a></li>
+<li class="toc-h2"><a href="#katkı-doğrulama-ve-gizlilik-ilkeleri">Katkı, Doğrulama ve Gizlilik İlkeleri</a></li>
+<li class="toc-h2"><a href="#lisans">Lisans</a></li>
+</ul></details>
+          <h1 id="akademik-ayna">akademik-ayna <a class="heading-anchor" href="#akademik-ayna" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<p><strong>Dil:</strong> <a href="README.html">Türkçe</a> | <a href="README.en.html">English</a></p>
+
+<blockquote>
+<p><strong>Kurumların kendi yapısal boşluklarına bakabilmesi için:</strong> Türkiye'deki yükseköğretim kurumlarında görülen psikolojik taciz (mobbing), yıldırma ve güç kötüye kullanımını kişi odaklı tartışmalardan çıkarıp <strong>yapısal, kurumsal ve davranışsal kök nedenlerine</strong> indirgemeyi ve uygulanabilir çözüm modelleri üretmeyi amaçlayan açık kaynak platform.</p>
+</blockquote>
+
+<p><a href="#lisans"><span class="md-badge">İçerik Lisansı: CC BY-SA 4.0</span></a> <a href="#lisans"><span class="md-badge">Araç Lisansı: MIT</span></a> <a href="#yol-haritasi"><span class="md-badge">Durum: v3.0</span></a> <a href="https://bahattinyunus.github.io/akademik-ayna/" target="_blank" rel="noopener noreferrer"><span class="md-badge">Web Portalı: Canlı</span></a> <a href="#kök-nedenden-çözüme-dönüşüm-matrisi"><span class="md-badge">Odak: Kök Neden ve Çözüm</span></a></p>
+
+<p><strong>Canlı Portal:</strong> <a href="https://bahattinyunus.github.io/akademik-ayna/" target="_blank" rel="noopener noreferrer">akademik-ayna Web Portalı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/s/index.html" target="_blank" rel="noopener noreferrer">Tüm Dokümanlar &amp; Arama</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html" target="_blank" rel="noopener noreferrer">Karar Ağacı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/quiz.html" target="_blank" rel="noopener noreferrer">Bilgi Sınavı</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/arac.html" target="_blank" rel="noopener noreferrer">Çevrimdışı Günlük &amp; Tanı Aracı</a></p>
+
+<figure class="content-figure"><img src="../assets/gorseller/hero-akademik-ayna.jpg" alt="akademik-ayna hero illüstrasyonu" loading="lazy"></figure>
+
+<hr>
+
+<h2 id="içindekiler">İçindekiler <a class="heading-anchor" href="#içindekiler" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><a href="#projenin-amacı-ve-kapsamı">Projenin Amacı ve Kapsamı</a></li>
+<li><a href="#kavramsal-çerçeve-mobbing-nedir-ne-değildir">Kavramsal Çerçeve: Mobbing Nedir, Ne Değildir?</a></li>
+<li><a href="#kapsanan-ilişki-eksenleri">Kapsanan İlişki Eksenleri</a></li>
+<li><a href="#kök-neden-analizi-makro-ve-mikro-katmanlar">Kök Neden Analizi (Makro ve Mikro Katmanlar)</a></li>
+<li><a href="#kök-nedenden-çözüme-dönüşüm-matrisi">Kök Nedenden Çözüme Dönüşüm Matrisi</a></li>
+<li><a href="#kapsamlı-araştırma-raporları">Kapsamlı Araştırma Raporları</a></li>
+<li><a href="#saha-istihbaratı-ve-doğrulanmış-veri-setleri">Saha İstihbaratı ve Doğrulanmış Veri Setleri</a></li>
+<li><a href="#rol-rehberleri-atölyeler-ve-çalıştırılabilir-araçlar">Rol Rehberleri, Atölyeler ve Çalıştırılabilir Araçlar</a></li>
+<li><a href="#hukuki-ve-idari-başvuru-çerçevesi">Hukuki ve İdari Başvuru Çerçevesi</a></li>
+<li><a href="#depo-yapısı">Depo Yapısı</a></li>
+<li><a href="#yerel-doğrulama">Yerel Doğrulama</a></li>
+<li><a href="#yol-haritası">Yol Haritası</a></li>
+<li><a href="#katkı-doğrulama-ve-gizlilik-ilkeleri">Katkı, Doğrulama ve Gizlilik İlkeleri</a></li>
+<li><a href="#lisans">Lisans</a></li>
+</ul>
+
+<hr>
+
+<h2 id="projenin-amacı-ve-kapsamı">Projenin Amacı ve Kapsamı <a class="heading-anchor" href="#projenin-amacı-ve-kapsamı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><code>akademik-ayna</code>, bir şikâyet duvarı ya da kişi/kurum hedef gösterme platformu değildir. Sorunu üç temel soruya indirgeyerek kanıt temelli ve yeniden üretilebilir araçlar geliştirmeyi amaçlar:</p>
+
+<ol>
+<li><strong>Neden oluyor?</strong> Mobbingi münferit "kötü insan" vakaları olarak açıklamak yerine, hangi güç dağılımlarının, teşvik bozukluklarının ve denetim boşluklarının bu davranışı ürettiğini veya sürdürdüğünü haritalamak.</li>
+<li><strong>Nasıl işliyor?</strong> Akademik, idari ve akran düzeyindeki örüntüleri anonimleştirilmiş biçimde sınıflandırarak gizli mekanizmaları görünür kılmak.</li>
+<li><strong>Nasıl çözülür?</strong> Tespit edilen her kök neden için öğrenci toplulukları, bölüm kurulları, üniversite yönetimleri ve politika yapıcılar tarafından uyarlanabilecek şeffaf protokoller, şablonlar ve izlenebilir göstergeler sunmak.</li>
+</ol>
+
+<hr>
+
+<h2 id="kavramsal-çerçeve-mobbing-nedir-ne-değildir">Kavramsal Çerçeve: Mobbing Nedir, Ne Değildir? <a class="heading-anchor" href="#kavramsal-çerçeve-mobbing-nedir-ne-değildir" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Analitik tutarlılık için mobbingin tekil çatışmalardan ve olağan akademik değerlendirmeden ayrılması gerekir.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kategori</th><th style="text-align:left">Ayırt Edici Özellikler</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Mobbing (Psikolojik Taciz / Yıldırma)</strong></td><td style="text-align:left">Genellikle süreklilik gösteren, tekrarlayan, güç asimetrisine veya grup baskısına dayanan; hedef kişiyi dışlamayı, yıpratmayı, susturmayı veya ortamdan uzaklaştırmayı amaçlayan ya da bu sonucu doğuran sistematik davranışlar</td></tr>
+<tr><td style="text-align:left"><strong>Münferit Çatışma / Anlaşmazlık</strong></td><td style="text-align:left">Tekil veya sınırlı bir olay çevresinde gelişen, süreklilik arz etmeyen, taraflar arasında müzakere veya ara buluculukla çözülebilen gerginlikler</td></tr>
+<tr><td style="text-align:left"><strong>Meşru Akademik / İdari Değerlendirme</strong></td><td style="text-align:left">Önceden ilan edilmiş nesnel ölçütlere (rubrik, sınav yönergesi, iş tanımı) dayanan, gerekçelendirilebilir ve itiraza açık eleştiri veya performans geri bildirimi</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="kapsanan-ilişki-eksenleri">Kapsanan İlişki Eksenleri <a class="heading-anchor" href="#kapsanan-ilişki-eksenleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<figure class="content-figure"><img src="../assets/gorseller/dort-iliski-ekseni.jpg" alt="Dört ilişki ekseni izometrik kampüs illüstrasyonu" loading="lazy"></figure>
+
+<p>Üniversitelerde mobbing genellikle tek bir hiyerarşiyle sınırlı kalmaz; dört farklı eksende yeniden üretilebilir. Ayrıntılı örüntü kodları için <a href="vaka-taksonomisi/README.html">Vaka Taksonomisi</a> dizinine bakabilirsiniz.</p>
+
+<ol>
+<li><strong>Akademisyen → Öğrenci (<code>OA</code>):</strong> Gerekçesiz veya tutarsız notlandırma, kamusal aşağılama, tez/danışmanlık süreçlerinde keyfi geciktirme, kapsam dışı angarya yükleme, burs veya laboratuvar erişimini baskı aracı olarak kullanma. → <a href="vaka-taksonomisi/ogrenci-akademisyen.html">ogrenci-akademisyen.md</a></li>
+<li><strong>Akademisyen ↔ Akademisyen (<code>AA</code>):</strong> Kadro, jüri ve görevlendirme süreçlerinde dışlama veya engelleme; yayın ve proje emeğinde haksız yazarlık; orantısız yük ve idari pozisyon üzerinden yıldırma. → <a href="vaka-taksonomisi/akademisyen-akademisyen.html">akademisyen-akademisyen.md</a></li>
+<li><strong>Öğrenci ↔ Öğrenci ve Dijital Ortamlar (<code>AD</code>):</strong> Devrecilik, çıkmış soru/ders notu/laboratuvar kaynağını tekelde tutma, öğrenci kulüpleri ve proje takımlarında klikleşme, kapalı mesajlaşma gruplarında dışlama ve çevrim içi hedef gösterme. → <a href="vaka-taksonomisi/akran-ve-dijital-zorbalik.html">akran-ve-dijital-zorbalik.md</a></li>
+<li><strong>İdari Süreçler ve Kurumsal Yapı (<code>ID</code>):</strong> Sözleşmeli veya kısmi zamanlı statü kırılganlığı, belirsiz görev tanımları, bürokratik oyalama ve başvuru kanallarında cevapsız bırakma. → <a href="vaka-taksonomisi/idari-surecler.html">idari-surecler.md</a></li>
+</ol>
+
+<hr>
+
+<h2 id="kök-neden-analizi-makro-ve-mikro-katmanlar">Kök Neden Analizi (Makro ve Mikro Katmanlar) <a class="heading-anchor" href="#kök-neden-analizi-makro-ve-mikro-katmanlar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<figure class="content-figure"><img src="../assets/gorseller/kok-neden-buzdagi.jpg" alt="Kök neden buzdağı illüstrasyonu" loading="lazy"></figure>
+
+<p>Sorun genellikle yapısal teşvik bozuklukları (makro) ile kültürel ve grup içi dinamiklerin (mikro) birbirini beslemesi sonucu derinleşir. Ayrıntılı analizler ve sistem diyagramları:</p>
+
+<ul>
+<li><a href="kok-neden-analizi/makro-yapisal-faktorler.html">Makro ve Yapısal Faktörler</a></li>
+<li><a href="kok-neden-analizi/mikro-davranissal-faktorler.html">Mikro ve Davranışsal Faktörler</a></li>
+<li><a href="kok-neden-analizi/nedensellik-diyagramlari/ishikawa-balik-kilcigi.html">Ishikawa (Balık Kılçığı) Diyagramı</a></li>
+<li><a href="kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.html">Sistem Geri Bildirim Döngüleri</a></li>
+</ul>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart TD
+    subgraph MAKRO[&quot;Makro Katman (Yapısal ve Kurumsal)&quot;]
+        M1[&quot;Asimetrik güç ve tekil bağımlılık (not, tez, jüri, kadro tek elde)&quot;]
+        M2[&quot;Şeffaflık ve ölçüt eksikliği (denetlenemeyen sözlü/takdiri kararlar)&quot;]
+        M3[&quot;Zayıf geri bildirim ve cezasızlık algısı (denetleyenin hiyerarşik bağı)&quot;]
+        M4[&quot;Performans baskısı ve kaynak darlığı (araçsal ilişki ve sömürü eğilimi)&quot;]
+    end
+
+    subgraph MIKRO[&quot;Mikro Katman (Kültürel ve Bireysel)&quot;]
+        K1[&quot;Otorite kültürü ve kuşaklararası aktarım&quot;]
+        K2[&quot;Bilgi asimetrisi ve izolasyon (hakların bilinmemesi)&quot;]
+        K3[&quot;İspat güçlüğü ve misilleme kaygısı (örtük baskı, belge eksikliği)&quot;]
+        K4[&quot;Seyirci etkisi ve klikleşme (sessizlik refleksi)&quot;]
+    end
+
+    M1 --&gt; D[&quot;Mobbing Döngüsünün Normalleşmesi&quot;]
+    M2 --&gt; D
+    M3 --&gt; D
+    M4 --&gt; D
+    K1 --&gt; D
+    K2 --&gt; D
+    K3 --&gt; D
+    K4 --&gt; D
+    D --&gt; C[&quot;Çıktı: Suskunluk, akademik verim kaybı, nitelikli insan gücü göçü ve psikolojik yıpranma&quot;]
+    C -. &quot;Şikâyet edilmediğinde döngüyü besler&quot; .-&gt; M3</code></pre></figure>
+
+<hr>
+
+<h2 id="kök-nedenden-çözüme-dönüşüm-matrisi">Kök Nedenden Çözüme Dönüşüm Matrisi <a class="heading-anchor" href="#kök-nedenden-çözüme-dönüşüm-matrisi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<figure class="content-figure"><img src="../assets/gorseller/cozum-mimarisi-ombudsman.jpg" alt="Bağımsız kampüs ombudsmanlığı pavyonu illüstrasyonu" loading="lazy"></figure>
+
+<p>Bu depodaki her çözüm önerisi, doğrudan bir veya birden fazla kök nedene bağlanır. Amaç genel iyi niyet çağrısı değil, davranışın teşvik ve maliyet yapısını değiştiren tasarım müdahaleleri üretmektir.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kök Neden</th><th style="text-align:left">Tipik Belirti / Örüntü</th><th style="text-align:left">Yapısal Çözüm Mekanizması</th><th style="text-align:left">Ölçülebilir Takip Göstergesi</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Tekelci bağımlılık</strong></td><td style="text-align:left">Danışman/hoca onayına sıkışma, çıkış maliyetinin yüksekliği</td><td style="text-align:left"><a href="cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-danışmanlık ve değişiklik protokolü</a>, ikinci okuyucu uygulaması</td><td style="text-align:left">Danışman değişikliği taleplerinin sonuçlanma süresi ve misillemesiz tamamlanma oranı</td></tr>
+<tr><td style="text-align:left"><strong>Şeffaflık eksikliği</strong></td><td style="text-align:left">Keyfi notlandırma, gerekçesiz jüri veya kulüp kararları</td><td style="text-align:left"><a href="cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf değerlendirme rubriği</a>, uygun derslerde kör okuma, yazılı itiraz arşivi</td><td style="text-align:left">Rubrik yayımlanan ders oranı, gerekçeli yanıt verilen itiraz oranı</td></tr>
+<tr><td style="text-align:left"><strong>Çıkar çatışmalı denetim</strong></td><td style="text-align:left">Başvurunun aynı hiyerarşik çevrede sonuçsuz kalması</td><td style="text-align:left">Hiyerarşiden bağımsız <a href="cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlık modeli</a> ve dış gözlemcili etik kurullar</td><td style="text-align:left">Başvuru inceleme süresi, gizlilik ihlali sayısı, yıllık anonim şeffaflık raporu</td></tr>
+<tr><td style="text-align:left"><strong>Kuşaklararası aktarım ve devrecilik</strong></td><td style="text-align:left">Kaynak saklama, yeni öğrencileri dışlama, klikleşme</td><td style="text-align:left"><a href="cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">Açık kaynak arşiv protokolü</a>, oryantasyonda hak eğitimi, <a href="cozum-tasarimlari/topluluk-davranis-kurallari.html">topluluk davranış kuralları</a></td><td style="text-align:left">Açık arşive erişen dönem oranı, yazılı davranış kuralına sahip topluluk oranı</td></tr>
+<tr><td style="text-align:left"><strong>İspat güçlüğü ve bilgi asimetrisi</strong></td><td style="text-align:left">Dağınık sözlü baskı, geç başvuru, kanıt kaybı</td><td style="text-align:left"><a href="araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay günlüğü şablonu</a>, <a href="araclar-ve-sablonlar/dilekce-iskeletleri.html">dilekçe iskeletleri</a>, <a href="hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">delil ve KVKK rehberi</a>, <a href="hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">başvuru yol haritası</a></td><td style="text-align:left">Rehber/şablon güncelliği, usulüne uygun hazırlanan başvuru oranı</td></tr>
+<tr><td style="text-align:left"><strong>Misilleme ve seyirci etkisi</strong></td><td style="text-align:left">Sessizlik kültürü, tanıkların çekinmesi</td><td style="text-align:left">Tekil ihbar yerine birim bazlı risk sinyali üreten <a href="araclar-ve-sablonlar/kampus-iklim-anketi.html">kampüs iklim anketi</a>, misilleme karşıtı izleme maddesi</td><td style="text-align:left">Yıllık iklim anketi katılım oranı ve birim bazlı risk skoru değişimi</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="kapsamlı-araştırma-raporları">Kapsamlı Araştırma Raporları <a class="heading-anchor" href="#kapsamlı-araştırma-raporları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Projenin kanıt tabanını genişletmek için hazırlanan <strong>12 doğrulanmış araştırma raporunun</strong> tamamına <a href="arastirmalar/README.html">arastirmalar/README.md</a> indeksinden ulaşabilirsiniz:</p>
+
+<ol>
+<li><a href="arastirmalar/turkiye-akademik-literatur-taramasi.html">Türkiye Akademik Literatür Taraması</a> (20 doğrulanmış makale ve tez)</li>
+<li><a href="arastirmalar/yargi-kararlari-ve-ictihat-analizi.html">Yargı Kararları ve İçtihat Analizi</a> (22 yüksek yargı kararı: AYM, Danıştay, Yargıtay, Uyuşmazlık Mahkemesi)</li>
+<li><a href="arastirmalar/kdk-ve-tihek-emsal-kararlari.html">KDK ve TİHEK Emsal Kararları</a> (kabul şartları, ispat yükü ve emsaller)</li>
+<li><a href="arastirmalar/turkiye-universite-politika-ve-birimleri.html">Türkiye Üniversite Politika ve Birimleri</a> (17 devlet/vakıf üniversitesi kıyaslaması)</li>
+<li><a href="arastirmalar/uluslararasi-modeller-ve-kiyaslama.html">Uluslararası Modeller ve Kıyaslama</a> (IOA, İngiltere OIA/OfS E6, ABD/AAMC, AB/ALLEA, ILO C190)</li>
+<li><a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a> (<em>Nature</em> anketleri, <code>50/d</code>–<code>33/a</code>, bursiyer, beyin göçü)</li>
+<li><a href="arastirmalar/akran-ve-dijital-zorbalik-raporu.html">Akran ve Dijital Zorbalık Raporu</a> (<code>AD-01</code>–<code>AD-05</code>, KVKK/TCK/5651, seyirci müdahalesi)</li>
+<li><a href="arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.html">Psikolojik Etki ve Kurumsal Maliyet</a> (LIPT, NAQ-R, MBI, makroekonomik maliyet ve ROI çerçevesi)</li>
+<li><a href="arastirmalar/politika-ve-mevzuat-reform-onerileri.html">Politika ve Mevzuat Reform Önerileri</a> (<code>2025/3</code> analizi ve aktör bazlı yol haritası)</li>
+<li><a href="arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.html">Ölçüm Metodolojisi ve Açık Veri Standardı</a> (psikometrik rehber, <code>k &gt;= 10</code> bastırma, JSON/CSV şeması, depo denetim notu)</li>
+<li><a href="arastirmalar/disiplin-bazli-risk-analizleri.html">Disiplin Bazlı Risk Analizleri</a> (Tıp/Sağlık, Mühendislik/Lab, Sosyal/Beşeri, Mimarlık/Sanat, Hukuk/İİBF)</li>
+<li><a href="arastirmalar/zaman-cizelgesi-ve-donum-noktalari.html">Zaman Çizelgesi ve Dönüm Noktaları (1981–2026)</a> (32 doğrulanmış mevzuat, yargı ve kurul dönüm noktası)</li>
+</ol>
+
+<p>Editoryal görsel galerisi: <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/gorseller/README.md" target="_blank" rel="noopener noreferrer">gorseller/README.md</a> (14 görsel: 11 Nano Banana <code>.jpg</code> + 3 vektör <code>.svg</code>, <code>CC BY-SA 4.0</code>).</p>
+
+<hr>
+
+<h2 id="saha-istihbaratı-ve-doğrulanmış-veri-setleri">Saha İstihbaratı ve Doğrulanmış Veri Setleri <a class="heading-anchor" href="#saha-istihbaratı-ve-doğrulanmış-veri-setleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Gerçek şikâyet istatistikleri, basına yansımış vakalar ve açık platform analizlerinin tamamı <a href="saha-istihbarati/README.html">saha-istihbarati/README.md</a> altında sentezlenmiş ve doğrulanmış açık veriler <a href="veri-setleri/README.html">veri-setleri/README.md</a> içine aktarılmıştır (<strong>30</strong> örüntü kodu, <strong>11</strong> dilekçe iskeleti, <strong>20</strong> araştırma &amp; istihbarat raporu):</p>
+
+<ol>
+<li><a href="saha-istihbarati/resmi-sikayet-istatistikleri.html">Resmî Şikâyet İstatistikleri</a> (ALO 170 <code>2011–2025</code>, KDK, TİHEK, CİMER, TBMM — 61 veri satırı)</li>
+<li><a href="saha-istihbarati/basina-yansimis-vakalar-analizi.html">Basına Yansımış Vakalar Analizi</a> (21 anonim yapısal vaka dosyası)</li>
+<li><a href="saha-istihbarati/ogrenci-sikayet-ve-yorum-analizi.html">Öğrenci Şikâyet ve Yorum Analizi</a> (7 şikâyet kümesi ve kör nokta tespiti)</li>
+<li><a href="saha-istihbarati/akademisyen-ve-asistan-tanikliklari.html">Akademisyen ve Asistan Tanıklıkları</a> (sendika/TTB raporları ve 7 yıldırma taktiği)</li>
+<li><a href="saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.html">İdari Personel ve Kırılgan Gruplar</a> (8 kırılgan grup ve korunma açıkları)</li>
+<li><a href="saha-istihbarati/saha-anketleri-ve-nicel-bulgular.html">Nicel Saha Anketleri ve Yaygınlık Bulguları</a> (20 geniş örneklemli çalışma, <code>2009–2026</code>)</li>
+<li><a href="saha-istihbarati/dijital-sikayet-ve-kampus-dinamikleri.html">Dijital Şikâyet ve Kampüs Dinamikleri</a> (itiraf sayfaları, KVKK/TCK/<code>5651</code> analizi)</li>
+<li><a href="saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.html">Başvuru Başarı ve Başarısızlık Otopsisi</a> (10 ret nedeni ve 8 kazanma özelliği)</li>
+</ol>
+
+<p>Açık veri setleri: <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/dogrulanmis_saha_calismalari.csv" target="_blank" rel="noopener noreferrer">dogrulanmis_saha_calismalari.csv</a> · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/oruntu_frekans_ve_risk_haritasi.csv" target="_blank" rel="noopener noreferrer">oruntu_frekans_ve_risk_haritasi.csv</a> · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/veri_ozetleyici.py" target="_blank" rel="noopener noreferrer">veri_ozetleyici.py</a></p>
+
+<hr>
+
+<h2 id="rol-rehberleri-atölyeler-ve-çalıştırılabilir-araçlar">Rol Rehberleri, Atölyeler ve Çalıştırılabilir Araçlar <a class="heading-anchor" href="#rol-rehberleri-atölyeler-ve-çalıştırılabilir-araçlar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Modül</th><th style="text-align:left">İçerik ve Hızlı Erişim</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>İnteraktif Web Portalı (<code>docs/</code>, PWA)</strong></td><td style="text-align:left"><a href="../index.html">docs/index.html</a> (<a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer">kurulum</a>) — Koyu/açık tema, PWA çevrimdışı destek (<code>sw.js</code>), SVG istatistik panosu, 30 örüntü kodu gezgini, <code>S1–S4</code> olgunluk ölçeri, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/s/index.html" target="_blank" rel="noopener noreferrer">aranabilir 91 sayfalık doküman sitesi</a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/karar-agaci.html" target="_blank" rel="noopener noreferrer">Hangi Yol? Karar Ağacı</a> (63 sonuç), <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/quiz.html" target="_blank" rel="noopener noreferrer">Bilgi Sınavı</a> (24 soru) ve <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/arac.html" target="_blank" rel="noopener noreferrer">çevrimdışı günlük/tanı aracı</a></td></tr>
+<tr><td style="text-align:left"><strong>Örnek Vaka Çalışmaları (<code>ornek-vaka-calismalari/</code>)</strong></td><td style="text-align:left"><a href="ornek-vaka-calismalari/README.html">ornek-vaka-calismalari/README.md</a> — 8 tamamen kurgusal, anonim, uçtan uca vaka (<code>OA</code>, <code>AA</code>, <code>AD</code>, <code>ID</code>) ve atölye tartışma soruları</td></tr>
+<tr><td style="text-align:left"><strong>Hızlı Başvuru Kartları (<code>hizli-basvuru-kartlari/</code>)</strong></td><td style="text-align:left"><a href="hizli-basvuru-kartlari/README.html">hizli-basvuru-kartlari/README.md</a> — 9 tek sayfalık A4 PDF uyumlu kart + <a href="hizli-basvuru-kartlari/kaynak-haritasi.html">46 soruluk Kaynak Haritası</a></td></tr>
+<tr><td style="text-align:left"><strong>Uygulama Kitleri (<code>uygulama-rehberleri/</code>)</strong></td><td style="text-align:left"><a href="uygulama-rehberleri/README.html">uygulama-rehberleri/README.md</a> — 12 slaytlık Senato sunum paketi, 14 haftalık bölüm/enstitü pilot kılavuzu, 7 günlük kulüp kurulum kiti ve 0–180. gün kriz/başvuru SOP'u</td></tr>
+<tr><td style="text-align:left"><strong>Rol Bazlı Saha Rehberleri</strong></td><td style="text-align:left"><a href="rol-rehberleri/README.html">rol-rehberleri/README.md</a> — Lisans öğrencisi, lisansüstü/Arş. Gör., akademisyen/idari personel, tanık/destekçi ve yönetici (30/60/90 günlük plan) rehberleri</td></tr>
+<tr><td style="text-align:left"><strong>Eğitim ve Atölye Müfredatı</strong></td><td style="text-align:left"><a href="egitim-ve-atolye/README.html">egitim-ve-atolye/README.md</a> — 60 dk oryantasyon, 5D seyirci müdahalesi (8 senaryo) ve 90 dk etik mentorluk/CRediT atölyesi</td></tr>
+<tr><td style="text-align:left"><strong>Kurumsal Yönerge ve Mutabakatlar</strong></td><td style="text-align:left"><a href="araclar-ve-sablonlar/ornek-universite-yonergesi.html">Örnek Senato Yönergesi</a> (32+1 madde) · <a href="araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.html">Danışman–Öğrenci Mutabakatı</a> · <a href="araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.html">CRediT/ICMJE Yazarlık Protokolü</a></td></tr>
+<tr><td style="text-align:left"><strong>İletişim ve Başvuru Araçları</strong></td><td style="text-align:left"><a href="araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.html">12 Sınır Koyma/Teyit Şablonu</a> · <a href="araclar-ve-sablonlar/dilekce-iskeletleri.html">11 Dilekçe İskeleti</a> · <code>dilekce_uretici.py</code> CLI · <a href="araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü</a></td></tr>
+<tr><td style="text-align:left"><strong>Çevrimdışı İnteraktif Araç &amp; Açık Veri</strong></td><td style="text-align:left"><a href="araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html">acik-veri-ve-hesaplayicilar/README.md</a> — JSON Schema, örnek rapor/anket setleri, <code>iklim_analiz.py</code> CLI (<code>k &gt;= 10</code>, Cronbach α, IQR) ve <a href="../arac.html">%100 çevrimdışı HTML/JS aracı</a></td></tr>
+<tr><td style="text-align:left"><strong>Sözlük, SSS, Yönetişim ve İngilizce Sürüm</strong></td><td style="text-align:left"><a href="sozluk-ve-sss.html">41 Kavramlık Sözlük + 25 SSS</a> · <a href="SECURITY.html">SECURITY.md</a> · <a href="SUPPORT.html">SUPPORT.md</a> · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff</a> · <a href="CHANGELOG.html">CHANGELOG.md</a> · <a href="README.en.html">English Overview</a> · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.en.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.en.md</a></td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="hukuki-ve-idari-başvuru-çerçevesi">Hukuki ve İdari Başvuru Çerçevesi <a class="heading-anchor" href="#hukuki-ve-idari-başvuru-çerçevesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><strong>Uyarı:</strong> Bu bölüm ve ilgili rehber dosyaları genel süreç haritalama amacı taşır; somut uyuşmazlıklarda bir avukatın veya yetkili kurumun değerlendirmesinin yerini tutmaz. Uygulanabilir hükümler ve süreler kişinin statüsüne (öğrenci, devlet veya vakıf üniversitesi personeli, bursiyer vb.) ve yürürlükteki mevzuata göre değişiklik gösterebilir.</p>
+</blockquote>
+
+<p>Türkiye'de başvurular genel olarak aşağıdaki güncel mevzuat ekseninde değerlendirilir:</p>
+
+<ul>
+<li><em>T.C. Anayasası</em> (eşitlik ilkesi, insan onurunun korunması, eğitim ve öğretim hakkı, m. 129)</li>
+<li><em>2025/3 sayılı Cumhurbaşkanlığı Genelgesi</em> (6 Mart 2025 tarihli ve 32833 sayılı Resmî Gazete; 2011/2 sayılı genelgeyi yürürlükten kaldıran güncel çerçeve)</li>
+<li><em>2547 sayılı Yükseköğretim Kanunu</em> (m. 53 personel ve m. 54 öğrenci disiplin hükümleri)</li>
+<li><em>657 sayılı Devlet Memurları Kanunu</em> (m. 21 müracaat/şikâyet ve m. 125 disiplin hükümleri)</li>
+<li><em>4857 sayılı İş Kanunu</em> ve <em>6098 sayılı Türk Borçlar Kanunu m. 417</em> (işverenin çalışan kişiliğini koruma yükümlülüğü)</li>
+<li><em>5237 sayılı Türk Ceza Kanunu</em> (somut fiile göre m. 96, 106, 107, 112, 125 ve kayıt sınırları bakımından m. 132–134)</li>
+<li><em>6701 sayılı TİHEK Kanunu</em> (ayrımcılık temeline dayalı işyerinde yıldırma)</li>
+<li><em>6328 sayılı Kamu Denetçiliği Kurumu (KDK) Kanunu</em> (idari işlem, eylem ve ihmaller)</li>
+<li><em>4982 sayılı Bilgi Edinme Hakkı Kanunu</em> (resmi evrak ve başvuru akıbeti sorgulama)</li>
+<li><em>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK)</em> (kayıt, işleme ve gizlilik sınırları)</li>
+</ul>
+
+<p>Ayrıntılı rehberler: <a href="hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a> | <a href="hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Mevzuat Özeti</a> | <a href="hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a></p>
+
+<hr>
+
+<h2 id="depo-yapısı">Depo Yapısı <a class="heading-anchor" href="#depo-yapısı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<pre class="code-block" data-lang="text"><code class="language-text">akademik-ayna/
+├── README.md                                          # [hazır] Genel çerçeve ve çözüm matrisi (TR)
+├── README.en.md                                       # [hazır] Uluslararası özet ve rehber (EN)
+├── CITATION.cff                                       # [hazır] Akademik atıf dosyası (CFF 1.2.0)
+├── CHANGELOG.md                                       # [hazır] Sürüm tarihçesi
+├── sozluk-ve-sss.md                                   # [hazır] 41 kavramlık sözlük ve 25 SSS
+├── CONTRIBUTING.md                                    # [hazır] Katkı ve anonimleştirme kuralları (TR)
+├── CONTRIBUTING.en.md                                 # [hazır] Katkı ve anonimleştirme kuralları (EN)
+├── CODE_OF_CONDUCT.md                                 # [hazır] Katılımcı davranış kuralları
+├── SECURITY.md                                        # [hazır] KVKK/PII sorumlu bildirim politikası
+├── SUPPORT.md                                         # [hazır] Yardım ve resmî kanal yönlendirmesi
+├── LICENSE                                            # [hazır] Çift lisans (CC BY-SA 4.0 &amp; MIT)
+├── .gitignore                                         # [hazır] Özel günlük ve geçici dosya koruması
+├── .github/
+│   ├── CODEOWNERS                                     # [hazır] Kod sahipliği (* @bahattinyunus)
+│   ├── dependabot.yml                                 # [hazır] Haftalık GitHub Actions güncellemesi
+│   ├── release.yml                                    # [hazır] Otomatik sürüm notu kategorileri
+│   ├── PULL_REQUEST_TEMPLATE.md                       # [hazır] PR anonimlik ve kaynak kontrol listesi
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── config.yml                                 # [hazır] Issue yönlendirme ayarları
+│   │   ├── oruntu-bildirimi.yml                       # [hazır] Anonim örüntü bildirim formu
+│   │   ├── cozum-onerisi.yml                          # [hazır] Çözüm protokolü öneri formu
+│   │   └── veri-duzeltme.yml                          # [hazır] Veri/mevzuat/URL düzeltme formu
+│   └── workflows/
+│       ├── kalite-ve-gizlilik-kontrol.yml             # [hazır] Tam CI, PII, CLI ve unittest kontrolü
+│       ├── harici-link-kontrol.yml                    # [hazır] Haftalık harici bağlantı denetimi
+│       └── pages.yml                                  # [hazır] GitHub Pages otomatik dağıtım iş akışı
+├── docs/
+│   ├── README.md                                      # [hazır] Portal önizleme ve Pages kurulum rehberi
+│   ├── .nojekyll                                      # [hazır] Jekyll devre dışı
+│   ├── index.html                                     # [hazır] PWA destekli interaktif web portalı
+│   ├── karar-agaci.html                               # [hazır] Hangi Yol? Karar Ağacı (63 sonuç)
+│   ├── quiz.html                                      # [hazır] 3 bölüm × 8 soru Bilgi Sınavı
+│   ├── arac.html                                      # [hazır] Senkronize çevrimdışı günlük/tanı aracı
+│   ├── s/                                             # [hazır] Aranabilir 91 sayfalık statik doküman sitesi
+│   ├── data.js                                        # [hazır] Deterministik doğrulanmış veri paketi
+│   ├── manifest.webmanifest / icon.svg / sw.js        # [hazır] PWA çevrimdışı ve ikon dosyaları
+│   ├── offline.html / 404.html / robots.txt / sitemap.xml
+│   └── assets/                                        # [hazır] Seçilmiş ve kopyalanmış görseller
+├── ornek-vaka-calismalari/
+│   ├── README.md                                      # [hazır] 8 kurgusal uçtan uca vaka indeksi
+│   └── vaka-01 .. vaka-08                             # [hazır] OA, AA, AD, ID uygulama senaryoları
+├── hizli-basvuru-kartlari/
+│   ├── README.md                                      # [hazır] 9 yazdırılabilir A4 kart indeksi
+│   ├── kart-01 .. kart-09                             # [hazır] Rol/statü bazlı hızlı başvuru kartları
+│   └── kaynak-haritasi.md                             # [hazır] 46 soruluk kaynak eşleme tablosu
+├── uygulama-rehberleri/
+│   ├── README.md                                      # [hazır] Uygulama kitleri indeksi
+│   ├── senato-sunum-ve-ikna-paketi.md                 # [hazır] 12 slaytlık senato sunum iskeleti
+│   ├── bolum-ve-enstitu-pilot-uygulama-kilavuzu.md    # [hazır] 14 haftalık pilot kılavuzu
+│   ├── ogrenci-kulubu-kurulum-kiti.md                 # [hazır] 7 günlük kulüp kurulum planı
+│   └── kriz-ve-basvuru-akisi-protokolu.md             # [hazır] 0–180. gün ombudsman kriz SOP&#x27;u
+├── rol-rehberleri/
+│   ├── README.md                                      # [hazır] Rol seçici ve ilk 48 saat matrisi
+│   ├── lisans-ogrencisi-rehberi.md                    # [hazır] Lisans öğrencisi saha rehberi
+│   ├── lisansustu-ve-arastirma-gorevlisi-rehberi.md   # [hazır] Tez, 50/d-33/a, bursiyer rehberi
+│   ├── akademisyen-ve-idari-personel-rehberi.md       # [hazır] Kadro, disiplin ve mahkeme rehberi
+│   ├── tanik-ve-destekci-rehberi.md                   # [hazır] Güvenli destek ve tanık notu rehberi
+│   └── yonetici-ve-bolum-baskani-rehberi.md           # [hazır] 30/60/90 günlük dönüşüm planı
+├── egitim-ve-atolye/
+│   ├── README.md                                      # [hazır] Kolaylaştırıcı indeksi
+│   ├── oryantasyon-hak-ve-sinir-modulu.md             # [hazır] 60 dk oryantasyon modülü
+│   ├── seyirci-mudahale-atolyesi.md                   # [hazır] 5D ve 8 rol yapma senaryosu
+│   └── etik-mentorluk-ve-danismanlik-modulu.md        # [hazır] 90 dk mentorluk/CRediT atölyesi
+├── kok-neden-analizi/
+│   ├── makro-yapisal-faktorler.md                     # [hazır] Güç asimetrisi ve teşvik analizi
+│   ├── mikro-davranissal-faktorler.md                 # [hazır] Otorite kültürü ve devrecilik analizi
+│   └── nedensellik-diyagramlari/
+│       ├── ishikawa-balik-kilcigi.md                  # [hazır] 6 kategorili Ishikawa şeması
+│       └── geri-bildirim-donguleri.md                 # [hazır] R1-R3 ve B1-B2 sistem döngüleri
+├── vaka-taksonomisi/
+│   ├── README.md                                      # [hazır] 30 kodlu taksonomi indeksi
+│   ├── ogrenci-akademisyen.md                         # [hazır] OA-01 .. OA-08 örüntüleri
+│   ├── akademisyen-akademisyen.md                     # [hazır] AA-01 .. AA-08 örüntüleri
+│   ├── akran-ve-dijital-zorbalik.md                   # [hazır] AD-01 .. AD-07 örüntüleri
+│   └── idari-surecler.md                              # [hazır] ID-01 .. ID-07 örüntüleri
+├── hukuki-ve-idari-rehber/
+│   ├── basvuru-yol-haritasi.md                        # [hazır] Kademeli başvuru süreci ve şema
+│   ├── mevzuat-ozeti.md                               # [hazır] Statü bazlı güncel mevzuat matrisi
+│   └── delil-ve-kvkk-rehberi.md                       # [hazır] Hukuka uygun kayıt ve gizlilik sınırları
+├── cozum-tasarimlari/
+│   ├── ombudsmanlik-modeli.md                         # [hazır] Bağımsız ara buluculuk/denetim tasarımı
+│   ├── seffaf-degerlendirme-rubrigi.md                # [hazır] Kör okuma ve itiraz edilebilir rubrik
+│   ├── acik-kaynak-arsiv-protokolu.md                 # [hazır] Devreciliği kıran şeffaf arşiv modeli
+│   ├── topluluk-davranis-kurallari.md                 # [hazır] Kulüp ve proje takımları için örnek metin
+│   └── es-danismanlik-ve-degisiklik-protokolu.md      # [hazır] Eş-danışmanlık ve sürtünmesiz değişiklik
+├── araclar-ve-sablonlar/
+│   ├── olay-gunlugu-sablonu.md                        # [hazır] Standart olay kayıt şablonu ve örnek
+│   ├── dilekce-iskeletleri.md                         # [hazır] 11 kurumsal başvuru dilekçe iskeleti
+│   ├── iletisim-ve-sinir-koyma-sablonlari.md          # [hazır] 12 yazılı teyit ve sınır koyma şablonu
+│   ├── ornek-universite-yonergesi.md                  # [hazır] 32+1 maddelik senato yönerge taslağı
+│   ├── danisman-ogrenci-mutabakat-metni.md            # [hazır] İmzalanabilir AAMC uyarlamalı mutabakat
+│   ├── proje-yazarlik-ve-katki-protokolu.md           # [hazır] CRediT (14 rol) + ICMJE protokolü
+│   ├── kampus-iklim-anketi.md                         # [hazır] 25 Likert + 3 açık uçlu anket
+│   ├── acik-veri-ve-hesaplayicilar/
+│   │   ├── README.md                                  # [hazır] Açık veri ve CLI kullanım rehberi
+│   │   ├── seffaflik_raporu_sema.json                 # [hazır] JSON Schema Draft 2020-12
+│   │   ├── ornek_seffaflik_raporu.json                # [hazır] Kurgusal/anonim yıllık rapor örneği
+│   │   ├── ornek_ombudsmanlik_ozet.csv                # [hazır] Kurgusal eksen özeti CSV
+│   │   ├── ornek_iklim_anketi_ozet.csv                # [hazır] Kurgusal 3 birimli anket CSV
+│   │   ├── iklim_analiz.py                            # [hazır] k&gt;=10 bastırma + Cronbach α + IQR CLI
+│   │   ├── dilekce_uretici.py                         # [hazır] 11 şablonlu yerel dilekçe üretici CLI
+│   │   └── cevrimdisi-olay-gunlugu-ve-tani-araci.html # [hazır] %100 çevrimdışı 3 sekmeli web aracı
+│   └── dogrulama-araclari/
+│       ├── README.md                                  # [hazır] Doğrulama aracı kullanım rehberi
+│       ├── kontroller.py                              # [hazır] Dosya adı, UTF-8, PII, link, YAML, JSON, HTML, JS
+│       ├── site_senkronize.py                         # [hazır] docs/ veri ve araç senkronizasyon betiği
+│       ├── site_uret.py                               # [hazır] docs/s/ aranabilir statik site üreticisi
+│       └── harici_link_kontrol.py                     # [hazır] Harici URL sağlık denetim aracı
+├── tests/
+│   ├── __init__.py                                    # [hazır] Test paketi
+│   ├── test_kontroller.py                             # [hazır] kontroller.py birim testleri
+│   ├── test_iklim_ve_veri.py                          # [hazır] iklim_analiz ve veri_ozetleyici testleri
+│   ├── test_araclar_v2.py                             # [hazır] dilekce_uretici ve site_senkronize testleri
+│   ├── test_site_uret.py                              # [hazır] site_uret.py dönüştürücü ve --check testleri
+│   └── test_harici_link.py                            # [hazır] harici_link_kontrol.py ağsız testleri
+├── arastirmalar/
+│   ├── README.md                                      # [hazır] 11 araştırma raporu indeksi
+│   ├── turkiye-akademik-literatur-taramasi.md         # [hazır] 20 doğrulanmış makale ve tez
+│   ├── yargi-kararlari-ve-ictihat-analizi.md          # [hazır] 22 yüksek yargı kararı analizi
+│   ├── kdk-ve-tihek-emsal-kararlari.md                # [hazır] KDK ve TİHEK emsalleri
+│   ├── turkiye-universite-politika-ve-birimleri.md    # [hazır] 17 üniversite politika kıyaslaması
+│   ├── uluslararasi-modeller-ve-kiyaslama.md          # [hazır] IOA, OIA, AAMC, AB, ILO C190
+│   ├── lisansustu-ve-arastirma-gorevlisi-raporu.md    # [hazır] 50/d-33/a, Nature anketleri, beyin göçü
+│   ├── akran-ve-dijital-zorbalik-raporu.md            # [hazır] AD-01..AD-07 ve dijital zorbalık
+│   ├── psikolojik-etki-ve-kurumsal-maliyet.md         # [hazır] Ölçekler, sağlık ve maliyet/ROI
+│   ├── politika-ve-mevzuat-reform-onerileri.md        # [hazır] 2025/3 analizi ve reform yol haritası
+│   ├── olcum-metodolojisi-ve-acik-veri-standardi.md   # [hazır] k&gt;=10, JSON/CSV şema ve denetim
+│   └── disiplin-bazli-risk-analizleri.md              # [hazır] 5 akademik disiplin risk analizi
+│   └── zaman-cizelgesi-ve-donum-noktalari.md          # [hazır] 1981–2026 doğrulanmış zaman çizelgesi
+├── saha-istihbarati/
+│   ├── README.md                                      # [hazır] 8 istihbarat raporu ve boşluk sentezi
+│   ├── resmi-sikayet-istatistikleri.md                # [hazır] ALO 170, KDK, TİHEK, CİMER, TBMM
+│   ├── basina-yansimis-vakalar-analizi.md             # [hazır] 21 anonim yapısal vaka dosyası
+│   ├── ogrenci-sikayet-ve-yorum-analizi.md            # [hazır] 7 anonim şikâyet kümesi
+│   ├── akademisyen-ve-asistan-tanikliklari.md         # [hazır] Sendika ve TTB saha tanıklıkları
+│   ├── idari-personel-ve-kirilgan-gruplar-raporu.md   # [hazır] 8 kırılgan grup analizi
+│   ├── saha-anketleri-ve-nicel-bulgular.md            # [hazır] 20 nicel saha anketi (2009–2026)
+│   ├── dijital-sikayet-ve-kampus-dinamikleri.md       # [hazır] İtiraf sayfaları ve KVKK/5651
+│   └── basvuru-basari-ve-basarisizlik-otopsisi.md     # [hazır] 10 ret nedeni ve 8 kazanma özelliği
+├── veri-setleri/
+│   ├── README.md                                      # [hazır] Veri sözlüğü ve kullanım
+│   ├── dogrulanmis_saha_calismalari.csv               # [hazır] 30 doğrulanmış resmî/saha kaydı
+│   ├── oruntu_frekans_ve_risk_haritasi.csv            # [hazır] 30 örüntü kodu risk haritası
+│   └── veri_ozetleyici.py                             # [hazır] Doğrulama ve özet CLI aracı
+├── kaynakca/
+│   └── resmi-raporlar-ve-makaleler.md                 # [hazır] Resmi kurum, mevzuat ve tarama kaynakçası
+└── gorseller/
+    ├── README.md                                      # [hazır] 14 görsel galerisi ve lisans notu
+    ├── *.jpg                                          # [hazır] 11 Nano Banana editoryal illüstrasyon
+    └── *.svg                                          # [hazır] 3 özel vektör illüstrasyon</code></pre>
+
+<hr>
+
+<h2 id="yerel-doğrulama">Yerel Doğrulama <a class="heading-anchor" href="#yerel-doğrulama" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Pull Request açmadan önce dosya adlarını, gizlilik/PII taramasını, dahili Markdown bağlantılarını/başlık anchor'larını ve <code>.github/</code> YAML şablonlarını kontrol etmek için sıfır bağımlılıklı doğrulama aracını çalıştırabilirsiniz:</p>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py --check
+python araclar-ve-sablonlar/dogrulama-araclari/site_uret.py --check
+python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py
+python veri-setleri/veri_ozetleyici.py
+python araclar-ve-sablonlar/dogrulama-araclari/harici_link_kontrol.py --list-only
+python -m unittest discover -s tests -v</code></pre>
+
+<p>Ayrıntılar için <a href="araclar-ve-sablonlar/dogrulama-araclari/README.html">Doğrulama Araçları README</a> dosyasına bakın.</p>
+
+<hr>
+
+<h2 id="yol-haritası">Yol Haritası <a class="heading-anchor" href="#yol-haritası" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul class="contains-task-list">
+<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 0 — Çekirdek Mimari (<code>v0.1</code>):</strong> Depo kimliği, kök neden dosyaları, temel çözüm protokolleri, olay günlüğü şablonu ve anonimleştirme kuralları.</li>
+<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 1 — Taksonomi ve Mevzuat Derinleştirmesi (<code>v0.2</code>):</strong> Dört ilişki ekseninin kodlanmış örüntü dosyaları, statü bazlı güncel mevzuat özeti (<code>2025/3</code> Genelgesi dahil) ve KVKK kayıt sınırları rehberi.</li>
+<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 2 — Ölçüm Araçları, Şablonlar ve Otomatik Doğrulama (<code>v0.3</code>):</strong> Birincil resmi kaynakça, kampüs iklim anketi, dilekçe iskeletleri, eş-danışmanlık protokolü, şeffaf değerlendirme rubriği, sistem diyagramları ve CI gizlilik/link kontrol betiği.</li>
+<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 3 — Kapsamlı Araştırma Sentezi ve Görsel Kimlik (<code>v0.4</code>):</strong> 10 doğrulanmış araştırma raporu (<code>arastirmalar/</code>), 8 tutarlı editoryal illüstrasyon (<code>gorseller/</code>) ve açık veri/psikometri standardı.</li>
+<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 4 — Tam Donanımlı Platform (<code>v1.0</code>):</strong> 5 rol rehberi, 3 eğitim/atölye modülü, 32+1 maddelik örnek senato yönergesi, danışman–öğrenci mutabakatı, CRediT/ICMJE yazarlık protokolü, 12 iletişim şablonu, 8 dilekçe iskeleti, 11. araştırma raporu (disiplin bazlı analiz), 41 kavramlık sözlük + 25 SSS, İngilizce rehber (<code>README.en.md</code>), JSON Schema &amp; <code>iklim_analiz.py</code> CLI, %100 çevrimdışı interaktif HTML/JS aracı ve 14 görsel (<code>11</code> Nano Banana + <code>3</code> vektör SVG).</li>
+<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 5 — Saha İstihbaratı ve Veri Odaklı Güncelleme (<code>v1.1</code>):</strong> 8 saha istihbaratı raporu (<code>saha-istihbarati/</code>), 2 doğrulanmış CSV veri seti + <code>veri_ozetleyici.py</code> (<code>veri-setleri/</code>), <code>22 → 30</code> örüntü kodu genişletmesi, 9. dilekçe iskeleti (<code>2547 m. 13/b-4</code>), başvuru otopsisi kontrol listesi ve çevrimdışı HTML aracının 30 kodla senkronizasyonu.</li>
+<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 6 — İnteraktif Web Portalı, Uygulama Kitleri, CLI &amp; Test Paketi (<code>v2.0</code>):</strong> Sıfır bağımlılıklı GitHub Pages portalı (<code>docs/</code>), <code>site_senkronize.py</code>, 4 uygulama kiti (<code>uygulama-rehberleri/</code>), 11 şablonlu <code>dilekce_uretici.py</code>, P1 mevzuat ve <code>1981–2026</code> zaman çizelgesi, <code>CITATION.cff</code>, <code>CHANGELOG.md</code>, <code>CONTRIBUTING.en.md</code> ve <code>unittest</code> test paketi (<code>tests/</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked aria-label="Görev durumu"> <strong>Faz 7 — Aranabilir Doküman Sitesi, PWA, Karar Ağacı, Sınav, Vakalar &amp; Yönetişim (<code>v3.0</code>):</strong> <code>site_uret.py</code> ile 91 sayfalık Türkçe tam metin aranabilir <code>docs/s/</code> sitesi, PWA + koyu/açık tema anahtarı, <code>karar-agaci.html</code> (63 sonuç), <code>quiz.html</code> (24 soru), 8 kurgusal uçtan uca vaka (<code>ornek-vaka-calismalari/</code>), 9 tek sayfalık A4 hızlı başvuru kartı + kaynak haritası (<code>hizli-basvuru-kartlari/</code>), <code>SECURITY.md</code>, <code>SUPPORT.md</code>, <code>CODEOWNERS</code>, <code>dependabot.yml</code>, <code>release.yml</code>, <code>veri-duzeltme.yml</code> ve <code>harici_link_kontrol.py</code> haftalık CI denetimi.</li>
+</ul>
+
+<hr>
+
+<h2 id="katkı-doğrulama-ve-gizlilik-ilkeleri">Katkı, Doğrulama ve Gizlilik İlkeleri <a class="heading-anchor" href="#katkı-doğrulama-ve-gizlilik-ilkeleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu deponun güvenilirliği ve hukuki dayanıklılığı sıkı anonimleştirme ilkelerine bağlıdır. Ayrıntılar için <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a> ve <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">CODE_OF_CONDUCT.md</a> dosyalarına bakın. Özetle:</p>
+
+<ol>
+<li>Gerçek kişi adları, doğrudan tanımlayıcı unvan/tarih/bölüm birleşimleri, ekran görüntüleri ve doğrulanmamış ithamlar <strong>kabul edilmez</strong>.</li>
+<li>Tüm vaka ve örüntü önerileri KVKK'ya uygun biçimde anonimleştirilmelidir.</li>
+<li>İstatistik ve yasal atıf içeren katkılarda birincil kaynak bağlantısı (Resmî Gazete, mevzuat.gov.tr, hakemli yayın, resmi kurum raporu) beklenir.</li>
+<li>Mümkün olan her sorun tanımı, en az bir önleyici veya düzeltici çözüm mekanizmasıyla eşleştirilmelidir.</li>
+</ol>
+
+<hr>
+
+<h2 id="lisans">Lisans <a class="heading-anchor" href="#lisans" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu depo çift lisanslıdır. Ayrıntılı metinler için <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a> dosyasına bakın:</p>
+
+<ul>
+<li>Dokümanlar, rehberler, şablonlar ve diyagramlar: <strong>CC BY-SA 4.0</strong> (Atıf–AynıLisanslaPaylaş 4.0 Uluslararası)</li>
+<li><code>araclar-ve-sablonlar/dogrulama-araclari/</code> altındaki betik ve teknik doğrulama araçları: <strong>MIT Lisansı</strong></li>
+</ul>
+
+<hr>
+
+<p><em>Sorun bireysel öfkeden çok yapısal boşluklarda büyür. Önce mekanizmayı doğru çizelim, sonra onu onaran araçları birlikte kuralım.</em></p>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="README.en.html"><span class="pager-dir">← Önceki</span><span class="pager-title">akademik-ayna (Academic Mirror)</span></a><a class="pager-next" href="SECURITY.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Güvenlik ve Gizlilik Bildirim Politikası (Security Policy)</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#içindekiler">İçindekiler</a></li>
+<li class="toc-h2"><a href="#projenin-amacı-ve-kapsamı">Projenin Amacı ve Kapsamı</a></li>
+<li class="toc-h2"><a href="#kavramsal-çerçeve-mobbing-nedir-ne-değildir">Kavramsal Çerçeve: Mobbing Nedir, Ne Değildir?</a></li>
+<li class="toc-h2"><a href="#kapsanan-ilişki-eksenleri">Kapsanan İlişki Eksenleri</a></li>
+<li class="toc-h2"><a href="#kök-neden-analizi-makro-ve-mikro-katmanlar">Kök Neden Analizi (Makro ve Mikro Katmanlar)</a></li>
+<li class="toc-h2"><a href="#kök-nedenden-çözüme-dönüşüm-matrisi">Kök Nedenden Çözüme Dönüşüm Matrisi</a></li>
+<li class="toc-h2"><a href="#kapsamlı-araştırma-raporları">Kapsamlı Araştırma Raporları</a></li>
+<li class="toc-h2"><a href="#saha-istihbaratı-ve-doğrulanmış-veri-setleri">Saha İstihbaratı ve Doğrulanmış Veri Setleri</a></li>
+<li class="toc-h2"><a href="#rol-rehberleri-atölyeler-ve-çalıştırılabilir-araçlar">Rol Rehberleri, Atölyeler ve Çalıştırılabilir Araçlar</a></li>
+<li class="toc-h2"><a href="#hukuki-ve-idari-başvuru-çerçevesi">Hukuki ve İdari Başvuru Çerçevesi</a></li>
+<li class="toc-h2"><a href="#depo-yapısı">Depo Yapısı</a></li>
+<li class="toc-h2"><a href="#yerel-doğrulama">Yerel Doğrulama</a></li>
+<li class="toc-h2"><a href="#yol-haritası">Yol Haritası</a></li>
+<li class="toc-h2"><a href="#katkı-doğrulama-ve-gizlilik-ilkeleri">Katkı, Doğrulama ve Gizlilik İlkeleri</a></li>
+<li class="toc-h2"><a href="#lisans">Lisans</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

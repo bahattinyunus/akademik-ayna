@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bu dosya, akademik-ayna deposundaki sürümlerin Keep a Changelog düzeninde özet tarihçesini sunar. Proje Anlamsal Sürümleme yaklaşımını takip eder.">
+  <title>Değişiklik Günlüğü (Changelog) — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../index.html">Portal</a><a href="index.html" class="active">Dokümanlar</a><a href="../arac.html">Olay Günlüğü</a><a href="../karar-agaci.html">Karar Ağacı</a><a href="../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../index.html">Portal</a><span aria-hidden="true">/</span><a href="index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Genel Bakış ve Başvuru</span><span aria-hidden="true">/</span><span>Değişiklik Günlüğü (Changelog)</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Genel Bakış ve Başvuru</span>
+            <span class="source-pill">CHANGELOG.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#300---2026-12-21">[3.0.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi">Eklendi</a></li>
+<li class="toc-h3"><a href="#değiştirildi">Değiştirildi</a></li>
+<li class="toc-h2"><a href="#200---2026-12-21">[2.0.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-1">Eklendi</a></li>
+<li class="toc-h2"><a href="#110---2026-12-21">[1.1.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-2">Eklendi</a></li>
+<li class="toc-h3"><a href="#değiştirildi-1">Değiştirildi</a></li>
+<li class="toc-h2"><a href="#100---2026-12-21">[1.0.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-3">Eklendi</a></li>
+<li class="toc-h3"><a href="#değiştirildi-2">Değiştirildi</a></li>
+<li class="toc-h2"><a href="#040---2026-12-21">[0.4.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-4">Eklendi</a></li>
+<li class="toc-h3"><a href="#değiştirildi-3">Değiştirildi</a></li>
+<li class="toc-h2"><a href="#030---2026-12-21">[0.3.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-5">Eklendi</a></li>
+<li class="toc-h2"><a href="#020---2026-12-21">[0.2.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-6">Eklendi</a></li>
+<li class="toc-h2"><a href="#010---2026-12-21">[0.1.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-7">Eklendi</a></li>
+</ul></details>
+          <h1 id="değişiklik-günlüğü-changelog">Değişiklik Günlüğü (Changelog) <a class="heading-anchor" href="#değişiklik-günlüğü-changelog" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<p>Bu dosya, <code>akademik-ayna</code> deposundaki sürümlerin <a href="https://keepachangelog.com/tr/1.1.0/" target="_blank" rel="noopener noreferrer">Keep a Changelog</a> düzeninde özet tarihçesini sunar. Proje <a href="https://semver.org/lang/tr/" target="_blank" rel="noopener noreferrer">Anlamsal Sürümleme</a> yaklaşımını takip eder.</p>
+
+<blockquote>
+<p><strong>Not:</strong> <code>0.1.0</code>–<code>0.3.0</code> fazları depo kurulumunda tek başlangıç commit'i altında birlikte oluşturulmuş; <code>0.4.0</code>, <code>1.0.0</code>, <code>1.1.0</code>, <code>2.0.0</code> ve <code>3.0.0</code> sürümleri sonraki genişleme commit'lerinde yayınlanmıştır.</p>
+</blockquote>
+
+<h2 id="300---2026-12-21">[3.0.0] - 2026-12-21 <a class="heading-anchor" href="#300---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="eklendi">Eklendi <a class="heading-anchor" href="#eklendi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Sıfır bağımlılıklı Markdown → HTML statik site üreticisi <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/dogrulama-araclari/site_uret.py" target="_blank" rel="noopener noreferrer"><code>site_uret.py</code></a> ve Türkçe karakter duyarsız tam metin aramalı <strong>91 sayfalık</strong> <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/s/index.html" target="_blank" rel="noopener noreferrer"><code>docs/s/</code></a> doküman sitesi (<code>docs/s/arama-indeksi.js</code>, <code>docs/assets/gorseller/</code>).</li>
+<li><a href="../index.html"><code>docs/index.html</code></a> PWA ve erişilebilirlik yükseltmesi: manuel koyu/açık tema anahtarı, <code>skip-link</code>, <code>@media print</code>, <code>prefers-reduced-motion</code>, Open Graph/Twitter meta, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/manifest.webmanifest" target="_blank" rel="noopener noreferrer"><code>docs/manifest.webmanifest</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/icon.svg" target="_blank" rel="noopener noreferrer"><code>docs/icon.svg</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/sw.js" target="_blank" rel="noopener noreferrer"><code>docs/sw.js</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/offline.html" target="_blank" rel="noopener noreferrer"><code>docs/offline.html</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/404.html" target="_blank" rel="noopener noreferrer"><code>docs/404.html</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/robots.txt" target="_blank" rel="noopener noreferrer"><code>docs/robots.txt</code></a> ve <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/sitemap.xml" target="_blank" rel="noopener noreferrer"><code>docs/sitemap.xml</code></a>.</li>
+<li>%100 çevrimdışı iki yeni interaktif web aracı: <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/karar-agaci.html" target="_blank" rel="noopener noreferrer"><code>docs/karar-agaci.html</code></a> (7 statü × 9 olay = <strong>63 benzersiz sonuç</strong>) ve <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/quiz.html" target="_blank" rel="noopener noreferrer"><code>docs/quiz.html</code></a> (3 bölüm × 8 soru = <strong>24 soruluk Bilgi Sınavı</strong>).</li>
+<li><a href="ornek-vaka-calismalari/README.html"><code>ornek-vaka-calismalari/</code></a> altında 8 tamamen kurgusal, anonim, uçtan uca örnek vaka çalışması (<code>vaka-01</code>–<code>vaka-08</code>).</li>
+<li><a href="hizli-basvuru-kartlari/README.html"><code>hizli-basvuru-kartlari/</code></a> altında 9 yazdırılabilir tek sayfalık A4 hızlı başvuru kartı (<code>kart-01</code>–<code>kart-09</code>) ve 46 soruluk <a href="hizli-basvuru-kartlari/kaynak-haritasi.html"><code>kaynak-haritasi.md</code></a>.</li>
+<li>Açık kaynak sağlığı ve yönetişim dosyaları: <a href="SECURITY.html"><code>SECURITY.md</code></a>, <a href="SUPPORT.html"><code>SUPPORT.md</code></a>, <code>.github/CODEOWNERS</code>, <code>.github/dependabot.yml</code>, <code>.github/release.yml</code>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/.github/ISSUE_TEMPLATE/veri-duzeltme.yml" target="_blank" rel="noopener noreferrer"><code>.github/ISSUE_TEMPLATE/veri-duzeltme.yml</code></a>.</li>
+<li>Haftalık harici bağlantı sağlık denetimi aracı <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/dogrulama-araclari/harici_link_kontrol.py" target="_blank" rel="noopener noreferrer"><code>harici_link_kontrol.py</code></a> ve <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/.github/workflows/harici-link-kontrol.yml" target="_blank" rel="noopener noreferrer"><code>.github/workflows/harici-link-kontrol.yml</code></a> iş akışı.</li>
+<li>Yeni birim testleri: <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/tests/test_site_uret.py" target="_blank" rel="noopener noreferrer"><code>tests/test_site_uret.py</code></a> ve <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/tests/test_harici_link.py" target="_blank" rel="noopener noreferrer"><code>tests/test_harici_link.py</code></a>.</li>
+</ul>
+
+<h3 id="değiştirildi">Değiştirildi <a class="heading-anchor" href="#değiştirildi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><a href="README.html"><code>README.md</code></a>, <a href="README.en.html"><code>README.en.md</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer"><code>docs/README.md</code></a> ve <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer"><code>CITATION.cff</code></a> <code>v3.0.0</code> sürümüne ve canlıportal bağlantılarına güncellendi.</li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/.github/workflows/kalite-ve-gizlilik-kontrol.yml" target="_blank" rel="noopener noreferrer"><code>.github/workflows/kalite-ve-gizlilik-kontrol.yml</code></a> içine <code>site_uret.py --check</code> ve <code>harici_link_kontrol.py --list-only</code> eklendi; <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/.github/workflows/pages.yml" target="_blank" rel="noopener noreferrer"><code>.github/workflows/pages.yml</code></a> <code>paths</code> filtreleri genişletildi.</li>
+</ul>
+
+<h2 id="200---2026-12-21">[2.0.0] - 2026-12-21 <a class="heading-anchor" href="#200---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="eklendi-1">Eklendi <a class="heading-anchor" href="#eklendi-1" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Akademik atıf üstverisi için CFF 1.2.0 formatında <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer"><code>CITATION.cff</code></a> dosyası.</li>
+<li>Depo tarihçesini ve gerçek dosya/özellik kapsamını izleyen <a href="CHANGELOG.html"><code>CHANGELOG.md</code></a> dosyası.</li>
+<li>Uluslararası araştırmacılar ve katkıcılar için anonimleştirme/KVKK kontrol listesi, kaynak doğrulama standartları, PR akışı ve yerel doğrulama komutlarını içeren <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.en.md" target="_blank" rel="noopener noreferrer"><code>CONTRIBUTING.en.md</code></a> rehberi.</li>
+</ul>
+
+<h2 id="110---2026-12-21">[1.1.0] - 2026-12-21 <a class="heading-anchor" href="#110---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="eklendi-2">Eklendi <a class="heading-anchor" href="#eklendi-2" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><a href="saha-istihbarati/README.html"><code>saha-istihbarati/</code></a> altında 8 saha istihbaratı raporu:
+<ul>
+<li><a href="saha-istihbarati/resmi-sikayet-istatistikleri.html"><code>resmi-sikayet-istatistikleri.md</code></a></li>
+<li><a href="saha-istihbarati/basina-yansimis-vakalar-analizi.html"><code>basina-yansimis-vakalar-analizi.md</code></a></li>
+<li><a href="saha-istihbarati/ogrenci-sikayet-ve-yorum-analizi.html"><code>ogrenci-sikayet-ve-yorum-analizi.md</code></a></li>
+<li><a href="saha-istihbarati/akademisyen-ve-asistan-tanikliklari.html"><code>akademisyen-ve-asistan-tanikliklari.md</code></a></li>
+<li><a href="saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.html"><code>idari-personel-ve-kirilgan-gruplar-raporu.md</code></a></li>
+<li><a href="saha-istihbarati/saha-anketleri-ve-nicel-bulgular.html"><code>saha-anketleri-ve-nicel-bulgular.md</code></a></li>
+<li><a href="saha-istihbarati/dijital-sikayet-ve-kampus-dinamikleri.html"><code>dijital-sikayet-ve-kampus-dinamikleri.md</code></a></li>
+<li><a href="saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.html"><code>basvuru-basari-ve-basarisizlik-otopsisi.md</code></a></li>
+</ul></li>
+<li><a href="veri-setleri/README.html"><code>veri-setleri/</code></a> altında doğrulanmış açık veri setleri ve sıfır bağımlılıklı doğrulama aracı:
+<ul>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/dogrulanmis_saha_calismalari.csv" target="_blank" rel="noopener noreferrer"><code>dogrulanmis_saha_calismalari.csv</code></a></li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/oruntu_frekans_ve_risk_haritasi.csv" target="_blank" rel="noopener noreferrer"><code>oruntu_frekans_ve_risk_haritasi.csv</code></a></li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/veri_ozetleyici.py" target="_blank" rel="noopener noreferrer"><code>veri_ozetleyici.py</code></a></li>
+</ul></li>
+</ul>
+
+<h3 id="değiştirildi-1">Değiştirildi <a class="heading-anchor" href="#değiştirildi-1" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><a href="vaka-taksonomisi/README.html"><code>vaka-taksonomisi/</code></a> dört eksendeki örüntü kodu sayısı <strong>22 → 30</strong> (<code>OA-01..08</code>, <code>AA-01..08</code>, <code>AD-01..07</code>, <code>ID-01..07</code>) olacak şekilde genişletildi.</li>
+<li><a href="araclar-ve-sablonlar/dilekce-iskeletleri.html"><code>araclar-ve-sablonlar/dilekce-iskeletleri.md</code></a> dosyasına 9. dilekçe iskeleti (<code>2547 m. 13/b-4</code>) eklendi.</li>
+<li><a href="hukuki-ve-idari-rehber/basvuru-yol-haritasi.html"><code>hukuki-ve-idari-rehber/basvuru-yol-haritasi.md</code></a> başvuru otopsisi kontrol bağlantılarıyla güncellendi.</li>
+<li><a href="../arac.html"><code>araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/cevrimdisi-olay-gunlugu-ve-tani-araci.html</code></a> 30 örüntü koduyla senkronize edildi.</li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/.github/workflows/kalite-ve-gizlilik-kontrol.yml" target="_blank" rel="noopener noreferrer"><code>.github/workflows/kalite-ve-gizlilik-kontrol.yml</code></a> içine <code>veri_ozetleyici.py</code> smoke testi eklendi; <a href="README.html"><code>README.md</code></a> ve <a href="README.en.html"><code>README.en.md</code></a> güncellendi.</li>
+</ul>
+
+<h2 id="100---2026-12-21">[1.0.0] - 2026-12-21 <a class="heading-anchor" href="#100---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="eklendi-3">Eklendi <a class="heading-anchor" href="#eklendi-3" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><a href="rol-rehberleri/README.html"><code>rol-rehberleri/</code></a> altında 5 rol bazlı rehber (<code>lisans-ogrencisi-rehberi.md</code>, <code>lisansustu-ve-arastirma-gorevlisi-rehberi.md</code>, <code>akademisyen-ve-idari-personel-rehberi.md</code>, <code>tanik-ve-destekci-rehberi.md</code>, <code>yonetici-ve-bolum-baskani-rehberi.md</code>).</li>
+<li><a href="egitim-ve-atolye/README.html"><code>egitim-ve-atolye/</code></a> altında 3 atölye ve eğitim modülü (<code>oryantasyon-hak-ve-sinir-modulu.md</code>, <code>seyirci-mudahale-atolyesi.md</code>, <code>etik-mentorluk-ve-danismanlik-modulu.md</code>).</li>
+<li><a href="araclar-ve-sablonlar/ornek-universite-yonergesi.html"><code>araclar-ve-sablonlar/</code></a> altında kurumsal şablonlar:
+<ul>
+<li><a href="araclar-ve-sablonlar/ornek-universite-yonergesi.html"><code>ornek-universite-yonergesi.md</code></a></li>
+<li><a href="araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.html"><code>danisman-ogrenci-mutabakat-metni.md</code></a></li>
+<li><a href="araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.html"><code>proje-yazarlik-ve-katki-protokolu.md</code></a></li>
+<li><a href="araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.html"><code>iletisim-ve-sinir-koyma-sablonlari.md</code></a></li>
+</ul></li>
+<li><a href="araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html"><code>araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/</code></a> paketi:
+<ul>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_sema.json" target="_blank" rel="noopener noreferrer"><code>seffaflik_raporu_sema.json</code></a></li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json" target="_blank" rel="noopener noreferrer"><code>ornek_seffaflik_raporu.json</code></a></li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_ombudsmanlik_ozet.csv" target="_blank" rel="noopener noreferrer"><code>ornek_ombudsmanlik_ozet.csv</code></a></li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv" target="_blank" rel="noopener noreferrer"><code>ornek_iklim_anketi_ozet.csv</code></a></li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py" target="_blank" rel="noopener noreferrer"><code>iklim_analiz.py</code></a> (<code>k &gt;= 10</code> bastırma, Cronbach α, medyan/IQR)</li>
+<li><a href="../arac.html"><code>cevrimdisi-olay-gunlugu-ve-tani-araci.html</code></a></li>
+</ul></li>
+<li>11. araştırma raporu: <a href="arastirmalar/disiplin-bazli-risk-analizleri.html"><code>arastirmalar/disiplin-bazli-risk-analizleri.md</code></a>.</li>
+<li><a href="sozluk-ve-sss.html"><code>sozluk-ve-sss.md</code></a> (41 kavramlık sözlük ve 25 SSS) ve uluslararası özet <a href="README.en.html"><code>README.en.md</code></a>.</li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/gorseller/README.md" target="_blank" rel="noopener noreferrer"><code>gorseller/</code></a> altında 6 yeni görsel: <code>acik-veri-ve-k-anonimlik.jpg</code>, <code>danismanlik-mutabakat-koprusu.jpg</code>, <code>mevzuat-ve-reform-mimarisi.jpg</code>, <code>disiplinler-arasi-kampus.svg</code>, <code>rol-rehberleri-pusula.svg</code>, <code>seyirci-mudahalesi-dayanisma.svg</code>.</li>
+</ul>
+
+<h3 id="değiştirildi-2">Değiştirildi <a class="heading-anchor" href="#değiştirildi-2" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><a href="araclar-ve-sablonlar/dilekce-iskeletleri.html"><code>araclar-ve-sablonlar/dilekce-iskeletleri.md</code></a> genişletildi; <a href="cozum-tasarimlari/ombudsmanlik-modeli.html"><code>cozum-tasarimlari/ombudsmanlik-modeli.md</code></a> ve <a href="araclar-ve-sablonlar/kampus-iklim-anketi.html"><code>araclar-ve-sablonlar/kampus-iklim-anketi.md</code></a> açık veri araçlarıyla ilişkilendirildi.</li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/dogrulama-araclari/kontroller.py" target="_blank" rel="noopener noreferrer"><code>araclar-ve-sablonlar/dogrulama-araclari/kontroller.py</code></a> JSON ve çevrimdışı HTML kontrolleriyle, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/.github/workflows/kalite-ve-gizlilik-kontrol.yml" target="_blank" rel="noopener noreferrer"><code>.github/workflows/kalite-ve-gizlilik-kontrol.yml</code></a> <code>iklim_analiz.py</code> smoke testleriyle güçlendirildi.</li>
+</ul>
+
+<h2 id="040---2026-12-21">[0.4.0] - 2026-12-21 <a class="heading-anchor" href="#040---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="eklendi-4">Eklendi <a class="heading-anchor" href="#eklendi-4" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><a href="arastirmalar/README.html"><code>arastirmalar/</code></a> altında 10 araştırma raporu:
+<ul>
+<li><a href="arastirmalar/turkiye-akademik-literatur-taramasi.html"><code>turkiye-akademik-literatur-taramasi.md</code></a></li>
+<li><a href="arastirmalar/yargi-kararlari-ve-ictihat-analizi.html"><code>yargi-kararlari-ve-ictihat-analizi.md</code></a></li>
+<li><a href="arastirmalar/kdk-ve-tihek-emsal-kararlari.html"><code>kdk-ve-tihek-emsal-kararlari.md</code></a></li>
+<li><a href="arastirmalar/turkiye-universite-politika-ve-birimleri.html"><code>turkiye-universite-politika-ve-birimleri.md</code></a></li>
+<li><a href="arastirmalar/uluslararasi-modeller-ve-kiyaslama.html"><code>uluslararasi-modeller-ve-kiyaslama.md</code></a></li>
+<li><a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html"><code>lisansustu-ve-arastirma-gorevlisi-raporu.md</code></a></li>
+<li><a href="arastirmalar/akran-ve-dijital-zorbalik-raporu.html"><code>akran-ve-dijital-zorbalik-raporu.md</code></a></li>
+<li><a href="arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.html"><code>psikolojik-etki-ve-kurumsal-maliyet.md</code></a></li>
+<li><a href="arastirmalar/politika-ve-mevzuat-reform-onerileri.html"><code>politika-ve-mevzuat-reform-onerileri.md</code></a></li>
+<li><a href="arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.html"><code>olcum-metodolojisi-ve-acik-veri-standardi.md</code></a></li>
+</ul></li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/gorseller/README.md" target="_blank" rel="noopener noreferrer"><code>gorseller/</code></a> dizini ve 8 editoryal illüstrasyon (<code>hero-akademik-ayna.jpg</code>, <code>dort-iliski-ekseni.jpg</code>, <code>kok-neden-buzdagi.jpg</code>, <code>cozum-mimarisi-ombudsman.jpg</code>, <code>hukuki-yol-haritasi.jpg</code>, <code>suskunluk-sarmali.jpg</code>, <code>acik-arsiv-ve-kampus-iklimi.jpg</code>, <code>seffaf-degerlendirme-ve-es-danismanlik.jpg</code>).</li>
+</ul>
+
+<h3 id="değiştirildi-3">Değiştirildi <a class="heading-anchor" href="#değiştirildi-3" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><a href="kaynakca/resmi-raporlar-ve-makaleler.html"><code>kaynakca/resmi-raporlar-ve-makaleler.md</code></a>, kök neden analizleri, çözüm tasarımları ve <a href="README.html"><code>README.md</code></a> araştırma raporları ve görsellerle çapraz bağlandı.</li>
+<li><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/dogrulama-araclari/kontroller.py" target="_blank" rel="noopener noreferrer"><code>araclar-ve-sablonlar/dogrulama-araclari/kontroller.py</code></a> görsel dosyası doğrulama kontrolleriyle güncellendi.</li>
+</ul>
+
+<h2 id="030---2026-12-21">[0.3.0] - 2026-12-21 <a class="heading-anchor" href="#030---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="eklendi-5">Eklendi <a class="heading-anchor" href="#eklendi-5" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Birincil kaynakça: <a href="kaynakca/resmi-raporlar-ve-makaleler.html"><code>kaynakca/resmi-raporlar-ve-makaleler.md</code></a>.</li>
+<li>Ölçüm ve başvuru şablonları: <a href="araclar-ve-sablonlar/kampus-iklim-anketi.html"><code>araclar-ve-sablonlar/kampus-iklim-anketi.md</code></a> ve <a href="araclar-ve-sablonlar/dilekce-iskeletleri.html"><code>araclar-ve-sablonlar/dilekce-iskeletleri.md</code></a>.</li>
+<li>Çözüm protokolleri: <a href="cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html"><code>cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.md</code></a> ve <a href="cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html"><code>cozum-tasarimlari/seffaf-degerlendirme-rubrigi.md</code></a>.</li>
+<li>Sistem diyagramları: <a href="kok-neden-analizi/nedensellik-diyagramlari/ishikawa-balik-kilcigi.html"><code>kok-neden-analizi/nedensellik-diyagramlari/ishikawa-balik-kilcigi.md</code></a> ve <a href="kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.html"><code>kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.md</code></a>.</li>
+<li>Sıfır bağımlılıklı kalite ve gizlilik doğrulama aracı (<a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/dogrulama-araclari/kontroller.py" target="_blank" rel="noopener noreferrer"><code>araclar-ve-sablonlar/dogrulama-araclari/kontroller.py</code></a> ve <a href="araclar-ve-sablonlar/dogrulama-araclari/README.html"><code>README.md</code></a>).</li>
+<li>GitHub Issue/PR şablonları (<a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/.github/ISSUE_TEMPLATE/config.yml" target="_blank" rel="noopener noreferrer"><code>.github/ISSUE_TEMPLATE/config.yml</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/.github/ISSUE_TEMPLATE/oruntu-bildirimi.yml" target="_blank" rel="noopener noreferrer"><code>oruntu-bildirimi.yml</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/.github/ISSUE_TEMPLATE/cozum-onerisi.yml" target="_blank" rel="noopener noreferrer"><code>cozum-onerisi.yml</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/.github/PULL_REQUEST_TEMPLATE.md" target="_blank" rel="noopener noreferrer"><code>.github/PULL_REQUEST_TEMPLATE.md</code></a>) ve CI iş akışı (<a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/.github/workflows/kalite-ve-gizlilik-kontrol.yml" target="_blank" rel="noopener noreferrer"><code>.github/workflows/kalite-ve-gizlilik-kontrol.yml</code></a>).</li>
+</ul>
+
+<h2 id="020---2026-12-21">[0.2.0] - 2026-12-21 <a class="heading-anchor" href="#020---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="eklendi-6">Eklendi <a class="heading-anchor" href="#eklendi-6" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Dört ilişki ekseninde yapılandırılmış vaka taksonomisi (<a href="vaka-taksonomisi/README.html"><code>vaka-taksonomisi/README.md</code></a>):
+<ul>
+<li><a href="vaka-taksonomisi/ogrenci-akademisyen.html"><code>ogrenci-akademisyen.md</code></a></li>
+<li><a href="vaka-taksonomisi/akademisyen-akademisyen.html"><code>akademisyen-akademisyen.md</code></a></li>
+<li><a href="vaka-taksonomisi/akran-ve-dijital-zorbalik.html"><code>akran-ve-dijital-zorbalik.md</code></a></li>
+<li><a href="vaka-taksonomisi/idari-surecler.html"><code>idari-surecler.md</code></a></li>
+</ul></li>
+<li>Hukuki ve idari rehberler:
+<ul>
+<li><a href="hukuki-ve-idari-rehber/basvuru-yol-haritasi.html"><code>hukuki-ve-idari-rehber/basvuru-yol-haritasi.md</code></a></li>
+<li><a href="hukuki-ve-idari-rehber/mevzuat-ozeti.html"><code>hukuki-ve-idari-rehber/mevzuat-ozeti.md</code></a> (<code>2025/3</code> sayılı Cumhurbaşkanlığı Genelgesi dahil)</li>
+<li><a href="hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html"><code>hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.md</code></a></li>
+</ul></li>
+</ul>
+
+<h2 id="010---2026-12-21">[0.1.0] - 2026-12-21 <a class="heading-anchor" href="#010---2026-12-21" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="eklendi-7">Eklendi <a class="heading-anchor" href="#eklendi-7" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Depo kimliği ve yönetişim belgeleri: <a href="README.html"><code>README.md</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><code>CONTRIBUTING.md</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer"><code>CODE_OF_CONDUCT.md</code></a>, <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><code>LICENSE</code></a> (çift lisans: CC BY-SA 4.0 &amp; MIT), <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/.gitignore" target="_blank" rel="noopener noreferrer"><code>.gitignore</code></a>.</li>
+<li>Temel kök neden analizleri: <a href="kok-neden-analizi/makro-yapisal-faktorler.html"><code>kok-neden-analizi/makro-yapisal-faktorler.md</code></a> ve <a href="kok-neden-analizi/mikro-davranissal-faktorler.html"><code>kok-neden-analizi/mikro-davranissal-faktorler.md</code></a>.</li>
+<li>Temel çözüm tasarımları: <a href="cozum-tasarimlari/ombudsmanlik-modeli.html"><code>cozum-tasarimlari/ombudsmanlik-modeli.md</code></a>, <a href="cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html"><code>cozum-tasarimlari/acik-kaynak-arsiv-protokolu.md</code></a> ve <a href="cozum-tasarimlari/topluluk-davranis-kurallari.html"><code>cozum-tasarimlari/topluluk-davranis-kurallari.md</code></a>.</li>
+<li>Standart kişisel olay kayıt şablonu: <a href="araclar-ve-sablonlar/olay-gunlugu-sablonu.html"><code>araclar-ve-sablonlar/olay-gunlugu-sablonu.md</code></a>.</li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <span></span><a class="pager-next" href="README.en.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">akademik-ayna (Academic Mirror)</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#300---2026-12-21">[3.0.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi">Eklendi</a></li>
+<li class="toc-h3"><a href="#değiştirildi">Değiştirildi</a></li>
+<li class="toc-h2"><a href="#200---2026-12-21">[2.0.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-1">Eklendi</a></li>
+<li class="toc-h2"><a href="#110---2026-12-21">[1.1.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-2">Eklendi</a></li>
+<li class="toc-h3"><a href="#değiştirildi-1">Değiştirildi</a></li>
+<li class="toc-h2"><a href="#100---2026-12-21">[1.0.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-3">Eklendi</a></li>
+<li class="toc-h3"><a href="#değiştirildi-2">Değiştirildi</a></li>
+<li class="toc-h2"><a href="#040---2026-12-21">[0.4.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-4">Eklendi</a></li>
+<li class="toc-h3"><a href="#değiştirildi-3">Değiştirildi</a></li>
+<li class="toc-h2"><a href="#030---2026-12-21">[0.3.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-5">Eklendi</a></li>
+<li class="toc-h2"><a href="#020---2026-12-21">[0.2.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-6">Eklendi</a></li>
+<li class="toc-h2"><a href="#010---2026-12-21">[0.1.0] - 2026-12-21</a></li>
+<li class="toc-h3"><a href="#eklendi-7">Eklendi</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

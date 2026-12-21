@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="akademik-ayna Hangi Yol? Karar Ağacı: %100 çevrimdışı, statü, olay türü ve süre/ön başvuru kontrolüne göre kademeli başvuru yol haritası aracı.">
+  <meta name="color-scheme" content="light dark">
+  <title>Hangi Yol? Karar Ağacı — akademik-ayna</title>
+  <style>
+    :root {
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --navy-muted: #334155;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --teal-tint: #F0FDFA;
+      --ivory: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --amber-tint: #FFFBEB;
+      --amber-text: #78350F;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --danger-tint: #FEF2F2;
+      --danger-text: #7F1D1D;
+      --success: #047857;
+      --success-soft: #D1FAE5;
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ivory: #0B1120;
+        --surface: #111827;
+        --surface-alt: #1E293B;
+        --border: #334155;
+        --border-soft: #1F2937;
+        --navy-muted: #CBD5E1;
+        --teal-tint: rgba(13, 148, 136, 0.16);
+        --teal-soft: rgba(45, 212, 191, 0.22);
+        --teal-dark: #2DD4BF;
+        --amber-tint: rgba(217, 119, 6, 0.15);
+        --amber-soft: rgba(245, 158, 11, 0.22);
+        --amber-text: #FDE68A;
+        --danger-tint: rgba(185, 28, 28, 0.18);
+        --danger-soft: rgba(248, 113, 113, 0.22);
+        --danger-text: #FECACA;
+        --text: #F1F5F9;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+        --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+        --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--ivory);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--teal-dark);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: var(--amber);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      z-index: 1000;
+      font-weight: 700;
+      border-radius: 0 0 var(--radius-sm) 0;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 0;
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      color: #F8FAFC;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 62px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #F8FAFC;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      color: #CCFBF1;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .nav-links a.active {
+      background: rgba(13, 148, 136, 0.28);
+      color: #CCFBF1;
+    }
+
+    /* Hero header */
+    .page-hero {
+      background: linear-gradient(135deg, #0F172A 0%, #162238 58%, #123338 100%);
+      color: #F8FAFC;
+      border-bottom: 4px solid var(--teal);
+      padding: 34px 0 38px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(13, 148, 136, 0.22);
+      border: 1px solid rgba(94, 234, 212, 0.4);
+      color: #CCFBF1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2DD4BF;
+    }
+
+    .page-hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+
+    .page-hero p {
+      margin: 0;
+      max-width: 68ch;
+      color: #CBD5E1;
+      font-size: 0.98rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: #E2E8F0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(226, 232, 240, 0.18);
+    }
+
+    main {
+      flex: 1;
+      padding: 28px 0 54px;
+    }
+
+    /* Notice bars */
+    .notice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .privacy-bar, .warn-bar, .danger-bar {
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .privacy-bar {
+      background: var(--teal-tint);
+      border: 1px solid rgba(13, 148, 136, 0.35);
+      border-left: 4px solid var(--teal);
+      color: var(--text);
+    }
+
+    .warn-bar {
+      background: var(--amber-tint);
+      border: 1px solid rgba(217, 119, 6, 0.38);
+      border-left: 4px solid var(--amber);
+      color: var(--amber-text);
+    }
+
+    .danger-bar {
+      background: var(--danger-tint);
+      border: 1px solid rgba(185, 28, 28, 0.38);
+      border-left: 4px solid var(--danger);
+      color: var(--danger-text);
+    }
+
+    /* Wizard card */
+    .wizard-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .wizard-progress-wrap {
+      padding: 18px 24px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .progress-meta strong {
+      color: var(--text);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--border-soft);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0D9488 0%, #0F766E 100%);
+      transition: width 0.28s ease;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      min-height: 26px;
+    }
+
+    .crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .crumb strong {
+      color: var(--teal-dark);
+    }
+
+    .wizard-body {
+      padding: 26px 24px 28px;
+    }
+
+    .step-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .step-desc {
+      margin: 0 0 20px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 72ch;
+    }
+
+    /* Options grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .options-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .option-card {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      background: var(--surface);
+      border: 2px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 15px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      color: var(--text);
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .option-card:hover {
+      border-color: var(--teal);
+      background: var(--teal-tint);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .option-card.selected {
+      border-color: var(--teal);
+      background: var(--teal-tint);
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.25);
+    }
+
+    .option-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .option-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .option-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .option-tag.tag-warn {
+      background: var(--amber-soft);
+      border-color: rgba(217, 119, 6, 0.4);
+      color: var(--amber-text);
+    }
+
+    .option-tag.tag-teal {
+      background: var(--teal-soft);
+      border-color: rgba(13, 148, 136, 0.4);
+      color: var(--teal-dark);
+    }
+
+    .option-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    /* Controls */
+    .wizard-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 24px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #0F766E;
+      color: #FFFFFF;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #FFFFFF;
+    }
+
+    .btn-amber:hover:not(:disabled) {
+      background: var(--amber-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--teal);
+      color: var(--teal-dark);
+      background: var(--teal-tint);
+    }
+
+    /* Result view */
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 20px;
+    }
+
+    .node-id-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .result-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .r-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .r-tag.urgent {
+      background: var(--danger-soft);
+      border-color: rgba(185, 28, 28, 0.45);
+      color: var(--danger-text);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .info-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .info-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-box p, .info-box ul {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .info-box ul {
+      padding-left: 18px;
+    }
+
+    .info-box li {
+      margin-bottom: 5px;
+    }
+
+    .info-box.highlight-jurisdiction {
+      border-top: 4px solid var(--teal);
+    }
+
+    .info-box.highlight-deadlines {
+      border-top: 4px solid var(--amber);
+    }
+
+    .deadline-list {
+      list-style: none;
+      padding: 0 !important;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .deadline-item {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--amber);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+    }
+
+    .deadline-item strong {
+      color: var(--text);
+    }
+
+    .steps-section {
+      margin: 22px 0;
+    }
+
+    .steps-section h3 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .action-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: step-counter;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-list li {
+      counter-increment: step-counter;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: start;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+    }
+
+    .action-list li::before {
+      content: counter(step-counter);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .action-list li strong {
+      color: var(--text);
+    }
+
+    .petition-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .petition-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .petition-card {
+        border-left-color: #5EEAD4;
+      }
+    }
+
+    .petition-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    .petition-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .petition-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .source-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--teal-dark);
+      text-decoration: none;
+    }
+
+    .source-link:hover {
+      border-color: var(--teal);
+      background: var(--teal-tint);
+      color: var(--text);
+    }
+
+    .coverage-details {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .coverage-details summary {
+      padding: 14px 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .coverage-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .coverage-details summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      color: var(--teal-dark);
+    }
+
+    .coverage-details[open] summary::after {
+      content: "−";
+    }
+
+    .coverage-body {
+      border-top: 1px solid var(--border-soft);
+      padding: 14px 18px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: #CBD5E1;
+      padding: 32px 0;
+      border-top: 3px solid var(--teal);
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .site-footer h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: #FFFFFF;
+    }
+
+    .site-footer p {
+      margin: 0 0 12px;
+      font-size: 0.85rem;
+      color: #CBD5E1;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+
+    .footer-links a {
+      color: #5EEAD4;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .disclaimer-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-left: 4px solid var(--amber);
+      border-radius: 9px;
+      padding: 13px 15px;
+      font-size: 0.82rem;
+      color: #E2E8F0;
+    }
+
+    @media (max-width: 780px) {
+      .notice-grid,
+      .options-grid,
+      .result-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wizard-body,
+      .wizard-progress-wrap,
+      .wizard-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+
+      .topbar,
+      .wizard-footer,
+      .no-print,
+      .coverage-details,
+      .notice-grid .privacy-bar {
+        display: none !important;
+      }
+
+      .page-hero {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border-bottom: 2px solid #0F172A !important;
+        padding: 12px 0 !important;
+      }
+
+      .page-hero h1,
+      .page-hero p,
+      .eyebrow,
+      .hero-badge {
+        color: #000000 !important;
+        background: transparent !important;
+        border-color: #CBD5E1 !important;
+      }
+
+      .wizard-card {
+        box-shadow: none !important;
+        border: 1px solid #94A3B8 !important;
+      }
+
+      .info-box,
+      .action-list li,
+      .petition-card,
+      .deadline-item {
+        break-inside: avoid;
+        background: #FFFFFF !important;
+        border-color: #CBD5E1 !important;
+        color: #000000 !important;
+      }
+
+      .site-footer {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border-top: 1px solid #0F172A !important;
+        padding: 12px 0 !important;
+      }
+
+      .site-footer h2,
+      .site-footer p,
+      .disclaimer-box,
+      .footer-links a {
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ana içeriğe geç</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html" aria-label="akademik-ayna ana portala dön">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"></path>
+            <path d="M5 7h14"></path>
+            <path d="M6 17l6-10 6 10"></path>
+          </svg>
+        </span>
+        <span>akademik-ayna</span>
+      </a>
+      <nav class="nav-links" aria-label="Araçlar ve gezinme">
+        <a href="./index.html">← Ana Portal</a>
+        <a href="./karar-agaci.html" class="active" aria-current="page">Karar Ağacı</a>
+        <a href="./quiz.html">Bilgi Sınavı</a>
+        <a href="./arac.html">Olay Günlüğü</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>%100 Çevrimdışı Rehber · Sıfır Veri Toplama</span>
+      <h1>Hangi Yol? İnteraktif Karar Ağacı</h1>
+      <p>
+        Statünüzü, yaşadığınız olay türünü, kurum içi ön başvuru durumunuzu ve süre/aciliyet koşulunuzu adım adım seçin.
+        Depodaki doğrulanmış mevzuat ve içtihat özetlerine dayalı olarak yetkili mercii, kritik süre uyarılarını ve uygun dilekçe iskeletini (1–11) anında görün.
+      </p>
+      <div class="hero-badges">
+        <span class="hero-badge"><strong>7</strong> Statü</span>
+        <span class="hero-badge"><strong>9</strong> Olay Türü</span>
+        <span class="hero-badge"><strong>63</strong> Benzersiz Sonuç Düğümü (+ 4 Ana Karar Düğümü)</span>
+        <span class="hero-badge"><strong>1–11</strong> Dilekçe İskeleti Eşleşmesi</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="container">
+    <div class="notice-grid">
+      <div class="privacy-bar">
+        <strong>Tam Gizlilik &amp; Çevrimdışı Çalışma:</strong> Hiçbir seçiminiz sunucuya gönderilmez, çerez veya harici betik kullanılmaz. Tüm hesaplama ve Markdown dışa aktarımı yalnızca tarayıcınızda çalışır.
+      </div>
+      <div class="warn-bar">
+        <strong>Hukuki Bilgilendirme:</strong> Bu araç <strong>hukuki danışmanlık yerine geçmez</strong>. Yasal süreler hak düşürücü olabilir; resmî başvuru/dava öncesi güncel mevzuatı ve bir avukat görüşünü teyit edin.
+      </div>
+    </div>
+
+    <section class="wizard-card" aria-label="Adım adım karar ağacı">
+      <div class="wizard-progress-wrap">
+        <div class="progress-meta">
+          <span id="step-indicator">Adım 1 / 4 · Statü Seçimi</span>
+          <strong id="progress-pct">%25 tamamlandı</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" id="wizard-progressbar" aria-label="Karar ağacı ilerleme durumu">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="breadcrumb" id="breadcrumb" aria-label="Şu ana kadarki seçimler"></div>
+      </div>
+
+      <div class="wizard-body" id="wizard-body" tabindex="-1" aria-live="polite"></div>
+
+      <div class="wizard-footer no-print">
+        <div class="btn-group">
+          <button type="button" class="btn btn-outline" id="btn-back" disabled>← Geri</button>
+          <button type="button" class="btn btn-outline" id="btn-reset">↺ Başa Dön</button>
+        </div>
+        <div class="btn-group" id="footer-right-actions">
+          <span style="font-size:0.8rem;color:var(--text-muted);" id="footer-hint">Devam etmek için bir seçenek belirleyin.</span>
+        </div>
+      </div>
+    </section>
+
+    <details class="coverage-details no-print">
+      <summary>Karar Ağacı Kapsam Özeti: 63 Statü × Olay Sonuç Düğümü (N-01 – N-63)</summary>
+      <div class="coverage-body">
+        <p style="margin:0 0 10px;font-size:0.85rem;color:var(--text-muted);">
+          Aşağıdaki tablo, 7 statü × 9 olay türünün oluşturduğu <strong>63 benzersiz sonuç düğümünü</strong> ve her birinin birincil dilekçe iskeleti numarasını gösterir. Adım 3 (ön başvuru/aciliyet) ve Adım 4 (süre/özel kontrol) bu 63 düğümü ayrıca uyarlayarak kişiselleştirilmiş eylem sırası üretir.
+        </p>
+        <div id="coverage-table-wrap"></div>
+      </div>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>akademik-ayna — Hangi Yol? Karar Ağacı</h2>
+        <p>
+          İçerikler ve rehber metinleri <strong>CC BY-SA 4.0</strong>; bu çevrimdışı web aracının kaynak kodu <strong>MIT Lisansı</strong> ile sunulmaktadır.
+        </p>
+        <div class="footer-links">
+          <a href="./index.html">Ana Portal (index.html)</a>
+          <a href="./quiz.html">Bilgi Sınavı</a>
+          <a href="./arac.html">Olay Günlüğü Aracı</a>
+          <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/hukuki-ve-idari-rehber/basvuru-yol-haritasi.md" target="_blank" rel="noopener noreferrer">Başvuru Yol Haritası</a>
+          <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lisans</a>
+        </div>
+      </div>
+      <div class="disclaimer-box">
+        <strong>Hukuki Sorumluluk Reddi:</strong> Bu karar ağacı yalnızca genel süreç farkındalığı için hazırlanmıştır; <strong>hukuki danışmanlık veya bağlayıcı görüş değildir</strong>. Mevzuat, yetkili merci ve süreler somut olayın koşullarına göre değişebilir; hak kaybı yaşamamak için bir avukata veya baro adli yardımına başvurunuz.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var BLOB = "https://github.com/bahattinyunus/akademik-ayna/blob/main/";
+
+      /* Exact 1–11 petition skeletons from araclar-ve-sablonlar/dilekce-iskeletleri.md */
+      var PETITIONS = {
+        1: {
+          num: 1,
+          title: "Sınav Kâğıdı / Değerlendirme Gerekçesi ve Yeniden İnceleme Talebi",
+          note: "Maddi hata ve ilan edilmiş rubrik üzerinden yazılı/gerekçeli inceleme ister.",
+          path: "araclar-ve-sablonlar/dilekce-iskeletleri.md#1-sınav-kâğıdı--değerlendirme-gerekçesi-ve-yeniden-inceleme-talebi"
+        },
+        2: {
+          num: 2,
+          title: "Lisansüstü Danışman Değişikliği Talebi",
+          note: "Enstitü müdürlüğüne yönelik; tez aşamasındaki özgün hakların korunmasını içerir.",
+          path: "araclar-ve-sablonlar/dilekce-iskeletleri.md#2-lisansüstü-danışman-değişikliği-talebi"
+        },
+        3: {
+          num: 3,
+          title: "Psikolojik Taciz / Yıldırma İddiasına İlişkin Kurum İçi İnceleme Başvurusu",
+          note: "2025/3 Genelgesi ve statüye uygun kanun atfıyla kronolojik idari inceleme talebi.",
+          path: "araclar-ve-sablonlar/dilekce-iskeletleri.md#3-psikolojik-taciz--yıldırma-iddiasına-ilişkin-kurum-içi-inceleme-başvurusu"
+        },
+        4: {
+          num: 4,
+          title: "4982 Sayılı Kanun Kapsamında Bilgi Edinme ve Evrak Akıbeti Sorgulama",
+          note: "EBYS kayıtlı yanıtsız dilekçelerin aşamasını ve işlem tarih/sayısını yazılı sorar.",
+          path: "araclar-ve-sablonlar/dilekce-iskeletleri.md#4-4982-sayılı-kanun-kapsamında-bilgi-edinme-ve-evrak-akıbeti-sorgulama"
+        },
+        5: {
+          num: 5,
+          title: "Kamu Denetçiliği Kurumu (KDK / Ombudsmanlık) Başvuru İskeleti (6328 Sayılı Kanun)",
+          note: "Yalnızca kamu idaresi (devlet üniversitesi) için; ön başvuru sonrası 6 ay içinde.",
+          path: "araclar-ve-sablonlar/dilekce-iskeletleri.md#5-kamu-denetçiliği-kurumu-kdk--ombudsmanlık-başvuru-iskeleti-6328-sayılı-kanun"
+        },
+        6: {
+          num: 6,
+          title: "TİHEK Ayrımcılık Temelli İşyerinde Yıldırma Başvuru İskeleti (6701 Sayılı Kanun)",
+          note: "Hem devlet hem vakıf üni. için; 15 ayrımcılık temeli + 30 günlük ön başvuru şartı.",
+          path: "araclar-ve-sablonlar/dilekce-iskeletleri.md#6-tihek-ayrımcılık-temelli-işyerinde-yıldırma-başvuru-iskeleti-6701-sayılı-kanun"
+        },
+        7: {
+          num: 7,
+          title: "Bilimsel Araştırma ve Yayın Etiği Kurulu (Haksız Yazarlık / Emek Gaspı) Başvuru İskeleti (2547 m. 53/A)",
+          note: "Sürüm geçmişi, ham veri zaman damgası ve katkı dökümüyle ön inceleme talebi.",
+          path: "araclar-ve-sablonlar/dilekce-iskeletleri.md#7-bilimsel-araştırma-ve-yayın-etiği-kurulu-haksız-yazarlık--emek-gaspı-başvuru-iskeleti-2547-m-53a"
+        },
+        8: {
+          num: 8,
+          title: "CİMER / YÖK Yapılandırılmış İdari Başvuru İskeleti",
+          note: "EBYS numaralı kısa, kronolojik ve üçüncü kişi verisinden arındırılmış üst kurul başvurusu.",
+          path: "araclar-ve-sablonlar/dilekce-iskeletleri.md#8-cimer--yök-yapılandırılmış-idari-başvuru-iskeleti"
+        },
+        9: {
+          num: 9,
+          title: "2547 Sayılı Kanun m. 13/b-4 Görevlendirme İşlemine İlişkin Yazılı Gerekçe ve Yeniden Değerlendirme Talebi",
+          note: "Somut kamu yararı, hizmet gereği ve geçicilik sınırını yazılı olarak sorgular.",
+          path: "araclar-ve-sablonlar/dilekce-iskeletleri.md#9-2547-sayılı-kanun-m-13b-4-görevlendirme-işlemine-ilişkin-yazılı-gerekçe-ve-yeniden-değerlendirme-talebi"
+        },
+        10: {
+          num: 10,
+          title: "Engelli Öğrenci / Personel Makul Düzenleme ve Erişilebilirlik Talebi (5378 / 27672 RG / 6701 Sayılı Kanun)",
+          note: "Hem erişilebilirlik talebi hem olası TİHEK başvurusu öncesi 30 günlük ön başvuru.",
+          path: "araclar-ve-sablonlar/dilekce-iskeletleri.md#10-engelli-öğrenci--personel-makul-düzenleme-ve-erişilebilirlik-talebi-5378--27672-rg--6701-sayılı-kanun"
+        },
+        11: {
+          num: 11,
+          title: "Doğum, Süt veya Bakım İzni Sonrası Görev, Ödenek veya Akademik Hak İadesi Talebi",
+          note: "657 m. 104/108, TBK m. 417, lisansüstü ek süre ve 6701 m. 3 çerçevesinde hak iadesi.",
+          path: "araclar-ve-sablonlar/dilekce-iskeletleri.md#11-doğum-süt-veya-bakım-izni-sonrası-görev-ödenek-veya-akademik-hak-iadesi-talebi"
+        }
+      };
+
+      /* Verified repository source links */
+      var SOURCES = {
+        yol: { label: "Başvuru Yol Haritası", path: "hukuki-ve-idari-rehber/basvuru-yol-haritasi.md" },
+        mevzuat: { label: "Statüye Göre Mevzuat Özeti", path: "hukuki-ve-idari-rehber/mevzuat-ozeti.md" },
+        delil: { label: "Delil ve KVKK Rehberi", path: "hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.md" },
+        otopsi: { label: "Başarı / Başarısızlık Otopsisi", path: "saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.md" },
+        dilekce: { label: "Dilekçe İskeletleri (1–11)", path: "araclar-ve-sablonlar/dilekce-iskeletleri.md" },
+        gunluk: { label: "Olay Günlüğü Şablonu", path: "araclar-ve-sablonlar/olay-gunlugu-sablonu.md" },
+        iletisim: { label: "İletişim ve Sınır Koyma Şablonları", path: "araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.md" },
+        seyirci: { label: "Seyirci Müdahale Atölyesi (5D)", path: "egitim-ve-atolye/seyirci-mudahale-atolyesi.md" },
+        tanik: { label: "Tanık ve Destekçi Rehberi", path: "rol-rehberleri/tanik-ve-destekci-rehberi.md" },
+        yargi: { label: "Yargı Kararları ve İçtihat Analizi", path: "arastirmalar/yargi-kararlari-ve-ictihat-analizi.md" },
+        kdktihek: { label: "KDK ve TİHEK Emsal Kararları", path: "arastirmalar/kdk-ve-tihek-emsal-kararlari.md" },
+        kirilgan: { label: "İdari Personel ve Kırılgan Gruplar", path: "saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.md" }
+      };
+
+      /* Verified deadline notices strictly grounded in repo */
+      var DEADLINES = {
+        iyuk60: {
+          label: "İYUK 60 gün (İptal davası)",
+          text: "Özel kanunda aksi yoksa idari işlemin tebliğinden itibaren 60 günlük genel dava açma süresi (2577 s.K. m. 7). Hak düşürücüdür; seri işlemler zamanında ayrı ayrı dava edilmelidir."
+        },
+        iyukZimni: {
+          label: "İYUK 30 gün (Zımni ret)",
+          text: "7331 s.K. ile idarenin başvuruya cevap vermeme (zımni ret) süresi 30 gün, kesin olmayan cevaplarda bekleme süresi azami 4 aydır (İYUK m. 10, 11, 13)."
+        },
+        bilgi4982: {
+          label: "4982 — 15 iş günü",
+          text: "Bilgi edinme ve evrak akıbeti sorgulamalarında kurum içi yasal yanıt süresi 15 iş günü olarak takip edilir (4982 sayılı Bilgi Edinme Hakkı Kanunu)."
+        },
+        tihek30: {
+          label: "TİHEK ön başvuru — 30 gün",
+          text: "6701 s.K. m. 17/2 uyarınca önce muhataba yazılı düzeltme talebi iletilip 30 gün beklenmelidir (telafisi güç/imkânsız zarar istisnası hariç). Normal e-posta/faks başvurularında dilekçe aslı 15 gün içinde ulaştırılır (KEP/e-Devlet/e-Başvuru hariç)."
+        },
+        kdk6ay: {
+          label: "KDK — 6 ay",
+          text: "6328 s.K. m. 17 uyarınca idarenin cevabının tebliğinden (veya zımni ret bitiminden) itibaren 6 ay içinde başvurulmalıdır. Yalnızca kamu idareleri (devlet üni.) kapsamındadır."
+        },
+        m53c: {
+          label: "2547 m. 53/C (Zamanaşımı)",
+          text: "Soruşturmaya başlama: uyarma, kınama, aylıktan/ücretten kesme ve kademe ilerlemesinin durdurulmasında 1 ay; üniversite öğretim mesleğinden/kamu görevinden çıkarmada 6 ay. Ceza verme: fiilden itibaren 2 yıl (meslekten çıkarmada 6 yıl)."
+        },
+        aym30: {
+          label: "AYM bireysel başvuru — 30 gün",
+          text: "Olağan kanun yolları tüketildikten sonra nihai kararın tebliği veya öğrenilmesinden (UYAP okuma tarihi dâhil) itibaren 30 gün (6216 s.K. m. 47)."
+        },
+        arabulucu: {
+          label: "Dava şartı arabuluculuk (7036 m. 3)",
+          text: "İş mahkemesinde açılacak iş hukuku uyuşmazlıklarında dava şartı arabuluculuk tüketilmeden açılan davalar usulden reddedilir."
+        }
+      };
+
+      /* 7 Statuses */
+      var STATUSES = [
+        {
+          id: "lisans",
+          label: "Lisans / Ön Lisans Öğrencisi",
+          tag: "2547 m. 54",
+          desc: "Devlet veya vakıf üniversitesinde ön lisans / lisans öğrenimi gören öğrenci.",
+          hasKdk: true,
+          kdkNote: "Devlet üniversitesindeyseniz KDK (6328) yolu açıktır; vakıf üniversitesinde KDK yalnızca kamu idaresi dışı olduğu için kapsam dışıdır.",
+          courtTitle: "İdare Mahkemesi (idari/sınav/disiplin işlemleri)",
+          courtDetail: "Eğitim-öğretim, not, mazeret, disiplin ve idari işlemler bakımından İdare Mahkemesi; kişilik hakkı/suç şüphesinde ise Cumhuriyet Başsavcılığı ve hukuk yolları gündeme gelir.",
+          internalChannel: "Bölüm Başkanlığı, Dekanlık, Öğrenci İşleri / Öğrenci Dekanlığı ve Rektörlük",
+          lawRef: "Anayasa, 2547 s.K. (m. 54 ve yönetmelikler), 4982, ayrımcılıkta 6701, suçta 5237 TCK",
+          extraDeadline: null
+        },
+        {
+          id: "lisansustu",
+          label: "Lisansüstü Öğrenci (YL / Doktora)",
+          tag: "Enstitü · Tez",
+          desc: "Tezli/tezsiz yüksek lisans veya doktora öğrencisi (danışmanlık, jüri, laboratuvar süreçleri dâhil).",
+          hasKdk: true,
+          kdkNote: "Devlet üniversitesindeyseniz KDK (6328) ücretsiz denetim kanalı açıktır; vakıf üniversitesi KDK kapsamı dışındadır.",
+          courtTitle: "İdare Mahkemesi (enstitü/tez/disiplin işlemleri)",
+          courtDetail: "Danışman değişikliği, tez savunması, azami süre, disiplin ve enstitü kararlarının iptalinde İdare Mahkemesi görevlidir.",
+          internalChannel: "Anabilim Dalı Başkanlığı, Enstitü Müdürlüğü, Etik Kurul ve Rektörlük",
+          lawRef: "Anayasa, 2547 s.K. (m. 53/A, m. 54), Lisansüstü Yönetmelik, 4982, 6701, 5237 TCK",
+          extraDeadline: null
+        },
+        {
+          id: "devlet_ak",
+          label: "Devlet Üni. Akademik Personel",
+          tag: "2547 · KDK Açık",
+          desc: "Devlet üniversitesinde öğretim üyesi, öğretim görevlisi veya araştırma görevlisi (50/d, 33/a vb.).",
+          hasKdk: true,
+          kdkNote: "Kamu idaresi niteliğindeki devlet üniversitesi işlemleri KDK (6328) denetimine açıktır.",
+          courtTitle: "İdare Mahkemesi (Anayasa m. 129)",
+          courtDetail: "Görevlendirme, disiplin, ders yükü, sözleşme yenilememe ve tam yargı (tazminat) davaları idare aleyhine İdare Mahkemesinde açılır.",
+          internalChannel: "Rektörlük, Etik Kurul, Psikolojik Tacizle Mücadele Birimi (657 m. 21 silsile)",
+          lawRef: "Anayasa m. 129, 2547 s.K. (m. 13/b-4, m. 53), 657 m. 21, 2025/3 Genelgesi, 6328, 6701, 4982",
+          extraDeadline: "m53c"
+        },
+        {
+          id: "devlet_id",
+          label: "Devlet Üni. İdari Personel",
+          tag: "4/A · 4/B · 4/D Notu",
+          desc: "Devlet üniversitesinde görev yapan memur (4/A), sözleşmeli (4/B) veya sürekli işçi (4/D) personel.",
+          hasKdk: true,
+          kdkNote: "4/A ve 4/B personel için KDK (6328) açıktır; 4/D sürekli işçi statüsünde ise iş hukuku (arabuluculuk ve İş Mahkemesi) devreye girer.",
+          courtTitle: "İdare Mahkemesi (4/A, 4/B) · İş Mahkemesi (4/D)",
+          courtDetail: "4/A ve 4/B idari personel için İdare Mahkemesi (Anayasa m. 129); 4/D sürekli işçiler için dava şartı arabuluculuk ve İş Mahkemesi (4857 / TBK m. 417) görevlidir. 7433 s.K. ile 4/B→4/A geçişlerde 4 yıllık nakil kısıtı; 4/D için AYM E.2025/100 (9 Aralık 2026 itibarıyla erteleme doldu) not edilmelidir.",
+          internalChannel: "Amirler (657 m. 21), Personel Daire Başkanlığı, Etik/Psikolojik Taciz Birimi, sendika ve Rektörlük",
+          lawRef: "Anayasa m. 129, 657 s.K. (m. 21, 53, 74, 104/108, 125), 2547 m. 13/b-4, 2025/3, 6328, 6701; 4/D için 4857 & TBK m. 417",
+          extraDeadline: null
+        },
+        {
+          id: "vakif_ak",
+          label: "Vakıf Üni. Akademik Personel",
+          tag: "→ İdare Mahkemesi",
+          desc: "Vakıf üniversitesinde çalışan öğretim üyesi, öğretim görevlisi veya araştırma görevlisi.",
+          hasKdk: false,
+          kdkNote: "KDK yalnızca kamu idarelerini denetlediği için vakıf üniversitesi uyuşmazlıkları KDK kapsamı dışındadır. TİHEK (6701) ise vakıf üniversitelerini kapsar.",
+          courtTitle: "İdare Mahkemesi (Uyuşmazlık Mahkemesi istikrarlı içtihadı)",
+          courtDetail: "DİKKAT: İş sözleşmesi bulunsa dahi Uyuşmazlık Mahkemesinin 2012–2026 arası istikrarlı kararları (E. 2012/189–K. 2012/234 ile E. 2025/626–K. 2026/153) uyarınca vakıf üniversitesi akademik personelinin fesih ve parasal hak uyuşmazlıklarında İDARİ YARGI (İdare Mahkemesi) görevlidir. Yanlışlıkla İş Mahkemesine başvurmak görevsizlik ve süre kaybı riski doğurur.",
+          internalChannel: "Kurum İçi Etik/Psikolojik Taciz Birimi, Fakülte/Rektörlük, Mütevelli Heyeti (üst merci) ve YÖK",
+          lawRef: "2547 s.K. (kamu görevi ve disiplin yönleri), 6098 TBK m. 417, 2025/3 Genelgesi, 6701, 5237 TCK",
+          extraDeadline: "m53c"
+        },
+        {
+          id: "vakif_id",
+          label: "Vakıf Üni. İdari / Destek Personel",
+          tag: "→ İş Mahkemesi",
+          desc: "Vakıf üniversitesinde bireysel iş sözleşmesiyle çalışan idari, teknik veya destek personeli.",
+          hasKdk: false,
+          kdkNote: "KDK yalnızca kamu idarelerini denetler; vakıf üniversiteleri KDK kapsamı dışındadır. Ayrımcılık temeli varsa TİHEK (6701) açıktır.",
+          courtTitle: "Arabuluculuk + İş Mahkemesi (Adli Yargı)",
+          courtDetail: "DİKKAT: Vakıf üniversitesi idari ve destek personelinin bireysel iş sözleşmesine dayalı uyuşmazlıklarında İŞ MAHKEMELERİ görevlidir. Dava öncesi 7036 s.K. m. 3 kapsamında zorunlu arabuluculuk tamamlanmalıdır.",
+          internalChannel: "İnsan Kaynakları, Etik/Psikolojik Taciz Birimi, Kurum Yönetimi, ALO 170",
+          lawRef: "4857 sayılı İş Kanunu, 6098 TBK m. 417, 7036 m. 3 (arabuluculuk), 2025/3 Genelgesi, 6701, 5237 TCK",
+          extraDeadline: "arabulucu"
+        },
+        {
+          id: "bursiyer",
+          label: "Proje Bursiyeri / Kısmi Zamanlı Öğrenci",
+          tag: "5510 m. 5/b · 2547 m. 46",
+          desc: "TÜBİTAK/BAP proje bursiyeri veya üniversite içi kısmi zamanlı çalışan öğrenci.",
+          hasKdk: true,
+          kdkNote: "Devlet üniversitesi/kamu destekli proje birimleri için KDK değerlendirilebilir; vakıf üniversitesinde KDK kapsam dışıdır.",
+          courtTitle: "Duruma göre Hukuk / İdari Yargı (4857 İş Kanunu Dışı)",
+          courtDetail: "Kısmi zamanlı öğrenciler (2547 m. 46; haftalık azami 15 saat) ve TÜBİTAK/BAP proje bursiyerleri (5510 m. 5/b — 6676 s.K.) işçi sayılmaz; 4857 kıdem/ihbar ve emeklilik primi kapsamı dışındadır (yalnızca kısa vadeli sigorta). Uyuşmazlık sözleşme/burs şartnamesi ve idari işlem niteliğine göre avukatla değerlendirilmelidir.",
+          internalChannel: "Proje yürütücüsü üstü birim (Dekanlık/Rektörlük/BAP Koordinasyon), ilgili fon kurumu (TÜBİTAK/BAP)",
+          lawRef: "5510 m. 5/b (6676 s.K.), 2547 m. 46, ilgili burs/proje şartnamesi, TBK, ayrımcılıkta 6701, suçta 5237 TCK",
+          extraDeadline: null
+        }
+      ];
+
+      /* 9 Event Types */
+      var EVENTS = [
+        {
+          id: "not_mazeret",
+          label: "Not / Sınav Değerlendirme / Mazeret",
+          tag: "Dilekçe #1",
+          desc: "Maddi hata, rubriksiz/gerekçesiz notlandırma, sözlü/proje itirazı veya mazeret sınavı reddi.",
+          petitions: [1, 4, 8],
+          deadlines: ["iyuk60", "iyukZimni", "bilgi4982"],
+          sources: ["dilekce", "yol", "mevzuat", "otopsi"],
+          extraQuestion: {
+            title: "Değerlendirme / mazeret sonucunun resmî ilanı veya tebliği üzerinden ne kadar geçti?",
+            options: [
+              { id: "yeni", label: "Yeni ilan edildi / üniversite içi itiraz süresi sürüyor", desc: "Öncelik: kurum yönetmeliğindeki kısa itiraz süresi dolmadan EBYS kayıtlı başvuru." },
+              { id: "bekliyor", label: "İtiraz yapıldı, 30 güne yaklaştı / yanıt yok", desc: "Zımni ret (30 gün) ve 4982 (15 iş günü) akıbet sorgulaması kritik." },
+              { id: "eski", label: "60 günlük iptal dava süresine yaklaştı veya dolmak üzere", desc: "Hak düşürücü süre riski: vakit kaybetmeden idari yargı/avukat değerlendirmesi." }
+            ]
+          },
+          baseSteps: [
+            "Ders izlencesi, ilan edilmiş değerlendirme ölçütleri (rubrik), ödev/sınav yükleme zaman damgaları ve not ekran çıktısını özel cihazınızda saklayın.",
+            "Üniversitenizin ön lisans/lisans/lisansüstü yönetmeliğindeki kısa sınav itiraz süresini kontrol ederek **Dilekçe #1** ile Bölüm/Dekanlığa **EBYS kayıt numaralı** yazılı inceleme başvurusu yapın.",
+            "Süreçte yanıt verilmezse **Dilekçe #4** (`4982` sayılı Kanun) ile evrak akıbetini yazılı sorgulayın; gerekirse **Dilekçe #8** ile CİMER/YÖK başvurusu hazırlayın.",
+            "Tekrarlayan veya ayrımcılık şüphesi taşıyan bir notlandırma örüntüsü varsa yorumsuz kronolojiyi olay günlüğüne ekleyip hukuk desteği alın."
+          ]
+        },
+        {
+          id: "tez_danisman",
+          label: "Tez / Danışmanlık Uyuşmazlığı",
+          tag: "Dilekçe #2",
+          desc: "Danışman değişikliği engeli, tez sürecinde iletişim kesintisi, kapsam dışı angarya veya jüri gerilimi.",
+          petitions: [2, 3, 4],
+          deadlines: ["iyuk60", "iyukZimni", "bilgi4982"],
+          sources: ["dilekce", "gunluk", "iletisim", "yol"],
+          extraQuestion: {
+            title: "Uyuşmazlık ağırlıklı olarak hangi riski taşıyor?",
+            options: [
+              { id: "iletisim", label: "Gecikme, geri bildirim eksikliği veya akademik uyumsuzluk", desc: "Öncelik: yazılı teyit zinciri ve Enstitü'ye danışman değişikliği talebi." },
+              { id: "angarya", label: "Kapsam dışı kişisel/ticari iş dayatması veya yıldırma", desc: "Yüksek güç asimetrisi: görev tanımına yazılı teyit + kronolojik kayıt + üst birim." },
+              { id: "ret", label: "Danışman değişikliği / jüri talebi reddedildi", desc: "Tebliğ tarihini not edin; İYUK 60 gün ve KDK 6 ay (devlet üni.) takibini başlatın." }
+            ]
+          },
+          baseSteps: [
+            "Tez taslaklarını tarihli bulut/Git sürüm geçmişiyle yedekleyin; sözlü çelişkili talepleri nötr kurumsal e-postayla teyit edin.",
+            "Olayları yorum katmadan tarih, saat, yer ve somut ifade referansıyla kendi özel cihazınızdaki olay günlüğüne kaydedin.",
+            "Üniversitenizin Lisansüstü Eğitim Yönetmeliğine atıfla **Dilekçe #2**'yi Enstitü Müdürlüğüne **EBYS kayıt numaralı** teslim edin; sistematik baskı varsa **Dilekçe #3**'ü değerlendirin.",
+            "Danışmanla çıkar çatışması şüphesi varsa başvuruyu doğrudan Enstitü Yönetim Kurulu / Rektörlük düzeyine taşıyın; yanıtsızlık hâlinde **Dilekçe #4** ile akıbet sorgulayın."
+          ]
+        },
+        {
+          id: "gorevlendirme_13b4",
+          label: "2547 m. 13/b-4 Görevlendirme / Yer Değişikliği",
+          tag: "Dilekçe #9",
+          desc: "Gerekçesiz, süresiz veya cezalandırma görünümü taşıyan geçici görevlendirme ya da birim değişikliği.",
+          petitions: [9, 3, 5],
+          deadlines: ["iyuk60", "iyukZimni", "kdk6ay"],
+          sources: ["dilekce", "mevzuat", "otopsi", "yargi"],
+          extraQuestion: {
+            title: "Görevlendirme yazısı resmî olarak tebliğ edildi mi?",
+            options: [
+              { id: "teblig_yeni", label: "Evet, son 30 gün içinde tebliğ edildi", desc: "Kritik: 60 günlük iptal dava süresi işlemeye başladı; EBYS itirazı/dava takvimi kurulmalı." },
+              { id: "teblig_eski", label: "Evet, 30 günden fazla geçti (60 güne yakın)", desc: "Acil: İYUK 60 gün dolmadan iptal davası değerlendirmesi için avukatla görüşün." },
+              { id: "sozlu", label: "Henüz sözlü bildirildi / yazılı görev tanımı yok", desc: "Yazılı tebligat ve somut hizmet gereği gerekçesini EBYS üzerinden isteyin." }
+            ]
+          },
+          baseSteps: [
+            "Tebliğ edilen görevlendirme yazısının tarih, EBYS sayı numarası ve **kesin tebliğ tarihini** not edin; önceki görev/ders/proje belgelerini arşivleyin.",
+            "Kamu yararı, hizmet gereği, geçicilik ve ölçülülük ilkelerine dayanarak **Dilekçe #9** ile yazılı gerekçe ve yeniden değerlendirme talebini **EBYS kayıtlı** sunun.",
+            "Önceki şikâyet, sendikal faaliyet veya etik başvuruyla zamansal bağ varsa bunu yalnızca tarih ve kayıt numarasıyla kronolojiye ekleyin.",
+            "Saha otopsisi uyarısı: **İptal edilmemiş seri görevlendirme işlemlerine** sonradan yalnızca tazminat davası açmak ciddi zafiyettir; `İYUK` 60 günlük iptal süresini (İYUK m. 11 etkisini avukatla teyit ederek) kaçırmayın."
+          ]
+        },
+        {
+          id: "ayrimcilik_yildirma",
+          label: "Ayrımcılık Temelli Yıldırma (6701 — 15 Temel)",
+          tag: "Dilekçe #6",
+          desc: "Cinsiyet, etnik köken, inanç, siyasi görüş, sağlık, engellilik, yaş vb. temellere bağlı sistematik dışlama ve yıldırma.",
+          petitions: [6, 3, 5],
+          deadlines: ["tihek30", "iyuk60", "kdk6ay"],
+          sources: ["dilekce", "kdktihek", "otopsi", "delil"],
+          extraQuestion: {
+            title: "6701 sayılı Kanun m. 3'teki 15 ayrımcılık temelinden biriyle bağ kurulabiliyor mu?",
+            options: [
+              { id: "var_emsal", label: "Evet — somut olay ve emsal kıyas verisi mevcut", desc: "TİHEK'te ispat yükü paylaşımı (m. 21/1) için güçlü başlangıç." },
+              { id: "var_belge_az", label: "Evet — ancak belge/kronoloji henüz dağınık", desc: "Önce olay günlüğü, yazışma ve emsal farklılık belgelerini toparlayın." },
+              { id: "yok_genel", label: "Hayır / kişisel husumet veya genel kaba yönetim", desc: "Dikkat: Ayrımcılık temeli yoksa TİHEK başvurusu kabul edilmez; kurum içi / KDK / yargı yoluna odaklanın." }
+            ]
+          },
+          baseSteps: [
+            "Olayları tekil tartışma yerine **süreklilik ve örüntü** hâlinde kronolojiye dökün; varsa eş zamanlı sağlık/psikiyatri kayıtlarını ve kurumsal yazışmaları ekleyin.",
+            "TİHEK için `6701` m. 3'teki **15 temelden** (cinsiyet, ırk, renk, dil, din, inanç, mezhep, felsefi ve siyasi görüş, etnik köken, servet, doğum, medeni hâl, sağlık durumu, engellilik, yaş) hangisiyle illiyet bağı kurulduğunu somutlaştırın.",
+            "Zorunlu ön adım (`6701` m. 17/2): Muhataba **Dilekçe #3** ile yazılı ve **EBYS kayıtlı** düzeltme talebi iletip **30 gün** bekleyin (telafisi güç zarar hâlleri hariç).",
+            "Yanıt olumsuz veya 30 gün cevapsız kalırsa kuvvetli emare dosyasıyla **Dilekçe #6** üzerinden TİHEK'e (e-Başvuru/KEP/e-Devlet tercih edilerek) başvurun. Devlet üni. ise usul hataları için KDK (#5) kanalını da değerlendirin."
+          ]
+        },
+        {
+          id: "yazarlik_etik",
+          label: "Haksız Yazarlık / Emek Gaspı / Bilimsel Etik",
+          tag: "Dilekçe #7",
+          desc: "Yazar adının çıkarılması, katkısız kişi eklenmesi, sıranın gerekçesiz değişimi veya ham veri/metnin izinsiz kullanımı.",
+          petitions: [7, 3, 4],
+          deadlines: ["m53c", "iyukZimni", "bilgi4982"],
+          sources: ["dilekce", "delil", "mevzuat", "gunluk"],
+          extraQuestion: {
+            title: "Yayın / proje süreci şu an hangi aşamada?",
+            options: [
+              { id: "yayin_oncesi", label: "Taslak / hakem aşamasında (henüz yayımlanmadı)", desc: "Acil: sürüm/Git zaman damgalarını koruyup etik ön inceleme ve yazışma teyidini hızlandırın." },
+              { id: "yeni_yayin", label: "Yayımlandı / yeni öğrenildi", desc: "2547 m. 53/C zamanaşımını (1 ay / 6 ay; 2 yıl / 6 yıl) ve dergi etik sürecini eş zamanlı kontrol edin." },
+              { id: "eski_yayin", label: "Uzun süre önce yayımlandı", desc: "2 yıl / 6 yıl disiplin zamanaşımı kontrolü ve varsa hukuki/telif yönleri için avukata danışın." }
+            ]
+          },
+          baseSteps: [
+            "Ham veri dizini, deney notları, kod deposu (Git) / bulut sürüm geçmişi, taslak sürümleri ve katkı paylaşımına dair resmî e-postaları **değiştirmeden** güvenli kişisel yedekte koruyun.",
+            "Gizli araştırma bilgilerini veya üçüncü kişi verilerini herkese açık ortamlara yüklemeyin; yalnızca yetkili kurula sunulacak künyeli katkı tablosu hazırlayın.",
+            "`2547` m. 53/A gereği disiplin soruşturması öncesinde ön inceleme zorunlu olduğundan **Dilekçe #7**'yi Rektörlük (Bilimsel Araştırma ve Yayın Etiği Kurulu) kanalına **EBYS kayıt numaralı** teslim edin.",
+            "Sürecin akıbetini izlemek için **Dilekçe #4** (`4982`) kullanın; ayrıca `2547` m. 53/C zamanaşımı sınırlarını (1 ay / 6 ay & 2 yıl / 6 yıl) takip edin."
+          ]
+        },
+        {
+          id: "dijital_akran",
+          label: "Dijital Zorbalık / İfşa / Akran Dışlama",
+          tag: "AD-01–05 · KVKK",
+          desc: "Kapalı mesajlaşma grubunda dışlama, anonim itiraf sayfasında ifşa/linç, devrecilik veya kaynak tekeli.",
+          petitions: [3, 8],
+          deadlines: ["bilgi4982", "iyuk60"],
+          sources: ["delil", "seyirci", "tanik", "mevzuat"],
+          extraQuestion: {
+            title: "Olayın baskın niteliği hangisidir?",
+            options: [
+              { id: "ifsa", label: "Çevrim içi ifşa, fotoğraf/kimlik yayma veya hakaret/linç", desc: "Yüksek KVKK/TCK riski: karşı linç başlatmadan uyar-kaldır ve hukuki koruma adımlarını izleyin." },
+              { id: "grup_dislama", label: "Kapalı grupta dışlama, devrecilik veya kaynak tekeli", desc: "5D güvenli müdahale + kurumsal/ortak kanal talebi ve davranış kuralları." },
+              { id: "tehdit_suc", label: "Tehdit, şantaj veya sistematik taciz şüphesi", desc: "Acil güvenlik önceliği + Cumhuriyet Başsavcılığı değerlendirmesi." }
+            ]
+          },
+          baseSteps: [
+            "**Yaymayın ve karşı linç başlatmayın:** İfşa gönderilerini veya kapalı grup ekran görüntülerini sınıf gruplarına/sosyal medyaya taşımak `TCK m. 136` ve KVKK riski doğurur.",
+            "Delil gerekirse orijinal bağlantıyı ve ekran görüntüsünü **hiçbir yere yüklemeden**, yalnızca özel cihazınızda saklayın; izinsiz ses/görüntü kaydı almayın (`TCK m. 132–134`).",
+            "Kişilik hakkı/özel hayat ihlalinde (`5651` m. 9 iptal edildiğinden) platform içi **uyar-kaldır** bildirimi, özel hayat ihlalinde **`5651` m. 9/A**, **`TMK m. 24–25`** (ihtiyati tedbir/tazminat), **`KVKK`** ve suç şüphesinde (`TCK m. 125, 134, 135–136, 217/A`) Cumhuriyet Başsavcılığı yollarını değerlendirin.",
+            "Tekrarlayan akran/topluluk dışlamasında **5D müdahalesi** (`D1/D2/D4` öncelikli) ve kurumsal inceleme gerekiyorsa **Dilekçe #3** / **Dilekçe #8** kanallarını kullanın."
+          ]
+        },
+        {
+          id: "idari_cevapsizlik",
+          label: "İdari Cevapsızlık / Belge / Evrak Akıbeti",
+          tag: "Dilekçe #4 · 4982",
+          desc: "Önceki dilekçenin yanıtsız bırakılması, EBYS kaydı verilmemesi, belge gecikmesi veya eksik/gerekçesiz cevap.",
+          petitions: [4, 8, 5],
+          deadlines: ["bilgi4982", "iyukZimni", "iyuk60", "kdk6ay"],
+          sources: ["dilekce", "otopsi", "yol", "mevzuat"],
+          extraQuestion: {
+            title: "Önceki başvurunuzun üzerinden ne kadar süre geçti?",
+            options: [
+              { id: "15alti", label: "0–15 iş günü (henüz yeni)", desc: "EBYS numarasını koruyun ve 15 iş günü / 30 gün sınırlarını takvime işleyin." },
+              { id: "15_30", label: "15 iş günü aşıldı, 30 güne yaklaşıyor", desc: "4982 Bilgi Edinme akıbet sorgulaması (#4) ve CİMER/YÖK (#8) hazırlığı." },
+              { id: "30ustu", label: "30 gün aşıldı (zımni ret riski)", desc: "İYUK m. 10/11/13 zımni ret süresi ve 60 günlük dava / 6 aylık KDK süresi kritik." }
+            ]
+          },
+          baseSteps: [
+            "Sözlü görüşmeler veya telefonlar iz bırakmaz; tüm taleplerinizin **tarih ve EBYS evrak kayıt numaralı** kopyalarını tek bir klasörde birleştirin.",
+            "**Dilekçe #4** (`4982` sayılı Bilgi Edinme Hakkı Kanunu) ile önceki dilekçenizin hangi birimde/aşamada olduğunu ve karar tarih/sayısını yazılı olarak sorun.",
+            "Cevapsızlık 30 günü aşarsa zımni ret (`İYUK`) ve **60 günlük iptal dava süresini** dikkate alın; devlet üniversitesindeyseniz iyi yönetim ilkeleri kapsamında **Dilekçe #5** (KDK) başvurusunu 6 ay içinde değerlendirin.",
+            "Kurum içi çözümsüzlükte önceki EBYS numarasını ekleyerek kısa ve kronolojik **Dilekçe #8** (CİMER/YÖK) başvurusu gönderin."
+          ]
+        },
+        {
+          id: "dogum_bakim",
+          label: "Doğum, Süt veya Bakım İzni Sonrası Hak Kaybı",
+          tag: "Dilekçe #11",
+          desc: "İzin dönüşü görev/ders/oda değişikliği, süt izni engeli, ödenek/burs kesintisi veya azami süre mağduriyeti.",
+          petitions: [11, 6, 5],
+          deadlines: ["tihek30", "iyuk60", "kdk6ay"],
+          sources: ["dilekce", "kirilgan", "mevzuat", "kdktihek"],
+          extraQuestion: {
+            title: "Hak kaybının temel biçimi nedir?",
+            options: [
+              { id: "gorev_sut", label: "Görev/ders/yer değişikliği veya süt izni saat engeli", desc: "657 m. 104/108 veya TBK m. 417 + cinsiyet/gebelik ayrımcılığı (6701) kontrolü." },
+              { id: "odenek_burs", label: "Ödenek, burs veya sözleşme kesintisi", desc: "İzin öncesi/sonrası yazılı belgelerle iade talebi (#11) ve yargı kolu kontrolü." },
+              { id: "akademik_sure", label: "Lisansüstü azami süre / performans takviminden düşülmemesi", desc: "Ek süre / süre durdurma talebini EBYS üzerinden yazılı iletin." }
+            ]
+          },
+          baseSteps: [
+            "İzin onay yazısı, dönüş dilekçesi, izin öncesi görev/ders/burs belgeleri ve varsa doğum/sağlık raporunu tarih sırasıyla arşivleyin.",
+            "Statünüze göre Anayasa m. 10, `657` m. 104/108, `4857`/TBK m. 417 veya lisansüstü ek süre hükümleriyle **Dilekçe #11**'i **EBYS kayıt numaralı** teslim edin.",
+            "Cinsiyet, gebelik veya annelik/bakım sorumluluğuyla bağlantılı farklı muamele söz konusuysa **Dilekçe #11** aynı zamanda `6701` m. 17/2 uyarınca **TİHEK ön başvurusu (30 günlük süre)** işlevi görebilir.",
+            "30 gün sonunda düzeltme yapılmazsa kuvvetli emare ve emsal karşılaştırmasıyla **Dilekçe #6** (TİHEK) başvurusunu; idari işlem varsa `İYUK` 60 günlük iptal süresini değerlendirin."
+          ]
+        },
+        {
+          id: "engelli_erisim",
+          label: "Engelli Erişilebilirlik / Makul Düzenleme Eksikliği",
+          tag: "Dilekçe #10",
+          desc: "Sınav uyarlaması (ek süre/okuyucu/büyük punto), ekran okuyucu uyumu, fiziksel erişim veya çalışma alanı uyarlaması eksikliği.",
+          petitions: [10, 6, 5],
+          deadlines: ["tihek30", "iyuk60", "kdk6ay"],
+          sources: ["dilekce", "kirilgan", "mevzuat", "kdktihek"],
+          extraQuestion: {
+            title: "Erişim engeli hangi alanda yaşanıyor?",
+            options: [
+              { id: "sinav_ders", label: "Sınav uyarlaması veya ders materyali erişilebilirliği", desc: "27672 RG Yönetmeliği ve 5378 s.K. m. 15 kapsamında Engelli Öğrenci Birimi + Fakülte." },
+              { id: "fiziksel", label: "Fiziksel erişim (derslik, laboratuvar, asansör, çalışma yeri)", desc: "Somut tarih ve konum belirterek 5378 ve 657 m. 53 (personel) atfıyla yazılı talep." },
+              { id: "dijital", label: "Çevrim içi eğitim / EBYS / portal erişilebilirliği", desc: "Ekran okuyucu ve dijital uyum eksikliğini somut örneklerle belgelendirin." }
+            ]
+          },
+          baseSteps: [
+            "Güncel engellilik/sağlık kurulu raporunuzu, sınav veya görev programını ve somut erişim engelinin tarih–konum bilgisini hazırlayın.",
+            "`5378` sayılı Kanun (m. 14–15), öğrenciler için `27672` RG Yönetmeliği, kamu personeli için `657` m. 53 ve **`6701` m. 5 (makul düzenleme)** kapsamında **Dilekçe #10**'u Engelli Öğrenci Birimi / İK / Rektörlüğe **EBYS kayıt numaralı** teslim edin.",
+            "Bu dilekçe aynı zamanda TİHEK (`6701` m. 17/2) önünde **makul düzenleme yapmama suretiyle ayrımcılık** başvurusu öncesi **30 günlük ön başvuru** yerine geçer.",
+            "30 gün içinde yazılı ve gerekçeli düzenleme sağlanmazsa **Dilekçe #6** (TİHEK) ve devlet üniversitesindeyseniz **Dilekçe #5** (KDK) kanallarını devreye alın."
+          ]
+        }
+      ];
+
+      /* Step 3: Prior application / Urgency check */
+      var PRIOR_OPTIONS = [
+        {
+          id: "hayir",
+          label: "Hayır — henüz yazılı (EBYS kayıtlı) başvuru yapmadım",
+          tag: "Aşama 1–2",
+          desc: "Süreç sözlü kaldı, yazılmadı veya evrak kayıt numarası alınmadan iletildi."
+        },
+        {
+          id: "evet_beklemede",
+          label: "Evet — EBYS kayıtlı başvuru yaptım, yanıt bekliyorum",
+          tag: "Takip · 4982",
+          desc: "Başvuru kayıt numarası elimde ancak henüz yazılı ve gerekçeli cevap gelmedi."
+        },
+        {
+          id: "evet_red",
+          label: "Evet — reddedildi, yetersiz yanıtlandı veya çıkar çatışması var",
+          tag: "Aşama 3–4",
+          desc: "Ön başvuru tüketildi; üst kurul, bağımsız denetim veya yargı yolu değerlendirilecek."
+        },
+        {
+          id: "acil",
+          label: "Acil — telafisi güç zarar, akut tehdit veya suç şüphesi var",
+          tag: "Öncelikli",
+          desc: "Hakaret, tehdit, şantaj, eğitim hakkının engellenmesi, ifşa veya yaklaşan hak düşürücü süre riski."
+        }
+      ];
+
+      /* Build explicit 63 unique outcome nodes (7 statuses × 9 events = N-01..N-63) */
+      var OUTCOME_NODES = {};
+      var NODE_LIST = [];
+      (function buildNodes() {
+        var idx = 1;
+        STATUSES.forEach(function (st) {
+          EVENTS.forEach(function (ev) {
+            var code = "N-" + String(idx).padStart(2, "0");
+            idx += 1;
+
+            /* Filter out KDK petition #5 if status is vakif_ak or vakif_id */
+            var petitionNums = ev.petitions.slice();
+            if (!st.hasKdk) {
+              petitionNums = petitionNums.filter(function (n) { return n !== 5; });
+              if (petitionNums.indexOf(8) === -1) {
+                petitionNums.push(8);
+              }
+            }
+            /* Add #9 hint when state academic/idari has 13/b-4, remove irrelevant #9? Already exact per event. */
+            /* Ensure bursiyer gets #3 when not_mazeret? Keep event-aligned + note. */
+
+            var deadlineKeys = ev.deadlines.slice();
+            if (!st.hasKdk) {
+              deadlineKeys = deadlineKeys.filter(function (k) { return k !== "kdk6ay"; });
+            }
+            if (st.extraDeadline && deadlineKeys.indexOf(st.extraDeadline) === -1) {
+              deadlineKeys.push(st.extraDeadline);
+            }
+
+            var sourceKeys = ev.sources.slice();
+            if ((st.id === "vakif_ak" || st.id === "vakif_id") && sourceKeys.indexOf("yargi") === -1) {
+              sourceKeys.push("yargi");
+            }
+            if ((st.id === "bursiyer" || st.id === "devlet_id") && sourceKeys.indexOf("kirilgan") === -1) {
+              sourceKeys.push("kirilgan");
+            }
+
+            var key = st.id + "__" + ev.id;
+            var node = {
+              id: code,
+              key: key,
+              statusId: st.id,
+              eventId: ev.id,
+              petitionNums: petitionNums,
+              deadlineKeys: deadlineKeys,
+              sourceKeys: sourceKeys
+            };
+            OUTCOME_NODES[key] = node;
+            NODE_LIST.push(node);
+          });
+        });
+      })();
+
+      var state = {
+        step: 1, /* 1: status, 2: event, 3: prior/urgency, 4: conditional extra check, 5: result */
+        statusId: null,
+        eventId: null,
+        priorId: null,
+        extraId: null
+      };
+
+      function getStatus() {
+        return STATUSES.find(function (s) { return s.id === state.statusId; }) || null;
+      }
+
+      function getEvent() {
+        return EVENTS.find(function (e) { return e.id === state.eventId; }) || null;
+      }
+
+      function getPrior() {
+        return PRIOR_OPTIONS.find(function (p) { return p.id === state.priorId; }) || null;
+      }
+
+      function getExtra() {
+        var ev = getEvent();
+        if (!ev || !ev.extraQuestion) return null;
+        return ev.extraQuestion.options.find(function (o) { return o.id === state.extraId; }) || null;
+      }
+
+      function el(tag, attrs, text) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            if (k === "className") {
+              node.className = String(attrs[k]);
+            } else {
+              node.setAttribute(k, String(attrs[k]));
+            }
+          });
+        }
+        if (text !== undefined && text !== null) {
+          node.textContent = String(text);
+        }
+        return node;
+      }
+
+      /* Safe inline bold helper (**text**) without innerHTML */
+      function appendRichText(parent, raw) {
+        var parts = String(raw).split(/(\*\*[^*]+\*\*)/g);
+        parts.forEach(function (part) {
+          if (part.startsWith("**") && part.endsWith("**")) {
+            parent.appendChild(el("strong", null, part.slice(2, -2)));
+          } else {
+            var codeParts = part.split(/(`[^`]+`)/g);
+            codeParts.forEach(function (cp) {
+              if (cp.startsWith("`") && cp.endsWith("`")) {
+                parent.appendChild(el("code", { className: "mono" }, cp.slice(1, -1)));
+              } else if (cp) {
+                parent.appendChild(document.createTextNode(cp));
+              }
+            });
+          }
+        });
+      }
+
+      function updateProgress() {
+        var indicator = document.getElementById("step-indicator");
+        var pctEl = document.getElementById("progress-pct");
+        var fill = document.getElementById("progress-fill");
+        var bar = document.getElementById("wizard-progressbar");
+        var backBtn = document.getElementById("btn-back");
+        var hint = document.getElementById("footer-hint");
+
+        var pct = state.step === 5 ? 100 : state.step * 25;
+        var labels = {
+          1: "Adım 1 / 4 · Statü Seçimi",
+          2: "Adım 2 / 4 · Olay Türü",
+          3: "Adım 3 / 4 · Ön Başvuru ve Aciliyet",
+          4: "Adım 4 / 4 · Süre / Koşul Kontrolü",
+          5: "Tamamlandı · Kişiselleştirilmiş Yol Haritası"
+        };
+        indicator.textContent = labels[state.step];
+        pctEl.textContent = "%" + pct + " tamamlandı";
+        fill.style.width = pct + "%";
+        bar.setAttribute("aria-valuenow", String(pct));
+        backBtn.disabled = state.step === 1;
+
+        if (state.step === 5) {
+          hint.textContent = "Sonucu Markdown olarak indirebilir veya yazdırabilirsiniz.";
+        } else {
+          hint.textContent = "Devam etmek için bir seçenek belirleyin (Enter / Space).";
+        }
+
+        /* Breadcrumbs */
+        var bc = document.getElementById("breadcrumb");
+        bc.textContent = "";
+        var st = getStatus();
+        var ev = getEvent();
+        var pr = getPrior();
+        var ex = getExtra();
+
+        if (st) {
+          var c1 = el("span", { className: "crumb" });
+          c1.appendChild(el("strong", null, "Statü:"));
+          c1.appendChild(document.createTextNode(" " + st.label));
+          bc.appendChild(c1);
+        }
+        if (ev) {
+          var c2 = el("span", { className: "crumb" });
+          c2.appendChild(el("strong", null, "Olay:"));
+          c2.appendChild(document.createTextNode(" " + ev.label));
+          bc.appendChild(c2);
+        }
+        if (pr) {
+          var c3 = el("span", { className: "crumb" });
+          c3.appendChild(el("strong", null, "Ön Başvuru:"));
+          c3.appendChild(document.createTextNode(" " + pr.label.split("—")[0].trim()));
+          bc.appendChild(c3);
+        }
+        if (ex) {
+          var c4 = el("span", { className: "crumb" });
+          c4.appendChild(el("strong", null, "Koşul:"));
+          c4.appendChild(document.createTextNode(" " + ex.label));
+          bc.appendChild(c4);
+        }
+      }
+
+      function renderOptionCards(options, selectedId, onSelect, singleCol) {
+        var grid = el("div", { className: "options-grid" + (singleCol ? " single-col" : "") });
+        options.forEach(function (opt) {
+          var isSelected = opt.id === selectedId;
+          var btn = el("button", {
+            type: "button",
+            className: "option-card" + (isSelected ? " selected" : ""),
+            "aria-pressed": isSelected ? "true" : "false"
+          });
+          var top = el("div", { className: "option-top" });
+          top.appendChild(el("span", { className: "option-title" }, opt.label));
+          if (opt.tag) {
+            var tagClass = "option-tag";
+            if (opt.id === "vakif_ak" || opt.id === "vakif_id" || opt.id === "acil") tagClass += " tag-warn";
+            else if (opt.id === "devlet_ak" || opt.id === "lisansustu") tagClass += " tag-teal";
+            top.appendChild(el("span", { className: tagClass }, opt.tag));
+          }
+          btn.appendChild(top);
+          if (opt.desc) {
+            btn.appendChild(el("span", { className: "option-desc" }, opt.desc));
+          }
+          btn.addEventListener("click", function () {
+            onSelect(opt.id);
+          });
+          grid.appendChild(btn);
+        });
+        return grid;
+      }
+
+      function buildContextualSteps(st, ev, pr, ex) {
+        var steps = [];
+        if (pr.id === "acil") {
+          steps.push("**Önce kişisel güvenlik ve delil koruma:** Tehdit, şantaj, eziyet, hakaret veya eğitim hakkının engellenmesi şüphesi varsa (`TCK m. 96, 106, 107, 112, 125`) Cumhuriyet Başsavcılığı / acil güvenlik kanallarını öncelikle değerlendirin; gizli ses/görüntü kaydı almayın (`TCK m. 132–134`).");
+        }
+        if (pr.id === "hayir") {
+          steps.push("**Kayıt dışı kalmayın (Aşama 1):** Saha otopsisine göre en sık elenme nedeni EBYS/evrak kayıtsızlığıdır. Sözlü şikâyet yerine aşağıda önerilen dilekçe iskeletini **tarih ve EBYS kayıt numaralı** olarak teslim edin.");
+        } else if (pr.id === "evet_beklemede") {
+          steps.push("**Mevcut EBYS başvurunuzu izleyin:** Önceki dilekçenizin tarih/sayı numarasını koruyun; `4982` sayılı Kanun kapsamında (**15 iş günü**) ve `İYUK` zımni ret (**30 gün**) sınırlarını kaçırmayın.");
+        } else if (pr.id === "evet_red") {
+          steps.push("**Ön başvuru tüketildi (Aşama 3–4):** Ret yazısının **kesin tebliğ tarihini** not edin. Devlet üniversitesinde KDK (6 ay), ayrımcılık temeli varsa TİHEK (`6701`), idari işlem varsa `İYUK` 60 günlük iptal davası takvimini başlatın.");
+        }
+
+        ev.baseSteps.forEach(function (s) {
+          steps.push(s);
+        });
+
+        /* Status-specific safeguards */
+        if (st.id === "vakif_ak") {
+          steps.push("**Vakıf Üniversitesi Akademik Personel Kritik Uyarısı:** Uyuşmazlık Mahkemesinin istikrarlı içtihadına göre görevli yargı kolu **İdare Mahkemesidir** (İş Mahkemesi değil). Ayrıca KDK kapsam dışıdır; ayrımcılık temeli varsa **TİHEK** açıktır.");
+        } else if (st.id === "vakif_id") {
+          steps.push("**Vakıf Üniversitesi İdari / Destek Personel Kritik Uyarısı:** Görevli yargı kolu **İş Mahkemesidir** ve dava öncesi **zorunlu arabuluculuk** (`7036` m. 3) şarttır. KDK kapsam dışıdır; ayrımcılık temeli varsa **TİHEK** açıktır.");
+        } else if (st.id === "bursiyer") {
+          steps.push("**Bursiyer / Kısmi Zamanlı Statü Notu:** `2547` m. 46 (azami 15 saat/hafta) ve `5510` m. 5/b (`6676` s.K.) gereği `4857` İş Kanunu dışındasınız. Sözleşme/burs şartnamesi ve fon kurumu (TÜBİTAK/BAP) kayıtlarını özellikle saklayın.");
+        } else if (st.id === "devlet_id") {
+          steps.push("**Devlet İdari Personel Alt Statü Kontrolü:** `4/A` ve `4/B` personel İdare Mahkemesi ve KDK kapsamındadır; `4/D` sürekli işçiler için ise **arabuluculuk ve İş Mahkemesi** (`4857` / TBK m. 417) geçerlidir.");
+        }
+
+        /* Extra branch nuances */
+        if (ev.id === "ayrimcilik_yildirma" && ex && ex.id === "yok_genel") {
+          steps.push("**TİHEK Eşiği Uyarısı:** `6701` sayılı Kanun'daki 15 ayrımcılık temelinden biriyle illiyet bağı kurulamıyorsa TİHEK başvurusu kabul edilmez. Bunun yerine kurum içi inceleme, **KDK** (devlet üni. ise) veya kişilik hakkı / ağır hizmet kusuru davasına odaklanın.");
+        }
+        if ((ev.id === "gorevlendirme_13b4" || ev.id === "not_mazeret") && ex && ex.id === "teblig_eski") {
+          steps.push("**Süre Aşımı Riski:** `İYUK` 60 günlük iptal dava süresine yaklaştınız; süre dolduktan sonra yapılan KDK/TİHEK başvurusu kaçmış süreyi canlandırmaz. Gecikmeden bir avukattan destek alın.");
+        }
+        if (ev.id === "ayrimcilik_yildirma" || ev.id === "dogum_bakim" || ev.id === "engelli_erisim") {
+          steps.push("**Eş zamanlı delil ve usul kontrolü:** Varsa baskı dönemiyle örtüşen sağlık/uzman raporlarını, emsal farklı muamele kayıtlarını ve resmî yazışmaları tek kronoloji tablosunda birleştirin; olağan yollar biterse `AYM` bireysel başvuru (30 gün / UYAP okuma tarihi) süresini izleyin.");
+        }
+        return steps;
+      }
+
+      function generateMarkdown(node, st, ev, pr, ex, steps) {
+        var now = new Date();
+        var dateStr = now.toISOString().slice(0, 10);
+        var lines = [
+          "# akademik-ayna — Hangi Yol? Karar Ağacı Özeti",
+          "",
+          "> **Hukuki Bilgilendirme:** Bu çıktı genel süreç rehberliği amaçlıdır ve **hukuki danışmanlık yerine geçmez**. Resmî adım atmadan önce güncel mevzuatı (`mevzuat.gov.tr`) ve gerekiyorsa bir avukat görüşünü teyit edin.",
+          "",
+          "- **Tarih:** " + dateStr,
+          "- **Düğüm ID:** `" + node.id + "`",
+          "- **Statü:** " + st.label,
+          "- **Olay Türü:** " + ev.label,
+          "- **Ön Başvuru / Aciliyet:** " + pr.label,
+          "- **Süre / Koşul Kontrolü:** " + (ex ? ex.label : "-"),
+          "",
+          "## Yetkili Merci ve Yargı Kolu",
+          "",
+          "- **Birincil Kurum İçi Merci:** " + st.internalChannel,
+          "- **Yargı Kolu:** " + st.courtTitle + " — " + st.courtDetail,
+          "- **KDK Uygunluğu:** " + st.kdkNote,
+          "- **Öncelikli Mevzuat:** " + st.lawRef,
+          "",
+          "## Kritik Süre Uyarıları (Depoda Doğrulanmış)",
+          ""
+        ];
+        node.deadlineKeys.forEach(function (dk) {
+          var d = DEADLINES[dk];
+          lines.push("- **" + d.label + ":** " + d.text);
+        });
+        lines.push("", "## Sıralı Eylem Adımları", "");
+        steps.forEach(function (s, i) {
+          lines.push((i + 1) + ". " + s);
+        });
+        lines.push("", "## Önerilen Dilekçe İskeletleri (1–11)", "");
+        node.petitionNums.forEach(function (num) {
+          var p = PETITIONS[num];
+          lines.push("- **#" + p.num + " — " + p.title + "** — [Şablonu Aç](" + BLOB + p.path + ")");
+        });
+        lines.push("", "## İlgili Depo Kaynakları", "");
+        node.sourceKeys.forEach(function (sk) {
+          var src = SOURCES[sk];
+          lines.push("- [" + src.label + "](" + BLOB + src.path + ")");
+        });
+        lines.push("", "---", "*Üretim: akademik-ayna çevrimdışı karar ağacı (CC BY-SA 4.0 / MIT)*");
+        return lines.join("\n");
+      }
+
+      function downloadMarkdown(filename, content) {
+        var blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function renderResult(body) {
+        var st = getStatus();
+        var ev = getEvent();
+        var pr = getPrior();
+        var ex = getExtra();
+        var node = OUTCOME_NODES[st.id + "__" + ev.id];
+        var steps = buildContextualSteps(st, ev, pr, ex);
+
+        var header = el("div", { className: "result-header" });
+        var left = el("div");
+        left.appendChild(el("span", { className: "node-id-pill" }, "SONUÇ DÜĞÜMÜ " + node.id + " / 63"));
+        left.appendChild(el("h2", { className: "step-title" }, st.label + " — " + ev.label));
+
+        var tags = el("div", { className: "result-tags" });
+        tags.appendChild(el("span", { className: "r-tag" }, pr.tag));
+        if (pr.id === "acil") {
+          tags.appendChild(el("span", { className: "r-tag urgent" }, "Acil / Telafisi Güç Risk"));
+        }
+        if (st.id === "vakif_ak") {
+          tags.appendChild(el("span", { className: "r-tag urgent" }, "Yargı: İdare Mahkemesi"));
+        } else if (st.id === "vakif_id") {
+          tags.appendChild(el("span", { className: "r-tag urgent" }, "Yargı: İş Mahkemesi + Arabuluculuk"));
+        }
+        if (ex) {
+          tags.appendChild(el("span", { className: "r-tag" }, ex.label));
+        }
+        left.appendChild(tags);
+        header.appendChild(left);
+
+        var actions = el("div", { className: "btn-group no-print" });
+        var dlBtn = el("button", { type: "button", className: "btn btn-primary" }, "↓ Sonucu .md İndir");
+        dlBtn.addEventListener("click", function () {
+          var md = generateMarkdown(node, st, ev, pr, ex, steps);
+          downloadMarkdown("karar-agaci-" + node.id.toLowerCase() + ".md", md);
+        });
+        var printBtn = el("button", { type: "button", className: "btn btn-outline" }, "⎙ Yazdır");
+        printBtn.addEventListener("click", function () { window.print(); });
+        actions.appendChild(dlBtn);
+        actions.appendChild(printBtn);
+        header.appendChild(actions);
+        body.appendChild(header);
+
+        /* Urgent banner if acil or vakif distinction */
+        if (pr.id === "acil") {
+          var db = el("div", { className: "danger-bar", style: "margin-bottom:16px;" });
+          appendRichText(db, "**Acil Durum Notu:** Akut tehdit, şantaj, şiddet, ifşa veya yaklaşan hak düşürücü süre riskinde kurum içi prosedürü beklemek zorunda değilsiniz (`6328` / `6701` telafisi güç zarar istisnaları ve suç şüphesinde Cumhuriyet Başsavcılığı). Gizli kayıt almayın (`TCK m. 132–134`).");
+          body.appendChild(db);
+        }
+
+        /* Jurisdiction + Deadlines two-column box */
+        var grid = el("div", { className: "result-grid" });
+
+        var jBox = el("div", { className: "info-box highlight-jurisdiction" });
+        jBox.appendChild(el("h3", null, "Yetkili Merci ve Yargı Kolu"));
+        var jp1 = el("p", { style: "margin-bottom:8px;" });
+        appendRichText(jp1, "**Kurum içi merci:** " + st.internalChannel);
+        jBox.appendChild(jp1);
+        var jp2 = el("p", { style: "margin-bottom:8px;" });
+        appendRichText(jp2, "**Yargı kolu:** **" + st.courtTitle + "** — " + st.courtDetail);
+        jBox.appendChild(jp2);
+        var jp3 = el("p", { style: "margin-bottom:8px;" });
+        appendRichText(jp3, "**KDK durumu:** " + st.kdkNote);
+        jBox.appendChild(jp3);
+        var jp4 = el("p");
+        appendRichText(jp4, "**İlgili mevzuat:** " + st.lawRef);
+        jBox.appendChild(jp4);
+        grid.appendChild(jBox);
+
+        var dBox = el("div", { className: "info-box highlight-deadlines" });
+        dBox.appendChild(el("h3", null, "Doğrulanmış Süre Uyarıları"));
+        var dList = el("ul", { className: "deadline-list" });
+        node.deadlineKeys.forEach(function (dk) {
+          var d = DEADLINES[dk];
+          var li = el("li", { className: "deadline-item" });
+          appendRichText(li, "**" + d.label + ":** " + d.text);
+          dList.appendChild(li);
+        });
+        dBox.appendChild(dList);
+        grid.appendChild(dBox);
+
+        body.appendChild(grid);
+
+        /* Action steps */
+        var stepSec = el("div", { className: "steps-section" });
+        stepSec.appendChild(el("h3", null, "Sıralı Eylem Adımları"));
+        var ol = el("ol", { className: "action-list" });
+        steps.forEach(function (s) {
+          var li = el("li");
+          var span = el("span");
+          appendRichText(span, s);
+          li.appendChild(span);
+          ol.appendChild(li);
+        });
+        stepSec.appendChild(ol);
+        body.appendChild(stepSec);
+
+        /* Petition skeletons (1–11) */
+        var petSec = el("div", { className: "steps-section" });
+        petSec.appendChild(el("h3", null, "Uygun Dilekçe İskeletleri (1–11 Listesi)"));
+        var pGrid = el("div", { className: "petition-cards" });
+        node.petitionNums.forEach(function (num) {
+          var p = PETITIONS[num];
+          var card = el("div", { className: "petition-card" });
+          card.appendChild(el("span", { className: "petition-num" }, "DİLEKÇE İSKELETİ #" + p.num));
+          card.appendChild(el("span", { className: "petition-title" }, p.title));
+          card.appendChild(el("span", { className: "petition-note" }, p.note));
+          var link = el("a", {
+            href: BLOB + p.path,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            style: "font-size:0.82rem;font-weight:700;margin-top:4px;"
+          }, "GitHub'da Şablonu Aç ↗");
+          card.appendChild(link);
+          pGrid.appendChild(card);
+        });
+        petSec.appendChild(pGrid);
+        body.appendChild(petSec);
+
+        /* Verified source links */
+        var srcSec = el("div", { className: "steps-section" });
+        srcSec.appendChild(el("h3", null, "İlgili Depo Belgeleri (Doğrulanmış Kaynaklar)"));
+        var srcWrap = el("div", { className: "source-links" });
+        node.sourceKeys.forEach(function (sk) {
+          var s = SOURCES[sk];
+          srcWrap.appendChild(el("a", {
+            className: "source-link",
+            href: BLOB + s.path,
+            target: "_blank",
+            rel: "noopener noreferrer"
+          }, s.label + " ↗"));
+        });
+        srcSec.appendChild(srcWrap);
+        body.appendChild(srcSec);
+
+        /* Mandatory non-legal-advice notice on every result card */
+        var legal = el("div", { className: "warn-bar", style: "margin-top:18px;" });
+        appendRichText(legal, "**Uyarı — Hukuki Danışmanlık Değildir:** Bu yol haritası `akademik-ayna` deposundaki genel bilgilendirme belgelerinden türetilmiştir. Somut olayınızın özellikleri, tebliğ tarihleri ve görevli mahkeme kuralları için resmî kaynakları (`mevzuat.gov.tr`) ve bir avukat görüşünü mutlaka teyit edin.");
+        body.appendChild(legal);
+      }
+
+      function render() {
+        updateProgress();
+        var body = document.getElementById("wizard-body");
+        body.textContent = "";
+
+        if (state.step === 1) {
+          body.appendChild(el("span", { className: "step-kicker" }, "Karar Düğümü D-01 · Statü ve Kurum Türü"));
+          body.appendChild(el("h2", { className: "step-title" }, "Üniversitedeki statünüz nedir?"));
+          body.appendChild(el("p", { className: "step-desc" }, "Bu ayrım hangi kanunun, denetim merciinin (ör. KDK) ve yargı kolunun (İdare Mahkemesi vs. İş Mahkemesi) görevli olduğunu belirler."));
+          body.appendChild(renderOptionCards(STATUSES, state.statusId, function (id) {
+            state.statusId = id;
+            state.step = 2;
+            render();
+            body.focus();
+          }, false));
+        } else if (state.step === 2) {
+          body.appendChild(el("span", { className: "step-kicker" }, "Karar Düğümü D-02 · Olay Örüntüsü"));
+          body.appendChild(el("h2", { className: "step-title" }, "Yaşadığınız durum en çok hangisine uyuyor?"));
+          body.appendChild(el("p", { className: "step-desc" }, "Birden fazla durum varsa en acil veya hak düşürücü süre riski taşıyan olayı seçerek başlayın."));
+          body.appendChild(renderOptionCards(EVENTS, state.eventId, function (id) {
+            if (state.eventId !== id) {
+              state.extraId = null;
+            }
+            state.eventId = id;
+            state.step = 3;
+            render();
+            body.focus();
+          }, false));
+        } else if (state.step === 3) {
+          body.appendChild(el("span", { className: "step-kicker" }, "Karar Düğümü D-03 · Ön Başvuru ve Aciliyet"));
+          body.appendChild(el("h2", { className: "step-title" }, "Kurum içi yazılı (EBYS kayıtlı) ön başvuru yaptınız mı?"));
+          body.appendChild(el("p", { className: "step-desc" }, "KDK (6328) ve TİHEK (6701 m. 17/2) başvurularında zorunlu ön başvuru şartının karşılanıp karşılanmadığı kritik usul eşiğidir."));
+          body.appendChild(renderOptionCards(PRIOR_OPTIONS, state.priorId, function (id) {
+            state.priorId = id;
+            state.step = 4;
+            render();
+            body.focus();
+          }, true));
+        } else if (state.step === 4) {
+          var ev = getEvent();
+          body.appendChild(el("span", { className: "step-kicker" }, "Karar Düğümü D-04 · Koşullu Süre / Nitelik Kontrolü"));
+          body.appendChild(el("h2", { className: "step-title" }, ev.extraQuestion.title));
+          body.appendChild(el("p", { className: "step-desc" }, "Bu son kontrol, süre uyarılarını ve başvuru öncelik sırasını seçtiğiniz olaya göre uyarlar."));
+          body.appendChild(renderOptionCards(ev.extraQuestion.options, state.extraId, function (id) {
+            state.extraId = id;
+            state.step = 5;
+            render();
+            body.focus();
+          }, true));
+        } else {
+          renderResult(body);
+        }
+      }
+
+      function renderCoverageTable() {
+        var wrap = document.getElementById("coverage-table-wrap");
+        var table = el("table");
+        var thead = el("thead");
+        var hr = el("tr");
+        hr.appendChild(el("th", null, "Statü \\ Olay"));
+        EVENTS.forEach(function (ev) {
+          hr.appendChild(el("th", null, ev.label.split("/")[0].trim()));
+        });
+        thead.appendChild(hr);
+        table.appendChild(thead);
+
+        var tbody = el("tbody");
+        STATUSES.forEach(function (st) {
+          var tr = el("tr");
+          tr.appendChild(el("th", null, st.label));
+          EVENTS.forEach(function (ev) {
+            var n = OUTCOME_NODES[st.id + "__" + ev.id];
+            var td = el("td");
+            td.appendChild(el("span", { className: "mono" }, n.id));
+            td.appendChild(document.createTextNode(" (#" + n.petitionNums.join(",#") + ")"));
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        wrap.appendChild(table);
+      }
+
+      document.getElementById("btn-back").addEventListener("click", function () {
+        if (state.step > 1) {
+          state.step -= 1;
+          render();
+          document.getElementById("wizard-body").focus();
+        }
+      });
+
+      document.getElementById("btn-reset").addEventListener("click", function () {
+        state.step = 1;
+        state.statusId = null;
+        state.eventId = null;
+        state.priorId = null;
+        state.extraId = null;
+        render();
+        document.getElementById("wizard-body").focus();
+      });
+
+      /* Keyboard shortcut: Escape resets focus or Alt+Left goes back */
+      document.addEventListener("keydown", function (e) {
+        if (e.altKey && e.key === "ArrowLeft" && state.step > 1) {
+          e.preventDefault();
+          state.step -= 1;
+          render();
+          document.getElementById("wizard-body").focus();
+        }
+      });
+
+      renderCoverageTable();
+      render();
+    })();
+  </script>
+</body>
+</html>

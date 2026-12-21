@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="İlgili çerçeve ve çözüm belgeleri: Uluslararası Modeller ve Kıyaslama · Eş-Danışmanlık ve Sürtünmesiz Değişiklik Protokolü · Lisansüstü ve Araştırma Görevlisi Raporu · Öğrenci–Akademisyen…">
+  <title>Danışman–Öğrenci Çalışma ve Beklenti Mutabakatı — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araçlar ve Şablonlar</span><span aria-hidden="true">/</span><span>Danışman–Öğrenci Çalışma ve Beklenti Mutabakatı</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araçlar ve Şablonlar</span>
+            <span class="source-pill">araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-taraf-program-ve-dönem-bilgi-kartı">1. Taraf, Program ve Dönem Bilgi Kartı</a></li>
+<li class="toc-h2"><a href="#2-ortak-araştırma-hedefleri-ve-üçlü-taahhüt-yapısı">2. Ortak Araştırma Hedefleri ve Üçlü Taahhüt Yapısı</a></li>
+<li class="toc-h3"><a href="#21-danışmanın-mentor-taahhütleri">2.1. Danışmanın (Mentor) Taahhütleri</a></li>
+<li class="toc-h3"><a href="#22-öğrencinin-mentee-taahhütleri">2.2. Öğrencinin (Mentee) Taahhütleri</a></li>
+<li class="toc-h3"><a href="#23-program-ve-enstitünün-destek-çerçevesi-bilgilendirme-amaçlı">2.3. Program ve Enstitünün Destek Çerçevesi (Bilgilendirme Amaçlı)</a></li>
+<li class="toc-h3"><a href="#24-dönemlik-ortak-hedefler-ve-kilometre-taşları">2.4. Dönemlik Ortak Hedefler ve Kilometre Taşları</a></li>
+<li class="toc-h2"><a href="#3-görüşme-sıklığı-ve-yazılı-tutanak-düzeni">3. Görüşme Sıklığı ve Yazılı Tutanak Düzeni</a></li>
+<li class="toc-h2"><a href="#4-taslak-e-posta-ve-onay-geri-dönüş-süreleri-sla">4. Taslak, E-posta ve Onay Geri Dönüş Süreleri (SLA)</a></li>
+<li class="toc-h2"><a href="#5-çalışma-saatleri-dinlenme-izin-sınırları-ve-kapsam-dışı-iş-yasağı">5. Çalışma Saatleri, Dinlenme, İzin Sınırları ve Kapsam Dışı İş Yasağı</a></li>
+<li class="toc-h2"><a href="#6-resmî-iletişim-kanalı-ve-mesai-sınırı">6. Resmî İletişim Kanalı ve Mesai Sınırı</a></li>
+<li class="toc-h2"><a href="#7-veri-kod-örnek-sahipliği-yedekleme-ve-yazarlık-çerçevesi">7. Veri, Kod, Örnek Sahipliği, Yedekleme ve Yazarlık Çerçevesi</a></li>
+<li class="toc-h2"><a href="#8-eş-danışman-bağımsız-ikinci-okuyucu-bilgisi">8. Eş-Danışman / Bağımsız İkinci Okuyucu Bilgisi</a></li>
+<li class="toc-h2"><a href="#9-yıllık-gözden-geçirme">9. Yıllık Gözden Geçirme</a></li>
+<li class="toc-h2"><a href="#10-uyuşmazlık-çözümü-ve-sürtünmesiz-misillemesiz-danışman-değişikliği-maddesi">10. Uyuşmazlık Çözümü ve Sürtünmesiz / Misillemesiz Danışman Değişikliği Maddesi</a></li>
+<li class="toc-h3"><a href="#101-kademeli-uyuşmazlık-çözümü">10.1. Kademeli Uyuşmazlık Çözümü</a></li>
+<li class="toc-h3"><a href="#102-sürtünmesiz-ve-misillemesiz-danışman-değişikliği-güvenceleri">10.2. Sürtünmesiz ve Misillemesiz Danışman Değişikliği Güvenceleri</a></li>
+<li class="toc-h2"><a href="#11-imza-bloğu">11. İmza Bloğu</a></li>
+<li class="toc-h2"><a href="#ek-kısa-dönemlik-görüşme-tutanağı-şablonu">Ek: Kısa Dönemlik Görüşme Tutanağı Şablonu</a></li>
+</ul></details>
+          <h1 id="danışmanöğrenci-çalışma-ve-beklenti-mutabakatı">Danışman–Öğrenci Çalışma ve Beklenti Mutabakatı <a class="heading-anchor" href="#danışmanöğrenci-çalışma-ve-beklenti-mutabakatı" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<figure class="content-figure"><img src="../../assets/gorseller/danismanlik-mutabakat-koprusu.jpg" alt="Danışmanlık mutabakat köprüsü illüstrasyonu" loading="lazy"></figure>
+
+<blockquote>
+<p>[!NOTE] <strong>Kapsam ve Sorumluluk Notu:</strong> Bu şablon, <strong>AAMC</strong> (<em>Association of American Medical Colleges</em>) tarafından yayımlanan <strong><em>Compact Between Biomedical Graduate Students and Their Research Advisors</em></strong> (2008; 2016–2017 güncellemesi) yaklaşımından Türkiye lisansüstü yükseköğretim bağlamına uyarlanmıştır. Bu belge bağlayıcı bir iş sözleşmesi veya hukuki görüş yerine geçmez; danışman, öğrenci ve enstitü/program arasındaki beklentileri yazılı, şeffaf ve izlenebilir kılarak güç asimetrisini ve rol belirsizliğini azaltmaya yönelik <strong>önleyici bir iyi uygulama şablonudur</strong>. Yürürlükteki kurum içi yönetmelikler ve üst mevzuat hükümleri saklıdır.</p>
+
+<p><em>Aşağıdaki tüm kişi, kurum ve iletişim alanları yer tutucudur (<code>[Ad Soyad]</code>, <code>ad.soyad@ornek.edu.tr</code>). Gerçek kişisel verilerinizi doldurduktan sonra belgeyi herkese açık depolara yüklemeyin; yalnızca taraflar ve ilgili enstitü birimiyle paylaşın.</em></p>
+</blockquote>
+
+<p>İlgili çerçeve ve çözüm belgeleri: <a href="../arastirmalar/uluslararasi-modeller-ve-kiyaslama.html">Uluslararası Modeller ve Kıyaslama</a> · <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Sürtünmesiz Değişiklik Protokolü</a> · <a href="../arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a> · <a href="../vaka-taksonomisi/ogrenci-akademisyen.html">Öğrenci–Akademisyen Vaka Taksonomisi</a></p>
+
+<hr>
+
+<h2 id="1-taraf-program-ve-dönem-bilgi-kartı">1. Taraf, Program ve Dönem Bilgi Kartı <a class="heading-anchor" href="#1-taraf-program-ve-dönem-bilgi-kartı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Alan</th><th style="text-align:left">Bilgi (Doldurulacak Yer Tutucu)</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Üniversite / Enstitü</strong></td><td style="text-align:left"><code>[Üniversite Adı]</code> / <code>[Enstitü Adı]</code></td></tr>
+<tr><td style="text-align:left"><strong>Anabilim Dalı / Program</strong></td><td style="text-align:left"><code>[Anabilim Dalı - Program Adı]</code></td></tr>
+<tr><td style="text-align:left"><strong>Öğrenim Düzeyi ve Aşama</strong></td><td style="text-align:left"><code>[Tezli Yüksek Lisans / Doktora / Sanatta Yeterlik — Ders / Yeterlik / Tez]</code></td></tr>
+<tr><td style="text-align:left"><strong>Öğrenci Adı Soyadı</strong></td><td style="text-align:left"><code>[Ad Soyad]</code></td></tr>
+<tr><td style="text-align:left"><strong>Öğrenci No &amp; Kurumsal E-posta</strong></td><td style="text-align:left"><code>[Öğrenci No]</code> · <code>ad.soyad@ornek.edu.tr</code></td></tr>
+<tr><td style="text-align:left"><strong>Çalışma / Burs Statüsü</strong></td><td style="text-align:left"><code>[Tam Zamanlı Öğrenci / 50-d Arş. Gör. / 33-a Arş. Gör. / Proje Bursiyeri / Diğer]</code></td></tr>
+<tr><td style="text-align:left"><strong>Tez Danışmanı Adı Soyadı</strong></td><td style="text-align:left"><code>[Ünvan Ad Soyad]</code> · <code>danisman.ad@ornek.edu.tr</code></td></tr>
+<tr><td style="text-align:left"><strong>Eş-Danışman / Bağımsız İkinci Okuyucu</strong></td><td style="text-align:left"><code>[Ünvan Ad Soyad / Yoksa atanma hedef tarihi]</code> · <code>ikinci.okuyucu@ornek.edu.tr</code></td></tr>
+<tr><td style="text-align:left"><strong>Tez / Araştırma Çalışma Başlığı (Taslak)</strong></td><td style="text-align:left"><code>[Çalışmanın geçici başlığı veya odak alanı]</code></td></tr>
+<tr><td style="text-align:left"><strong>Mutabakat Başlangıç Tarihi / Sürüm</strong></td><td style="text-align:left"><code>[GG.AA.YYYY]</code> · <code>Sürüm [1.0]</code></td></tr>
+<tr><td style="text-align:left"><strong>Bir Sonraki Yıllık Gözden Geçirme Tarihi</strong></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="2-ortak-araştırma-hedefleri-ve-üçlü-taahhüt-yapısı">2. Ortak Araştırma Hedefleri ve Üçlü Taahhüt Yapısı <a class="heading-anchor" href="#2-ortak-araştırma-hedefleri-ve-üçlü-taahhüt-yapısı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>AAMC yaklaşımında olduğu gibi, sağlıklı bir lisansüstü ilişki tek taraflı itaat yerine <strong>üçlü sorumluluk dengesine</strong> dayanır.</p>
+
+<h3 id="21-danışmanın-mentor-taahhütleri">2.1. Danışmanın (Mentor) Taahhütleri <a class="heading-anchor" href="#21-danışmanın-mentor-taahhütleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Öğrenci için fiziksel, psikolojik ve akademik açıdan <strong>güvenli, kapsayıcı ve saygılı</strong> bir araştırma ortamı sağlar; aşağılama, tehdit veya hedef alma içeren tutumlardan kaçınır (<a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-04</code></a>).</li>
+<li>Tez kapsamını, mezuniyet ölçütlerini ve laboratuvar/saha erişim kurallarını proje başında açık ve yazılı olarak paylaşır (<a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-02</code>, <code>OA-05</code></a>).</li>
+<li>Belirlenen süre taahhütleri (SLA) içinde yapıcı, gerekçeli ve yazılı geri bildirim verir.</li>
+<li>Bilimsel araştırma ve yayın etiği ile veri bütünlüğü ilkelerine uyar; yazarlık ve katkı paylaşımını proje başında müzakere eder (<a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-06</code></a>).</li>
+<li>Öğrencinin akademik veya akademi dışı kariyer hedeflerine yönelik mesleki gelişimini (konferans, yöntem eğitimi, iş ağları) imkânlar ölçüsünde destekler; referans mektubu taleplerini kişisel uyum şartına bağlamaz.</li>
+<li>Mevcut fon, cihaz ve sarf malzemesi kısıtlarını öğrenciye şeffaf biçimde bildirir; olası kaynak kesintilerini makul süre öncesinde haber verir.</li>
+</ul>
+
+<h3 id="22-öğrencinin-mentee-taahhütleri">2.2. Öğrencinin (Mentee) Taahhütleri <a class="heading-anchor" href="#22-öğrencinin-mentee-taahhütleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Kendi bilimsel ilerleyişinin, okuma planının ve zaman yönetiminin aktif sorumluluğunu üstlenir.</li>
+<li>Araştırma etiği, laboratuvar/saha güvenliği, KVKK ve kurumsal veri koruma kurallarına uyar.</li>
+<li>Planlanan görüşmelere hazırlıklı gelir; ilerleme, tıkanma veya yöntem değişikliklerini gecikmeksizin yazılı olarak bildirir.</li>
+<li>Danışmandan gelen geri bildirimleri akademik olarak değerlendirir, revizyon notlarını sürüm kontrollü ve izlenebilir biçimde teslim eder.</li>
+<li>Kendi çalışma kapasitesi, sağlık/izin ihtiyaçları ve kariyer hedefleri konusunda açık ve gerçekçi iletişim kurar.</li>
+</ul>
+
+<h3 id="23-program-ve-enstitünün-destek-çerçevesi-bilgilendirme-amaçlı">2.3. Program ve Enstitünün Destek Çerçevesi <em>(Bilgilendirme Amaçlı)</em> <a class="heading-anchor" href="#23-program-ve-enstitünün-destek-çerçevesi-bilgilendirme-amaçlı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Program/enstitü; şeffaf mezuniyet ve tez izleme ölçütleri yayımlar, mümkün olduğunda <strong>eş-danışmanlık veya ikinci okuyucu</strong> mekanizmasını işletir.</li>
+<li>İlişkinin sürdürülemez hâle geldiği durumlarda, tarafları yıpratmayan ve misilleme riskini azaltan <strong>sürtünmesiz danışman değişikliği</strong> sürecini yürütür (<a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Sürtünmesiz Değişiklik Protokolü</a>).</li>
+</ul>
+
+<h3 id="24-dönemlik-ortak-hedefler-ve-kilometre-taşları">2.4. Dönemlik Ortak Hedefler ve Kilometre Taşları <a class="heading-anchor" href="#24-dönemlik-ortak-hedefler-ve-kilometre-taşları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Dönem</th><th style="text-align:left">Somut Araştırma Hedefi / Çıktı</th><th style="text-align:left">Başarı Ölçütü (Kanıt)</th><th style="text-align:left">Hedef Tarih</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><code>[1. Dönem]</code></td><td style="text-align:left"><code>[Örn. Literatür taraması ve tez önerisi taslağı]</code></td><td style="text-align:left"><code>[En az X kaynaklı sentez + etik kurul hazırlığı]</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td></tr>
+<tr><td style="text-align:left"><code>[2. Dönem]</code></td><td style="text-align:left"><code>[Örn. Pilot veri toplama / deney / kod altyapısı]</code></td><td style="text-align:left"><code>[Doğrulanmış pilot set + yöntem raporu]</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td></tr>
+<tr><td style="text-align:left"><code>[3. Dönem]</code></td><td style="text-align:left"><code>[Örn. Ana analiz ve ilk makale / bölüm taslağı]</code></td><td style="text-align:left"><code>[Tekrarlanabilir analiz kodu + taslak v1]</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td></tr>
+<tr><td style="text-align:left"><code>[4. Dönem]</code></td><td style="text-align:left"><code>[Örn. Tez yazımı, savunma hazırlığı ve arşivleme]</code></td><td style="text-align:left"><code>[Eş-danışman/jüri ön okuması + veri paketi]</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="3-görüşme-sıklığı-ve-yazılı-tutanak-düzeni">3. Görüşme Sıklığı ve Yazılı Tutanak Düzeni <a class="heading-anchor" href="#3-görüşme-sıklığı-ve-yazılı-tutanak-düzeni" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Olağan birebir görüşme sıklığı:</strong> <code>[Haftada 1 / İki haftada 1 / Ayda 1]</code> — Tahmini süre: <code>[30–60 dk]</code>.</li>
+<li><strong>Biçim ve yer:</strong> <code>[Yüz yüze (ofis/lab) / Çevrim içi kurumsal bağlantı]</code> (saat dilimi ve bağlantı linki takvim davetiyle sabitlenir).</li>
+<li><strong>Grup / laboratuvar toplantıları:</strong> <code>[Varsa sıklık ve gün/saat; ör. Her Salı 10:00]</code>.</li>
+<li><strong>Gündem ve yazılı tutanak:</strong> Öğrenci görüşmeden en az <code>[24 saat]</code> önce kısa bir gündem/ilerleme özeti paylaşır. Görüşme sonrasında en geç <code>[2 iş günü]</code> içinde <strong>kısa yazılı toplantı tutanağı</strong> (en fazla yarım sayfa) kurumsal e-posta ile her iki tarafa ve gerekli hâllerde eş-danışmana gönderilir.</li>
+<li><strong>İptal ve erteleme kuralı:</strong> Zorunlu iptallerde karşı taraf mümkün olduğunca en az <code>[24 saat]</code> önce bilgilendirilir ve <code>[5 iş günü]</code> içinde telafi tarihi önerilir.</li>
+<li><strong>Kapsam değişikliği teyidi:</strong> Önceki görüşmede onaylanmış araştırma sorusu, yöntem veya teslim kapsamındaki her değişiklik yazılı tutanakta <strong>gerekçesiyle</strong> kayıt altına alınır; sözlü olarak geriye dönük kapsam değiştirilemez (<a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-02</code></a>).</li>
+</ul>
+
+<hr>
+
+<h2 id="4-taslak-e-posta-ve-onay-geri-dönüş-süreleri-sla">4. Taslak, E-posta ve Onay Geri Dönüş Süreleri (SLA) <a class="heading-anchor" href="#4-taslak-e-posta-ve-onay-geri-dönüş-süreleri-sla" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Aşağıdaki süreler hem danışmanın hem öğrencinin öngörülebilir planlama yapabilmesi için karşılıklı hedef hizmet düzeylerini tanımlar. Tatil, izin, saha çalışması ve sınav dönemlerinde bu süreler önceden yazılı bildirimle güncellenir.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">İletişim / Çıktı Türü</th><th style="text-align:left">Danışman Geri Dönüş Hedefi</th><th style="text-align:left">Öğrenci Yanıt / Revizyon Hedefi</th><th style="text-align:left">Gecikme Durumunda Uygulama</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Olağan idari/kısa e-posta</strong></td><td style="text-align:left">En geç <code>[2–3 iş günü]</code></td><td style="text-align:left">En geç <code>[2–3 iş günü]</code></td><td style="text-align:left">Hatırlatma e-postası gönderilir</td></tr>
+<tr><td style="text-align:left"><strong>Ara çıktı (kod, grafik, deney/anket notu)</strong></td><td style="text-align:left">En geç <code>[5 iş günü]</code></td><td style="text-align:left">En geç <code>[5 iş günü]</code></td><td style="text-align:left">Yeni kesin dönüş tarihi yazılı bildirilir</td></tr>
+<tr><td style="text-align:left"><strong>Tez bölümü / makale taslağı</strong></td><td style="text-align:left">En geç <code>[10–15 iş günü]</code></td><td style="text-align:left">Revizyon planına göre <code>[10–15 iş günü]</code></td><td style="text-align:left">20 iş gününü aşan gecikmede eş-danışmana bilgi verilebilir</td></tr>
+<tr><td style="text-align:left"><strong>Etik kurul / proje / burs başvuru metni</strong></td><td style="text-align:left">Son tarihten en az <code>[5 iş günü]</code> önce</td><td style="text-align:left">Son tarihten en az <code>[10 iş günü]</code> önce teslim</td><td style="text-align:left">Teslim takvimi en az 3 hafta önce sabitlenir</td></tr>
+<tr><td style="text-align:left"><strong>Tez savunma öncesi tam metin</strong></td><td style="text-align:left">En geç <code>[15–20 iş günü]</code></td><td style="text-align:left">Savunma takvimine göre <code>[yazılı tarih]</code></td><td style="text-align:left">Enstitü teslim takvimi esas alınır</td></tr>
+</tbody>
+</table></div>
+
+<ul>
+<li><strong>Otomatik yanıt / yokluk bildirimi:</strong> Taraflardan biri <code>[3 iş gününden]</code> uzun süre erişilemez olacaksa (izin, kongre, sağlık, saha vb.) karşı tarafı önceden bilgilendirir ve varsa vekil/acil iletişim bilgisini paylaşır.</li>
+</ul>
+
+<hr>
+
+<h2 id="5-çalışma-saatleri-dinlenme-izin-sınırları-ve-kapsam-dışı-iş-yasağı">5. Çalışma Saatleri, Dinlenme, İzin Sınırları ve Kapsam Dışı İş Yasağı <a class="heading-anchor" href="#5-çalışma-saatleri-dinlenme-izin-sınırları-ve-kapsam-dışı-iş-yasağı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu bölüm; 50/d ve 33/a araştırma görevlileri ile proje bursiyerlerinde sık görülen aşırı çalışma ve rol karmaşasını önlemeyi amaçlar (<a href="../arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a>).</p>
+
+<ul>
+<li><strong>Esas çalışma aralığı:</strong> <code>[Örn. Hafta içi 09:00–17:30 / Esnek laboratuvar programı: haftada ortalama X saat]</code>. Deney veya saha zorunluluğu nedeniyle mesai dışı çalışma gerektiğinde bu durum önceden planlanır ve takip eden dönemde <strong>eşdeğer dinlenme süresi</strong> gözetilir.</li>
+<li><strong>Hafta sonu ve resmî tatiller:</strong> Önceden karşılıklı onaylanmış kritik deney/saha takvimi veya yaklaşan resmi başvuru son tarihi dışında <strong>hafta sonu, gece saatleri ve resmî tatillerde</strong> çalışma ya da anlık yanıt beklenmez.</li>
+<li><strong>Yıllık dinlenme ve sağlık izni:</strong> Öğrencinin kurum mevzuatına uygun yıllık dinlenme izni (<code>[en az X iş günü/yıl — önceden bildirimle]</code>), hastalık izni, ailevi/acil mazeret ve yeterlik/sınav hazırlık dönemleri araştırma takviminde planlanır.</li>
+<li><strong>Görev dengesi (50/d, 33/a ve bursiyerler):</strong> Bölüm içi ders, laboratuvar asistanlığı, sınav gözetmenliği veya proje iş paketlerinin toplam yükü öğrencinin tez ilerleyişini fiilen durdurmayacak biçimde izlenir.</li>
+<li><strong>Kapsam dışı angarya yasağı:</strong> Tez, ders veya yürütülen araştırma projesiyle ilgisi olmayan kişisel işler (özel evrak/alışveriş takibi, kişisel çeviri, proje dışı ticari işler, kapsam dışı ağır idari yükler vb.) hiçbir biçimde öğrenciden talep edilmez ve not, burs ya da mezuniyet beklentisiyle ilişkilendirilmez (<a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-03</code></a>).</li>
+</ul>
+
+<hr>
+
+<h2 id="6-resmî-iletişim-kanalı-ve-mesai-sınırı">6. Resmî İletişim Kanalı ve Mesai Sınırı <a class="heading-anchor" href="#6-resmî-iletişim-kanalı-ve-mesai-sınırı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Birincil ve bağlayıcı kanal:</strong> Kurumsal e-posta (<code>ad.soyad@ornek.edu.tr</code>), kurumsal dosya/öğrenme yönetim sistemi ve resmi yazışma gereken hâllerde <strong>EBYS</strong>. Akademik karar, görevlendirme, revizyon onayı, teslim ve süre taahhütleri yalnızca bu kanallarda kayıt altına alınır.</li>
+<li><strong>Anlık mesajlaşma uygulamaları (WhatsApp, Telegram, SMS vb.):</strong> Yalnızca laboratuvar güvenliği, acil sağlık/kaza durumu veya aynı gün gerçekleşecek görüşmenin kısa lojistik değişikliği (ör. oda/saat kayması) için kullanılır. İş atama, bilimsel eleştiri, taslak değerlendirme veya performans baskısı mesajlaşma gruplarından yapılmaz.</li>
+<li><strong>Mesai dışı sessiz saatler:</strong> <code>[Hafta içi 18:30–08:30]</code> aralığı ile hafta sonu ve resmî tatillerde gönderilen e-postaların veya mesajların <strong>aynı gün/anında yanıtlanması zorunlu değildir</strong>; e-posta gönderimi aciliyet yaratmadan zamanlanabilir (<em>schedule send</em>).</li>
+<li><strong>Sözlü görüşmelerin teyidi:</strong> Üzerinde uzlaşılan her kritik karar (tez yönü, veri paylaşımı, burs/süre değişimi, yazarlık sıralaması) tek paragraflık kurumsal e-posta ile yazılı teyit edilir.</li>
+</ul>
+
+<hr>
+
+<h2 id="7-veri-kod-örnek-sahipliği-yedekleme-ve-yazarlık-çerçevesi">7. Veri, Kod, Örnek Sahipliği, Yedekleme ve Yazarlık Çerçevesi <a class="heading-anchor" href="#7-veri-kod-örnek-sahipliği-yedekleme-ve-yazarlık-çerçevesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Kurumsal ve erişilebilir depo:</strong> Çalışma kapsamında üretilen ham veri, işlenmiş veri setleri, analiz kodları, deney protokolleri, fiziksel örnek kayıtları ve taslak sürümleri <strong>sürüm kontrollü</strong> ve tüm yetkili proje üyelerinin erişimine açık kurumsal bir alanda (<code>[Git reposu / kurumsal bulut / OSF / laboratuvar defteri]</code>) tutulur.</li>
+<li><strong>3-2-1 Yedekleme ve erişim sürekliliği:</strong> En az iki farklı ortamda yedekleme yapılır; fiziksel/laboratuvar örnekleri için etiketleme ve teslim envanteri tutulur. Öğrencinin kendi ürettiği ham veri, kod geçmişi (commit log) ve taslaklar için <strong>kişisel/zaman damgalı yedek kopya</strong> saklama hakkı (kişisel veri içeren setlerde KVKK anonimleştirme/erişim kuralları saklı kalmak üzere) güvence altına alınır.</li>
+<li><strong>KVKK, etik kurul ve fikri mülkiyet:</strong> İnsan/hayvan katılımcı verileri ve gizli/patent potansiyeli taşıyan çıktılar, ilgili Etik Kurul onayı, KVKK aydınlatma/güvenlik koşulları ve üniversite fikri mülkiyet yönergesine göre yönetilir.</li>
+<li><strong>Yazarlık ve katkı paylaşımı:</strong> Tezden veya araştırma projesinden üretilecek her yayın için <strong>çalışma başlamadan önce</strong> ayrı ve yazılı bir katkı/yazarlık protokolü imzalanır (bkz. bu klasördeki <code>proje-yazarlik-ve-katki-protokolu.md</code> şablonu). Katkı sağlamayan kişilerin yazar listesine eklenmesi ya da öğrencinin ürettiği emeğin uygun yazarlık/atıf verilmeden kullanılması kabul edilemez (<a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-06</code></a>).</li>
+<li><strong>İlişki sona erdiğinde veri/emek hükmü:</strong> Öğrencinin mezuniyeti veya danışman değişikliği hâlinde; öğrencinin özgün katkısını içeren taslak, veri ve kodlar <strong>kayıt altına alınmış bir devir tutanağıyla</strong> korunur; atıf ve yazarlık hakları devam eder.</li>
+</ul>
+
+<hr>
+
+<h2 id="8-eş-danışman-bağımsız-ikinci-okuyucu-bilgisi">8. Eş-Danışman / Bağımsız İkinci Okuyucu Bilgisi <a class="heading-anchor" href="#8-eş-danışman-bağımsız-ikinci-okuyucu-bilgisi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Tek kişilik danışman bağımlılığını (<a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-02</code></a>) azaltmak ve akademik kaliteyi güçlendirmek amacıyla çalışma aşağıdaki ikinci göz mekanizmasıyla desteklenir:</p>
+
+<ul>
+<li><strong>Rol:</strong> <code>[Eş-Danışman / Bağımsız İkinci Okuyucu / Tez İzleme Komitesi Üyesi]</code></li>
+<li><strong>Ad Soyad &amp; Kurumsal E-posta:</strong> <code>[Ünvan Ad Soyad]</code> · <code>ikinci.okuyucu@ornek.edu.tr</code></li>
+<li><strong>Katılım Sıklığı:</strong> <code>[Dönemde 1 kez / Yılda 2 kez]</code> ilerleme değerlendirmesi ve talep hâlinde ara yöntem/taslak incelemesi.</li>
+<li><strong>Erişim:</strong> Dönemlik yazılı tez ilerleme tutanakları ve kilometre taşı güncellemeleri eş-danışmanla/ikinci okuyucuyla eşzamanlı paylaşılır.</li>
+</ul>
+
+<hr>
+
+<h2 id="9-yıllık-gözden-geçirme">9. Yıllık Gözden Geçirme <a class="heading-anchor" href="#9-yıllık-gözden-geçirme" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu mutabakat, her akademik yılın <code>[Güz dönemi ilk 4 haftası içinde / GG.AA]</code> tarihinde taraflarca yeniden okunur ve aşağıdaki başlıklar üzerinden güncellenir:</p>
+
+<ul class="contains-task-list">
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Ortak araştırma hedefleri ve dönemlik kilometre taşları güncel mi?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Görüşme sıklığı ve geri dönüş SLA'ları fiilen işliyor mu?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Çalışma saatleri, izin ve mesai dışı iletişim sınırlarına uyuluyor mu?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Veri, kod ve örnek yedekleri ile yazarlık protokolü güncel mi?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Öğrencinin kariyer gelişim ve eğitim ihtiyaçları gözden geçirildi mi?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> İkinci okuyucu/eş-danışman ile en az bir dönemlik değerlendirme yapıldı mı?</li>
+</ul>
+
+<p><em>Anlamlı bir değişiklik yapılmayacaksa tarafların kurumsal e-posta ile "gözden geçirildi ve yürürlüktedir" teyidi yeterlidir; değişiklik hâlinde sürüm numarası (<code>v1.1</code>, <code>v2.0</code>) güncellenir.</em></p>
+
+<hr>
+
+<h2 id="10-uyuşmazlık-çözümü-ve-sürtünmesiz-misillemesiz-danışman-değişikliği-maddesi">10. Uyuşmazlık Çözümü ve Sürtünmesiz / Misillemesiz Danışman Değişikliği Maddesi <a class="heading-anchor" href="#10-uyuşmazlık-çözümü-ve-sürtünmesiz-misillemesiz-danışman-değişikliği-maddesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu madde, <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Sürtünmesiz Danışman Değişikliği Protokolü</a> ilkeleriyle uyumludur.</p>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart LR
+    A[&quot;1. Yazılı ve Yapıcı Görüşme&quot;] --&gt; B[&quot;2. Eş-Danışman / Program Koordinatörü&quot;]
+    B --&gt; C[&quot;3. Bağımsız Arabuluculuk / Ombudsmanlık&quot;]
+    C --&gt; D[&quot;4. Enstitü Yönetim Kurulu / Danışman Değişikliği&quot;]
+    D --&gt; E[&quot;5. 60 ve 180. Gün Misilleme Kontrol İzlemesi&quot;]</code></pre></figure>
+
+<h3 id="101-kademeli-uyuşmazlık-çözümü">10.1. Kademeli Uyuşmazlık Çözümü <a class="heading-anchor" href="#101-kademeli-uyuşmazlık-çözümü" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Doğrudan yazılı görüşme:</strong> Taraflardan biri beklenti sapmasını kurumsal e-postayla somut ve sakin biçimde bildirir; <code>[5–10 iş günü]</code> içinde çözüm odaklı görüşme yapılır.</li>
+<li><strong>İkinci göz devreye alma:</strong> Çözüm sağlanamazsa eş-danışman, ikinci okuyucu veya anabilim dalı/program koordinatörü (çıkar çatışması yoksa) sürece davet edilir.</li>
+<li><strong>Bağımsız destek kanalı:</strong> Güç asimetrisi veya misilleme kaygısı nedeniyle iç kanallar güvenli değilse üniversitenin <strong>bağımsız ombudsmanlık ofisi</strong>, etik/eşitlik birimi veya psikolojik destek/danışmanlık mekanizmalarına başvurulabilir.</li>
+<li><strong>Resmî başvuru:</strong> Hak ihlali, mobbing veya etik ihlal şüphesinde öğrenci veya danışman, ilgili mevzuat ve üniversite yönergeleri uyarınca enstitüye/yetkili kurula <strong>evrak kayıtlı (EBYS)</strong> yazılı başvuru yapma hakkına sahiptir.</li>
+</ol>
+
+<h3 id="102-sürtünmesiz-ve-misillemesiz-danışman-değişikliği-güvenceleri">10.2. Sürtünmesiz ve Misillemesiz Danışman Değişikliği Güvenceleri <a class="heading-anchor" href="#102-sürtünmesiz-ve-misillemesiz-danışman-değişikliği-güvenceleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Taraflar aşağıdaki ilkeleri önceden kabul eder:</p>
+
+<ul>
+<li><strong>Tekelci veto yoktur:</strong> Danışman değişikliği mevcut danışmanın keyfi rızasına ("onayına") değil, ilgili enstitü yönetim kurulunun nesnel ve zaman sınırlı incelemesine (hedef: en fazla <code>[15 iş günü]</code>) bağlıdır. Mevcut danışmanın imzası yalnızca <strong>"bilgilendirme / devir"</strong> niteliği taşır.</li>
+<li><strong>Suçlama baskısı olmadan geçiş:</strong> Taraflar arasında yıpratıcı bir suçlama süreci yaratmamak için <em>"akademik çalışma uyuşmazlığı / araştırma yönelimi değişikliği"</em> genel gerekçesi yeterli sayılabilir.</li>
+<li><strong>Emeğin ve verinin korunması:</strong> Değişiklik öncesinde öğrencinin ürettiği özgün veri, kod, literatür sentezi, analiz veya taslakların kullanım kapsamı ve <strong>atıf/yazarlık hakları</strong> yazılı devir tutanağıyla güvenceye alınır; çalışmanın tek taraflı biçimde gasp edilmesi veya engellenmesi kabul edilemez.</li>
+<li><strong>Çıkar çatışması filtresi:</strong> Eski danışman, öğrencinin açık ve özgür rızası olmaksızın değişiklik sonrasındaki tez izleme komitesi veya savunma jürisinde yer almaz.</li>
+<li><strong>Misilleme yasağı ve izleme:</strong> Danışman değişikliği veya uyuşmazlık bildirimi nedeniyle öğrenciye ders notu, jüri süreci, burs yenileme, laboratuvar erişimi, referans veya kadro süreçlerinde hiçbir olumsuz işlem/baskı uygulanmaz. Değişiklik sonrası <strong>60. ve 180. günlerde</strong> enstitü/ombudsmanlık tarafından sürecin olağan işleyişi izlenir.</li>
+</ul>
+
+<hr>
+
+<h2 id="11-imza-bloğu">11. İmza Bloğu <a class="heading-anchor" href="#11-imza-bloğu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><em>Taraflar bu mutabakat metnini okuduklarını, beklenti sınırlarını birlikte belirlediklerini ve birer nüshasını saklayacaklarını beyan ederler. Belge ıslak imza veya doğrulanabilir kurumsal e-imza / kurumsal e-posta onayıyla yürürlüğe girer.</em></p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Rol</th><th style="text-align:left">Ad Soyad</th><th style="text-align:left">Kurumsal E-posta</th><th style="text-align:left">İmza / Onay</th><th style="text-align:left">Tarih</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Öğrenci</strong></td><td style="text-align:left"><code>[Ad Soyad]</code></td><td style="text-align:left"><code>ad.soyad@ornek.edu.tr</code></td><td style="text-align:left"><code>________________</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td></tr>
+<tr><td style="text-align:left"><strong>Tez Danışmanı</strong></td><td style="text-align:left"><code>[Ünvan Ad Soyad]</code></td><td style="text-align:left"><code>danisman.ad@ornek.edu.tr</code></td><td style="text-align:left"><code>________________</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td></tr>
+<tr><td style="text-align:left"><strong>Eş-Danışman / İkinci Okuyucu</strong> <em>(varsa)</em></td><td style="text-align:left"><code>[Ünvan Ad Soyad]</code></td><td style="text-align:left"><code>ikinci.okuyucu@ornek.edu.tr</code></td><td style="text-align:left"><code>________________</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td></tr>
+<tr><td style="text-align:left"><strong>Program / ABD Koordinatörü</strong> <em>(bilgilendirme)</em></td><td style="text-align:left"><code>[Ünvan Ad Soyad]</code></td><td style="text-align:left"><code>koordinator.ad@ornek.edu.tr</code></td><td style="text-align:left"><code>________________</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td></tr>
+</tbody>
+</table></div>
+
+<p><strong>Sürüm ve Revizyon Kaydı:</strong></p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Sürüm</th><th style="text-align:left">Tarih</th><th style="text-align:left">Yapılan Değişikliğin Kısa Özeti</th><th style="text-align:left">Onaylayan Taraflar</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><code>v1.0</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td><td style="text-align:left">İlk mutabakat imzası</td><td style="text-align:left"><code>[Baş harfler / Roller]</code></td></tr>
+<tr><td style="text-align:left"><code>v1.1</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td><td style="text-align:left"><code>[Yıllık gözden geçirme / güncelleme notu]</code></td><td style="text-align:left"><code>[Baş harfler / Roller]</code></td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="ek-kısa-dönemlik-görüşme-tutanağı-şablonu">Ek: Kısa Dönemlik Görüşme Tutanağı Şablonu <a class="heading-anchor" href="#ek-kısa-dönemlik-görüşme-tutanağı-şablonu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p>Kurumsal e-postayla paylaşmak üzere kopyalanabilir asgari tutanak iskeleti:</p>
+</blockquote>
+
+<pre class="code-block" data-lang="text"><code class="language-text">Konu: Tez Görüşme Tutanağı — [GG.AA.YYYY] — [Ad Soyad]
+
+Tarih / Süre / Biçim: [GG.AA.YYYY, HH:MM–HH:MM, Yüz yüze / Çevrim içi]
+Katılımcılar: [Danışman Ad Soyad], [Öğrenci Ad Soyad], [Varsa Eş-Danışman Ad Soyad]
+
+1. Geçen dönemden tamamlanan işler:
+   - [...]
+2. Kararlaştırılan bir sonraki hedefler ve sorumlu kişi:
+   - [Görev] — Sorumlu: [Ad] — Hedef tarih: [GG.AA.YYYY]
+3. Beklenen taslak / onay geri dönüş tarihi (SLA):
+   - [Dosya / Çıktı] — Teslim: [GG.AA.YYYY] — Geri dönüş: [GG.AA.YYYY]
+4. Kapsam / yöntem / takvim değişikliği (varsa gerekçesiyle):
+   - [Yok / Açıklama]
+5. Açık risk, kaynak veya destek ihtiyacı:
+   - [Yok / Açıklama]
+6. Bir sonraki görüşme tarihi: [GG.AA.YYYY, HH:MM]
+
+Bu özette düzeltme veya ekleme varsa lütfen 2 iş günü içinde yanıtlayınız.</code></pre>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="acik-veri-ve-hesaplayicilar/README.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Açık Veri Şemaları ve İklim Anketi Hesaplayıcısı</span></a><a class="pager-next" href="dilekce-iskeletleri.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Kurumsal Başvuru ve Dilekçe İskeletleri</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-taraf-program-ve-dönem-bilgi-kartı">1. Taraf, Program ve Dönem Bilgi Kartı</a></li>
+<li class="toc-h2"><a href="#2-ortak-araştırma-hedefleri-ve-üçlü-taahhüt-yapısı">2. Ortak Araştırma Hedefleri ve Üçlü Taahhüt Yapısı</a></li>
+<li class="toc-h3"><a href="#21-danışmanın-mentor-taahhütleri">2.1. Danışmanın (Mentor) Taahhütleri</a></li>
+<li class="toc-h3"><a href="#22-öğrencinin-mentee-taahhütleri">2.2. Öğrencinin (Mentee) Taahhütleri</a></li>
+<li class="toc-h3"><a href="#23-program-ve-enstitünün-destek-çerçevesi-bilgilendirme-amaçlı">2.3. Program ve Enstitünün Destek Çerçevesi (Bilgilendirme Amaçlı)</a></li>
+<li class="toc-h3"><a href="#24-dönemlik-ortak-hedefler-ve-kilometre-taşları">2.4. Dönemlik Ortak Hedefler ve Kilometre Taşları</a></li>
+<li class="toc-h2"><a href="#3-görüşme-sıklığı-ve-yazılı-tutanak-düzeni">3. Görüşme Sıklığı ve Yazılı Tutanak Düzeni</a></li>
+<li class="toc-h2"><a href="#4-taslak-e-posta-ve-onay-geri-dönüş-süreleri-sla">4. Taslak, E-posta ve Onay Geri Dönüş Süreleri (SLA)</a></li>
+<li class="toc-h2"><a href="#5-çalışma-saatleri-dinlenme-izin-sınırları-ve-kapsam-dışı-iş-yasağı">5. Çalışma Saatleri, Dinlenme, İzin Sınırları ve Kapsam Dışı İş Yasağı</a></li>
+<li class="toc-h2"><a href="#6-resmî-iletişim-kanalı-ve-mesai-sınırı">6. Resmî İletişim Kanalı ve Mesai Sınırı</a></li>
+<li class="toc-h2"><a href="#7-veri-kod-örnek-sahipliği-yedekleme-ve-yazarlık-çerçevesi">7. Veri, Kod, Örnek Sahipliği, Yedekleme ve Yazarlık Çerçevesi</a></li>
+<li class="toc-h2"><a href="#8-eş-danışman-bağımsız-ikinci-okuyucu-bilgisi">8. Eş-Danışman / Bağımsız İkinci Okuyucu Bilgisi</a></li>
+<li class="toc-h2"><a href="#9-yıllık-gözden-geçirme">9. Yıllık Gözden Geçirme</a></li>
+<li class="toc-h2"><a href="#10-uyuşmazlık-çözümü-ve-sürtünmesiz-misillemesiz-danışman-değişikliği-maddesi">10. Uyuşmazlık Çözümü ve Sürtünmesiz / Misillemesiz Danışman Değişikliği Maddesi</a></li>
+<li class="toc-h3"><a href="#101-kademeli-uyuşmazlık-çözümü">10.1. Kademeli Uyuşmazlık Çözümü</a></li>
+<li class="toc-h3"><a href="#102-sürtünmesiz-ve-misillemesiz-danışman-değişikliği-güvenceleri">10.2. Sürtünmesiz ve Misillemesiz Danışman Değişikliği Güvenceleri</a></li>
+<li class="toc-h2"><a href="#11-imza-bloğu">11. İmza Bloğu</a></li>
+<li class="toc-h2"><a href="#ek-kısa-dönemlik-görüşme-tutanağı-şablonu">Ek: Kısa Dönemlik Görüşme Tutanağı Şablonu</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

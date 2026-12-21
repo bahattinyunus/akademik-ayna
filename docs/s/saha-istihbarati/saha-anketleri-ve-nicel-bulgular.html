@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Türkiye&#x27;de yükseköğretim ve bağlantılı akademik/eğitim/sağlık ortamlarında ölçülen mobbing yaygınlığı, kullanılan örneklem çerçevesi ve ölçüm yöntemine göre dramatik biçimde değişmektedir:">
+  <title>Türkiye&#x27;de Üniversiteler ve Akademide Mobbing: Doğrulanmış Nicel Saha Anketleri ve Yaygınlık Bulguları — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Saha İstihbaratı</span><span aria-hidden="true">/</span><span>Türkiye&#x27;de Üniversiteler ve Akademide Mobbing: Doğrulanmış Nicel Saha Anketleri ve Yaygınlık Bulguları</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Saha İstihbaratı</span>
+            <span class="source-pill">saha-istihbarati/saha-anketleri-ve-nicel-bulgular.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-yönetici-özeti-ölçüm-türüne-göre-yaygınlık-bandı">1. Yönetici Özeti: Ölçüm Türüne Göre Yaygınlık Bandı</a></li>
+<li class="toc-h2"><a href="#2-sendika-meslek-örgütü-ve-dernek-saha-anketleri">2. Sendika, Meslek Örgütü ve Dernek Saha Anketleri</a></li>
+<li class="toc-h2"><a href="#3-geniş-ve-çoklu-örneklemli-akademik-tıpta-uzmanlık-nicel-çalışmaları-20112026">3. Geniş ve Çoklu Örneklemli Akademik / Tıpta Uzmanlık Nicel Çalışmaları (2011–2026)</a></li>
+<li class="toc-h3"><a href="#31-ikincil-sentez-ve-nitel-destek-notları-csv-dışı">3.1. İkincil Sentez ve Nitel Destek Notları (CSV Dışı)</a></li>
+<li class="toc-h2"><a href="#4-resmî-başvuru-hattı-kıyas-bağlamı-alo-170">4. Resmî Başvuru Hattı Kıyas Bağlamı (ALO 170)</a></li>
+<li class="toc-h2"><a href="#5-metodolojik-karşılaştırma-notu-oranlar-neden-1268-ile-93-arasında-değişiyor">5. Metodolojik Karşılaştırma Notu: Oranlar Neden %12,68 ile %93 Arasında Değişiyor?</a></li>
+<li class="toc-h2"><a href="#6-makinece-okunabilir-özet-tablo-csv-aktarımına-hazır">6. Makinece Okunabilir Özet Tablo (CSV Aktarımına Hazır)</a></li>
+</ul></details>
+          <h1 id="türkiyede-üniversiteler-ve-akademide-mobbing-doğrulanmış-nicel-saha-anketleri-ve-yaygınlık-bulguları">Türkiye'de Üniversiteler ve Akademide Mobbing: Doğrulanmış Nicel Saha Anketleri ve Yaygınlık Bulguları <a class="heading-anchor" href="#türkiyede-üniversiteler-ve-akademide-mobbing-doğrulanmış-nicel-saha-anketleri-ve-yaygınlık-bulguları" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p><strong>Derleme Tarihi:</strong> 21 Aralık 2026<br><strong>Kapsam:</strong> Sendika, meslek örgütü ve dernek saha anketleri (ÖGESEN, TTB, Türkiye Kamu-Sen, ÖGEDER, Türk Eğitim-Sen, Eğitim-Bir-Sen/EBSAM) ile geniş/çoklu örneklemli akademik ve tıpta uzmanlık nicel yaygınlık çalışmaları (2011–2026).<br><strong>İlişkili Dosyalar:</strong> Hakemli literatürün kavramsal özeti için <a href="../arastirmalar/turkiye-akademik-literatur-taramasi.html">turkiye-akademik-literatur-taramasi.md</a>, kamu başvuru kanalları (ALO 170, KDK, TİHEK, TBMM) için <a href="resmi-sikayet-istatistikleri.html">resmi-sikayet-istatistikleri.md</a> dosyalarına bakınız.<br><strong>Doğrulama ve Etik İlkesi:</strong> Bu raporda <strong>hiçbir uydurma sayı, tahminî örneklem, kırık/hayali URL veya kişisel veri (PII)</strong> yer almamaktadır. Kaynak özetinde veya doğrulanan tam kayıtta teyit edilemeyen her metrik <code>—</code> ile bırakılmıştır. Kesişimsel veya genel kamu/MEB verileri yalnızca yükseköğretim için <strong>kıyas (benchmark)</strong> amacıyla ayrı işaretlenmiştir.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-yönetici-özeti-ölçüm-türüne-göre-yaygınlık-bandı">1. Yönetici Özeti: Ölçüm Türüne Göre Yaygınlık Bandı <a class="heading-anchor" href="#1-yönetici-özeti-ölçüm-türüne-göre-yaygınlık-bandı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Türkiye'de yükseköğretim ve bağlantılı akademik/eğitim/sağlık ortamlarında ölçülen mobbing yaygınlığı, kullanılan <strong>örneklem çerçevesi</strong> ve <strong>ölçüm yöntemine</strong> göre dramatik biçimde değişmektedir:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Ölçüm Kategorisi</th><th style="text-align:left">Doğrulanan Örneklem Aralığı</th><th style="text-align:left">Bildirilen Yaygınlık / Baskı Bandı</th><th style="text-align:left">Öne Çıkan Yapısal Bulgular</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Sendika / Dernek Öz-Bildirim Anketleri (Akademi)</strong></td><td style="text-align:left"><code>N = 1.890</code> – <code>5.000+</code></td><td style="text-align:left">Doğrudan <strong>%37</strong> (+ <strong>%28</strong> kısmen); tekil davranış bazında <strong>%62,5 – %88</strong></td><td style="text-align:left">Kadro güvencesizliği ve mobbing en büyük sorun (<strong>%50</strong>); etik ihlal bildirmeme (<strong>%67</strong>)</td></tr>
+<tr><td style="text-align:left"><strong>Meslek Örgütü Asistan Hekim Anketi (TTB)</strong></td><td style="text-align:left"><code>N = 515</code></td><td style="text-align:left">Yasadışı nöbete itiraz edenlerde <strong>%93</strong> mobbing</td><td style="text-align:left">Korkudan susma (<strong>%82</strong>); en az bir kez istifa düşüncesi (<strong>%68</strong>); muhatap bulamama (<strong>%73</strong>)</td></tr>
+<tr><td style="text-align:left"><strong>Çoklu Üniversite / Akademik Kesitsel Çalışmalar</strong></td><td style="text-align:left"><code>N = 90</code> – <code>568</code></td><td style="text-align:left"><strong>%26</strong> – <strong>%66,8</strong></td><td style="text-align:left">Yönetici fail oranı (<strong>%68,8</strong>, Öztürk 2019); sessiz kalma (<strong>%55,6</strong>); ayrılma isteği (<strong>%24,4</strong>)</td></tr>
+<tr><td style="text-align:left"><strong>Tıpta Uzmanlık (Hakemli Anketler)</strong></td><td style="text-align:left"><code>N = 101</code> – <code>406</code></td><td style="text-align:left"><strong>%12,68</strong> (+ <strong>%12,70</strong> kararsız) – <strong>%69,3</strong></td><td style="text-align:left">Anesteziyoloji asistanlarında depresyon <strong>%18</strong>, intihar girişimi <strong>%2</strong>; aile hekimliğinde kariyer engeli <strong>%24,13</strong></td></tr>
+<tr><td style="text-align:left"><strong>Genel Kamu ve MEB Kıyas Verileri</strong></td><td style="text-align:left"><code>N = 1.024</code> – <code>11.529</code></td><td style="text-align:left"><strong>%47,9</strong> – <strong>%80</strong></td><td style="text-align:left">Kamu genelinde siyasi/ideolojik ayrımcılık (<strong>%40,2</strong>); kadın eğitim çalışanlarında cam tavan (<strong>%60,8</strong>)</td></tr>
+<tr><td style="text-align:left"><strong>Resmî Başvuru Hattı Kıyas Payı (ALO 170)</strong></td><td style="text-align:left"><code>144.392</code> – <code>145.308</code> kümülatif başvuru</td><td style="text-align:left">Kamu içi başvuruların <strong>%6,85</strong>'i üniversite personeli</td><td style="text-align:left">Özel sektör <strong>%81</strong>, kamu <strong>%19</strong>; kamuda hastane (<strong>%16,64</strong>) ve MEB'in (<strong>%12</strong>) ardından 3. sırada</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="2-sendika-meslek-örgütü-ve-dernek-saha-anketleri">2. Sendika, Meslek Örgütü ve Dernek Saha Anketleri <a class="heading-anchor" href="#2-sendika-meslek-örgütü-ve-dernek-saha-anketleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu bölüm, <a href="../arastirmalar/turkiye-akademik-literatur-taramasi.html">turkiye-akademik-literatur-taramasi.md</a> dosyasında yer almayan sivil toplum, sendika ve meslek örgütü kaynaklı geniş örneklemli nicel saha verilerini bir araya getirmektedir.</p>
+
+<p>| Yıl | Kurum / Araştırma | Hedef Grup (Kapsam) | Örneklem (<code>N</code>) | Ölçek / Yöntem | Doğrulanan Oranlar (Yaygınlık, Yönetici/Fail, Sessizlik, Ayrılma Niyeti vb.) | Doğrulanan URL | | :-: | :--- | :--- | :---: | :--- | :--- | :--- | | <strong>2018</strong> | <strong>ÖGESEN &amp; Hitit Üniversitesi</strong> — <em>Akademik Mobbing ve Akademik Etik Saha Çalışması</em> ("Sosyal Diyaloğun İnşasında Entelektüel Çaba" AB Projesi; uygulama: Haz 2017–Mar 2018) | Akademisyenler (971 E, 919 K; 1.180 Arş. Gör., 364 Öğr. Gör., 255 Dr. Öğr. Üyesi, 69 Doç., 22 Prof.) | <code>1.890</code> | Çevrim içi saha anketi (AB projesi kapsamında davranışsal ve etik maddeler) | Tekil davranışlar: dedikodu <strong>%88</strong>, söz kesme <strong>%75</strong>, yetenek altı iş verme <strong>%72</strong>, hocalar tarafından azarlanma <strong>%63</strong>, sözlü tehdit <strong>%62,5</strong>. Etik ihlal tanıklığı <strong>%50</strong>; etik ihlal tespit edip <strong>şikâyette bulunmama / sessiz kalma: %67</strong>. Yönetici fail/ayrılma niyeti: <code>—</code> | <a href="https://www.ogesen.org.tr/akademide-mobbing-de-var-akademik-etik-ihlali-de-var/" target="_blank" rel="noopener noreferrer">ogesen.org.tr</a> <br> <a href="https://hitit.edu.tr/tr/itbf/sosyal-diyalogun-insasinda-entelektuel-caba-projesinin-kapanis-toplantisi-gerceklestirildi" target="_blank" rel="noopener noreferrer">hitit.edu.tr</a> | | <strong>2017</strong> | <strong>TTB Asistan ve Genç Uzman Hekim Kolu</strong> — <em>Tıpta Uzmanlık Eğitimi Anketi</em> | Asistan hekimler / tıpta uzmanlık öğrencileri (Türkiye geneli) | <code>515</code> | Çok merkezli çevrim içi meslek örgütü anketi | Yasal dışı/gün aşırı nöbet tutan <strong>%53</strong>; bunun yasadışı olduğunu bilen <strong>%82</strong>. <strong>İtiraz edip mobbinge maruz kalan: %93</strong>. İtiraz etmeyip <strong>mobbing korkusuyla susan: %82</strong>. Sağlıksız koşullarda çalışan <strong>%81</strong>, muhatap bulamayan <strong>%73</strong>, uzmanlık eğitimini yetersiz bulan <strong>%55</strong>, <strong>en az bir kez istifa etmeyi düşünen: %68</strong>. | <a href="https://www.birgun.net/haber/asistanlarin-sorunlari-mobbing-angarya-siddet-dusuk-ucret-153065" target="_blank" rel="noopener noreferrer">birgun.net</a> | | <strong>2015</strong> | <strong>ÖGESEN</strong> — <em>Akademisyen Sorunları Anketi</em> | Akademik personel (193 üniversite) | <code>5.000+</code> <em>(kesin tam sayı haberde verilmedi)</em> | Ulusal çevrim içi sendika anketi | Hak edilen kadroların verilmemesi ve buna bağlı <strong>mobbingi en büyük sorun olarak gören: %50</strong>; en önemli üç sorundan biri olarak gören: <strong>%80</strong> (seçimlerde oy hakkı olmaması %14, eş durumu %13). Doğrudan maruziyet/sessiz kalma/ayrılma: <code>—</code> | <a href="https://www.hurriyet.com.tr/egitim/akademisyenlerin-en-onemli-sorunu-mobbing-40028200" target="_blank" rel="noopener noreferrer">hurriyet.com.tr</a> | | <strong>2014</strong> | <strong>ÖGEDER (Öğretim Elemanları Derneği)</strong> — <em>Akademisyenlik Tanımı Anketi</em> | Akademisyenler (farklı unvanlar) | <code>1.955</code> | Çevrim içi dernek anketi (öz-bildirim) | <strong>Doğrudan mobbing mağduru: %37</strong>; <strong>kısmen maruz kalan: %28</strong>; uğramadığını belirten: <strong>%35</strong>. Yurt dışında görev yapmak isteyen: <strong>%84</strong>. Maaş memnuniyetsizliği: <strong>%88</strong> (memnun: %1). Çocuklarının akademisyen olmasını istemeyen: <strong>%61</strong>. Yönetici fail/sessiz kalma: <code>—</code> | <a href="https://www.hurriyet.com.tr/egitim/akademisyenlerin-yuzde-37-si-mobbing-magduru-26939033" target="_blank" rel="noopener noreferrer">hurriyet.com.tr</a> | | <strong>2020</strong> | <strong>Türkiye Kamu-Sen &amp; Mobbing ile Mücadele Derneği</strong> — <em>Kamuda Mobbing Araştırması</em> <em>(Kıyas / Genel Kamu)</em> | Kamu çalışanları (%66 E, %34 K; ort. yaş 38) | <code>1.175</code> | Elektronik ortamda sendika anketi | Meslek yaşamında <strong>mobbinge uğrayan: %80</strong>. Siyasi/ideolojik görüş nedeniyle ayrımcılık: <strong>%40,2</strong>. Cinsel içerikli davranış/taciz: <strong>%10,6</strong>. En yüksek maruziyet sağlık çalışanlarında. Yönetici fail/sessiz kalma/ayrılma: <code>—</code> | <a href="https://www.gazeteruzgarli.com/kamuda-calisanlarin-yuzde-80i-mobbinge-ugruyor/" target="_blank" rel="noopener noreferrer">gazeteruzgarli.com</a> <br> <a href="https://www.turkegitimsen.org.tr/haberler/turkiye-kamu-sen-mobbing-ile-mucadele-paneli-duzenledi" target="_blank" rel="noopener noreferrer">turkegitimsen.org.tr</a> | | <strong>2009</strong> | <strong>Türk Eğitim-Sen &amp; Gazi Üniversitesi</strong> — <em>Üniversiteler Sorunu ve Üniversite Çalışanları Araştırması</em> <em>(Tarihsel Zemin)</em> | Akademik (%88,3) ve idari (%11,7) personel (12 il; Arş. Gör. %49,7) | <code>1.130</code> | Saha anketi (12 ilde akademik/idari personel taraması) | Katılımcı dağılımı: %58,8 E, %41,2 K. <em>Not:</em> Yayın özetinde doğrudan mobbing yaygınlık yüzdesi raporlanmadığı için oranlar doğrulanamamıştır: <code>—</code> | <a href="https://www.turkegitimsen.org.tr/haberler/universiteler-sorunu-ve-universite-calisanlari-arastirmasi" target="_blank" rel="noopener noreferrer">turkegitimsen.org.tr</a> | | <strong>2015</strong> | <strong>Eğitim-Bir-Sen / EBSAM &amp; Kadınlar Komisyonu</strong> — <em>Kadın Öğretmenlerin Mobbing Algısı ve Tecrübesi</em> <em>(Kıyas / MEB)</em> | Kadın öğretmenler (MEB, 12 İBBS Düzey-1 ili) | <code>1.024</code> <em>(bazı kaynaklarda 1.025)</em> | Yüz yüze anket (TÜİK İBBS Düzey-1 tabakalı örneklem) | <strong>Mobbinge maruz kalma: %47,9</strong>; maruz kalanlarda <strong>en az haftada bir: %43,7</strong>; <strong>6 aydan uzun sürme: %77,8</strong>. Yönetici fail/sessiz kalma/ayrılma: <code>—</code> | <a href="https://www.ebs.org.tr/haber/kadin-ogretmenlerin-mobbing-algisi-arastirmasini-acikladik/3026" target="_blank" rel="noopener noreferrer">ebs.org.tr</a> | | <strong>2021</strong> | <strong>Türk Eğitim-Sen</strong> — <em>Kadın Eğitim Çalışanı Olmak Anketi</em> <em>(Kıyas / Eğitim)</em> | Kadın eğitim çalışanları (Şubat 2021) | <code>11.529</code> | Web tabanlı sendika anketi (sendika + 13 site) | <strong>Meslek hayatında mobbing: %57</strong>; cam tavan sendromu: <strong>%60,8</strong>; çalışma hayatında şiddet: <strong>%43,9</strong>. Yönetici fail/sessiz kalma/ayrılma: <code>—</code> | <code>—</code> <em>(Doğrudan haber URL'si 21.12.2026 kontrolünde HTTP 404 döndü; veriler arama dizininde teyit edildi)</em> |</p>
+
+<blockquote>
+<p>[!NOTE] <strong>ÖGEDER vs. ÖGESEN ayrımı:</strong> Basında zaman zaman birbirine karıştırılsa da <code>N = 1.955</code> örneklemli <strong>"Akademisyenlik Tanımı"</strong> anketi (2014; %37 doğrudan, %28 kısmen) <strong>ÖGEDER</strong>'e; <code>N = 5.000+</code> örneklemli <strong>193 üniversite</strong> anketi (2015; %50 en büyük sorun) ve <code>N = 1.890</code> örneklemli <strong>Hitit Üniversitesi AB projesi</strong> (2018) ise <strong>ÖGESEN</strong>'e aittir.</p>
+</blockquote>
+
+<blockquote>
+<p>[!NOTE] <strong>Eğitim-Sen, Barolar (TBB/İstanbul/Ankara/İzmir) ve Sağlık Sendikaları Notu:</strong> Tarama kapsamında <strong>Eğitim-Sen</strong>'in 50/d güvencesizliği temalı nitel/hukuki raporları, <strong>baroların</strong> stajyer avukat çalıştay raporları ve <strong>İstanbul/Ankara Tabip Odaları</strong> açıklamaları incelenmiş; ancak yükseköğretim/akademi odağında bağımsız, tam örneklem (<code>N</code>) ve mobbing yüzdesi birlikte doğrulanmış bir nicel anket özeti açık web sonuçlarında teyit edilemediği için tabloya tahminî kayıt eklenmemiştir.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="3-geniş-ve-çoklu-örneklemli-akademik-tıpta-uzmanlık-nicel-çalışmaları-20112026">3. Geniş ve Çoklu Örneklemli Akademik / Tıpta Uzmanlık Nicel Çalışmaları (2011–2026) <a class="heading-anchor" href="#3-geniş-ve-çoklu-örneklemli-akademik-tıpta-uzmanlık-nicel-çalışmaları-20112026" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Aşağıdaki tablo, özellikle <strong>2018–2026 yeni dönem</strong> ve <strong>tıpta uzmanlık / çoklu üniversite</strong> nicel bulgularını derler; <a href="../arastirmalar/turkiye-akademik-literatur-taramasi.html">turkiye-akademik-literatur-taramasi.md</a> dosyasında yer alan kilit çalışmalar yalnızca <strong>çapraz kıyas</strong> gerektiğinde <code>[LT]</code> etiketiyle işaretlenmiştir.</p>
+
+<p>| Yıl | Yazar / Dergi | Hedef Grup | Örneklem (<code>N</code>) | Ölçek / Yöntem | Doğrulanan Oranlar / İstatistiksel Bulgular | Doğrulanan URL / DOI | | :-: | :--- | :--- | :---: | :--- | :--- | :--- | | <strong>2026</strong> | <strong>Sezgin, Kaplan, Çoşkun, Eryıldırım, Kaçar ve Kaya</strong> — <em>BMC Medical Education</em> | Aile hekimliği asistan hekimleri (Türkiye geneli) | <code>406</code> | Çevrim içi kesitsel yaygınlık anketi; modifiye Mobbing Ölçeği (5 alt boyut) | <strong>Aktif mobbing: %12,68</strong>; <strong>kararsız: %12,70</strong>. Alt boyutlar: işe bağlılıkta azalma <strong>%34,69</strong>, iş ve kariyer engelleri <strong>%24,13</strong> (Sağlık Bilimleri Üniversitesi hastanelerinde daha yüksek). Cinsiyet/kıdemle anlamlı fark yok. Yönetici fail/ayrılma: <code>—</code> | <a href="https://doi.org/10.1186/s12909-026-09352-y" target="_blank" rel="noopener noreferrer">DOI: 10.1186/s12909-026-09352-y</a> <br> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13281439/" target="_blank" rel="noopener noreferrer">PMC13281439</a> <br> <a href="https://pubmed.ncbi.nlm.nih.gov/42067821/" target="_blank" rel="noopener noreferrer">PMID: 42067821</a> | | <strong>2026</strong> | <strong>Bilgiç, Ay, Ulaşlı Kaban ve Arıkan</strong> <code>[LT]</code> — <em>Journal of Advanced Nursing</em>, 82(6) | Hemşirelik ve ebelik akademisyenleri | <code>209</code> | Çevrim içi kesitsel; <strong>AYMÖ (AMS)</strong> + Sessiz İstifa Tutum Ölçeği (<strong>QQAS</strong>) | Mobbing ile <strong>sessiz istifa</strong> tutumları arasında güçlü pozitif ilişki (<code>t = 24,239, p &lt; 0,001</code>). Erken kariyer ve doktora öğrencileri daha kırılgan. Yaygınlık %: <code>—</code> | <a href="https://doi.org/10.1111/jan.70257" target="_blank" rel="noopener noreferrer">DOI: 10.1111/jan.70257</a> <br> <a href="https://pubmed.ncbi.nlm.nih.gov/41093445/" target="_blank" rel="noopener noreferrer">PMID: 41093445</a> | | <strong>2026</strong> | <strong>Özcan, Erden ve Çiftçi</strong> <code>[LT]</code> — <em>BMC Medical Education</em> | Lisansüstü hemşirelik öğrencileri | <code>209</code> <em>(+20 nitel)</em> | Karma yöntem (nicel anket + Colaizzi fenomenoloji) | Doktora öğrencileri ve araştırma görevlilerinde anlamlı biçimde daha yüksek toplam mobbing puanı; yöneticiler ve kıdemli akademisyenler başlıca fail. Yaygınlık %: <code>—</code> | <a href="https://doi.org/10.1186/s12909-026-09561-5" target="_blank" rel="noopener noreferrer">DOI: 10.1186/s12909-026-09561-5</a> <br> <a href="https://pubmed.ncbi.nlm.nih.gov/42237116/" target="_blank" rel="noopener noreferrer">PMID: 42237116</a> | | <strong>2024</strong> | <strong>Duman ve Şahin</strong> <code>[LT]</code> — <em>Yükseköğretim Dergisi</em> | İdari personel (devlet üniversiteleri; evren <code>169.322</code>) | <code>928</code> | Nicel tarama; <strong>Korku Kültürü Ölçeği</strong> | Yönetici korkusu ortalama "bazen", meslektaş ve yasal süreç korkusu "nadiren" düzeyinde. Mobbing %: <code>—</code> | <a href="https://doi.org/10.53478/yuksekogretim.1159129" target="_blank" rel="noopener noreferrer">DOI: 10.53478/yuksekogretim.1159129</a> | | <strong>2022</strong> | <strong>Yücel ve Yurdakul</strong> — <em>MANAS Sosyal Araştırmalar Dergisi</em>, 11(2), 657–671 | Kadın akademisyenler (İç Anadolu kamu üniversiteleri) | <code>201</code> | Nicel anket (SPSS 21); mobbing algısı ve akademik yabancılaşma | Mobbing algısı ile <strong>akademik yabancılaşma</strong> arasında pozitif yönlü anlamlı ilişki; yaş, unvan ve kıdeme göre anlamlı fark. Yüzde yaygınlık: <code>—</code> | <a href="https://doi.org/10.33206/mjss.983212" target="_blank" rel="noopener noreferrer">DOI: 10.33206/mjss.983212</a> | | <strong>2020</strong> | <strong>Tepe, Eti ve Çabuk</strong> — <em>Avrasya Sosyal ve Ekonomi Araştırmaları Dergisi (ASEAD)</em>, 7(5), 483–498 | Akademisyenler (İstanbul; 197 devlet, 371 vakıf) | <code>568</code> | Nicel kesitsel anket (mobbing algısı ve İSG eğitimi) | Mobbing olgusu yaş, medeni durum ve unvana göre anlamlı farklılık göstermektedir. Yüzde yaygınlık/fail/ayrılma: <code>—</code> | <a href="https://dergipark.org.tr/tr/pub/asead/article/737161" target="_blank" rel="noopener noreferrer">dergipark.org.tr/.../737161</a> | | <strong>2020</strong> | <strong>Atalay ve Doğan</strong> — <em>Anemon</em>, 8(6), 1729–1741 <em>(Kıyas / Kamu+Özel)</em> | İstanbul kamu ve özel sektör çalışanları | <code>238</code> | Nicel kesitsel; depresyon aracı rolü modeli | Mobbingin <strong>işten ayrılma niyeti</strong> üzerindeki etkisinde depresyonun aracı rolü incelenmiştir. Yüzde yaygınlık: <code>—</code> | <a href="https://doi.org/10.18506/anemon.632948" target="_blank" rel="noopener noreferrer">DOI: 10.18506/anemon.632948</a> | | <strong>2019</strong> | <strong>Öztürk</strong> <code>[LT]</code> — <em>IBAD Sosyal Bilimler Dergisi</em> | Akademisyenler (devlet üniversitesi; %57 K) | <code>90</code> | Nicel; <strong>AYMÖ</strong> + <strong>Maslach Tükenmişlik Ölçeği (MTÖ)</strong> | <strong>Daha önce mobbinge maruz kalma: %54,4</strong>; <strong>yönetici fail (bölüm bşk./müdür/dekan): %68,8</strong>; <strong>sessiz kalma: %55,6</strong>; <strong>işi bırakma isteği: %24,4</strong>. Kıdem yılı ile mobbing (<code>p = 0,017</code>) ve tükenmişlik (<code>p = 0,001</code>) anlamlı ilişkili. | <a href="https://doi.org/10.21733/ibad.618393" target="_blank" rel="noopener noreferrer">DOI: 10.21733/ibad.618393</a> | | <strong>2017</strong> | <strong>Seçkin-Çelik ve Minibaş-Poussard</strong> <code>[LT]</code> — <em>Finans Politik &amp; Ekonomik Yorumlar</em>, 54(629) | Arş. Gör. (%70,7) ve Dr. Öğr. Üyesi (3 büyük il; %68 devlet, %32 vakıf) | <code>481</code> | <strong>NAQ-R</strong> + WAR-Q temelli 35 maddelik 5'li Likert | <strong>Kariyer boyu mobbing: ~%26</strong>. Failler ağırlıklı hiyerarşik üstler. Devlet üniversitelerinde vakıfa göre anlamlı düzeyde daha yüksek. Sessizlik/ayrılma: <code>—</code> | <a href="https://dergipark.org.tr" target="_blank" rel="noopener noreferrer">dergipark.org.tr</a> <em>(DOI atanmamış)</em> | | <strong>2016</strong> | <strong>Çögenli ve Asunakutlu</strong> — <em>Erzincan Üni. SBE Dergisi</em>, 9(1), 17–32 | Akademisyenler (ADIM Konsorsiyumu, 10 devlet üniversitesi) | <code>400</code> | Nicel anket; <strong>AYMÖ</strong> / Leymann tipolojisi | <strong>Kariyer boyu mobbing: %66,8 (267/400)</strong> — <strong>168 doğrudan, 99 kısmen</strong>. Kadınlar ile düşük/güvencesiz unvanlarda (Öğr. Gör., Okutman, Uzman) profesörlere göre daha yüksek risk. Yönetici fail/sessizlik/ayrılma: <code>—</code> | <code>—</code> <em>(DergiPark kaydı arama dizininde teyitli; doğrudan makale linki HTTP 404 döndü)</em> | | <strong>2016</strong> | <strong>Aykut, Mercanoğlu Efe, Bayraktar vd.</strong> — <em>Turk J Anaesthesiol Reanim</em>, 44(4), 177–189 | Anesteziyoloji ve reanimasyon asistan hekimleri (Türkiye geneli) | <code>101</code> | Posta yoluyla kör/karıştırılmış anket | <strong>En az bir kez mobbing: %69,3</strong> (<code>70/101</code>); <strong>fiziksel mobbing: %5,9</strong>. Kadınlarda daha sık. Yeni başlayan psikosomatik/psikiyatrik belirtiler: <strong>ağır depresyon %18</strong>, bağımlılık <strong>%16</strong>, şiddet eğilimi <strong>%15</strong>, panik atak <strong>%8</strong>, kaza artışı <strong>%7</strong>, <strong>intihar girişimi %2</strong>. | <a href="https://doi.org/10.5152/TJAR.2016.79446" target="_blank" rel="noopener noreferrer">DOI: 10.5152/TJAR.2016.79446</a> <br> <a href="https://pubmed.ncbi.nlm.nih.gov/27909591/" target="_blank" rel="noopener noreferrer">PMID: 27909591</a> <br> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5019868/" target="_blank" rel="noopener noreferrer">PMC5019868</a> | | <strong>2011</strong> | <strong>Dikmetaş, Top ve Ergin</strong> — <em>Türk Psikiyatri Dergisi</em>, 22(3), 137–149 | Asistan hekimler (Ondokuz Mayıs Üni. Hastanesi; evren <code>510</code>, yanıt <code>%52,94</code>) | <code>270</code> | <strong>LIPT</strong> + <strong>Maslach Tükenmişlik Ölçeği</strong> (tüm evrene uygulama) | Mobbing ort. <code>1,97</code>, duygusal tükenme <code>2,97</code>, duyarsızlaşma <code>2,95</code>, kişisel başarı <code>2,94</code>; branşlar arası anlamlı fark. Mobbing, tükenmişlik alt boyutlarının anlamlı yordayıcısıdır. Yüzde yaygınlık: <code>—</code> | <a href="https://pubmed.ncbi.nlm.nih.gov/21870303/" target="_blank" rel="noopener noreferrer">PMID: 21870303</a> |</p>
+
+<h3 id="31-ikincil-sentez-ve-nitel-destek-notları-csv-dışı">3.1. İkincil Sentez ve Nitel Destek Notları (CSV Dışı) <a class="heading-anchor" href="#31-ikincil-sentez-ve-nitel-destek-notları-csv-dışı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Erdemir (2019)</strong> (<em>Yükseköğretim Dergisi</em>, <code>DOI: 10.2399/yod.18.034</code>): YÖK Ulusal Tez Merkezi'ndeki 26 lisansüstü tezin (2006–2016) sentezinde bildirilen mağduriyet oranları <strong>%4 ile %100</strong> arasında değişmektedir.</li>
+<li><strong>Ulu ve Küsmez (2020)</strong> (<em>MEYAD Akademi</em>, içerik analizi): Literatür aktarımı olarak <em>"akademik alanda mobbing olduğunu düşünenlerin"</em> devlet üniversitelerinde <strong>%79,1</strong>, vakıf üniversitelerinde <strong>%69,6</strong> olduğunu belirtmektedir (birincil saha anketi olmadığı için yukarıdaki nicel tabloya dahil edilmemiştir).</li>
+<li><strong>Evcen Temelli ve Güven (2021)</strong> (<em>Kesit Akademi</em>, <code>DOI: 10.29228/kesit.48461</code>): <code>N = 52</code> öğretim elemanıyla yürütülen nitel durum çalışması, örgütsel sessizliğin temel gerekçelerini (yönetim eksiklikleri, kayırmacılık, savunma stratejisi olarak susma) belgelemektedir.</li>
+</ul>
+
+<hr>
+
+<h2 id="4-resmî-başvuru-hattı-kıyas-bağlamı-alo-170">4. Resmî Başvuru Hattı Kıyas Bağlamı (ALO 170) <a class="heading-anchor" href="#4-resmî-başvuru-hattı-kıyas-bağlamı-alo-170" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Detaylı yıllık seriler, KDK, TİHEK ve TBMM verileri <a href="resmi-sikayet-istatistikleri.html">resmi-sikayet-istatistikleri.md</a> raporunda yer almaktadır. Saha anketleriyle karşılaştırma açısından doğrulanmış kritik özet:</p>
+
+<ul>
+<li><strong>19 Mart 2011 – 30 Kasım 2024:</strong> Toplam <strong>144.392</strong> mobbing başvurusu — <strong>%81 özel sektör</strong>, <strong>%19 kamu sektörü</strong>. Kamu içi sıralamada: hastane/sağlık <strong>%16,64</strong>, MEB personeli <strong>%12</strong>, <strong>üniversite personeli %6,85</strong> (<a href="https://www.hurriyet.com.tr/ik/mobbinge-karsi-kalkan-devrede-42753279" target="_blank" rel="noopener noreferrer">hurriyet.com.tr</a>, 06.04.2025; <a href="https://www.muglagazetesi.com.tr/gundem/mobbingden-en-cok-sikayetci-cikan-erkekler-oldu-oranlar-sasirtti-177936h" target="_blank" rel="noopener noreferrer">muglagazetesi.com.tr</a>, 13.03.2025).</li>
+<li><strong>19 Mart 2011 – 2024 sonu:</strong> Kümülatif başvuru <strong>145.308</strong> (<a href="https://www.aa.com.tr/tr/gundem/alo-170-mobbing-sikayetiyle-145-bin-kez-caldi/3502619" target="_blank" rel="noopener noreferrer">aa.com.tr</a>, 07.03.2025).</li>
+<li><strong>Kırılma Noktası:</strong> Öz-bildirim anketlerinde <code>%37–%69</code> bandında ölçülen mağduriyet ile kamu içi ALO 170 başvurularında üniversite personelinin <code>%6,85</code>'lik payı arasındaki büyük makas, <strong>yüksek sessiz kalma (%55,6–%82)</strong> ve <strong>etik ihlal bildirmeme (%67)</strong> oranlarıyla birlikte okunmalıdır.</li>
+</ul>
+
+<hr>
+
+<h2 id="5-metodolojik-karşılaştırma-notu-oranlar-neden-1268-ile-93-arasında-değişiyor">5. Metodolojik Karşılaştırma Notu: Oranlar Neden %12,68 ile %93 Arasında Değişiyor? <a class="heading-anchor" href="#5-metodolojik-karşılaştırma-notu-oranlar-neden-1268-ile-93-arasında-değişiyor" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>İncelenen çalışmalarda raporlanan yaygınlık oranlarının <code>12,68%</code> (Sezgin vd., 2026) ile <code>93%</code> (TTB, 2017) arasında değişmesi çelişkili değil, <strong>ölçüm tasarımındaki beş temel farkın</strong> sonucudur:</p>
+
+<ol>
+<li><strong>Öz-bildirim (<em>self-labeling</em>) vs. davranışsal envanter (<em>behavioral inventory</em>):</strong>
+<ul>
+<li>ÖGEDER (2014) gibi <em>"mobbinge uğradınız mı?"</em> biçimindeki tek maddelik öz-bildirim soruları düşük/orta oran verir (<code>%37</code> doğrudan) çünkü katılımcı davranışın hukuki/kavramsal tanımını bilmeyebilir veya "mağdur" etiketini reddedebilir.</li>
+<li>ÖGESEN &amp; Hitit Üni. (2018) gibi somut davranışları (<em>dedikodu, söz kesme, yetenek altı iş, azarlanma</em>) tek tek soran envanterler <code>%62,5–%88</code> bandına çıkar.</li>
+<li>Tıpkı Leymann ölçütünde olduğu gibi sıklık ve süre şartı (<strong>en az haftada 1 kez ve ≥6 ay</strong>) uygulandığında oran keskin biçimde düşer.</li>
+</ul></li>
+<li><strong>Koşullu alt grup paydası (TTB %93 örneği):</strong>
+<ul>
+<li>TTB (2017) anketindeki <strong>%93</strong> oranı tüm asistan hekimlerin genel mobbing oranı değil, <em>yalnızca yasadışı/gün aşırı nöbet koşullarına <strong>itiraz eden</strong> alt grubun</em> mobbing görme oranıdır. Benzer şekilde <strong>%82</strong> korku oranı da <em>itiraz etmeyen</em> alt gruba aittir. İstatistiksel karşılaştırmalarda genel prevalans ile koşullu oranlar aynı sütunda doğrudan toplanmamalı veya ortalanmamalıdır.</li>
+</ul></li>
+<li><strong>"Kısmen" ve "kararsız" kategorilerinin etkisi:</strong>
+<ul>
+<li>Çögenli ve Asunakutlu (2016) çalışmasında <code>400</code> akademisyenin <code>267</code>'si (<code>%66,8</code>) mobbing bildirmiş; bunun <code>168</code>'i (<code>%42,0</code>) doğrudan, <code>99</code>'u (<code>%24,8</code>) ise "kısmen" demiştir.</li>
+<li>ÖGEDER (2014) verisinde doğrudan (<code>%37</code>) + kısmen (<code>%28</code>) toplamı <code>%65</code>'tir.</li>
+<li>Sezgin vd. (2026) verisinde aktif mobbing (<code>%12,68</code>) ile kararsız (<code>%12,70</code>) toplamı <code>%25,38</code>'e ulaşmaktadır. Raporların yalnızca "evet" oranını mı yoksa "evet + kısmen" toplamını mı yayımladığı sonucu 1,5–2 kat değiştirir.</li>
+</ul></li>
+<li><strong>Örnekleme ve kendi kendini seçme yanlılığı (<em>self-selection bias</em>):</strong>
+<ul>
+<li>Sendika üyesi e-posta listeleri veya açık web anketleri (ÖGESEN, Türkiye Kamu-Sen, TTB) hak ihlali yaşamış veya sendikal farkındalığı yüksek katılımcıları daha fazla çekebilir; buna karşılık kurum içi/yüz yüze veya rektörlük izinli anketlerde (ör. Dikmetaş vd., 2011; Duman ve Şahin, 2024) misilleme kaygısı nedeniyle gerçek maruziyet <strong>düşük bildirilebilir</strong> (<em>under-reporting</em>).</li>
+</ul></li>
+<li><strong>Zaman penceresi ve kadro güvencesi farkı:</strong>
+<ul>
+<li><em>"Kariyeriniz boyunca hiç..."</em> (yaşam boyu prevalans; ör. Öztürk 2019, Aykut vd. 2016, Çögenli ve Asunakutlu 2016) soruları, <em>"son 6 ay / şu anki görev..."</em> (nokta/dönem prevalansı) sorularından doğal olarak çok daha yüksek oran üretir.</li>
+</ul></li>
+</ol>
+
+<hr>
+
+<h2 id="6-makinece-okunabilir-özet-tablo-csv-aktarımına-hazır">6. Makinece Okunabilir Özet Tablo (CSV Aktarımına Hazır) <a class="heading-anchor" href="#6-makinece-okunabilir-özet-tablo-csv-aktarımına-hazır" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<pre class="code-block" data-lang="csv"><code class="language-csv">yil,kurum_yazar,kategori,hedef_grup,orneklem_n,olcek_yontem,yayginlik_orani,kismen_veya_kararsiz,yonetici_fail_orani,sessiz_kalma_orani,ayrilma_istifa_orani,dogrulanan_url
+2026,&quot;Sezgin vd. (BMC Med Educ)&quot;,hakemli_makale,&quot;Aile hekimligi asistan hekimleri&quot;,406,&quot;Cevrim ici kesitsel; modifiye Mobbing Olcegi (5 boyut)&quot;,&quot;%12,68&quot;,&quot;%12,70&quot;,—,—,—,&quot;https://doi.org/10.1186/s12909-026-09352-y&quot;
+2026,&quot;Bilgic vd. (J Adv Nurs)&quot;,hakemli_makale,&quot;Hemsirelik ve ebelik akademisyenleri&quot;,209,&quot;Cevrim ici kesitsel; AYMO (AMS) + QQAS&quot;,—,—,—,—,&quot;Sessiz istifa t=24,239 p&lt;0,001&quot;,&quot;https://doi.org/10.1111/jan.70257&quot;
+2026,&quot;Ozcan vd. (BMC Med Educ)&quot;,hakemli_makale,&quot;Lisansustu hemsirelik ogrencileri&quot;,209,&quot;Karma yontem (nicel n=209 + nitel n=20)&quot;,—,—,&quot;Yonetici/kidemli baskin&quot;,—,—,&quot;https://doi.org/10.1186/s12909-026-09561-5&quot;
+2024,&quot;Duman ve Sahin (Yuksekogretim Dergisi)&quot;,hakemli_makale,&quot;Devlet univ. idari personel (evren 169322)&quot;,928,&quot;Nicel tarama; Korku Kulturu Olcegi&quot;,—,—,&quot;Yonetici korkusu en yuksek&quot;,—,—,&quot;https://doi.org/10.53478/yuksekogretim.1159129&quot;
+2022,&quot;Yucel ve Yurdakul (MANAS)&quot;,hakemli_makale,&quot;Kadin akademisyenler (Ic Anadolu kamu)&quot;,201,&quot;Nicel anket (SPSS 21); mobbing + yabancilasma&quot;,—,—,—,—,—,&quot;https://doi.org/10.33206/mjss.983212&quot;
+2021,&quot;Turk Egitim-Sen&quot;,sendika_anketi_kiyas_egitim,&quot;Kadin egitim calisanlari&quot;,11529,&quot;Web tabanli sendika anketi&quot;,&quot;%57,0&quot;,—,—,—,—,—
+2020,&quot;Turkiye Kamu-Sen &amp; Mobbing ile Mucadele Dernegi&quot;,sendika_anketi_kiyas_kamu,&quot;Kamu calisanlari (%66 E / %34 K)&quot;,1175,&quot;Elektronik sendika anketi&quot;,&quot;%80,0&quot;,—,—,—,—,&quot;https://www.gazeteruzgarli.com/kamuda-calisanlarin-yuzde-80i-mobbinge-ugruyor/&quot;
+2020,&quot;Tepe, Eti ve Cabuk (ASEAD)&quot;,hakemli_makale,&quot;Akademisyenler (197 devlet / 371 vakif)&quot;,568,&quot;Nicel kesitsel anket&quot;,—,—,—,—,—,&quot;https://dergipark.org.tr/tr/pub/asead/article/737161&quot;
+2020,&quot;Atalay ve Dogan (Anemon)&quot;,hakemli_makale_kiyas,&quot;Istanbul kamu ve ozel sektor calisanlari&quot;,238,&quot;Nicel kesitsel; depresyon araci rolu&quot;,—,—,—,—,&quot;Araci model anlamlilik&quot;,&quot;https://doi.org/10.18506/anemon.632948&quot;
+2019,&quot;Ozturk (IBAD)&quot;,hakemli_makale,&quot;Akademisyenler (devlet univ.)&quot;,90,&quot;Nicel; AYMO + Maslach Tukenmislik (MTO)&quot;,&quot;%54,4&quot;,—,&quot;%68,8&quot;,&quot;%55,6&quot;,&quot;%24,4&quot;,&quot;https://doi.org/10.21733/ibad.618393&quot;
+2018,&quot;OGESEN &amp; Hitit Universitesi&quot;,sendika_ab_projesi,&quot;Akademisyenler (971 E / 919 K)&quot;,1890,&quot;Cevrim ici saha anketi (davranissal + etik)&quot;,&quot;%62,5-%88,0 (tekil)&quot;,—,—,&quot;%67,0 (etik ihlal bildirmeme)&quot;,—,&quot;https://www.ogesen.org.tr/akademide-mobbing-de-var-akademik-etik-ihlali-de-var/&quot;
+2017,&quot;TTB Asistan ve Genc Uzman Hekim Kolu&quot;,meslek_orgutu_anketi,&quot;Asistan hekimler (Turkiye geneli)&quot;,515,&quot;Cevrim ici meslek orgutu anketi&quot;,&quot;%93,0 (itiraz edenlerde)&quot;,—,—,&quot;%82,0 (korkudan susma)&quot;,&quot;%68,0 (en az bir kez istifa dusuncesi)&quot;,&quot;https://www.birgun.net/haber/asistanlarin-sorunlari-mobbing-angarya-siddet-dusuk-ucret-153065&quot;
+2017,&quot;Seckin-Celik ve Minibas-Poussard&quot;,hakemli_makale,&quot;Ars. Gor. (%70,7) ve Dr. Ogr. Uyesi (3 il)&quot;,481,&quot;NAQ-R + WAR-Q temelli 35 madde&quot;,&quot;~%26,0&quot;,—,&quot;Hiyerarsik ustler baskin&quot;,—,—,&quot;https://dergipark.org.tr&quot;
+2016,&quot;Cogenli ve Asunakutlu (Erzincan SBE)&quot;,hakemli_makale,&quot;Akademisyenler (10 devlet univ. ADIM)&quot;,400,&quot;Nicel anket; AYMO / Leymann&quot;,&quot;%66,8 (42,0 dogrudan)&quot;,&quot;%24,8 (99/400)&quot;,—,—,—,—
+2016,&quot;Aykut vd. (TJAR)&quot;,hakemli_makale,&quot;Anesteziyoloji asistan hekimleri&quot;,101,&quot;Posta ile kor/karistirilmis anket&quot;,&quot;%69,3 (70/101)&quot;,—,—,—,&quot;%2,0 intihar girisimi / %18 depresyon&quot;,&quot;https://doi.org/10.5152/TJAR.2016.79446&quot;
+2015,&quot;OGESEN&quot;,sendika_anketi,&quot;Akademik personel (193 univ.)&quot;,5000+,&quot;Ulusal cevrim ici sendika anketi&quot;,&quot;%50,0 en buyuk sorun / %80,0 ilk uc sorun&quot;,—,—,—,—,&quot;https://www.hurriyet.com.tr/egitim/akademisyenlerin-en-onemli-sorunu-mobbing-40028200&quot;
+2015,&quot;Egitim-Bir-Sen / EBSAM&quot;,sendika_anketi_kiyas_meb,&quot;Kadin ogretmenler (MEB 12 il)&quot;,1024,&quot;Yuz yuze tabakali anket (IBBS Duzey-1)&quot;,&quot;%47,9&quot;,—,—,—,—,&quot;https://www.ebs.org.tr/haber/kadin-ogretmenlerin-mobbing-algisi-arastirmasini-acikladik/3026&quot;
+2014,&quot;OGEDER&quot;,dernek_anketi,&quot;Akademisyenler (Akademisyenlik Tanimi)&quot;,1955,&quot;Cevrim ici dernek anketi (oz-bildirim)&quot;,&quot;%37,0&quot;,&quot;%28,0 (kismen)&quot;,—,—,&quot;%84,0 yurt disinda gorev istegi&quot;,&quot;https://www.hurriyet.com.tr/egitim/akademisyenlerin-yuzde-37-si-mobbing-magduru-26939033&quot;
+2011,&quot;Dikmetas, Top ve Ergin (Turk Psikiyatri Derg)&quot;,hakemli_makale,&quot;Asistan hekimler (OMU; evren 510)&quot;,270,&quot;LIPT + Maslach Tukenmislik (MTO)&quot;,—,—,—,—,—,&quot;https://pubmed.ncbi.nlm.nih.gov/21870303/&quot;
+2009,&quot;Turk Egitim-Sen &amp; Gazi Univ.&quot;,sendika_anketi,&quot;Akademik (%88,3) ve idari (%11,7) (12 il)&quot;,1130,&quot;Cok illi saha anketi&quot;,—,—,—,—,—,&quot;https://www.turkegitimsen.org.tr/haberler/universiteler-sorunu-ve-universite-calisanlari-arastirmasi&quot;</code></pre>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="resmi-sikayet-istatistikleri.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Türkiye&#x27;de Mobbing ve Yükseköğretim Şikâyetlerine İlişkin Doğrulanmış Resmî İstatistikler</span></a><a class="pager-next" href="../rol-rehberleri/README.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Rol Bazlı Saha Rehberleri</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-yönetici-özeti-ölçüm-türüne-göre-yaygınlık-bandı">1. Yönetici Özeti: Ölçüm Türüne Göre Yaygınlık Bandı</a></li>
+<li class="toc-h2"><a href="#2-sendika-meslek-örgütü-ve-dernek-saha-anketleri">2. Sendika, Meslek Örgütü ve Dernek Saha Anketleri</a></li>
+<li class="toc-h2"><a href="#3-geniş-ve-çoklu-örneklemli-akademik-tıpta-uzmanlık-nicel-çalışmaları-20112026">3. Geniş ve Çoklu Örneklemli Akademik / Tıpta Uzmanlık Nicel Çalışmaları (2011–2026)</a></li>
+<li class="toc-h3"><a href="#31-ikincil-sentez-ve-nitel-destek-notları-csv-dışı">3.1. İkincil Sentez ve Nitel Destek Notları (CSV Dışı)</a></li>
+<li class="toc-h2"><a href="#4-resmî-başvuru-hattı-kıyas-bağlamı-alo-170">4. Resmî Başvuru Hattı Kıyas Bağlamı (ALO 170)</a></li>
+<li class="toc-h2"><a href="#5-metodolojik-karşılaştırma-notu-oranlar-neden-1268-ile-93-arasında-değişiyor">5. Metodolojik Karşılaştırma Notu: Oranlar Neden %12,68 ile %93 Arasında Değişiyor?</a></li>
+<li class="toc-h2"><a href="#6-makinece-okunabilir-özet-tablo-csv-aktarımına-hazır">6. Makinece Okunabilir Özet Tablo (CSV Aktarımına Hazır)</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

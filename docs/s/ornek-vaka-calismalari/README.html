@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bu dizindeki vakalar tek başına okunabileceği gibi, eğitim atölyelerinde veya bireysel hazırlıkta üç farklı amaçla kullanılabilir:">
+  <title>Örnek Vaka Çalışmaları (Kurgusal ve Anonim Uçtan Uca Rehberler) — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Örnek Vaka Çalışmaları</span><span aria-hidden="true">/</span><span>Örnek Vaka Çalışmaları (Kurgusal ve Anonim Uçtan Uca Rehberler)</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Örnek Vaka Çalışmaları</span>
+            <span class="source-pill">ornek-vaka-calismalari/README.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#vaka-indeks-tablosu">Vaka İndeks Tablosu</a></li>
+<li class="toc-h2"><a href="#okuma-ve-kullanım-rehberi">Okuma ve Kullanım Rehberi</a></li>
+<li class="toc-h2"><a href="#her-vaka-dosyasındaki-standart-8-bölüm">Her Vaka Dosyasındaki Standart 8 Bölüm</a></li>
+<li class="toc-h2"><a href="#ilgili-temel-dizinler">İlgili Temel Dizinler</a></li>
+</ul></details>
+          <h1 id="örnek-vaka-çalışmaları-kurgusal-ve-anonim-uçtan-uca-rehberler">Örnek Vaka Çalışmaları (Kurgusal ve Anonim Uçtan Uca Rehberler) <a class="heading-anchor" href="#örnek-vaka-çalışmaları-kurgusal-ve-anonim-uçtan-uca-rehberler" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p><strong>Açık Kurgusal ve Anonimlik Uyarısı:</strong> Bu dizindeki <strong>8 vaka çalışmasının tamamı tamamen kurgusal ve anonimdir.</strong> Hiçbir gerçek öğrenciyi, akademisyeni, idari personeli, topluluğu, üniversiteyi, mahkeme dosyasını veya olayı temsil etmez. Kullanılan tarihler, roller ve e-posta adresleri (<code>ad.soyad@ornek.edu.tr</code> vb.) yalnızca depodaki araçların, dilekçe iskeletlerinin ve çözüm tasarımlarının <strong>gerçek bir süreçte birlikte nasıl kullanılabileceğini</strong> göstermek için oluşturulmuş yer tutuculardır.</p>
+
+<p><strong>Hukuki Bilgilendirme:</strong> Bu metinler yalnızca eğitim, araştırma ve süreç farkındalığı amacı taşır; <strong>hukuki danışmanlık veya avukatlık hizmeti yerine geçmez.</strong> Herhangi bir resmî başvuru veya dava öncesinde yürürlükteki mevzuatı <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> ve <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a> üzerinden teyit edin ve gerekiyorsa bir avukattan destek alın.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="vaka-indeks-tablosu">Vaka İndeks Tablosu <a class="heading-anchor" href="#vaka-indeks-tablosu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">Vaka No</th><th style="text-align:left">Dosya</th><th style="text-align:left">Statü ve Kurum Türü</th><th style="text-align:left">Örüntü Kodları</th><th style="text-align:left">Öne Çıkan Araçlar ve Dayanaklar</th><th style="text-align:left">Temel Öğrenme Hedefi</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center"><strong>01</strong></td><td style="text-align:left"><a href="vaka-01-lisans-notlandirma-itirazi.html">vaka-01-lisans-notlandirma-itirazi.md</a></td><td style="text-align:left">Lisans öğrencisi <em>(Devlet üni.)</em></td><td style="text-align:left"><code>OA-01</code>, <code>OA-07</code></td><td style="text-align:left">Olay günlüğü, yazılı teyit e-postası, <strong>Dilekçe 1</strong>, Dilekçe 4 (<code>4982</code>), Şeffaf Değerlendirme Rubriği</td><td style="text-align:left">İlan edilmemiş ölçüt ve mazeret engeline karşı EBYS kayıtlı gerekçeli not itirazı kurmak</td></tr>
+<tr><td style="text-align:center"><strong>02</strong></td><td style="text-align:left"><a href="vaka-02-doktora-tez-kilidi-ve-danisman-degisikligi.html">vaka-02-doktora-tez-kilidi-ve-danisman-degisikligi.md</a></td><td style="text-align:left">Doktora öğrencisi <em>(Devlet üni.)</em></td><td style="text-align:left"><code>OA-02</code>, <code>OA-05</code></td><td style="text-align:left">Danışman–öğrenci mutabakatı, eş-danışmanlık protokolü, <strong>Dilekçe 2</strong>, KDK (<code>6328</code>)</td><td style="text-align:left">Tekelci danışman bağımlılığını belgelemek ve sürtünmesiz/misillemesiz danışman değişikliği süreci yürütmek</td></tr>
+<tr><td style="text-align:center"><strong>03</strong></td><td style="text-align:left"><a href="vaka-03-13b4-gorevlendirme-ve-idari-yargi-suresi.html">vaka-03-13b4-gorevlendirme-ve-idari-yargi-suresi.md</a></td><td style="text-align:left">Öğretim elemanı <em>(Devlet üni.)</em></td><td style="text-align:left"><code>AA-07</code></td><td style="text-align:left">Olay günlüğü, <strong>Dilekçe 9</strong>, <code>2547</code> m. <code>13/b-4</code>, <code>İYUK</code> 60 gün &amp; 30 gün zımni ret, KDK (<code>6328</code>)</td><td style="text-align:left">Geçici görevlendirmeyi hizmet gereği yönünden sorgulamak ve hak düşürücü yargı süresini kaçırmamak</td></tr>
+<tr><td style="text-align:center"><strong>04</strong></td><td style="text-align:left"><a href="vaka-04-vakif-universitesi-sozlesme-yenilememe.html">vaka-04-vakif-universitesi-sozlesme-yenilememe.md</a></td><td style="text-align:left">Vakıf üni. akademik <em>ve</em> idari personel <em>(2 alt senaryo)</em></td><td style="text-align:left"><code>ID-01</code>, <code>AA-06</code></td><td style="text-align:left">Statü matrisi, <strong>Dilekçe 3</strong>, Uyuşmazlık Mahkemesi ayrımı, <code>7036</code> m. 3 arabuluculuk, <code>TBK m. 417</code></td><td style="text-align:left">Vakıf üniversitesinde yanlış yargı kolu hatasını önlemek (akademik → İdare Mahkemesi, idari → İş Mahkemesi)</td></tr>
+<tr><td style="text-align:center"><strong>05</strong></td><td style="text-align:left"><a href="vaka-05-dogum-izni-sonrasi-dislama.html">vaka-05-dogum-izni-sonrasi-dislama.md</a></td><td style="text-align:left">Araştırma görevlisi / öğretim elemanı <em>(Devlet üni.)</em></td><td style="text-align:left"><code>AA-08</code></td><td style="text-align:left"><strong>Dilekçe 11</strong>, <strong>Dilekçe 6</strong> (TİHEK), <code>657</code> m. 104/108, <code>6701</code> m. 3 &amp; m. 17/2 (30 gün)</td><td style="text-align:left">Doğum/süt izni sonrası dışlamada ayrımcılık temeli ve kuvvetli emare kurarak TİHEK ön başvurusunu tamamlamak</td></tr>
+<tr><td style="text-align:center"><strong>06</strong></td><td style="text-align:left"><a href="vaka-06-kulup-kliklesmesi-ve-dijital-hedef-gosterme.html">vaka-06-kulup-kliklesmesi-ve-dijital-hedef-gosterme.md</a></td><td style="text-align:left">Lisans öğrencisi / topluluk üyesi</td><td style="text-align:left"><code>AD-03</code>, <code>AD-04</code>, <code>AD-05</code></td><td style="text-align:left">Kulüp kurulum kiti, davranış kuralları, 5D seyirci müdahalesi, e-posta 11, Delil &amp; KVKK Rehberi</td><td style="text-align:left">Akran dışlaması ve dijital hedef göstermede karşı linç/KVKK ihlaline düşmeden güvenli müdahale ve bildirim yapmak</td></tr>
+<tr><td style="text-align:center"><strong>07</strong></td><td style="text-align:left"><a href="vaka-07-engelli-ogrenci-sinav-uyarlamasi.html">vaka-07-engelli-ogrenci-sinav-uyarlamasi.md</a></td><td style="text-align:left">Engelli lisans öğrencisi <em>(Devlet üni.)</em></td><td style="text-align:left"><code>ID-07</code></td><td style="text-align:left"><strong>Dilekçe 10</strong>, <strong>Dilekçe 6</strong> (TİHEK), <code>5378</code> s.K., <code>27672</code> RG Yönetmeliği, <code>6701</code> m. 5</td><td style="text-align:left">Makul düzenleme eksikliğini tarihli belgelemek ve <code>6701</code> kapsamında 30 günlük ön başvuru ile erişilebilirlik talep etmek</td></tr>
+<tr><td style="text-align:center"><strong>08</strong></td><td style="text-align:left"><a href="vaka-08-haksiz-yazarlik-ve-etik-kurulu.html">vaka-08-haksiz-yazarlik-ve-etik-kurulu.md</a></td><td style="text-align:left">Yüksek lisans öğrencisi / Arş. Gör. <em>(Devlet üni.)</em></td><td style="text-align:left"><code>OA-06</code>, <code>AA-03</code></td><td style="text-align:left">CRediT/ICMJE protokolü, sürüm/Git kaydı, <strong>Dilekçe 7</strong>, <code>2547</code> m. <code>53/A</code></td><td style="text-align:left">Haksız yazarlık ve emek gaspını zaman damgalı katkı kanıtlarıyla Bilimsel Araştırma ve Yayın Etiği Kuruluna taşımak</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="okuma-ve-kullanım-rehberi">Okuma ve Kullanım Rehberi <a class="heading-anchor" href="#okuma-ve-kullanım-rehberi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu dizindeki vakalar tek başına okunabileceği gibi, eğitim atölyelerinde veya bireysel hazırlıkta üç farklı amaçla kullanılabilir:</p>
+
+<ol>
+<li><strong>Bireysel süreç planlaması için:</strong> Kendi durumunuza en yakın örüntü kodunu tablodan seçin. Özellikle <strong>4. Bölüm (Adım adım ne yapılmalı)</strong> ve <strong>5. Bölüm (Kritik süreler tablosu)</strong> üzerinden EBYS kayıt izi, yazılı teyit e-postası ve dilekçe seçimini kontrol edin. Ardından <a href="../saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.html">Başvuru Başarı ve Başarısızlık Otopsisi</a> listesindeki 7 maddelik öz-değerlendirmeyi uygulayın.</li>
+<li><strong>Eğitim ve atölye kolaylaştırıcılığı için:</strong> Her vakanın <strong>8. Bölümünde</strong> yer alan 4 tartışma sorusu, <a href="../egitim-ve-atolye/README.html">Eğitim ve Atölye Modülleri</a> kapsamında 20–40 dakikalık küçük grup çalışmalarına doğrudan uyarlanabilir. Katılımcılardan gerçek kurum veya kişi adı paylaşmamalarını isteyin.</li>
+<li><strong>Kurumsal önleme ve tasarım için:</strong> Her vakanın <strong>7. Bölümü</strong>, o örüntüyü yalnızca bireysel itirazla değil <strong>yapısal olarak</strong> önleyen araçlara (ör. rubrik, eş-danışmanlık, kulüp kurulum kiti, yazarlık protokolü, kampüs ombudsmanlığı) bağlanır.</li>
+</ol>
+
+<h2 id="her-vaka-dosyasındaki-standart-8-bölüm">Her Vaka Dosyasındaki Standart 8 Bölüm <a class="heading-anchor" href="#her-vaka-dosyasındaki-standart-8-bölüm" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ol>
+<li>Hukuki bilgilendirme uyarısı</li>
+<li>Kurgusal özet ve zaman çizelgesi (tamamen anonim)</li>
+<li>Örüntü kodları ve kök nedenler</li>
+<li>Adım adım ne yapılmalı (olay günlüğü örneği, yazılı teyit e-postası, ilgili dilekçe no, merci)</li>
+<li>Kritik süreler tablosu (yalnızca depoda doğrulanmış yasal süreler ve açıkça etiketlenmiş protokol hedefleri)</li>
+<li>Sık yapılan hatalar (otopsi raporundaki ret nedenleriyle eşleştirilmiş)</li>
+<li>Çözüm tasarımı bağlantıları</li>
+<li>Eğitim/atölye için 4 tartışma sorusu</li>
+</ol>
+
+<h2 id="ilgili-temel-dizinler">İlgili Temel Dizinler <a class="heading-anchor" href="#ilgili-temel-dizinler" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><a href="../vaka-taksonomisi/README.html">Vaka Taksonomisi</a></li>
+<li><a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Kademeli Başvuru Yol Haritası</a></li>
+<li><a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Güncel Mevzuat Özeti</a></li>
+<li><a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Hukuka Uygun Delil, Kayıt ve KVKK Rehberi</a></li>
+<li><a href="../araclar-ve-sablonlar/dilekce-iskeletleri.html">Kurumsal Başvuru ve Dilekçe İskeletleri</a></li>
+<li><a href="../araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.html">Pratik İletişim ve Yazılı Teyit Şablonları</a></li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="../uygulama-rehberleri/senato-sunum-ve-ikna-paketi.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Üniversite Senatosu ve Mütevelli Heyeti İçin Sunum ve İkna Paketi</span></a><a class="pager-next" href="vaka-01-lisans-notlandirma-itirazi.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Vaka 01: Lisans Notlandırma İtirazı ve Mazeret Sınavı Engeli (OA-01 / OA-07)</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#vaka-indeks-tablosu">Vaka İndeks Tablosu</a></li>
+<li class="toc-h2"><a href="#okuma-ve-kullanım-rehberi">Okuma ve Kullanım Rehberi</a></li>
+<li class="toc-h2"><a href="#her-vaka-dosyasındaki-standart-8-bölüm">Her Vaka Dosyasındaki Standart 8 Bölüm</a></li>
+<li class="toc-h2"><a href="#ilgili-temel-dizinler">İlgili Temel Dizinler</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

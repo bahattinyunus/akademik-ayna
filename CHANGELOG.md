@@ -2,7 +2,23 @@
 
 Bu dosya, `akademik-ayna` deposundaki sürümlerin [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzeninde özet tarihçesini sunar. Proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) yaklaşımını takip eder.
 
-> **Not:** `0.1.0`–`0.3.0` fazları depo kurulumunda tek başlangıç commit'i altında birlikte oluşturulmuş; `0.4.0`, `1.0.0` ve `1.1.0` sonraki genişleme commit'lerinde; `2.0.0` ise akademik atıf ve uluslararası katkı standartlarıyla yayınlanmıştır.
+> **Not:** `0.1.0`–`0.3.0` fazları depo kurulumunda tek başlangıç commit'i altında birlikte oluşturulmuş; `0.4.0`, `1.0.0`, `1.1.0`, `2.0.0` ve `3.0.0` sürümleri sonraki genişleme commit'lerinde yayınlanmıştır.
+
+## [3.0.0] - 2026-12-21
+
+### Eklendi
+- Sıfır bağımlılıklı Markdown → HTML statik site üreticisi [`site_uret.py`](./araclar-ve-sablonlar/dogrulama-araclari/site_uret.py) ve Türkçe karakter duyarsız tam metin aramalı **91 sayfalık** [`docs/s/`](./docs/s/index.html) doküman sitesi (`docs/s/arama-indeksi.js`, `docs/assets/gorseller/`).
+- [`docs/index.html`](./docs/index.html) PWA ve erişilebilirlik yükseltmesi: manuel koyu/açık tema anahtarı, `skip-link`, `@media print`, `prefers-reduced-motion`, Open Graph/Twitter meta, [`docs/manifest.webmanifest`](./docs/manifest.webmanifest), [`docs/icon.svg`](./docs/icon.svg), [`docs/sw.js`](./docs/sw.js), [`docs/offline.html`](./docs/offline.html), [`docs/404.html`](./docs/404.html), [`docs/robots.txt`](./docs/robots.txt) ve [`docs/sitemap.xml`](./docs/sitemap.xml).
+- %100 çevrimdışı iki yeni interaktif web aracı: [`docs/karar-agaci.html`](./docs/karar-agaci.html) (7 statü × 9 olay = **63 benzersiz sonuç**) ve [`docs/quiz.html`](./docs/quiz.html) (3 bölüm × 8 soru = **24 soruluk Bilgi Sınavı**).
+- [`ornek-vaka-calismalari/`](./ornek-vaka-calismalari/README.md) altında 8 tamamen kurgusal, anonim, uçtan uca örnek vaka çalışması (`vaka-01`–`vaka-08`).
+- [`hizli-basvuru-kartlari/`](./hizli-basvuru-kartlari/README.md) altında 9 yazdırılabilir tek sayfalık A4 hızlı başvuru kartı (`kart-01`–`kart-09`) ve 46 soruluk [`kaynak-haritasi.md`](./hizli-basvuru-kartlari/kaynak-haritasi.md).
+- Açık kaynak sağlığı ve yönetişim dosyaları: [`SECURITY.md`](./SECURITY.md), [`SUPPORT.md`](./SUPPORT.md), `.github/CODEOWNERS`, `.github/dependabot.yml`, `.github/release.yml`, [`.github/ISSUE_TEMPLATE/veri-duzeltme.yml`](./.github/ISSUE_TEMPLATE/veri-duzeltme.yml).
+- Haftalık harici bağlantı sağlık denetimi aracı [`harici_link_kontrol.py`](./araclar-ve-sablonlar/dogrulama-araclari/harici_link_kontrol.py) ve [`.github/workflows/harici-link-kontrol.yml`](./.github/workflows/harici-link-kontrol.yml) iş akışı.
+- Yeni birim testleri: [`tests/test_site_uret.py`](./tests/test_site_uret.py) ve [`tests/test_harici_link.py`](./tests/test_harici_link.py).
+
+### Değiştirildi
+- [`README.md`](./README.md), [`README.en.md`](./README.en.md), [`docs/README.md`](./docs/README.md) ve [`CITATION.cff`](./CITATION.cff) `v3.0.0` sürümüne ve canlıportal bağlantılarına güncellendi.
+- [`.github/workflows/kalite-ve-gizlilik-kontrol.yml`](./.github/workflows/kalite-ve-gizlilik-kontrol.yml) içine `site_uret.py --check` ve `harici_link_kontrol.py --list-only` eklendi; [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) `paths` filtreleri genişletildi.
 
 ## [2.0.0] - 2026-12-21
 

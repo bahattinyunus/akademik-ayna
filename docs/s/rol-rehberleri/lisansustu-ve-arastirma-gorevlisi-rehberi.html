@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tezli yüksek lisans/doktora öğrencileri, 50/d ve 33/a araştırma görevlileri ile TÜBİTAK/BAP proje bursiyerleri; aynı araştırma ortamında çalışsa da farklı iş güvencesi, sigorta ve…">
+  <title>Lisansüstü Öğrenci, Araştırma Görevlisi ve Bursiyer Saha Rehberi — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Rol Rehberleri</span><span aria-hidden="true">/</span><span>Lisansüstü Öğrenci, Araştırma Görevlisi ve Bursiyer Saha Rehberi</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Rol Rehberleri</span>
+            <span class="source-pill">rol-rehberleri/lisansustu-ve-arastirma-gorevlisi-rehberi.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-tez-kilidi-oa-02-ve-erken-müdahale">1. Tez Kilidi (OA-02) ve Erken Müdahale</a></li>
+<li class="toc-h3"><a href="#uyarı-işaretleri">Uyarı İşaretleri</a></li>
+<li class="toc-h3"><a href="#korunma-ve-belgeleme-adımları">Korunma ve Belgeleme Adımları</a></li>
+<li class="toc-h2"><a href="#2-sürtünmesiz-danışman-değişikliği-stratejisi">2. Sürtünmesiz Danışman Değişikliği Stratejisi</a></li>
+<li class="toc-h2"><a href="#3-50d-ve-33a-statü-farkları-ile-güvence-notları">3. 50/d ve 33/a Statü Farkları ile Güvence Notları</a></li>
+<li class="toc-h3"><a href="#güvence-pratikleri-50d-ve-33a-için">Güvence Pratikleri (50/d ve 33/a İçin)</a></li>
+<li class="toc-h2"><a href="#4-tübitak-ve-bap-proje-bursiyerleri-haklar-ve-sınırlar-oa-05">4. TÜBİTAK ve BAP Proje Bursiyerleri: Haklar ve Sınırlar (OA-05)</a></li>
+<li class="toc-h2"><a href="#5-credit-icmje-standartlarıyla-yazarlık-ve-emek-koruması-oa-06-aa-03">5. CRediT / ICMJE Standartlarıyla Yazarlık ve Emek Koruması (OA-06, AA-03)</a></li>
+<li class="toc-h3"><a href="#dayandığınız-ulusal-ve-uluslararası-ölçütler">Dayandığınız Ulusal ve Uluslararası Ölçütler</a></li>
+<li class="toc-h3"><a href="#uygulanabilir-korunma-stratejisi">Uygulanabilir Korunma Stratejisi</a></li>
+<li class="toc-h2"><a href="#6-laboratuvar-saha-ve-mesai-sınırları-oa-03-oa-05">6. Laboratuvar, Saha ve Mesai Sınırları (OA-03, OA-05)</a></li>
+<li class="toc-h2"><a href="#7-lisansüstü-ve-araştırma-görevlisi-pratik-kontrol-listesi">7. Lisansüstü ve Araştırma Görevlisi Pratik Kontrol Listesi</a></li>
+</ul></details>
+          <h1 id="lisansüstü-öğrenci-araştırma-görevlisi-ve-bursiyer-saha-rehberi">Lisansüstü Öğrenci, Araştırma Görevlisi ve Bursiyer Saha Rehberi <a class="heading-anchor" href="#lisansüstü-öğrenci-araştırma-görevlisi-ve-bursiyer-saha-rehberi" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<p>Tezli yüksek lisans/doktora öğrencileri, <code>50/d</code> ve <code>33/a</code> araştırma görevlileri ile TÜBİTAK/BAP proje bursiyerleri; aynı araştırma ortamında çalışsa da <strong>farklı iş güvencesi, sigorta ve hiyerarşik bağımlılık katmanlarında</strong> yer alır. Bu rehber; tez kilidi, danışman değişikliği, kadro güvencesi, bursiyer hakları, yazarlık ve laboratuvar sınırları konularında uygulanabilir korunma adımlarını özetler.</p>
+
+<blockquote>
+<p><strong>Bilgilendirme Notu:</strong> Bu belge genel bir saha rehberidir; hukuki mütalaa yerine geçmez. Ayrıntılı mevzuat ve ampirik dayanaklar için <a href="../arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a> ile <a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Mevzuat Özeti</a> belgelerini inceleyin. Resmî işlem öncesinde güncel yönetmelikleri ve gerektiğinde bir avukat/sendika hukuk birimi görüşünü teyit edin.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-tez-kilidi-oa-02-ve-erken-müdahale">1. Tez Kilidi (<code>OA-02</code>) ve Erken Müdahale <a class="heading-anchor" href="#1-tez-kilidi-oa-02-ve-erken-müdahale" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Tez konusu, öneri onayı, taslak revizyonları, veri/etik kurul başvurusu veya savunma jürisi aşamalarının nesnel akademik gerekçe olmaksızın sistematik biçimde geciktirilmesi ya da danışman değişikliğinin engellenmesi <a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-02</code></a> örüntüsüdür.</p>
+
+<h3 id="uyarı-işaretleri">Uyarı İşaretleri <a class="heading-anchor" href="#uyarı-işaretleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Gönderilen taslaklara uzun süre hiçbir geri bildirim verilmemesi.</li>
+<li>Daha önce onaylanan tez kapsamının her toplantıda gerekçesiz değiştirilmesi.</li>
+<li>"Benden ayrılırsan jüri/bölüm sürecinde zorlanırsın" türü örtük baskılar.</li>
+<li>Tez İzleme Komitesi (TİK) veya savunma takviminin somut eksiklik gösterilmeden ertelenmesi.</li>
+</ul>
+
+<h3 id="korunma-ve-belgeleme-adımları">Korunma ve Belgeleme Adımları <a class="heading-anchor" href="#korunma-ve-belgeleme-adımları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Dönemlik yazılı tez tutanağı alışkanlığı kurun:</strong> Her önemli toplantıdan sonra aynı gün kısa, nötr ve yapıcı bir kurumsal e-posta gönderin: <em>"Bugünkü görüşmemizde kararlaştırdığımız üzere (1) ..., (2) ... adımlarını GG.AA.YYYY tarihine kadar teslim edeceğim; eksik gördüğünüz bir nokta varsa bildirmenizi rica ederim."</em></li>
+<li><strong>Taslakları zaman damgalı arşivleyin:</strong> Her gönderimi kurumsal e-posta eki veya tarihli sürüm deposu üzerinden yapın; kişisel yedeğinizi koruyun.</li>
+<li><strong>Kapsam kaymasını görünür kılın:</strong> Yeni istenen revizyon önceki onayla çelişiyorsa yorum katmadan <a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a> içine tarih ve önceki e-posta referansıyla işleyin.</li>
+<li><strong>Süreç tıkanırsa üst kademeyi bilgilendirin:</strong> Önce anabilim dalı başkanlığı/TİK, ardından Enstitü Müdürlüğü nezdinde yazılı ilerleme özetiyle değerlendirme talep edin.</li>
+</ol>
+
+<hr>
+
+<h2 id="2-sürtünmesiz-danışman-değişikliği-stratejisi">2. Sürtünmesiz Danışman Değişikliği Stratejisi <a class="heading-anchor" href="#2-sürtünmesiz-danışman-değişikliği-stratejisi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Mevcut danışmanla sağlıklı akademik ilerleme mümkün olmadığında en büyük bariyer, değişikliğin "danışman onayı" şartına bağlanması veya misilleme korkusudur. <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Sürtünmesiz Danışman Değişikliği Protokolü</a> bu tekelin kırılması için şu yolu önerir; siz de mevcut enstitü yönetmeliğiniz çerçevesinde benzer güvenceleri talep edebilirsiniz:</p>
+
+<ol>
+<li><strong>Enstitü yönetmeliğini okuyun:</strong> Üniversitenizin Lisansüstü Eğitim ve Öğretim Yönetmeliği'nde danışman değişikliği şartlarını, azami karar süresini ve "mevcut danışman imzası" gerekip gerekmediğini kontrol edin.</li>
+<li><strong>Yeni danışman adayını sessizce ve profesyonelce araştırın:</strong> Mümkünse önce çalışma alanınızla uyumlu olası yeni danışmanla akademik yönelim üzerinden görüşün.</li>
+<li><strong>Gerekçeyi çatışmadan arındırılmış yazın:</strong> Kişisel suçlama savaşı açmak yerine zorunlu değilse <em>"akademik çalışma yönelimi değişikliği / araştırma sürecindeki uyum sorunu"</em> genel gerekçesini kullanın (<a href="../araclar-ve-sablonlar/dilekce-iskeletleri.html">Dilekçe İskeleti 2</a>).</li>
+<li><strong>Emeğinizi ve verinizi yazılı tutanakla koruyun:</strong> Dilekçenizde mevcut aşamaya kadar ürettiğiniz özgün veri, kod ve taslak üzerindeki akademik/atıf haklarınızın gözetilmesini açıkça talep edin.</li>
+<li><strong>Evrak kayıt numarası alın ve izleyin:</strong> Talebinizi doğrudan Enstitü'ye <strong>EBYS / evrak kayıtlı</strong> iletin; yanıtsız bırakılırsa <code>4982</code> sayılı Bilgi Edinme Kanunu kapsamında akıbet sorun (<a href="../araclar-ve-sablonlar/dilekce-iskeletleri.html">Dilekçe İskeleti 4</a>).</li>
+<li><strong>Çıkar çatışması ve misilleme filtresi:</strong> Değişiklik sonrası eski danışmanın jürinizde yer almaması yönündeki çekilme/denge talebinizi yönetmelik ve hakkaniyet çerçevesinde enstitüye yazılı hatırlatın; geçiş sonrası ders, burs ve jüri süreçlerinizi kayıt altında tutun.</li>
+</ol>
+
+<hr>
+
+<h2 id="3-50d-ve-33a-statü-farkları-ile-güvence-notları">3. <code>50/d</code> ve <code>33/a</code> Statü Farkları ile Güvence Notları <a class="heading-anchor" href="#3-50d-ve-33a-statü-farkları-ile-güvence-notları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Aynı bölümde benzer eğitim ve laboratuvar işlerini yürüten araştırma görevlileri arasında <code>2547</code> sayılı Kanun kaynaklı önemli güvence farkları bulunur (<a href="../arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">ayrıntılı rapor</a>):</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Ölçüt</th><th style="text-align:left"><code>50/d</code> Araştırma Görevlisi</th><th style="text-align:left"><code>33/a</code> Araştırma Görevlisi</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Atama süresi</strong></td><td style="text-align:left">Her defasında <strong>1 yıl</strong></td><td style="text-align:left">Kural olarak en fazla <strong>3 yıllık</strong> sürelerle</td></tr>
+<tr><td style="text-align:left"><strong>Öğrenciliğe bağlılık</strong></td><td style="text-align:left">Tezli yüksek lisans/doktora öğrenciliğiyle doğrudan bağlantılıdır</td><td style="text-align:left">Doğrudan öğrencilik statüsüne bağlı değildir</td></tr>
+<tr><td style="text-align:left"><strong>Mezuniyet sonrası durum</strong></td><td style="text-align:left">Tezli YL sonrası en fazla <strong>6 ay</strong> (doktora/sanatta yeterliğe başlamazsa ilişik kesilir); doktora/sanatta yeterlik sonrası <strong>1 yıl</strong> (kriter sağlanırsa <strong>+1 yıl</strong>) uzatma sonrası ilişik kesilir</td><td style="text-align:left">Doktora sonrasında kadroda kalma sürekliliği daha yüksektir</td></tr>
+<tr><td style="text-align:left"><strong>Doktora sonrası atama kotası (<code>Ek m. 38</code>)</strong></td><td style="text-align:left">Senato kriterlerine göre doktor öğretim üyesi kadrosuna atanabilecek oran en fazla <strong>%30</strong> (<code>7417</code> s. Kanun ile %20'den yükseltildi)</td><td style="text-align:left">Genel kadro ve atama hükümleri uygulanır</td></tr>
+<tr><td style="text-align:left"><strong>Tek seferlik geçiş sınırı</strong></td><td style="text-align:left"><code>7437</code> s. Kanun <strong>Geçici Madde 84</strong> tek seferlik <code>33/a</code> geçiş hakkı tanımış, başvuru süresi <strong>9 Ağustos 2023</strong>'te dolmuştur; sonraki <code>50/d</code>'liler için otomatik geçiş yoktur</td><td style="text-align:left">—</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="güvence-pratikleri-50d-ve-33a-için">Güvence Pratikleri (<code>50/d</code> ve <code>33/a</code> İçin) <a class="heading-anchor" href="#güvence-pratikleri-50d-ve-33a-için" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Görev yenileme ve atama ölçütlerini yazılı isteyin:</strong> <code>50/d</code> yıllık yenileme ve <code>Ek m. 38</code> performans kriterlerinin sözlü beklentiye değil ilan edilmiş yazılı ölçütlere bağlanmasını talep edin.</li>
+<li><strong>Disiplin ve zamanaşımı güvencesini bilin:</strong> <code>2547</code> sayılı Kanun m. 53/C uyarınca uyarma/kınama/ücretten kesme/kademe ilerlemesi durdurma fiillerinde <strong>1 ay</strong>, meslekten/kamu görevinden çıkarmada <strong>6 ay</strong> içinde soruşturmaya başlanmalıdır (genel ceza verme zamanaşımı 2 yıl, meslekten çıkarmada 6 yıl). Tebligat tarihlerini mutlaka saklayın (<a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Mevzuat Özeti</a>).</li>
+<li><strong>İlan ve kadro engellemelerinde (<code>AA-01</code>):</strong> Talep dilekçelerinizi EBYS ile teslim edin; gerekçesiz gecikmelerde <code>4982</code> bilgi edinme, YÖK, KDK (devlet üniversiteleri için) veya idari yargı sürelerini takip edin (<a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a>).</li>
+<li><strong>Sendikal ve hukuki destek:</strong> Kamu görevlisi veya sözleşmeli statünüzle uyumlu sendika hukuk birimleri ve baro kaynaklarından erken aşamada görüş alın.</li>
+</ul>
+
+<hr>
+
+<h2 id="4-tübitak-ve-bap-proje-bursiyerleri-haklar-ve-sınırlar-oa-05">4. TÜBİTAK ve BAP Proje Bursiyerleri: Haklar ve Sınırlar (<code>OA-05</code>) <a class="heading-anchor" href="#4-tübitak-ve-bap-proje-bursiyerleri-haklar-ve-sınırlar-oa-05" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Proje bursiyerleri akademide görünürlüğü en düşük ve tek taraflı işleme en açık gruplardan biridir.</p>
+
+<ul>
+<li><strong>Sigorta kapsamını doğru bilin:</strong> <code>6676</code> sayılı Kanun ile <code>5510</code> sayılı Kanun <strong>m. 5/b</strong> kapsamına alınan kamu destekli proje bursiyerleri (TÜBİTAK ARDEB, BAP vb.) yalnızca kısa vadeli sigorta kollarına (<strong>iş kazası ve meslek hastalığı</strong>) tabidir; emeklilik gibi uzun vadeli sigorta kollarına tabi değildir. Bakmakla yükümlü olunan kişi değilseniz Genel Sağlık Sigortası (GSS) durumunuzu ayrıca kontrol edin.</li>
+<li><strong>Bireysel burs ayrımı:</strong> Doğrudan öğrenciye verilen bireysel desteklerde (ör. TÜBİTAK BİDEB 2210/2211) proje bütçesi üzerinden kurum aracılığıyla SGK primi yatırılma mekanizması yoktur.</li>
+<li><strong>Çalışma alanı ve görev tanımı sınırı:</strong> BAP ve proje sözleşmesinde <strong>çalışma alanının</strong> (laboratuvar, saha vb.) ve görev kapsamının yazılı tanımlanmasını kontrol edin. Bu tanım hem angarya sınırını hem de <code>5510</code> m. 13 kapsamındaki iş kazası güvenliğini doğrudan etkiler.</li>
+<li><strong>PTS ve yürütücü tasarrufu riski:</strong> Proje Takip Sistemi (PTS) tanımlama, giriş/çıkış ve devamlılık süreçlerinin yürütücü elinde toplanması <code>OA-05</code> baskısına yol açabilir. Başlangıçta imzalı bursiyer şartnamesi/taahhütnamesinin bir kopyasını, ödeme/giriş tarihlerini ve iş paketlerindeki katkınızı kişisel yedeğinizde saklayın.</li>
+<li><strong>Tek taraflı sonlandırma veya kesinti olursa:</strong> Sözlü bildirimle yetinmeyin; yazılı gerekçe talep edin, durumu üniversitenin <strong>BAP/Ar-Ge koordinasyon birimine</strong> ve gerektiğinde ilgili fon kurumuna resmi kayıtla iletin.</li>
+</ul>
+
+<hr>
+
+<h2 id="5-credit-icmje-standartlarıyla-yazarlık-ve-emek-koruması-oa-06-aa-03">5. CRediT / ICMJE Standartlarıyla Yazarlık ve Emek Koruması (<code>OA-06</code>, <code>AA-03</code>) <a class="heading-anchor" href="#5-credit-icmje-standartlarıyla-yazarlık-ve-emek-koruması-oa-06-aa-03" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Ürettiğiniz veri, kod, tasarım, deneysel ölçüm veya metnin adınız çıkarılarak, alt sıraya itilerek ya da katkısız kişilerin nüfuz baskısıyla eklenerek yayımlanması hem <a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-06</code></a> hem de <a href="../vaka-taksonomisi/akademisyen-akademisyen.html"><code>AA-03</code></a> kapsamında <strong>haksız yazarlık</strong> sorunudur.</p>
+
+<h3 id="dayandığınız-ulusal-ve-uluslararası-ölçütler">Dayandığınız Ulusal ve Uluslararası Ölçütler <a class="heading-anchor" href="#dayandığınız-ulusal-ve-uluslararası-ölçütler" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>YÖK / ÜAK Bilimsel Araştırma ve Yayın Etiği Yönergeleri m. 4/1-(e):</strong> Aktif katkısı olmayanları yazarlığa eklemek (hediye/onursal yazarlık), aktif katkısı olanları dışlamak (hayalet yazarlık), sıralamayı gerekçesiz değiştirmek ve <strong>nüfuz kullanarak</strong> ismini yazar listesine eklettirmek açıkça haksız yazarlık sayılır.</li>
+<li><strong>ICMJE'nin 4 Koşulu (Tamamı Gereklidir):</strong>
+<ol>
+<li>Araştırmanın tasarımına veya veri toplama/analiz/yorumlanmasına önemli katkı,</li>
+<li>Taslak yazımı veya kritik entelektüel gözden geçirme,</li>
+<li>Yayımlanacak son sürümün onayı,</li>
+<li>Çalışmanın doğruluğu ve bütünlüğüne ilişkin hesap verebilirlik.</li>
+</ol></li>
+<li><strong>CRediT (<em>Contributor Roles Taxonomy</em>, ANSI/NISO Z39.104-2022):</strong> Katkıyı <strong>14 standart rolde</strong> (ör. <em>Conceptualization</em>, <em>Data Curation</em>, <em>Formal Analysis</em>, <em>Investigation</em>, <em>Methodology</em>, <em>Software</em>, <em>Writing – Original Draft</em>, <em>Supervision</em>) görünür kılarak belirsiz kıdem pazarlığını azaltır.</li>
+</ul>
+
+<h3 id="uygulanabilir-korunma-stratejisi">Uygulanabilir Korunma Stratejisi <a class="heading-anchor" href="#uygulanabilir-korunma-stratejisi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Proje başında yazılı mutabakat isteyin:</strong> Kim hangi CRediT rolünü üstlenecek, ham veri/kod kimde nasıl saklanacak ve yazar sırası nasıl belirlenecek — kısa bir ortak e-posta veya dokümanla teyit edin.</li>
+<li><strong>Sürüm kontrollü kanıt zinciri tutun:</strong> Kod geçmişi (<code>git commit</code>), tarihli laboratuvar defteri kopyaları, analiz dosyaları ve taslak e-posta zincirlerini <strong>kişisel yedeğinizde</strong> koruyun (erişiminizin kesilmesi ihtimaline karşı proje sonunu beklemeyin).</li>
+<li><strong>Etik itiraz süreci:</strong> Çözülmeyen haksız yazarlık iddialarında <code>2547</code> sayılı Kanun m. 53/A çerçevesinde <strong>Bilimsel Araştırma ve Yayın Etiği Kurulları</strong> ön incelemesi devreye girer. Başvurudan önce kanıt zincirinizi kronolojik ve yorumsuz hazırlayın; gerekirse uzman hukuki görüşü alın.</li>
+</ol>
+
+<hr>
+
+<h2 id="6-laboratuvar-saha-ve-mesai-sınırları-oa-03-oa-05">6. Laboratuvar, Saha ve Mesai Sınırları (<code>OA-03</code>, <code>OA-05</code>) <a class="heading-anchor" href="#6-laboratuvar-saha-ve-mesai-sınırları-oa-03-oa-05" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Yazılı görev ve erişim matrisi isteyin:</strong> Araştırma görevlisi veya bursiyer olarak hangi ders/gözetmenlik, laboratuvar sorumluluğu ve ekipman erişim kurallarına tabi olduğunuzun yazılı paylaşılmasını talep edin.</li>
+<li><strong>Mesai dışı sürekli erişilebilirlik beklentisi:</strong> Acil deney/güvenlik gerekliliği dışında gece veya hafta sonu sürekli yanıt zorunluluğunu ve kişisel işleri (<code>OA-03</code>) tarih–kanal–bağlam kaydıyla <a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü</a> içinde takip edin.</li>
+<li><strong>İş güvenliği ve sigorta sınırı:</strong> Riskli laboratuvar veya saha çalışmalarında yazılı görevlendirme ve iş güvenliği eğitimi/ekipmanı olmadan çalışmaya zorlanmayın (<code>5510</code> m. 13 iş kazası tanımı ve bildirim süreci bakımından kritik).</li>
+<li><strong>Ekipman ve veri erişimi kısıtlaması:</strong> Araştırmanızı yürütemeyeceğiniz biçimde laboratuvar/veri erişiminiz değişirse yazılı gerekçe ve eşit erişim kriteri talep edin.</li>
+<li><strong>Hiyerarşi dışı destek:</strong> Doğrudan danışmanınız aynı zamanda proje yürütücüsü veya bölüm yöneticisiyse çıkar çatışmasını gözeterek enstitü, fakülte üst yönetimi, etik/psikolojik taciz birimi, varsa <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlık ofisi</a> veya <a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a> üzerinden bağımsız denetim kanallarını değerlendirin.</li>
+</ul>
+
+<hr>
+
+<h2 id="7-lisansüstü-ve-araştırma-görevlisi-pratik-kontrol-listesi">7. Lisansüstü ve Araştırma Görevlisi Pratik Kontrol Listesi <a class="heading-anchor" href="#7-lisansüstü-ve-araştırma-görevlisi-pratik-kontrol-listesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul class="contains-task-list">
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Statümün (<code>YL/Doktora öğrencisi</code>, <code>50/d</code>, <code>33/a</code>, <code>5510 m. 5/b proje bursiyeri</code> veya <code>bireysel bursiyer</code>) tabi olduğu mevzuatı ve sözleşme metnini kontrol ettim.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Tez toplantılarından sonra alınan karar ve kapsamları kurumsal e-postayla özetleyip yazılı teyit alıyorum.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Danışman değişikliği gerekirse izleyeceğim enstitü yönetmeliği maddelerini ve <a href="../araclar-ve-sablonlar/dilekce-iskeletleri.html">Dilekçe İskeleti 2</a> akışını biliyorum.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> <code>50/d</code> isem yıllık yenileme ve doktora sonrası <code>Ek m. 38</code> kriterlerini yazılı olarak takip ediyorum.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Bursiyer isem çalışma alanı tanımımı, PTS giriş/çıkış belgelerimi ve iş güvenliği kapsamımı saklıyorum.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Proje başında yazarlık/CRediT katkı dağılımını yazılı konuştum; ham veri, kod (<code>git commit</code>) ve taslak sürümlerimin tarihli kişisel yedeği var.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Kapsam dışı görev ve erişim kısıtlamalarını <a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü</a> içinde yorum katmadan kayıt altına alıyorum.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Gizli ses/görüntü kaydı ve KVKK ihlali doğuracak ekran görüntüsü paylaşımından kaçınıyorum (<a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a>).</li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="lisans-ogrencisi-rehberi.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Lisans Öğrencisi Saha Rehberi</span></a><a class="pager-next" href="tanik-ve-destekci-rehberi.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Tanık, Meslektaş ve Destekçi İçin Saha Rehberi</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-tez-kilidi-oa-02-ve-erken-müdahale">1. Tez Kilidi (OA-02) ve Erken Müdahale</a></li>
+<li class="toc-h3"><a href="#uyarı-işaretleri">Uyarı İşaretleri</a></li>
+<li class="toc-h3"><a href="#korunma-ve-belgeleme-adımları">Korunma ve Belgeleme Adımları</a></li>
+<li class="toc-h2"><a href="#2-sürtünmesiz-danışman-değişikliği-stratejisi">2. Sürtünmesiz Danışman Değişikliği Stratejisi</a></li>
+<li class="toc-h2"><a href="#3-50d-ve-33a-statü-farkları-ile-güvence-notları">3. 50/d ve 33/a Statü Farkları ile Güvence Notları</a></li>
+<li class="toc-h3"><a href="#güvence-pratikleri-50d-ve-33a-için">Güvence Pratikleri (50/d ve 33/a İçin)</a></li>
+<li class="toc-h2"><a href="#4-tübitak-ve-bap-proje-bursiyerleri-haklar-ve-sınırlar-oa-05">4. TÜBİTAK ve BAP Proje Bursiyerleri: Haklar ve Sınırlar (OA-05)</a></li>
+<li class="toc-h2"><a href="#5-credit-icmje-standartlarıyla-yazarlık-ve-emek-koruması-oa-06-aa-03">5. CRediT / ICMJE Standartlarıyla Yazarlık ve Emek Koruması (OA-06, AA-03)</a></li>
+<li class="toc-h3"><a href="#dayandığınız-ulusal-ve-uluslararası-ölçütler">Dayandığınız Ulusal ve Uluslararası Ölçütler</a></li>
+<li class="toc-h3"><a href="#uygulanabilir-korunma-stratejisi">Uygulanabilir Korunma Stratejisi</a></li>
+<li class="toc-h2"><a href="#6-laboratuvar-saha-ve-mesai-sınırları-oa-03-oa-05">6. Laboratuvar, Saha ve Mesai Sınırları (OA-03, OA-05)</a></li>
+<li class="toc-h2"><a href="#7-lisansüstü-ve-araştırma-görevlisi-pratik-kontrol-listesi">7. Lisansüstü ve Araştırma Görevlisi Pratik Kontrol Listesi</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

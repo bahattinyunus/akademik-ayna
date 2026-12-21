@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="İlgili çerçeve ve çözüm belgeleri: Uluslararası Modeller ve Kıyaslama · Eş-Danışmanlık ve Sürtünmesiz Değişiklik Protokolü · Öğrenci–Akademisyen Vaka Taksonomisi · Akademisyen–Akademisyen…">
+  <title>Proje Yazarlık, Katkı ve Veri Erişim Protokolü — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araçlar ve Şablonlar</span><span aria-hidden="true">/</span><span>Proje Yazarlık, Katkı ve Veri Erişim Protokolü</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araçlar ve Şablonlar</span>
+            <span class="source-pill">araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-proje-bilgi-kartı">1. Proje Bilgi Kartı</a></li>
+<li class="toc-h2"><a href="#2-icmje-dört-yazarlık-ölçütü">2. ICMJE Dört Yazarlık Ölçütü</a></li>
+<li class="toc-h2"><a href="#3-credit-ansiniso-z39104-2022-14-standart-katkı-rolü">3. CRediT (ANSI/NISO Z39.104-2022) — 14 Standart Katkı Rolü</a></li>
+<li class="toc-h2"><a href="#4-katkı-rolü-atama-matrisi-tablosu">4. Katkı Rolü Atama Matrisi Tablosu</a></li>
+<li class="toc-h2"><a href="#5-yazarlık-sıralaması-ve-yeniden-müzakere-kuralı">5. Yazarlık Sıralaması ve Yeniden Müzakere Kuralı</a></li>
+<li class="toc-h2"><a href="#6-hediye-misafir-onursal-ve-hayalet-yazarlık-yasağı">6. Hediye, Misafir, Onursal ve Hayalet Yazarlık Yasağı</a></li>
+<li class="toc-h2"><a href="#7-sürüm-kontrolü-ham-veri-erişimi-ve-arşivleme">7. Sürüm Kontrolü, Ham Veri Erişimi ve Arşivleme</a></li>
+<li class="toc-h2"><a href="#8-proje-ayrılışında-emeğin-korunması">8. Proje Ayrılışında Emeğin Korunması</a></li>
+<li class="toc-h2"><a href="#9-uyuşmazlık-durumunda-kademeli-çözüm">9. Uyuşmazlık Durumunda Kademeli Çözüm</a></li>
+<li class="toc-h2"><a href="#10-imza-bloğu-ve-revizyon-kaydı">10. İmza Bloğu ve Revizyon Kaydı</a></li>
+</ul></details>
+          <h1 id="proje-yazarlık-katkı-ve-veri-erişim-protokolü">Proje Yazarlık, Katkı ve Veri Erişim Protokolü <a class="heading-anchor" href="#proje-yazarlık-katkı-ve-veri-erişim-protokolü" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<figure class="content-figure"><img src="../../assets/gorseller/danismanlik-mutabakat-koprusu.jpg" alt="Danışmanlık mutabakat köprüsü illüstrasyonu" loading="lazy"></figure>
+
+<blockquote>
+<p>[!NOTE] <strong>Kapsam ve Sorumluluk Notu:</strong> Bu şablon, uluslararası <strong>CRediT</strong> (<em>Contributor Roles Taxonomy</em>, <strong>ANSI/NISO Z39.104-2022</strong>) standardındaki <strong>14 katkı rolü</strong> ile <strong>ICMJE</strong> (<em>International Committee of Medical Journal Editors</em>) <strong>4 yazarlık ölçütü</strong> temel alınarak proje başlangıcında imzalanmak üzere hazırlanmıştır. Hukuki görüş yerine geçmez; akademik yayın ve araştırma projelerinde şeffaf katkı takibini, veri erişimini ve emeğin korunmasını güvence altına almayı amaçlayan <strong>önleyici bir çalışma protokolüdür</strong>.</p>
+
+<p><em>Aşağıdaki tüm kişi, kurum ve proje alanları yer tutucudur (<code>[Ad Soyad]</code>, <code>ad.soyad@ornek.edu.tr</code>). Gerçek kişisel verileri içeren doldurulmuş kopyaları herkese açık ortamlara yüklemeyin.</em></p>
+</blockquote>
+
+<p>İlgili çerçeve ve çözüm belgeleri: <a href="../arastirmalar/uluslararasi-modeller-ve-kiyaslama.html">Uluslararası Modeller ve Kıyaslama</a> · <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Sürtünmesiz Değişiklik Protokolü</a> · <a href="../vaka-taksonomisi/ogrenci-akademisyen.html">Öğrenci–Akademisyen Vaka Taksonomisi</a> · <a href="../vaka-taksonomisi/akademisyen-akademisyen.html">Akademisyen–Akademisyen Vaka Taksonomisi</a></p>
+
+<hr>
+
+<h2 id="1-proje-bilgi-kartı">1. Proje Bilgi Kartı <a class="heading-anchor" href="#1-proje-bilgi-kartı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Alan</th><th style="text-align:left">Bilgi (Doldurulacak Yer Tutucu)</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Proje / Çalışma Adı</strong></td><td style="text-align:left"><code>[Proje veya Makale Serisinin Başlığı]</code></td></tr>
+<tr><td style="text-align:left"><strong>Proje / Fon Kaynağı ve Kodu</strong></td><td style="text-align:left"><code>[TÜBİTAK / BAP / Horizon Europe / Öz Kaynak / Tez]</code> · <code>[Proje Kodu]</code></td></tr>
+<tr><td style="text-align:left"><strong>Yürütücü Kurum ve Birim</strong></td><td style="text-align:left"><code>[Üniversite Adı]</code> / <code>[Fakülte – Bölüm / Enstitü]</code></td></tr>
+<tr><td style="text-align:left"><strong>Proje Yürütücüsü / Sorumlu Koordinatör</strong></td><td style="text-align:left"><code>[Ünvan Ad Soyad]</code> · <code>yurutucu.ad@ornek.edu.tr</code></td></tr>
+<tr><td style="text-align:left"><strong>Planlanan Yayın / Çıktı Türleri</strong></td><td style="text-align:left"><code>[Örn. 1 özgün makale, 1 bildiri, açık veri seti, açık kaynak yazılım]</code></td></tr>
+<tr><td style="text-align:left"><strong>Tahmini Başlangıç – Bitiş Tarihi</strong></td><td style="text-align:left"><code>[GG.AA.YYYY]</code> – <code>[GG.AA.YYYY]</code></td></tr>
+<tr><td style="text-align:left"><strong>Etik Kurul / İzin Durumu</strong></td><td style="text-align:left"><code>[Gerekli Değil / Başvuru Aşamasında / Onay No: ...]</code></td></tr>
+<tr><td style="text-align:left"><strong>Ortak Veri &amp; Sürüm Kontrol Deposu</strong></td><td style="text-align:left"><code>[Kurumsal Git / OSF / Zenodo / Kurumsal Bulut Bağlantısı]</code></td></tr>
+<tr><td style="text-align:left"><strong>Protokol Sürümü ve İmza Tarihi</strong></td><td style="text-align:left"><code>Sürüm [1.0]</code> · <code>[GG.AA.YYYY]</code></td></tr>
+<tr><td style="text-align:left"><strong>Planlanan Gözden Geçirme Noktaları</strong></td><td style="text-align:left"><code>[1) Veri toplama sonu, 2) İlk taslak sonu, 3) Gönderim öncesi]</code></td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="2-icmje-dört-yazarlık-ölçütü">2. ICMJE Dört Yazarlık Ölçütü <a class="heading-anchor" href="#2-icmje-dört-yazarlık-ölçütü" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu protokole taraf olan tüm katılımcılar, bir çıktıda <strong>yazar</strong> olarak listelenmenin yalnızca aşağıda sayılan <strong>4 ölçütün tamamının birlikte karşılanmasına</strong> bağlı olduğunu kabul eder:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">#</th><th style="text-align:left">ICMJE Yazarlık Ölçütü</th><th style="text-align:left">Somut Anlamı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center"><strong>1</strong></td><td style="text-align:left"><strong>Önemli bilimsel katkı</strong></td><td style="text-align:left">Çalışmanın kavramsallaştırılmasına/tasarımına <strong>veya</strong> verilerin elde edilmesi, analizi ya da yorumlanmasına <strong>önemli düzeyde katkı</strong> sağlamak.</td></tr>
+<tr><td style="text-align:center"><strong>2</strong></td><td style="text-align:left"><strong>Yazım veya eleştirel gözden geçirme</strong></td><td style="text-align:left">Çalışmanın ilk taslağını hazırlamak <strong>veya</strong> önemli entelektüel içerik bakımından eleştirel biçimde gözden geçirip düzenlemek.</td></tr>
+<tr><td style="text-align:center"><strong>3</strong></td><td style="text-align:left"><strong>Nihai sürüm onayı</strong></td><td style="text-align:left">Yayımlanacak <strong>nihai sürümü</strong> okuyarak açıkça onaylamak.</td></tr>
+<tr><td style="text-align:center"><strong>4</strong></td><td style="text-align:left"><strong>Hesap verebilirlik taahhüdü</strong></td><td style="text-align:left">Çalışmanın herhangi bir bölümünün doğruluğu veya bütünlüğüyle ilgili soruların uygun biçimde araştırılıp çözülmesini sağlamada <strong>çalışmanın tüm yönleriyle hesap verebilir olmayı</strong> kabul etmek.</td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p>[!IMPORTANT] <strong>Teşekkür (<em>Acknowledgements</em>) Ayrımı:</strong> Tek başına fon sağlama, proje/bölüm yöneticiliği, laboratuvar alanı sunma, rutin teknik destek, dil redaksiyonu veya genel denetim <strong>yazarlık hakkı doğurmaz</strong>. Yukarıdaki 4 ölçütün tamamını karşılamayan, ancak çalışmaya katkı sunan kişiler <strong>Teşekkür (<em>Acknowledgements</em>)</strong> bölümünde rolleri açıkça belirtilerek anılır. Öte yandan 1. ölçütü karşılayan her katılımcıya, 2–4. ölçütleri tamamlayabilmesi için makul fırsat ve süre tanınmalıdır; bu fırsat kasıtlı biçimde engellenerek kişi yazarlık dışı bırakılamaz.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="3-credit-ansiniso-z39104-2022-14-standart-katkı-rolü">3. CRediT (ANSI/NISO Z39.104-2022) — 14 Standart Katkı Rolü <a class="heading-anchor" href="#3-credit-ansiniso-z39104-2022-14-standart-katkı-rolü" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Uluslararası <strong>CRediT</strong> taksonomisi, araştırma çıktılarındaki somut katkıları 14 standart rolle tanımlar. Katkı beyanlarında her yazar birden fazla rol üstlenebilir ve rolün yoğunluğu <strong><code>L</code> (Lead / Birincil)</strong>, <strong><code>E</code> (Equal / Eşit)</strong> veya <strong><code>S</code> (Supporting / Destekleyici)</strong> olarak işaretlenebilir.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">Kod</th><th style="text-align:left">Standart Rol Adı (EN)</th><th style="text-align:left">Türkçe Karşılık</th><th style="text-align:left">Kapsam ve Doğrulanabilir Kanıt Örneği</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center"><strong><code>R01</code></strong></td><td style="text-align:left"><strong>Conceptualization</strong></td><td style="text-align:left">Kavramsallaştırma</td><td style="text-align:left">Araştırma sorusu, fikir, hipotez ve kapsayıcı hedeflerin geliştirilmesi <em>(öneri dokümanı, toplantı tutanağı)</em>.</td></tr>
+<tr><td style="text-align:center"><strong><code>R02</code></strong></td><td style="text-align:left"><strong>Data curation</strong></td><td style="text-align:left">Veri Derleme / Kürasyon</td><td style="text-align:left">Ham verinin temizlenmesi, açıklanması, üstveri üretimi ve yeniden kullanım için arşivlenmesi <em>(veri sözlüğü, temizlik scripti)</em>.</td></tr>
+<tr><td style="text-align:center"><strong><code>R03</code></strong></td><td style="text-align:left"><strong>Formal analysis</strong></td><td style="text-align:left">Resmi / Biçimsel Analiz</td><td style="text-align:left">İstatistiksel, matematiksel, hesaplamalı veya yapılandırılmış nitel analiz tekniklerinin uygulanması <em>(analiz kodu, çıktı kayıtları)</em>.</td></tr>
+<tr><td style="text-align:center"><strong><code>R04</code></strong></td><td style="text-align:left"><strong>Funding acquisition</strong></td><td style="text-align:left">Fon Sağlama</td><td style="text-align:left">Çalışmayı mümkün kılan mali desteğin/proje fonunun temin edilmesi <em>(proje kabul yazısı — tek başına yazarlık sağlamaz)</em>.</td></tr>
+<tr><td style="text-align:center"><strong><code>R05</code></strong></td><td style="text-align:left"><strong>Investigation</strong></td><td style="text-align:left">Araştırma / İnceleme</td><td style="text-align:left">Deney, saha çalışması, mülakat veya doğrudan veri/kanıt toplama sürecinin yürütülmesi <em>(lab defteri, saha/veri logları)</em>.</td></tr>
+<tr><td style="text-align:center"><strong><code>R06</code></strong></td><td style="text-align:left"><strong>Methodology</strong></td><td style="text-align:left">Metodoloji / Yöntem</td><td style="text-align:left">Yöntem, deney tasarımı, ölçme aracı veya model mimarisinin geliştirilmesi <em>(protokol belgesi, ön kayıt)</em>.</td></tr>
+<tr><td style="text-align:center"><strong><code>R07</code></strong></td><td style="text-align:left"><strong>Project administration</strong></td><td style="text-align:left">Proje Yönetimi</td><td style="text-align:left">Araştırma faaliyetlerinin planlama, koordinasyon ve yürütme sorumluluğu <em>(iş paketi takvimi, toplantı kayıtları)</em>.</td></tr>
+<tr><td style="text-align:center"><strong><code>R08</code></strong></td><td style="text-align:left"><strong>Resources</strong></td><td style="text-align:left">Kaynaklar</td><td style="text-align:left">Çalışma materyalleri, reaktif, veri kaynağı, hasta/örnek havuzu, donanım veya hesaplama altyapısının sağlanması <em>(envanter/erişim kaydı — tek başına yazarlık sağlamaz)</em>.</td></tr>
+<tr><td style="text-align:center"><strong><code>R09</code></strong></td><td style="text-align:left"><strong>Software</strong></td><td style="text-align:left">Yazılım</td><td style="text-align:left">Programlama, yazılım geliştirme, test, algoritma ve destekleyici kod üretimi <em>(Git commit geçmişi, sürüm etiketleri)</em>.</td></tr>
+<tr><td style="text-align:center"><strong><code>R10</code></strong></td><td style="text-align:left"><strong>Supervision</strong></td><td style="text-align:left">Danışmanlık / Denetim</td><td style="text-align:left">Araştırma ekibinin planlanması, yönlendirilmesi ve yürütülmesinde bilimsel gözetim/mentorluk <em>(yazılı tez/proje tutanakları)</em>.</td></tr>
+<tr><td style="text-align:center"><strong><code>R11</code></strong></td><td style="text-align:left"><strong>Validation</strong></td><td style="text-align:left">Doğrulama</td><td style="text-align:left">Sonuçların, deneylerin ve çıktılardaki tekrarlanabilirliğin bağımsız olarak teyidi <em>(doğrulama testleri, çapraz kontrol raporu)</em>.</td></tr>
+<tr><td style="text-align:center"><strong><code>R12</code></strong></td><td style="text-align:left"><strong>Visualization</strong></td><td style="text-align:left">Görselleştirme</td><td style="text-align:left">Yayımlanmış çalışmadaki tablo, grafik, diyagram ve veri görsellerinin hazırlanması <em>(kaynak grafik kodu, tasarım dosyaları)</em>.</td></tr>
+<tr><td style="text-align:center"><strong><code>R13</code></strong></td><td style="text-align:left"><strong>Writing – original draft</strong></td><td style="text-align:left">Yazım – İlk Taslak</td><td style="text-align:left">Yayımlanacak metnin ilk tam taslağının hazırlanması ve yapılandırılması <em>(zaman damgalı taslak sürüm geçmişi)</em>.</td></tr>
+<tr><td style="text-align:center"><strong><code>R14</code></strong></td><td style="text-align:left"><strong>Writing – review &amp; editing</strong></td><td style="text-align:left">Yazım – Gözden Geçirme ve Düzenleme</td><td style="text-align:left">Taslağın eleştirel değerlendirilmesi, içerik revizyonu ve yayına hazırlık düzenlemesi <em>(izlenen değişiklikler / PR yorumları)</em>.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="4-katkı-rolü-atama-matrisi-tablosu">4. Katkı Rolü Atama Matrisi Tablosu <a class="heading-anchor" href="#4-katkı-rolü-atama-matrisi-tablosu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><em>Proje başında <strong>planlanan</strong> roller işaretlenir; her kilometre taşında (bkz. Bölüm 5) <strong>gerçekleşen</strong> rollerle güncellenir. Hücre kodları: <strong><code>L</code></strong> = Birincil (</em>Lead<em>), <strong><code>E</code></strong> = Eşit (</em>Equal<em>), <strong><code>S</code></strong> = Destekleyici (</em>Supporting<em>), <strong><code>–</code></strong> = Rol yok.</em></p>
+
+<p>| Katılımcı <code>[Ad Soyad]</code> &amp; E-posta | Statü | R01 | R02 | R03 | R04 | R05 | R06 | R07 | R08 | R09 | R10 | R11 | R12 | R13 | R14 | ICMJE (4/4) | Öngörülen Rol / Sıra | | :--- | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :--- | | <code>[Ad Soyad 1]</code><br><code>ad1@ornek.edu.tr</code> | <code>[YL / Dr. / Bursiyer]</code> | <code>S</code> | <code>L</code> | <code>L</code> | <code>–</code> | <code>L</code> | <code>E</code> | <code>–</code> | <code>–</code> | <code>L</code> | <code>–</code> | <code>E</code> | <code>L</code> | <code>L</code> | <code>E</code> | <code>[☐ E / ☐ H]</code> | <code>[1. Yazar (Taslak)]</code> | | <code>[Ad Soyad 2]</code><br><code>ad2@ornek.edu.tr</code> | <code>[Danışman / Yürütücü]</code> | <code>L</code> | <code>–</code> | <code>–</code> | <code>L</code> | <code>–</code> | <code>E</code> | <code>L</code> | <code>L</code> | <code>–</code> | <code>L</code> | <code>S</code> | <code>–</code> | <code>S</code> | <code>L</code> | <code>[☐ E / ☐ H]</code> | <code>[Son / Sorumlu Yazar]</code> | | <code>[Ad Soyad 3]</code><br><code>ad3@ornek.edu.tr</code> | <code>[Eş-Danışman / Arş.]</code> | <code>S</code> | <code>–</code> | <code>S</code> | <code>–</code> | <code>–</code> | <code>S</code> | <code>–</code> | <code>–</code> | <code>–</code> | <code>S</code> | <code>E</code> | <code>–</code> | <code>–</code> | <code>S</code> | <code>[☐ E / ☐ H]</code> | <code>[2. Yazar (Taslak)]</code> | | <code>[Ad Soyad 4]</code><br><code>ad4@ornek.edu.tr</code> | <code>[Teknik Destek / Diğer]</code> | <code>–</code> | <code>–</code> | <code>–</code> | <code>–</code> | <code>S</code> | <code>–</code> | <code>–</code> | <code>–</code> | <code>–</code> | <code>–</code> | <code>–</code> | <code>–</code> | <code>–</code> | <code>–</code> | <code>[☐ E / ☑ H]</code> | <code>[Teşekkür Bölümü]</code> |</p>
+
+<p><em>(Örnek satırlardaki dağılım yalnızca doldurma biçimini göstermek içindir; kendi projenizin gerçek görev paylaşımına göre düzenleyin.)</em></p>
+
+<p><strong>Planlanan Yayın Bazlı Özet (Birden fazla çıktı varsa her çıktı için ayrı satır açın):</strong></p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Çıktı / Makale (Geçici Başlık)</th><th style="text-align:left">Taslak İlk Yazar</th><th style="text-align:center">Ortak İlk Yazar?</th><th style="text-align:left">Sorumlu Yazar</th><th style="text-align:left">Son Yazar</th><th style="text-align:left">Teşekkür Edilecekler</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><code>[Makale 1 - ...] </code></td><td style="text-align:left"><code>[Ad Soyad]</code></td><td style="text-align:center"><code>[Evet / Hayır]</code></td><td style="text-align:left"><code>[Ad Soyad]</code></td><td style="text-align:left"><code>[Ad Soyad]</code></td><td style="text-align:left"><code>[Ad Soyad / Birim]</code></td></tr>
+<tr><td style="text-align:left"><code>[Bildiri / Veri Seti 1 - ...]</code></td><td style="text-align:left"><code>[Ad Soyad]</code></td><td style="text-align:center"><code>[Evet / Hayır]</code></td><td style="text-align:left"><code>[Ad Soyad]</code></td><td style="text-align:left"><code>[Ad Soyad]</code></td><td style="text-align:left"><code>[Ad Soyad / Birim]</code></td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="5-yazarlık-sıralaması-ve-yeniden-müzakere-kuralı">5. Yazarlık Sıralaması ve Yeniden Müzakere Kuralı <a class="heading-anchor" href="#5-yazarlık-sıralaması-ve-yeniden-müzakere-kuralı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Öncelikli sıralama ilkesi:</strong> Yazarlık sıralaması akademik ünvan, kıdem, kadro güvencesi veya idari pozisyona göre değil; <strong>gerçekleşen entelektüel ve ampirik katkı ağırlığına</strong> (CRediT rolleri ve somut kanıtlarla) göre belirlenir.</li>
+<li><strong>Disiplin standardı notu:</strong> <code>[Alfabetik sıralama / Katkı ağırlığına göre sıralama / İlk yazar = birincil uygulayıcı, Son yazar = kıdemli bilimsel yürütücü]</code> — <em>(Bu proje için seçilen kuralı yazın.)</em></li>
+<li><strong>Ortak ilk yazarlık (<em>equal contribution</em>):</strong> İki veya daha fazla katılımcı eşit birincil katkı sağladığında makale dipnotunda <em>"Bu yazarlar çalışmaya eşit katkı sağlamıştır"</em> beyanı yer alır ve sıralama önceden yazılı uzlaşmayla belirlenir.</li>
+<li><strong>Zorunlu yeniden müzakere noktaları:</strong> İlk belirlenen sıralama bir <strong>ön mutabakattır</strong>; fiili emek dağılımı önemli ölçüde değişirse aşağıdaki aşamalarda matris yeniden gözden geçirilir:
+<ol>
+<li>Veri toplama / geliştirme aşamasının tamamlanması,</li>
+<li>İlk tam taslağın (<code>R13</code>) ortak depoya yüklenmesi,</li>
+<li>Dergiye / konferansa gönderimden en az <code>[10 iş günü]</code> önce.</li>
+</ol></li>
+<li><strong>Tek taraflı değişiklik yasağı:</strong> Bir yazarın listeden çıkarılması, yeni bir yazarın eklenmesi veya sıranın değiştirilmesi <strong>tüm yazarların yazılı ve gerekçeli onayı</strong> olmadan yapılamaz. Tüm değişiklikler bu protokolün revizyon tablosuna işlenir.</li>
+</ul>
+
+<hr>
+
+<h2 id="6-hediye-misafir-onursal-ve-hayalet-yazarlık-yasağı">6. Hediye, Misafir, Onursal ve Hayalet Yazarlık Yasağı <a class="heading-anchor" href="#6-hediye-misafir-onursal-ve-hayalet-yazarlık-yasağı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu protokole taraf olan tüm katılımcılar aşağıdaki etik dışı uygulamaları açıkça reddeder (<a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-06</code></a>, <a href="../vaka-taksonomisi/akademisyen-akademisyen.html"><code>AA-03</code></a>):</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Yasaklanan Uygulama</th><th style="text-align:left">Tanım</th><th style="text-align:left">Protokol Hükmü</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Hediye yazarlık (<em>gift authorship</em>)</strong></td><td style="text-align:left">Çalışmaya anlamlı katkı sağlamayan bir kişinin (arkadaş, yönetici, kıdemli hoca, karşılıklı atıf/yayın takası amacıyla) yazar listesine eklenmesi.</td><td style="text-align:left"><strong>Kesinlikle yasaktır.</strong></td></tr>
+<tr><td style="text-align:left"><strong>Misafir / Onursal yazarlık (<em>guest / honorary authorship</em>)</strong></td><td style="text-align:left">Yalnızca ünvan, prestij, bölüm başkanlığı, laboratuvar sahipliği veya fon sağlayıcılığı nedeniyle yazarlık hakkı tanınması.</td><td style="text-align:left"><strong>Kesinlikle yasaktır.</strong> Katkı varsa yalnızca <em>Teşekkür</em> bölümünde anılır.</td></tr>
+<tr><td style="text-align:left"><strong>Hayalet yazarlık (<em>ghost authorship</em>)</strong></td><td style="text-align:left">Araştırma, veri üretimi, analiz veya yazıma anlamlı katkı veren (ör. öğrenci, 50/d–33/a araştırma görevlisi, bursiyer, dış uzman) bir kişinin adının gizlenmesi veya yazar listesinden çıkarılması.</td><td style="text-align:left"><strong>Kesinlikle yasaktır.</strong></td></tr>
+<tr><td style="text-align:left"><strong>Baskı / misilleme yoluyla yazarlık dayatması</strong></td><td style="text-align:left">Kadro, burs, tez onayı, jüri, ders yükü veya laboratuvar erişimi üzerinden yazarlık listesinin değiştirilmesi.</td><td style="text-align:left"><strong>Ağır etik ve protokol ihlali sayılır.</strong></td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="7-sürüm-kontrolü-ham-veri-erişimi-ve-arşivleme">7. Sürüm Kontrolü, Ham Veri Erişimi ve Arşivleme <a class="heading-anchor" href="#7-sürüm-kontrolü-ham-veri-erişimi-ve-arşivleme" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Tek gerçek kaynak (<em>Single Source of Truth</em>):</strong> Ham veri, işlenmiş veri, analiz kodları, şekil kaynak dosyaları ve metin taslakları tüm yazarların görüntüleme (ve rolüne göre düzenleme) yetkisine sahip olduğu <strong>sürüm kontrollü ortak depoda</strong> tutulur (<code>Git</code>, <code>OSF</code>, kurumsal bulut vb.).</li>
+<li><strong>Zaman damgalı kanıt zinciri:</strong> Katkı iddialarını nesnel biçimde doğrulayabilmek için kod taahhütleri (<em>commit</em>), belge sürüm geçmişi, deney defterleri ve kritik yöntem kararları tarihli biçimde korunur.</li>
+<li><strong>Ham veri erişimi yasağı ihlali:</strong> ICMJE 4. ölçütündeki <strong>hesap verebilirlik</strong> sorumluluğunun gereği olarak, <strong>hiçbir yazarın ham veriye, analiz çıktısına ve gönderilecek nihai sürüme erişimi keyfi biçimde engellenemez</strong>.</li>
+<li><strong>Yedekleme ve kişisel arşiv:</strong> Her yazar, KVKK ve etik kurul gizlilik kısıtlarına (ör. kimliksizleştirilmiş/anonimleştirilmiş kopya gereğine) uymak koşuluyla kendi katkı sunduğu kod, taslak ve verinin zaman damgalı bir yedeğini saklama hakkına sahiptir.</li>
+<li><strong>Süre sonu arşivleme:</strong> Yayın kabulünden sonra tekrarlanabilirlik paketi (uygun lisansla ham/anonim veri, analiz kodu, <code>README</code>, protokol kopyası) <code>[en az 5 yıl / fon sağlayıcı süresi kadar]</code> kurumsal veya açık arşivde (<code>[Zenodo / OSF / Kurumsal DSpace]</code>) saklanır.</li>
+</ul>
+
+<hr>
+
+<h2 id="8-proje-ayrılışında-emeğin-korunması">8. Proje Ayrılışında Emeğin Korunması <a class="heading-anchor" href="#8-proje-ayrılışında-emeğin-korunması" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Aşağıdaki durumlardan herhangi biri gerçekleştiğinde ayrılan katılımcının (mezun olan öğrenci, danışman değiştiren lisansüstü öğrenci, kadro/kurum değiştiren araştırma görevlisi, süresi dolan proje bursiyeri vb.) emeği aşağıdaki kurallarla korunur:</p>
+
+<ol>
+<li><strong>Ayrılış Devir Tutanağı:</strong> Ayrılış tarihinde katılımcının o ana kadar tamamladığı CRediT rolleri, teslim ettiği ham veri/kod/metin sürümleri ve mevcut taslak durumu yazılı bir tutanakla sabitlenir; ilgili dosyalar ortak depoya alınır.</li>
+<li><strong>Kazanılmış Katkı Hakkının Sürekliliği:</strong> Ayrılış tek başına yazarlık veya atıf hakkını <strong>ortadan kaldırmaz</strong>. Katılımcının ürettiği veri, kod, analiz veya taslak kullanılıyorsa kendisi yayına davet edilir; ICMJE 2–4. ölçütlerini tamamlayabilmesi için makul süre tanınır.</li>
+<li><strong>Ulaşılabilirlik ve Makul Yanıt Süresi:</strong> Yayın gönderiminden önce ayrılan katılımcının kayıtlı ve güncel e-posta adresine en az <code>[14 iş günü]</code> arayla <strong>iki kez</strong> yazılı bildirim ve nihai taslak gönderilir. Katılımcının haklı bir mazereti olmaksızın yanıt vermemesi hâlinde durum belgelenir ve etik kurul/dergi politikaları çerçevesinde karar verilir; bu kayıt saklanır.</li>
+<li><strong>Süre ve Kullanım Sınırı:</strong> Ayrılan katılımcının ürettiği ancak henüz yayımlanmamış çalışma üzerinde <code>[örn. mezuniyet/ayrılış tarihinden itibaren 12 ay]</code> boyunca birincil yazarlık önceliğinin korunması konusunda taraflar anlaşabilir; bu süre dolduğunda öncelik, yazılı bildirim sonrası diğer ekiplere devredilebilir (eski katılımcının uygun yazarlık/atıf hakkı saklı kalır).</li>
+</ol>
+
+<hr>
+
+<h2 id="9-uyuşmazlık-durumunda-kademeli-çözüm">9. Uyuşmazlık Durumunda Kademeli Çözüm <a class="heading-anchor" href="#9-uyuşmazlık-durumunda-kademeli-çözüm" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Yazarlık listesi, sıralama, katkı beyanı veya veri erişimi konusunda anlaşmazlık doğduğunda <strong>yayın gönderimi uyuşmazlık çözülene kadar durdurulur</strong> ve aşağıdaki kademeli yol izlenir:</p>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart LR
+    A[&quot;1. Yazılı ve Kanıta Dayalı Müzakere&quot;] --&gt; B[&quot;2. Eş-Danışman / Bağımsız Akademik Arabulucu&quot;]
+    B --&gt; C[&quot;3. Bilimsel Araştırma ve Yayın Etiği Kurulu&quot;]
+    C --&gt; D[&quot;4. Üst Etik Kurul / COPE &amp; Mevzuat Yolları&quot;]</code></pre></figure>
+
+<ol>
+<li><strong>Kademe 1 — Katılımcılar arası yazılı müzakere:</strong> Uyuşmazlık yaşayan taraflar, CRediT kanıtlarını (sürüm geçmişi, veri kayıtları, taslak e-postaları) paylaşarak <code>[10 iş günü]</code> içinde çözüm arar.</li>
+<li><strong>Kademe 2 — Eş-danışman / bağımsız arabulucu:</strong> Uzlaşma sağlanamazsa taraflarla çıkar çatışması bulunmayan <strong>eş-danışman</strong>, bölüm/program koordinatörü veya üniversite <strong>ombudsmanlık ofisi</strong> arabuluculuğu devreye alınır. Bu aşamada süreç gizli ve onarıcı yürütülür.</li>
+<li><strong>Kademe 3 — Etik / Yayın Etiği Kurulu:</strong> İhlal şüphesi (hediye/hayalet yazarlık, veri erişiminin kesilmesi, haksız çıkarma vb.) sürüyorsa ilgili <strong>Üniversite Bilimsel Araştırma ve Yayın Etiği Kurulu</strong>na somut kanıtlarla ve evrak kayıtlı (EBYS) olarak başvurulur. <em>(Türkiye'de kamu ve vakıf yükseköğretim kurumlarında bilimsel araştırma ve yayın etiği süreçleri bakımından 2547 sayılı Kanun m. 53/A çerçevesindeki ön inceleme/etik kurul usulleri gözetilir.)</em></li>
+<li><strong>Kademe 4 — Üst kurul ve dergi süreci:</strong> Kurum içi çözüm yetersiz kaldığında veya yayın aşamasına geçildiğinde ilgili ulusal etik mercilere, mevzuattaki başvuru yollarına ve gerekirse dergi editörlüğüne (ör. uluslararası <strong>COPE</strong> yazarlık uyuşmazlığı kılavuzları uyarınca) başvurulur.</li>
+</ol>
+
+<blockquote>
+<p>[!WARNING] <strong>Misilleme Yasağı:</strong> Yazarlık veya katkı hakkını arayan, veri erişimi talep eden ya da etik ihlal bildiriminde bulunan hiçbir öğrenci, araştırma görevlisi veya proje bursiyerine ders notu, tez süreci, burs yenileme, kadro, görevlendirme veya referans üzerinden herhangi bir misilleme uygulanamaz.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="10-imza-bloğu-ve-revizyon-kaydı">10. İmza Bloğu ve Revizyon Kaydı <a class="heading-anchor" href="#10-imza-bloğu-ve-revizyon-kaydı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><em>Aşağıdaki imzacılar; bu protokolü, CRediT rol tanımlarını, ICMJE 4 yazarlık ölçütünü ve veri erişim/uyuşmazlık kurallarını proje başında okuduklarını ve kabul ettiklerini beyan ederler. Protokol ıslak imza, e-imza veya doğrulanabilir kurumsal e-posta onayıyla yürürlüğe girer.</em></p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Katılımcı Rolü</th><th style="text-align:left">Ad Soyad</th><th style="text-align:left">Kurumsal E-posta</th><th style="text-align:left">İmza / Onay</th><th style="text-align:left">Tarih</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Proje Yürütücüsü / Sorumlu Aday</strong></td><td style="text-align:left"><code>[Ünvan Ad Soyad]</code></td><td style="text-align:left"><code>yurutucu.ad@ornek.edu.tr</code></td><td style="text-align:left"><code>________________</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td></tr>
+<tr><td style="text-align:left"><strong>Araştırmacı / Öğrenci 1</strong></td><td style="text-align:left"><code>[Ad Soyad]</code></td><td style="text-align:left"><code>ad1@ornek.edu.tr</code></td><td style="text-align:left"><code>________________</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td></tr>
+<tr><td style="text-align:left"><strong>Araştırmacı / Öğrenci 2</strong></td><td style="text-align:left"><code>[Ad Soyad]</code></td><td style="text-align:left"><code>ad2@ornek.edu.tr</code></td><td style="text-align:left"><code>________________</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td></tr>
+<tr><td style="text-align:left"><strong>Bursiyer / Katılımcı 3</strong></td><td style="text-align:left"><code>[Ad Soyad]</code></td><td style="text-align:left"><code>ad3@ornek.edu.tr</code></td><td style="text-align:left"><code>________________</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td></tr>
+<tr><td style="text-align:left"><strong>Eş-Danışman / Gözlemci</strong> <em>(varsa)</em></td><td style="text-align:left"><code>[Ünvan Ad Soyad]</code></td><td style="text-align:left"><code>esdanisman@ornek.edu.tr</code></td><td style="text-align:left"><code>________________</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td></tr>
+</tbody>
+</table></div>
+
+<p><strong>Revizyon ve Katkı Güncelleme Kaydı:</strong></p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Sürüm</th><th style="text-align:left">Tarih</th><th style="text-align:left">Kilometre Taşı</th><th style="text-align:left">Değişikliğin Özeti ve Gerekçesi</th><th style="text-align:left">Onaylayan Tüm Taraflar</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><code>v1.0</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td><td style="text-align:left">Proje başlangıcı</td><td style="text-align:left">İlk CRediT atama matrisi ve sıralama ön mutabakatı</td><td style="text-align:left"><code>[İmzalar / Baş harfler]</code></td></tr>
+<tr><td style="text-align:left"><code>v1.1</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td><td style="text-align:left"><code>[Veri sonu / İlk taslak]</code></td><td style="text-align:left"><code>[Rol veya sıralama değişikliği gerekçesi]</code></td><td style="text-align:left"><code>[İmzalar / Baş harfler]</code></td></tr>
+<tr><td style="text-align:left"><code>v2.0</code></td><td style="text-align:left"><code>[GG.AA.YYYY]</code></td><td style="text-align:left">Gönderim öncesi</td><td style="text-align:left">Nihai yazar listesi, CRediT beyanı ve ICMJE 4/4 onayı</td><td style="text-align:left"><code>[İmzalar / Baş harfler]</code></td></tr>
+</tbody>
+</table></div>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="ornek-universite-yonergesi.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Yükseköğretim Kurumlarında Psikolojik Tacizi (Mobbing) Önleme, Destek ve Bağımsız Ombudsmanlık Yönergesi (Örnek Senato Taslağı)</span></a><a class="pager-next" href="../arastirmalar/README.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Kapsamlı Araştırma Raporları (arastirmalar/)</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-proje-bilgi-kartı">1. Proje Bilgi Kartı</a></li>
+<li class="toc-h2"><a href="#2-icmje-dört-yazarlık-ölçütü">2. ICMJE Dört Yazarlık Ölçütü</a></li>
+<li class="toc-h2"><a href="#3-credit-ansiniso-z39104-2022-14-standart-katkı-rolü">3. CRediT (ANSI/NISO Z39.104-2022) — 14 Standart Katkı Rolü</a></li>
+<li class="toc-h2"><a href="#4-katkı-rolü-atama-matrisi-tablosu">4. Katkı Rolü Atama Matrisi Tablosu</a></li>
+<li class="toc-h2"><a href="#5-yazarlık-sıralaması-ve-yeniden-müzakere-kuralı">5. Yazarlık Sıralaması ve Yeniden Müzakere Kuralı</a></li>
+<li class="toc-h2"><a href="#6-hediye-misafir-onursal-ve-hayalet-yazarlık-yasağı">6. Hediye, Misafir, Onursal ve Hayalet Yazarlık Yasağı</a></li>
+<li class="toc-h2"><a href="#7-sürüm-kontrolü-ham-veri-erişimi-ve-arşivleme">7. Sürüm Kontrolü, Ham Veri Erişimi ve Arşivleme</a></li>
+<li class="toc-h2"><a href="#8-proje-ayrılışında-emeğin-korunması">8. Proje Ayrılışında Emeğin Korunması</a></li>
+<li class="toc-h2"><a href="#9-uyuşmazlık-durumunda-kademeli-çözüm">9. Uyuşmazlık Durumunda Kademeli Çözüm</a></li>
+<li class="toc-h2"><a href="#10-imza-bloğu-ve-revizyon-kaydı">10. İmza Bloğu ve Revizyon Kaydı</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

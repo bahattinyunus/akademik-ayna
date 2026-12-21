@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Yükseköğretimde erken kariyer araştırmacıları — lisansüstü öğrenciler, 2547 sayılı Yükseköğretim Kanunu&#x27;nun 50/d ve 33/a maddeleri kapsamındaki araştırma görevlileri ile TÜBİTAK/BAP proje…">
+  <title>Türkiye&#x27;de Lisansüstü Öğrenciler, 50/d ve 33/a Araştırma Görevlileri ile Proje Bursiyerlerinde Yapısal Mobbing Riskleri — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araştırmalar ve Analizler</span><span aria-hidden="true">/</span><span>Türkiye&#x27;de Lisansüstü Öğrenciler, 50/d ve 33/a Araştırma Görevlileri ile Proje Bursiyerlerinde Yapısal Mobbing Riskleri</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araştırmalar ve Analizler</span>
+            <span class="source-pill">arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-yönetici-özeti">1. Yönetici Özeti</a></li>
+<li class="toc-h2"><a href="#2-uluslararası-karşılaştırmalı-çerçeve-nature-lisansüstü-anketleri">2. Uluslararası Karşılaştırmalı Çerçeve: Nature Lisansüstü Anketleri</a></li>
+<li class="toc-h2"><a href="#3-türkiyede-hukuki-statü-kırılganlıkları-50d-33a-ve-proje-bursiyerleri">3. Türkiye&#x27;de Hukuki Statü Kırılganlıkları: 50/d, 33/a ve Proje Bursiyerleri</a></li>
+<li class="toc-h3"><a href="#31-2547-sayılı-kanun-kapsamında-50d-ve-33a-karşılaştırması">3.1. 2547 Sayılı Kanun Kapsamında 50/d ve 33/a Karşılaştırması</a></li>
+<li class="toc-h3"><a href="#32-yasal-dönüm-noktaları-20172023">3.2. Yasal Dönüm Noktaları (2017–2023)</a></li>
+<li class="toc-h3"><a href="#33-saha-verileri-ebsam-50d-raporu-nisan-2021">3.3. Saha Verileri: EBSAM 50/d Raporu (Nisan 2021)</a></li>
+<li class="toc-h3"><a href="#34-tübitak-ve-bap-proje-bursiyerlerinin-yapısal-kırılganlığı">3.4. TÜBİTAK ve BAP Proje Bursiyerlerinin Yapısal Kırılganlığı</a></li>
+<li class="toc-h2"><a href="#4-akademik-hiyerarşi-ve-emek-sömürüsü-riskleri">4. Akademik Hiyerarşi ve Emek Sömürüsü Riskleri</a></li>
+<li class="toc-h3"><a href="#41-danışman-tekeli-ve-tez-kilidi-oa-02-oa-05">4.1. Danışman Tekeli ve Tez Kilidi (OA-02, OA-05)</a></li>
+<li class="toc-h3"><a href="#42-kapsam-dışı-angarya-ve-laboratuvar-emeği-oa-03-id-01">4.2. Kapsam Dışı Angarya ve Laboratuvar Emeği (OA-03, ID-01)</a></li>
+<li class="toc-h3"><a href="#43-haksız-yazarlık-ve-proje-emeğinin-sahiplenilmesi-oa-06-aa-03">4.3. Haksız Yazarlık ve Proje Emeğinin Sahiplenilmesi (OA-06, AA-03)</a></li>
+<li class="toc-h3"><a href="#44-kadro-ve-ilerleme-engelleme-aa-01">4.4. Kadro ve İlerleme Engelleme (AA-01)</a></li>
+<li class="toc-h2"><a href="#5-akademik-beyin-göçü-ile-yapısal-bağlantı-tüik-verileri">5. Akademik Beyin Göçü ile Yapısal Bağlantı: TÜİK Verileri</a></li>
+<li class="toc-h2"><a href="#6-taksonomi-ve-çözüm-mimarisi-çapraz-haritası">6. Taksonomi ve Çözüm Mimarisi Çapraz Haritası</a></li>
+<li class="toc-h2"><a href="#7-yapısal-reform-önerileri">7. Yapısal Reform Önerileri</a></li>
+<li class="toc-h3"><a href="#71-güç-tekelini-dağıtan-önleyici-düzenlemeler">7.1. Güç Tekelini Dağıtan Önleyici Düzenlemeler</a></li>
+<li class="toc-h3"><a href="#72-yazarlık-ve-laboratuvar-emeği-şeffaflığı">7.2. Yazarlık ve Laboratuvar Emeği Şeffaflığı</a></li>
+<li class="toc-h3"><a href="#73-kadro-güvencesi-ve-bursiyer-hakları">7.3. Kadro Güvencesi ve Bursiyer Hakları</a></li>
+<li class="toc-h2"><a href="#8-bireysel-kayıt-ve-korunma-notları">8. Bireysel Kayıt ve Korunma Notları</a></li>
+<li class="toc-h2"><a href="#9-doğrulanmış-kaynakça-ve-mevzuat-dizini">9. Doğrulanmış Kaynakça ve Mevzuat Dizini</a></li>
+<li class="toc-h3"><a href="#uluslararası-araştırmalar-ve-standartlar">Uluslararası Araştırmalar ve Standartlar</a></li>
+<li class="toc-h3"><a href="#türkiye-saha-raporları-ve-resmî-istatistikler">Türkiye Saha Raporları ve Resmî İstatistikler</a></li>
+<li class="toc-h3"><a href="#birincil-mevzuat-ve-kurumsal-etik-çerçeve">Birincil Mevzuat ve Kurumsal Etik Çerçeve</a></li>
+</ul></details>
+          <h1 id="türkiyede-lisansüstü-öğrenciler-50d-ve-33a-araştırma-görevlileri-ile-proje-bursiyerlerinde-yapısal-mobbing-riskleri">Türkiye'de Lisansüstü Öğrenciler, 50/d ve 33/a Araştırma Görevlileri ile Proje Bursiyerlerinde Yapısal Mobbing Riskleri <a class="heading-anchor" href="#türkiyede-lisansüstü-öğrenciler-50d-ve-33a-araştırma-görevlileri-ile-proje-bursiyerlerinde-yapısal-mobbing-riskleri" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p>[!NOTE] <strong>Kapsam ve Yöntem Notu:</strong> Bu rapor, yalnızca birincil mevzuat, resmî istatistik bültenleri, hakemli/uluslararası anket yayınları ve doğrulanmış saha raporlarına dayalı yapısal bir risk analizidir. Hiçbir kişi, bölüm veya üniversite hedef alınmamış; kişisel veri (PII) kullanılmamıştır. Rapor hukuki mütalaa niteliği taşımaz ve doğrulanmamış hiçbir oran ya da tahmini istatistik içermez.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-yönetici-özeti">1. Yönetici Özeti <a class="heading-anchor" href="#1-yönetici-özeti" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Yükseköğretimde erken kariyer araştırmacıları — lisansüstü öğrenciler, 2547 sayılı Yükseköğretim Kanunu'nun <strong>50/d</strong> ve <strong>33/a</strong> maddeleri kapsamındaki araştırma görevlileri ile <strong>TÜBİTAK/BAP proje bursiyerleri</strong> — aynı kurum içinde farklı iş güvencesi katmanlarında yer alır. Bu katmanlaşma; araştırma konusu, laboratuvar erişimi, burs devamlılığı, yazarlık hakkı ve mezuniyet onayının sınırlı sayıda karar vericide toplanmasıyla birleştiğinde, bireysel çatışmaların ötesinde <strong>yapısal mobbing riskleri</strong> üretmektedir.</p>
+
+<p>Doğrulanmış bulguların öne çıkan eksenleri şunlardır:</p>
+
+<ul>
+<li><strong>Küresel ölçek:</strong> <em>Nature</em> dergisinin 2019 küresel doktora anketi (<code>n = 6.320</code>), katılımcıların <strong>%21</strong>'inin zorbalık (<em>bullying</em>) yaşadığını ve bu vakaların <strong>%48</strong>'inde failin danışman/proje yürütücüsü olarak bildirildiğini göstermiştir. Aynı ankette <strong>%36</strong> oranında katılımcı doktora eğitimi kaynaklı anksiyete veya depresyon için yardım aradığını belirtmiştir. 2022 lisansüstü anketinde (<code>n = 3.253</code>) programdan genel memnuniyet 2019'daki <strong>%71</strong> düzeyinden <strong>%62</strong>'ye gerilemiş; yaklaşık <strong>%68</strong>'i iş-yaşam dengesini korumakta zorlandığını ifade etmiştir.</li>
+<li><strong>Türkiye'de 50/d güvencesizliği:</strong> 7033 sayılı Kanun (2017) ile eklenen <strong>Ek Madde 38</strong> sonrasında <strong>1 Ocak 2018</strong>'den itibaren araştırma görevlisi alımları genel olarak 50/d statüsüne kaydırılmıştır. EBSAM'ın Nisan 2021 tarihli saha raporunda (<code>n = 1.122</code>), 50/d'li araştırma görevlilerinin <strong>%91,8</strong>'i doktora sonrası işsizlik kaygısı taşıdığını, <strong>%86,1</strong>'i bu kaygı nedeniyle akademik çalışmalarına odaklanamadığını ve <strong>%81,3</strong>'ü özlük haklarından memnun olmadığını bildirmiştir.</li>
+<li><strong>Tek seferlik geçişin sınırı:</strong> 9 Şubat 2023 tarihli ve <strong>7437 sayılı Kanun</strong> ile 2547 sayılı Kanun'a eklenen <strong>Geçici Madde 84</strong>, belirli istisnalar dışında mevcut 50/d'lilere tek seferlik 33/a geçiş hakkı tanımış; başvuru süresi <strong>9 Ağustos 2023</strong>'te dolmuştur. Bu tarihten sonra 50/d statüsünde başlayan yeni araştırma görevlileri için otomatik bir geçiş mekanizması bulunmamaktadır.</li>
+<li><strong>Bursiyer kırılganlığı:</strong> 6676 sayılı Kanun ile <strong>5510 sayılı Kanun m. 5/b</strong> kapsamına alınan kamu destekli proje bursiyerleri (TÜBİTAK ARDEB, BAP vb.) yalnızca kısa vadeli sigorta kollarına (iş kazası ve meslek hastalığı) tabi olup uzun vadeli sigorta güvencesinden yoksundur; bursiyerin sisteme tanımlanma ve çıkış bildirim süreçlerinin yürütücü uhdesinde olması güç asimetrisini büyütmektedir.</li>
+<li><strong>Yükseköğretim beyin göçü bağlamı:</strong> TÜİK verilerine göre lisans mezunlarının beyin göçü oranı 2015'te <strong>%1,6</strong> iken 2023 ve 2024'te <strong>%2,0</strong>, 2025'te <strong>%2,2</strong> olmuştur; Bilişim ve İletişim Teknolojilerinde <strong>%7,0</strong> (2025), Moleküler Biyoloji ve Genetik bölümünde <strong>%15,0</strong> (2024) düzeyine ulaşmıştır. Bu seri doğrudan mobbing nedenselliği ölçmemekle birlikte, araştırma yoğun alanlarda nitelikli insan kaynağının çıkış eğilimini nicel olarak göstermektedir.</li>
+</ul>
+
+<p>Bu rapor, söz konusu riskleri depo içindeki <a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-02</code>, <code>OA-03</code>, <code>OA-05</code>, <code>OA-06</code></a>, <a href="../vaka-taksonomisi/akademisyen-akademisyen.html"><code>AA-01</code>, <code>AA-03</code></a> ve <a href="../vaka-taksonomisi/idari-surecler.html"><code>ID-01</code></a> taksonomi kodlarıyla ve çözüm protokolleriyle ilişkilendirir.</p>
+
+<hr>
+
+<h2 id="2-uluslararası-karşılaştırmalı-çerçeve-nature-lisansüstü-anketleri">2. Uluslararası Karşılaştırmalı Çerçeve: <em>Nature</em> Lisansüstü Anketleri <a class="heading-anchor" href="#2-uluslararası-karşılaştırmalı-çerçeve-nature-lisansüstü-anketleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Akademide güç asimetrisi, aşırı çalışma kültürü ve danışman kaynaklı baskı yalnızca Türkiye'ye özgü değildir. Uluslararası karşılaştırma zemini olarak <em>Nature</em> dergisinin iki temel küresel anket bulgusu aşağıda özetlenmiştir.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Gösterge</th><th style="text-align:left"><em>Nature</em> 2019 Doktora Anketi (<code>n = 6.320</code>)</th><th style="text-align:left"><em>Nature</em> 2022 Lisansüstü Anketi (<code>n = 3.253</code>)</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Kapsam</strong></td><td style="text-align:left">Yalnızca doktora öğrencileri</td><td style="text-align:left">Doktora ve yüksek lisans öğrencileri (ilk kez birlikte)</td></tr>
+<tr><td style="text-align:left"><strong>Doktora/program memnuniyeti</strong></td><td style="text-align:left">Doktora yapma <em>kararından</em> genel memnuniyet: <strong>%75</strong> (%38 çok memnun, %37 kısmen memnun); <em>programdan</em> genel memnuniyet: <strong>%71</strong></td><td style="text-align:left"><em>Programdan</em> genel memnuniyet: <strong>%62</strong> (2019'daki %71 seviyesinden düşüş)</td></tr>
+<tr><td style="text-align:left"><strong>Ruh sağlığı</strong></td><td style="text-align:left">Doktora kaynaklı anksiyete veya depresyon nedeniyle yardım arama: <strong>%36</strong></td><td style="text-align:left">Ruh sağlığına ilişkin endişe duyduğunu belirtme: <strong>%57</strong></td></tr>
+<tr><td style="text-align:left"><strong>Zorbalık (<em>bullying</em>)</strong></td><td style="text-align:left">Yaşadığını bildirenler: <strong>%21</strong> (faili bildirenlerde danışman/PI: <strong>%48</strong>, diğer öğrenciler: <strong>%38</strong>, diğer personel: <strong>%33</strong>)</td><td style="text-align:left">Makale ve ikincil özetlerde doğrudan yeni bir % kırılımı doğrulanamadığı için bu hücrede sayısal aktarım yapılmamıştır</td></tr>
+<tr><td style="text-align:left"><strong>Ayrımcılık veya taciz</strong></td><td style="text-align:left">Yaşadığını bildirenler: <strong>%21</strong> (en sık bildirilen türler: cinsiyet <strong>%39</strong>, ırksal ayrımcılık <strong>%33</strong>)</td><td style="text-align:left">Yukarıdaki doğrulama sınırı geçerlidir</td></tr>
+<tr><td style="text-align:left"><strong>Çalışma kültürü / iş-yaşam dengesi</strong></td><td style="text-align:left">Üniversitesinde "uzun çalışma saatleri kültürü" bildirenler: <strong>%49</strong></td><td style="text-align:left">Sağlıklı iş-yaşam dengesini korumakta zorlananlar: yaklaşık <strong>%68</strong></td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p>[!IMPORTANT] <strong>Metodolojik Ayrım:</strong> <em>Nature</em> 2019 anketindeki <strong>%75</strong> oranı "doktora yapma <em>kararından</em> memnuniyet" sorusuna, <strong>%71</strong> → <strong>%62</strong> karşılaştırması ise "<em>mevcut programdan</em> genel memnuniyet" göstergesine aittir. Ayrıca 2022 anketi ilk kez yüksek lisans öğrencilerini de kapsadığı için iki dalga arasında tam özdeş örneklem yapısı bulunmaz.</p>
+</blockquote>
+
+<p><strong>Türkiye bakımından anlamı:</strong> Uluslararası ölçekte dahi öğrencilerin zorbalık vakalarının neredeyse yarısında danışmanı/proje yürütücüsünü fail olarak işaretlediği bir yapıda (<code>OA-02</code>, <code>OA-05</code>), Türkiye'deki güvencesiz kadro rejimleri (50/d) ve yürütücü merkezli burs yönetimi (<code>ID-01</code>) çıkış maliyetini daha da yükseltmekte; öğrencinin veya araştırma görevlisinin itiraz etme ya da danışman değiştirme olasılığını daraltmaktadır.</p>
+
+<hr>
+
+<h2 id="3-türkiyede-hukuki-statü-kırılganlıkları-50d-33a-ve-proje-bursiyerleri">3. Türkiye'de Hukuki Statü Kırılganlıkları: 50/d, 33/a ve Proje Bursiyerleri <a class="heading-anchor" href="#3-türkiyede-hukuki-statü-kırılganlıkları-50d-33a-ve-proje-bursiyerleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="31-2547-sayılı-kanun-kapsamında-50d-ve-33a-karşılaştırması">3.1. 2547 Sayılı Kanun Kapsamında 50/d ve 33/a Karşılaştırması <a class="heading-anchor" href="#31-2547-sayılı-kanun-kapsamında-50d-ve-33a-karşılaştırması" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Aynı anabilim dalında benzer eğitim, araştırma, sınav gözetmenliği ve laboratuvar görevlerini yürüten araştırma görevlileri arasındaki hukuki ayrım, fiili bir statü hiyerarşisi üretmektedir.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Karşılaştırma Ölçütü</th><th style="text-align:left">50/d Araştırma Görevlisi</th><th style="text-align:left">33/a Araştırma Görevlisi</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Hukuki dayanak</strong></td><td style="text-align:left">2547 sayılı Kanun m. 50/1-(d) ve Ek Madde 38</td><td style="text-align:left">2547 sayılı Kanun m. 33/(a)</td></tr>
+<tr><td style="text-align:left"><strong>Atama süresi</strong></td><td style="text-align:left">Her defasında <strong>1 yıl</strong></td><td style="text-align:left">Kural olarak en fazla <strong>3 yıllık</strong> sürelerle</td></tr>
+<tr><td style="text-align:left"><strong>Eğitim statüsüne bağlılık</strong></td><td style="text-align:left">Doğrudan tezli yüksek lisans/doktora öğrenciliğiyle bağlantılıdır</td><td style="text-align:left">Doğrudan öğrencilik statüsüne bağlı değildir</td></tr>
+<tr><td style="text-align:left"><strong>Mezuniyet sonrası durum</strong></td><td style="text-align:left">Tezli yüksek lisans sonrası en fazla <strong>6 ay</strong> (doktora/sanatta yeterliğe başlamazsa ilişik kesilir); doktora/sanatta yeterlik sonrası <strong>1 yıl</strong> (performans kriterleri sağlanırsa <strong>+1 yıl</strong>) uzatmanın ardından kadroyla ilişik kesilir</td><td style="text-align:left">Doktora/sanatta yeterlik sonrasında araştırma görevlisi kadrosunda kalabilme güvencesi daha yüksektir</td></tr>
+<tr><td style="text-align:left"><strong>Kadro geçiş sınırı (Ek m. 38)</strong></td><td style="text-align:left">Doktora/sanatta yeterlik tamamlayanların senato kriterlerine göre doktor öğretim üyesi kadrosuna atanabilecek oranı en fazla <strong>%30</strong> (7417 s. Kanun öncesi <strong>%20</strong>)</td><td style="text-align:left">Genel kadro ve atama hükümleri uygulanır</td></tr>
+<tr><td style="text-align:left"><strong>Yapısal mobbing duyarlılığı</strong></td><td style="text-align:left">Yıllık yenileme, mezuniyet eşiği ve dar kadro kotası nedeniyle <code>ID-01</code>, <code>OA-02</code> ve <code>AA-01</code> risklerine açık</td><td style="text-align:left">Görece daha yüksek süreklilik olmakla birlikte <code>AA-01</code>, <code>AA-03</code> ve <code>AA-04</code> riskleri sürer</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="32-yasal-dönüm-noktaları-20172023">3.2. Yasal Dönüm Noktaları (2017–2023) <a class="heading-anchor" href="#32-yasal-dönüm-noktaları-20172023" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart LR
+    A[&quot;7033 sayılı Kanun (1 Temmuz 2017)\nEk Madde 38 eklendi\nAtama üst kotası: %20&quot;] --&gt; B[&quot;1 Ocak 2018\nAraştırma görevlisi alımlarında\n50/d esas haline geldi&quot;]
+    B --&gt; C[&quot;7100 sayılı Kanun (22 Şubat 2018)\n50/d metni &#x27;araştırma görevlisi&#x27;\nolarak netleştirildi&quot;]
+    C --&gt; D[&quot;7417 sayılı Kanun (1 Temmuz 2022)\nEk m. 38 doktor öğretim üyesi\nkotası %20&#x27;den %30&#x27;a çıktı&quot;]
+    D --&gt; E[&quot;7437 sayılı Kanun (9 Şubat 2023)\nGeçici Madde 84: Tek seferlik\n33/a geçiş hakkı&quot;]
+    E --&gt; F[&quot;9 Ağustos 2023\nBaşvuru süresi doldu\nSonraki 50/d&#x27;lilere otomatik geçiş yok&quot;]</code></pre></figure>
+
+<p><strong>Kritik yapısal sonuç:</strong> 7437 sayılı Kanun ile 2547 sayılı Kanun'a eklenen <strong>Geçici Madde 84</strong>, 9 Şubat 2023 tarihinde görevde bulunan 50/d'li araştırma görevlilerine (tıp, diş hekimliği, eczacılık ve veteriner hekimlikte uzmanlık eğitimi yapanlar/tamamlayanlar hariç), 7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu m. 3 şartlarını taşımak kaydıyla 6 ay içinde başvurarak 33/a kadrosuna geçme olanağı tanımıştır. Ancak bu düzenleme <strong>süresi sınırlı ve tek seferlik</strong> olduğundan, 50/d statüsünün yarattığı yapısal güvencesizlik sonraki atamalar bakımından devam etmektedir. Günümüzde 50/d'den 33/a'ya geçiş, ancak üniversitelerin yeni 33/a ilanı açması ve adayın bu sürece yeniden başvurması yoluyla mümkündür (<code>AA-01</code>).</p>
+
+<h3 id="33-saha-verileri-ebsam-50d-raporu-nisan-2021">3.3. Saha Verileri: EBSAM 50/d Raporu (Nisan 2021) <a class="heading-anchor" href="#33-saha-verileri-ebsam-50d-raporu-nisan-2021" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Eğitim-Bir-Sen Stratejik Araştırmalar Merkezi (EBSAM) tarafından yayımlanan <em>"Güvencesiz Meslek, Belirsiz Gelecek: 50/d Tespit ve Öneriler"</em> raporu, 2020–2021 eğitim-öğretim yılında devlet ve vakıf üniversitelerinde 50/d statüsünde görev yapan <strong>1.122 araştırma görevlisinin</strong> yanıtlarına dayanmaktadır:</p>
+
+<ul>
+<li><strong>%91,8:</strong> Doktora eğitimi sonrasında işsiz kalma / gelecek kaygısı taşıyanlar.</li>
+<li><strong>%86,1:</strong> Doktora sonrası işsizlik kaygısı nedeniyle akademik çalışmalarına tam olarak odaklanamadığını belirtenler.</li>
+<li><strong>%81,3:</strong> 50/d kadrosu kapsamındaki özlük haklarından memnun olmayanlar.</li>
+<li><strong>%53,9:</strong> Bilimsel çalışmalarını özgür ve sorunsuz şekilde devam ettiremediğini ifade edenler (%20 kararsız, %26,2 sorunsuz sürdürebildiğini belirten).</li>
+</ul>
+
+<p>Raporda ayrıca katılımcıların yarıdan fazlasının kendilerini "ikinci sınıf araştırma görevlisi" olarak algıladığı ve mobbing, idari baskı ile görev tanımı belirsizliği gibi risk alanlarının bu statüyle ilişkili olduğu vurgulanmaktadır. <em>(Doğrulama notu: Raporun mobbing alt başlığına ilişkin kesin bir yüzde değeri bu çalışmanın kaynak taramasında doğrudan teyit edilemediği için sayısal oran verilmemiştir.)</em></p>
+
+<h3 id="34-tübitak-ve-bap-proje-bursiyerlerinin-yapısal-kırılganlığı">3.4. TÜBİTAK ve BAP Proje Bursiyerlerinin Yapısal Kırılganlığı <a class="heading-anchor" href="#34-tübitak-ve-bap-proje-bursiyerlerinin-yapısal-kırılganlığı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Araştırma ekosisteminde görünürlüğü en düşük kırılgan grup proje bursiyerleridir. Mevzuat düzeyinde iki ayrı rejim öne çıkar:</p>
+
+<ol>
+<li><strong>Proje bursiyerleri (TÜBİTAK ARDEB 1001, BAP vb.):</strong> 6676 sayılı Kanun ile <strong>5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu'nun 5. maddesinin (b) bendi</strong> kapsamına alınan kamu destekli proje bursiyerleri, yalnızca kısa vadeli sigorta kolları olan <strong>iş kazası ve meslek hastalığı sigortası</strong> kapsamında sayılır (prime esas kazanç alt sınırı üzerinden). Tam zamanlı işçi veya memur gibi uzun vadeli sigorta kollarına (emeklilik, malullük vb.) tabi değildirler. Bakmakla yükümlü olunan kişi durumunda olmayan bursiyerler için Genel Sağlık Sigortası (GSS) hükümleri ayrıca devreye girer.</li>
+<li><strong>Bireysel lisansüstü bursiyerleri (TÜBİTAK BİDEB 2210/2211):</strong> Doğrudan öğrenciye verilen bu desteklerde proje bütçesi üzerinden kurum aracılığıyla SGK primi yatırılma mekanizması yoktur; sağlık güvencesi öğrencinin kendi sosyal güvenlik statüsüne bağlıdır.</li>
+</ol>
+
+<p><strong>Güç asimetrisi mekanizması:</strong> Proje bursiyerinin Proje Takip Sistemi (PTS) üzerinden tanımlanması, işe giriş/çıkış evraklarının üniversitenin ilgili birimine (BAP/tahakkuk) zamanında bildirilmesi ve projede çalışma devamlılığı doğrudan <strong>proje yürütücüsünün idari tasarrufunda</strong> yoğunlaşmaktadır. Ayrıca bursiyerin başka bir işte ücretli çalışıp çalışmadığına göre değişen burs üst sınırları ve yenileme kararlarının nesnel performans göstergelerine bağlanmaması, bursiyeri <code>ID-01</code> (geçici/sözleşmeli statü kırılganlığı) ve <code>OA-05</code> (burs ve laboratuvar baskısı) örüntülerine son derece açık hale getirmektedir.</p>
+
+<hr>
+
+<h2 id="4-akademik-hiyerarşi-ve-emek-sömürüsü-riskleri">4. Akademik Hiyerarşi ve Emek Sömürüsü Riskleri <a class="heading-anchor" href="#4-akademik-hiyerarşi-ve-emek-sömürüsü-riskleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="41-danışman-tekeli-ve-tez-kilidi-oa-02-oa-05">4.1. Danışman Tekeli ve Tez Kilidi (<code>OA-02</code>, <code>OA-05</code>) <a class="heading-anchor" href="#41-danışman-tekeli-ve-tez-kilidi-oa-02-oa-05" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Lisansüstü eğitimde öğrencinin araştırma konusu, etik kurul başvurusu, veri seti veya laboratuvar ekipmanı erişimi, taslak revizyonları, jüri oluşumu ve mezuniyet sonrası referans mektubu sıklıkla tek bir danışmanın onayına kilitlenir (<code>OA-02</code>). Bir danışmanın aynı zamanda proje yürütücüsü ve bölüm içi karar verici olduğu durumlarda bu bağımlılık katlanarak büyür (<code>OA-05</code>).</p>
+
+<ul>
+<li><em>Gözlemlenebilir risk örüntüleri:</em> Taslaklara uzun süre yanıt verilmemesi, onaylanmış tez kapsamının gerekçesiz değiştirilmesi, danışman değişikliği taleplerinin örtük baskı veya veto benzeri uygulamalarla tıkanması ve burs/laboratuvar erişiminin kişisel uyum şartına bağlanması.</li>
+<li><em>Kurumsal karşılık:</em> Bu tekelin kırılması, mevcut danışmanın rıza makamından çıkarılıp "bilgilendirme" konumuna alınmasını öngören <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Sürtünmesiz Danışman Değişikliği Protokolü</a> ile mümkündür.</li>
+</ul>
+
+<h3 id="42-kapsam-dışı-angarya-ve-laboratuvar-emeği-oa-03-id-01">4.2. Kapsam Dışı Angarya ve Laboratuvar Emeği (<code>OA-03</code>, <code>ID-01</code>) <a class="heading-anchor" href="#42-kapsam-dışı-angarya-ve-laboratuvar-emeği-oa-03-id-01" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Laboratuvar ve saha araştırmalarında, lisansüstü öğrenciler ve araştırma görevlileri için eğitim/araştırma görevi ile kapsam dışı idari veya kişisel işler arasındaki sınır sıklıkla muğlak bırakılır (<code>OA-03</code>).</p>
+
+<ul>
+<li><em>Kapsam genişlemesinin tetikleyicileri:</em> Yazılı laboratuvar görev tanımının bulunmaması, mesai dışı sürekli erişilebilirlik beklentisi, 50/d ve bursiyer statüsündeki "yenileme" veya "mezuniyet" kırılganlığı (<code>ID-01</code>).</li>
+<li><em>İş güvenliği boyutu:</em> BAP yönergelerinde çalışma alanının (laboratuvar, saha vb.) sözleşmede açıkça tanımlanması şartı bulunmasına karşın, belirsiz görevlendirmeler hem psikososyal yükü hem de 5510 sayılı Kanun m. 13 kapsamındaki iş kazası/bildirim belirsizliklerini ağırlaştırır.</li>
+</ul>
+
+<h3 id="43-haksız-yazarlık-ve-proje-emeğinin-sahiplenilmesi-oa-06-aa-03">4.3. Haksız Yazarlık ve Proje Emeğinin Sahiplenilmesi (<code>OA-06</code>, <code>AA-03</code>) <a class="heading-anchor" href="#43-haksız-yazarlık-ve-proje-emeğinin-sahiplenilmesi-oa-06-aa-03" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Lisansüstü öğrenciler ve araştırma görevlileri tarafından üretilen veri, kod, literatür taraması, deneysel ölçüm veya taslak metinlerin hakkaniyete aykırı biçimde paylaşılması, hem öğrenci–akademisyen (<code>OA-06</code>) hem de akademisyen–akademisyen (<code>AA-03</code>) eksenlerinde en sık karşılaşılan etik ve güç suistimali alanlarındandır.</p>
+
+<p><strong>Ulusal mevzuat tanımı:</strong> Yükseköğretim Kurumları ve Üniversitelerarası Kurul (ÜAK) Bilimsel Araştırma ve Yayın Etiği Yönergeleri'nin <strong>4. maddesinin birinci fıkrasının (e) bendine</strong> göre <strong>haksız yazarlık</strong>; aktif katkısı olmayan kişileri yazarlar arasına dâhil etmek (hediye/armağan veya onursal yazarlık) ya da aktif katkısı olanları dâhil etmemek (hayalet yazarlık), yazar sıralamasını gerekçesiz ve uygun olmayan biçimde değiştirmek, aktif katkısı olanların isimlerini sonraki baskılarda çıkarmak ve aktif katkısı olmadığı halde <strong>nüfuzunu kullanarak</strong> ismini yazarlar arasına dâhil ettirmektir.</p>
+
+<p><strong>Uluslararası şeffaflık standartları:</strong></p>
+
+<ul>
+<li><strong>ICMJE</strong> (International Committee of Medical Journal Editors) dört temel koşulun <strong>tamamının</strong> karşılanmasını şart koşar: (1) tasarım veya veri toplama/analiz/yorumlamaya önemli katkı, (2) taslak yazımı veya kritik entelektüel gözden geçirme, (3) yayımlanacak son sürümün onayı ve (4) çalışmanın doğruluğu/bütünlüğüne dair hesap verebilirlik. Tüm ölçütleri karşılamayan katkılar yazarlık yerine teşekkür bölümünde anılır.</li>
+<li><strong>CRediT</strong> (<em>Contributor Roles Taxonomy</em>, <strong>ANSI/NISO Z39.104-2022</strong>), katkıyı <strong>14 standart rolde</strong> (ör. <em>Conceptualization</em>, <em>Data Curation</em>, <em>Formal Analysis</em>, <em>Investigation</em>, <em>Methodology</em>, <em>Software</em>, <em>Writing – Original Draft</em>, <em>Supervision</em> vb.) görünür kılarak kıdem temelli belirsiz yazarlık baskısını azaltan makinece okunabilir bir çerçeve sunar.</li>
+</ul>
+
+<h3 id="44-kadro-ve-ilerleme-engelleme-aa-01">4.4. Kadro ve İlerleme Engelleme (<code>AA-01</code>) <a class="heading-anchor" href="#44-kadro-ve-ilerleme-engelleme-aa-01" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>50/d statüsündeki doktorasını tamamlayan araştırma görevlileri için Ek Madde 38'deki azami <strong>%30</strong> doktor öğretim üyesi atama sınırı ve 1+1 yıllık ilişik kesme takvimi, anabilim dalı ve üniversite yönetimlerinin ilan/atama kararlarını yüksek riskli bir darboğaza dönüştürmektedir. Nesnel ve önceden ilan edilmiş performans ölçütlerinin eksikliği; ilan geciktirme, daraltılmış ilan şartları ve sözlü belirsizlik üretme yoluyla <code>AA-01</code> örüntüsünü besler.</p>
+
+<hr>
+
+<h2 id="5-akademik-beyin-göçü-ile-yapısal-bağlantı-tüik-verileri">5. Akademik Beyin Göçü ile Yapısal Bağlantı: TÜİK Verileri <a class="heading-anchor" href="#5-akademik-beyin-göçü-ile-yapısal-bağlantı-tüik-verileri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p>[!WARNING] <strong>Metodolojik Kapsam Uyarısı:</strong> TÜİK <em>Yükseköğretim Beyin Göçü İstatistikleri</em> serisi, lisans eğitimini Türkiye'de tamamlayıp yurt dışında uzun süreli ikamet eden Türkiye Cumhuriyeti vatandaşlarını (ADNKS/MERNİS eşleştirmesiyle) izler. Lisansüstü/doktora eğitimine yurt dışında devam eden mezunlar da bu havuzun parçasıdır; ancak veri doğrudan <em>"akademik mobbing nedeniyle göç eden doktoralı sayısı"</em> ya da <em>"50/d sonrası yurt dışına çıkış oranı"</em> değildir. Türkiye'de bu spesifik kırılımı ölçen resmî bir ulusal zaman serisi bulunmamaktadır.</p>
+</blockquote>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Gösterge (TÜİK Yükseköğretim Beyin Göçü İstatistikleri)</th><th style="text-align:center">2015</th><th style="text-align:center">2023</th><th style="text-align:center">2024</th><th style="text-align:center">2025</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Genel oran</strong></td><td style="text-align:center">%1,6</td><td style="text-align:center">%2,0</td><td style="text-align:center">%2,0</td><td style="text-align:center"><strong>%2,2</strong></td></tr>
+<tr><td style="text-align:left"><strong>Kadın</strong></td><td style="text-align:center">—</td><td style="text-align:center">%1,6</td><td style="text-align:center">%1,6</td><td style="text-align:center"><strong>%1,8</strong></td></tr>
+<tr><td style="text-align:left"><strong>Erkek</strong></td><td style="text-align:center">—</td><td style="text-align:center">%2,4</td><td style="text-align:center">%2,4</td><td style="text-align:center"><strong>%2,7</strong></td></tr>
+<tr><td style="text-align:left"><strong>Devlet üniversitesi mezunları</strong></td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">%1,7</td><td style="text-align:center"><strong>%1,9</strong></td></tr>
+<tr><td style="text-align:left"><strong>Vakıf üniversitesi mezunları</strong></td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">%4,3</td><td style="text-align:center"><strong>%4,4</strong></td></tr>
+<tr><td style="text-align:left"><strong>Vakıf tam burslu mezunlar</strong></td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">%8,3</td><td style="text-align:center"><strong>%8,6</strong></td></tr>
+<tr><td style="text-align:left"><strong>Bilişim ve İletişim Teknolojileri</strong></td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">%6,7</td><td style="text-align:center"><strong>%7,0</strong></td></tr>
+<tr><td style="text-align:left"><strong>Mühendislik, İmalat ve İnşaat</strong></td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">%4,4</td><td style="text-align:center"><strong>%4,8</strong></td></tr>
+<tr><td style="text-align:left"><strong>Doğa Bilimleri, Matematik ve İstatistik</strong></td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">%2,7</td><td style="text-align:center"><strong>%3,0</strong></td></tr>
+</tbody>
+</table></div>
+
+<p><strong>Ek doğrulanmış kırılımlar:</strong></p>
+
+<ul>
+<li><strong>En yüksek bölüm oranları (2024):</strong> Moleküler Biyoloji ve Genetik (<strong>%15,0</strong>), İşletme Mühendisliği (<strong>%10,8</strong>), Elektronik Mühendisliği (<strong>%9,6</strong>), Matematik Mühendisliği (<strong>%9,5</strong>), Biyomühendislik (<strong>%9,4</strong>).</li>
+<li><strong>İl bazında uç değerler (2025):</strong> Genel oranda en yüksek il İstanbul (<strong>%4,0</strong>); erkeklerde en yüksek iller İstanbul (<strong>%4,7</strong>), İzmir (<strong>%4,4</strong>), Ankara (<strong>%3,6</strong>), Eskişehir (<strong>%2,9</strong>) ve Yalova (<strong>%2,8</strong>). En düşük il Siirt (<strong>%0,2</strong>).</li>
+<li><strong>Hedef ülkeler:</strong> 2024'te ABD (<strong>%19,6</strong>) ve Almanya (<strong>%19,4</strong>) ilk iki sıradadır (ardından Birleşik Krallık, Hollanda ve Kanada); 2025'te <strong>Almanya</strong> ilk tercih konumuna geçmiştir.</li>
+</ul>
+
+<p><em>(Tablodaki <code>—</code> işaretleri, bu çalışmada yapılan kaynak doğrulaması kapsamında ilgili yıl için doğrudan teyit edilmeyen hücreleri gösterir.)</em></p>
+
+<p><strong>Yapısal yorum:</strong> Beyin göçü oranlarının özellikle yüksek akademik rekabet ve laboratuvar/Ar-Ge altyapısı gerektiren alanlarda (Moleküler Biyoloji ve Genetik, Mühendislik, Bilişim, Doğa Bilimleri) yoğunlaşması ile EBSAM (2021) raporundaki güvencesizlik ve odaklanamama göstergeleri (%91,8 ve %86,1) birlikte değerlendirildiğinde, sorun yalnızca ücret farkına indirgenemez. <strong>Öngörülebilir kariyer yolu eksikliği, danışman tekeli, haksız yazarlık ve güvencesiz kadro rejimi</strong> (itici faktörler), nitelikli araştırmacıların uluslararası doktora ve doktora sonrası (<em>post-doc</em>) programlarına yönelmesinde belirleyici yapısal risk kümesi oluşturmaktadır.</p>
+
+<hr>
+
+<h2 id="6-taksonomi-ve-çözüm-mimarisi-çapraz-haritası">6. Taksonomi ve Çözüm Mimarisi Çapraz Haritası <a class="heading-anchor" href="#6-taksonomi-ve-çözüm-mimarisi-çapraz-haritası" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Taksonomi Kodu</th><th style="text-align:left">Eksen / Örüntü</th><th style="text-align:left">Bu Rapor Kapsamındaki Ana Risk Görünümü</th><th style="text-align:left">İlgili Hukuki / Etik Çerçeve</th><th style="text-align:left">Depo İçi Çözüm ve Araç Bağlantısı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-02</code></a></td><td style="text-align:left">Tez ve Danışmanlık Kilidi</td><td style="text-align:left">Tek danışman onayı, geciken revizyonlar, danışman değişikliği vetosu (<em>Nature</em> 2019: zorbalık bildirenlerde %48 danışman/PI)</td><td style="text-align:left">2547 s. Kanun, enstitü lisansüstü yönetmelikleri</td><td style="text-align:left"><a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Değişiklik Protokolü</a>, <a href="../araclar-ve-sablonlar/dilekce-iskeletleri.html">Dilekçe İskeletleri</a></td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-03</code></a></td><td style="text-align:left">Kapsam Dışı Angarya</td><td style="text-align:left">Laboratuvar/tez dışı kişisel veya idari işlerin mezuniyet/burs üzerinden yüklenmesi</td><td style="text-align:left">Görev tanımları, 5510 s. Kanun m. 13 (iş kazası sınırı)</td><td style="text-align:left"><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a>, <a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları</a></td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-05</code></a></td><td style="text-align:left">Burs, Laboratuvar ve Referans Baskısı</td><td style="text-align:left">Ekipman, veri seti, TÜBİTAK/BAP bursu veya referansın kişisel uyuma bağlanması</td><td style="text-align:left">Proje sözleşmeleri, idari eşitlik ve gerekçeli karar ilkesi</td><td style="text-align:left"><a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Değişiklik Protokolü</a>, <a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a></td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/ogrenci-akademisyen.html"><code>OA-06</code></a></td><td style="text-align:left">Öğrenci Emeğinin Haksız Sahiplenilmesi</td><td style="text-align:left">Tez/lab verisi, kod veya metnin öğrenci adı çıkarılarak ya da alt sıraya itilerek yayımlanması</td><td style="text-align:left">YÖK/ÜAK Yayın Etiği Yönergesi m. 4/1-(e), ICMJE, CRediT (ANSI/NISO Z39.104-2022)</td><td style="text-align:left">Rol bazlı katkı tablosu, sürüm kontrollü ortak arşiv, Yayın Etiği Kurulları</td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/akademisyen-akademisyen.html"><code>AA-01</code></a></td><td style="text-align:left">Kadro ve İlan Engelleme</td><td style="text-align:left">Ek m. 38 (%30 kotası) ve 50/d → 33/a belirsizliği ortamında ilan geciktirme veya daraltma</td><td style="text-align:left">2547 s. Kanun m. 33/a, m. 50/d, Ek m. 38; 4982 s. Bilgi Edinme Kanunu</td><td style="text-align:left"><a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Mevzuat Özeti</a>, <a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a></td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/akademisyen-akademisyen.html"><code>AA-03</code></a></td><td style="text-align:left">Haksız Yazarlık ve Proje Emeği Gaspı</td><td style="text-align:left">Kıdem/nüfuz baskısıyla hediye/onursal yazarlık ekleme veya çalışan araştırmacıyı dışlama</td><td style="text-align:left">YÖK/ÜAK Yayın Etiği Yönergesi m. 4/1-(e), 2547 s. Kanun m. 53/A</td><td style="text-align:left">Proje başı imzalı katkı/yazarlık protokolü, CRediT beyanı</td></tr>
+<tr><td style="text-align:left"><a href="../vaka-taksonomisi/idari-surecler.html"><code>ID-01</code></a></td><td style="text-align:left">Geçici ve Sözleşmeli Statü Kırılganlığı</td><td style="text-align:left">50/d yıllık yenileme ve 5510 m. 5/b proje bursiyerliği üzerinden itirazın bastırılması</td><td style="text-align:left">2547 s. Kanun m. 50/d, 7437 s. Kanun Geçici m. 84, 5510 s. Kanun m. 5/b</td><td style="text-align:left"><a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">Kampüs İklim Anketi</a>, <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a></td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="7-yapısal-reform-önerileri">7. Yapısal Reform Önerileri <a class="heading-anchor" href="#7-yapısal-reform-önerileri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Aşağıdaki öneriler bireysel "dayanıklılık" söylemi yerine güç asimetrisini azaltan kurumsal tasarım değişikliklerine odaklanır:</p>
+
+<h3 id="71-güç-tekelini-dağıtan-önleyici-düzenlemeler">7.1. Güç Tekelini Dağıtan Önleyici Düzenlemeler <a class="heading-anchor" href="#71-güç-tekelini-dağıtan-önleyici-düzenlemeler" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Eş-danışmanlık ve bağımsız ikinci okuyucu standardı:</strong> Tüm doktora ve mümkün olan yüksek lisans programlarında <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Değişiklik Protokolü</a> uyarınca tek kişilik veto yetkisi kaldırılmalı; danışman değişikliği enstitü yönetim kurulu nezdinde azami 15 iş günü içinde sonuçlandırılmalı ve 60./180. günlerde misilleme kontrolü yapılmalıdır.</li>
+<li><strong>Zorunlu dönemlik tez ve proje ilerleme tutanağı:</strong> Tamamlanan işler, bir sonraki dönemin somut çıktıları ve taslak geri dönüş süreleri yazılı kayda bağlanmalıdır.</li>
+</ul>
+
+<h3 id="72-yazarlık-ve-laboratuvar-emeği-şeffaflığı">7.2. Yazarlık ve Laboratuvar Emeği Şeffaflığı <a class="heading-anchor" href="#72-yazarlık-ve-laboratuvar-emeği-şeffaflığı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Proje başında CRediT uyumlu katkı protokolü:</strong> TÜBİTAK, BAP ve tez projeleri başlatılırken 14 rollü CRediT çerçevesiyle (ANSI/NISO Z39.104-2022) beklenen roller, veri/kod sahipliği ve yazarlık eşikleri yazılı mutabakata bağlanmalıdır.</li>
+<li><strong>Sürüm kontrollü arşiv zorunluluğu:</strong> Ham veri, analiz kodu ve taslak sürümleri zaman damgalı kurumsal/sürüm kontrollü depolarda (ör. Git/kurumsal bulut) tutulmalı; anlaşmazlık halinde etik kurullar bu objektif kanıt zincirini esas almalıdır.</li>
+<li><strong>Açık laboratuvar görev matrisi:</strong> Araştırma görevlisi ve bursiyerlerin çalışma saatleri, iş güvenliği kapsamı (5510 m. 5/b ve m. 13) ve kapsam dışı sayılabilecek işler yazılı olarak ilan edilmelidir.</li>
+</ul>
+
+<h3 id="73-kadro-güvencesi-ve-bursiyer-hakları">7.3. Kadro Güvencesi ve Bursiyer Hakları <a class="heading-anchor" href="#73-kadro-güvencesi-ve-bursiyer-hakları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Öngörülebilir kariyer yolu ve nesnel ilan ölçütleri:</strong> 50/d statüsündeki araştırma görevlileri için Ek Madde 38 kapsamındaki performans ölçütleri ve kadro planlaması yıllık değil, doktora başlangıcında ilan edilen çok yıllı şeffaf kriterlere bağlanmalıdır.</li>
+<li><strong>Bursiyer fesih/değişikliklerinde bağımsız inceleme:</strong> Proje yürütücüsünün PTS üzerinden tek taraflı bursiyer çıkarma veya yenilememe kararları, üniversitenin BAP/Ar-Ge koordinasyon birimi ve gerektiğinde bağımsız <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Ofisi</a> tarafından gerekçeli yazılı bildirim şartına tabi tutulmalıdır.</li>
+<li><strong>Dönemlik anonim iklim ve çıkış ölçümü:</strong> Birim bazlı psikolojik güvenlik, iş yükü adaleti, danışman memnuniyeti ve yazarlık etiği göstergeleri <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">Kampüs İklim Anketi</a> ile yıllık olarak izlenmeli; mezuniyet/ayrılış görüşmelerinde anonim veri toplanarak kurumsal raporlama yapılmalıdır.</li>
+</ul>
+
+<hr>
+
+<h2 id="8-bireysel-kayıt-ve-korunma-notları">8. Bireysel Kayıt ve Korunma Notları <a class="heading-anchor" href="#8-bireysel-kayıt-ve-korunma-notları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu bölüm yalnızca bilgi amaçlıdır; somut uyuşmazlıklarda baro, sendika hukuk birimi veya yetkili hukuk danışmanından destek alınmalıdır.</p>
+
+<ol>
+<li><strong>Yazılı teyit alışkanlığı:</strong> Sözlü kapsam değişikliklerini, görevlendirmeleri veya tez revizyon beklentilerini kısa ve nötr bir kurumsal e-postayla özetleyip yazılı teyit isteyin.</li>
+<li><strong>Zaman damgalı emek kaydı:</strong> Ham veri, laboratuvar defteri kopyaları, kod geçmişi (<code>git commit</code>) ve taslak sürümlerini kişisel yedeğinizde tarihli olarak saklayın (<code>OA-06</code>, <code>AA-03</code>).</li>
+<li><strong>Olay günlüğü ve resmi evrak:</strong> Tekrarlayan olumsuz davranışları tarih, bağlam, görev tanımı ve varsa tanık rolleriyle <a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a> içinde tutun; tüm başvuruları EBYS / evrak kayıt numarasıyla iletin. Gizli ses veya görüntü kaydının hukuki ve KVKK riskleri için <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a> belgesini okuyun.</li>
+<li><strong>Başvuru kanalları:</strong> Statünüze göre (öğrenci, 50/d, 33/a, bursiyer) başvurulabilecek iç ve dış denetim yolları (Enstitü/Fakülte, Bilimsel Araştırma ve Yayın Etiği Kurulları, 4982 sayılı Bilgi Edinme, YÖK, KDK, TİHEK, idari yargı) için <a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a> ve <a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Mevzuat Özeti</a> belgelerine başvurun.</li>
+</ol>
+
+<hr>
+
+<h2 id="9-doğrulanmış-kaynakça-ve-mevzuat-dizini">9. Doğrulanmış Kaynakça ve Mevzuat Dizini <a class="heading-anchor" href="#9-doğrulanmış-kaynakça-ve-mevzuat-dizini" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="uluslararası-araştırmalar-ve-standartlar">Uluslararası Araştırmalar ve Standartlar <a class="heading-anchor" href="#uluslararası-araştırmalar-ve-standartlar" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Woolston, C. (2019). <em>PhDs: the tortuous truth.</em> Nature, 575, 403–406. DOI: https://doi.org/10.1038/d41586-019-03459-7 (<code>n = 6.320</code>, zorbalık, ayrımcılık/taciz, anksiyete/depresyon ve memnuniyet bulguları).</li>
+<li>Woolston, C. (2022). <em>Stress and uncertainty drag down graduate students' satisfaction.</em> Nature, 610, 805–808. DOI: https://doi.org/10.1038/d41586-022-03394-0 (<code>n = 3.253</code>, memnuniyet değişimi, iş-yaşam dengesi ve ruh sağlığı bulguları).</li>
+<li><em>Nature Careers Graduate Survey 2022</em> açık veri seti (Figshare). DOI: https://doi.org/10.6084/m9.figshare.21277575</li>
+<li><strong>ICMJE</strong> (International Committee of Medical Journal Editors). Yazarlık ölçütleri (4 koşul). https://www.icmje.org</li>
+<li><strong>NISO / CRediT</strong> (<em>Contributor Roles Taxonomy</em>, ANSI/NISO Z39.104-2022, 14 standart katkı rolü). https://www.niso.org</li>
+</ul>
+
+<h3 id="türkiye-saha-raporları-ve-resmî-istatistikler">Türkiye Saha Raporları ve Resmî İstatistikler <a class="heading-anchor" href="#türkiye-saha-raporları-ve-resmî-istatistikler" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Eğitim-Bir-Sen Stratejik Araştırmalar Merkezi (EBSAM)</strong> (Nisan 2021). <em>Güvencesiz Meslek, Belirsiz Gelecek: 50/d Tespit ve Öneriler.</em> (<code>n = 1.122</code>, devlet ve vakıf üniversitelerinde 50/d statüsündeki araştırma görevlileri).</li>
+<li><strong>TÜİK.</strong> <em>Yükseköğretim Beyin Göçü İstatistikleri</em> (2023, 2024 ve 2025 haber bültenleri; lisans mezunu bazlı genel, cinsiyet, üniversite türü, bursluluk, alan, bölüm ve hedef ülke verileri). https://veriportali.tuik.gov.tr</li>
+</ul>
+
+<h3 id="birincil-mevzuat-ve-kurumsal-etik-çerçeve">Birincil Mevzuat ve Kurumsal Etik Çerçeve <a class="heading-anchor" href="#birincil-mevzuat-ve-kurumsal-etik-çerçeve" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>2547 sayılı Yükseköğretim Kanunu</strong> (m. 33/a, m. 50/1-d, m. 53/A, Ek Madde 38, Geçici Madde 84) — Mevzuat Bilgi Sistemi: https://www.mevzuat.gov.tr</li>
+<li><strong>7033 sayılı Kanun</strong> (1 Temmuz 2017 tarihli Resmî Gazete, m. 18 — Ek Madde 38'in eklenmesi ve 1 Ocak 2018 uygulaması), <strong>7100 sayılı Kanun</strong> (22 Şubat 2018, m. 11), <strong>7417 sayılı Kanun</strong> (1 Temmuz 2022, m. 32 — %20 kotasının %30'a çıkarılması), <strong>7437 sayılı Kanun</strong> (9 Şubat 2023 tarihli ve 32099 sayılı Resmî Gazete, m. 4 — Geçici Madde 84 tek seferlik geçiş hakkı) — Resmî Gazete: https://www.resmigazete.gov.tr</li>
+<li><strong>5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</strong> (m. 5/b — 6676 sayılı Kanun değişikliği; m. 13 — iş kazası tanımı) — https://www.mevzuat.gov.tr</li>
+<li><strong>Yükseköğretim Kurumları / ÜAK Bilimsel Araştırma ve Yayın Etiği Yönergeleri</strong> (Madde 4/1-e: Haksız yazarlık) — https://www.yok.gov.tr ve https://www.uak.gov.tr</li>
+<li><strong>TÜBİTAK</strong> Burs ve Destek Programları Mevzuatı (ARDEB 1001, BİDEB 2210/2211, PTS süreçleri) — https://www.tubitak.gov.tr</li>
+<li>Diğer birincil resmî portallar (KDK, TİHEK, KVKK, ÇSGB, ALO 170) ve akademik tarama dizinleri (YÖK Ulusal Tez Merkezi, DergiPark, TR Dizin) için: <a href="../kaynakca/resmi-raporlar-ve-makaleler.html">Resmî Raporlar ve Makaleler</a>.</li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="kdk-ve-tihek-emsal-kararlari.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Kamu Denetçiliği Kurumu (KDK) ve TİHEK Emsal Kararları, İspat Standartları ve Rehberler Raporu</span></a><a class="pager-next" href="olcum-metodolojisi-ve-acik-veri-standardi.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Ölçüm Metodolojisi, k-Anonimlik Gizlilik Standardı ve Yıllık Şeffaflık Raporu Açık Veri Şeması</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-yönetici-özeti">1. Yönetici Özeti</a></li>
+<li class="toc-h2"><a href="#2-uluslararası-karşılaştırmalı-çerçeve-nature-lisansüstü-anketleri">2. Uluslararası Karşılaştırmalı Çerçeve: Nature Lisansüstü Anketleri</a></li>
+<li class="toc-h2"><a href="#3-türkiyede-hukuki-statü-kırılganlıkları-50d-33a-ve-proje-bursiyerleri">3. Türkiye&#x27;de Hukuki Statü Kırılganlıkları: 50/d, 33/a ve Proje Bursiyerleri</a></li>
+<li class="toc-h3"><a href="#31-2547-sayılı-kanun-kapsamında-50d-ve-33a-karşılaştırması">3.1. 2547 Sayılı Kanun Kapsamında 50/d ve 33/a Karşılaştırması</a></li>
+<li class="toc-h3"><a href="#32-yasal-dönüm-noktaları-20172023">3.2. Yasal Dönüm Noktaları (2017–2023)</a></li>
+<li class="toc-h3"><a href="#33-saha-verileri-ebsam-50d-raporu-nisan-2021">3.3. Saha Verileri: EBSAM 50/d Raporu (Nisan 2021)</a></li>
+<li class="toc-h3"><a href="#34-tübitak-ve-bap-proje-bursiyerlerinin-yapısal-kırılganlığı">3.4. TÜBİTAK ve BAP Proje Bursiyerlerinin Yapısal Kırılganlığı</a></li>
+<li class="toc-h2"><a href="#4-akademik-hiyerarşi-ve-emek-sömürüsü-riskleri">4. Akademik Hiyerarşi ve Emek Sömürüsü Riskleri</a></li>
+<li class="toc-h3"><a href="#41-danışman-tekeli-ve-tez-kilidi-oa-02-oa-05">4.1. Danışman Tekeli ve Tez Kilidi (OA-02, OA-05)</a></li>
+<li class="toc-h3"><a href="#42-kapsam-dışı-angarya-ve-laboratuvar-emeği-oa-03-id-01">4.2. Kapsam Dışı Angarya ve Laboratuvar Emeği (OA-03, ID-01)</a></li>
+<li class="toc-h3"><a href="#43-haksız-yazarlık-ve-proje-emeğinin-sahiplenilmesi-oa-06-aa-03">4.3. Haksız Yazarlık ve Proje Emeğinin Sahiplenilmesi (OA-06, AA-03)</a></li>
+<li class="toc-h3"><a href="#44-kadro-ve-ilerleme-engelleme-aa-01">4.4. Kadro ve İlerleme Engelleme (AA-01)</a></li>
+<li class="toc-h2"><a href="#5-akademik-beyin-göçü-ile-yapısal-bağlantı-tüik-verileri">5. Akademik Beyin Göçü ile Yapısal Bağlantı: TÜİK Verileri</a></li>
+<li class="toc-h2"><a href="#6-taksonomi-ve-çözüm-mimarisi-çapraz-haritası">6. Taksonomi ve Çözüm Mimarisi Çapraz Haritası</a></li>
+<li class="toc-h2"><a href="#7-yapısal-reform-önerileri">7. Yapısal Reform Önerileri</a></li>
+<li class="toc-h3"><a href="#71-güç-tekelini-dağıtan-önleyici-düzenlemeler">7.1. Güç Tekelini Dağıtan Önleyici Düzenlemeler</a></li>
+<li class="toc-h3"><a href="#72-yazarlık-ve-laboratuvar-emeği-şeffaflığı">7.2. Yazarlık ve Laboratuvar Emeği Şeffaflığı</a></li>
+<li class="toc-h3"><a href="#73-kadro-güvencesi-ve-bursiyer-hakları">7.3. Kadro Güvencesi ve Bursiyer Hakları</a></li>
+<li class="toc-h2"><a href="#8-bireysel-kayıt-ve-korunma-notları">8. Bireysel Kayıt ve Korunma Notları</a></li>
+<li class="toc-h2"><a href="#9-doğrulanmış-kaynakça-ve-mevzuat-dizini">9. Doğrulanmış Kaynakça ve Mevzuat Dizini</a></li>
+<li class="toc-h3"><a href="#uluslararası-araştırmalar-ve-standartlar">Uluslararası Araştırmalar ve Standartlar</a></li>
+<li class="toc-h3"><a href="#türkiye-saha-raporları-ve-resmî-istatistikler">Türkiye Saha Raporları ve Resmî İstatistikler</a></li>
+<li class="toc-h3"><a href="#birincil-mevzuat-ve-kurumsal-etik-çerçeve">Birincil Mevzuat ve Kurumsal Etik Çerçeve</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

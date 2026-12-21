@@ -6,11 +6,11 @@
 
 [![Content License: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC%20BY--SA%204.0-lightgrey.svg)](#dual-license)
 [![Tools License: MIT](https://img.shields.io/badge/Tools-MIT-blue.svg)](#dual-license)
-[![Status: v2.0](https://img.shields.io/badge/Status-v2.0%20Full%20Platform%20%26%20Web%20Portal-success.svg)](#repository-map)
+[![Status: v3.0](https://img.shields.io/badge/Status-v3.0%20Searchable%20Site%20%26%20PWA-success.svg)](#repository-map)
 [![Live Portal: GitHub Pages](https://img.shields.io/badge/Web%20Portal-GitHub%20Pages-0D9488.svg)](https://bahattinyunus.github.io/akademik-ayna/)
 [![Focus: Root Causes & Solutions](https://img.shields.io/badge/Focus-Root%20Causes%20%26%20Solutions-0e8a16.svg)](#conceptual-framework-and-4-relationship-axes)
 
-**Live Portal:** [akademik-ayna Web Portal](https://bahattinyunus.github.io/akademik-ayna/) · [Offline Incident Log & Triage Tool](https://bahattinyunus.github.io/akademik-ayna/arac.html)
+**Live Portal:** [akademik-ayna Web Portal](https://bahattinyunus.github.io/akademik-ayna/) · [Searchable Docs (91 pages)](https://bahattinyunus.github.io/akademik-ayna/s/index.html) · [Decision Tree](https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html) · [Quiz](https://bahattinyunus.github.io/akademik-ayna/quiz.html) · [Offline Incident Log & Triage Tool](https://bahattinyunus.github.io/akademik-ayna/arac.html)
 
 ![akademik-ayna hero illustration](./gorseller/hero-akademik-ayna.jpg)
 
@@ -173,9 +173,13 @@ akademik-ayna/
 ├── CONTRIBUTING.md                                    # Contribution & anonymization rules (TR)
 ├── CONTRIBUTING.en.md                                 # Contribution & anonymization rules (EN)
 ├── CODE_OF_CONDUCT.md                                 # Participant code of conduct
+├── SECURITY.md                                        # Responsible KVKK/PII disclosure policy
+├── SUPPORT.md                                         # Help & official channel guidance
 ├── LICENSE                                            # Dual license (CC BY-SA 4.0 & MIT)
-├── .github/                                           # Issue/PR templates, CI & GitHub Pages workflows
-├── docs/                                              # Zero-dependency interactive static web portal
+├── .github/                                           # Issue/PR templates, CODEOWNERS, dependabot, CI & Pages
+├── docs/                                              # PWA portal, docs/s/ (91 pages), decision tree, quiz & offline tool
+├── ornek-vaka-calismalari/                            # 8 anonymized fictional end-to-end case studies
+├── hizli-basvuru-kartlari/                            # 9 printable A4 quick-reference cards & 46-item resource map
 ├── uygulama-rehberleri/                               # Senate deck, 14-week pilot, 7-day club & crisis SOP
 ├── rol-rehberleri/                                    # 5 role-based field guides & 48-hour action matrix
 ├── egitim-ve-atolye/                                  # 3 facilitation modules (orientation, 5D, ethics)
@@ -198,7 +202,7 @@ akademik-ayna/
 │   ├── ornek-universite-yonergesi.md                  # 32+1 article model Senate directive
 │   ├── kampus-iklim-anketi.md                         # 25+3 item anonymous early-warning survey
 │   ├── acik-veri-ve-hesaplayicilar/                   # JSON Schema, iklim_analiz.py, dilekce_uretici.py, offline HTML tool
-│   └── dogrulama-araclari/                            # kontroller.py & site_senkronize.py
+│   └── dogrulama-araclari/                            # kontroller.py, site_senkronize.py, site_uret.py & harici_link_kontrol.py
 ├── tests/                                             # Zero-dependency Python unittest suite
 ├── arastirmalar/                                      # 12 verified research reports & timeline
 ├── saha-istihbarati/                                  # 8 field-intelligence & complaint analysis reports
@@ -215,8 +219,10 @@ Before submitting a Pull Request, run the zero-dependency Python 3 validator fro
 
 ```bash
 python araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py --check
+python araclar-ve-sablonlar/dogrulama-araclari/site_uret.py --check
 python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py
 python veri-setleri/veri_ozetleyici.py
+python araclar-ve-sablonlar/dogrulama-araclari/harici_link_kontrol.py --list-only
 python -m unittest discover -s tests -v
 ```
 

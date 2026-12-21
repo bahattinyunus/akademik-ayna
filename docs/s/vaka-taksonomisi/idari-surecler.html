@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bu dosya idari personel, sözleşmeli/kısmi zamanlı çalışanlar, bursiyerler ve öğrencilerle kurum arasındaki bürokratik süreçlerde görülen yapısal yıldırma örüntülerini kapsar. Kodlama…">
+  <title>İdari Süreçler ve Kurumsal Yapı Örüntüleri (ID) — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Vaka Taksonomisi</span><span aria-hidden="true">/</span><span>İdari Süreçler ve Kurumsal Yapı Örüntüleri (ID)</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Vaka Taksonomisi</span>
+            <span class="source-pill">vaka-taksonomisi/idari-surecler.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#id-01-geçici-ve-sözleşmeli-statü-kırılganlığı">ID-01: Geçici ve Sözleşmeli Statü Kırılganlığı</a></li>
+<li class="toc-h2"><a href="#id-02-belirsiz-görev-tanımı-ve-sınırsız-talep">ID-02: Belirsiz Görev Tanımı ve Sınırsız Talep</a></li>
+<li class="toc-h2"><a href="#id-03-bürokratik-oyalama-ve-evrak-kayıtsızlığı">ID-03: Bürokratik Oyalama ve Evrak Kayıtsızlığı</a></li>
+<li class="toc-h2"><a href="#id-04-başvuruların-cevapsız-bırakılması">ID-04: Başvuruların Cevapsız Bırakılması</a></li>
+<li class="toc-h2"><a href="#id-05-çalışma-ve-erişim-imkânlarının-keyfi-kısıtlanması">ID-05: Çalışma ve Erişim İmkânlarının Keyfi Kısıtlanması</a></li>
+<li class="toc-h2"><a href="#id-06-öğrenci-işleri-ve-enstitü-iletişimsizliği-belge-ve-intibak-gecikmesi">ID-06: Öğrenci İşleri ve Enstitü İletişimsizliği, Belge ve İntibak Gecikmesi</a></li>
+<li class="toc-h2"><a href="#id-07-engelli-ve-uluslararası-öğrencipersonel-erişim-ve-uyum-ihmali">ID-07: Engelli ve Uluslararası Öğrenci/Personel Erişim ve Uyum İhmali</a></li>
+</ul></details>
+          <h1 id="idari-süreçler-ve-kurumsal-yapı-örüntüleri-id">İdari Süreçler ve Kurumsal Yapı Örüntüleri (<code>ID</code>) <a class="heading-anchor" href="#idari-süreçler-ve-kurumsal-yapı-örüntüleri-id" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<p>Bu dosya idari personel, sözleşmeli/kısmi zamanlı çalışanlar, bursiyerler ve öğrencilerle kurum arasındaki bürokratik süreçlerde görülen yapısal yıldırma örüntülerini kapsar. Kodlama kuralları için <a href="README.html">Vaka Taksonomisi README</a> dosyasına bakın.</p>
+
+<hr>
+
+<h2 id="id-01-geçici-ve-sözleşmeli-statü-kırılganlığı"><code>ID-01</code>: Geçici ve Sözleşmeli Statü Kırılganlığı <a class="heading-anchor" href="#id-01-geçici-ve-sözleşmeli-statü-kırılganlığı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Tanım:</strong> Süreli sözleşme, proje bursiyerliği veya kısmi zamanlı çalışma statüsünün belirsiz yenileme koşulları üzerinden itirazı bastırma ve aşırı yük kabul ettirme aracına dönüşmesi.</li>
+<li><strong>Gözlemlenebilir Sinyaller:</strong> Sözleşme yenileme kararının son güne bırakılması; performans ölçütü yerine kişisel uyum vurgusu; hak talebi sonrasında çalışma saatlerinin veya görev yerinin aniden değiştirilmesi.</li>
+<li><strong>Besleyen Kök Nedenler:</strong> Nicel baskı ve güvencesizlik (Makro 4), tekelci bağımlılık (Makro 1).</li>
+<li><strong>Yapısal Çözüm Bağlantısı:</strong> Önceden ilan edilmiş nesnel yenileme ölçütleri, yazılı iş tanımı ve dönemlik <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">Kampüs İklim Anketi</a>.</li>
+<li><strong>Bireysel Kayıt / Korunma Notu:</strong> Sözleşme, görevlendirme yazısı ve performans geri bildirimlerini kişisel arşivinizde tutun; statünüze göre uygulanan kanunu <a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Mevzuat Özeti</a> üzerinden kontrol edin.</li>
+</ul>
+
+<h2 id="id-02-belirsiz-görev-tanımı-ve-sınırsız-talep"><code>ID-02</code>: Belirsiz Görev Tanımı ve Sınırsız Talep <a class="heading-anchor" href="#id-02-belirsiz-görev-tanımı-ve-sınırsız-talep" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Tanım:</strong> İş tanımının kasıtlı olarak muğlak bırakılması ya da sürekli değiştirilmesi sonucu çalışanın kapsam dışı işlerle yıpratılması ve hataların kişiye fatura edilmesi.</li>
+<li><strong>Gözlemlenebilir Sinyaller:</strong> Birbiriyle çelişen sözlü talimatlar; "her iş senin sorumluluğunda" yaklaşımı; yazılı talep istendiğinde tepki gösterilmesi.</li>
+<li><strong>Besleyen Kök Nedenler:</strong> Şeffaflık boşluğu (Makro 2), örtük saldırganlık (Mikro 4).</li>
+<li><strong>Yapısal Çözüm Bağlantısı:</strong> Birim içi açık görev matrisi ve yazılı önceliklendirme protokolü.</li>
+<li><strong>Bireysel Kayıt / Korunma Notu:</strong> Sözlü verilen çelişkili veya kapsam dışı talimatları "yanlış anlaşılmayı önlemek için" kısa ve nazik bir kurumsal e-postayla yazılı teyit ettirin.</li>
+</ul>
+
+<h2 id="id-03-bürokratik-oyalama-ve-evrak-kayıtsızlığı"><code>ID-03</code>: Bürokratik Oyalama ve Evrak Kayıtsızlığı <a class="heading-anchor" href="#id-03-bürokratik-oyalama-ve-evrak-kayıtsızlığı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Tanım:</strong> Dilekçe veya taleplerin elden alınarak kayıt numarasına (EBYS) işlenmemesi, "sonra bakarız" şeklinde süresiz bekletilmesi ya da birimden birime yönlendirilerek başvuranın yıldırılması.</li>
+<li><strong>Gözlemlenebilir Sinyaller:</strong> Tarih/sayı numarası verilmemesi; dosyanın kaybolması; her seferinde eksik belge gerekçesiyle farklı talepler üretilmesi.</li>
+<li><strong>Besleyen Kök Nedenler:</strong> Çıkar çatışmalı denetim (Makro 3), şeffaflık eksikliği (Makro 2), bilgi asimetrisi (Mikro 3).</li>
+<li><strong>Yapısal Çözüm Bağlantısı:</strong> Dijital izlenebilir başvuru sistemi, önceden ilan edilmiş azami yanıt süreleri (SLA) ve <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a>.</li>
+<li><strong>Bireysel Kayıt / Korunma Notu:</strong> Her başvuruyu mutlaka tarih ve evrak kayıt numaralı (veya elektronik takip numaralı) biçimde verin ve kopyasını saklayın.</li>
+</ul>
+
+<h2 id="id-04-başvuruların-cevapsız-bırakılması"><code>ID-04</code>: Başvuruların Cevapsız Bırakılması <a class="heading-anchor" href="#id-04-başvuruların-cevapsız-bırakılması" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Tanım:</strong> Usulüne uygun yapılan itiraz, bilgi edinme veya inceleme başvurularına yasal/idari süreler içinde gerekçeli yazılı yanıt verilmemesi.</li>
+<li><strong>Gözlemlenebilir Sinyaller:</strong> Aynı konuda birden fazla hatırlatma yapılmasına rağmen resmi dönüş olmaması; yalnızca sözlü ve belirsiz açıklamalar yapılması.</li>
+<li><strong>Besleyen Kök Nedenler:</strong> Cezasızlık algısı (Makro 3), izlenebilirlik eksikliği (Makro 2).</li>
+<li><strong>Yapısal Çözüm Bağlantısı:</strong> Üst kurul ve bağımsız denetim kanalları (CİMER, YÖK, KDK), yıllık anonim şeffaflık raporunda "süresinde yanıtlanan başvuru oranı" metriği.</li>
+<li><strong>Bireysel Kayıt / Korunma Notu:</strong> Evrak kayıt numarasıyla birlikte <a href="../araclar-ve-sablonlar/dilekce-iskeletleri.html">4982 Bilgi Edinme iskeletini</a> kullanarak başvuru akıbetini resmi olarak sorgulayın.</li>
+</ul>
+
+<h2 id="id-05-çalışma-ve-erişim-imkânlarının-keyfi-kısıtlanması"><code>ID-05</code>: Çalışma ve Erişim İmkânlarının Keyfi Kısıtlanması <a class="heading-anchor" href="#id-05-çalışma-ve-erişim-imkânlarının-keyfi-kısıtlanması" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Tanım:</strong> Kişinin görevini veya eğitimini sürdürmek için ihtiyaç duyduğu ofis, laboratuvar, yazılım, veri tabanı veya ekipman erişiminin nesnel gerekçe olmaksızın kısıtlanması ya da geri alınması.</li>
+<li><strong>Gözlemlenebilir Sinyaller:</strong> Diğer ekip üyelerine açık olan kaynakların yalnızca bir kişiye kapatılması; erişim iptalinin yazılı bildirim yapılmadan gerçekleşmesi.</li>
+<li><strong>Besleyen Kök Nedenler:</strong> Örtük saldırganlık (Mikro 4), tekelci bağımlılık (Makro 1).</li>
+<li><strong>Yapısal Çözüm Bağlantısı:</strong> Rol temelli ve yazılı kaynak erişim politikaları, <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a> geçici izleme tedbiri.</li>
+<li><strong>Bireysel Kayıt / Korunma Notu:</strong> Kısıtlanan erişimin görev/eğitim üzerindeki somut etkisini olay günlüğüne işleyin ve resmi e-postayla gerekçeli erişim talebinde bulunun.</li>
+</ul>
+
+<h2 id="id-06-öğrenci-işleri-ve-enstitü-iletişimsizliği-belge-ve-intibak-gecikmesi"><code>ID-06</code>: Öğrenci İşleri ve Enstitü İletişimsizliği, Belge ve İntibak Gecikmesi <a class="heading-anchor" href="#id-06-öğrenci-işleri-ve-enstitü-iletişimsizliği-belge-ve-intibak-gecikmesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Tanım:</strong> Ders kaydı, yatay geçiş, intibak, transkript, mezuniyet veya tez teslim belgelerinde sistematik iletişimsizlik ve gecikmelerin dönem kaybı, burs kesintisi veya azami süre baskısına yol açması.</li>
+<li><strong>Gözlemlenebilir Sinyaller:</strong> Telefon/e-postaya ulaşılamaması; çelişkili sözlü bilgilendirme; takvim dışı belge talepleri ve evrak takip edilememesi.</li>
+<li><strong>Besleyen Kök Nedenler:</strong> İzlenebilirlik ve SLA eksikliği (Makro 2), açık öğrenci şikâyetlerinin en yoğun başlıklarından biri (<a href="../saha-istihbarati/ogrenci-sikayet-ve-yorum-analizi.html">öğrenci şikâyet analizi</a>).</li>
+<li><strong>Yapısal Çözüm Bağlantısı:</strong> Dijital izlenebilir ticket/EBYS sistemi, açık işlem süresi taahhüdü (SLA) ve dönem başı tek sayfalık süreç rehberi (<a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">Açık Kaynak Arşiv</a>).</li>
+<li><strong>Bireysel Kayıt / Korunma Notu:</strong> Zaman kritik taleplerde yalnızca telefonla beklemek yerine mutlaka EBYS/kayıtlı e-posta ile başvurun ve <code>4982</code> sayılı Kanun kapsamında yazılı akıbet sorun.</li>
+</ul>
+
+<h2 id="id-07-engelli-ve-uluslararası-öğrencipersonel-erişim-ve-uyum-ihmali"><code>ID-07</code>: Engelli ve Uluslararası Öğrenci/Personel Erişim ve Uyum İhmali <a class="heading-anchor" href="#id-07-engelli-ve-uluslararası-öğrencipersonel-erişim-ve-uyum-ihmali" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>Tanım:</strong> Engelli bireyler için gerekli makul düzenlemelerin (sınav, mimari, dijital erişilebilirlik) yapılmaması veya uluslararası öğrenci/personelin dil bariyeri, ikamet ve çalışma izni bağımlılığı nedeniyle dışlanması ve yönlendirilmemesi.</li>
+<li><strong>Gözlemlenebilir Sinyaller:</strong> Kritik yönetmelik/duyuruların yalnızca tek dilde veya erişilemez PDF olarak yayımlanması; engelli personel için destek birimi boşluğu; ikamet/burs süresine dair belirsiz bırakma.</li>
+<li><strong>Besleyen Kök Nedenler:</strong> Erişilebilirlik/çok dillilik eksikliği, sözleşmesel/hukuki bağımlılık kırılganlığı (<a href="../saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.html">kırılgan gruplar raporu</a>).</li>
+<li><strong>Yapısal Çözüm Bağlantısı:</strong> Çok dilli ve erişilebilir başvuru kanalları (<a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html">Örnek Senato Yönergesi</a>), <code>5378</code>/<code>27672</code> RG uyumlu makul düzenleme standartları ve engelli personel destek mekanizması.</li>
+<li><strong>Bireysel Kayıt / Korunma Notu:</strong> Makul düzenleme veya erişim talebinizi tarihli ve yazılı iletin; ayrımcılık veya makul düzenleme reddi hâlinde <code>6701</code> sayılı Kanun kapsamında TİHEK başvuru koşullarını inceleyin.</li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="akran-ve-dijital-zorbalik.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Akran ve Dijital Zorbalık Örüntüleri (AD)</span></a><a class="pager-next" href="ogrenci-akademisyen.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Öğrenci–Akademisyen Ekseni Örüntüleri (OA)</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#id-01-geçici-ve-sözleşmeli-statü-kırılganlığı">ID-01: Geçici ve Sözleşmeli Statü Kırılganlığı</a></li>
+<li class="toc-h2"><a href="#id-02-belirsiz-görev-tanımı-ve-sınırsız-talep">ID-02: Belirsiz Görev Tanımı ve Sınırsız Talep</a></li>
+<li class="toc-h2"><a href="#id-03-bürokratik-oyalama-ve-evrak-kayıtsızlığı">ID-03: Bürokratik Oyalama ve Evrak Kayıtsızlığı</a></li>
+<li class="toc-h2"><a href="#id-04-başvuruların-cevapsız-bırakılması">ID-04: Başvuruların Cevapsız Bırakılması</a></li>
+<li class="toc-h2"><a href="#id-05-çalışma-ve-erişim-imkânlarının-keyfi-kısıtlanması">ID-05: Çalışma ve Erişim İmkânlarının Keyfi Kısıtlanması</a></li>
+<li class="toc-h2"><a href="#id-06-öğrenci-işleri-ve-enstitü-iletişimsizliği-belge-ve-intibak-gecikmesi">ID-06: Öğrenci İşleri ve Enstitü İletişimsizliği, Belge ve İntibak Gecikmesi</a></li>
+<li class="toc-h2"><a href="#id-07-engelli-ve-uluslararası-öğrencipersonel-erişim-ve-uyum-ihmali">ID-07: Engelli ve Uluslararası Öğrenci/Personel Erişim ve Uyum İhmali</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

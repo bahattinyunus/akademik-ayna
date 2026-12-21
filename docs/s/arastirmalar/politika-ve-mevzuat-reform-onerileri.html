@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Türkiye&#x27;de yükseköğretim kurumları; akademik unvan hiyerarşisi, tekil danışmanlık/jüri bağımlılığı, süreli kadro ve sözleşme rejimleri ile kurum içi disiplin yapısının aynı elde toplanması…">
+  <title>Türkiye&#x27;de Yükseköğretimde Mobbingle Mücadele: Güncel Mevzuat Boşlukları ve Aktör Bazlı Politika Reformu Önerileri — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araştırmalar ve Analizler</span><span aria-hidden="true">/</span><span>Türkiye&#x27;de Yükseköğretimde Mobbingle Mücadele: Güncel Mevzuat Boşlukları ve Aktör Bazlı Politika Reformu Önerileri</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araştırmalar ve Analizler</span>
+            <span class="source-pill">arastirmalar/politika-ve-mevzuat-reform-onerileri.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-yönetici-özeti">1. Yönetici Özeti</a></li>
+<li class="toc-h2"><a href="#2-20253-sayılı-cumhurbaşkanlığı-genelgesi-getirdikleri-ve-sınırları">2. 2025/3 Sayılı Cumhurbaşkanlığı Genelgesi: Getirdikleri ve Sınırları</a></li>
+<li class="toc-h3"><a href="#genelgenin-yükseköğretim-bakımından-yapısal-sınırları">Genelgenin Yükseköğretim Bakımından Yapısal Sınırları</a></li>
+<li class="toc-h2"><a href="#3-2547-sayılı-yükseköğretim-kanunu-ve-ikincil-mevzuattaki-yapısal-boşluklar">3. 2547 Sayılı Yükseköğretim Kanunu ve İkincil Mevzuattaki Yapısal Boşluklar</a></li>
+<li class="toc-h3"><a href="#31-açık-ve-müstakil-mobbing-tanımı-eksikliği-m-53">3.1. Açık ve Müstakil Mobbing Tanımı Eksikliği (m. 53)</a></li>
+<li class="toc-h3"><a href="#32-kurum-içi-soruşturma-zafiyeti-m-13b-4-ve-zamanaşımı-m-53c">3.2. Kurum İçi Soruşturma Zafiyeti, m. 13/b-4 ve Zamanaşımı (m. 53/C)</a></li>
+<li class="toc-h3"><a href="#33-bağımsız-kampüs-ombudsmanlığı-eksikliği">3.3. Bağımsız Kampüs Ombudsmanlığı Eksikliği</a></li>
+<li class="toc-h3"><a href="#34-ihbarcı-ve-misilleme-koruması-boşluğu">3.4. İhbarcı ve Misilleme Koruması Boşluğu</a></li>
+<li class="toc-h3"><a href="#35-şeffaf-danışman-değişikliği-eksikliği">3.5. Şeffaf Danışman Değişikliği Eksikliği</a></li>
+<li class="toc-h3"><a href="#36-araştırma-görevlisi-kadrolarında-güvencesizlik-m-50d-vs-m-33a">3.6. Araştırma Görevlisi Kadrolarında Güvencesizlik (m. 50/d vs. m. 33/a)</a></li>
+<li class="toc-h2"><a href="#4-vakıf-üniversitelerinde-sözleşmeli-statü-ve-hukuki-kırılganlıklar">4. Vakıf Üniversitelerinde Sözleşmeli Statü ve Hukuki Kırılganlıklar</a></li>
+<li class="toc-h2"><a href="#5-resmi-raporlar-uluslararası-standartlar-ve-sivilmesleki-çevrelerin-reform-önerileri">5. Resmi Raporlar, Uluslararası Standartlar ve Sivil/Mesleki Çevrelerin Reform Önerileri</a></li>
+<li class="toc-h2"><a href="#6-aktör-bazlı-uygulanabilir-eylem-yol-haritası">6. Aktör Bazlı Uygulanabilir Eylem Yol Haritası</a></li>
+<li class="toc-h3"><a href="#61-öğrenci-toplulukları">6.1. Öğrenci Toplulukları</a></li>
+<li class="toc-h3"><a href="#62-bölüm-enstitü-kurulları">6.2. Bölüm / Enstitü Kurulları</a></li>
+<li class="toc-h3"><a href="#63-üniversite-senatosu-rektörlük">6.3. Üniversite Senatosu / Rektörlük</a></li>
+<li class="toc-h3"><a href="#64-yök-ve-yasa-koyucu">6.4. YÖK ve Yasa Koyucu</a></li>
+<li class="toc-h2"><a href="#7-önceliklendirme-notu-en-düşük-sürtünme-en-yüksek-kaldıraç">7. Önceliklendirme Notu: En Düşük Sürtünme, En Yüksek Kaldıraç</a></li>
+<li class="toc-h2"><a href="#ilgili-proje-belgeleri">İlgili Proje Belgeleri</a></li>
+<li class="toc-h2"><a href="#başlıca-resmi-ve-kamuya-açık-dayanaklar">Başlıca Resmi ve Kamuya Açık Dayanaklar</a></li>
+</ul></details>
+          <h1 id="türkiyede-yükseköğretimde-mobbingle-mücadele-güncel-mevzuat-boşlukları-ve-aktör-bazlı-politika-reformu-önerileri">Türkiye'de Yükseköğretimde Mobbingle Mücadele: Güncel Mevzuat Boşlukları ve Aktör Bazlı Politika Reformu Önerileri <a class="heading-anchor" href="#türkiyede-yükseköğretimde-mobbingle-mücadele-güncel-mevzuat-boşlukları-ve-aktör-bazlı-politika-reformu-önerileri" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<figure class="content-figure"><img src="../../assets/gorseller/mevzuat-ve-reform-mimarisi.jpg" alt="Mevzuat ve reform mimarisi illüstrasyonu" loading="lazy"></figure>
+
+<blockquote>
+<p><strong>Hukuki Bilgilendirme Uyarısı:</strong> Bu rapor genel bilgilendirme, politika analizi ve kurumsal tasarım amacı taşır; hukuki görüş veya avukatlık danışmanlığı yerine geçmez. Yürürlükteki kanun, yönetmelik, genelge ve yargı içtihatları zaman içinde değişiklik gösterebilir. Somut işlem veya başvuru öncesinde güncel mevzuat metinleri <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> ve <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a> üzerinden teyit edilmeli ve gerektiğinde bir hukukçudan destek alınmalıdır. Bu çalışmada yalnızca doğrulanmış mevzuat hükümleri, genelgeler, kamuya açık resmi raporlar ve yargı kararlarına yer verilmiş; doğrulanmamış kanun tasarısı, madde numarası veya istatistik kullanılmamıştır.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-yönetici-özeti">1. Yönetici Özeti <a class="heading-anchor" href="#1-yönetici-özeti" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Türkiye'de yükseköğretim kurumları; akademik unvan hiyerarşisi, tekil danışmanlık/jüri bağımlılığı, süreli kadro ve sözleşme rejimleri ile kurum içi disiplin yapısının aynı elde toplanması nedeniyle psikolojik taciz (mobbing) riskinin yapısal olarak yoğunlaştığı alanlardan biridir. <strong>6 Mart 2025 tarihli ve 32833 sayılı Resmî Gazete</strong>'de yayımlanan <strong>2025/3 sayılı Cumhurbaşkanlığı Genelgesi</strong> önleyici yaklaşım ve kurumsal farkındalık bakımından olumlu bir çerçeve sunmakla birlikte, yükseköğretimdeki çekirdek güç asimetrilerini giderecek <strong>bağlayıcı kanuni yaptırım, bağımsız soruşturma ve misilleme koruması</strong> mekanizmalarını tek başına oluşturmamaktadır.</p>
+
+<p>Bu rapor:</p>
+
+<ol>
+<li><strong>2025/3 sayılı Cumhurbaşkanlığı Genelgesi</strong>'nin getirdiği düzenlemeleri ve yükseköğretim açısından sınırlarını,</li>
+<li><strong>2547 sayılı Yükseköğretim Kanunu</strong> ile ikincil mevzuattaki yapısal boşlukları,</li>
+<li><strong>Vakıf üniversitelerindeki</strong> sözleşmeli statü ve görevli yargı yolu kırılganlıklarını,</li>
+<li>Resmi raporlar, sendikalar, barolar ve akademik çevrelerin öne çıkardığı reform başlıklarını ve</li>
+<li><strong>Öğrenci toplulukları</strong>, <strong>bölüm/enstitü kurulları</strong>, <strong>üniversite senatosu/rektörlük</strong> ile <strong>YÖK ve yasa koyucu</strong> ekseninde ölçülebilir bir eylem yol haritasını ortaya koyar.</li>
+</ol>
+
+<p>Statüye göre yürürlükteki temel başvuru ve mevzuat haritası için <a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Güncel Mevzuat Özeti</a> incelenebilir.</p>
+
+<hr>
+
+<h2 id="2-20253-sayılı-cumhurbaşkanlığı-genelgesi-getirdikleri-ve-sınırları">2. 2025/3 Sayılı Cumhurbaşkanlığı Genelgesi: Getirdikleri ve Sınırları <a class="heading-anchor" href="#2-20253-sayılı-cumhurbaşkanlığı-genelgesi-getirdikleri-ve-sınırları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><strong>6 Mart 2025 tarihli ve 32833 sayılı Resmî Gazete</strong>'de yayımlanan <strong><em>İş Yerlerinde Psikolojik Tacizin (Mobbing) Önlenmesi</em></strong> konulu <strong>2025/3 sayılı Cumhurbaşkanlığı Genelgesi</strong>, 19 Mart 2011 tarihli ve 27879 sayılı Resmî Gazete'de yayımlanan <code>2011/2</code> sayılı Genelge'yi yürürlükten kaldırarak yedi temel madde etrafında güncel bir idari çerçeve kurmuştur:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Madde</th><th style="text-align:left">Düzenlemenin Özü</th><th style="text-align:left">Yükseköğretim Açısından Anlamı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>1. Kurulun Yeniden Yapılandırılması</strong></td><td style="text-align:left">Çalışma ve Sosyal Güvenlik Bakanlığı bünyesindeki <em>Psikolojik Tacizle Mücadele Kurulu</em>; Adalet Bakanlığı, TİHEK, KDK, Kamu Görevlileri Etik Kurulu, ilgili bakanlık birimleri (Rehberlik ve Teftiş Başkanlığı, ÇASGEM, İSGGM), işçi/işveren/kamu görevlileri konfederasyonları ile uzman ve akademisyenlerin katılımıyla yeniden teşkil edilmiştir.</td><td style="text-align:left">Yükseköğretim politikalarının insan hakları, etik ve denetim kurumlarıyla aynı masada konuşulmasına zemin sağlar; ancak YÖK veya öğrenci temsilcileri kurul bileşiminde doğrudan tanımlanmamıştır.</td></tr>
+<tr><td style="text-align:left"><strong>2. Eylemden Kaçınma Yükümlülüğü</strong></td><td style="text-align:left">İşveren, yönetici ve tüm çalışanların psikolojik taciz niteliğindeki ve temel hak/özgürlükleri ihlal eden davranışlardan kaçınması belirtilmiştir.</td><td style="text-align:left">Rektör, dekan, bölüm başkanı, anabilim dalı başkanı ve tüm akademik/idari personeli kapsayan normatif ilke oluşturur.</td></tr>
+<tr><td style="text-align:left"><strong>3. İşveren ve Yöneticinin Önleme Sorumluluğu</strong></td><td style="text-align:left">Mücadelenin öncelikle işveren ve yöneticilerin sorumluluğunda olduğu; risklerin gözetilip önleyici ve koruyucu politikalar geliştirileceği vurgulanmıştır.</td><td style="text-align:left">Üniversite yönetimlerinin "şikâyet gelirse bakarız" pasifliğinden çıkıp önleyici sistem kurma sorumluluğunu teyit eder.</td></tr>
+<tr><td style="text-align:left"><strong>4. Eğitim ve Farkındalık</strong></td><td style="text-align:left">İlgili kurum ve kuruluşların farkındalık artırmaya dönük eğitimler düzenlemesi; çalışan hakları ve başvuru mekanizmalarını aktarması beklenir.</td><td style="text-align:left">Akademik ve idari yöneticiler ile personele yönelik zorunlu oryantasyon ve hak eğitimi için dayanak sunar.</td></tr>
+<tr><td style="text-align:left"><strong>5. Gizlilik ve İtibar Hassasiyeti</strong></td><td style="text-align:left">Araştırma ve soruşturmalarda gizliliğe, özel hayatın korunmasına ve <strong>gerçeğe aykırı iddialarla kurum/şahıs itibarının zedelenmemesine</strong> azami özen gösterilerek sürecin ivedilikle yürütülmesi istenmiştir.</td><td style="text-align:left">Gizlilik ve hızlı inceleme olumlu olmakla birlikte, açık bir misilleme koruması eşlik etmediğinde itibar vurgusu başvuran üzerinde caydırıcı etki (<em>chilling effect</em>) doğurma riski taşır.</td></tr>
+<tr><td style="text-align:left"><strong>6. Toplu Sözleşmelere Hüküm Eklenmesi</strong></td><td style="text-align:left">Toplu iş sözleşmelerine ve kamu görevlileri toplu sözleşmelerine önleyici/koruyucu hükümler konulmasına özen gösterilmesi belirtilmiştir.</td><td style="text-align:left">Vakıf ve devlet üniversitelerindeki sendikal süreçlerde koruyucu maddelerin gündeme alınmasını teşvik eder.</td></tr>
+<tr><td style="text-align:left"><strong>7. ALO 170 Desteği</strong></td><td style="text-align:left">ALO 170 hattındaki psikologlar aracılığıyla bilgilendirme, yardım ve destek sağlanmasına devam edileceği düzenlenmiştir.</td><td style="text-align:left">Akademik ve idari personel için dış destek hattı sürdürülür; ayrıca genelgede kurum içi kanalların yanı sıra CİMER, TBMM Dilekçe Komisyonu, TİHEK ve KDK kanalları öne çıkarılmıştır.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="genelgenin-yükseköğretim-bakımından-yapısal-sınırları">Genelgenin Yükseköğretim Bakımından Yapısal Sınırları <a class="heading-anchor" href="#genelgenin-yükseköğretim-bakımından-yapısal-sınırları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Norm Hiyerarşisi Sınırı:</strong> Cumhurbaşkanlığı Genelgesi idari yönlendirme belgesidir; yeni bir kanuni disiplin suçu, bağımsız soruşturma kurulu, ispat yükü kuralı veya mali yaptırım ihdas edemez.</li>
+<li><strong>Öğrenci ve Bursiyer Kapsam Boşluğu:</strong> Genelge dili klasik "işyeri–işveren–çalışan" ilişkisi üzerine kuruludur. Oysa yükseköğretimde en yüksek çıkış maliyetli bağımlılıkların önemli bir bölümü lisans/lisansüstü öğrenciler, proje bursiyerleri ve tez öğrencileri ile danışman/öğretim elemanı arasında yaşanır.</li>
+<li><strong>Denetim ve Yaptırım Mekanizması Eksikliği:</strong> Önleyici politika kurmayan veya başvuruyu sürüncemede bırakan üniversite yöneticilerine karşı genelge düzeyinde doğrudan ve otomatik bir idari/mali yaptırım öngörülmemiştir.</li>
+<li><strong>İhbarcı Güvencesinin Eksikliği:</strong> Gizlilik ilkesine atıf yapılmasına karşın, başvuru sonrası görev yeri, ders yükü, jüri, tez veya sözleşme yenileme süreçlerinde ortaya çıkabilecek örtük misillemeleri durduran somut bir koruma prosedürü tanımlanmamıştır.</li>
+</ol>
+
+<hr>
+
+<h2 id="3-2547-sayılı-yükseköğretim-kanunu-ve-ikincil-mevzuattaki-yapısal-boşluklar">3. 2547 Sayılı Yükseköğretim Kanunu ve İkincil Mevzuattaki Yapısal Boşluklar <a class="heading-anchor" href="#3-2547-sayılı-yükseköğretim-kanunu-ve-ikincil-mevzuattaki-yapısal-boşluklar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="31-açık-ve-müstakil-mobbing-tanımı-eksikliği-m-53">3.1. Açık ve Müstakil Mobbing Tanımı Eksikliği (<code>m. 53</code>) <a class="heading-anchor" href="#31-açık-ve-müstakil-mobbing-tanımı-eksikliği-m-53" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>2547 sayılı Kanun'un <code>m. 53/b</code> hükmünde öğretim elemanlarına uygulanabilecek disiplin cezaları (uyarma, kınama, aylıktan veya ücretten kesme, kademe ilerlemesinin durdurulması veya birden fazla ücretten kesme, üniversite öğretim mesleğinden çıkarma, kamu görevinden çıkarma) sayılmış; ancak doğrudan <strong>"psikolojik taciz (mobbing)"</strong> başlıklı müstakil bir disiplin suçu ve açık tanım düzenlenmemiştir.</p>
+
+<p>Bunun uygulamadaki başlıca sonuçları şunlardır:</p>
+
+<ul>
+<li>Mobbing iddiaları; hakaret, ayrımcılık, görevi kötüye kullanma veya keyfi davranış gibi dağınık başlıklara bölünerek incelenmektedir.</li>
+<li>Psikolojik taciz doğası gereği <strong>tekrarlayan, sistematik ve zamana yayılan</strong> bir örüntü iken, disiplin mercileri ve bazı idari değerlendirmeler her bir işlemi (ders dağıtımı, komisyon dışı bırakma, oda değişimi, görevlendirme) birbirinden kopuk "münferit idari tasarruflar" olarak ele alabilmektedir.</li>
+<li><strong>İspat yükü asimetrisi:</strong> İdari işlemlerin hukuka uygunluk karinesi nedeniyle başvuru sahibinden tekil ve kesin yazılı kanıtlar beklenmekte; sistematik dışlama veya sözlü baskı olgularının "kuvvetli emare" düzeyinde değerlendirilmesine ilişkin kanuni bir kural bulunmamaktadır.</li>
+</ul>
+
+<h3 id="32-kurum-içi-soruşturma-zafiyeti-m-13b-4-ve-zamanaşımı-m-53c">3.2. Kurum İçi Soruşturma Zafiyeti, <code>m. 13/b-4</code> ve Zamanaşımı (<code>m. 53/C</code>) <a class="heading-anchor" href="#32-kurum-içi-soruşturma-zafiyeti-m-13b-4-ve-zamanaşımı-m-53c" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Hiyerarşik Çıkar Çatışması:</strong> Disiplin soruşturmaları büyük ölçüde aynı üniversitenin yöneticileri ve bu yöneticilerce görevlendirilen soruşturmacılar tarafından yürütülür. Bu "kendi kendini denetleme" yapısı, özellikle üst yönetici veya etkili kürsü üyeleri hakkındaki iddialarda tarafsızlık algısını ve fiili bağımsızlığı zedelemektedir.</li>
+<li><strong><code>m. 13/b-4</code> Takdir Yetkisinin Sınırlandırılmaması:</strong> 2547 sayılı Kanun'un <code>m. 13/b-4</code> bendi rektöre gerekli hâllerde personelin görev yerini değiştirme veya yeni görev verme yetkisi tanır. Danıştay ve idare mahkemeleri bu yetkinin mutlak olmadığını, naklen atama gibi süresiz kullanılamayacağını ve somut hizmet gereklerine dayanmadığında <strong>"yetki saptırması"</strong> oluşturduğunu vurgulasa da, yargı denetimi yalnızca işlem tesis edildikten sonra (60 günlük iptal davası ve yürütmenin durdurulması talebiyle) devreye girebilmektedir. Tekrarlayan ve gerekçesiz görevlendirmeleri önleyen idari bir kanun eşiği yoktur.</li>
+<li><strong>Zamanaşımı Riski (<code>m. 53/C</code>):</strong> Uyarma, kınama, aylıktan/ücretten kesme ve kademe ilerlemesinin durdurulması cezalarında <strong>1 ay</strong>, üniversite öğretim mesleğinden ve kamu görevinden çıkarmada <strong>6 ay</strong> içinde soruşturmaya başlama süresi öngörülmüştür; fiil tarihinden itibaren <strong>2 yıl</strong> (meslekten çıkarmada <strong>6 yıl</strong>) geçince ceza verilemez. Yavaş yürüyen kurum içi ön incelemeler, sistematik ve uzun zamana yayılan mobbing dosyalarında zamanaşımı riski yaratabilmektedir.</li>
+</ul>
+
+<h3 id="33-bağımsız-kampüs-ombudsmanlığı-eksikliği">3.3. Bağımsız Kampüs Ombudsmanlığı Eksikliği <a class="heading-anchor" href="#33-bağımsız-kampüs-ombudsmanlığı-eksikliği" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Türkiye genelinde Kamu Denetçiliği Kurumu (KDK, <code>6328</code> sayılı Kanun) önemli bir dış başvuru kanalıdır; ancak kararları <strong>tavsiye niteliğindedir</strong> ve kapsamı kamu idaresi statüsündeki kurumlarla (devlet üniversiteleriyle) sınırlıdır.</li>
+<li>Yükseköğretim Kalite Kurulu (YÖKAK) kalite güvencesi, dış değerlendirme ve Kurumsal Akreditasyon Programı süreçlerini yürütür; Geri Bildirim Yönetim Sistemi (GBYS) bulunsa da bireysel mobbing uyuşmazlıklarını soruşturan veya ihbarcıyı koruyan bir merci değildir.</li>
+<li>Üniversiteler içinde kurulan destek/etik birimlerin büyük bölümü doğrudan rektörlüğe bağlıdır; dolayısıyla gerçek bir idari ve bütçesel bağımsızlık taşımazlar. Uygulanabilir kurumsal mimari önerisi için bkz. <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli</a>.</li>
+</ul>
+
+<h3 id="34-ihbarcı-ve-misilleme-koruması-boşluğu">3.4. İhbarcı ve Misilleme Koruması Boşluğu <a class="heading-anchor" href="#34-ihbarcı-ve-misilleme-koruması-boşluğu" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>2547 sayılı Kanun'da usulsüzlük, ayrımcılık, bilimsel etik ihlali veya psikolojik taciz bildiriminde bulunan öğrenci, akademisyen ya da idari personeli koruyan müstakil bir <strong>ihbarcı koruma (whistleblower protection)</strong> ve <strong>misilleme yasağı</strong> düzenlemesi bulunmamaktadır. Soruşturma süresince şikâyet edilen yöneticinin değerlendirme, not, jüri, ders dağıtımı veya görevlendirme yetkilerinin geçici olarak ayrıştırılmasını sağlayan otomatik ihtiyati tedbirlerin kanunda yer almaması, bildirim oranını baskılayan temel nedenlerdendir.</p>
+
+<h3 id="35-şeffaf-danışman-değişikliği-eksikliği">3.5. Şeffaf Danışman Değişikliği Eksikliği <a class="heading-anchor" href="#35-şeffaf-danışman-değişikliği-eksikliği" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>YÖK'ün ulusal <strong><em>Lisansüstü Eğitim ve Öğretim Yönetmeliği</em></strong>'nde yüksek lisans (<code>m. 8</code>) ve doktora (<code>m. 18</code>) danışman ataması düzenlenmiş olmakla birlikte, <strong>danışman değişikliğinin usul ve güvencelerine ilişkin müstakil bir ulusal madde yer almamaktadır</strong>. Bu alan büyük ölçüde üniversitelerin senato yönetmeliklerine ve enstitü yönergelerine bırakılmıştır. Uygulamada birçok kurumda:</p>
+
+<ul>
+<li>Mevcut danışmanın görüş/imza sürecinin fiili veto riskine dönüşmesi,</li>
+<li>Tezin teslimine yakın veya jüri aşamalarında zorunlu hâller dışında değişikliğin kısıtlanması ve</li>
+<li>Eski danışmanın sonraki değerlendirme/jüri süreçlerinden çekilmesi ile üretilen verinin/emeğin korunmasına dair standart güvence olmaması,</li>
+</ul>
+
+<p>lisansüstü öğrencilerin çıkış maliyetini ağırlaştırmaktadır. Kurumsal çözüm çerçevesi için bkz. <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Sürtünmesiz Danışman Değişikliği Protokolü</a>.</p>
+
+<h3 id="36-araştırma-görevlisi-kadrolarında-güvencesizlik-m-50d-vs-m-33a">3.6. Araştırma Görevlisi Kadrolarında Güvencesizlik (<code>m. 50/d</code> vs. <code>m. 33/a</code>) <a class="heading-anchor" href="#36-araştırma-görevlisi-kadrolarında-güvencesizlik-m-50d-vs-m-33a" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>9 Şubat 2023 tarihli ve 32099 sayılı Resmî Gazete</strong>'de yayımlanan <strong>7437 sayılı Kanun</strong>'un 4. maddesi ile 2547 sayılı Kanun'a eklenen <strong>Geçici Madde 84</strong>, belirli şartları taşıyan ve 6 aylık yasal başvuru süresi içinde başvuran <code>50/d</code> kapsamındaki araştırma görevlilerine <code>33/a</code> kadrosuna geçiş hakkı tanımıştır. Ancak bu düzenleme <strong>tek seferlik ve süreli</strong> bir geçiş imkânı olduğundan, sürenin kapanması sonrası yeni atanan ve öğrencilik statüsüne bağlı <code>50/d</code> araştırma görevlileri açısından geçicilik ve yenileme bağımlılığı yapısal bir kırılganlık olarak devam etmektedir.</p>
+
+<hr>
+
+<h2 id="4-vakıf-üniversitelerinde-sözleşmeli-statü-ve-hukuki-kırılganlıklar">4. Vakıf Üniversitelerinde Sözleşmeli Statü ve Hukuki Kırılganlıklar <a class="heading-anchor" href="#4-vakıf-üniversitelerinde-sözleşmeli-statü-ve-hukuki-kırılganlıklar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Vakıf yükseköğretim kurumları Anayasa <code>m. 130</code> uyarınca kamu tüzel kişiliğine sahip olmakla birlikte, öğretim elemanları ile kurulan ilişki pratikte <strong>belirli süreli hizmet sözleşmeleri</strong> üzerinden yürütülmekte ve bu yapı üç kritik kırılganlık üretmektedir:</p>
+
+<ol>
+<li><strong>Belirli Süreli Sözleşme ve "Yenilenmeme" Baskısı:</strong> Sözleşmelerin yıllık/süreli yenilenmesi, hak talep eden, eleştirel görüş bildiren veya sendikal faaliyete katılan öğretim elemanları üzerinde örtük bir otosansür ve boyun eğme baskısı yaratmaktadır. Süresi dolan sözleşmenin yenilenmemesi, fiilen gerekçesiz bir tasfiye aracına dönüşebilmektedir.</li>
+<li><strong><code>Ek Madde 8</code> Uygulama ve Denetim Sorunu:</strong> <strong>17 Nisan 2020 tarihli ve 31102 sayılı Resmî Gazete</strong>'de yayımlanan <strong>7243 sayılı Kanun</strong>'un 11. maddesiyle 2547 sayılı Kanun'un <strong>Ek Madde 8</strong> hükmüne eklenen fıkra uyarınca, vakıf yükseköğretim kurumlarında çalışan öğretim elemanlarına unvanlarına göre devlet yükseköğretim kurumlarında ödenen emsal ücret tutarından az ücret verilemez. Buna karşın sendika ve yargı gündemine yansıyan uyuşmazlıklarda brüt/net hesaplama ve kadroya bağlı yan ödemeler konusunda ihtilaflar sürmekte; hakkını arayan akademisyenlerin ders yükü azaltılması, alan dışı görevlendirme veya sözleşme yenilememe riskiyle karşılaştığı yönünde şikâyetler dile getirilmektedir.</li>
+<li><strong>Görevli Mahkeme Belirsizliği (Adli Yargı / İdari Yargı İkiliği):</strong> Vakıf üniversitesi öğretim elemanlarının sözleşmelerinde <code>4857</code> sayılı İş Kanunu'na ve <code>6098</code> sayılı TBK <code>m. 417</code> kişiliği koruma/mobbing önleme yükümlülüğüne dayanılmasına rağmen, yüksek yargıda görevli mahkeme ayrımı uzun süre belirsizlik üretmiştir. <strong>Yargıtay</strong>'ın bireysel iş sözleşmesi yaklaşımıyla adli yargıyı (İş Mahkemeleri) öne çıkaran kararlarına karşılık, <strong>Uyuşmazlık Mahkemesi</strong> kamu tüzel kişiliği ve kamu hizmeti niteliğini esas alarak (ör. <code>07/10/2024</code> tarihli, <code>E. 2024/155</code>, <code>K. 2024/413</code> sayılı kararında olduğu üzere) fesih ve buna bağlı tazminat/alacak uyuşmazlıklarında <strong>idari yargının</strong> görevli olduğuna hükmetmektedir. Bu ikilik hak arama süresini uzatmakta ve dava stratejisini karmaşıklaştırmaktadır.</li>
+</ol>
+
+<p>Buna ek olarak vakıf üniversitesi çalışanları KDK (<code>6328</code>) denetimi dışında kaldığından, temel dış başvuru kanalları <code>ALO 170</code>, <code>CİMER</code>, ayrımcılık temelli hâllerde <code>TİHEK</code> (<code>6701</code>) ve yargı yollarıyla sınırlı kalmaktadır (bkz. <a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">mevzuat-ozeti.md</a>).</p>
+
+<hr>
+
+<h2 id="5-resmi-raporlar-uluslararası-standartlar-ve-sivilmesleki-çevrelerin-reform-önerileri">5. Resmi Raporlar, Uluslararası Standartlar ve Sivil/Mesleki Çevrelerin Reform Önerileri <a class="heading-anchor" href="#5-resmi-raporlar-uluslararası-standartlar-ve-sivilmesleki-çevrelerin-reform-önerileri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Aşağıdaki özet, kamuya açık resmi raporlar ile sendika, baro ve akademik çevrelerin tekrarlayan başlıca taleplerini derlemektedir:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kaynak / Çevre</th><th style="text-align:left">Öne Çıkan Tespit ve Reform Talepleri</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>TBMM KEFEK Raporu (Nisan 2011)</strong><br><em>(İşyerinde Psikolojik Taciz (Mobbing) ve Çözüm Önerileri Komisyon Raporu)</em></td><td style="text-align:left">Üniversitelerdeki hiyerarşik yapının ve iletişim yoğunluğunun mobbing riskini artırdığına dikkat çekilmiştir. Gizli yürütülen psikolojik tacizde ispat güçlüğü, tanık/yazılı izlerin değerlendirilmesi, caydırıcı disiplin yaptırımları ve yönetici sorumluluğunun güçlendirilmesi vurgulanmıştır.</td></tr>
+<tr><td style="text-align:left"><strong>Kamu Denetçiliği Kurumu (KDK)</strong></td><td style="text-align:left">Kamu idaresi niteliğindeki üniversitelerde mobbing ve idari baskı başvurularında, etkin ve tarafsız inceleme yapılmadan verilen işlemsizlik kararlarını eleştirerek tavsiye kararları üretmektedir. Kurum kararlarının tavsiye niteliğinde olması, yaptırım gücü bakımından yapısal sınır oluşturmaktadır.</td></tr>
+<tr><td style="text-align:left"><strong>Barolar ve Türkiye Barolar Birliği (TBB) Çevresi</strong></td><td style="text-align:left">Vakıf üniversitelerinin kamusal hizmet niteliğinin ticari işletme yaklaşımına kurban edilmemesi, belirli süreli sözleşmelerin kötüye kullanılmasının önlenmesi, yargı yolu belirsizliğinin giderilmesi ve <code>Ek Madde 8</code> denetimlerinin caydırıcı biçimde işletilmesi yönünde hukuki değerlendirmeler ve raporlamalar paylaşılmaktadır.</td></tr>
+<tr><td style="text-align:left"><strong>Sendikalar (Eğitim-Sen, Üni-Sen vb.)</strong></td><td style="text-align:left">Vakıf ve devlet üniversitelerinde kadro/sözleşme güvencesi, <code>Ek Madde 8</code> kapsamında net ücret eşitliğinin tam uygulanması, sendikal baskıya karşı koruma, <strong>2025/3</strong> uyarınca toplu sözleşmelere mobbing önleyici hükümlerin eklenmesi ve <code>m. 13/b-4</code> görevlendirmelerinin nesnel kriterlere bağlanması talep edilmektedir.</td></tr>
+<tr><td style="text-align:left"><strong>ILO 190 Sayılı Sözleşme (C190) Bağlamı</strong></td><td style="text-align:left">Çalışma yaşamında şiddet ve tacizi önleyen ilk uluslararası sözleşme olan <strong>ILO C190</strong>, Türkiye tarafından henüz <strong>resmen onaylanmamıştır</strong>. Sendikalar ve sivil toplum örgütleri onay çağrısı yapmakta; bazı kurumlar sözleşme ilkelerini toplu iş sözleşmelerine gönüllü politika referansı olarak aktarmaktadır.</td></tr>
+<tr><td style="text-align:left"><strong>Akademik ve İdare Hukuku Çevreleri</strong></td><td style="text-align:left"><code>2547</code> <code>m. 53</code>'te müstakil mobbing tanımı, kurum dışı tarafsız soruşturmacı havuzu, emareye dayalı ispat yükü paylaşımı, geçici koruma tedbirleri ve bağımsız üniversite ombudsmanlığı önerileri öne çıkmaktadır.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="6-aktör-bazlı-uygulanabilir-eylem-yol-haritası">6. Aktör Bazlı Uygulanabilir Eylem Yol Haritası <a class="heading-anchor" href="#6-aktör-bazlı-uygulanabilir-eylem-yol-haritası" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Öneriler, uygulama gerçekçiliğini artırmak için dört aktör grubuna ayrılmış; her satır <strong>vade</strong> (<code>Kısa</code>: 0–6 ay, <code>Orta</code>: 6–18 ay, <code>Uzun</code>: 18–36+ ay), <strong>sorumlu aktör</strong>, <strong>tahmini sürtünme</strong> (<code>Düşük</code> / <code>Orta</code> / <code>Yüksek</code>) ve <strong>ölçülebilir KPI</strong> ile somutlaştırılmıştır.</p>
+
+<h3 id="61-öğrenci-toplulukları">6.1. Öğrenci Toplulukları <a class="heading-anchor" href="#61-öğrenci-toplulukları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">#</th><th style="text-align:left">Eylem / Reform Önerisi</th><th style="text-align:left">Vade</th><th style="text-align:left">Sorumlu Aktör</th><th style="text-align:left">Tahmini Sürtünme</th><th style="text-align:left">Ölçülebilir KPI</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>ÖT-1</strong></td><td style="text-align:left">Statüye göre haklar ve başvuru yolları (üniversite içi birimler, CİMER, KDK, TİHEK, ALO 170) hakkında dönemlik bilgilendirme semineri ve sade rehber dağıtımı</td><td style="text-align:left">Kısa</td><td style="text-align:left">Öğrenci kulüpleri, lisansüstü temsilcilikler</td><td style="text-align:left"><strong>Düşük</strong> — İdari onay dışında mevzuat değişikliği gerektirmez</td><td style="text-align:left">Dönem başına düzenlenen oturum sayısı; katılımcı öğrenci sayısı; oturum sonrası bilgi testi artış oranı</td></tr>
+<tr><td style="text-align:left"><strong>ÖT-2</strong></td><td style="text-align:left">Öğrenci meclisi/temsilcilikleri aracılığıyla anonim kampüs iklimi ve danışmanlık deneyimi geri bildirimi toplayıp Senato/EYK gündemine yapılandırılmış özet sunma</td><td style="text-align:left">Orta</td><td style="text-align:left">Öğrenci konseyi / lisansüstü öğrenci temsilcileri</td><td style="text-align:left"><strong>Orta</strong> — İdareyle temsil ve gizlilik protokolü müzakeresi gerekir</td><td style="text-align:left">Yıllık raporlanan anonim katılım oranı; Senato/EYK gündemine giren somut madde sayısı</td></tr>
+<tr><td style="text-align:left"><strong>ÖT-3</strong></td><td style="text-align:left">Kampüste bağımsız ombudsmanlık, danışman değişikliği kolaylığı ve 2025/3 uyum takibi için fakülteler arası ortak ilke bildirgesi ve talep kampanyası</td><td style="text-align:left">Orta</td><td style="text-align:left">Öğrenci toplulukları ve akademik dayanışma ağları</td><td style="text-align:left"><strong>Orta</strong> — Kurumsal direnç ve süreklilik riski</td><td style="text-align:left">İmzacı topluluk sayısı; yönetimden alınan yazılı yanıt/taahhüt sayısı</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="62-bölüm-enstitü-kurulları">6.2. Bölüm / Enstitü Kurulları <a class="heading-anchor" href="#62-bölüm-enstitü-kurulları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">#</th><th style="text-align:left">Eylem / Reform Önerisi</th><th style="text-align:left">Vade</th><th style="text-align:left">Sorumlu Aktör</th><th style="text-align:left">Tahmini Sürtünme</th><th style="text-align:left">Ölçülebilir KPI</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>BE-1</strong></td><td style="text-align:left">Lisansüstü tezlerde dönemlik standart <strong>yazılı tez ilerleme tutanağı</strong> ile proje başında yazarlık, veri ve kod erişimi yazılı mutabakatının yaygınlaştırılması (bkz. <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">protokol</a>)</td><td style="text-align:left">Kısa</td><td style="text-align:left">Anabilim dalı başkanlıkları, enstitü kurulları</td><td style="text-align:left"><strong>Düşük</strong> — Mevcut enstitü yetkisi içinde uygulanabilir</td><td style="text-align:left">Dönemlik tutanağı tamamlanan lisansüstü öğrenci oranı (%)</td></tr>
+<tr><td style="text-align:left"><strong>BE-2</strong></td><td style="text-align:left">Ders yükü, asistan görev dağılımı, sınav gözetmenliği ve jüri görevlendirmelerinde yazılı ve dönemsel olarak bölüm içinde şeffaf dağıtım cetveli yayımlanması</td><td style="text-align:left">Kısa</td><td style="text-align:left">Bölüm başkanlığı ve bölüm kurulu</td><td style="text-align:left"><strong>Orta</strong> — Yerleşik takdir alışkanlıklarına temas eder</td><td style="text-align:left">Yayımlanan dönemlik cetvel oranı (%); iş yükü sapma katsayısındaki yıllık azalma</td></tr>
+<tr><td style="text-align:left"><strong>BE-3</strong></td><td style="text-align:left">Eş-danışmanlık veya tez başlangıcında bağımsız ikinci okuyucu standardının pilot programlarda başlatılması ve sürtünmesiz danışman değişikliği için 15 iş günlük inceleme taahhüdü</td><td style="text-align:left">Orta</td><td style="text-align:left">Enstitü yönetim kurulu (EYK) ve anabilim dalı kurulları</td><td style="text-align:left"><strong>Orta</strong> — Ek öğretim üyesi iş yükü ve eski danışman direnci</td><td style="text-align:left">Eş-danışman/ikinci okuyucu atanan tez oranı (%); danışman değişikliği ortalama sonuçlanma süresi (iş günü)</td></tr>
+<tr><td style="text-align:left"><strong>BE-4</strong></td><td style="text-align:left">Danışman değişikliği sonrası iki dönem boyunca eski danışmanın öğrencinin rızası olmadan jüri/değerlendirme dışı bırakılması ve misilleme izlemesi</td><td style="text-align:left">Orta</td><td style="text-align:left">Enstitü yönetim kurulu</td><td style="text-align:left"><strong>Orta</strong> — Kurum içi sosyal/hiyerarşik hassasiyet</td><td style="text-align:left">Değişiklik sonrası 60. ve 180. gün takip tamamlama oranı (%); bildirilen misilleme vakası sayısı</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="63-üniversite-senatosu-rektörlük">6.3. Üniversite Senatosu / Rektörlük <a class="heading-anchor" href="#63-üniversite-senatosu-rektörlük" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">#</th><th style="text-align:left">Eylem / Reform Önerisi</th><th style="text-align:left">Vade</th><th style="text-align:left">Sorumlu Aktör</th><th style="text-align:left">Tahmini Sürtünme</th><th style="text-align:left">Ölçülebilir KPI</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>SR-1</strong></td><td style="text-align:left">2025/3 sayılı Genelge doğrultusunda tüm akademik/idari yöneticilere ve yeni başlayan personele zorunlu mobbing farkındalık, etik ve başvuru hakları eğitimi; öğrenci oryantasyonuna hak bilgilendirmesi eklenmesi</td><td style="text-align:left">Kısa</td><td style="text-align:left">Rektörlük, İnsan Kaynakları, Sürekli Eğitim Merkezi</td><td style="text-align:left"><strong>Düşük</strong> — 2025/3 Genelgesi doğrudan bu görevi tanımlar</td><td style="text-align:left">Yıllık eğitimi tamamlayan yönetici ve personel oranı (%)</td></tr>
+<tr><td style="text-align:left"><strong>SR-2</strong></td><td style="text-align:left">Senato yönetmeliğiyle <strong>sürtünmesiz danışman değişikliği</strong> prosedürünün kabulü (mevcut danışmanın "onay" yerine "bilgilendirme" imzası, nesnel EYK değerlendirmesi, veri/emek tutanağı)</td><td style="text-align:left">Orta</td><td style="text-align:left">Üniversite Senatosu ve enstitü müdürlükleri</td><td style="text-align:left"><strong>Orta</strong> — Mevcut yönergelerle yetki paylaşımı gerekir</td><td style="text-align:left">Değişiklik taleplerinin kabul/red ve ortalama sonuçlanma süresi; reddedilen taleplerde gerekçe standardı uyum oranı</td></tr>
+<tr><td style="text-align:left"><strong>SR-3</strong></td><td style="text-align:left">Rektörlük ve dekanlıklardan hiyerarşik olarak ayrıştırılmış <strong>Bağımsız Kampüs Ombudsmanlık Ofisi</strong>nin kurulması ve karma denetim kuruluna bağlanması (bkz. <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">model</a>)</td><td style="text-align:left">Orta</td><td style="text-align:left">Üniversite Senatosu / Mütevelli Heyeti</td><td style="text-align:left"><strong>Yüksek</strong> — Bütçe, bağımsız personel ve yönetimin yetki devri gerektirir</td><td style="text-align:left">İlk yanıt süresi (hedef: ≤2 iş günü); ön değerlendirme süresi (hedef: ≤7 iş günü); yıllık anonim rapor yayımlanma durumu (<code>n &gt;= 10</code> eşiğiyle)</td></tr>
+<tr><td style="text-align:left"><strong>SR-4</strong></td><td style="text-align:left">Disiplin ve etik incelemelerinde çıkar çatışmasında otomatik çekilme, <code>m. 13/b-4</code> görevlendirmelerinde yazılı/nesnel hizmet gerekçesi şartı ve şikâyet sonrası 60/180 günlük misilleme izleme tedbiri yönergesi</td><td style="text-align:left">Orta</td><td style="text-align:left">Üniversite Senatosu, Rektörlük, Hukuk Müşavirliği</td><td style="text-align:left"><strong>Yüksek</strong> — Yönetimin takdir alanını kendi iradesiyle sınırlar</td><td style="text-align:left">Gerekçeli yazılı rapor olmadan yapılan <code>m. 13/b-4</code> görevlendirme sayısı (hedef: 0); yıllık açılan/iptal edilen görevlendirme davası sayısı</td></tr>
+<tr><td style="text-align:left"><strong>SR-5</strong></td><td style="text-align:left">Vakıf üniversitelerinde sözleşme yenilememe kararlarında yazılı nesnel gerekçe, iç itiraz penceresi ve toplu iş sözleşmelerinde 2025/3 uyumlu koruyucu hükümler ile <code>Ek Madde 8</code> şeffaf ücret kıyas tablosu</td><td style="text-align:left">Orta–Uzun</td><td style="text-align:left">Mütevelli Heyeti, Rektörlük, İK ve yetkili sendika</td><td style="text-align:left"><strong>Yüksek</strong> — Maliyet ve yönetim esnekliği kaygısı</td><td style="text-align:left"><code>Ek Madde 8</code> uyuşmazlık dava sayısı; yenilenmeyen sözleşmelerde yazılı gerekçe verilme oranı (%)</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="64-yök-ve-yasa-koyucu">6.4. YÖK ve Yasa Koyucu <a class="heading-anchor" href="#64-yök-ve-yasa-koyucu" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">#</th><th style="text-align:left">Eylem / Reform Önerisi</th><th style="text-align:left">Vade</th><th style="text-align:left">Sorumlu Aktör</th><th style="text-align:left">Tahmini Sürtünme</th><th style="text-align:left">Ölçülebilir KPI</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>YY-1</strong></td><td style="text-align:left"><strong>Lisansüstü Eğitim ve Öğretim Yönetmeliği</strong>'ne müstakil "danışman değişikliği, eş-danışmanlık, veri/emek korunması ve çıkar çatışması" maddesi eklenmesi</td><td style="text-align:left">Orta</td><td style="text-align:left">YÖK</td><td style="text-align:left"><strong>Orta</strong> — İkincil mevzuat değişikliği (kanun gerektirmez)</td><td style="text-align:left">Yönetmelik değişikliğinin Resmî Gazete'de yayımlanması; uyumlu senato yönergesi güncelleyen üniversite oranı (%)</td></tr>
+<tr><td style="text-align:left"><strong>YY-2</strong></td><td style="text-align:left"><strong>2025/3</strong> kapsamındaki Psikolojik Tacizle Mücadele Kurulu'nda YÖK ve yükseköğretim öğrenci/araştırma görevlisi temsilinin tanımlanması; <strong>YÖKAK</strong> dış değerlendirme ölçütlerine "bağımsız başvuru kanalı ve şeffaflık raporu" göstergesinin eklenmesi</td><td style="text-align:left">Orta</td><td style="text-align:left">YÖK, YÖKAK, ÇSGB</td><td style="text-align:left"><strong>Orta</strong> — Kurumlar arası koordinasyon gerektirir</td><td style="text-align:left">Kurulda yükseköğretim temsili; YÖKAK raporlarında ilgili ölçütü karşılayan üniversite oranı (%)</td></tr>
+<tr><td style="text-align:left"><strong>YY-3</strong></td><td style="text-align:left"><strong>2547 sayılı Kanun</strong> <code>m. 53</code>'te açık ve müstakil <strong>psikolojik taciz (mobbing) tanımı ve disiplin suçu</strong> ihdası; sistematik örüntü değerlendirmesi ve emareye dayalı ispat yükü dengesi; yöneticiler için caydırıcı idari yaptırımlar</td><td style="text-align:left">Uzun</td><td style="text-align:left">TBMM (Yasa Koyucu), Adalet Bakanlığı, YÖK</td><td style="text-align:left"><strong>Yüksek</strong> — Kanun değişikliği ve siyasi/kurumsal mutabakat gerektirir</td><td style="text-align:left">Yasal düzenlemenin yasalaşması; yürürlük sonrası emsal disiplin/yargı kararlarında açık tanıma atıf oranı</td></tr>
+<tr><td style="text-align:left"><strong>YY-4</strong></td><td style="text-align:left">Yükseköğretimde <strong>ihbarcı ve misilleme koruması</strong> (kimlik gizliliği, ihtiyati uzaklaştırma/yetki ayrıştırma, ihbar sonrası olumsuz işlem yasağı) ile <strong>üniversite dışı bağımsız soruşturmacı havuzu</strong>nun kanunla kurulması</td><td style="text-align:left">Uzun</td><td style="text-align:left">TBMM, YÖK</td><td style="text-align:left"><strong>Yüksek</strong> — Maliyet, kadro ve özerklik/merkezileşme tartışması yaratır</td><td style="text-align:left">Bağımsız havuzdan atanan soruşturmacı oranı (%); şikâyet sonrası doğrulanan misilleme vakalarında yaptırım oranı</td></tr>
+<tr><td style="text-align:left"><strong>YY-5</strong></td><td style="text-align:left"><strong>2547 sayılı Kanun</strong> <code>m. 13/b-4</code> yetkisinin süre, gerekçe ve tekrar sınırı açısından kanunla daraltılması; <code>m. 50/d</code> araştırma görevlileri için öngörülebilir güvence reformu ve <code>m. 53/C</code> zamanaşımı sürelerinin sistematik mobbing dosyaları gözetilerek gözden geçirilmesi</td><td style="text-align:left">Uzun</td><td style="text-align:left">TBMM, YÖK</td><td style="text-align:left"><strong>Yüksek</strong> — Kadro ve mali kaynak/bütçe etkisi taşır</td><td style="text-align:left"><code>m. 13/b-4</code> kaynaklı idari yargı iptal oranında azalma; güvenceli kadroya geçen veya güvenceli istihdamlanan araştırma görevlisi oranı</td></tr>
+<tr><td style="text-align:left"><strong>YY-6</strong></td><td style="text-align:left">Vakıf üniversitelerinde <code>Ek Madde 8</code> için periyodik ve kamuoyuna açık YÖK uyum denetimi, <strong>görevli yargı yolu belirsizliğini</strong> ortadan kaldıran açık kanun hükmü ve <strong>ILO 190 Sayılı Sözleşme (C190)</strong>'nin onay sürecinin gündeme alınması</td><td style="text-align:left">Uzun</td><td style="text-align:left">TBMM, YÖK, ilgili bakanlıklar</td><td style="text-align:left"><strong>Yüksek</strong> — Çok aktörlü mevzuat, yargı ve uluslararası sözleşme süreci</td><td style="text-align:left">Yıllık denetlenen vakıf üniversitesi oranı (%); görev uyuşmazlığı dosyalarında azalma; ILO C190 onay sürecinin resmi ilerleme durumu</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="7-önceliklendirme-notu-en-düşük-sürtünme-en-yüksek-kaldıraç">7. Önceliklendirme Notu: En Düşük Sürtünme, En Yüksek Kaldıraç <a class="heading-anchor" href="#7-önceliklendirme-notu-en-düşük-sürtünme-en-yüksek-kaldıraç" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Uzun vadeli kanun reformları beklenmeden <strong>ilk 6–12 ayda</strong> en hızlı etki üretebilecek üç kaldıraç adım şunlardır:</p>
+
+<ol>
+<li><strong>Enstitü ve Bölüm Düzeyinde Standartlaştırma (<code>BE-1</code>, <code>BE-2</code>):</strong> Yazılı tez ilerleme tutanağı ve şeffaf iş yükü cetveli kanun değişikliği gerektirmeden belirsizlik ve keyfiyet alanını doğrudan daraltır.</li>
+<li><strong>Senato Yönetmeliği ile Çıkış Maliyetinin Düşürülmesi (<code>SR-1</code>, <code>SR-2</code>):</strong> 2025/3 eğitim yükümlülüğüyle eşzamanlı olarak danışman değişikliğinde "veto" yerine "bilgilendirme + nesnel EYK incelemesi" modeline geçilmesi lisansüstü kırılganlığı hızla azaltır.</li>
+<li><strong>YÖK Yönetmelik Hamlesi ve YÖKAK Göstergesi (<code>YY-1</code>, <code>YY-2</code>):</strong> <code>2547</code> değişikliği kadar ağır bir yasama süreci gerektirmeden tüm üniversitelerde asgari şeffaflık ve başvuru standardı oluşturur.</li>
+</ol>
+
+<hr>
+
+<h2 id="ilgili-proje-belgeleri">İlgili Proje Belgeleri <a class="heading-anchor" href="#ilgili-proje-belgeleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Güncel Mevzuat Özeti</a></li>
+<li><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli</a></li>
+<li><a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Sürtünmesiz Danışman Değişikliği Protokolü</a></li>
+</ul>
+
+<h2 id="başlıca-resmi-ve-kamuya-açık-dayanaklar">Başlıca Resmi ve Kamuya Açık Dayanaklar <a class="heading-anchor" href="#başlıca-resmi-ve-kamuya-açık-dayanaklar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>2025/3 Sayılı Cumhurbaşkanlığı Genelgesi</strong>, <em>İş Yerlerinde Psikolojik Tacizin (Mobbing) Önlenmesi</em>, 6 Mart 2025 tarihli ve 32833 sayılı Resmî Gazete (<a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a>).</li>
+<li><strong>2547 Sayılı Yükseköğretim Kanunu</strong> (<code>m. 13/b-4</code>, <code>m. 53</code>, <code>m. 54</code>, <code>Ek Madde 8</code>, <code>Geçici Madde 84</code>), <strong>7243 Sayılı Kanun</strong> (17 Nisan 2020, 31102 sayılı RG) ve <strong>7437 Sayılı Kanun</strong> (9 Şubat 2023, 32099 sayılı RG) (<a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a>).</li>
+<li><strong>YÖK Lisansüstü Eğitim ve Öğretim Yönetmeliği</strong> (<code>m. 8</code>, <code>m. 18</code>) (<a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a>).</li>
+<li><strong>TBMM Kadın Erkek Fırsat Eşitliği Komisyonu (KEFEK)</strong>, <em>İşyerinde Psikolojik Taciz (Mobbing) ve Çözüm Önerileri Komisyon Raporu</em> (Nisan 2011).</li>
+<li><strong>Uyuşmazlık Mahkemesi</strong>, <code>07/10/2024</code> tarihli, <code>E. 2024/155</code>, <code>K. 2024/413</code> sayılı kararı (vakıf üniversitesi akademik personel uyuşmazlıklarında görevli yargı yeri).</li>
+<li><strong>6098 Sayılı TBK</strong> (<code>m. 417</code>), <strong>4857 Sayılı İş Kanunu</strong>, <strong>6701 Sayılı TİHEK Kanunu</strong>, <strong>6328 Sayılı KDK Kanunu</strong> (<a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a>).</li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="olcum-metodolojisi-ve-acik-veri-standardi.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Ölçüm Metodolojisi, k-Anonimlik Gizlilik Standardı ve Yıllık Şeffaflık Raporu Açık Veri Şeması</span></a><a class="pager-next" href="psikolojik-etki-ve-kurumsal-maliyet.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Akademik Mobbing: Ölçüm Ölçekleri, Bireysel Etkiler ve Kurumsal/Makroekonomik Maliyetler</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-yönetici-özeti">1. Yönetici Özeti</a></li>
+<li class="toc-h2"><a href="#2-20253-sayılı-cumhurbaşkanlığı-genelgesi-getirdikleri-ve-sınırları">2. 2025/3 Sayılı Cumhurbaşkanlığı Genelgesi: Getirdikleri ve Sınırları</a></li>
+<li class="toc-h3"><a href="#genelgenin-yükseköğretim-bakımından-yapısal-sınırları">Genelgenin Yükseköğretim Bakımından Yapısal Sınırları</a></li>
+<li class="toc-h2"><a href="#3-2547-sayılı-yükseköğretim-kanunu-ve-ikincil-mevzuattaki-yapısal-boşluklar">3. 2547 Sayılı Yükseköğretim Kanunu ve İkincil Mevzuattaki Yapısal Boşluklar</a></li>
+<li class="toc-h3"><a href="#31-açık-ve-müstakil-mobbing-tanımı-eksikliği-m-53">3.1. Açık ve Müstakil Mobbing Tanımı Eksikliği (m. 53)</a></li>
+<li class="toc-h3"><a href="#32-kurum-içi-soruşturma-zafiyeti-m-13b-4-ve-zamanaşımı-m-53c">3.2. Kurum İçi Soruşturma Zafiyeti, m. 13/b-4 ve Zamanaşımı (m. 53/C)</a></li>
+<li class="toc-h3"><a href="#33-bağımsız-kampüs-ombudsmanlığı-eksikliği">3.3. Bağımsız Kampüs Ombudsmanlığı Eksikliği</a></li>
+<li class="toc-h3"><a href="#34-ihbarcı-ve-misilleme-koruması-boşluğu">3.4. İhbarcı ve Misilleme Koruması Boşluğu</a></li>
+<li class="toc-h3"><a href="#35-şeffaf-danışman-değişikliği-eksikliği">3.5. Şeffaf Danışman Değişikliği Eksikliği</a></li>
+<li class="toc-h3"><a href="#36-araştırma-görevlisi-kadrolarında-güvencesizlik-m-50d-vs-m-33a">3.6. Araştırma Görevlisi Kadrolarında Güvencesizlik (m. 50/d vs. m. 33/a)</a></li>
+<li class="toc-h2"><a href="#4-vakıf-üniversitelerinde-sözleşmeli-statü-ve-hukuki-kırılganlıklar">4. Vakıf Üniversitelerinde Sözleşmeli Statü ve Hukuki Kırılganlıklar</a></li>
+<li class="toc-h2"><a href="#5-resmi-raporlar-uluslararası-standartlar-ve-sivilmesleki-çevrelerin-reform-önerileri">5. Resmi Raporlar, Uluslararası Standartlar ve Sivil/Mesleki Çevrelerin Reform Önerileri</a></li>
+<li class="toc-h2"><a href="#6-aktör-bazlı-uygulanabilir-eylem-yol-haritası">6. Aktör Bazlı Uygulanabilir Eylem Yol Haritası</a></li>
+<li class="toc-h3"><a href="#61-öğrenci-toplulukları">6.1. Öğrenci Toplulukları</a></li>
+<li class="toc-h3"><a href="#62-bölüm-enstitü-kurulları">6.2. Bölüm / Enstitü Kurulları</a></li>
+<li class="toc-h3"><a href="#63-üniversite-senatosu-rektörlük">6.3. Üniversite Senatosu / Rektörlük</a></li>
+<li class="toc-h3"><a href="#64-yök-ve-yasa-koyucu">6.4. YÖK ve Yasa Koyucu</a></li>
+<li class="toc-h2"><a href="#7-önceliklendirme-notu-en-düşük-sürtünme-en-yüksek-kaldıraç">7. Önceliklendirme Notu: En Düşük Sürtünme, En Yüksek Kaldıraç</a></li>
+<li class="toc-h2"><a href="#ilgili-proje-belgeleri">İlgili Proje Belgeleri</a></li>
+<li class="toc-h2"><a href="#başlıca-resmi-ve-kamuya-açık-dayanaklar">Başlıca Resmi ve Kamuya Açık Dayanaklar</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

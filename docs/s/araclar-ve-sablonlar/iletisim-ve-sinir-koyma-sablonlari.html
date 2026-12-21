@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kullanım amacı: Sözlü olarak talep edilen yeni görev, tez/proje yön değişikliği veya teslim tarihi güncellemesini karşılıklı netlik sağlamak için yazılı kayda geçirmek.">
+  <title>Pratik İletişim, Yazılı Teyit ve Sınır Koyma Şablonları — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araçlar ve Şablonlar</span><span aria-hidden="true">/</span><span>Pratik İletişim, Yazılı Teyit ve Sınır Koyma Şablonları</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araçlar ve Şablonlar</span>
+            <span class="source-pill">araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#yazılı-iletişimde-altın-kurallar">Yazılı İletişimde Altın Kurallar</a></li>
+<li class="toc-h2"><a href="#1-sözlü-kapsam-değişikliğini-yazılı-teyit-etme">1. Sözlü Kapsam Değişikliğini Yazılı Teyit Etme</a></li>
+<li class="toc-h2"><a href="#2-önceden-ilan-edilmeyen-gerekçesiz-not-için-rubrik-ve-geri-bildirim-isteme">2. Önceden İlan Edilmeyen / Gerekçesiz Not İçin Rubrik ve Geri Bildirim İsteme</a></li>
+<li class="toc-h2"><a href="#3-kapsam-dışı-kişisel-veya-idari-işi-nazikçe-netleştirme-reddetme">3. Kapsam Dışı Kişisel veya İdari İşi Nazikçe Netleştirme / Reddetme</a></li>
+<li class="toc-h2"><a href="#4-uzun-süre-yanıtsız-kalan-tez-taslağını-hatırlatma-kibar-takip-1-ve-2">4. Uzun Süre Yanıtsız Kalan Tez Taslağını Hatırlatma (Kibar Takip #1 ve #2)</a></li>
+<li class="toc-h3"><a href="#kibar-takip-1-ilk-teslimden-sonra-makul-süre-geçtiğinde">Kibar Takip #1 (İlk Teslimden Sonra Makul Süre Geçtiğinde)</a></li>
+<li class="toc-h3"><a href="#kibar-takip-2-önceki-hatırlatmaya-rağmen-yanıt-alınamadığında">Kibar Takip #2 (Önceki Hatırlatmaya Rağmen Yanıt Alınamadığında)</a></li>
+<li class="toc-h2"><a href="#5-elden-teslim-edilen-dilekçe-için-ebys-evrak-kayıt-numarası-talep-etme">5. Elden Teslim Edilen Dilekçe İçin EBYS Evrak Kayıt Numarası Talep Etme</a></li>
+<li class="toc-h2"><a href="#6-gerçekleşen-kritik-toplantı-sonrasında-kısa-tutanak-özet-paylaşma">6. Gerçekleşen Kritik Toplantı Sonrasında Kısa Tutanak / Özet Paylaşma</a></li>
+<li class="toc-h2"><a href="#7-mesai-dışı-hafta-sonu-acil-olmayan-iletişim-beklentisine-sınır-koyma">7. Mesai Dışı / Hafta Sonu Acil Olmayan İletişim Beklentisine Sınır Koyma</a></li>
+<li class="toc-h2"><a href="#8-proje-başında-yazarlık-ve-katkı-paylaşımını-yazılı-netleştirme-teklifi">8. Proje Başında Yazarlık ve Katkı Paylaşımını Yazılı Netleştirme Teklifi</a></li>
+<li class="toc-h2"><a href="#9-eksik-veya-çelişkili-görev-talimatında-önceliklendirme-onayı-isteme">9. Eksik veya Çelişkili Görev Talimatında Önceliklendirme Onayı İsteme</a></li>
+<li class="toc-h2"><a href="#10-laboratuvar-veya-ekipman-erişimi-kısıtlamasında-gerekçe-sorma">10. Laboratuvar veya Ekipman Erişimi Kısıtlamasında Gerekçe Sorma</a></li>
+<li class="toc-h2"><a href="#11-öğrenci-kulübü-proje-takımı-davranış-kuralı-ihlalini-yönetim-dışı-iletişim-kişisine-bildirme">11. Öğrenci Kulübü / Proje Takımı Davranış Kuralı İhlalini Yönetim Dışı İletişim Kişisine Bildirme</a></li>
+<li class="toc-h2"><a href="#12-bir-arkadaş-tanık-olarak-mağdura-güvenli-destek-ve-bilgilendirme-mesajı-gönderme">12. Bir Arkadaş / Tanık Olarak Mağdura Güvenli Destek ve Bilgilendirme Mesajı Gönderme</a></li>
+<li class="toc-h2"><a href="#ilgili-belgeler">İlgili Belgeler</a></li>
+</ul></details>
+          <h1 id="pratik-iletişim-yazılı-teyit-ve-sınır-koyma-şablonları">Pratik İletişim, Yazılı Teyit ve Sınır Koyma Şablonları <a class="heading-anchor" href="#pratik-iletişim-yazılı-teyit-ve-sınır-koyma-şablonları" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p><strong>Uyarı:</strong> Bu şablonlar yükseköğretim ortamlarında sakin, ölçülü ve hukuka uygun yazılı iletişim kurmak amacıyla hazırlanmış genel örneklerdir; hukuki danışmanlık yerine geçmez. Göndermeden önce köşeli parantez (<code>[...]</code>) içindeki alanları kendi durumunuza göre düzenleyin ve gereksiz kişisel veri paylaşımından kaçının. Güvenli belgeleme ilkeleri için <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a>, kurumsal süreç adımları için <a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Kademeli Başvuru Yol Haritası</a> belgelerine başvurabilirsiniz.</p>
+
+<p><em>Aşağıdaki tüm iletişim alanları yalnızca yer tutucudur (<code>ad.soyad@ornek.edu.tr</code>, <code>[...]</code>).</em></p>
+</blockquote>
+
+<hr>
+
+<h2 id="yazılı-iletişimde-altın-kurallar">Yazılı İletişimde Altın Kurallar <a class="heading-anchor" href="#yazılı-iletişimde-altın-kurallar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ol>
+<li><strong>Olguya odaklanın, niyet okumayın:</strong> <em>"Beni yıldırmak/engellemek için..."</em> gibi yorumlar yerine tarih, saat, görev, belge ve somut ifadeleri yazın.</li>
+<li><strong>Sakin, kısa ve profesyonel bir dil kullanın:</strong> Suçlayıcı ünlemler, büyük harfler veya alaycı ifadeler yerine net soru ve teyit cümleleri tercih edin.</li>
+<li><strong>Sözlü kritik kararları kurumsal kanala taşıyın:</strong> Görüşme sonrası kısa bir özet e-postası göndererek yanlış anlama riskini azaltın ve süreci zaman damgalı hâle getirin.</li>
+<li><strong>Tek seferde tek ve ölçülebilir talep iletin:</strong> <em>"Ne yapmam gerekiyor?"</em> yerine <em>"A ve B görevlerinden hangisine öncelik vermemi tercih edersiniz?"</em> veya <em>"[GG.AA.YYYY] tarihine kadar dönüş alabilir miyim?"</em> gibi yanıtlanması kolay sorular sorun.</li>
+<li><strong>Resmî kanalı ve gizlilik sınırını koruyun:</strong> Kapalı mesajlaşma uygulamaları yerine mümkün olduğunca kurumsal e-posta veya resmî sistemleri kullanın. Üçüncü kişilerin özel verilerini gereksiz yere e-posta zincirine eklemeyin (bkz. <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a>).</li>
+<li><strong>Gereksiz "CC" kalabalığından kaçının, gerektiğinde ölçülü tutun:</strong> İlk netleştirme mesajını doğrudan muhataba gönderin; yanıt alınamadığında veya kurumsal kayıt gerektiğinde ilgili rolü (ör. danışman, bölüm sekreterliği, koordinatör) ölçülü biçimde bilgiye ekleyin.</li>
+<li><strong>Göndermeden önce bekleyin ve kopya saklayın:</strong> Gergin anlarda taslağı kaydedip birkaç saat sonra yeniden okuyun. Gönderilen e-postaların tarihli kopyalarını ve varsa yanıtlarını güvenli kişisel arşivinizde tutun.</li>
+</ol>
+
+<hr>
+
+<h2 id="1-sözlü-kapsam-değişikliğini-yazılı-teyit-etme">1. Sözlü Kapsam Değişikliğini Yazılı Teyit Etme <a class="heading-anchor" href="#1-sözlü-kapsam-değişikliğini-yazılı-teyit-etme" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><em>Kullanım amacı:</em> Sözlü olarak talep edilen yeni görev, tez/proje yön değişikliği veya teslim tarihi güncellemesini karşılıklı netlik sağlamak için yazılı kayda geçirmek.</p>
+
+<pre class="code-block" data-lang="text"><code class="language-text">Kime: ad.soyad@ornek.edu.tr
+Konu: [Ders / Proje / Tez Adı] — [GG.AA.YYYY] Tarihli Görüşme ve Kapsam Güncellemesi Teyidi
+
+Sayın [Unvan / Ad Soyad],
+
+[GG.AA.YYYY] tarihinde [ofisinizde / çevrim içi toplantıda / laboratuvarda]
+gerçekleştirdiğimiz görüşmede konuştuğumuz kapsam değişikliklerini doğru
+anladığımdan emin olmak amacıyla aşağıda kısaca özetliyorum:
+
+- Önceki kapsam / teslim planı: [Önceki beklenti ve tarih]
+- Güncellenen kapsam / ek talep: [Yeni görev, başlık veya içerik]
+- Konuşulan yeni teslim / kontrol tarihi: [GG.AA.YYYY]
+
+Bu özetle örtüşmeyen ya da düzeltilmesini uygun gördüğünüz bir nokta varsa
+[GG.AA.YYYY] tarihine kadar dönüş yapabilirseniz planlamamı buna göre
+güncellemek isterim. Herhangi bir ek not olmaması hâlinde çalışmayı yukarıdaki
+kapsam doğrultusunda sürdüreceğim.
+
+Teşekkür eder, iyi çalışmalar dilerim.
+
+Saygılarımla,
+[Ad Soyad]
+[Statü / Öğrenci No veya Görev Rolü]
+ad.soyad@ornek.edu.tr</code></pre>
+
+<hr>
+
+<h2 id="2-önceden-ilan-edilmeyen-gerekçesiz-not-için-rubrik-ve-geri-bildirim-isteme">2. Önceden İlan Edilmeyen / Gerekçesiz Not İçin Rubrik ve Geri Bildirim İsteme <a class="heading-anchor" href="#2-önceden-ilan-edilmeyen-gerekçesiz-not-için-rubrik-ve-geri-bildirim-isteme" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><em>Kullanım amacı:</em> İlan edilmiş ölçütler dışında verilen veya gerekçesi açıklanmayan sınav/ödev/proje notuna ilişkin saygılı ve nesnel açıklama talep etmek. <em>(Resmî itiraz süresi işliyorsa bu mesajı süre bitmeden önce evrak kayıtlı dilekçe ile tamamlamayı unutmayın.)</em></p>
+
+<pre class="code-block" data-lang="text"><code class="language-text">Kime: ad.soyad@ornek.edu.tr
+Konu: [Ders Kodu - Ders Adı] — [Sınav / Ödev / Proje] Değerlendirme Ölçütü ve Geri Bildirim Talebi
+
+Sayın [Unvan / Ad Soyad],
+
+[Akademik Yıl / Dönem] döneminde yürüttüğünüz [Ders Kodu - Ders Adı] dersinin
+[Sınav / Ödev / Proje] değerlendirmesinde aldığım not sistemde [Not] olarak
+görüntülenmektedir.
+
+Çalışmamı geliştirebilmek ve değerlendirme sürecini doğru anlayabilmek adına;
+- Kullanılan değerlendirme ölçütlerini / puan dağılımını (rubriği),
+- Kendi çalışmamda puan kırılan veya eksik görülen bölümlere ilişkin kısa
+  geri bildiriminizi
+
+paylaşabilirseniz çok memnun olurum. Uygunsanız [gün/saat aralığı] ofis
+saatinizde de çalışmam üzerinden kısaca değerlendirme yapabiliriz.
+
+Zamanınız ve dönüşünüz için şimdiden teşekkür ederim.
+
+Saygılarımla,
+[Ad Soyad]
+[Program / Öğrenci No]
+ad.soyad@ornek.edu.tr</code></pre>
+
+<hr>
+
+<h2 id="3-kapsam-dışı-kişisel-veya-idari-işi-nazikçe-netleştirme-reddetme">3. Kapsam Dışı Kişisel veya İdari İşi Nazikçe Netleştirme / Reddetme <a class="heading-anchor" href="#3-kapsam-dışı-kişisel-veya-idari-işi-nazikçe-netleştirme-reddetme" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><em>Kullanım amacı:</em> Öğrencilik, araştırma görevliliği, bursiyerlik veya görev tanımı kapsamı dışında kalan kişisel ya da idari talepleri gerilimi tırmandırmadan netleştirmek ve sınır koymak.</p>
+
+<pre class="code-block" data-lang="text"><code class="language-text">Kime: ad.soyad@ornek.edu.tr
+Konu: [Talep Konusu] Hakkında Görev Kapsamı ve Planlama Netleştirmesi
+
+Sayın [Unvan / Ad Soyad],
+
+[GG.AA.YYYY] tarihinde ilettiğiniz [kısa ve yorumsuz talep tanımı] talebinizi
+aldım.
+
+Mevcut [görev tanımım / burs sözleşmem / eğitim programı kapsamım] ve
+sürdürmekte olduğum [ana akademik/idari sorumluluklar] nedeniyle bu talebi
+yerine getirmem mümkün görünmemektedir. Söz konusu işin [ilgili idari birim /
+sekreterlik / uygun görevli] üzerinden yürütülmesinin daha sağlıklı olacağını
+düşünüyorum.
+
+Eğer bu talebin mevcut [görev tanımım / proje iş paketim] kapsamında olduğunu
+değerlendiriyorsanız, hangi iş kalemi ve öncelik altında planlanması gerektiği
+konusunda yazılı yönlendirmenizi rica ederim.
+
+Anlayışınız için teşekkür eder, iyi çalışmalar dilerim.
+
+Saygılarımla,
+[Ad Soyad]
+[Statü / Görev Rolü]
+ad.soyad@ornek.edu.tr</code></pre>
+
+<hr>
+
+<h2 id="4-uzun-süre-yanıtsız-kalan-tez-taslağını-hatırlatma-kibar-takip-1-ve-2">4. Uzun Süre Yanıtsız Kalan Tez Taslağını Hatırlatma (Kibar Takip #1 ve #2) <a class="heading-anchor" href="#4-uzun-süre-yanıtsız-kalan-tez-taslağını-hatırlatma-kibar-takip-1-ve-2" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><em>Kullanım amacı:</em> Teslim edilmiş tez/bölüm/rapor taslağına geri dönüş geciktiğinde süreci yapıcı biçimde takip etmek ve zaman damgalı ilerleme kaydı oluşturmak.</p>
+
+<h3 id="kibar-takip-1-ilk-teslimden-sonra-makul-süre-geçtiğinde">Kibar Takip #1 (İlk Teslimden Sonra Makul Süre Geçtiğinde) <a class="heading-anchor" href="#kibar-takip-1-ilk-teslimden-sonra-makul-süre-geçtiğinde" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<pre class="code-block" data-lang="text"><code class="language-text">Kime: ad.soyad@ornek.edu.tr
+Konu: Hatırlatma: [Tez / Bölüm Başlığı] Taslağı (Gönderim: [GG.AA.YYYY])
+
+Sayın [Unvan / Ad Soyad],
+
+[GG.AA.YYYY] tarihinde iletmiş olduğum [Tez Bölümü / Taslak Adı] başlıklı
+çalışmamla ilgili geri bildirim sürecini kısaca hatırlatmak istedim.
+
+Akademik takvimimdeki [sıradaki teslim / jüri / savunma / rapor] tarihi
+[GG.AA.YYYY] olduğundan, gerekli düzenlemelere zamanında başlayabilmem için
+uygun olduğunuzda kısa görüşlerinizi veya tahmini dönüş tarihinizi
+paylaşabilirseniz çok sevinirim.
+
+Yoğun programınızda zaman ayırdığınız için teşekkür ederim.
+
+Saygılarımla,
+[Ad Soyad]
+[Anabilim Dalı / Öğrenci No]
+ad.soyad@ornek.edu.tr</code></pre>
+
+<h3 id="kibar-takip-2-önceki-hatırlatmaya-rağmen-yanıt-alınamadığında">Kibar Takip #2 (Önceki Hatırlatmaya Rağmen Yanıt Alınamadığında) <a class="heading-anchor" href="#kibar-takip-2-önceki-hatırlatmaya-rağmen-yanıt-alınamadığında" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<pre class="code-block" data-lang="text"><code class="language-text">Kime: ad.soyad@ornek.edu.tr
+Konu: İkinci Hatırlatma ve Takvim Planlaması: [Tez / Bölüm Başlığı]
+
+Sayın [Unvan / Ad Soyad],
+
+[GG.AA.YYYY] tarihinde gönderdiğim [Tez Bölümü / Taslak Adı] taslağı ve
+[GG.AA.YYYY] tarihli takip e-postama henüz dönüş alamadığım için süreci
+yeniden paylaşmak istedim. İlgili dosyanın güncel kopyasını kolaylık olması
+adına ekte tekrar iletiyorum.
+
+[Enstitü / Program] takvimindeki [tarih] eşiğini kaçırmamak adına,
+[GG.AA.YYYY] tarihine kadar yazılı değerlendirme veya kısa bir görüşme tarihi
+belirleyebilir miyiz? Programınız bu dönemde uygun değilse çalışma planımı
+aksatmadan nasıl ilerlememi önerdiğinizi paylaşmanızı rica ederim.
+
+Teşekkür eder, iyi çalışmalar dilerim.
+
+Saygılarımla,
+[Ad Soyad]
+[Anabilim Dalı / Öğrenci No]
+ad.soyad@ornek.edu.tr
+
+Ek: [Dosya Adı_vX_GGAAYYYY]</code></pre>
+
+<hr>
+
+<h2 id="5-elden-teslim-edilen-dilekçe-için-ebys-evrak-kayıt-numarası-talep-etme">5. Elden Teslim Edilen Dilekçe İçin EBYS Evrak Kayıt Numarası Talep Etme <a class="heading-anchor" href="#5-elden-teslim-edilen-dilekçe-için-ebys-evrak-kayıt-numarası-talep-etme" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><em>Kullanım amacı:</em> Elden teslim edilmiş dilekçeye alındı belgesi / evrak kayıt numarası verilmediğinde resmî takip izi oluşturmak.</p>
+
+<pre class="code-block" data-lang="text"><code class="language-text">Kime: ad.soyad@ornek.edu.tr (Örn. İlgili Birim Evrak Kayıt / Sekreterlik)
+Konu: [GG.AA.YYYY] Tarihinde Elden Teslim Edilen Dilekçenin EBYS Kayıt Numarası Talebi
+
+Sayın Yetkili / [Birim Adı],
+
+[GG.AA.YYYY] tarihinde saat [SS:DD] civarında [Birim / Oda / Banko]&#x27;ya elden
+teslim etmiş olduğum &quot;[Dilekçe Konusu]&quot; başlıklı imzalı dilekçemin EBYS
+(evrak kayıt) tarih ve sayı bilgisini süreç takibi yapabilmem amacıyla rica
+ediyorum.
+
+Eğer belge henüz kayıt altına alınmadıysa işlemin tamamlanmasının ardından
+kayıt numarasının bu e-posta adresine bildirilmesini, gerekirse ıslak/e-imzalı
+nüshayı yeniden sunabilmem için bilgi verilmesini arz ederim.
+
+Teşekkür eder, iyi çalışmalar dilerim.
+
+Saygılarımla,
+[Ad Soyad]
+[Öğrenci / Sicil No (gerekiyorsa)]
+ad.soyad@ornek.edu.tr</code></pre>
+
+<hr>
+
+<h2 id="6-gerçekleşen-kritik-toplantı-sonrasında-kısa-tutanak-özet-paylaşma">6. Gerçekleşen Kritik Toplantı Sonrasında Kısa Tutanak / Özet Paylaşma <a class="heading-anchor" href="#6-gerçekleşen-kritik-toplantı-sonrasında-kısa-tutanak-özet-paylaşma" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><em>Kullanım amacı:</em> Önemli kararlar alınan danışmanlık, proje veya idari görüşme sonrasında tarafların üzerinde mutabık kaldığı adımları kayıt altına almak.</p>
+
+<pre class="code-block" data-lang="text"><code class="language-text">Kime: ad.soyad@ornek.edu.tr
+Bilgi (Gerekliyse): [Diğer katılımcı rollerine ait kurumsal adresler]
+Konu: Özet / Aksiyon Maddeleri: [Toplantı Konusu] ([GG.AA.YYYY])
+
+Sayın Katılımcılar / [Unvan / Ad Soyad],
+
+[GG.AA.YYYY] tarihinde [SS:DD–SS:DD] arasında gerçekleştirdiğimiz
+[Toplantı Konusu] görüşmesine dair aldığım kısa notları ortak takip amacıyla
+paylaşıyorum:
+
+**Görüşülen Başlıklar ve Kararlar:**
+1. [Karar veya netleştirilen nokta 1]
+2. [Karar veya netleştirilen nokta 2]
+
+**Aksiyon Maddeleri ve Tarihler:**
+- [Görev 1] — Sorumlu: [Rol / Ad Soyad] — Hedef tarih: [GG.AA.YYYY]
+- [Görev 2] — Sorumlu: [Rol / Ad Soyad] — Hedef tarih: [GG.AA.YYYY]
+
+**Açık Kalan / Onay Bekleyen Konu:**
+- [Varsa henüz karara bağlanmayan soru veya talep]
+
+Eksik ya da farklı hatırlanan bir madde varsa [GG.AA.YYYY] tarihine kadar
+bildirirseniz notu güncelleyebilirim.
+
+Teşekkür eder, iyi çalışmalar dilerim.
+
+Saygılarımla,
+[Ad Soyad]
+ad.soyad@ornek.edu.tr</code></pre>
+
+<hr>
+
+<h2 id="7-mesai-dışı-hafta-sonu-acil-olmayan-iletişim-beklentisine-sınır-koyma">7. Mesai Dışı / Hafta Sonu Acil Olmayan İletişim Beklentisine Sınır Koyma <a class="heading-anchor" href="#7-mesai-dışı-hafta-sonu-acil-olmayan-iletişim-beklentisine-sınır-koyma" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><em>Kullanım amacı:</em> Akşam saatlerinde veya hafta sonlarında gönderilen acil olmayan taleplere karşı sürdürülebilir ve profesyonel iletişim düzeni önermek.</p>
+
+<pre class="code-block" data-lang="text"><code class="language-text">Kime: ad.soyad@ornek.edu.tr
+Konu: [Konu Adı] — Yanıt ve Çalışma Saatleri Planlaması Hakkında
+
+Sayın [Unvan / Ad Soyad],
+
+[Gün / tarih ve saat]&#x27;te ilettiğiniz [kısa konu] mesajınızı mesai başlangıcında
+gördüm. Talebinizi [GG.AA.YYYY, saat/gün] itibarıyla ele alarak size güncel
+durumu paylaşacağım.
+
+İletişimin daha düzenli ilerleyebilmesi ve hiçbir mesajın gözden kaçmaması
+adına, acil güvenlik veya kritik sistem kesintisi niteliğinde olmayan talepleri
+resmî e-posta üzerinden ve [hafta içi 09.00–17.00 / belirlenmiş mesai saatleri]
+çerçevesinde takip etmeye özen gösteriyorum. Gerçekten acil bir tarih veya
+kritik bir engel söz konusu olduğunda konu satırında önceliği belirtmeniz
+durumunda hızlıca planlama yapmaya çalışırım.
+
+Anlayışınız ve iş birliğiniz için teşekkür ederim.
+
+Saygılarımla,
+[Ad Soyad]
+[Statü / Görev Rolü]
+ad.soyad@ornek.edu.tr</code></pre>
+
+<hr>
+
+<h2 id="8-proje-başında-yazarlık-ve-katkı-paylaşımını-yazılı-netleştirme-teklifi">8. Proje Başında Yazarlık ve Katkı Paylaşımını Yazılı Netleştirme Teklifi <a class="heading-anchor" href="#8-proje-başında-yazarlık-ve-katkı-paylaşımını-yazılı-netleştirme-teklifi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><em>Kullanım amacı:</em> Makale, bildiri, tez veya araştırma projesi başlangıcında emek paylaşımını ve yazarlık ilkelerini ileride uyuşmazlık çıkmadan netleştirmek.</p>
+
+<pre class="code-block" data-lang="text"><code class="language-text">Kime: ad.soyad@ornek.edu.tr
+Bilgi (Varsa): [Ekip üyeleri — ad.soyad@ornek.edu.tr]
+Konu: [Proje / Makale Çalışma Adı] — Katkı Paylaşımı ve Yazarlık Çerçevesi Önerisi
+
+Sayın [Unvan / Ad Soyad] ve Ekip Arkadaşlarım,
+
+[Proje / Makale Çalışma Adı] çalışmasının başlangıcında iş bölümü ve çıktı
+beklentilerinde tam şeffaflık sağlamak adına kısa bir katkı ve yazarlık
+çerçevesi oluşturmayı öneriyorum.
+
+Başlangıç taslağı olarak şu başlıkları birlikte netleştirmemiz faydalı
+olabilir:
+1. **Görev ve katkı alanları:** [Literatür / Veri toplama / Deney / Analiz / Yazım / Gözden geçirme]
+2. **Yazarlık ve sıralama ölçütü:** Çalışmaya somut entelektüel katkı sağlayan
+   herkesin uluslararası bilimsel yayın etiği ölçütleri (ör. CRediT / ICMJE)
+   doğrultusunda yer alması ve sıralamanın dönem başı/ara kontrol noktalarında
+   yeniden gözden geçirilmesi
+3. **Veri ve kod sahipliği / arşiv:** Sürüm geçmişinin [Git / ortak kurumsal
+   klasör] üzerinde tarihli biçimde tutulması
+4. **Tez veya yan yayın kullanımı:** Çalışmadan üretilecek tez bölümleri ve
+   bildirilerin karşılıklı onay planı
+
+Bu taslağı bir sonraki toplantımızda gözden geçirip son hâlini yazılı olarak
+kayda alabilirsek herkes için çok verimli olacağını düşünüyorum. Görüş ve
+önerilerinizi beklerim.
+
+Saygılarımla,
+[Ad Soyad]
+ad.soyad@ornek.edu.tr</code></pre>
+
+<hr>
+
+<h2 id="9-eksik-veya-çelişkili-görev-talimatında-önceliklendirme-onayı-isteme">9. Eksik veya Çelişkili Görev Talimatında Önceliklendirme Onayı İsteme <a class="heading-anchor" href="#9-eksik-veya-çelişkili-görev-talimatında-önceliklendirme-onayı-isteme" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><em>Kullanım amacı:</em> Eş zamanlı, çelişen veya yeterince tanımlanmamış taleplerde "sorumluluk kaçırma" algısı yaratmadan yazılı öncelik ve kapsam onayı istemek.</p>
+
+<pre class="code-block" data-lang="text"><code class="language-text">Kime: ad.soyad@ornek.edu.tr
+Konu: [Görev / Proje Adı] — Önceliklendirme ve Kapsam Onayı Talebi
+
+Sayın [Unvan / Ad Soyad],
+
+Şu an üzerinde çalıştığım ve aynı zaman dilimine denk gelen görevler arasında
+kaynak ve takvim planlamasını doğru yapabilmem için önceliklendirme onayınıza
+ihtiyaç duyuyorum:
+
+1. **Görev A:** [Kısa tanım] — İstenen teslim: [GG.AA.YYYY]
+2. **Görev B:** [Kısa tanım] — İstenen teslim: [GG.AA.YYYY]
+   *(Çelişki / eksiklik notu: [Örn. Görev B&#x27;de veri kaynağı henüz paylaşılmadı /
+   Görev A ile aynı teslim tarihine denk geliyor.])*
+
+Mevcut süre içinde her iki işi de beklenen nitelikte eş zamanlı tamamlamak
+mümkün görünmemektedir. Öncelik sırasını ve varsa güncellenmiş teslim
+tarihlerini nasıl belirlememi uygun görürsünüz?
+
+Örnek önerim:
+- Önce [Görev A] tamamlanıp [GG.AA.YYYY] tarihinde teslim edilir,
+- [Eksik bilgi/kaynak] sağlandıktan sonra [Görev B] [GG.AA.YYYY] tarihine
+  planlanır.
+
+Onayınız veya farklı yönlendirmeniz doğrultusunda hemen ilerleyebilirim.
+
+Teşekkür eder, iyi çalışmalar dilerim.
+
+Saygılarımla,
+[Ad Soyad]
+[Statü / Görev Rolü]
+ad.soyad@ornek.edu.tr</code></pre>
+
+<hr>
+
+<h2 id="10-laboratuvar-veya-ekipman-erişimi-kısıtlamasında-gerekçe-sorma">10. Laboratuvar veya Ekipman Erişimi Kısıtlamasında Gerekçe Sorma <a class="heading-anchor" href="#10-laboratuvar-veya-ekipman-erişimi-kısıtlamasında-gerekçe-sorma" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><em>Kullanım amacı:</em> Eğitim veya araştırma için gerekli laboratuvar, cihaz, yazılım ya da veri erişiminin kısıtlanması hâlinde yazılı gerekçe ve alternatif erişim koşulunu öğrenmek.</p>
+
+<pre class="code-block" data-lang="text"><code class="language-text">Kime: ad.soyad@ornek.edu.tr
+Konu: [Laboratuvar / Cihaz / Veri Adı] Erişim Kısıtlaması ve Çalışma Süreci Hakkında
+
+Sayın [Unvan / Ad Soyad],
+
+[Tez / Ders / Proje Adı] çalışmam kapsamında [GG.AA.YYYY] tarihinden itibaren
+[Laboratuvar / Cihaz / Yazılım / Veri Seti] erişimimin [durdurulduğu /
+kısıtlandığı / randevu talebimin onaylanmadığı] bilgisini aldım.
+
+Araştırma ve teslim takvimimi aksatmadan sürdürebilmem amacıyla;
+1. Söz konusu erişim kısıtlamasının gerekçesini ve varsa ilgili güvenlik veya
+   kullanım kuralını,
+2. Kısıtlamanın tahmini süresini ve erişimin yeniden açılması için benden
+   beklenen bir koşul/belge olup olmadığını,
+3. Süreç devam ederken çalışmam için kullanabileceğim alternatif bir zaman
+   dilimi veya kaynak bulunup bulunmadığını
+
+yazılı olarak paylaşabilirseniz çok memnun olurum.
+
+Bilgilendirmeniz ve desteğiniz için şimdiden teşekkür ederim.
+
+Saygılarımla,
+[Ad Soyad]
+[Birim / Program / Öğrenci No]
+ad.soyad@ornek.edu.tr</code></pre>
+
+<hr>
+
+<h2 id="11-öğrenci-kulübü-proje-takımı-davranış-kuralı-ihlalini-yönetim-dışı-iletişim-kişisine-bildirme">11. Öğrenci Kulübü / Proje Takımı Davranış Kuralı İhlalini Yönetim Dışı İletişim Kişisine Bildirme <a class="heading-anchor" href="#11-öğrenci-kulübü-proje-takımı-davranış-kuralı-ihlalini-yönetim-dışı-iletişim-kişisine-bildirme" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><em>Kullanım amacı:</em> Kulüp, topluluk veya proje takımı içindeki sınır/davranış kuralı ihlalini çıkar çatışması riskini azaltmak amacıyla yönetim ekibi dışındaki akademik danışmana veya belirlenmiş güvenli iletişim kişisine bildirmek.</p>
+
+<pre class="code-block" data-lang="text"><code class="language-text">Kime: ad.soyad@ornek.edu.tr (Örn. Akademik Danışman / Güvenli İletişim Kişisi)
+Konu: Gizlilik Talepli Bildirim: [Kulüp / Takım Adı] Davranış Kuralı Değerlendirmesi
+
+Sayın [Unvan / Ad Soyad],
+
+[Kulüp / Proje Takımı Adı] bünyesindeki çalışmalar sırasında [davranış kuralı /
+topluluk etik ilkesi] ile örtüşmediğini düşündüğüm bir durumu, mevcut takım
+yönetimi içinde doğrudan gündeme getirmenin sağlıklı olmayacağı kanaatiyle
+size iletmek istiyorum.
+
+Kısa ve olguya dayalı özet:
+- Tarih ve ortam: [GG.AA.YYYY, toplantı / çalışma alanı / etkinlik]
+- Gözlemlenen durum: [Yorum ve kişiselleştirme olmadan somut olay/ifade özeti]
+- Süreklilik / etki: [Varsa tekrar sayısı ve proje/üyelik sürecine etkisi]
+- İlgili kayıt notu: [Varsa tarihli e-posta veya duyuru bilgisi — üçüncü kişi
+  özel verisi eklenmemiştir]
+
+Bu bildirimimin ilk aşamada gizlilik ilkesi gözetilerek değerlendirilmesini ve
+misilleme/dışlanma riski oluşturmayacak uygun bir inceleme veya yönlendirme
+yolu hakkında bilgilendirilmemi rica ederim. Konuyu uygunsanız kısa bir
+görüşmede de aktarabilirim.
+
+Desteğiniz için teşekkür ederim.
+
+Saygılarımla,
+[Ad Soyad]
+[Öğrenci No / Bölüm]
+ad.soyad@ornek.edu.tr</code></pre>
+
+<hr>
+
+<h2 id="12-bir-arkadaş-tanık-olarak-mağdura-güvenli-destek-ve-bilgilendirme-mesajı-gönderme">12. Bir Arkadaş / Tanık Olarak Mağdura Güvenli Destek ve Bilgilendirme Mesajı Gönderme <a class="heading-anchor" href="#12-bir-arkadaş-tanık-olarak-mağdura-güvenli-destek-ve-bilgilendirme-mesajı-gönderme" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><em>Kullanım amacı:</em> Zorlayıcı bir olaya tanık olunduğunda veya destek istendiğinde yargılamadan, baskı kurmadan ve mağdurun rızasını merkeze alarak güvenli dayanışma göstermek.</p>
+
+<pre class="code-block" data-lang="text"><code class="language-text">Merhaba [İsim],
+
+[GG.AA.YYYY tarihli toplantıda / derste / son zamanlarda] yaşanan durumun
+sende nasıl hissettirdiğini merak ettim; iyi olup olmadığını sormak istedim.
+Hemen uzun bir açıklama yapmak veya bir karar vermek zorunda değilsin.
+
+İstersen sadece dinlemek için buradayım. Ayrıca işine yarayabileceğini
+düşündüğüm birkaç güvenli hatırlatma:
+- Olanları mümkünse kendi özel cihazında tarih, yer ve söylenen ifadelerle
+  kısa notlar hâlinde tutmak ileride çok yardımcı olabilir.
+- Onay vermeden kimseye bilgi aktarmayacağım; ne kadarını kiminle paylaşacağın
+  tamamen senin kararın.
+- İleride resmî bir süreç başlatmaya karar verirsen ve istersen, kendi gördüğüm
+  somut olaylarla ilgili dürüstçe tanıklık etme konusunda konuşabiliriz.
+- İstersen birlikte güvenli başvuru yollarını ve destek birimlerini
+  inceleyebiliriz.
+
+Ne zaman istersen yüz yüze ya da burada sakin bir zamanda konuşabiliriz.
+Yanındayım.</code></pre>
+
+<hr>
+
+<h2 id="ilgili-belgeler">İlgili Belgeler <a class="heading-anchor" href="#ilgili-belgeler" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><a href="dilekce-iskeletleri.html">Kurumsal Başvuru ve Dilekçe İskeletleri</a></li>
+<li><a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Kademeli Başvuru Yol Haritası</a></li>
+<li><a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Hukuka Uygun Delil, Kayıt ve KVKK Rehberi</a></li>
+<li><a href="../arastirmalar/kdk-ve-tihek-emsal-kararlari.html">KDK ve TİHEK Emsal Kararları Raporu</a></li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="dogrulama-araclari/README.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Doğrulama Araçları</span></a><a class="pager-next" href="kampus-iklim-anketi.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Anonim Kampüs İklim Anketi (Erken Uyarı Aracı)</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#yazılı-iletişimde-altın-kurallar">Yazılı İletişimde Altın Kurallar</a></li>
+<li class="toc-h2"><a href="#1-sözlü-kapsam-değişikliğini-yazılı-teyit-etme">1. Sözlü Kapsam Değişikliğini Yazılı Teyit Etme</a></li>
+<li class="toc-h2"><a href="#2-önceden-ilan-edilmeyen-gerekçesiz-not-için-rubrik-ve-geri-bildirim-isteme">2. Önceden İlan Edilmeyen / Gerekçesiz Not İçin Rubrik ve Geri Bildirim İsteme</a></li>
+<li class="toc-h2"><a href="#3-kapsam-dışı-kişisel-veya-idari-işi-nazikçe-netleştirme-reddetme">3. Kapsam Dışı Kişisel veya İdari İşi Nazikçe Netleştirme / Reddetme</a></li>
+<li class="toc-h2"><a href="#4-uzun-süre-yanıtsız-kalan-tez-taslağını-hatırlatma-kibar-takip-1-ve-2">4. Uzun Süre Yanıtsız Kalan Tez Taslağını Hatırlatma (Kibar Takip #1 ve #2)</a></li>
+<li class="toc-h3"><a href="#kibar-takip-1-ilk-teslimden-sonra-makul-süre-geçtiğinde">Kibar Takip #1 (İlk Teslimden Sonra Makul Süre Geçtiğinde)</a></li>
+<li class="toc-h3"><a href="#kibar-takip-2-önceki-hatırlatmaya-rağmen-yanıt-alınamadığında">Kibar Takip #2 (Önceki Hatırlatmaya Rağmen Yanıt Alınamadığında)</a></li>
+<li class="toc-h2"><a href="#5-elden-teslim-edilen-dilekçe-için-ebys-evrak-kayıt-numarası-talep-etme">5. Elden Teslim Edilen Dilekçe İçin EBYS Evrak Kayıt Numarası Talep Etme</a></li>
+<li class="toc-h2"><a href="#6-gerçekleşen-kritik-toplantı-sonrasında-kısa-tutanak-özet-paylaşma">6. Gerçekleşen Kritik Toplantı Sonrasında Kısa Tutanak / Özet Paylaşma</a></li>
+<li class="toc-h2"><a href="#7-mesai-dışı-hafta-sonu-acil-olmayan-iletişim-beklentisine-sınır-koyma">7. Mesai Dışı / Hafta Sonu Acil Olmayan İletişim Beklentisine Sınır Koyma</a></li>
+<li class="toc-h2"><a href="#8-proje-başında-yazarlık-ve-katkı-paylaşımını-yazılı-netleştirme-teklifi">8. Proje Başında Yazarlık ve Katkı Paylaşımını Yazılı Netleştirme Teklifi</a></li>
+<li class="toc-h2"><a href="#9-eksik-veya-çelişkili-görev-talimatında-önceliklendirme-onayı-isteme">9. Eksik veya Çelişkili Görev Talimatında Önceliklendirme Onayı İsteme</a></li>
+<li class="toc-h2"><a href="#10-laboratuvar-veya-ekipman-erişimi-kısıtlamasında-gerekçe-sorma">10. Laboratuvar veya Ekipman Erişimi Kısıtlamasında Gerekçe Sorma</a></li>
+<li class="toc-h2"><a href="#11-öğrenci-kulübü-proje-takımı-davranış-kuralı-ihlalini-yönetim-dışı-iletişim-kişisine-bildirme">11. Öğrenci Kulübü / Proje Takımı Davranış Kuralı İhlalini Yönetim Dışı İletişim Kişisine Bildirme</a></li>
+<li class="toc-h2"><a href="#12-bir-arkadaş-tanık-olarak-mağdura-güvenli-destek-ve-bilgilendirme-mesajı-gönderme">12. Bir Arkadaş / Tanık Olarak Mağdura Güvenli Destek ve Bilgilendirme Mesajı Gönderme</a></li>
+<li class="toc-h2"><a href="#ilgili-belgeler">İlgili Belgeler</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

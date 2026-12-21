@@ -6,11 +6,11 @@
 
 [![İçerik Lisansı: CC BY-SA 4.0](https://img.shields.io/badge/Icerik-CC%20BY--SA%204.0-lightgrey.svg)](#lisans)
 [![Araç Lisansı: MIT](https://img.shields.io/badge/Araclar-MIT-blue.svg)](#lisans)
-[![Durum: v2.0](https://img.shields.io/badge/Durum-v2.0%20Tam%20Platform%20%26%20Web%20Portali-success.svg)](#yol-haritasi)
+[![Durum: v3.0](https://img.shields.io/badge/Durum-v3.0%20Aranabilir%20Site%20%26%20PWA-success.svg)](#yol-haritasi)
 [![Web Portalı: Canlı](https://img.shields.io/badge/Web%20Portali-GitHub%20Pages-0D9488.svg)](https://bahattinyunus.github.io/akademik-ayna/)
 [![Odak: Kök Neden ve Çözüm](https://img.shields.io/badge/Odak-Kok%20Neden%20%26%20Cozum-0e8a16.svg)](#kök-nedenden-çözüme-dönüşüm-matrisi)
 
-**Canlı Portal:** [akademik-ayna Web Portalı](https://bahattinyunus.github.io/akademik-ayna/) · [Çevrimdışı Olay Günlüğü & Tanı Aracı](https://bahattinyunus.github.io/akademik-ayna/arac.html)
+**Canlı Portal:** [akademik-ayna Web Portalı](https://bahattinyunus.github.io/akademik-ayna/) · [Tüm Dokümanlar & Arama](https://bahattinyunus.github.io/akademik-ayna/s/index.html) · [Karar Ağacı](https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html) · [Bilgi Sınavı](https://bahattinyunus.github.io/akademik-ayna/quiz.html) · [Çevrimdışı Günlük & Tanı Aracı](https://bahattinyunus.github.io/akademik-ayna/arac.html)
 
 ![akademik-ayna hero illüstrasyonu](./gorseller/hero-akademik-ayna.jpg)
 
@@ -170,14 +170,16 @@ Açık veri setleri: [dogrulanmis_saha_calismalari.csv](./veri-setleri/dogrulanm
 
 | Modül | İçerik ve Hızlı Erişim |
 | :--- | :--- |
-| **İnteraktif Web Portalı (`docs/`)** | [docs/index.html](./docs/index.html) ([kurulum](./docs/README.md)) — Doğrulanmış SVG istatistik panosu, 30 örüntü kodu gezgini, 12 soruluk `S1–S4` birim olgunluk ölçeri (Markdown eylem planı indirici) ve [çevrimdışı olay günlüğü/tanı aracı](./docs/arac.html) |
+| **İnteraktif Web Portalı (`docs/`, PWA)** | [docs/index.html](./docs/index.html) ([kurulum](./docs/README.md)) — Koyu/açık tema, PWA çevrimdışı destek (`sw.js`), SVG istatistik panosu, 30 örüntü kodu gezgini, `S1–S4` olgunluk ölçeri, [aranabilir 91 sayfalık doküman sitesi](./docs/s/index.html), [Hangi Yol? Karar Ağacı](./docs/karar-agaci.html) (63 sonuç), [Bilgi Sınavı](./docs/quiz.html) (24 soru) ve [çevrimdışı günlük/tanı aracı](./docs/arac.html) |
+| **Örnek Vaka Çalışmaları (`ornek-vaka-calismalari/`)** | [ornek-vaka-calismalari/README.md](./ornek-vaka-calismalari/README.md) — 8 tamamen kurgusal, anonim, uçtan uca vaka (`OA`, `AA`, `AD`, `ID`) ve atölye tartışma soruları |
+| **Hızlı Başvuru Kartları (`hizli-basvuru-kartlari/`)** | [hizli-basvuru-kartlari/README.md](./hizli-basvuru-kartlari/README.md) — 9 tek sayfalık A4 PDF uyumlu kart + [46 soruluk Kaynak Haritası](./hizli-basvuru-kartlari/kaynak-haritasi.md) |
 | **Uygulama Kitleri (`uygulama-rehberleri/`)** | [uygulama-rehberleri/README.md](./uygulama-rehberleri/README.md) — 12 slaytlık Senato sunum paketi, 14 haftalık bölüm/enstitü pilot kılavuzu, 7 günlük kulüp kurulum kiti ve 0–180. gün kriz/başvuru SOP'u |
 | **Rol Bazlı Saha Rehberleri** | [rol-rehberleri/README.md](./rol-rehberleri/README.md) — Lisans öğrencisi, lisansüstü/Arş. Gör., akademisyen/idari personel, tanık/destekçi ve yönetici (30/60/90 günlük plan) rehberleri |
 | **Eğitim ve Atölye Müfredatı** | [egitim-ve-atolye/README.md](./egitim-ve-atolye/README.md) — 60 dk oryantasyon, 5D seyirci müdahalesi (8 senaryo) ve 90 dk etik mentorluk/CRediT atölyesi |
 | **Kurumsal Yönerge ve Mutabakatlar** | [Örnek Senato Yönergesi](./araclar-ve-sablonlar/ornek-universite-yonergesi.md) (32+1 madde) · [Danışman–Öğrenci Mutabakatı](./araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.md) · [CRediT/ICMJE Yazarlık Protokolü](./araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md) |
 | **İletişim ve Başvuru Araçları** | [12 Sınır Koyma/Teyit Şablonu](./araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.md) · [11 Dilekçe İskeleti](./araclar-ve-sablonlar/dilekce-iskeletleri.md) · `dilekce_uretici.py` CLI · [Olay Günlüğü](./araclar-ve-sablonlar/olay-gunlugu-sablonu.md) |
 | **Çevrimdışı İnteraktif Araç & Açık Veri** | [acik-veri-ve-hesaplayicilar/README.md](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.md) — JSON Schema, örnek rapor/anket setleri, `iklim_analiz.py` CLI (`k >= 10`, Cronbach α, IQR) ve [%100 çevrimdışı HTML/JS aracı](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/cevrimdisi-olay-gunlugu-ve-tani-araci.html) |
-| **Sözlük, SSS, Atıf ve İngilizce Sürüm** | [41 Kavramlık Sözlük + 25 SSS](./sozluk-ve-sss.md) · [CITATION.cff](./CITATION.cff) · [CHANGELOG.md](./CHANGELOG.md) · [English Overview](./README.en.md) · [CONTRIBUTING.en.md](./CONTRIBUTING.en.md) |
+| **Sözlük, SSS, Yönetişim ve İngilizce Sürüm** | [41 Kavramlık Sözlük + 25 SSS](./sozluk-ve-sss.md) · [SECURITY.md](./SECURITY.md) · [SUPPORT.md](./SUPPORT.md) · [CITATION.cff](./CITATION.cff) · [CHANGELOG.md](./CHANGELOG.md) · [English Overview](./README.en.md) · [CONTRIBUTING.en.md](./CONTRIBUTING.en.md) |
 
 ---
 
@@ -214,23 +216,43 @@ akademik-ayna/
 ├── CONTRIBUTING.md                                    # [hazır] Katkı ve anonimleştirme kuralları (TR)
 ├── CONTRIBUTING.en.md                                 # [hazır] Katkı ve anonimleştirme kuralları (EN)
 ├── CODE_OF_CONDUCT.md                                 # [hazır] Katılımcı davranış kuralları
+├── SECURITY.md                                        # [hazır] KVKK/PII sorumlu bildirim politikası
+├── SUPPORT.md                                         # [hazır] Yardım ve resmî kanal yönlendirmesi
 ├── LICENSE                                            # [hazır] Çift lisans (CC BY-SA 4.0 & MIT)
 ├── .gitignore                                         # [hazır] Özel günlük ve geçici dosya koruması
 ├── .github/
+│   ├── CODEOWNERS                                     # [hazır] Kod sahipliği (* @bahattinyunus)
+│   ├── dependabot.yml                                 # [hazır] Haftalık GitHub Actions güncellemesi
+│   ├── release.yml                                    # [hazır] Otomatik sürüm notu kategorileri
 │   ├── PULL_REQUEST_TEMPLATE.md                       # [hazır] PR anonimlik ve kaynak kontrol listesi
 │   ├── ISSUE_TEMPLATE/
 │   │   ├── config.yml                                 # [hazır] Issue yönlendirme ayarları
 │   │   ├── oruntu-bildirimi.yml                       # [hazır] Anonim örüntü bildirim formu
-│   │   └── cozum-onerisi.yml                          # [hazır] Çözüm protokolü öneri formu
+│   │   ├── cozum-onerisi.yml                          # [hazır] Çözüm protokolü öneri formu
+│   │   └── veri-duzeltme.yml                          # [hazır] Veri/mevzuat/URL düzeltme formu
 │   └── workflows/
 │       ├── kalite-ve-gizlilik-kontrol.yml             # [hazır] Tam CI, PII, CLI ve unittest kontrolü
+│       ├── harici-link-kontrol.yml                    # [hazır] Haftalık harici bağlantı denetimi
 │       └── pages.yml                                  # [hazır] GitHub Pages otomatik dağıtım iş akışı
 ├── docs/
 │   ├── README.md                                      # [hazır] Portal önizleme ve Pages kurulum rehberi
-│   ├── index.html                                     # [hazır] Sıfır bağımlılıklı interaktif web portalı
+│   ├── .nojekyll                                      # [hazır] Jekyll devre dışı
+│   ├── index.html                                     # [hazır] PWA destekli interaktif web portalı
+│   ├── karar-agaci.html                               # [hazır] Hangi Yol? Karar Ağacı (63 sonuç)
+│   ├── quiz.html                                      # [hazır] 3 bölüm × 8 soru Bilgi Sınavı
 │   ├── arac.html                                      # [hazır] Senkronize çevrimdışı günlük/tanı aracı
+│   ├── s/                                             # [hazır] Aranabilir 91 sayfalık statik doküman sitesi
 │   ├── data.js                                        # [hazır] Deterministik doğrulanmış veri paketi
-│   └── assets/                                        # [hazır] Seçilmiş editoryal görseller
+│   ├── manifest.webmanifest / icon.svg / sw.js        # [hazır] PWA çevrimdışı ve ikon dosyaları
+│   ├── offline.html / 404.html / robots.txt / sitemap.xml
+│   └── assets/                                        # [hazır] Seçilmiş ve kopyalanmış görseller
+├── ornek-vaka-calismalari/
+│   ├── README.md                                      # [hazır] 8 kurgusal uçtan uca vaka indeksi
+│   └── vaka-01 .. vaka-08                             # [hazır] OA, AA, AD, ID uygulama senaryoları
+├── hizli-basvuru-kartlari/
+│   ├── README.md                                      # [hazır] 9 yazdırılabilir A4 kart indeksi
+│   ├── kart-01 .. kart-09                             # [hazır] Rol/statü bazlı hızlı başvuru kartları
+│   └── kaynak-haritasi.md                             # [hazır] 46 soruluk kaynak eşleme tablosu
 ├── uygulama-rehberleri/
 │   ├── README.md                                      # [hazır] Uygulama kitleri indeksi
 │   ├── senato-sunum-ve-ikna-paketi.md                 # [hazır] 12 slaytlık senato sunum iskeleti
@@ -291,12 +313,16 @@ akademik-ayna/
 │   └── dogrulama-araclari/
 │       ├── README.md                                  # [hazır] Doğrulama aracı kullanım rehberi
 │       ├── kontroller.py                              # [hazır] Dosya adı, UTF-8, PII, link, YAML, JSON, HTML, JS
-│       └── site_senkronize.py                         # [hazır] docs/ veri ve araç senkronizasyon betiği
+│       ├── site_senkronize.py                         # [hazır] docs/ veri ve araç senkronizasyon betiği
+│       ├── site_uret.py                               # [hazır] docs/s/ aranabilir statik site üreticisi
+│       └── harici_link_kontrol.py                     # [hazır] Harici URL sağlık denetim aracı
 ├── tests/
 │   ├── __init__.py                                    # [hazır] Test paketi
 │   ├── test_kontroller.py                             # [hazır] kontroller.py birim testleri
 │   ├── test_iklim_ve_veri.py                          # [hazır] iklim_analiz ve veri_ozetleyici testleri
-│   └── test_araclar_v2.py                             # [hazır] dilekce_uretici ve site_senkronize testleri
+│   ├── test_araclar_v2.py                             # [hazır] dilekce_uretici ve site_senkronize testleri
+│   ├── test_site_uret.py                              # [hazır] site_uret.py dönüştürücü ve --check testleri
+│   └── test_harici_link.py                            # [hazır] harici_link_kontrol.py ağsız testleri
 ├── arastirmalar/
 │   ├── README.md                                      # [hazır] 11 araştırma raporu indeksi
 │   ├── turkiye-akademik-literatur-taramasi.md         # [hazır] 20 doğrulanmış makale ve tez
@@ -342,8 +368,10 @@ Pull Request açmadan önce dosya adlarını, gizlilik/PII taramasını, dahili 
 
 ```bash
 python araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py --check
+python araclar-ve-sablonlar/dogrulama-araclari/site_uret.py --check
 python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py
 python veri-setleri/veri_ozetleyici.py
+python araclar-ve-sablonlar/dogrulama-araclari/harici_link_kontrol.py --list-only
 python -m unittest discover -s tests -v
 ```
 
@@ -360,6 +388,7 @@ Ayrıntılar için [Doğrulama Araçları README](./araclar-ve-sablonlar/dogrula
 - [x] **Faz 4 — Tam Donanımlı Platform (`v1.0`):** 5 rol rehberi, 3 eğitim/atölye modülü, 32+1 maddelik örnek senato yönergesi, danışman–öğrenci mutabakatı, CRediT/ICMJE yazarlık protokolü, 12 iletişim şablonu, 8 dilekçe iskeleti, 11. araştırma raporu (disiplin bazlı analiz), 41 kavramlık sözlük + 25 SSS, İngilizce rehber (`README.en.md`), JSON Schema & `iklim_analiz.py` CLI, %100 çevrimdışı interaktif HTML/JS aracı ve 14 görsel (`11` Nano Banana + `3` vektör SVG).
 - [x] **Faz 5 — Saha İstihbaratı ve Veri Odaklı Güncelleme (`v1.1`):** 8 saha istihbaratı raporu (`saha-istihbarati/`), 2 doğrulanmış CSV veri seti + `veri_ozetleyici.py` (`veri-setleri/`), `22 → 30` örüntü kodu genişletmesi, 9. dilekçe iskeleti (`2547 m. 13/b-4`), başvuru otopsisi kontrol listesi ve çevrimdışı HTML aracının 30 kodla senkronizasyonu.
 - [x] **Faz 6 — İnteraktif Web Portalı, Uygulama Kitleri, CLI & Test Paketi (`v2.0`):** Sıfır bağımlılıklı GitHub Pages portalı (`docs/`), `site_senkronize.py`, 4 uygulama kiti (`uygulama-rehberleri/`), 11 şablonlu `dilekce_uretici.py`, P1 mevzuat ve `1981–2026` zaman çizelgesi, `CITATION.cff`, `CHANGELOG.md`, `CONTRIBUTING.en.md` ve `unittest` test paketi (`tests/`).
+- [x] **Faz 7 — Aranabilir Doküman Sitesi, PWA, Karar Ağacı, Sınav, Vakalar & Yönetişim (`v3.0`):** `site_uret.py` ile 91 sayfalık Türkçe tam metin aranabilir `docs/s/` sitesi, PWA + koyu/açık tema anahtarı, `karar-agaci.html` (63 sonuç), `quiz.html` (24 soru), 8 kurgusal uçtan uca vaka (`ornek-vaka-calismalari/`), 9 tek sayfalık A4 hızlı başvuru kartı + kaynak haritası (`hizli-basvuru-kartlari/`), `SECURITY.md`, `SUPPORT.md`, `CODEOWNERS`, `dependabot.yml`, `release.yml`, `veri-duzeltme.yml` ve `harici_link_kontrol.py` haftalık CI denetimi.
 
 ---
 

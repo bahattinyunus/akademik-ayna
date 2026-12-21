@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Disiplinler arası kampüs kesiti illüstrasyonu">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2EDF4"/>
+    </linearGradient>
+    <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E3A5F"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg3)"/>
+
+  <!-- Unified horizontal foundation and roof beam -->
+  <rect x="70" y="130" width="1460" height="36" rx="8" fill="#0F172A"/>
+  <rect x="70" y="166" width="1460" height="12" fill="#0D9488"/>
+  <rect x="60" y="750" width="1480" height="38" rx="8" fill="#0F172A"/>
+  <rect x="90" y="788" width="1420" height="18" rx="6" fill="#0F172A" opacity="0.16"/>
+
+  <!-- Five Balanced Academic Arches -->
+  <!-- Arch 1: Medicine / Health -->
+  <g transform="translate(95,210)">
+    <path d="M0 540 L0 130 A128 128 0 0 1 256 130 L256 540 Z" fill="url(#archFill)"/>
+    <path d="M22 540 L22 140 A106 106 0 0 1 234 140 L234 540 Z" fill="#F8FAFC" opacity="0.95"/>
+    <!-- Medical cross + abstract stethoscope -->
+    <rect x="114" y="110" width="28" height="86" rx="6" fill="#0D9488"/>
+    <rect x="85" y="139" width="86" height="28" rx="6" fill="#0D9488"/>
+    <path d="M84 280 L84 360 A44 44 0 0 0 172 360 L172 280" fill="none" stroke="#0F172A" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="128" cy="436" r="24" fill="#D97706"/>
+    <path d="M128 404 L128 412" stroke="#0F172A" stroke-width="12"/>
+  </g>
+
+  <!-- Arch 2: Engineering / Natural Science Lab -->
+  <g transform="translate(382,210)">
+    <path d="M0 540 L0 130 A128 128 0 0 1 256 130 L256 540 Z" fill="url(#archFill)"/>
+    <path d="M22 540 L22 140 A106 106 0 0 1 234 140 L234 540 Z" fill="#E6F4F2"/>
+    <!-- Lab flask -->
+    <path d="M104 185 L104 280 L58 430 Q52 448 72 448 L184 448 Q204 448 198 430 L152 280 L152 185 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="10"/>
+    <path d="M77 372 L179 372 L195 430 Q198 440 184 440 L72 440 Q58 440 61 430 Z" fill="#0D9488"/>
+    <rect x="92" y="172" width="72" height="16" rx="6" fill="#D97706"/>
+    <circle cx="116" cy="138" r="11" fill="#0D9488"/>
+    <circle cx="144" cy="112" r="15" fill="#D97706"/>
+  </g>
+
+  <!-- Arch 3: Social Sciences & Humanities Library -->
+  <g transform="translate(670,210)">
+    <path d="M0 540 L0 130 A128 128 0 0 1 256 130 L256 540 Z" fill="#0D9488"/>
+    <path d="M22 540 L22 140 A106 106 0 0 1 234 140 L234 540 Z" fill="#F8FAFC"/>
+    <!-- Open book + classical columns -->
+    <rect x="52" y="290" width="22" height="168" rx="4" fill="#0F172A" opacity="0.22"/>
+    <rect x="117" y="290" width="22" height="168" rx="4" fill="#0F172A" opacity="0.22"/>
+    <rect x="182" y="290" width="22" height="168" rx="4" fill="#0F172A" opacity="0.22"/>
+    <path d="M46 190 Q88 165 128 190 L128 272 Q88 248 46 272 Z" fill="#0F172A"/>
+    <path d="M210 190 Q168 165 128 190 L128 272 Q168 248 210 272 Z" fill="#0D9488"/>
+    <rect x="122" y="186" width="12" height="90" rx="6" fill="#D97706"/>
+  </g>
+
+  <!-- Arch 4: Architecture, Design & Fine Arts Studio -->
+  <g transform="translate(958,210)">
+    <path d="M0 540 L0 130 A128 128 0 0 1 256 130 L256 540 Z" fill="url(#archFill)"/>
+    <path d="M22 540 L22 140 A106 106 0 0 1 234 140 L234 540 Z" fill="#E6F4F2"/>
+    <!-- Drafting set square + drafting table -->
+    <polygon points="56,390 196,390 56,195" fill="#0D9488"/>
+    <polygon points="82,366 146,366 82,272" fill="#E6F4F2"/>
+    <rect x="44" y="398" width="168" height="22" rx="6" fill="#0F172A"/>
+    <rect x="64" y="420" width="16" height="60" fill="#0F172A"/>
+    <rect x="176" y="420" width="16" height="60" fill="#0F172A"/>
+    <circle cx="176" cy="200" r="34" fill="#D97706" opacity="0.9"/>
+  </g>
+
+  <!-- Arch 5: Law & Economics -->
+  <g transform="translate(1245,210)">
+    <path d="M0 540 L0 130 A128 128 0 0 1 256 130 L256 540 Z" fill="url(#archFill)"/>
+    <path d="M22 540 L22 140 A106 106 0 0 1 234 140 L234 540 Z" fill="#F8FAFC" opacity="0.95"/>
+    <!-- Balanced scales of justice -->
+    <rect x="120" y="160" width="16" height="270" rx="6" fill="#0F172A"/>
+    <rect x="74" y="426" width="108" height="22" rx="8" fill="#0F172A"/>
+    <rect x="52" y="196" width="152" height="14" rx="7" fill="#D97706"/>
+    <line x1="70" y1="210" x2="48" y2="305" stroke="#0F172A" stroke-width="5"/>
+    <line x1="70" y1="210" x2="92" y2="305" stroke="#0F172A" stroke-width="5"/>
+    <path d="M40 305 A30 22 0 0 0 100 305 Z" fill="#0D9488"/>
+    <line x1="186" y1="210" x2="164" y2="305" stroke="#0F172A" stroke-width="5"/>
+    <line x1="186" y1="210" x2="208" y2="305" stroke="#0F172A" stroke-width="5"/>
+    <path d="M156 305 A30 22 0 0 0 216 305 Z" fill="#0D9488"/>
+    <circle cx="128" cy="158" r="14" fill="#D97706"/>
+  </g>
+
+  <!-- Subtle glowing teal bridge connecting all 5 disciplines -->
+  <line x1="120" y1="726" x2="1480" y2="726" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#0D9488">
+    <circle cx="223" cy="726" r="11"/>
+    <circle cx="510" cy="726" r="11"/>
+    <circle cx="798" cy="726" r="11"/>
+    <circle cx="1086" cy="726" r="11"/>
+    <circle cx="1373" cy="726" r="11"/>
+  </g>
+</svg>

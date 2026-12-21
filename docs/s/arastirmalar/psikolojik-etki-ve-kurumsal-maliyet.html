@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Akademik mobbing (psikolojik taciz/yıldırma ve istismarcı süpervizyon), bireysel bir &quot;iletişim anlaşmazlığı&quot; değil; hiyerarşik güç asimetrisi, güvencesiz sözleşmeler ve kapalı denetim…">
+  <title>Akademik Mobbing: Ölçüm Ölçekleri, Bireysel Etkiler ve Kurumsal/Makroekonomik Maliyetler — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araştırmalar ve Analizler</span><span aria-hidden="true">/</span><span>Akademik Mobbing: Ölçüm Ölçekleri, Bireysel Etkiler ve Kurumsal/Makroekonomik Maliyetler</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araştırmalar ve Analizler</span>
+            <span class="source-pill">arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#yönetici-özeti">Yönetici Özeti</a></li>
+<li class="toc-h2"><a href="#1-doğrulanmış-psikometrik-ölçüm-araçları">1. Doğrulanmış Psikometrik Ölçüm Araçları</a></li>
+<li class="toc-h3"><a href="#11-leymann-psikolojik-terör-envanteri-lipt">1.1 Leymann Psikolojik Terör Envanteri (LIPT)</a></li>
+<li class="toc-h3"><a href="#12-gözden-geçirilmiş-olumsuz-davranışlar-ölçeği-naq-r">1.2 Gözden Geçirilmiş Olumsuz Davranışlar Ölçeği (NAQ-R)</a></li>
+<li class="toc-h3"><a href="#13-maslach-tükenmişlik-envanteri-mbi">1.3 Maslach Tükenmişlik Envanteri (MBI)</a></li>
+<li class="toc-h3"><a href="#14-kurumsal-erken-uyarı-ile-klinikbireysel-ölçeklerin-ayrımı">1.4 Kurumsal Erken Uyarı ile Klinik/Bireysel Ölçeklerin Ayrımı</a></li>
+<li class="toc-h2"><a href="#2-akademide-yaygınlık-ve-yapısal-kırılganlık-kanıtları">2. Akademide Yaygınlık ve Yapısal Kırılganlık Kanıtları</a></li>
+<li class="toc-h3"><a href="#21-küresel-stem-istismarcı-süpervizyon-araştırması">2.1 Küresel STEM İstismarcı Süpervizyon Araştırması</a></li>
+<li class="toc-h3"><a href="#22-lisansüstü-eğitimde-ruh-sağlığı-riski">2.2 Lisansüstü Eğitimde Ruh Sağlığı Riski</a></li>
+<li class="toc-h2"><a href="#3-bireysel-psikolojik-klinik-ve-fizyolojik-etkiler">3. Bireysel Psikolojik, Klinik ve Fizyolojik Etkiler</a></li>
+<li class="toc-h3"><a href="#31-meta-analitik-ruh-sağlığı-bulguları-depresyon-kaygı-tssb-tükenmişlik">3.1 Meta-Analitik Ruh Sağlığı Bulguları (Depresyon, Kaygı, TSSB, Tükenmişlik)</a></li>
+<li class="toc-h3"><a href="#32-tükenmişlik-ve-mesleki-yabancılaşma-türkiye-literatürü-dahil">3.2 Tükenmişlik ve Mesleki Yabancılaşma (Türkiye Literatürü Dahil)</a></li>
+<li class="toc-h3"><a href="#33-uyku-bozuklukları">3.3 Uyku Bozuklukları</a></li>
+<li class="toc-h3"><a href="#34-kardiyovasküler-hastalık-riski">3.4 Kardiyovasküler Hastalık Riski</a></li>
+<li class="toc-h3"><a href="#35-öne-çıkan-bireysel-etki-özeti">3.5 Öne Çıkan Bireysel Etki Özeti</a></li>
+<li class="toc-h2"><a href="#4-kurumsal-bilimsel-ve-makroekonomik-maliyetler">4. Kurumsal, Bilimsel ve Makroekonomik Maliyetler</a></li>
+<li class="toc-h3"><a href="#41-kurumsal-maliyet-kanalları-hoel-cooper-ve-einarsen-çerçevesi">4.1 Kurumsal Maliyet Kanalları (Hoel, Cooper ve Einarsen Çerçevesi)</a></li>
+<li class="toc-h3"><a href="#42-akademiye-özgü-maliyetler-araştırma-kalitesi-ve-beyin-göçü">4.2 Akademiye Özgü Maliyetler: Araştırma Kalitesi ve Beyin Göçü</a></li>
+<li class="toc-h3"><a href="#43-doğrulanmış-makroekonomik-ve-ulusal-maliyet-tahminleri">4.3 Doğrulanmış Makroekonomik ve Ulusal Maliyet Tahminleri</a></li>
+<li class="toc-h2"><a href="#5-önleyici-ombudsmanlık-ve-arabuluculuk-değer-ve-roi-çerçevesi">5. Önleyici Ombudsmanlık ve Arabuluculuk: Değer ve ROI Çerçevesi</a></li>
+<li class="toc-h3"><a href="#51-katı-tek-rakamlı-roi-hesabının-sınırları-mary-rowe-mit-ve-ioa">5.1 Katı Tek Rakamlı ROI Hesabının Sınırları (Mary Rowe / MIT ve IOA)</a></li>
+<li class="toc-h3"><a href="#52-değer-ve-maliyet-önleme-kanalları">5.2 Değer ve Maliyet Önleme Kanalları</a></li>
+<li class="toc-h3"><a href="#53-varsayımsal-hesaplama-çerçevesi-kendi-kurumu-için-şablon">5.3 Varsayımsal Hesaplama Çerçevesi (Kendi Kurumu İçin Şablon)</a></li>
+<li class="toc-h2"><a href="#6-önerilen-kurumsal-ölçüm-ve-müdahale-döngüsü">6. Önerilen Kurumsal Ölçüm ve Müdahale Döngüsü</a></li>
+<li class="toc-h2"><a href="#7-kaynakça-doğrulanmış-literatür-ve-bağlantılar">7. Kaynakça (Doğrulanmış Literatür ve Bağlantılar)</a></li>
+</ul></details>
+          <h1 id="akademik-mobbing-ölçüm-ölçekleri-bireysel-etkiler-ve-kurumsalmakroekonomik-maliyetler">Akademik Mobbing: Ölçüm Ölçekleri, Bireysel Etkiler ve Kurumsal/Makroekonomik Maliyetler <a class="heading-anchor" href="#akademik-mobbing-ölçüm-ölçekleri-bireysel-etkiler-ve-kurumsalmakroekonomik-maliyetler" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<figure class="content-figure"><img src="../../assets/gorseller/suskunluk-sarmali.jpg" alt="Suskunluk sarmalından şeffaflığa köprü illüstrasyonu" loading="lazy"></figure>
+
+<blockquote>
+<p>[!NOTE] Bu rapor yalnızca web aramalarıyla doğrudan doğrulanan hakemli literatür, uluslararası kuruluş raporları ve ölçüm araçlarına dayanmaktadır. Doğrulanamayan oranlar, parasal tahminler veya kaynaklar metne dahil edilmemiştir. Kurumsal değerlendirme için sunulan maliyet-fayda formülleri <strong>ampirik bulgu değil, varsayımsal hesaplama çerçevesi</strong> olarak açıkça etiketlenmiştir.</p>
+</blockquote>
+
+<h2 id="yönetici-özeti">Yönetici Özeti <a class="heading-anchor" href="#yönetici-özeti" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Akademik mobbing (psikolojik taciz/yıldırma ve istismarcı süpervizyon), bireysel bir "iletişim anlaşmazlığı" değil; hiyerarşik güç asimetrisi, güvencesiz sözleşmeler ve kapalı denetim mekanizmaları tarafından üretilen <strong>yapısal bir psikososyal risktir</strong>. Literatürdeki ölçekler ve boylamsal veriler şu temel çerçeveyi ortaya koymaktadır:</p>
+
+<ul>
+<li><strong>Ölçülebilirlik:</strong> LIPT (45 madde), NAQ-R (22 madde) ve MBI (22 madde) gibi geçerliği ve güvenirliği kanıtlanmış araçlar, sistematik olumsuz davranışları ve tükenmişliği öznel "mobbing" etiketine bağlı kalmadan ölçmeye imkân tanır. Kurumsal düzeyde ise bu araçlar, <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">Anonim Kampüs İklim Anketi</a> gibi erken uyarı taramalarıyla tamamlanmalıdır.</li>
+<li><strong>Bireysel Sağlık Hasarı:</strong> Meta-analizler ve çoklu kohort çalışmaları; işyeri zorbalığının depresyon, kaygı, travma sonrası stres bozukluğu (TSSB) belirtileri, tükenmişlik, uyku bozuklukları ve yeni gelişen kardiyovasküler hastalık riskiyle anlamlı biçimde ilişkili olduğunu göstermektedir.</li>
+<li><strong>Kurumsal ve Bilimsel Maliyet:</strong> Verim kaybı, hastalık izni, erken ayrılma ve dava süreçlerinin yanı sıra akademiye özgü olarak <strong>araştırma kalitesinde erozyon</strong>, <strong>geri çekilmeler (<em>retractions</em>)</strong> ve <strong>beyin göçü</strong> başlıca dolaylı maliyet kalemleridir.</li>
+<li><strong>Önleyici Müdahale ve Değer:</strong> Uluslararası Ombudsmanlar Derneği (IOA) ve MIT Ombuds Office yaklaşımına göre bağımsız arabuluculuğun değerini tek bir katı ROI (yatırım getirisi) katsayısına indirgemek metodolojik olarak sorunludur. Bunun yerine "işlevsel olarak yararlı veri", dava/ayrılma önleme ve erken sistemik risk geri bildirimi izlenmelidir. Uygulama mimarisi için bkz. <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli</a>.</li>
+</ul>
+
+<hr>
+
+<h2 id="1-doğrulanmış-psikometrik-ölçüm-araçları">1. Doğrulanmış Psikometrik Ölçüm Araçları <a class="heading-anchor" href="#1-doğrulanmış-psikometrik-ölçüm-araçları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Akademik ve örgütsel araştırmalarda mobbingin tanılanması ile psikolojik sonuçlarının ölçülmesi için birbirini tamamlayan uluslararası standart ölçekler kullanılır. Aşağıdaki tablo, literatürde en yaygın kabul gören dört temel aracı özetler:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Ölçek</th><th style="text-align:left">Geliştiren (Yıl)</th><th style="text-align:left">Türkçe Uyarlama / Öncü Kullanım</th><th style="text-align:left">Madde / Yapı</th><th style="text-align:left">Temel Ölçüm Odağı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>LIPT</strong> (<em>Leymann Inventory of Psychological Terror</em>)</td><td style="text-align:left">Heinz Leymann (1980'ler)</td><td style="text-align:left">Bilgel vd., Cemaloğlu, Yücetürk (sınıflandırma ve uyarlama referansı)</td><td style="text-align:left">45 madde, 5 boyut</td><td style="text-align:left">Sistematik psikolojik terör davranışlarının tipolojisi, sıklığı ve süresi</td></tr>
+<tr><td style="text-align:left"><strong>NAQ-R</strong> (<em>Negative Acts Questionnaire-Revised</em>)</td><td style="text-align:left">Einarsen, Hoel &amp; Notelaers (2009)</td><td style="text-align:left">Aydın &amp; Öcel (2009)</td><td style="text-align:left">22 madde, 3 faktör (5'li Likert)</td><td style="text-align:left">"Mobbing" etiketi kullanmadan olumsuz davranışlara maruziyet sıklığı</td></tr>
+<tr><td style="text-align:left"><strong>MBI</strong> (<em>Maslach Burnout Inventory</em>)</td><td style="text-align:left">Maslach &amp; Jackson</td><td style="text-align:left">Ergin (1992; akademi uygulamaları 1995)</td><td style="text-align:left">22 madde, 3 alt boyut (TR: 5'li Likert)</td><td style="text-align:left">İş/meslek kaynaklı tükenmişlik düzeyi</td></tr>
+<tr><td style="text-align:left"><strong>GHQ-12</strong> (<em>General Health Questionnaire-12</em>)</td><td style="text-align:left">Goldberg</td><td style="text-align:left">Yaygın klinik/alan taraması</td><td style="text-align:left">12 madde</td><td style="text-align:left">Yaygın psikiyatrik bozukluk (özellikle depresyon/distres) riski taraması</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="11-leymann-psikolojik-terör-envanteri-lipt">1.1 Leymann Psikolojik Terör Envanteri (LIPT) <a class="heading-anchor" href="#11-leymann-psikolojik-terör-envanteri-lipt" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>İsveçli/Alman psikolog <strong>Heinz Leymann</strong> tarafından 1980'lerde geliştirilen LIPT, işyeri mobbing araştırmalarının kurucu envanteridir. Envanter, <strong>45 özgül olumsuz davranışı</strong> 5 ana boyutta sınıflandırır:</p>
+
+<ol>
+<li><strong>İletişim ve kendini ifade etmeye yönelik saldırılar:</strong> Sürekli söz kesme, azarlama, bağırma, iletişim kanallarının üstler veya meslektaşlarca kısıtlanması.</li>
+<li><strong>Sosyal ilişkilere yönelik saldırılar:</strong> İzole edilme, görmezden gelinme, başkalarının hedefle konuşmasının engellenmesi, fiziksel ayrıştırma.</li>
+<li><strong>Kişisel itibara yönelik saldırılar:</strong> Asılsız söylenti yayma, dedikodu, alay etme, özel yaşamın veya kişisel özelliklerin hedef alınması.</li>
+<li><strong>Mesleki durum ve yaşam kalitesine yönelik saldırılar:</strong> Nitelikli/anlamlı görevlerden alınma, küçültücü veya tekrarlayan anlamsız işler verilmesi, kararların sürekli sorgulanması.</li>
+<li><strong>Fiziksel sağlığa yönelik saldırılar:</strong> Fiziksel şiddet tehdidi, sağlığa zararlı görevler verilmesi veya cinsel taciz.</li>
+</ol>
+
+<p><strong>Zaman ve sıklık ölçütü:</strong> Leymann'ın klasik operasyonel tanımına göre tekil çatışmaların mobbing olarak sınıflandırılabilmesi için olumsuz davranışların <strong>haftada en az bir kez</strong> ve <strong>en az 6 ay</strong> (bazı kaynaklarda 6 ay–1 yıl) boyunca sistematik biçimde sürmesi gerekir.</p>
+
+<p><strong>Türkiye bağlamı:</strong> Ulusal literatürde Nazan Bilgel (ve çalışma arkadaşları Serpil Aytaç, Nuran Bayram), Necati Cemaloğlu (özellikle eğitim örgütleri) ve A. Esra Yücetürk gibi araştırmacılar; LIPT'nin 45 maddelik tipolojisini ve süreç yaklaşımını hem teorik hem ampirik mobbing araştırmalarına aktaran öncüler arasındadır.</p>
+
+<h3 id="12-gözden-geçirilmiş-olumsuz-davranışlar-ölçeği-naq-r">1.2 Gözden Geçirilmiş Olumsuz Davranışlar Ölçeği (NAQ-R) <a class="heading-anchor" href="#12-gözden-geçirilmiş-olumsuz-davranışlar-ölçeği-naq-r" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Ståle Einarsen, Helge Hoel ve Guy Notelaers (2009) tarafından <em>Work &amp; Stress</em> dergisinde psikometrik yapısı doğrulanan NAQ-R, <strong>22 maddelik</strong> bir öz-bildirim ölçeğidir (<a href="https://doi.org/10.1080/02678370902815673" target="_blank" rel="noopener noreferrer">DOI: 10.1080/02678370902815673</a>).</p>
+
+<ul>
+<li><strong>Etiketleme yanlılığını önleme:</strong> Maddelerde "mobbing" veya "zorbalık" sözcükleri doğrudan kullanılmaz. Katılımcılardan son 6 ay içinde belirli somut olumsuz davranışlara ne sıklıkla maruz kaldıklarını 5'li Likert ölçeğinde belirtmeleri istenir. Bu tasarım, damgalanma kaygısı veya kavramsal belirsizlik kaynaklı eksik bildirimi azaltır.</li>
+<li><strong>Üç faktörlü yapı (Einarsen vd., 2009):</strong>
+<ol>
+<li><strong>İşe yönelik zorbalık (<em>work-related bullying</em>):</strong> Yönetilemez iş yükü, makul olmayan son tarihler, kritik bilginin saklanması, yetkinlik altı görev atama.</li>
+<li><strong>Kişiye yönelik zorbalık (<em>person-related bullying</em>):</strong> Dedikodu, sosyal dışlama, hakaret, alay ve sürekli eleştiri.</li>
+<li><strong>Fiziksel olarak yıldırmaya yönelik zorbalık (<em>physically intimidating bullying</em>):</strong> Bağırma, ani öfke patlamaları, parmak sallama, kişisel alana müdahale veya şiddet tehdidi.</li>
+</ol></li>
+</ul>
+
+<p><strong>Türkçe uyarlama:</strong> <strong>Orhan Aydın ve Hatem Öcel (2009)</strong> tarafından <em>"İşyeri Zorbalığı Ölçeği: Geçerlik ve Güvenirlik Çalışması"</em> başlığıyla <em>Türk Psikoloji Yazıları</em> (Cilt 12, Sayı 24, ss. 94–103) dergisinde Türkçe uyarlama, geçerlik ve güvenirlik çalışması yayımlanmıştır.</p>
+
+<h3 id="13-maslach-tükenmişlik-envanteri-mbi">1.3 Maslach Tükenmişlik Envanteri (MBI) <a class="heading-anchor" href="#13-maslach-tükenmişlik-envanteri-mbi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Christina Maslach ve Susan Jackson'ın üç boyutlu modeline dayanan envanter, kronik iş/akademik stresin ve mobbingin yol açtığı yıpranmayı ölçmede en yaygın kullanılan araçtır. <strong>Canan Ergin (1992)</strong> tarafından VII. Ulusal Psikoloji Kongresi'nde (<em>"Doktor ve Hemşirelerde Tükenmişlik ve Maslach Tükenmişlik Ölçeğinin Uyarlanması"</em>) Türkçeye uyarlanmış ve sonraki çalışmalarda (ör. Ergin, 1995) akademisyenleri de kapsayan geniş meslek gruplarına uygulanmıştır.</p>
+
+<ul>
+<li><strong>Üç alt boyut ve madde dağılımı (Ergin, 1992):</strong>
+<ul>
+<li><strong>Duygusal Tükenme (9 madde):</strong> Duygusal kaynakların tükenmesi ve kronik bitkinlik.</li>
+<li><strong>Duyarsızlaşma (5 madde):</strong> Hizmet verilen kişilere, öğrencilere veya meslektaşlara karşı soğuk, uzak ve sinik tutum geliştirme.</li>
+<li><strong>Kişisel Başarı (8 madde):</strong> Mesleki yetkinlik ve verimlilik algısı (düşük puan / tersine değerlendirmede azalmış yeterlik hissini yansıtır).</li>
+</ul></li>
+<li><strong>Ölçek uyarlaması:</strong> Özgün 7 dereceli frekans ölçeği, Ergin (1992) uyarlamasında Türkçe kullanım kolaylığı için <strong>5'li Likert</strong> yapısına (<code>0 = Hiçbir zaman</code> – <code>4 = Her zaman</code>) dönüştürülmüştür.</li>
+</ul>
+
+<h3 id="14-kurumsal-erken-uyarı-ile-klinikbireysel-ölçeklerin-ayrımı">1.4 Kurumsal Erken Uyarı ile Klinik/Bireysel Ölçeklerin Ayrımı <a class="heading-anchor" href="#14-kurumsal-erken-uyarı-ile-klinikbireysel-ölçeklerin-ayrımı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>LIPT ve NAQ-R <strong>maruziyeti</strong>, MBI ve GHQ-12 ise <strong>psikolojik çıktıyı</strong> ölçer; ancak bu araçlar tek başına idari bir erken uyarı sistemi yerine geçmez. Özellikle yüksek misilleme kaygısının bulunduğu birimlerde çalışanlar veya öğrenciler kendi deneyimlerini bireysel olarak raporlamaktan kaçınır (<code>R1</code> Suskunluk Sarmalı; bkz. <a href="../kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.html">Sistem Geri Bildirim Döngüleri</a>).</p>
+
+<p>Bu nedenle kurumsal izlemede iki katmanlı yaklaşım uygundur:</p>
+
+<ol>
+<li><strong>Yapısal ön tarama:</strong> Bireyleri değil birimlerdeki risk eğilimlerini anonim ve <code>n &gt;= 10</code> eşiğiyle izleyen <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">Anonim Kampüs İklim Anketi</a>.</li>
+<li><strong>Hedeflenmiş ölçüm:</strong> İklim skorunun yüksek/kritik risk eşiğine (<code>S &lt; 3.00</code>) düştüğü durumlarda bağımsız bir kurul gözetiminde gönüllü, anonim NAQ-R veya MBI modüllerinin devreye alınması.</li>
+</ol>
+
+<hr>
+
+<h2 id="2-akademide-yaygınlık-ve-yapısal-kırılganlık-kanıtları">2. Akademide Yaygınlık ve Yapısal Kırılganlık Kanıtları <a class="heading-anchor" href="#2-akademide-yaygınlık-ve-yapısal-kırılganlık-kanıtları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Uluslararası literatür, akademiyi genel işgücüne göre yüksek güç asimetrisi (tekil danışman/yürütücü bağımlılığı, süreli kadro, vize ve yayın baskısı) içeren özel bir risk alanı olarak tanımlamaktadır.</p>
+
+<h3 id="21-küresel-stem-istismarcı-süpervizyon-araştırması">2.1 Küresel STEM İstismarcı Süpervizyon Araştırması <a class="heading-anchor" href="#21-küresel-stem-istismarcı-süpervizyon-araştırması" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>Moss ve Mahmoudi (2021)</strong> tarafından <em>EClinicalMedicine</em> (<em>The Lancet</em> grubu) dergisinde yayımlanan <em>"STEM the bullying: An empirical investigation of abusive supervision in academic science"</em> çalışması (<a href="https://doi.org/10.1016/j.eclinm.2021.101121" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.eclinm.2021.101121</a>), Kasım 2019 – Temmuz 2021 arasında <em>Nature</em>, <em>Science</em> ve American Chemical Society duyurularıyla ulaşılan <strong>2.006</strong> küresel katılımcının yanıtlarını analiz etmiştir:</p>
+
+<ul>
+<li><strong>Bildirilen deneyim:</strong> Katılımcıların <strong>%84'ü</strong> istismarcı süpervizyona maruz kaldığını, <strong>%59'u</strong> buna tanık olduğunu ve <strong>%49'u</strong> hem maruz kalıp hem tanık olduğunu bildirmiştir.</li>
+<li><strong>Hedef ve fail profili:</strong> Hedeflerin büyük çoğunluğu <strong>lisansüstü öğrenciler ve doktora sonrası araştırmacılar</strong>; failler ise çoğunlukla <strong>proje yürütücüleri (PI)</strong> ve daha üst sıralardaki kurumlardan kıdemli akademisyenlerdir.</li>
+<li><strong>Uluslararası araştırmacı kırılganlığı:</strong> Uluslararası araştırmacılar mutlaka daha sık hedef hâline gelmese de maruz kaldıkları zorbalık davranışlarının <strong>şiddeti</strong> anlamlı düzeyde daha yüksek bulunmuştur.</li>
+<li><strong>Suskunluk ve bildirim mekanizması:</strong> Katılımcıların <strong>%61'i misilleme korkusu</strong> bildirmiştir; <strong>%64'ü</strong> resmi bildirim yerine kaçınma/destek arama stratejilerini seçmiştir. Resmi bildirimde bulunan küçük azınlığın (<strong>%29</strong>) <strong>%58'i</strong> sürecin sonucunu adaletsiz ve yanlı olarak değerlendirmiştir.</li>
+</ul>
+
+<blockquote>
+<p>[!IMPORTANT] <strong>Metodolojik uyarı:</strong> Moss ve Mahmoudi (2021) verileri gönüllü katılım temelli bir küresel kesitsel ankete dayandığından, %84 oranı tüm dünya akademisinin rastgele örneklem yaygınlığı (prevalans) olarak <strong>yorumlanmamalıdır</strong>. Buna karşın misilleme korkusu ve yanlı sonuç algısı oranları, <a href="../kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.html">Sistem Geri Bildirim Döngüleri</a> dokümanındaki <strong>R1 (Suskunluk Sarmalı ve Cezasızlık Algısı)</strong> dinamiğini ampirik olarak doğrulayan güçlü bir örüntü sunar.</p>
+</blockquote>
+
+<h3 id="22-lisansüstü-eğitimde-ruh-sağlığı-riski">2.2 Lisansüstü Eğitimde Ruh Sağlığı Riski <a class="heading-anchor" href="#22-lisansüstü-eğitimde-ruh-sağlığı-riski" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Levecque vd. (2017)</strong> (<em>Research Policy</em>, <a href="https://doi.org/10.1016/j.respol.2017.02.008" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.respol.2017.02.008</a>): Belçika'nın Flandre bölgesindeki temsili doktora öğrencisi örnekleminde (<code>N = 3.659</code>, GHQ-12 ölçümü) katılımcıların <strong>%32'sinin</strong> yaygın bir psikiyatrik bozukluk (özellikle depresyon) taşıma veya geliştirme riski altında olduğu saptanmıştır. Bu oran, yüksek eğitimli genel nüfus ve yüksek eğitimli çalışan karşılaştırma gruplarından anlamlı biçimde yüksektir.</li>
+<li><strong>Evans vd. (2018)</strong> (<em>Nature Biotechnology</em>, <a href="https://doi.org/10.1038/nbt.4089" target="_blank" rel="noopener noreferrer">DOI: 10.1038/nbt.4089</a>): Lisansüstü öğrenciler arasında <strong>%39</strong> orta–ağır düzey depresyon ve <strong>%41</strong> orta–ağır düzey anksiyete bulgulanmış; bu grubun genel nüfusa kıyasla depresyon ve kaygı yaşama olasılığının <strong>altı kattan fazla</strong> olduğu raporlanmıştır.</li>
+</ul>
+
+<p><em>(Not: Levecque vd. 2017 ve Evans vd. 2018 çalışmaları doğrudan "yalnızca mobbing" ölçmemekte, ancak iş organizasyonu, destekleyici olmayan danışmanlık ve iş–yaşam dengesi bozukluğunun lisansüstü ruh sağlığı kriziyle güçlü bağını göstermektedir.)</em></p>
+
+<hr>
+
+<h2 id="3-bireysel-psikolojik-klinik-ve-fizyolojik-etkiler">3. Bireysel Psikolojik, Klinik ve Fizyolojik Etkiler <a class="heading-anchor" href="#3-bireysel-psikolojik-klinik-ve-fizyolojik-etkiler" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Akademik mobbing; bireyin kimlik ve mesleki aidiyetini doğrudan hedef alan kronik bir çevresel stresördür. Etkiler tekil bir duygusal tepkiyle sınırlı kalmayıp klinik psikolojik tablolara ve ölçülebilir fizyolojik risklere uzanır.</p>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart LR
+    A[&quot;Sistematik Mobbing (LIPT / NAQ-R)&quot;] --&gt; B[&quot;Psikolojik Hasar: Kaygı, Depresyon, Tükenmişlik, TSSB Belirtileri&quot;]
+    A --&gt; C[&quot;Fizyolojik Stres: Uyku Parçalanması ve Kardiyovasküler Risk&quot;]
+    B --&gt; D[&quot;Bilişsel ve Mesleki Kayıp: Odaklanma Düşüşü, Kaçınma, Yabancılaşma&quot;]
+    C --&gt; D
+    D --&gt; E[&quot;Kurumsal / Makro Kayıp: Devamsızlık, Presenteeism, Ayrılma, Beyin Göçü&quot;]</code></pre></figure>
+
+<h3 id="31-meta-analitik-ruh-sağlığı-bulguları-depresyon-kaygı-tssb-tükenmişlik">3.1 Meta-Analitik Ruh Sağlığı Bulguları (Depresyon, Kaygı, TSSB, Tükenmişlik) <a class="heading-anchor" href="#31-meta-analitik-ruh-sağlığı-bulguları-depresyon-kaygı-tssb-tükenmişlik" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>Nielsen ve Einarsen (2012)</strong> tarafından <em>Work &amp; Stress</em> dergisinde yayımlanan kapsamlı meta-analitik inceleme (<a href="https://doi.org/10.1080/02678373.2012.684160" target="_blank" rel="noopener noreferrer">DOI: 10.1080/02678373.2012.684160</a>), işyeri zorbalığının bireysel sonuçlarını iki aşamada sentezlemiştir:</p>
+
+<ul>
+<li><strong>Çalışma 1 (Kesitsel):</strong> <strong>66 bağımsız örneklemden</strong> elde edilen 137 etki büyüklüğü (<code>N = 77.721</code>). Zorbalığa maruziyet; depresyon, kaygı, <strong>travma sonrası stres bozukluğu (TSSB) belirtileri</strong>, tükenmişlik ve işten ayrılma niyetiyle tutarlı ve anlamlı pozitif ilişkiler göstermiştir.</li>
+<li><strong>Çalışma 2 (Boylamsal):</strong> <strong>13 ileriye dönük örneklem</strong> (<code>N = 62.916</code>). İşyeri zorbalığının zaman içinde ruh sağlığı sorunlarındaki artışı yordayan bir <strong>etiyolojik risk faktörü</strong> olduğu gösterilmiştir (yani ilişki yalnızca "önceden kırılgan olanların hedef seçilmesi" ile açıklanamaz).</li>
+</ul>
+
+<h3 id="32-tükenmişlik-ve-mesleki-yabancılaşma-türkiye-literatürü-dahil">3.2 Tükenmişlik ve Mesleki Yabancılaşma (Türkiye Literatürü Dahil) <a class="heading-anchor" href="#32-tükenmişlik-ve-mesleki-yabancılaşma-türkiye-literatürü-dahil" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Kronik yıldırma ortamlarında çalışanlar ve genç araştırmacılar:</p>
+
+<ul>
+<li><strong>Duygusal tükenme:</strong> Sürekli savunma hâli ve belirsizlik nedeniyle enerji ve odak kaynaklarının hızla tüketilmesi,</li>
+<li><strong>Duyarsızlaşma / sinizm:</strong> Akademik topluluğa, kuruma ve araştırma alanına karşı psikolojik mesafelenme,</li>
+<li><strong>Azalmış yetkinlik algısı ve mesleki yabancılaşma:</strong> Bilimsel katkının küçümsenmesi veya gasbedilmesi sonucunda sahtekârlık hissi (<em>imposter phenomenon</em>) ve üretkenlik kaybı yaşar.</li>
+</ul>
+
+<p>Türkiye'deki hakemli literatür (DergiPark'ta yayımlanan NAQ-R, LIPT ve MBI temelli ampirik araştırmalar) da akademisyen ve çalışan örneklemlerinde mobbing algısı yükseldikçe duygusal tükenme, duyarsızlaşma, örgütsel sessizlik ve <strong>işten ayrılma niyetinin</strong> istatistiksel olarak anlamlı ve pozitif yönde arttığını raporlamaktadır.</p>
+
+<h3 id="33-uyku-bozuklukları">3.3 Uyku Bozuklukları <a class="heading-anchor" href="#33-uyku-bozuklukları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>Nielsen, Harris, Pallesen ve Einarsen (2020)</strong> tarafından <em>Sleep Medicine Reviews</em> dergisinde yayımlanan sistematik derleme ve meta-analiz (<a href="https://doi.org/10.1016/j.smrv.2020.101289" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.smrv.2020.101289</a>), işyeri zorbalığı ile uyku sorunları arasındaki bağı nicel olarak ortaya koymuştur:</p>
+
+<ul>
+<li><strong>Kesitsel çalışmalar:</strong> Zorbalığa maruz kalanlarda uyku sorunu yaşama olasılığı <strong>2,31 kat</strong> daha yüksektir (<code>OR = 2.31</code>).</li>
+<li><strong>İleriye dönük (prospektif) çalışmalar:</strong> Zorbalık, sonraki dönemde uyku sorunları gelişimini <strong><code>OR = 1.62</code></strong> düzeyinde öngörmektedir.</li>
+<li><strong>Kanıt kalitesi notu:</strong> Yazarlar, GRADE değerlendirmesine göre genel kanıt kalitesinin birincil çalışmalarda ağırlıklı olarak öz-bildirim ölçekleri kullanılması nedeniyle <strong>düşük–orta</strong> düzeyde olduğunu şeffaflıkla belirtmiştir.</li>
+</ul>
+
+<h3 id="34-kardiyovasküler-hastalık-riski">3.4 Kardiyovasküler Hastalık Riski <a class="heading-anchor" href="#34-kardiyovasküler-hastalık-riski" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>Xu, Kivimäki ve çalışma arkadaşları (2019)</strong> tarafından <em>European Heart Journal</em> dergisinde yayımlanan çoklu kohort çalışması (<a href="https://doi.org/10.1093/eurheartj/ehy683" target="_blank" rel="noopener noreferrer">DOI: 10.1093/eurheartj/ehy683</a>), İsveç ve Danimarka'dan <strong>79.000'den fazla</strong> katılımcının boylamsal verilerini birleştirmiştir. Sabit etkili meta-analiz sonucuna göre işyeri zorbalığına maruziyet, yeni gelişen (insident) <strong>kardiyovasküler hastalık riskinde anlamlı artışla</strong> ilişkilidir (<strong><code>HR = 1.59</code></strong>, %95 güven aralığı: <code>1.28–1.98</code>).</p>
+
+<h3 id="35-öne-çıkan-bireysel-etki-özeti">3.5 Öne Çıkan Bireysel Etki Özeti <a class="heading-anchor" href="#35-öne-çıkan-bireysel-etki-özeti" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Etki Alanı</th><th style="text-align:left">Başlıca Bulgular / Gösterge</th><th style="text-align:left">Temel Kaynak</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">Ruh sağlığı (kesitsel ve boylamsal)</td><td style="text-align:left">Depresyon, kaygı, TSSB belirtileri, tükenmişlik ve ayrılma niyetiyle anlamlı ilişki; boylamsal risk faktörü (<code>N = 77.721</code> kesitsel; <code>N = 62.916</code> boylamsal)</td><td style="text-align:left"><a href="https://doi.org/10.1080/02678373.2012.684160" target="_blank" rel="noopener noreferrer">Nielsen &amp; Einarsen, 2012</a></td></tr>
+<tr><td style="text-align:left">Uyku bozuklukları</td><td style="text-align:left">Kesitsel <code>OR = 2.31</code>; prospektif <code>OR = 1.62</code> (GRADE: düşük–orta)</td><td style="text-align:left"><a href="https://doi.org/10.1016/j.smrv.2020.101289" target="_blank" rel="noopener noreferrer">Nielsen vd., 2020</a></td></tr>
+<tr><td style="text-align:left">Kardiyovasküler hastalık</td><td style="text-align:left">Yeni gelişen KVH riski <code>HR = 1.59</code> (%95 GA <code>1.28–1.98</code>; <code>N &gt; 79.000</code>)</td><td style="text-align:left"><a href="https://doi.org/10.1093/eurheartj/ehy683" target="_blank" rel="noopener noreferrer">Xu vd., 2019</a></td></tr>
+<tr><td style="text-align:left">Doktora öğrencisi distres riski</td><td style="text-align:left">%32 yaygın psikiyatrik bozukluk riski (GHQ-12; <code>N = 3.659</code>)</td><td style="text-align:left"><a href="https://doi.org/10.1016/j.respol.2017.02.008" target="_blank" rel="noopener noreferrer">Levecque vd., 2017</a></td></tr>
+<tr><td style="text-align:left">Lisansüstü depresyon ve kaygı</td><td style="text-align:left">%39 orta–ağır depresyon, %41 orta–ağır anksiyete</td><td style="text-align:left"><a href="https://doi.org/10.1038/nbt.4089" target="_blank" rel="noopener noreferrer">Evans vd., 2018</a></td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="4-kurumsal-bilimsel-ve-makroekonomik-maliyetler">4. Kurumsal, Bilimsel ve Makroekonomik Maliyetler <a class="heading-anchor" href="#4-kurumsal-bilimsel-ve-makroekonomik-maliyetler" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Mobbingin faturası yalnızca mağdur bireyle sınırlı kalmaz; aynı birime tanık olan ekipleri, üniversite bütçesini, bilimsel literatürün güvenilirliğini ve ulusal beşerî sermayeyi etkiler.</p>
+
+<h3 id="41-kurumsal-maliyet-kanalları-hoel-cooper-ve-einarsen-çerçevesi">4.1 Kurumsal Maliyet Kanalları (Hoel, Cooper ve Einarsen Çerçevesi) <a class="heading-anchor" href="#41-kurumsal-maliyet-kanalları-hoel-cooper-ve-einarsen-çerçevesi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Helge Hoel, Cary L. Cooper ve Ståle Einarsen'in öncülüğünü yaptığı işyeri zorbalığı maliyet literatürü, kurumsal kayıpları başlıca dört kanalda sınıflandırır:</p>
+
+<ol>
+<li><strong>Devamsızlık ve hastalık izni:</strong> Hoel ve Cooper'ın Birleşik Krallık verilerine dayanan çalışmalarında, zorbalığa uğrayanların etkilenmeyenlere kıyasla yılda yaklaşık <strong>7 ek hastalık günü</strong> aldığı ve uzun dönemli sağlık izni/erken ayrılma riskinin yükseldiği raporlanmıştır.</li>
+<li><strong>Verim kaybı ve <em>presenteeism</em> (işte görünür ama verimsiz olma):</strong> Öz-değerlendirme temelli Hoel ve Cooper bulgularında, güncel olarak zorbalığa maruz kalan çalışanların kendi çalışma kapasitelerini yaklaşık <strong>%85</strong> düzeyinde değerlendirdiği (kontrol grubunda yaklaşık <strong>%92</strong>) görülmüştür. Sürekli kaçınma, kaygı ve faille geçirilen zamanı azaltma çabası bilişsel kapasiteyi doğrudan tüketir.</li>
+<li><strong>Personel/öğrenci devri (<em>turnover</em>) ve kurumsal hafıza kaybı:</strong> Yalnızca hedefler değil tanıklar da kurumdan soğur ve ayrılma eğilimi gösterir. Her ayrılma; yeni işe alım/seçme, uyum (oryantasyon), eğitim ve proje devri maliyetleri doğurur.</li>
+<li><strong>Soruşturma, hukuk ve itibar maliyetleri:</strong> Resmi şikâyetlerin büyümesi; disiplin/etik kurul iş yükü, dış hukuki savunma giderleri, tazminat riski ve kurumun öğrenci/araştırmacı çekme gücünün zedelenmesine yol açar.</li>
+</ol>
+
+<p><em>(Metodolojik not: Einarsen, Hoel, Zapf ve Cooper (2003), öz-bildirim ve kesitsel veri bağımlılığı nedeniyle bu insanî kayıpların tüm ülkeler/sektörler için tek tip parasal formüle çevrilmesinin zorluklarına dikkat çekmiştir.)</em></p>
+
+<h3 id="42-akademiye-özgü-maliyetler-araştırma-kalitesi-ve-beyin-göçü">4.2 Akademiye Özgü Maliyetler: Araştırma Kalitesi ve Beyin Göçü <a class="heading-anchor" href="#42-akademiye-özgü-maliyetler-araştırma-kalitesi-ve-beyin-göçü" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>Täuber ve Mahmoudi (2022)</strong> (<em>Nature Human Behaviour</em>, <em>"How bullying becomes a career tool"</em>, <a href="https://doi.org/10.1038/s41562-022-01311-z" target="_blank" rel="noopener noreferrer">DOI: 10.1038/s41562-022-01311-z</a>), aşırı rekabetçi ve metrik odaklı akademik kültürün kurumsal ve bilimsel maliyetlerini şu mekanizmalarla açıklar:</p>
+
+<ul>
+<li><strong>Zorbalığın "kariyer aracına" dönüşmesi:</strong> Kaynak tekeli, kalıcı kadro kıtlığı ve denetimsiz yürütücü yetkisi, baskıcı aktörlerin genç araştırmacı emeğini sömürerek kendi yayın/hibe metriklerini şişirmesine zemin hazırlar.</li>
+<li><strong>Araştırma kalitesi düşüşü ve geri çekilmeler (<em>retractions</em>):</strong> Hata bildirmenin veya itiraz etmenin cezalandırıldığı laboratuvar ortamlarında özensiz metodoloji, veri çarpıtma veya bilimsel usulsüzlük riski artar; bu durum yayına güveni sarsar ve makale geri çekilmelerine kadar uzanabilir.</li>
+<li><strong>Kamu kaynaklarının yanlış kullanımı:</strong> Üniversitelerin yüksek hibe getiren failleri korumak için kurumsal hukuk ve yönetim kaynaklarını harcaması, vergi mükelleflerinin ve kamu araştırma fonlarının verimli kullanılmaması anlamına gelir.</li>
+<li><strong>Beyin göçü ve "sızdıran boru hattı" (<em>leaky pipeline</em>):</strong> Özellikle kadınlar, azınlık grupları ve vize bağımlı uluslararası araştırmacılar dahil yüksek potansiyelli genç bilim insanlarının akademiyi tamamen terk etmesi veya başka ülkelere yönelmesi, ulusal yenilik kapasitesinde telafisi güç bir kayıp üretir.</li>
+</ul>
+
+<h3 id="43-doğrulanmış-makroekonomik-ve-ulusal-maliyet-tahminleri">4.3 Doğrulanmış Makroekonomik ve Ulusal Maliyet Tahminleri <a class="heading-anchor" href="#43-doğrulanmış-makroekonomik-ve-ulusal-maliyet-tahminleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Aşağıdaki tahminler, farklı coğrafya ve metodolojilere ait <strong>doğrudan doğrulanmış</strong> kurumsal/kamusal rapor verileridir; Türkiye'ye doğrudan kopyalanabilecek evrensel rakamlar değil, sorunun ölçeğini gösteren referans göstergeleridir:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Rapor / Kurum (Yıl)</th><th style="text-align:left">Kapsam</th><th style="text-align:left">Doğrulanan Tahmin</th><th style="text-align:left">Metodolojik Kapsam ve Sınırlılık</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong><a href="https://www.who.int/publications/i/item/9789240057944" target="_blank" rel="noopener noreferrer">WHO &amp; ILO (2022)</a></strong> (<em>Mental health at work: policy brief</em>)</td><td style="text-align:left">Küresel ekonomi</td><td style="text-align:left">Depresyon ve kaygı kaynaklı yılda <strong>12 milyar iş günü</strong> ve <strong>~1 trilyon ABD doları</strong> verimlilik kaybı; çalışma çağındaki yetişkinlerin <strong>~%15'inde</strong> ruhsal bozukluk tahmini</td><td style="text-align:left"><strong>Geniş kapsam notu:</strong> Tüm depresyon ve kaygı yükünü içerir; tamamı mobbinge atfedilemez. Mobbing, bu yükü besleyen önlenebilir psikososyal risklerden biridir.</td></tr>
+<tr><td style="text-align:left"><strong>Giga, Hoel &amp; Lewis (2008)</strong> (<em>The Costs of Workplace Bullying</em>, Birleşik Krallık — Dignity at Work Partnership / BERR)</td><td style="text-align:left">Birleşik Krallık ekonomisi (2007 verileri)</td><td style="text-align:left">Toplam tahmini yıllık maliyet <strong>~£13,75 milyar</strong> (incelenen alt kalemler: ~£9,75 milyar verim kaybı, ~£3,06 milyar devamsızlık, ~£1,55 milyar işten ayrılma)</td><td style="text-align:left">Bileşen tutarlarının basit toplamı, rapordaki metodolojik düzeltmeler/örtüşmeler ve yuvarlama nedeniyle £13,75 milyar manşet rakamından farklılık gösterir.</td></tr>
+<tr><td style="text-align:left"><strong>Avustralya Verimlilik Komisyonu (<em>Productivity Commission</em>, 2010)</strong> (<em>Performance Benchmarking of Australian Business Regulation: OHS</em>)</td><td style="text-align:left">Avustralya ekonomisi</td><td style="text-align:left">Yıllık maliyet aralığı tahmini <strong>6 milyar – 36 milyar AUD</strong></td><td style="text-align:left">Geniş aralık, işyeri zorbalığı verisi ve yaygınlık ölçümündeki belirsizliklerden kaynaklanır.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="5-önleyici-ombudsmanlık-ve-arabuluculuk-değer-ve-roi-çerçevesi">5. Önleyici Ombudsmanlık ve Arabuluculuk: Değer ve ROI Çerçevesi <a class="heading-anchor" href="#5-önleyici-ombudsmanlık-ve-arabuluculuk-değer-ve-roi-çerçevesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Üniversite yönetimleri çoğunlukla bağımsız bir <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlık ofisi</a> kurma kararını "bütçeye ek yük" olarak değerlendirir. Ancak hem uluslararası ombudsmanlık literatürü hem de erken müdahale mantığı, asıl maliyetin <strong>eylemsizlikten</strong> doğduğuna işaret eder.</p>
+
+<h3 id="51-katı-tek-rakamlı-roi-hesabının-sınırları-mary-rowe-mit-ve-ioa">5.1 Katı Tek Rakamlı ROI Hesabının Sınırları (Mary Rowe / MIT ve IOA) <a class="heading-anchor" href="#51-katı-tek-rakamlı-roi-hesabının-sınırları-mary-rowe-mit-ve-ioa" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>MIT'nin öncü örgütsel ombudsmanı <strong>Dr. Mary Rowe</strong> ve meslektaşları ile <strong>Uluslararası Ombudsmanlar Derneği (IOA)</strong> kaynakları, örgütsel ombudsmanlık için kesin, tek sayılık bir kurumsal "ROI yüzdesi" ilan edilmesine karşı açık bir metodolojik uyarı yapar:</p>
+
+<ul>
+<li><strong>Gizlilik ve kayıt tutmama ilkesi:</strong> Bağımsız ombudsmanlar gizlilik, tarafsızlık, resmi olmama ve bağımsızlık ilkeleriyle çalışır; klasik kurumsal vaka/muhasebe dosyası tutmadıkları için çıktılar her zaman doğrudan muhasebeleştirilemez.</li>
+<li><strong>"Gerçekleşmemiş olayları" kanıtlama güçlüğü:</strong> Bir arabuluculuk ofisinin en büyük finansal değeri; açılmayan davalar, yarıda bırakılmayan doktora programları ve yaşanmayan istifalardır. Gerçekleşmemiş bir maliyetin tam tutarını kesin olarak izole etmek zordur.</li>
+<li><strong>Güven ve tarafsızlık riski:</strong> Ofisi salt şirket kârlılığı veya "dava bastırma aracı" gibi dar bir mali metrikle değerlendirmek, başvuranların bağımsızlık algısını zedeleyebilir.</li>
+</ul>
+
+<p>Bu nedenle Mary Rowe, katı ROI formülleri yerine <strong>"işlevsel olarak yararlı veri" (<em>operationally useful data</em>)</strong> yaklaşımını önerir: gizliliği bozmadan birim bazlı eğilimlerin izlenmesi, tekrarlayan yapısal darboğazların erken fark edilmesi ve önleyici politika düzeltmelerine dönüştürülmesi (<code>B1</code> döngüsü; bkz. <a href="../kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.html">Sistem Geri Bildirim Döngüleri</a>).</p>
+
+<h3 id="52-değer-ve-maliyet-önleme-kanalları">5.2 Değer ve Maliyet Önleme Kanalları <a class="heading-anchor" href="#52-değer-ve-maliyet-önleme-kanalları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Dava ve resmi süreç maliyetlerinden kaçınma:</strong> İletişim uyuşmazlıkları ve yetki sınır ihlalleri büyümeden gizli ve resmi olmayan kanalda çözüldüğünde; disiplin/etik kurul iş yükü, hukuki savunma ve tazminat riski düşer.</li>
+<li><strong>Lisansüstü ve araştırmacı elde tutma (<em>retention</em>):</strong> <em>Journal of the International Ombudsman Association (JIOA)</em> literatüründe vurgulandığı üzere, erken müdahale gereksiz doktora/araştırmacı kaybını önleyerek üniversitenin eğitim, burs, laboratuvar ve proje yatırımını korur.</li>
+<li><strong>Birim düzeyinde sistemik erken uyarı:</strong> Tekrarlayan şikâyet kalıpları veya düşük iklim skorları (<a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">Anonim Kampüs İklim Anketi</a>) üst yönetime anonim olarak bildirildiğinde, kök nedenler aynı birimde yeni mağduriyetler doğmadan düzeltilebilir.</li>
+</ul>
+
+<h3 id="53-varsayımsal-hesaplama-çerçevesi-kendi-kurumu-için-şablon">5.3 Varsayımsal Hesaplama Çerçevesi (Kendi Kurumu İçin Şablon) <a class="heading-anchor" href="#53-varsayımsal-hesaplama-çerçevesi-kendi-kurumu-için-şablon" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<blockquote>
+<p>[!WARNING] <strong>Bu bölüm ampirik bir araştırma sonucu veya gerçekleşmiş bir ROI yüzdesi değildir.</strong> Bir üniversite yönetiminin kendi muhasebe ve insan kaynakları verileriyle başa baş noktasını (<em>break-even</em>) hesaplayabilmesi için hazırlanmış <strong>varsayımsal hesaplama çerçevesidir</strong>.</p>
+</blockquote>
+
+<p>Herhangi bir üniversite, bir yıllık dönem için aşağıdaki sembolik değişkenleri kendi gerçekleşmiş verileriyle doldurarak önleyici modelin asgari değerini sınayabilir:</p>
+
+<ul>
+<li>$C_{\text{ofis}}$: <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlık Ofisi</a>'nin yıllık toplam işletme bütçesi (uzman istihdamı, eğitim, anonim anket altyapısı).</li>
+<li>$n_{\text{dava}}$: Erken arabuluculuk sayesinde resmi soruşturma veya yargı aşamasına taşınmadan çözülen dosya sayısı; $c_{\text{dava}}$: kurumun ortalama resmi süreç, kurul iş yükü ve hukuk gideri.</li>
+<li>$n_{\text{kayıp}}$: Programdan veya görevden ayrılması erken müdahaleyle önlenen öğrenci/araştırmacı/personel sayısı; $c_{\text{kayıp}}$: kurumun ortalama yeni alım, uyum, burs/eğitim ve proje devri kaybı.</li>
+<li>$n_{\text{izin}}$: Kronik çatışma çözümüyle önlenen stressizleştirilmiş devamsızlık/izin gün sayısı; $c_{\text{gün}}$: ortalama günlük işgücü/öğretim/araştırma maliyeti.</li>
+</ul>
+
+<p><strong>Yıllık Tahmini Maliyet Kaçınması ($V_{\text{önlenen}}$) ve Başa Baş Koşulu:</strong></p>
+
+<p>$$ V_{\text{önlenen}} = (n_{\text{dava}} \cdot c_{\text{dava}}) + (n_{\text{kayıp}} \cdot c_{\text{kayıp}}) + (n_{\text{izin}} \cdot c_{\text{gün}}) $$</p>
+
+<p>$$ \text{Başa baş eşiği: } V_{\text{önlenen}} \ge C_{\text{ofis}} $$</p>
+
+<p><strong>İsteğe bağlı muhafazakâr ROI göstergesi (yalnızca ölçülebilen kurum içi kalemlerle):</strong></p>
+
+<p>$$ \text{ROI}<em>{\text{varsayımsal}} = \frac{V</em>{\text{önlenen}} - C_{\text{ofis}}}{C_{\text{ofis}}} \times 100 $$</p>
+
+<p><em>(Araştırma kalitesi, itibar korunması ve beyin göçünün önlenmesi gibi uzun vadeli bilimsel ve toplumsal kazançlar bu muhafazakâr şablonda bilinçli olarak <strong>dışarıda</strong> bırakılmıştır; dolayısıyla gerçek kurumsal değer genellikle doğrudan bütçe kalemlerinden yüksektir.)</em></p>
+
+<hr>
+
+<h2 id="6-önerilen-kurumsal-ölçüm-ve-müdahale-döngüsü">6. Önerilen Kurumsal Ölçüm ve Müdahale Döngüsü <a class="heading-anchor" href="#6-önerilen-kurumsal-ölçüm-ve-müdahale-döngüsü" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu rapordaki bilimsel bulguları depo içindeki araçlarla birleştiren uygulanabilir izleme zinciri:</p>
+
+<ol>
+<li><strong>Dönemlik Anonim Tarama (<code>R1</code> Kırma):</strong> Birim düzeyinde <code>n &gt;= 10</code> gizlilik eşiğiyle <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">Anonim Kampüs İklim Anketi</a> uygulanır.</li>
+<li><strong>Hedeflenmiş Bilimsel Ölçüm:</strong> Ortalama skorun <code>2.00–2.99</code> (yüksek risk) veya <code>1.00–1.99</code> (kritik sinyal) bandına indiği birimlerde, bağımsız kurul gözetiminde gönüllü ve anonim NAQ-R ve MBI alt ölçekleriyle davranış profili ve tükenmişlik düzeyi izlenir.</li>
+<li><strong>Çift Kanallı Erken Müdahale (<code>B1</code> Dengeleme):</strong> <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli</a> üzerinden gizli danışma/arabuluculuk veya yapılandırılmış resmi yönlendirme çalıştırılır; 60. ve 180. günlerde misilleme kontrol takibi yapılır.</li>
+<li><strong>Yapısal Kök Neden Düzeltimi:</strong> Tekrarlayan birim sinyalleri, <a href="../kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.html">Sistem Geri Bildirim Döngüleri</a> çerçevesinde <code>R2</code> (kuşaklararası aktarım) ve <code>R3</code> (kaynak tekeli/devrecilik) döngülerini kıracak yazılı kurallar, açık arşiv ve eş-danışmanlık düzenlemeleriyle giderilir.</li>
+</ol>
+
+<hr>
+
+<h2 id="7-kaynakça-doğrulanmış-literatür-ve-bağlantılar">7. Kaynakça (Doğrulanmış Literatür ve Bağlantılar) <a class="heading-anchor" href="#7-kaynakça-doğrulanmış-literatür-ve-bağlantılar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ol>
+<li><strong>Aydın, O., &amp; Öcel, H. (2009).</strong> İşyeri Zorbalığı Ölçeği: Geçerlik ve Güvenirlik Çalışması <em>(NAQ-R Türkçe uyarlaması)</em>. <em>Türk Psikoloji Yazıları</em>, 12(24), 94–103.</li>
+<li><strong>Einarsen, S., Hoel, H., &amp; Notelaers, G. (2009).</strong> Measuring exposure to bullying and harassment at work: Validity, factor structure and psychometric properties of the Negative Acts Questionnaire-Revised. <em>Work &amp; Stress</em>, 23(1), 24–44. <a href="https://doi.org/10.1080/02678370902815673" target="_blank" rel="noopener noreferrer">https://doi.org/10.1080/02678370902815673</a></li>
+<li><strong>Einarsen, S., Hoel, H., Zapf, D., &amp; Cooper, C. L. (2003).</strong> <em>Bullying and Emotional Abuse in the Workplace: International Perspectives in Research and Practice</em>. <em>(Kurumsal maliyet modelleme ve metodolojik sınırlılıklar çerçevesi.)</em></li>
+<li><strong>Ergin, C. (1992).</strong> Doktor ve Hemşirelerde Tükenmişlik ve Maslach Tükenmişlik Ölçeğinin Uyarlanması. <em>VII. Ulusal Psikoloji Kongresi</em>, Ankara. <em>(Akademisyen örneklem uygulamaları için ayrıca: Ergin, 1995.)</em></li>
+<li><strong>Evans, T. M., Bira, L., Gastelum, J. B., Weiss, L. T., &amp; Vanderford, N. L. (2018).</strong> Evidence for a mental health crisis in graduate education. <em>Nature Biotechnology</em>, 36(3), 282–284. <a href="https://doi.org/10.1038/nbt.4089" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/nbt.4089</a></li>
+<li><strong>Giga, S. I., Hoel, H., &amp; Lewis, D. (2008).</strong> <em>The Costs of Workplace Bullying: A Report and Review</em>. Dignity at Work Partnership (Unite the Union &amp; UK Department for Business, Enterprise and Regulatory Reform - BERR).</li>
+<li><strong>Levecque, K., Anseel, F., De Beuckelaer, A., Van der Heyden, J., &amp; Gisle, L. (2017).</strong> Work organization and mental health problems in PhD students. <em>Research Policy</em>, 46(4), 868–879. <a href="https://doi.org/10.1016/j.respol.2017.02.008" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.respol.2017.02.008</a></li>
+<li><strong>Leymann, H. (1980'ler / LIPT).</strong> <em>Leymann Inventory of Psychological Terror (LIPT)</em> — 45 maddelik, 5 boyutlu psikolojik terör envanteri. Türkiye'deki öncü referans ve saha çalışmaları: Bilgel, N. (ve ark. Aytaç, Bayram); Cemaloğlu, N.; Yücetürk, A. E.</li>
+<li><strong>Moss, S. E., &amp; Mahmoudi, M. (2021).</strong> STEM the bullying: An empirical investigation of abusive supervision in academic science. <em>EClinicalMedicine</em> (<em>The Lancet</em>), 40, 101121. <a href="https://doi.org/10.1016/j.eclinm.2021.101121" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.eclinm.2021.101121</a></li>
+<li><strong>Nielsen, M. B., &amp; Einarsen, S. (2012).</strong> Outcomes of exposure to workplace bullying: A meta-analytic review. <em>Work &amp; Stress</em>, 26(4), 309–332. <a href="https://doi.org/10.1080/02678373.2012.684160" target="_blank" rel="noopener noreferrer">https://doi.org/10.1080/02678373.2012.684160</a></li>
+<li><strong>Nielsen, M. B., Harris, A., Pallesen, S., &amp; Einarsen, S. V. (2020).</strong> Workplace bullying and sleep – A systematic review and meta-analysis of the research literature. <em>Sleep Medicine Reviews</em>, 51, 101289. <a href="https://doi.org/10.1016/j.smrv.2020.101289" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.smrv.2020.101289</a></li>
+<li><strong>Productivity Commission (2010).</strong> <em>Performance Benchmarking of Australian Business Regulation: Occupational Health &amp; Safety</em>. Australian Government.</li>
+<li><strong>Rowe, M. (MIT Ombuds Office) &amp; International Ombudsman Association (IOA).</strong> Örgütsel ombudsmanlıkta değer ölçümü, "işlevsel olarak yararlı veri" (<em>operationally useful data</em>) ve katı ROI hesaplamalarının sınırları üzerine çalışma metinleri ve yükseköğretim araç setleri.</li>
+<li><strong>Täuber, S., &amp; Mahmoudi, M. (2022).</strong> How bullying becomes a career tool. <em>Nature Human Behaviour</em>, 6, 475. <a href="https://doi.org/10.1038/s41562-022-01311-z" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41562-022-01311-z</a></li>
+<li><strong>World Health Organization (WHO) &amp; International Labour Organization (ILO) (2022).</strong> <em>Mental health at work: policy brief</em>. <a href="https://www.who.int/publications/i/item/9789240057944" target="_blank" rel="noopener noreferrer">https://www.who.int/publications/i/item/9789240057944</a></li>
+<li><strong>Xu, T., Magnusson Hanson, L. L., Lange, T., Starkopf, L., Westerlund, H., Madsen, I. E. H., Rugulies, R., Pentti, J., Stenholm, S., Vahtera, J., Hansen, Å. M., Virtanen, M., Kivimäki, M., &amp; Rod, N. H. (2019).</strong> Workplace bullying and workplace violence as risk factors for cardiovascular disease: a multi-cohort study. <em>European Heart Journal</em>, 40(14), 1124–1134. <a href="https://doi.org/10.1093/eurheartj/ehy683" target="_blank" rel="noopener noreferrer">https://doi.org/10.1093/eurheartj/ehy683</a></li>
+</ol>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="politika-ve-mevzuat-reform-onerileri.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Türkiye&#x27;de Yükseköğretimde Mobbingle Mücadele: Güncel Mevzuat Boşlukları ve Aktör Bazlı Politika Reformu Önerileri</span></a><a class="pager-next" href="turkiye-akademik-literatur-taramasi.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Türkiye&#x27;deki Üniversitelerde Mobbing: Doğrulanmış Akademik Literatür Taraması</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#yönetici-özeti">Yönetici Özeti</a></li>
+<li class="toc-h2"><a href="#1-doğrulanmış-psikometrik-ölçüm-araçları">1. Doğrulanmış Psikometrik Ölçüm Araçları</a></li>
+<li class="toc-h3"><a href="#11-leymann-psikolojik-terör-envanteri-lipt">1.1 Leymann Psikolojik Terör Envanteri (LIPT)</a></li>
+<li class="toc-h3"><a href="#12-gözden-geçirilmiş-olumsuz-davranışlar-ölçeği-naq-r">1.2 Gözden Geçirilmiş Olumsuz Davranışlar Ölçeği (NAQ-R)</a></li>
+<li class="toc-h3"><a href="#13-maslach-tükenmişlik-envanteri-mbi">1.3 Maslach Tükenmişlik Envanteri (MBI)</a></li>
+<li class="toc-h3"><a href="#14-kurumsal-erken-uyarı-ile-klinikbireysel-ölçeklerin-ayrımı">1.4 Kurumsal Erken Uyarı ile Klinik/Bireysel Ölçeklerin Ayrımı</a></li>
+<li class="toc-h2"><a href="#2-akademide-yaygınlık-ve-yapısal-kırılganlık-kanıtları">2. Akademide Yaygınlık ve Yapısal Kırılganlık Kanıtları</a></li>
+<li class="toc-h3"><a href="#21-küresel-stem-istismarcı-süpervizyon-araştırması">2.1 Küresel STEM İstismarcı Süpervizyon Araştırması</a></li>
+<li class="toc-h3"><a href="#22-lisansüstü-eğitimde-ruh-sağlığı-riski">2.2 Lisansüstü Eğitimde Ruh Sağlığı Riski</a></li>
+<li class="toc-h2"><a href="#3-bireysel-psikolojik-klinik-ve-fizyolojik-etkiler">3. Bireysel Psikolojik, Klinik ve Fizyolojik Etkiler</a></li>
+<li class="toc-h3"><a href="#31-meta-analitik-ruh-sağlığı-bulguları-depresyon-kaygı-tssb-tükenmişlik">3.1 Meta-Analitik Ruh Sağlığı Bulguları (Depresyon, Kaygı, TSSB, Tükenmişlik)</a></li>
+<li class="toc-h3"><a href="#32-tükenmişlik-ve-mesleki-yabancılaşma-türkiye-literatürü-dahil">3.2 Tükenmişlik ve Mesleki Yabancılaşma (Türkiye Literatürü Dahil)</a></li>
+<li class="toc-h3"><a href="#33-uyku-bozuklukları">3.3 Uyku Bozuklukları</a></li>
+<li class="toc-h3"><a href="#34-kardiyovasküler-hastalık-riski">3.4 Kardiyovasküler Hastalık Riski</a></li>
+<li class="toc-h3"><a href="#35-öne-çıkan-bireysel-etki-özeti">3.5 Öne Çıkan Bireysel Etki Özeti</a></li>
+<li class="toc-h2"><a href="#4-kurumsal-bilimsel-ve-makroekonomik-maliyetler">4. Kurumsal, Bilimsel ve Makroekonomik Maliyetler</a></li>
+<li class="toc-h3"><a href="#41-kurumsal-maliyet-kanalları-hoel-cooper-ve-einarsen-çerçevesi">4.1 Kurumsal Maliyet Kanalları (Hoel, Cooper ve Einarsen Çerçevesi)</a></li>
+<li class="toc-h3"><a href="#42-akademiye-özgü-maliyetler-araştırma-kalitesi-ve-beyin-göçü">4.2 Akademiye Özgü Maliyetler: Araştırma Kalitesi ve Beyin Göçü</a></li>
+<li class="toc-h3"><a href="#43-doğrulanmış-makroekonomik-ve-ulusal-maliyet-tahminleri">4.3 Doğrulanmış Makroekonomik ve Ulusal Maliyet Tahminleri</a></li>
+<li class="toc-h2"><a href="#5-önleyici-ombudsmanlık-ve-arabuluculuk-değer-ve-roi-çerçevesi">5. Önleyici Ombudsmanlık ve Arabuluculuk: Değer ve ROI Çerçevesi</a></li>
+<li class="toc-h3"><a href="#51-katı-tek-rakamlı-roi-hesabının-sınırları-mary-rowe-mit-ve-ioa">5.1 Katı Tek Rakamlı ROI Hesabının Sınırları (Mary Rowe / MIT ve IOA)</a></li>
+<li class="toc-h3"><a href="#52-değer-ve-maliyet-önleme-kanalları">5.2 Değer ve Maliyet Önleme Kanalları</a></li>
+<li class="toc-h3"><a href="#53-varsayımsal-hesaplama-çerçevesi-kendi-kurumu-için-şablon">5.3 Varsayımsal Hesaplama Çerçevesi (Kendi Kurumu İçin Şablon)</a></li>
+<li class="toc-h2"><a href="#6-önerilen-kurumsal-ölçüm-ve-müdahale-döngüsü">6. Önerilen Kurumsal Ölçüm ve Müdahale Döngüsü</a></li>
+<li class="toc-h2"><a href="#7-kaynakça-doğrulanmış-literatür-ve-bağlantılar">7. Kaynakça (Doğrulanmış Literatür ve Bağlantılar)</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

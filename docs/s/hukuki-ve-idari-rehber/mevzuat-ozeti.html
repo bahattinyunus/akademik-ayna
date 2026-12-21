@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Somut olaydaki fiilin ağırlığına ve niteliğine göre gündeme gelebilecek başlıca maddeler:">
+  <title>Statüye Göre Güncel Mevzuat Özeti — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Hukuki ve İdari Rehber</span><span aria-hidden="true">/</span><span>Statüye Göre Güncel Mevzuat Özeti</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Hukuki ve İdari Rehber</span>
+            <span class="source-pill">hukuki-ve-idari-rehber/mevzuat-ozeti.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-statü-bazlı-mevzuat-eşleştirme-matrisi">1. Statü Bazlı Mevzuat Eşleştirme Matrisi</a></li>
+<li class="toc-h2"><a href="#2-doğrulanmış-temel-mevzuat-ve-genelge-özetleri">2. Doğrulanmış Temel Mevzuat ve Genelge Özetleri</a></li>
+<li class="toc-h3"><a href="#tc-anayasası">T.C. Anayasası</a></li>
+<li class="toc-h3"><a href="#20253-sayılı-cumhurbaşkanlığı-genelgesi">2025/3 Sayılı Cumhurbaşkanlığı Genelgesi</a></li>
+<li class="toc-h3"><a href="#2547-sayılı-yükseköğretim-kanunu">2547 Sayılı Yükseköğretim Kanunu</a></li>
+<li class="toc-h3"><a href="#657-sayılı-devlet-memurları-kanunu-ve-7433-sayılı-kanun">657 Sayılı Devlet Memurları Kanunu ve 7433 Sayılı Kanun</a></li>
+<li class="toc-h3"><a href="#4857-sayılı-iş-kanunu-6098-sayılı-tbk-ve-375-sayılı-khk-aym-iptali">4857 Sayılı İş Kanunu, 6098 Sayılı TBK ve 375 Sayılı KHK (AYM İptali)</a></li>
+<li class="toc-h3"><a href="#5510-sayılı-kanun-m-5b-6676-sayılı-kanun">5510 Sayılı Kanun m. 5/b (6676 Sayılı Kanun)</a></li>
+<li class="toc-h3"><a href="#5378-sayılı-kanun-ve-27672-rg-yönetmeliği-engellilik-ve-makul-düzenleme">5378 Sayılı Kanun ve 27672 RG Yönetmeliği (Engellilik ve Makul Düzenleme)</a></li>
+<li class="toc-h3"><a href="#6458-sayılı-kanun-m-41-ve-6735-sayılı-kanun-m-19-uluslararası-öğrenciler">6458 Sayılı Kanun m. 41 ve 6735 Sayılı Kanun m. 19 (Uluslararası Öğrenciler)</a></li>
+<li class="toc-h3"><a href="#5237-sayılı-türk-ceza-kanunu-tck">5237 Sayılı Türk Ceza Kanunu (TCK)</a></li>
+<li class="toc-h3"><a href="#6701-sayılı-tihek-kanunu">6701 Sayılı TİHEK Kanunu</a></li>
+<li class="toc-h3"><a href="#6328-sayılı-kamu-denetçiliği-kurumu-kdk-kanunu">6328 Sayılı Kamu Denetçiliği Kurumu (KDK) Kanunu</a></li>
+<li class="toc-h3"><a href="#4982-sayılı-bilgi-edinme-hakkı-kanunu">4982 Sayılı Bilgi Edinme Hakkı Kanunu</a></li>
+<li class="toc-h3"><a href="#6698-sayılı-kişisel-verilerin-korunması-kanunu-kvkk">6698 Sayılı Kişisel Verilerin Korunması Kanunu (KVKK)</a></li>
+<li class="toc-h3"><a href="#5651-sayılı-kanun-m-9-iptali-ve-güncel-dijital-hak-arama-yolları">5651 Sayılı Kanun m. 9 İptali ve Güncel Dijital Hak Arama Yolları</a></li>
+<li class="toc-h2"><a href="#3-kritik-süre-hatırlatması">3. Kritik Süre Hatırlatması</a></li>
+</ul></details>
+          <h1 id="statüye-göre-güncel-mevzuat-özeti">Statüye Göre Güncel Mevzuat Özeti <a class="heading-anchor" href="#statüye-göre-güncel-mevzuat-özeti" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p><strong>Uyarı:</strong> Bu belge genel bilgilendirme amacı taşır ve hukuki görüş yerine geçmez. Kanun ve yönetmelikler değişiklik gösterebilir; resmi işlem öncesinde güncel metinler mutlaka <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> ve <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a> üzerinden teyit edilmelidir.</p>
+</blockquote>
+
+<h2 id="1-statü-bazlı-mevzuat-eşleştirme-matrisi">1. Statü Bazlı Mevzuat Eşleştirme Matrisi <a class="heading-anchor" href="#1-statü-bazlı-mevzuat-eşleştirme-matrisi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kişinin Statüsü</th><th style="text-align:left">Öncelikli Mevzuat</th><th style="text-align:left">Öne Çıkan Başvuru / Denetim Kanalları</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Lisans / Lisansüstü Öğrenci</strong></td><td style="text-align:left">Anayasa, 2547 sayılı Kanun (m. 54 ve ilgili yönetmelikler), 4982 (Bilgi Edinme), 6701 (ayrımcılık varsa), 5237 TCK (suç varsa)</td><td style="text-align:left">Bölüm/Dekanlık/Enstitü, Rektörlük, YÖK, CİMER, KDK (devlet üni.), TİHEK (ayrımcılık temelli), İdare Mahkemesi</td></tr>
+<tr><td style="text-align:left"><strong>Devlet Üni. Akademik Personel</strong></td><td style="text-align:left">Anayasa (m. 129), 2547 sayılı Kanun (m. 53), 657 m. 21, 2025/3 Genelgesi, 6701, 6328, 4982, 5237 TCK</td><td style="text-align:left">Rektörlük / Etik ve Psikolojik Taciz Birimi, YÖK, CİMER, ALO 170, KDK, TİHEK, İdare Mahkemesi</td></tr>
+<tr><td style="text-align:left"><strong>Devlet Üni. İdari Personel (<code>4/A</code>)</strong></td><td style="text-align:left">Anayasa (m. 129), 657 sayılı Kanun (m. 21, m. 53, m. 74, m. 104/108, m. 125), 2547 (m. 13/b-4), 2025/3 Genelgesi, 6701, 6328, 4982</td><td style="text-align:left">Kurum içi amirler/birimler, YÖK PBS (becayiş), CİMER, ALO 170, KDK, TİHEK, İdare Mahkemesi</td></tr>
+<tr><td style="text-align:left"><strong><code>4/B</code> Sözleşmeli Personel</strong></td><td style="text-align:left">657 sayılı Kanun (m. 4/B, Geçici m. 48 / 7433 s.K.), 4688, 2547, 2025/3 Genelgesi, 6701, 6328</td><td style="text-align:left">Kurum içi amirler/birimler, sendika, CİMER, ALO 170, KDK, TİHEK, İdare Mahkemesi</td></tr>
+<tr><td style="text-align:left"><strong><code>4/D</code> Sürekli İşçi (Kamu Üni.)</strong></td><td style="text-align:left">4857 sayılı İş Kanunu (m. 22), 6098 TBK m. 417, 6356 (TİS), 375 s. KHK Geçici m. 23 (<code>AYM E.2025/100</code>), 2025/3 Genelgesi, 6701</td><td style="text-align:left">Kurum içi İK/disiplin, sendika, ALO 170, CİMER, TİHEK (ayrımcılık temelli), <strong>Arabuluculuk ve İş Mahkemesi</strong></td></tr>
+<tr><td style="text-align:left"><strong>Vakıf Üni. Akademik Personel</strong></td><td style="text-align:left">2547 sayılı Kanun (kamu görevi niteliği ve disiplin yönleri), 6098 TBK m. 417, 2025/3 Genelgesi, 6701, 5237 TCK</td><td style="text-align:left">Kurum içi Etik/Yönetim, YÖK, CİMER, TİHEK (ayrımcılık temelli), <strong>İdare Mahkemesi</strong> (Uyuşmazlık Mahkemesi istikrarlı içtihadı; bkz. <a href="../arastirmalar/yargi-kararlari-ve-ictihat-analizi.html">yargi-kararlari-ve-ictihat-analizi.md</a>)</td></tr>
+<tr><td style="text-align:left"><strong>Vakıf Üni. İdari / Destek Personel</strong></td><td style="text-align:left">4857 sayılı İş Kanunu, 6098 TBK m. 417, 2025/3 Genelgesi, 6701, 5237 TCK</td><td style="text-align:left">Kurum içi İK/Etik/Yönetim, ALO 170, CİMER, TİHEK (ayrımcılık temelli), <strong>Arabuluculuk ve İş Mahkemesi</strong></td></tr>
+<tr><td style="text-align:left"><strong>Proje Bursiyeri / Kısmi Zamanlı Öğrenci</strong></td><td style="text-align:left">5510 m. 5/b (<code>6676</code> s.K.), 2547 m. 46 (kısmi zamanlı), ilgili sözleşme/burs şartnamesi, TBK, ayrımcılık varsa 6701, suç varsa 5237 TCK</td><td style="text-align:left">Proje yürütücüsü üstü birim/Dekanlık/Rektörlük, ilgili fon kurumu (TÜBİTAK/BAP), CİMER, KDK (devlet üni.), TİHEK, duruma göre hukuk/idari yargı</td></tr>
+<tr><td style="text-align:left"><strong>Engelli Öğrenci / Personel</strong></td><td style="text-align:left">5378 sayılı Kanun, <code>27672</code> RG Yönetmeliği (öğrenciler), 657 m. 53 (personel), 6701 m. 5 (makul düzenleme), 2547</td><td style="text-align:left">Engelli Öğrenci Birimi, İK/Rektörlük, YÖK (Engelsiz YÖK), KDK (devlet üni.), <strong>TİHEK</strong>, İdare/İş Mahkemesi</td></tr>
+<tr><td style="text-align:left"><strong>Uluslararası (Yabancı Uyruklu) Öğrenci</strong></td><td style="text-align:left">6458 sayılı Kanun m. 41, 6735 sayılı Kanun m. 19, 2547, 6701, 4982</td><td style="text-align:left">Öğrenci İşleri / Uluslararası Ofis, Göç İdaresi (<code>e-İkamet</code>), YÖK, CİMER, KDK (devlet üni.), <strong>TİHEK</strong>, İdare Mahkemesi</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="2-doğrulanmış-temel-mevzuat-ve-genelge-özetleri">2. Doğrulanmış Temel Mevzuat ve Genelge Özetleri <a class="heading-anchor" href="#2-doğrulanmış-temel-mevzuat-ve-genelge-özetleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="tc-anayasası">T.C. Anayasası <a class="heading-anchor" href="#tc-anayasası" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Eşitlik ilkesi, insan onurunun ve maddi/manevi varlığın korunması, eğitim ve öğretim hakkı temel güvenceleri oluşturur.</li>
+<li><strong>Madde 129:</strong> Kamu görevlilerinin yetkilerini kullanırken işledikleri kusurlardan doğan tazminat davaları, kural olarak kendilerine rücu edilmek kaydıyla <strong>idare aleyhine</strong> açılır.</li>
+</ul>
+
+<h3 id="20253-sayılı-cumhurbaşkanlığı-genelgesi">2025/3 Sayılı Cumhurbaşkanlığı Genelgesi <a class="heading-anchor" href="#20253-sayılı-cumhurbaşkanlığı-genelgesi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Yayım:</strong> <strong>6 Mart 2025 tarihli ve 32833 sayılı Resmî Gazete</strong> (<em>İşyerlerinde Psikolojik Tacizin (Mobbing) Önlenmesi</em>).</li>
+<li>Önceki <code>2011/2</code> sayılı genelgeyi yürürlükten kaldırmıştır.</li>
+<li>Çalışma ve Sosyal Güvenlik Bakanlığı bünyesindeki <strong>Psikolojik Tacizle Mücadele Kurulu</strong> genişletilmiştir (Adalet Bakanlığı, TİHEK, KDK, Kamu Görevlileri Etik Kurulu, konfederasyonlar ve uzman/akademisyenler).</li>
+<li>Önleme sorumluluğunun öncelikle <strong>işveren ve yöneticilerde</strong> olduğunu vurgular; eğitim/farkındalık faaliyetlerini, incelemelerde <strong>gizlilik ve itibar hassasiyetini</strong> ve ALO 170, CİMER, TBMM Dilekçe Komisyonu, TİHEK ve KDK başvuru kanallarını öne çıkarır.</li>
+</ul>
+
+<h3 id="2547-sayılı-yükseköğretim-kanunu">2547 Sayılı Yükseköğretim Kanunu <a class="heading-anchor" href="#2547-sayılı-yükseköğretim-kanunu" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Madde 13/b-4 (Geçici Görevlendirme):</strong> Rektöre gerekli hâllerde üniversite içindeki birimlerde personel görevlendirme yetkisi tanır. Ancak bu yetki mutlak ve süresiz değildir; yargı içtihatları doğrultusunda <strong>somut kamu yararı, hizmet gereği ve geçicilik</strong> sınırları içinde kullanılmalıdır (fiilî naklen atama veya cezalandırma aracına dönüştürülemez).</li>
+<li><strong>Madde 46 (Kısmi Zamanlı Öğrenci Çalıştırma):</strong> Kısmi zamanlı çalıştırılan öğrenciler <em>"bu çalışmalarından dolayı işçi olarak kabul edilmez"</em>; dolayısıyla <code>4857</code> sayılı İş Kanunu'nun kıdem/ihbar tazminatı, yıllık izin ve iş güvencesi hükümleri dışındadırlar. Uygulama esaslarına göre haftalık çalışma süresi <strong>en fazla 15 saat</strong> olup saatlik ücret <strong>günlük brüt asgari ücretin dörtte birini</strong> aşamaz; yalnızca kısa vadeli sigorta kolları uygulanır.</li>
+<li><strong>Madde 53 (Personel Disiplin İşleri):</strong>
+<ul>
+<li><em>m. 53/A:</em> Soruşturma usulü ve bilimsel araştırma/yayın etiği iddialarında <strong>Bilimsel Araştırma ve Yayın Etiği Kurullarınca</strong> ön inceleme zorunluluğu.</li>
+<li><em>m. 53/b (Öğretim elemanlarına uygulanabilecek cezalar):</em> Uyarma, kınama, aylıktan veya ücretten kesme, kademe ilerlemesinin durdurulması veya birden fazla ücretten kesme, üniversite öğretim mesleğinden çıkarma, kamu görevinden çıkarma.</li>
+<li><em>m. 53/C (Zamanaşımı):</em> Uyarma, kınama, aylıktan/ücretten kesme ve kademe ilerlemesinin durdurulmasında <strong>1 ay</strong>; üniversite öğretim mesleğinden çıkarma ve kamu görevinden çıkarmada <strong>6 ay</strong> içinde soruşturmaya başlanmalıdır. Fiilin işlendiği tarihten itibaren <strong>2 yıl</strong> (meslekten çıkarmada <strong>6 yıl</strong>) geçerse ceza verilemez.</li>
+<li><em>m. 53/D:</em> Tekerrür hükümleri.</li>
+</ul></li>
+<li><strong>Madde 54 (Öğrenci Disiplin İşleri):</strong>
+<ul>
+<li><em>Ceza türleri:</em> Kınama, 1 haftadan 1 aya kadar uzaklaştırma, 1 yarıyıl uzaklaştırma, 2 yarıyıl uzaklaştırma, yükseköğretim kurumundan çıkarma.</li>
+<li><em>Savunma ve itiraz:</em> Sözlü veya yazılı savunma hakkı zorunludur; itiraz ve idari yargı yolları açıktır.</li>
+</ul></li>
+</ul>
+
+<h3 id="657-sayılı-devlet-memurları-kanunu-ve-7433-sayılı-kanun">657 Sayılı Devlet Memurları Kanunu ve <code>7433</code> Sayılı Kanun <a class="heading-anchor" href="#657-sayılı-devlet-memurları-kanunu-ve-7433-sayılı-kanun" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Madde 21:</strong> Müracaat, şikâyet ve dava açma hakkı (idari silsile yoluyla başvuru).</li>
+<li><strong>Madde 53:</strong> Engelli personel istihdam yükümlülüğü ve çalışma koşullarının engellilik durumuna göre uyarlanması.</li>
+<li><strong>Madde 74:</strong> Kurumlar arası naklen atama ve <strong>muvafakat</strong> şartı.</li>
+<li><strong>Madde 104 ve m. 108:</strong> Analık izni, süt izni (<code>m. 104</code>) ve doğum sonrası aylıksız izin (<code>m. 108</code>) güvenceleri.</li>
+<li><strong>Madde 125:</strong> İdari personel bakımından disiplin suç ve cezalarının genel çerçevesi.</li>
+<li><strong>Geçici Madde 48 (<code>7433</code> Sayılı Kanun — 26 Ocak 2023, RG <code>32085</code>):</strong> <code>4/B</code> sözleşmeli statüden <code>4/A</code> kadrosuna geçirilen personel bakımından, sözleşmeli geçen süreler dâhil <strong>4 yıl süreyle</strong> başka bir kuruma <strong>nakil kısıtı</strong> öngörür.</li>
+</ul>
+
+<h3 id="4857-sayılı-iş-kanunu-6098-sayılı-tbk-ve-375-sayılı-khk-aym-iptali">4857 Sayılı İş Kanunu, 6098 Sayılı TBK ve <code>375</code> Sayılı KHK (<code>AYM</code> İptali) <a class="heading-anchor" href="#4857-sayılı-iş-kanunu-6098-sayılı-tbk-ve-375-sayılı-khk-aym-iptali" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>TBK Madde 417:</strong> İşverenin, hizmet ilişkisinde işçinin kişiliğini koruma, saygı gösterme, dürüstlük ilkelerine uygun düzen sağlama ve <strong>psikolojik tacize uğramaması için gerekli önlemleri alma</strong> yükümlülüğü (özellikle vakıf üniversitesi çalışanları ve sürekli işçiler için temel dayanak).</li>
+<li><strong><code>4857</code> m. 22 ve <code>6356</code> sayılı Kanun:</strong> Çalışma koşullarında işçi aleyhine esaslı değişiklik için yazılı bildirim/kabul şartı ve sendikal özgürlük/TİS güvencesi.</li>
+<li><strong><code>375</code> sayılı KHK Geçici Madde 23 (<code>AYM E.2025/100, K.2025/242</code>):</strong> Sürekli işçi (<code>4/D</code>) kadrosuna geçirilenlerin tayin yasağına dayanak oluşturan <em>"...çalıştırıldıkları teşkilat ve birimde..."</em> ibaresi, Anayasa Mahkemesi'nin <strong>26 Kasım 2025</strong> tarihli ve <strong><code>E.2025/100, K.2025/242</code></strong> sayılı kararıyla (<strong>9 Mart 2026</strong>, RG <strong><code>33191</code></strong>) iptal edilmiş; 9 aylık erteleme <strong><code>9 Aralık 2026</code></strong> itibarıyla dolmuştur. Bu karar kategorik tayin retlerini sonlandırmış olmakla birlikte ortak uygulama yönetmeliği ihtiyacı sürmektedir.</li>
+</ul>
+
+<h3 id="5510-sayılı-kanun-m-5b-6676-sayılı-kanun">5510 Sayılı Kanun m. 5/b (<code>6676</code> Sayılı Kanun) <a class="heading-anchor" href="#5510-sayılı-kanun-m-5b-6676-sayılı-kanun" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>TÜBİTAK / BAP Proje Bursiyerleri:</strong> <code>6676</code> sayılı Kanun (<code>1 Mart 2016</code>) ile <code>5510</code> sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu <code>m. 5/b</code> kapsamına alınan kamu destekli proje bursiyerleri, <strong>yalnızca kısa vadeli sigorta kolları</strong> (iş kazası ve meslek hastalığı; bakmakla yükümlü olunmayanlarda GSS) kapsamındadır. Malullük, yaşlılık ve ölüm (<strong>emeklilik</strong>) prim kolları ile <code>4857</code> İş Kanunu güvenceleri kapsam dışıdır.</li>
+</ul>
+
+<h3 id="5378-sayılı-kanun-ve-27672-rg-yönetmeliği-engellilik-ve-makul-düzenleme">5378 Sayılı Kanun ve <code>27672</code> RG Yönetmeliği (Engellilik ve Makul Düzenleme) <a class="heading-anchor" href="#5378-sayılı-kanun-ve-27672-rg-yönetmeliği-engellilik-ve-makul-düzenleme" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong><code>5378</code> sayılı Engelliler Hakkında Kanun</strong> (<code>m. 14</code> istihdamda ayrımcılık yasağı, <code>m. 15</code> yükseköğretim) ile <strong>14 Ağustos 2010 tarihli ve <code>27672</code> sayılı Resmî Gazete</strong>'de yayımlanan <em>Yükseköğretim Kurumları Engelliler Danışma ve Koordinasyon Yönetmeliği</em>, engelli öğrencilere yönelik sınav, materyal ve erişilebilirlik uyarlamalarını düzenler.</li>
+<li><code>6701</code> sayılı Kanun <code>m. 5</code> kapsamında makul düzenleme yapılmaması ayrımcılık türü sayılır; engelli personel bakımından <code>657</code> m. 53 ile birlikte değerlendirilir.</li>
+</ul>
+
+<h3 id="6458-sayılı-kanun-m-41-ve-6735-sayılı-kanun-m-19-uluslararası-öğrenciler">6458 Sayılı Kanun m. 41 ve 6735 Sayılı Kanun m. 19 (Uluslararası Öğrenciler) <a class="heading-anchor" href="#6458-sayılı-kanun-m-41-ve-6735-sayılı-kanun-m-19-uluslararası-öğrenciler" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong><code>6458</code> sayılı Yabancılar ve Uluslararası Koruma Kanunu (<code>m. 41</code>)</strong> ve <strong><code>6735</code> sayılı Uluslararası İşgücü Kanunu (<code>m. 19</code>)</strong> uyarınca yabancı uyruklu öğrenciler ancak <strong>çalışma izni almak kaydıyla</strong> çalışabilir.</li>
+<li>Ön lisans ve lisans öğrencileri ilk yıl tamamlanmadan başvuru yapamaz ve yalnızca kısmi süreli çalışabilir; lisansüstü öğrencilerde ilk yıl şartı ve bu düzeyde kısmi süreli kısıt uygulanmaz. Yalnızca öğrenci ikamet kartıyla çalışma ciddi yaptırım riski doğurduğundan, ikamet ve çalışma izni bağımlılığı şikâyet eşiğini yükselten yapısal bir kırılganlıktır.</li>
+</ul>
+
+<h3 id="5237-sayılı-türk-ceza-kanunu-tck">5237 Sayılı Türk Ceza Kanunu (TCK) <a class="heading-anchor" href="#5237-sayılı-türk-ceza-kanunu-tck" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Somut olaydaki fiilin ağırlığına ve niteliğine göre gündeme gelebilecek başlıca maddeler:</p>
+
+<ul>
+<li><strong>m. 96:</strong> Eziyet</li>
+<li><strong>m. 106:</strong> Tehdit</li>
+<li><strong>m. 107:</strong> Şantaj</li>
+<li><strong>m. 112:</strong> Eğitim ve öğretim hakkının engellenmesi</li>
+<li><strong>m. 125:</strong> Hakaret</li>
+<li><strong>m. 132–134:</strong> Haberleşmenin ve özel hayatın gizliliğini ihlal (izinsiz ses/görüntü kaydı ve ifşa riskleri bakımından ayrıca bkz. <a href="delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a>)</li>
+</ul>
+
+<h3 id="6701-sayılı-tihek-kanunu">6701 Sayılı TİHEK Kanunu <a class="heading-anchor" href="#6701-sayılı-tihek-kanunu" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Mobbingi ayrımcılık temellerine bağlı <strong>"işyerinde yıldırma"</strong> kapsamında değerlendirir.</li>
+<li>Başvuru için fiilin kanunda sayılan temellerden (cinsiyet, ırk, renk, dil, din, inanç, mezhep, felsefi ve siyasi görüş, etnik köken, servet, doğum, medeni hâl, sağlık durumu, engellilik ve yaş) biriyle bağlantılı olması aranır; ihlal hâlinde idari para cezası uygulanabilir.</li>
+</ul>
+
+<h3 id="6328-sayılı-kamu-denetçiliği-kurumu-kdk-kanunu">6328 Sayılı Kamu Denetçiliği Kurumu (KDK) Kanunu <a class="heading-anchor" href="#6328-sayılı-kamu-denetçiliği-kurumu-kdk-kanunu" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Kamu idaresi niteliğindeki yükseköğretim kurumlarının işlem, eylem ve tutumlarına karşı (kural olarak idari başvuru yolları tüketildikten sonra) ücretsiz inceleme ve tavsiye kararı mekanizması sunar.</li>
+</ul>
+
+<h3 id="4982-sayılı-bilgi-edinme-hakkı-kanunu">4982 Sayılı Bilgi Edinme Hakkı Kanunu <a class="heading-anchor" href="#4982-sayılı-bilgi-edinme-hakkı-kanunu" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Kurumlara yapılan resmi başvuruların akıbeti, ilgili yönetmelik/tutanak ve değerlendirme süreçleri hakkında bilgi talep etme imkânı tanır.</li>
+</ul>
+
+<h3 id="6698-sayılı-kişisel-verilerin-korunması-kanunu-kvkk">6698 Sayılı Kişisel Verilerin Korunması Kanunu (KVKK) <a class="heading-anchor" href="#6698-sayılı-kişisel-verilerin-korunması-kanunu-kvkk" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Kişisel verilerin hukuka uygun işlenmesi, saklanması, üçüncü kişilerle paylaşılmaması ve anonimleştirme sınırlarını belirler.</li>
+</ul>
+
+<h3 id="5651-sayılı-kanun-m-9-iptali-ve-güncel-dijital-hak-arama-yolları">5651 Sayılı Kanun m. 9 İptali ve Güncel Dijital Hak Arama Yolları <a class="heading-anchor" href="#5651-sayılı-kanun-m-9-iptali-ve-güncel-dijital-hak-arama-yolları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Kişilik hakkı ihlallerinde sulh ceza hâkimliği eliyle hızlı içerik çıkarma/erişim engeli öngören <strong><code>5651</code> sayılı Kanun <code>m. 9</code></strong>, Anayasa Mahkemesi'nin <strong><code>E.2020/76, K.2023/172</code></strong> sayılı kararı (<code>10 Ocak 2024</code>, RG <code>32425</code>) ile iptal edilmiş ve <strong><code>10 Ekim 2024</code></strong> itibarıyla yürürlükten kalkmıştır.</li>
+<li>Güncel dijital ifşa/linç ve kişilik hakkı ihlallerinde başlıca yollar:
+<ul>
+<li>Özel hayatın gizliliği ihlallerinde <strong><code>5651</code> s.K. <code>m. 9/A</code></strong> (katalog suçlarda <code>m. 8</code>),</li>
+<li>Platformlara doğrudan <strong>uyar-kaldır</strong> / hukuka aykırılık bildirimi,</li>
+<li>Genel mahkemelerde <strong><code>TMK m. 24–25</code></strong> (ve koşulları varsa <code>HMK m. 389</code> ihtiyati tedbir / tazminat),</li>
+<li><strong><code>TCK</code></strong> kapsamında Cumhuriyet Başsavcılığına suç duyurusu (<code>m. 125</code>, <code>134</code>, <code>135–136</code>, <code>217/A</code>),</li>
+<li>Veri sorumlusu/işleme ihlallerinde <strong><code>KVKK</code> (<code>6698</code>)</strong> başvuru kanalları.</li>
+</ul></li>
+</ul>
+
+<p><em>(İdari personel ve kırılgan gruplara ilişkin kapsamlı saha analizi için bkz. <a href="../saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.html">idari-personel-ve-kirilgan-gruplar-raporu.md</a>.)</em></p>
+
+<h2 id="3-kritik-süre-hatırlatması">3. Kritik Süre Hatırlatması <a class="heading-anchor" href="#3-kritik-süre-hatırlatması" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Sınav itirazı, disiplin soruşturması zamanaşımı (<code>2547</code> m. 53/C), KDK başvurusu, idari yargı iptal davası ve iş hukuku arabuluculuk/dava süreleri <strong>hak düşürücü</strong> olabilir. Tebliğ tarihi mutlaka not edilmeli ve güncel süreler yürürlükteki mevzuat metninden ya da bir avukattan teyit edilmelidir.</p>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="delil-ve-kvkk-rehberi.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Hukuka Uygun Delil, Kayıt ve KVKK Rehberi</span></a><a class="pager-next" href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Açık Kaynak Bölüm ve Topluluk Arşiv Protokolü</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-statü-bazlı-mevzuat-eşleştirme-matrisi">1. Statü Bazlı Mevzuat Eşleştirme Matrisi</a></li>
+<li class="toc-h2"><a href="#2-doğrulanmış-temel-mevzuat-ve-genelge-özetleri">2. Doğrulanmış Temel Mevzuat ve Genelge Özetleri</a></li>
+<li class="toc-h3"><a href="#tc-anayasası">T.C. Anayasası</a></li>
+<li class="toc-h3"><a href="#20253-sayılı-cumhurbaşkanlığı-genelgesi">2025/3 Sayılı Cumhurbaşkanlığı Genelgesi</a></li>
+<li class="toc-h3"><a href="#2547-sayılı-yükseköğretim-kanunu">2547 Sayılı Yükseköğretim Kanunu</a></li>
+<li class="toc-h3"><a href="#657-sayılı-devlet-memurları-kanunu-ve-7433-sayılı-kanun">657 Sayılı Devlet Memurları Kanunu ve 7433 Sayılı Kanun</a></li>
+<li class="toc-h3"><a href="#4857-sayılı-iş-kanunu-6098-sayılı-tbk-ve-375-sayılı-khk-aym-iptali">4857 Sayılı İş Kanunu, 6098 Sayılı TBK ve 375 Sayılı KHK (AYM İptali)</a></li>
+<li class="toc-h3"><a href="#5510-sayılı-kanun-m-5b-6676-sayılı-kanun">5510 Sayılı Kanun m. 5/b (6676 Sayılı Kanun)</a></li>
+<li class="toc-h3"><a href="#5378-sayılı-kanun-ve-27672-rg-yönetmeliği-engellilik-ve-makul-düzenleme">5378 Sayılı Kanun ve 27672 RG Yönetmeliği (Engellilik ve Makul Düzenleme)</a></li>
+<li class="toc-h3"><a href="#6458-sayılı-kanun-m-41-ve-6735-sayılı-kanun-m-19-uluslararası-öğrenciler">6458 Sayılı Kanun m. 41 ve 6735 Sayılı Kanun m. 19 (Uluslararası Öğrenciler)</a></li>
+<li class="toc-h3"><a href="#5237-sayılı-türk-ceza-kanunu-tck">5237 Sayılı Türk Ceza Kanunu (TCK)</a></li>
+<li class="toc-h3"><a href="#6701-sayılı-tihek-kanunu">6701 Sayılı TİHEK Kanunu</a></li>
+<li class="toc-h3"><a href="#6328-sayılı-kamu-denetçiliği-kurumu-kdk-kanunu">6328 Sayılı Kamu Denetçiliği Kurumu (KDK) Kanunu</a></li>
+<li class="toc-h3"><a href="#4982-sayılı-bilgi-edinme-hakkı-kanunu">4982 Sayılı Bilgi Edinme Hakkı Kanunu</a></li>
+<li class="toc-h3"><a href="#6698-sayılı-kişisel-verilerin-korunması-kanunu-kvkk">6698 Sayılı Kişisel Verilerin Korunması Kanunu (KVKK)</a></li>
+<li class="toc-h3"><a href="#5651-sayılı-kanun-m-9-iptali-ve-güncel-dijital-hak-arama-yolları">5651 Sayılı Kanun m. 9 İptali ve Güncel Dijital Hak Arama Yolları</a></li>
+<li class="toc-h2"><a href="#3-kritik-süre-hatırlatması">3. Kritik Süre Hatırlatması</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

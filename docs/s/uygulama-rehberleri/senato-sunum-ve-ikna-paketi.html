@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bu belge, bir üniversitede önleyici psikolojik taciz (mobbing) politikası, 1 dönemlik bölüm/enstitü pilotu ve bağımsız ombudsmanlık mimarisi için Senato veya Mütevelli Heyeti&#x27;nden karar…">
+  <title>Üniversite Senatosu ve Mütevelli Heyeti İçin Sunum ve İkna Paketi — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Uygulama Rehberleri</span><span aria-hidden="true">/</span><span>Üniversite Senatosu ve Mütevelli Heyeti İçin Sunum ve İkna Paketi</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Uygulama Rehberleri</span>
+            <span class="source-pill">uygulama-rehberleri/senato-sunum-ve-ikna-paketi.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-12-slaytlık-hazır-sunum-iskeleti-tahmini-süre-2025-dakika">1. 12 Slaytlık Hazır Sunum İskeleti (Tahmini Süre: 20–25 Dakika)</a></li>
+<li class="toc-h2"><a href="#2-yönetici-itirazlarına-kanıta-dayalı-yanıt-tablosu">2. Yönetici İtirazlarına Kanıta Dayalı Yanıt Tablosu</a></li>
+<li class="toc-h2"><a href="#3-düşük-sıfır-maliyetli-1-dönemlik-pilot-bütçe-ve-kaynak-modeli">3. Düşük / Sıfır Maliyetli 1 Dönemlik Pilot Bütçe ve Kaynak Modeli</a></li>
+<li class="toc-h3"><a href="#31-varsayımsal-kaynak-kalemleri-1-bölüm-veya-enstitü-14-hafta">3.1 Varsayımsal Kaynak Kalemleri (1 Bölüm veya Enstitü, 14 Hafta)</a></li>
+<li class="toc-h3"><a href="#32-pilot-sonrası-ölçekleme-için-başa-baş-değerlendirme-çerçevesi">3.2 Pilot Sonrası Ölçekleme İçin Başa Baş Değerlendirme Çerçevesi</a></li>
+<li class="toc-h2"><a href="#4-sunum-öncesi-hızlı-hazırlık-kontrol-listesi">4. Sunum Öncesi Hızlı Hazırlık Kontrol Listesi</a></li>
+</ul></details>
+          <h1 id="üniversite-senatosu-ve-mütevelli-heyeti-için-sunum-ve-ikna-paketi">Üniversite Senatosu ve Mütevelli Heyeti İçin Sunum ve İkna Paketi <a class="heading-anchor" href="#üniversite-senatosu-ve-mütevelli-heyeti-için-sunum-ve-ikna-paketi" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<figure class="content-figure"><img src="../../assets/gorseller/cozum-mimarisi-ombudsman.jpg" alt="Bağımsız kampüs ombudsmanlığı pavyonu illüstrasyonu" loading="lazy"></figure>
+
+<p>Bu belge, bir üniversitede <strong>önleyici psikolojik taciz (mobbing) politikası, 1 dönemlik bölüm/enstitü pilotu ve bağımsız ombudsmanlık mimarisi</strong> için Senato veya Mütevelli Heyeti'nden karar almak üzere hazırlanmış <strong>12 slaytlık hazır sunum iskeletini</strong>, sık karşılaşılan yönetici itirazlarına <strong>kanıta dayalı yanıt tablosunu</strong> ve TL tutarı uydurmadan kurgulanan <strong>düşük/sıfır maliyetli pilot bütçe–kaynak modelini</strong> içerir.</p>
+
+<blockquote>
+<p>[!NOTE] <strong>Veri Doğrulama ve Kullanım Notu:</strong> Slaytlarda yer alan tüm nicel veriler <code>akademik-ayna</code> deposundaki doğrulanmış resmî istatistik ve literatür raporlarından alınmıştır. <code>[Üniversite Adı]</code> gibi yer tutucular sunum öncesinde kurumun kendi gerçek verileriyle güncellenmelidir; uluslararası veya geniş kapsamlı rapor verileri doğrudan yerel yaygınlık yüzdesi gibi sunulmamalıdır.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-12-slaytlık-hazır-sunum-iskeleti-tahmini-süre-2025-dakika">1. 12 Slaytlık Hazır Sunum İskeleti (Tahmini Süre: 20–25 Dakika) <a class="heading-anchor" href="#1-12-slaytlık-hazır-sunum-iskeleti-tahmini-süre-2025-dakika" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Her slayt için <strong>başlık</strong>, <strong>tek cümlelik temel mesaj</strong>, <strong>kullanılacak doğrulanmış veri/gösterge</strong> ve <strong>önerilen repo görseli</strong> aşağıda verilmiştir.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">Slayt</th><th style="text-align:left">Başlık</th><th style="text-align:left">Temel Mesaj</th><th style="text-align:left">Veri / Gösterge (Doğrulanmış Repo Kaynağı)</th><th style="text-align:left">Önerilen Repo Görseli</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center"><strong>1</strong></td><td style="text-align:left"><strong>Açılış: Güvenli, Şeffaf ve Rekabetçi Kampüs</strong></td><td style="text-align:left"><code>[Üniversite Adı]</code> için 2025/3 uyumlu, sıfır ek kadro gerektiren 1 dönemlik önleyici kültür ve ombudsmanlık pilotu önerisi.</td><td style="text-align:left">Başlık bilgileri: Birim/Senato gündem tarihi, önerilen pilot kapsamı (1 bölüm/enstitü, 14 hafta) ve hedef karar ("pilot onayı + yönerge inceleme havalesi").</td><td style="text-align:left"><code>../gorseller/hero-akademik-ayna.jpg</code></td></tr>
+<tr><td style="text-align:center"><strong>2</strong></td><td style="text-align:left"><strong>Sorun Bireysel Değil Yapısal: Buzdağı Etkisi</strong></td><td style="text-align:left">Görünür şikâyetler yalnızca su üstündeki kısımdır; asıl belirleyici olan şeffaf olmayan süreçler ve güç asimetrisidir.</td><td style="text-align:left">Kök neden çerçevesi: 4 ilişki ekseni (<code>OA</code> Öğrenci–Akademisyen, <code>AA</code> Akademisyen–Akademisyen, <code>AD</code> Akran/Dijital, <code>ID</code> İdari süreçler). Ayrıntı: <a href="../arastirmalar/turkiye-universite-politika-ve-birimleri.html">turkiye-universite-politika-ve-birimleri.md</a>.</td><td style="text-align:left"><code>../gorseller/kok-neden-buzdagi.jpg</code></td></tr>
+<tr><td style="text-align:center"><strong>3</strong></td><td style="text-align:left"><strong>Türkiye'den Resmî Sinyal: Başvuru Dinamiği</strong></td><td style="text-align:left">Şikâyetler yalnızca özel sektöre özgü değildir; yükseköğretim kurumları da kamu içi başvuruların en görünür alanlarından biridir.</td><td style="text-align:left"><strong>ALO 170 (19 Mart 2011–30 Kasım 2024):</strong> Kümülatif <strong>144.392</strong> mobbing başvurusu; <strong>%19 kamu</strong> içinde <strong>üniversite personeli ~%6,85</strong> (hastaneler ve MEB'in ardından). <strong>2024 sonu kümülatif:</strong> <strong>145.308</strong> (Mart 2011–Ağustos 2025 bilgi edinme: <strong>164.355</strong>). <strong>KDK:</strong> Üniversite ve fakülteler <strong>2022'de 1.185 (%6,65 — 3. sıra)</strong>, <strong>2024'te 987 (%6,69 — 3. sıra)</strong>. <strong>TİHEK (2025):</strong> <strong>4.191</strong> toplam başvuru (+%48), <strong>61</strong> ayrımcılık ihlal kararı ve <strong>9.807.830 TL</strong> toplam idari para cezası <em>(not: YÖK'te merkezi yıllık akademik mobbing özeti kamuya açık değil)</em>. Kaynak: <a href="../saha-istihbarati/resmi-sikayet-istatistikleri.html">resmi-sikayet-istatistikleri.md</a>.</td><td style="text-align:left"><code>../gorseller/dort-iliski-ekseni.jpg</code></td></tr>
+<tr><td style="text-align:center"><strong>4</strong></td><td style="text-align:left"><strong>Suskunluk Sarmalı: Neden Sessizlik "Sorun Yok" Demek Değildir?</strong></td><td style="text-align:left">Resmî kanal eksikliği ve misilleme kaygısı sorunları çözmez; yalnızca kurum dışına (CİMER, KDK, TİHEK, yargı, medya) taşır.</td><td style="text-align:left">Uluslararası STEM kesitsel araştırması (<em>Moss &amp; Mahmoudi, 2021</em>, <code>n = 2.006</code>, gönüllü örneklem — tüm akademinin rastgele yaygınlığı olarak yorumlanmaz): Katılımcıların <strong>%61'i misilleme korkusu</strong>, <strong>%64'ü resmî bildirimden kaçınma</strong> bildirmiş; resmî başvuru yapan azınlık içinde <strong>%58</strong> sonucu adaletsiz bulmuştur. <em>KDK 2025:</em> Kabul edilebilir kararların <strong>%77,69'u</strong> dostane çözüm / tavsiye / kısmi tavsiye ile sonuçlanmıştır.</td><td style="text-align:left"><code>../gorseller/suskunluk-sarmali.jpg</code></td></tr>
+<tr><td style="text-align:center"><strong>5</strong></td><td style="text-align:left"><strong>Hukuki ve Düzenleyici Zorunluluk: 2025/3 Dönüm Noktası</strong></td><td style="text-align:left">Önleyici politika, artık "iyi niyetli bir tercih" değil; güncel ulusal mevzuatın üniversite yönetimlerine işaret ettiği bir yönetişim standardıdır.</td><td style="text-align:left"><strong>6 Mart 2025 (R.G. s. 32833) — 2025/3 sayılı Cumhurbaşkanlığı Genelgesi</strong> (<code>2011/2</code>'yi yürürlükten kaldırdı): önleyici politika sorumluluğu, farkındalık eğitimi, gizlilik/ivedilik/itibar koruması. Dayanaklar: <strong>Anayasa m. 17</strong>, <strong>6098 s. TBK m. 417</strong>, <strong>6701 s. TİHEK Kanunu</strong>, <strong>2547 s.K. m. 14/53</strong>, <strong>6698 s. KVKK</strong>. Kaynak: <a href="../arastirmalar/turkiye-universite-politika-ve-birimleri.html">turkiye-universite-politika-ve-birimleri.md</a>.</td><td style="text-align:left"><code>../gorseller/mevzuat-ve-reform-mimarisi.jpg</code></td></tr>
+<tr><td style="text-align:center"><strong>6</strong></td><td style="text-align:left"><strong>Türkiye Yükseköğretim Haritasında Fırsat Alanı</strong></td><td style="text-align:left">Mevcut kurumsal çabalar değerlidir ancak bağımsızlık, önleyici destek alanı ve anonim şeffaflık raporlamasında öncü olma boşluğu açıktır.</td><td style="text-align:left">Depodaki <strong>17 üniversite <code>.edu.tr</code> taraması</strong>: Dört ortak gelişim alanı — (1) parçalı kapsam (lisansüstü/bursiyer boşluğu), (2) hiyerarşik bağımsızlık eksikliği, (3) destek ile disiplin alanının karışması, (4) <code>n &gt;= 10</code> yıllık anonim şeffaflık raporu açığı. Yerleşik bağımsız Kampüs Ombudsmanlık Ofisi modeli hâlen nadirdir.</td><td style="text-align:left"><code>../gorseller/disiplinler-arasi-kampus.svg</code></td></tr>
+<tr><td style="text-align:center"><strong>7</strong></td><td style="text-align:left"><strong>Eylemsizliğin Akademik ve Kurumsal Maliyeti</strong></td><td style="text-align:left">Riski yönetmemek; verim kaybı, lisansüstü ayrılmaları, araştırma kalitesi aşınması ve dış hukuki süreç yükü doğurur.</td><td style="text-align:left">Küresel/ulusal bağlam (farklı coğrafya ve geniş kapsam uyarılarıyla): <strong>WHO &amp; ILO (2022)</strong> tüm depresyon/kaygı kaynaklı küresel kayıp ~1 trilyon USD / 12 milyar iş günü <em>(tamamı mobbinge atfedilmez)</em>. <strong>Giga vd. (2008, BK):</strong> ~£13,75 milyar; <strong>Productivity Commission (2010, Avustralya):</strong> 6–36 milyar AUD. Lisansüstü kırılganlık: <em>Levecque vd. (2017, <code>N = 3.659</code>)</em> <strong>%32</strong> yaygın psikiyatrik bozukluk riski; <em>Täuber &amp; Mahmoudi (2022)</em> geri çekilmeler (<em>retractions</em>) ve beyin göçü.</td><td style="text-align:left"><code>../gorseller/kok-neden-buzdagi.jpg</code></td></tr>
+<tr><td style="text-align:center"><strong>8</strong></td><td style="text-align:left"><strong>Önerilen Mimari: Çift Kanallı Bağımsız Kampüs Ombudsmanlığı</strong></td><td style="text-align:left">Ceza veren değil erken çözen, hiyerarşiden bağımsız ama Senato/Mütevelli Heyeti'ne raporlayan bir güvence mekanizması.</td><td style="text-align:left">İki kanal: (1) <strong>Önleyici/gayriresmî kanal</strong> (gizli dinleme, hak bilgilendirme, rızayla arabuluculuk — resmî <em>notice</em> oluşturmaz), (2) <strong>Resmî yönlendirme kanalı</strong>. Örnek SLA: <strong>2 iş günü</strong> ilk yanıt, <strong>7 iş günü</strong> ön değerlendirme, <strong>20 iş günü</strong> arabuluculuk, <strong>60./180. gün</strong> misilleme kontrolü. Kaynak: <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlik-modeli.md</a>.</td><td style="text-align:left"><code>../gorseller/cozum-mimarisi-ombudsman.jpg</code></td></tr>
+<tr><td style="text-align:center"><strong>9</strong></td><td style="text-align:left"><strong>Önleyici Çekirdek Araçlar: Kuralları Görünür Kılmak</strong></td><td style="text-align:left">İhbar sayısını artırmaya odaklanmak yerine anlaşmazlığı kaynağında azaltan üç düşük maliyetli standart.</td><td style="text-align:left">(1) Ders başı analitik rubrik + kör okuma + gerekçeli itiraz (<a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">seffaf-degerlendirme-rubrigi.md</a>), (2) Yazılı danışman–öğrenci mutabakatı + eş-danışmanlık (<a href="../araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.html">danisman-ogrenci-mutabakat-metni.md</a>, <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">es-danismanlik-ve-degisiklik-protokolu.md</a>), (3) Eşit erişimli açık bölüm arşivi (<a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">acik-kaynak-arsiv-protokolu.md</a>).</td><td style="text-align:left"><code>../gorseller/seffaf-degerlendirme-ve-es-danismanlik.jpg</code></td></tr>
+<tr><td style="text-align:center"><strong>10</strong></td><td style="text-align:left"><strong>Veri Güvenliği, İtibar Koruması ve <code>k &gt;= 10</code> Anonim Ölçüm</strong></td><td style="text-align:left">Küçük birimler veya bireyler asla ifşa edilmez; yönetim yalnızca yapısal risk sinyallerini görür.</td><td style="text-align:left"><a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">kampus-iklim-anketi.md</a>: 25 Likert madde (Boyut A–E) + 3 isteğe bağlı açık uçlu soru. <code>iklim_analiz.py</code> ile otomatik <strong>birincil (<code>SUPPRESSED_K10</code>)</strong> ve <strong>ikincil (<code>SUPPRESSED_SECONDARY</code>) bastırma</strong>, ortalama yanında <strong>medyan, <code>IQR</code>, <code>Bottom-2-Box</code>, <code>Cronbach α</code></strong>. Kaynak: <a href="../araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html">acik-veri-ve-hesaplayicilar/README.md</a>.</td><td style="text-align:left"><code>../gorseller/acik-veri-ve-k-anonimlik.jpg</code></td></tr>
+<tr><td style="text-align:center"><strong>11</strong></td><td style="text-align:left"><strong>14 Haftalık Düşük/Sıfır Maliyetli Pilot Planı</strong></td><td style="text-align:left">Tüm üniversiteyi bir günde değiştirmek yerine tek bir bölüm/enstitüde bir dönemlik ölçülebilir pilotla başlayalım.</td><td style="text-align:left">Aşamalar: Hafta 0 hazırlık → Hafta 1–2 rubrik &amp; açık arşiv → Hafta 3–4 danışman mutabakatı → Hafta 7–8 dönem ortası nabız → Hafta 12–14 <code>k &gt;= 10</code> iklim ölçümü ve Senato geri bildirim raporu. Ayrıntı: <a href="bolum-ve-enstitu-pilot-uygulama-kilavuzu.html">bolum-ve-enstitu-pilot-uygulama-kilavuzu.md</a>.</td><td style="text-align:left"><code>../gorseller/acik-arsiv-ve-kampus-iklimi.jpg</code></td></tr>
+<tr><td style="text-align:center"><strong>12</strong></td><td style="text-align:left"><strong>Talep Edilen Karar ve İlk 30 Gün</strong></td><td style="text-align:left">Bugün büyük bütçe değil; <strong>pilot yetkisi, yönerge inceleme havalesi ve gizlilik ilkesi onayı</strong> istiyoruz.</td><td style="text-align:left">3 maddelik karar taslağı: (1) <code>[Bölüm/Enstitü Adı]</code> 14 haftalık pilot onayı, (2) <a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html">ornek-universite-yonergesi.md</a> taslağının Hukuk Müşavirliği'ne havalesi, (3) dönem sonunda anonim özet raporun Senato gündemine alınması.</td><td style="text-align:left"><code>../gorseller/danismanlik-mutabakat-koprusu.jpg</code></td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p>[!TIP] <strong>Sunum Sırasında Görsel Kullanımı:</strong> Tüm önerilen görseller <code>akademik-ayna</code> deposunda <code>16:9</code> formatta ve metinsiz/logosuz olarak hazır bulunur (<code>../gorseller/</code>). Slayt hazırlarken renk tutarlılığı için aynı koyu lacivert (<code>#0F172A</code>), teal (<code>#0D9488</code>), sıcak fildişi (<code>#F8FAFC</code>) ve kehribar (<code>#D97706</code>) paleti korunabilir.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="2-yönetici-itirazlarına-kanıta-dayalı-yanıt-tablosu">2. Yönetici İtirazlarına Kanıta Dayalı Yanıt Tablosu <a class="heading-anchor" href="#2-yönetici-itirazlarına-kanıta-dayalı-yanıt-tablosu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Senato veya Mütevelli Heyeti görüşmelerinde en sık gündeme gelen beş itiraz, arkasındaki meşru kaygı ve depo kanıtlarına dayalı yanıt önerileri aşağıdadır:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Yönetici İtirazı</th><th style="text-align:left">Temel Kaygı</th><th style="text-align:left">Kanıta Dayalı Yanıt</th><th style="text-align:left">Önerilen Güvence / Somut Mekanizma</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>"İtibarımız zedelenir."</strong></td><td style="text-align:left">Şikâyetlerin veya anket sonuçlarının kamuoyuna sızıp kurum markasına zarar vermesi.</td><td style="text-align:left">İtibarı asıl zedeleyen, önleyici kanalın varlığı değil; kurum içinde çözülemeyen vakaların CİMER, KDK, TİHEK, yargı ve medyaya kontrolsüz biçimde taşınmasıdır. <strong>2025/3 sayılı Genelge</strong> de soruşturmalarda gizlilik ve kurum/kişi itibarının korunmasını açıkça vurgular. <strong>KDK 2025</strong> verisinde kabul edilebilir kararların <strong>%77,69'unun</strong> dostane çözüm/tavsiye ekseninde sonuçlanması, erken çözümün tırmanmayı azalttığını gösterir.</td><td style="text-align:left">Raporlamada kişi ve küçük birim ifşasını kapatan <strong><code>k &gt;= 10</code> birincil ve ikincil bastırma</strong> (<code>SUPPRESSED_K10</code> / <code>SUPPRESSED_SECONDARY</code>) ve statik anonim yıllık rapor formatı (<a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html">ornek-universite-yonergesi.md</a> m. 28).</td></tr>
+<tr><td style="text-align:left"><strong>"Kötü niyetli başvurular patlar."</strong></td><td style="text-align:left">Asılsız suçlamaların disiplin ve yönetim gündemini kilitlemesi.</td><td style="text-align:left">Örnek yönerge ve ombudsmanlık tasarımı <strong>masumiyet karinesini</strong>, <strong>savunma hakkını</strong> ve <strong>önleyici/resmî kanal ayrımını</strong> merkezine alır. Resmî olmayan ilk temas bir suçlama tutanağı veya soruşturma (<em>notice</em>) başlatmaz; iddialar nesnel ölçütlerle süzülür. Kasten uydurulmuş, somut kanıtla çürütülmüş kötü niyetli bildirimler için genel disiplin ve yasal haklar saklı tutulur (<a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html">ornek-universite-yonergesi.md</a> m. 9, m. 21).</td><td style="text-align:left">Üçlü filtre: (1) İlk görüşmede <strong>kapsam ayrımı</strong> (meşru performans değerlendirmesi / tekil anlaşmazlık vs. sistematik taciz), (2) <strong>İyi niyetli ret güvencesi</strong> ile <strong>kötü niyetli iftira</strong> ayrımı, (3) Bireysel itirazların rubrik gerekçeli olarak bölüm düzeyinde çözülmesi.</td></tr>
+<tr><td style="text-align:left"><strong>"Bütçe yok."</strong></td><td style="text-align:left">Yeni ofis, tam zamanlı personel ve yazılım yatırımının mali yük oluşturması.</td><td style="text-align:left">1 dönemlik pilot, <strong>sıfır yeni kadro ve mevcut kurumsal araçlarla</strong> yürütülebilir. Rubrik şablonu, danışmanlık mutabakatı, açık arşiv ve sıfır dış bağımlılıklı <code>iklim_analiz.py</code> CLI aracı açık kaynak ve ücretsizdir. Ayrıca literatür, asıl maliyetin <strong>eylemsizlikten</strong> doğduğunu gösterir (<em>Rowe / MIT &amp; IOA</em>: dava kaçınma, lisansüstü elde tutma ve "işlevsel olarak yararlı veri").</td><td style="text-align:left">Aşağıdaki <strong>Bölüm 3</strong>'teki kademeli pilot modeli: Önce ek nakit gerektirmeyen mevcut kaynaklarla 14 hafta sınama; yalnızca pilot sonrası ölçek kararında kurumun kendi verileriyle $V_{\text{önlenen}} \ge C_{\text{ofis}}$ başa baş değerlendirmesi.</td></tr>
+<tr><td style="text-align:left"><strong>"Etik kurulumuz zaten var."</strong></td><td style="text-align:left">Yeni bir mekanizmanın mükerrerlik ve yetki karmaşası yaratacağı endişesi.</td><td style="text-align:left">Mevcut Bilimsel Araştırma ve Yayın Etiği Kurulları ile disiplin kurulları <strong>sonuç ve yaptırım</strong> odaklıdır; genellikle olay büyüdükten, resmî dilekçe verildikten ve taraflar kutuplaştıktan sonra devreye girer. 17 üniversite taraması da <strong>önleyici/gayriresmî destek ile resmî disiplin merciinin ayrıldığı</strong> modellerde başvuru güveninin daha yüksek olduğunu gösterir (<a href="../arastirmalar/turkiye-universite-politika-ve-birimleri.html">turkiye-universite-politika-ve-birimleri.md</a>).</td><td style="text-align:left"><strong>Tamamlayıcı iş bölümü:</strong> Ombudsmanlık/destek kanalı ceza vermez, soruşturma yürütmez ve etik kurulun yetkisini devralmaz. Önleyici arabuluculukta çözülemeyen veya ağır ihlal/yayın etiği içeren dosyalar yapılandırılmış biçimde mevcut etik/disiplin kurullarına yönlendirilir.</td></tr>
+<tr><td style="text-align:left"><strong>"Hukuki yük artar."</strong></td><td style="text-align:left">Daha fazla yazılı kayıt, dava ve idari sorumluluk doğacağı çekincesi.</td><td style="text-align:left"><strong>6098 s. TBK m. 417</strong> ve <strong>6701 s. TİHEK Kanunu</strong> uyarınca kurumun koruma ve önlem alma yükümlülüğü zaten yürürlüktedir. Önleyici kanal <strong>resmî bildirim (<em>notice</em>) oluşturmayan</strong> ayrı bir erken çözüm alanı olarak kurgulandığında; uyuşmazlıkların çoğu hukuki davaya ve <strong>TİHEK 2025</strong> örneğinde görülen yüksek idari para cezalarına (toplam <strong>9.807.830 TL</strong>, 61 karar) ulaşmadan yatışır.</td><td style="text-align:left">(1) <strong>Açık <em>notice</em> ayrımı</strong> ve KVKK uyumlu kısa çalışma notu imha kuralı (30 iş günü), (2) Çıkar çatışmasında otomatik çekilme, (3) Yazılı rubrik ve danışman mutabakatı sayesinde keyfilik iddialarına karşı kurumun <strong>belgelenmiş özen yükümlülüğü</strong> kanıtı güçlenir.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="3-düşük-sıfır-maliyetli-1-dönemlik-pilot-bütçe-ve-kaynak-modeli">3. Düşük / Sıfır Maliyetli 1 Dönemlik Pilot Bütçe ve Kaynak Modeli <a class="heading-anchor" href="#3-düşük-sıfır-maliyetli-1-dönemlik-pilot-bütçe-ve-kaynak-modeli" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p>[!WARNING] Aşağıdaki tablo <strong>varsayımsal bir kaynak planlama şablonudur</strong>; herhangi bir kuruma ait gerçekleşmiş harcama veya TL maliyet tahmini içermez. Nakit gerektirebilecek isteğe bağlı kalemler, her üniversitenin kendi satın alma ve bütçe çerçevesine göre <code>[Kurum Teklifine Göre]</code> boş bırakılmıştır.</p>
+</blockquote>
+
+<h3 id="31-varsayımsal-kaynak-kalemleri-1-bölüm-veya-enstitü-14-hafta">3.1 Varsayımsal Kaynak Kalemleri (1 Bölüm veya Enstitü, 14 Hafta) <a class="heading-anchor" href="#31-varsayımsal-kaynak-kalemleri-1-bölüm-veya-enstitü-14-hafta" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kalem</th><th style="text-align:left">Kaynak Türü</th><th style="text-align:left">Tahmini İç Emek / Kullanım</th><th style="text-align:left">Ek Nakit Gereksinimi</th><th style="text-align:left">Mevcut Karşılığı / Not</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Pilot koordinasyonu (1 akademik temsilci)</strong></td><td style="text-align:left">Mevcut personel görevlendirmesi</td><td style="text-align:left">Haftada 1–2 saat (komisyon görevi kapsamında)</td><td style="text-align:left">Yok (ek ders/görev içi)</td><td style="text-align:left">Bölüm Kalite / Eğitim Komisyonu üyesi üstlenebilir.</td></tr>
+<tr><td style="text-align:left"><strong>Hukuk ve mevzuat uyum incelemesi</strong></td><td style="text-align:left">Mevcut birim desteği</td><td style="text-align:left">Pilot öncesi tek seferlik 2–4 saat</td><td style="text-align:left">Yok</td><td style="text-align:left">Hukuk Müşavirliği'nin <a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html">ornek-universite-yonergesi.md</a> kontrolü.</td></tr>
+<tr><td style="text-align:left"><strong>Rubrik ve danışman mutabakatı şablonları</strong></td><td style="text-align:left">Açık kaynak hazır içerik</td><td style="text-align:left">Ders/danışman başına uyarlama 1–2 saat</td><td style="text-align:left">Yok (CC BY-SA 4.0)</td><td style="text-align:left">Depodaki hazır şablonlar LMS'e (Moodle/Canvas vb.) PDF/Markdown olarak eklenir.</td></tr>
+<tr><td style="text-align:left"><strong>Açık kaynak bölüm/topluluk arşivi</strong></td><td style="text-align:left">Mevcut dijital altyapı</td><td style="text-align:left">Kurulum 2–3 saat; dönemlik bakım 1 saat/ay</td><td style="text-align:left">Yok</td><td style="text-align:left">Kurumsal LMS ortak alanı veya erişim kontrollü/açık Git deposu.</td></tr>
+<tr><td style="text-align:left"><strong>Anonim anket formu dağıtımı</strong></td><td style="text-align:left">Mevcut anket/BT altyapısı</td><td style="text-align:left">Kurulum 2 saat (IP ve e-posta kaydı <strong>kapalı</strong>)</td><td style="text-align:left">Yok</td><td style="text-align:left">Üniversitenin mevcut anket aracı veya anonim form eklentisi.</td></tr>
+<tr><td style="text-align:left"><strong><code>k &gt;= 10</code> iklim analizi ve raporlama</strong></td><td style="text-align:left">Açık kaynak CLI aracı</td><td style="text-align:left">Dönem sonu 1–2 saat</td><td style="text-align:left">Yok (MIT Lisansı)</td><td style="text-align:left">Python 3.10+ standart kütüphanesiyle çalışan <a href="../araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html">iklim_analiz.py</a> (<code>pip install</code> gerekmez).</td></tr>
+<tr><td style="text-align:left"><strong>Bağımsız dinleme / kolaylaştırıcılık (pilot)</strong></td><td style="text-align:left">Mevcut uzman veya gönüllü panel</td><td style="text-align:left">İhtiyaç hâlinde (ör. ayda 2–4 saat ayrılmış slot)</td><td style="text-align:left">Yok (mevcut kadro)</td><td style="text-align:left">Psikolojik danışma/rehberlik, hukuk ve yönetim alanından çatışmasız temsilci.</td></tr>
+<tr><td style="text-align:left"><strong>Farkındalık ve oryantasyon oturumu</strong></td><td style="text-align:left">Mevcut salon / çevrim içi platform</td><td style="text-align:left">Dönem başında 1 oturum (60–90 dk)</td><td style="text-align:left">Yok</td><td style="text-align:left">Mevcut seminer saati veya çevrim içi toplantı lisansı.</td></tr>
+<tr><td style="text-align:left"><strong>İsteğe bağlı: Basılı afiş / tek sayfalık rehber</strong></td><td style="text-align:left">İsteğe bağlı sarf gideri</td><td style="text-align:left">Kurum iletişim birimi desteği</td><td style="text-align:left"><code>[Kurum Teklifine Göre]</code></td><td style="text-align:left">Tamamen dijital/QR duyuru seçilirse sıfır ek gider.</td></tr>
+<tr><td style="text-align:left"><strong>İsteğe bağlı: Kurum dışı gözlemci / uzman eğitimi</strong></td><td style="text-align:left">İsteğe bağlı hizmet</td><td style="text-align:left">Pilot sonrası Senato ölçeği için değerlendirme</td><td style="text-align:left"><code>[Kurum Teklifine Göre]</code></td><td style="text-align:left">1 dönemlik pilotta zorunlu değil; ölçekleme fazına bırakılabilir.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="32-pilot-sonrası-ölçekleme-için-başa-baş-değerlendirme-çerçevesi">3.2 Pilot Sonrası Ölçekleme İçin Başa Baş Değerlendirme Çerçevesi <a class="heading-anchor" href="#32-pilot-sonrası-ölçekleme-için-başa-baş-değerlendirme-çerçevesi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Pilot tamamlandıktan sonra Senato tam kapsamlı bir <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlık Ofisi</a> bütçesi talep ederse, parasal tahmin uydurmak yerine kurumun <strong>kendi muhasebe ve öğrenci/personel işleri verileriyle</strong> şu kavramsal eşik doldurulur:</p>
+
+<p>$$ V_{\text{önlenen}} = (n_{\text{dava}} \cdot c_{\text{dava}}) + (n_{\text{kayıp}} \cdot c_{\text{kayıp}}) + (n_{\text{izin}} \cdot c_{\text{gün}}) $$</p>
+
+<p>$$ \text{Başa baş koşulu: } V_{\text{önlenen}} \ge C_{\text{ofis}} $$</p>
+
+<p>Burada:</p>
+
+<ul>
+<li>$C_{\text{ofis}}$: Ofis için planlanan yıllık işletme kaynağı (yalnızca kurumun onayladığı gerçek kalemlerle doldurulur).</li>
+<li>$n_{\text{dava}} \cdot c_{\text{dava}}$: Erken arabuluculukla resmi soruşturma/yargıya taşınmadan çözülen dosya sayısı × kurumun ortalama süreç/hukuk maliyeti.</li>
+<li>$n_{\text{kayıp}} \cdot c_{\text{kayıp}}$: Önlenen lisansüstü/araştırmacı/personel ayrılması × kurumun ortalama burs, eğitim ve yeniden alım maliyeti.</li>
+<li>$n_{\text{izin}} \cdot c_{\text{gün}}$: Azaltılan kronik çatışma kaynaklı devamsızlık/izin gün sayısı × ortalama günlük işgücü/araştırma maliyeti.</li>
+</ul>
+
+<p><em>(Ayrıca MIT Ombuds Office ve IOA uyarıları doğrultusunda, ofis başarısı tek bir katı ROI yüzdesine indirgenmez; "işlevsel olarak yararlı veri", iklim skoru eğilimi ve SLA uyumu ile birlikte değerlendirilir.)</em></p>
+
+<hr>
+
+<h2 id="4-sunum-öncesi-hızlı-hazırlık-kontrol-listesi">4. Sunum Öncesi Hızlı Hazırlık Kontrol Listesi <a class="heading-anchor" href="#4-sunum-öncesi-hızlı-hazırlık-kontrol-listesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul class="contains-task-list">
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Slayt 1 ve 12'deki <code>[Üniversite Adı]</code> ve <code>[Bölüm/Enstitü Adı]</code> alanlarını doldurdunuz mu?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Kurumunuzun mevcut etik/disiplin/CİTÖB/PDB yapısının haritasını çıkarıp <strong>Slayt 6 ve 8</strong> ile uyumlu hâle getirdiniz mi?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Pilot dönemindeki <code>k &gt;= 10</code> anonim raporlama sınırını koruyacak şekilde en az <strong>12–15</strong> potansiyel katılımcılık bir örneklem kapsamı belirlediniz mi? (İkincil bastırma riskini önlemek için mümkünse <strong>3+ alt grup</strong> veya üst birim birleştirmesi planlayın.)</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Hukuk Müşavirliği'nden toplantı öncesi <a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html">ornek-universite-yonergesi.md</a> için ön görüş aldınız mı?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Sunum sonrası Senato tutanağına girecek 3 maddelik karar metnini <strong>tek sayfa ek</strong> olarak hazırladınız mı?</li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="ogrenci-kulubu-kurulum-kiti.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Öğrenci Kulübü, Proje Takımı ve Laboratuvar Grubu Kurulum Kiti</span></a><a class="pager-next" href="../ornek-vaka-calismalari/README.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Örnek Vaka Çalışmaları (Kurgusal ve Anonim Uçtan Uca Rehberler)</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-12-slaytlık-hazır-sunum-iskeleti-tahmini-süre-2025-dakika">1. 12 Slaytlık Hazır Sunum İskeleti (Tahmini Süre: 20–25 Dakika)</a></li>
+<li class="toc-h2"><a href="#2-yönetici-itirazlarına-kanıta-dayalı-yanıt-tablosu">2. Yönetici İtirazlarına Kanıta Dayalı Yanıt Tablosu</a></li>
+<li class="toc-h2"><a href="#3-düşük-sıfır-maliyetli-1-dönemlik-pilot-bütçe-ve-kaynak-modeli">3. Düşük / Sıfır Maliyetli 1 Dönemlik Pilot Bütçe ve Kaynak Modeli</a></li>
+<li class="toc-h3"><a href="#31-varsayımsal-kaynak-kalemleri-1-bölüm-veya-enstitü-14-hafta">3.1 Varsayımsal Kaynak Kalemleri (1 Bölüm veya Enstitü, 14 Hafta)</a></li>
+<li class="toc-h3"><a href="#32-pilot-sonrası-ölçekleme-için-başa-baş-değerlendirme-çerçevesi">3.2 Pilot Sonrası Ölçekleme İçin Başa Baş Değerlendirme Çerçevesi</a></li>
+<li class="toc-h2"><a href="#4-sunum-öncesi-hızlı-hazırlık-kontrol-listesi">4. Sunum Öncesi Hızlı Hazırlık Kontrol Listesi</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

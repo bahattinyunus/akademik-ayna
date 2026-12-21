@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Türkiye&#x27;deki yükseköğretim ekosisteminde öğrenci şikâyetlerinin ve kampüs gerilimlerinin yönü, geleneksel resmî başvuru kanallarından (dekanlık, rektörlük, öğrenci işleri, etik kurullar)…">
+  <title>Dijital Şikâyet, İtiraf Sayfaları ve Kampüs Dinamikleri: Türkiye Saha İstihbarat Raporu — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Saha İstihbaratı</span><span aria-hidden="true">/</span><span>Dijital Şikâyet, İtiraf Sayfaları ve Kampüs Dinamikleri: Türkiye Saha İstihbarat Raporu</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Saha İstihbaratı</span>
+            <span class="source-pill">saha-istihbarati/dijital-sikayet-ve-kampus-dinamikleri.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#yönetici-özeti">Yönetici Özeti</a></li>
+<li class="toc-h2"><a href="#1-öğrenciler-neden-resmî-kanallar-yerine-itiraf-sayfalarına-ve-sosyal-medya-ifşasına-yöneliyor">1. Öğrenciler Neden Resmî Kanallar Yerine İtiraf Sayfalarına ve Sosyal Medya İfşasına Yöneliyor?</a></li>
+<li class="toc-h3"><a href="#11-kurumsal-ve-sosyal-güvensizlik-ile-güvenli-alan-arayışı">1.1. Kurumsal ve Sosyal Güvensizlik ile &quot;Güvenli Alan&quot; Arayışı</a></li>
+<li class="toc-h3"><a href="#12-yanıt-alamama-sürünceme-ve-ancak-viral-olunca-çözülüyor-algısı">1.2. Yanıt Alamama, Sürünceme ve &quot;Ancak Viral Olunca Çözülüyor&quot; Algısı</a></li>
+<li class="toc-h3"><a href="#13-kolektif-görünürlük-siber-zorbalık-ve-iptallinç-kültürü-eşiği">1.3. Kolektif Görünürlük, Siber Zorbalık ve İptal/Linç Kültürü Eşiği</a></li>
+<li class="toc-h2"><a href="#2-hukuki-ve-kvkk-boyutu-itiraf-sayfaları-ifşa-ve-linç-kampanyalarının-risk-haritası">2. Hukuki ve KVKK Boyutu: İtiraf Sayfaları, İfşa ve Linç Kampanyalarının Risk Haritası</a></li>
+<li class="toc-h3"><a href="#21-türk-ceza-kanunu-5237-sayılı-tck-kapsamındaki-başlıca-riskler">2.1. Türk Ceza Kanunu (5237 Sayılı TCK) Kapsamındaki Başlıca Riskler</a></li>
+<li class="toc-h3"><a href="#22-kişisel-verileri-koruma-kurumu-6698-sayılı-kvkk-kararları-ve-üniversite-pratiği">2.2. Kişisel Verileri Koruma Kurumu (6698 Sayılı KVKK) Kararları ve Üniversite Pratiği</a></li>
+<li class="toc-h3"><a href="#23-5651-sayılı-kanun-ve-10-ekim-2024-sonrası-erişim-engeli-rejimi">2.3. 5651 Sayılı Kanun ve 10 Ekim 2024 Sonrası Erişim Engeli Rejimi</a></li>
+<li class="toc-h3"><a href="#24-2547-sayılı-kanun-m-54-disiplin-boyutu">2.4. 2547 Sayılı Kanun m. 54 Disiplin Boyutu</a></li>
+<li class="toc-h2"><a href="#3-kampüs-yurt-sınav-ve-topluluk-kaynaklı-dijital-kutuplaşma-örüntüleri">3. Kampüs, Yurt, Sınav ve Topluluk Kaynaklı Dijital Kutuplaşma Örüntüleri</a></li>
+<li class="toc-h3"><a href="#31-yurt-ve-barınma-krizleri-viral-kanıt-üretimi">3.1. Yurt ve Barınma Krizleri (Viral Kanıt Üretimi)</a></li>
+<li class="toc-h3"><a href="#32-sınav-kopya-ithamı-ve-platform-göçü-whatsapp-telegram-discord">3.2. Sınav, Kopya İthamı ve Platform Göçü (WhatsApp / Telegram / Discord)</a></li>
+<li class="toc-h3"><a href="#33-öğrenci-toplulukları-mekân-kısıtlamaları-ve-yankı-odaları">3.3. Öğrenci Toplulukları, Mekân Kısıtlamaları ve Yankı Odaları</a></li>
+<li class="toc-h3"><a href="#34-şikâyet-kültürü-ve-disiplindava-kısır-döngüsü">3.4. Şikâyet Kültürü ve Disiplin/Dava Kısır Döngüsü</a></li>
+<li class="toc-h2"><a href="#4-üniversitelerin-kriz-tepki-örüntüleri-ve-şeffaf-dijital-iletişim-önerileri">4. Üniversitelerin Kriz Tepki Örüntüleri ve Şeffaf Dijital İletişim Önerileri</a></li>
+<li class="toc-h3"><a href="#41-sık-görülen-tepki-örüntüleri-karşılaştırmalı-tablo">4.1. Sık Görülen Tepki Örüntüleri (Karşılaştırmalı Tablo)</a></li>
+<li class="toc-h3"><a href="#42-döngüyü-kırmaya-yönelik-şeffaf-dijital-iletişim-önerileri">4.2. Döngüyü Kırmaya Yönelik Şeffaf Dijital İletişim Önerileri</a></li>
+<li class="toc-h2"><a href="#kaynakça-ve-doğrulanmış-referanslar">Kaynakça ve Doğrulanmış Referanslar</a></li>
+<li class="toc-h3"><a href="#akademik-çalışmalar-ve-açık-erişim">Akademik Çalışmalar ve Açık Erişim</a></li>
+<li class="toc-h3"><a href="#kvkk-yargı-kararları-ve-hukuki-analizler">KVKK, Yargı Kararları ve Hukuki Analizler</a></li>
+<li class="toc-h3"><a href="#doğrulanmış-basın-haberleri-saha-vakaları">Doğrulanmış Basın Haberleri (Saha Vakaları)</a></li>
+</ul></details>
+          <h1 id="dijital-şikâyet-itiraf-sayfaları-ve-kampüs-dinamikleri-türkiye-saha-istihbarat-raporu">Dijital Şikâyet, İtiraf Sayfaları ve Kampüs Dinamikleri: Türkiye Saha İstihbarat Raporu <a class="heading-anchor" href="#dijital-şikâyet-itiraf-sayfaları-ve-kampüs-dinamikleri-türkiye-saha-istihbarat-raporu" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p><strong>Hukuki Sorumluluk Reddi ve Gizlilik Notu:</strong> Bu rapor yalnızca genel bilgilendirme, araştırma ve kurumsal iletişim farkındalığı amacıyla hazırlanmıştır; <strong>hukuki danışmanlık, avukatlık hizmeti veya bağlayıcı mütalaa yerine geçmez</strong>. Mevzuat hükümleri, erişim engeli usulleri, KVKK uygulamaları ve yüksek mahkeme içtihatları zamanla değişebileceğinden somut olaylarda güncel resmî kaynakların teyit edilmesi ve uzman hukuk desteği alınması önerilir. <strong>Sıfır PII İlkesi:</strong> Bu belgede hiçbir sosyal medya hesabı adı, kullanıcı adı, e-posta, telefon numarası, kimlik numarası veya gerçek şahıs adı yer almamakta; tüm vaka ve örüntüler kamuya açık akademik araştırmalar, yargı/KVKK duyuruları ve basın haberleri üzerinden anonimleştirilerek aktarılmaktadır.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="yönetici-özeti">Yönetici Özeti <a class="heading-anchor" href="#yönetici-özeti" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Türkiye'deki yükseköğretim ekosisteminde öğrenci şikâyetlerinin ve kampüs gerilimlerinin yönü, geleneksel resmî başvuru kanallarından (dekanlık, rektörlük, öğrenci işleri, etik kurullar) giderek <strong>anonim itiraf sayfalarına</strong>, <strong>kapalı mesajlaşma gruplarına</strong> (WhatsApp, Telegram, Discord) ve <strong>algoritmik sosyal medya platformlarına</strong> (X, Instagram, TikTok) kaymaktadır. Bu kayış yalnızca bir dijitalleşme refleksi değil; <strong>kurumsal güvensizlik</strong>, <strong>geciken veya yanıtsız kalan başvurular</strong> ve <strong>"ancak viral olunca çözülüyor" algısının</strong> ürettiği yapısal bir iletişim krizidir.</p>
+
+<p>Öte yandan, öğrencilerin "hızlı çözüm ve görünürlük" arayışıyla başvurduğu anonim ifşa ve sosyal medya kampanyaları; <code>6698</code> sayılı <strong>KVKK</strong>, <code>5237</code> sayılı <strong>TCK</strong> (<code>m. 125</code>, <code>134</code>, <code>135–136</code>, <code>216</code>, <code>217/A</code>), <code>5651</code> sayılı <strong>İnternet Kanunu</strong> ve <code>2547</code> sayılı <strong>Yükseköğretim Kanunu</strong> (<code>m. 54</code>) ekseninde hem sayfa yöneticileri hem de paylaşım/yorum yapan öğrenciler için ağır cezai, mali ve idari riskler doğurmaktadır. Bu rapor, kamuya açık doğrulanmış bulgular ışığında söz konusu döngüyü dört eksende haritalandırır ve üniversiteler için şeffaf dijital iletişim önerileri sunar.</p>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart TD
+    A[&quot;Kampüs / Yurt / Sınav Sorunu&quot;] --&gt; B[&quot;Resmî Kanal Denemesi (Dekanlık / Dilekçe / CİMER)&quot;]
+    B --&gt;|&quot;Yanıtsızlık / Gecikme / Misilleme Kaygısı&quot;| C[&quot;Anonim İtiraf Sayfası / Sosyal Medya İfşası / Kapalı Grup&quot;]
+    C --&gt; D{&quot;Kırılma Noktası&quot;}
+    D --&gt;|&quot;Yüksek Etkileşim (Viral)&quot;| E[&quot;Kamuoyu Baskısı &amp; Medyaya Yansıma&quot;]
+    D --&gt;|&quot;Kişisel Veri / Hedef Gösterme&quot;| F[&quot;Dijital Linç, Kutuplaşma &amp; İptal Kültürü&quot;]
+    F --&gt; G[&quot;Hukuki Risk: KVKK, TCK m.125/134/136/217-A, 2547 m.54&quot;]
+    E --&gt; H[&quot;Tepkisel Kurumsal Refleks (Sessizlik / Savunma / Soruşturma)&quot;]
+    H --&gt;|&quot;Güvensizlik Artışı&quot;| B</code></pre></figure>
+
+<hr>
+
+<h2 id="1-öğrenciler-neden-resmî-kanallar-yerine-itiraf-sayfalarına-ve-sosyal-medya-ifşasına-yöneliyor">1. Öğrenciler Neden Resmî Kanallar Yerine İtiraf Sayfalarına ve Sosyal Medya İfşasına Yöneliyor? <a class="heading-anchor" href="#1-öğrenciler-neden-resmî-kanallar-yerine-itiraf-sayfalarına-ve-sosyal-medya-ifşasına-yöneliyor" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Türkiye'de gençlik sosyolojisi ve iletişim bilimleri literatürü, öğrencilerin anonim kampüs sayfalarına ve açık sosyal medya ifşasına yönelmesini üç temel dinamikle açıklamaktadır:</p>
+
+<h3 id="11-kurumsal-ve-sosyal-güvensizlik-ile-güvenli-alan-arayışı">1.1. Kurumsal ve Sosyal Güvensizlik ile "Güvenli Alan" Arayışı <a class="heading-anchor" href="#11-kurumsal-ve-sosyal-güvensizlik-ile-güvenli-alan-arayışı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Üniversite itiraf sayfaları üzerine <em>Gümüşhane Üniversitesi İletişim Fakültesi Elektronik Dergisi</em>'nde (2015) yayımlanan içerik analizi çalışması (<a href="https://dergipark.org.tr/en/download/article-file/83968" target="_blank" rel="noopener noreferrer">DergiPark PDF</a>), öğrencilerin kimliklerini gizleyerek (anonim) bu platformları duygusal iç dökme ve dayanışmanın (ör. ders notu paylaşımı) yanı sıra kampüs içi dolaylı iletişim kurmak için kullandığını ortaya koymaktadır.</li>
+<li>İletişim ve sosyoloji çalışmalarında, öğrencilerin kampüs hiyerarşisinden (yönetim, öğretim elemanları), disiplin/not misillemesi korkusundan ve akran dışlamasından çekindikleri için gerçek kimlikleriyle ifade edemedikleri eleştirileri anonim sayfalara taşıdıkları vurgulanmaktadır.</li>
+<li><strong>Anonimlik paradoksu:</strong> Bu mecralar göndericiye görünürde bir "güvenli alan" ve otosansürden kaçış ventili sağlarken, alıcılar ve sınıf/yurt toplulukları içinde "acaba beni mi ima ediyor?" kaygısını büyüterek kampüs içi güvensizliği ve söylenti ekonomisini de yeniden üretmektedir.</li>
+</ul>
+
+<h3 id="12-yanıt-alamama-sürünceme-ve-ancak-viral-olunca-çözülüyor-algısı">1.2. Yanıt Alamama, Sürünceme ve "Ancak Viral Olunca Çözülüyor" Algısı <a class="heading-anchor" href="#12-yanıt-alamama-sürünceme-ve-ancak-viral-olunca-çözülüyor-algısı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Kampüs içi taciz, mobbing, ihmal veya hizmet aksaklıklarında öğrencilerin resmî başvurularına (dekanlık, rektörlük, yurt yönetimi) geç yanıt verilmesi, sürecin kapalı yürütülmesi ya da geçiştirilmesi, <strong>sosyal medyanın bir "alternatif mahkeme" ve kamuoyu baskı aracı olarak konumlanmasına</strong> yol açmaktadır.</li>
+<li>Merkezi dijital şikâyet hattı olarak <strong>CİMER</strong> ise birçok olayda kurum içi kanalları bypass eden hızlı bir baskı mekanizması olarak kullanılmaktadır. Ancak basına yansıyan haberler ve akademik değerlendirmeler (<a href="https://kisadalga.net/haber/ozel-haber/sikayet-hattindan-ihbar-hattina-cimer-doktor-yuzume-bakmadi-ogretmen-gece-telefonunu-acmadi-136663" target="_blank" rel="noopener noreferrer">Kısadalga</a>; <a href="https://www.gazeteduvar.com.tr/akademide-ucretsiz-izin-davasi-universite-cimere-yazmak-mobbing-dedi-haber-1520209" target="_blank" rel="noopener noreferrer">Gazete Duvar</a>; <a href="https://dergipark.org.tr/tr/pub/cybd/article/558627" target="_blank" rel="noopener noreferrer">DergiPark</a>), bu kanala aşırı yüklenmenin kurumlarda <strong>savunma refleksi ve "şikâyet/ihbar kültürü"</strong> gerilimi ürettiğini, başvuranlarda ise kimlik gizliliği kaygısı doğurduğunu göstermektedir.</li>
+<li>Uygulamada öğrencilerin, CİMER başvurularının ekran görüntülerini veya yurt/yemekhane görüntülerini aynı anda sosyal medyada paylaşarak süreci hızlandırmaya çalışması; <strong>"resmî yol tek başına yavaş, sorun ancak gündem (viral) olunca çözülüyor"</strong> inancını pekiştirmektedir.</li>
+</ul>
+
+<h3 id="13-kolektif-görünürlük-siber-zorbalık-ve-iptallinç-kültürü-eşiği">1.3. Kolektif Görünürlük, Siber Zorbalık ve İptal/Linç Kültürü Eşiği <a class="heading-anchor" href="#13-kolektif-görünürlük-siber-zorbalık-ve-iptallinç-kültürü-eşiği" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>DergiPark'ta yayımlanan üniversite öğrencileri odaklı siber zorbalık araştırmaları (<a href="https://dergipark.org.tr/tr/pub/ijsi/article/837694" target="_blank" rel="noopener noreferrer">DergiPark</a>), üniversite gençliğinin önemli bir bölümünün (%30–%40 bandının üzerinde raporlanan çalışmalar dahil) siber zorbalığa maruz kaldığını veya tanık olduğunu; mağdurlarda kaygı, öfke, uyku ve odaklanma sorunları ile akademik performans kayıplarının görüldüğünü ortaya koymaktadır.</li>
+<li>Siber zorbalık literatüründe <strong>sanal linç, trolleme, sanal takip, ifşa etme ve dışlama</strong> birer alt boyut olarak sınıflandırılmaktadır. Güncel iptal kültürü çalışmaları (<a href="https://dergipark.org.tr/tr/pub/imdergi/article/1692979" target="_blank" rel="noopener noreferrer">DergiPark</a>) ise dijital çağda kullanıcılar arası etkileşimin ve gözetimin yeni bir <strong>"toplumsal denetim"</strong> aracına dönüştüğüne dikkat çekmektedir: Meşru bir hesap sorma veya boykot çağrısı ile anonimliğin tetiklediği yıkıcı <strong>kitle linci</strong> arasındaki çizgi son derece incedir.</li>
+</ul>
+
+<hr>
+
+<h2 id="2-hukuki-ve-kvkk-boyutu-itiraf-sayfaları-ifşa-ve-linç-kampanyalarının-risk-haritası">2. Hukuki ve KVKK Boyutu: İtiraf Sayfaları, İfşa ve Linç Kampanyalarının Risk Haritası <a class="heading-anchor" href="#2-hukuki-ve-kvkk-boyutu-itiraf-sayfaları-ifşa-ve-linç-kampanyalarının-risk-haritası" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Anonim itiraf sayfalarında veya kapalı/açık sosyal medya gruplarında gerçekleştirilen ifşalar, "takipçiden geldi", "herkese açık profilden alındı" veya "hak arama amaçlı paylaşıldı" gerekçeleriyle hukuki sorumluluktan muaf tutulamaz.</p>
+
+<h3 id="21-türk-ceza-kanunu-5237-sayılı-tck-kapsamındaki-başlıca-riskler">2.1. Türk Ceza Kanunu (<code>5237</code> Sayılı TCK) Kapsamındaki Başlıca Riskler <a class="heading-anchor" href="#21-türk-ceza-kanunu-5237-sayılı-tck-kapsamındaki-başlıca-riskler" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Suç Tipi / Madde</th><th>Tipik Kampüs / İtiraf Sayfası Örüntüsü</th><th>Öne Çıkan Yasal Sonuç ve Yargı Yaklaşımı</th></tr></thead>
+<tbody>
+<tr><td><strong>Hakaret</strong> (<code>TCK m. 125</code>)</td><td>İtiraf gönderisinde isim/imalarla küçük düşürücü fiil isnadı, sövme, yorumlarda toplu saldırı.</td><td>Sosyal medyada <strong>aleni</strong> işlendiğinden cezada <strong>1/6 artırım</strong> gündeme gelir; yeniden paylaşan (alıntı/RT) kullanıcılar da suçu yaymaktan sorumlu tutulabilmektedir.</td></tr>
+<tr><td><strong>Özel Hayatın Gizliliğini İhlal</strong> (<code>TCK m. 134</code>)</td><td>Rıza dışı özel yaşam görüntüsü/ses kaydı alınması veya ifşası (ev, yurt odası, özel yazışma içeriği vb.).</td><td>Temel ihlal <strong>1–3 yıl</strong>, kayıtla ihlalde bir kat artırım; hukuka aykırı <strong>ifşa (yayınlama)</strong> hâlinde (basın-yayın/internet dahil) <strong>2–5 yıl hapis</strong>. Genel olarak şikâyete bağlıdır (6 ay) ve uzlaştırma kapsamındadır.</td></tr>
+<tr><td><strong>Kişisel Verileri Kaydetme / Hukuka Aykırı Verme veya Yayma</strong> (<code>TCK m. 135–136</code>)</td><td>Öğrenci/akademisyen fotoğrafı, ad-soyad, telefon numarası, ekran görüntüsü (SS) veya sahte hesapla veri yayılması.</td><td><code>TCK m. 136/1</code> kapsamında <strong>2–4 yıl hapis</strong>; <strong>şikâyete bağlı değildir</strong> (savcılık resen soruşturur). <strong>Yargıtay içtihadına</strong> göre fotoğrafın "herkese açık" profilden alınmış olması rıza dışı yeniden paylaşımı suç olmaktan çıkarmaz (<a href="https://f.aa.com.tr/tr/gundem/yargitay-herkese-acik-hesaptan-alinan-fotograflarin-paylasilmasini-kisisel-veri-ihlali-saydi/3663310" target="_blank" rel="noopener noreferrer">Anadolu Ajansı</a>).</td></tr>
+<tr><td><strong>Tehdit</strong> (<code>TCK m. 106</code>) / <strong>Halkı Kin ve Düşmanlığa Tahrik</strong> (<code>TCK m. 216</code>)</td><td>Linç kampanyalarında fiziksel hedef gösterme, kimlik/grup temelli nefret ve düşmanlık çağrıları.</td><td>Somut tehlikenin ve kastın oluştuğu hâllerde ağır ceza soruşturmaları ve tutuklama/adli kontrol tedbirleri doğurabilir.</td></tr>
+<tr><td><strong>Halkı Yanıltıcı Bilgiyi Alenen Yayma</strong> (<code>TCK m. 217/A</code>)</td><td>Gerçeğe aykırı kriz/güvenlik/sağlık iddialarının korku ve panik yaratma saikiyle anonim hesaptan yayılması.</td><td><strong>1–3 yıl hapis</strong>; <strong>gerçek kimliği gizleyerek</strong> (sahte/anonim hesapla) işlenirse ceza <strong>yarı oranında artırılır</strong>. Suçun oluşumu için kamu barışını bozmaya elverişlilik ve özel kast (endişe/korku/panik saiki) unsurlarının birlikte varlığı aranır.</td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p><strong>Yönetici (Admin) ve Takipçi Sorumluluğu:</strong> İtiraf sayfalarını yöneten kişiler hukuken "gönderiyi takipçi attı" savunmasıyla sorumluluktan kurtulamamakta; içeriği onaylayıp yayımlayan yöneticiler ile hakaret/ifşa içeren gönderiyi kendi hesabından yaygınlaştıran veya altına suç teşkil eden yorum yazan takipçiler ayrı ayrı ceza ve <strong>tazminat</strong> (<code>TMK m. 24–25</code>, <code>TBK m. 58</code>) riski altına girmektedir.</p>
+</blockquote>
+
+<h3 id="22-kişisel-verileri-koruma-kurumu-6698-sayılı-kvkk-kararları-ve-üniversite-pratiği">2.2. Kişisel Verileri Koruma Kurumu (<code>6698</code> Sayılı KVKK) Kararları ve Üniversite Pratiği <a class="heading-anchor" href="#22-kişisel-verileri-koruma-kurumu-6698-sayılı-kvkk-kararları-ve-üniversite-pratiği" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>KVKK uygulaması, hem üniversite yönetimlerinin veri işleme sınırlarını hem de dijital ortamlarda veri ifşasının doğurduğu yaptırımları net biçimde ortaya koymaktadır:</p>
+
+<ul>
+<li><strong>Sınav Sonuçlarının İnternette Aramaya Açık Yayımlanması (Kurul Kararı: <code>01/07/2019</code>, <code>2019/188</code>):</strong> Bir yükseköğretim kurumunun sınav sonuç listelerini internet ortamında üçüncü kişilerin erişimine ve arama motorlarına açık şekilde yayımlaması incelenmiş; Kurul bilgi/belge taleplerine yasal süre içinde yanıt verilmemesi üzerine ilgili kamu görevlileri hakkında disiplin işlemi yönünde karar tesis etmiştir (<a href="https://www.kvkk.gov.tr/Icerik/5506/2019-188" target="_blank" rel="noopener noreferrer">KVKK 2019/188</a>). Bu karar, kimlik/öğrenci verilerinin şifreli portallar yerine açık ağlarda tutulmasının kurumsal sorumluluk doğurduğunu gösterir.</li>
+<li><strong>Toplu Otomatik Kurumsal İletişim Sınırları (Kurul Kararı: <code>01/06/2023</code>, <code>2023/938</code>):</strong> Bir öğrencinin ilgi alanı dışındaki günlük otomatik özet/duyuru e-postalarını almaktan çıkmak istemesi üzerine yapılan başvuruda; üniversitenin akademik/idari duyuru ve İSG gibi zorunlu bilgilendirmeleri kapsayan iletişim pratiği KVKK çerçevesinde değerlendirilmiştir.</li>
+<li><strong>Mesajlaşma Uygulaması (WhatsApp) Yazışmalarının İfşası ve Görev Ayrımı (Kurul Kararı: <code>16/05/2019</code>, <code>2019/138</code>):</strong> Rıza dışı elde edilip paylaşıldığı iddia edilen WhatsApp yazışmaları bakımından, olay aynı zamanda TCK kapsamında Cumhuriyet Başsavcılığı soruşturmasına konu olduğu için <code>6698</code> sayılı Kanun <code>m. 15/1</code> çerçevesinde Kurul tarafından görev alanı dışında bırakılmıştır. Bu durum, <strong>kapalı grup yazışmalarının ifşasında ceza yargısı ile idari KVKK hattının ayrıştığını</strong> gösterir.</li>
+<li><strong>Sosyal Medyada Kişisel Veri / Özel Nitelikli Veri İfşasında İdari Para Cezaları:</strong> Kurulun emsal karar özetlerinde, özel nitelikli verilerin (ör. sağlık raporu ekran görüntüsünün sosyal medyada paylaşılması — <a href="https://www.kvkk.gov.tr/Icerik/5262/Kisisel-Verileri-Koruma-Kurumu-Karar-Ozetleri" target="_blank" rel="noopener noreferrer">KVKK Karar Özetleri</a>) ve tekzip/resmî belge görselleri üzerinden kimlik/nüfus bilgilerinin internet ortamına açılmasının (<a href="https://www.kvkk.gov.tr/Icerik/6888/2020-145" target="_blank" rel="noopener noreferrer">KVKK 2020/145</a>) Kanun <code>m. 12</code> (veri güvenliği yükümlülüğü) ve <code>m. 18</code> kapsamında <strong>idari para cezasıyla</strong> sonuçlandığı görülmektedir.</li>
+<li><strong>Üniversitelerde Biyometrik Veri Kullanımı Uyarısı (Aralık 2026):</strong> KVKK, yükseköğretim kurumlarında ders ve sınav yoklamalarında parmak izi veya yüz tanıma gibi biyometrik verilerin işlenmesinin <strong>ölçülülük ilkesine</strong> (<code>6698</code> <code>m. 4</code>) aykırı olduğuna; öğrencilerden açık rıza alınmasının veya üniversite senato kararının tek başına yeterli hukuki dayanak oluşturmadığına ve mevcut biyometrik verilerin imha edilerek uygulamalara son verilmesi gerektiğine dikkat çekmiştir (<a href="https://www.aa.com.tr/tr/gundem/kvkkden-universitelere-yoklama-ve-kimlik-dogrulamada-biyometrik-veri-kullanimina-son-verilmesi-uyarisi/4150111" target="_blank" rel="noopener noreferrer">Anadolu Ajansı</a>).</li>
+</ul>
+
+<h3 id="23-5651-sayılı-kanun-ve-10-ekim-2024-sonrası-erişim-engeli-rejimi">2.3. <code>5651</code> Sayılı Kanun ve <code>10 Ekim 2024</code> Sonrası Erişim Engeli Rejimi <a class="heading-anchor" href="#23-5651-sayılı-kanun-ve-10-ekim-2024-sonrası-erişim-engeli-rejimi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Kritik Mevzuat Kırılması:</strong> Anayasa Mahkemesi, <strong><code>E. 2020/76, K. 2023/172</code></strong> (<code>11/10/2023</code> tarihli, <code>10/01/2024</code> tarih ve <code>32425</code> sayılı Resmî Gazete'de yayımlanan) kararıyla <code>5651</code> sayılı Kanun'un kişilik hakkı ihlallerinde sulh ceza hâkimlikleri üzerinden hızlı içerik çıkarma/erişim engeli öngören <strong>9. maddesinin tamamını</strong> ifade özgürlüğü ve hukuki belirlilik güvenceleri bakımından yetersiz bularak iptal etmiştir (<a href="https://www.erdem-erdem.av.tr/bilgi-bankasi/anayasa-mahkemesinin-5651-sayili-internet-kanununun-bazi-hukumlerine-iliskin-iptal-karari" target="_blank" rel="noopener noreferrer">Erdem &amp; Erdem</a>). Kararda tanınan <strong>9 aylık yürürlük ertelemesi <code>10 Ekim 2024</code> itibarıyla dolmuş</strong> ve eski <code>m. 9</code> prosedürü yürürlükten kalkmıştır.</li>
+<li><strong>Güncel Başvuru Yolları:</strong> Bu tarihten sonra itiraf sayfaları ve sosyal medya ifşalarına karşı pratikte dört ana kanal devreye girmektedir:
+<ol>
+<li><strong>Özel hayatın gizliliği ihlallerinde</strong> <code>5651</code> sayılı Kanun <strong><code>m. 9/A</code></strong> mekanizması,</li>
+<li>Doğrudan ilgili sosyal ağ sağlayıcısına <strong>uyar-kaldır / platform içi hukuka aykırılık bildirimi</strong>,</li>
+<li><strong><code>TMK m. 24–25</code></strong> kapsamında genel hukuk mahkemelerinde <strong>ihtiyati tedbir ve maddi/manevi tazminat davaları</strong>,</li>
+<li><strong><code>TCK</code></strong> kapsamında Cumhuriyet Başsavcılığına suç duyurusu ve koşulları varsa <strong><code>KVKK</code></strong> şikâyeti.</li>
+</ol></li>
+</ul>
+
+<h3 id="24-2547-sayılı-kanun-m-54-disiplin-boyutu">2.4. <code>2547</code> Sayılı Kanun <code>m. 54</code> Disiplin Boyutu <a class="heading-anchor" href="#24-2547-sayılı-kanun-m-54-disiplin-boyutu" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Anayasa Mahkemesi'nin <code>08/09/2022</code> tarihli (<code>E. 2022/54, K. 2022/99</code>) iptal kararının ardından <code>02/02/2023</code> tarihli <strong><code>7437</code> sayılı Kanun</strong> ile <code>2547</code> sayılı Kanun'un <strong><code>54. maddesi</code></strong> yeniden düzenlenmiş ve disiplin suç ile cezaları doğrudan kanun metnine taşınmıştır (devamında <code>2024</code> içinde bazı alt bentlere yönelik yeni AYM iptal kararları da gelmiştir).</li>
+<li>Mevcut kanuni çerçevede:
+<ul>
+<li><strong>Sınavda kopyaya teşebbüs:</strong> <strong>Kınama</strong> cezası,</li>
+<li><strong>Sınavda kopya çekmek veya çektirmek</strong> (WhatsApp/Telegram/Discord üzerinden soru-cevap aktarımı dahil): <strong>1 yarıyıl yükseköğretim kurumundan uzaklaştırma</strong> gibi ağır yaptırımlar.</li>
+</ul></li>
+<li>Disiplin cezaları YÖKSİS'e işlenebilmekte olup, tebliğden itibaren idare mahkemesinde <strong>60 gün içinde iptal davası</strong> açma hakkı bulunmaktadır. Ayrıca <strong>Danıştay</strong>'ın, kopya nedeniyle verilen bir disiplin cezasının süresiz şekilde sicilde tutulmasının hukuka aykırı olduğu yönünde öğrenci lehine iptal kararları mevcuttur (<a href="https://www.dha.com.tr/gundem/danistaydan-kopya-cezasinin-sicilden-silinmesini-isteyen-ogrenci-lehine-karar-2969787" target="_blank" rel="noopener noreferrer">DHA</a>).</li>
+</ul>
+
+<hr>
+
+<h2 id="3-kampüs-yurt-sınav-ve-topluluk-kaynaklı-dijital-kutuplaşma-örüntüleri">3. Kampüs, Yurt, Sınav ve Topluluk Kaynaklı Dijital Kutuplaşma Örüntüleri <a class="heading-anchor" href="#3-kampüs-yurt-sınav-ve-topluluk-kaynaklı-dijital-kutuplaşma-örüntüleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Türkiye'deki kamuya açık haber akışı ve akademik çalışmalar incelendiğinde, üniversite odaklı dijital krizlerin dört tekrarlanan kümede toplandığı görülmektedir:</p>
+
+<h3 id="31-yurt-ve-barınma-krizleri-viral-kanıt-üretimi">3.1. Yurt ve Barınma Krizleri (Viral Kanıt Üretimi) <a class="heading-anchor" href="#31-yurt-ve-barınma-krizleri-viral-kanıt-üretimi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Beslenme ve Hijyen:</strong> Farklı illerdeki KYK yurtlarında yemek hijyeni ihlallerine ve gıda zehirlenmesi şüphelerine ilişkin görüntülerin sosyal medyada hızla yayılması; ayrıca porsiyonların hassas terazilerle gramajlanarak verildiğine dair paylaşımlar (<a href="https://haber.sol.org.tr/haber/altin-tartar-gibi-kofte-veriyorlar-kyk-yurtlarinda-hassas-teraziyle-yemek-donemi-403994" target="_blank" rel="noopener noreferrer">soL Haber</a>), öğrencilerin gündelik yaşam sorunlarını doğrudan ulusal gündeme taşıma stratejisinin tipik örnekleridir.</li>
+<li><strong>Can Güvenliği ve İhmal Algısı:</strong> Aydın'daki bir KYK kız öğrenci yurdunda yaşanan asansör faciası sonrasında, öğrencilerin önceki arıza bildirimlerinin dikkate alınmadığını sosyal medya üzerinden paylaşması ve kampüslerde (ör. ODTÜ) kitlesel tepkilerin örgütlenmesi (<a href="https://www.birgun.net/haber/kyk-yurdundaki-asansor-faciasina-odtu-ogrencilerinden-tepki-olmeye-degil-yasamaya-geldik-478898" target="_blank" rel="noopener noreferrer">BirGün</a>; <a href="https://onedio.com/haber/kyk-yurdunda-yasanan-felaket-hakkinda-asansore-binmeselerdi-diyen-hadsiz-kisi-tepkilerin-odaginda-1181187" target="_blank" rel="noopener noreferrer">Onedio</a>), <strong>resmî bildirim kanallarındaki tıkanmanın kriz anında nasıl büyük bir toplumsal infiale ve dijital kutuplaşmaya dönüştüğünü</strong> göstermiştir.</li>
+</ul>
+
+<h3 id="32-sınav-kopya-ithamı-ve-platform-göçü-whatsapp-telegram-discord">3.2. Sınav, Kopya İthamı ve Platform Göçü (WhatsApp / Telegram / Discord) <a class="heading-anchor" href="#32-sınav-kopya-ithamı-ve-platform-göçü-whatsapp-telegram-discord" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Çevrim içi ve yüz yüze sınavlarda mesajlaşma grupları üzerinden soru-cevap paylaşımı iddiaları, yalnızca ilgili öğrencileri değil tüm sınıfı kapsayan <strong>toplu sınav iptalleri</strong>, <strong>karşılıklı akran ihbar/ifşa dalgaları</strong> ve <strong>dijital delil tartışmalı disiplin soruşturmalarını</strong> tetiklemektedir. Bu tür grupların ekran görüntüleri öğrencilerin kendi arasında güven erozyonuna yol açmaktadır.</li>
+<li><strong>Altyapı Kırılması (Ekim 2024 Discord Erişim Engeli):</strong> Ankara 1. Sulh Ceza Hâkimliği kararıyla <strong>Ekim 2024</strong>'te <strong>Discord</strong>'a getirilen erişim engeli (<a href="https://www.sozcu.com.tr/discord-kapandi-mi-neden-yasaklandi-p90813" target="_blank" rel="noopener noreferrer">Sözcü</a>), özellikle yazılım, mühendislik, tasarım, e-spor ve öğrenci topluluklarının <code>.edu</code> uzantılı ağlarla kurduğu ders ve proje koordinasyonunu kesintiye uğratmış; öğrenci gruplarını <strong>Telegram, WhatsApp, Microsoft Teams ve Zoom</strong> gibi daha parçalı veya denetimi farklı mecralara yöneltmiştir. Bu parçalanma, resmî iletişimden kopuk kapalı mikro-ağların çoğalmasına zemin hazırlamaktadır.</li>
+</ul>
+
+<h3 id="33-öğrenci-toplulukları-mekân-kısıtlamaları-ve-yankı-odaları">3.3. Öğrenci Toplulukları, Mekân Kısıtlamaları ve Yankı Odaları <a class="heading-anchor" href="#33-öğrenci-toplulukları-mekân-kısıtlamaları-ve-yankı-odaları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Kampüslerdeki öğrenci kulüpleri ve toplulukları arasında yaşam tarzı, ideoloji veya etkinlik izinleri ekseninde oluşan ayrışmalar; üniversite yönetimlerinin kulüp odaları veya etkinlik onaylarına yönelik kararlarıyla (ör. Boğaziçi Üniversitesi Güney Kampüs'teki kulüp odalarının boşaltılmasına yönelik akademisyen ve öğrenci tepkileri — <a href="https://gazeteoksijen.com/turkiye/akademisyen-ve-ogrencilerden-tepki-bogazici-universitesi-guney-kampusteki-kulup-odalari-bosaltildi-264964" target="_blank" rel="noopener noreferrer">Gazete Oksijen</a>) birleştiğinde hızlı dijital mobilizasyona yol açmaktadır.</li>
+<li>Sosyal medya algoritmalarının öğrencileri benzer görüşlü <strong>yankı odalarında</strong> tutması, kampüs içindeki farklı grupların yüz yüze diyaloğunu zayıflatırken, dijital dildeki keskinliği, yaftalamayı ve hedef göstermeyi büyütmektedir.</li>
+</ul>
+
+<h3 id="34-şikâyet-kültürü-ve-disiplindava-kısır-döngüsü">3.4. Şikâyet Kültürü ve Disiplin/Dava Kısır Döngüsü <a class="heading-anchor" href="#34-şikâyet-kültürü-ve-disiplindava-kısır-döngüsü" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Üniversite içi uyuşmazlıkların (not itirazları, yurt/yemekhane talepleri, akademide izin veya mobbing iddiaları) içeride çözülemeyip sosyal medya ile CİMER'e aynı anda taşınması, hem öğrenciler hem de kurumlar açısından <strong>"savunmacı bürokrasi vs. dijital teşhir"</strong> kısır döngüsünü beslemektedir.</li>
+</ul>
+
+<hr>
+
+<h2 id="4-üniversitelerin-kriz-tepki-örüntüleri-ve-şeffaf-dijital-iletişim-önerileri">4. Üniversitelerin Kriz Tepki Örüntüleri ve Şeffaf Dijital İletişim Önerileri <a class="heading-anchor" href="#4-üniversitelerin-kriz-tepki-örüntüleri-ve-şeffaf-dijital-iletişim-önerileri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Türkiye'deki iletişim fakültelerinde yürütülen kriz iletişimi araştırmaları (<em>Akdeniz Üniversitesi İletişim Fakültesi Dergisi — AKİL</em> kapsamında üniversite öğrencileri üzerinde yapılan deneysel araştırma — <a href="https://dergipark.org.tr/tr/download/article-file/626304" target="_blank" rel="noopener noreferrer">DergiPark PDF</a>; <em>Kent Akademisi</em> — <a href="https://dergipark.org.tr/en/pub/kent/article/1604678" target="_blank" rel="noopener noreferrer">DergiPark</a>; sosyal medya krizlerinde duygu analizi / sosyal dinleme çalışmaları — <a href="https://openaccess.marmara.edu.tr/entities/publication/fbad62f1-c527-451c-8706-98436d1b398b" target="_blank" rel="noopener noreferrer">Marmara Üniversitesi Açık Erişim</a>), yükseköğretim kurumlarının dijital krizlerde çoğunlukla <strong>tepkisel ve kapalı</strong> davrandığını; oysa <strong>özür, empati/anlayış ve şeffaf bilgilendirme</strong> stratejilerinin kurumsal güveni ve itibarı ölçülebilir biçimde koruduğunu göstermektedir.</p>
+
+<h3 id="41-sık-görülen-tepki-örüntüleri-karşılaştırmalı-tablo">4.1. Sık Görülen Tepki Örüntüleri (Karşılaştırmalı Tablo) <a class="heading-anchor" href="#41-sık-görülen-tepki-örüntüleri-karşılaştırmalı-tablo" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Kurumsal Tepki Örüntüsü</th><th>Tipik Davranış</th><th>Kampüs / Dijital Sonucu</th></tr></thead>
+<tbody>
+<tr><td><strong>Sessizlik ve Gecikme</strong></td><td>Kriz ilk patladığında açıklama yapmamak, yorumları kapatmak veya "kendi kendine sönümlenmesini" beklemek.</td><td>Bilgi boşluğunu itiraf sayfaları, söylentiler ve kutuplaştırıcı paylaşımlar doldurur; kriz büyür.</td></tr>
+<tr><td><strong>İnkar / Bürokratik Savunma</strong></td><td>Teknik, soğuk ve buyurgan üslupla iddiaları toptan reddetmek; sorunun insani boyutunu görmezden gelmek.</td><td>Öğrencide "duyulmuyoruz" algısını keskinleştirir; viral tepkiyi ve CİMER/medya baskısını artırır.</td></tr>
+<tr><td><strong>Salt Disiplin / Yargı Refleksi</strong></td><td>İletişim kurmak yerine doğrudan idari soruşturma veya erişim engeli tehditleriyle yanıt vermek.</td><td>Korku ve otosansürü artırır; tepkiler daha anonim, daha radikal ve kapalı gruplara kayar.</td></tr>
+<tr><td><strong>Şeffaf ve Empatik Müdahale</strong></td><td>Hızlı ön bilgilendirme, bağımsız inceleme taahhüdü, takvim paylaşımı ve öğrenci temsilcisiyle diyalog.</td><td>Söylenti dolaşımını düşürür, kurumsal itibar hasarını sınırlar ve resmî kanallara güveni yeniden inşa eder.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="42-döngüyü-kırmaya-yönelik-şeffaf-dijital-iletişim-önerileri">4.2. Döngüyü Kırmaya Yönelik Şeffaf Dijital İletişim Önerileri <a class="heading-anchor" href="#42-döngüyü-kırmaya-yönelik-şeffaf-dijital-iletişim-önerileri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>İzlenebilir, Güvenli ve SLA'lı Kurumsal Bildirim Kanalı:</strong>
+<ul>
+<li>Öğrencilerin itiraf sayfalarına kaçmasının ana nedeni olan "yanıt alamama" ve "kimlik ifşası korkusu"nu kırmak için; takip numarası üreten, belirli yanıt süresi taahhüdü (ör. ilk teyit 48 saat, sonuçlandırma takvimi şeffaf) içeren ve <strong>misilleme karşıtı gizlilik güvencesi</strong> olan kampüs içi dijital başvuru mekanizması kurulmalıdır.</li>
+</ul></li>
+<li><strong>Erken Uyarı ve Sosyal Dinleme (Cezalandırma Değil Önleme Amaçlı):</strong>
+<ul>
+<li>Kriz öncesi sinyal üretmek amacıyla kamuya açık mecralardaki kampüs sorunları (yemek, ulaşım, altyapı, sınav takvimi aksaklıkları) <strong>kişi fişlemeden, yalnızca konu ve duygu örüntüsü</strong> düzeyinde düzenli izlenmelidir.</li>
+</ul></li>
+<li><strong>Durumsal Kriz İletişimi Planı (SCCT Uyumlu):</strong>
+<ul>
+<li>Her kriz türüne (altyapı/hizmet arızası, güvenlik/afet, akademik etik/kopya, topluluk gerilimi) göre <strong>tek elden, hızlı, olgusal ve empatik</strong> iletişim şablonları önceden hazırlanmalı; kriz anında yorum kapatmak yerine güncellenen şeffaf SSS ve zaman çizelgesi yayımlanmalıdır.</li>
+</ul></li>
+<li><strong>Hukuk ve KVKK Okuryazarlığı ile Veri Hijyeni:</strong>
+<ul>
+<li>Hem öğrencilere (oryantasyon ve kulüp yöneticisi eğitimlerinde) <code>TCK m. 125/134/136/217-A</code>, <code>KVKK</code> ve <code>2547 m. 54</code> kapsamında <strong>anonim paylaşımın hukuki sorumsuzluk anlamına gelmediği</strong> sade dille anlatılmalı; hem de üniversite birimleri sınav sonuçları, duyuru listeleri ve yoklama sistemlerinde (<code>KVKK 2019/188</code> ve biyometrik veri uyarısı ışığında) tam <strong>KVKK uyumuna</strong> geçmelidir.</li>
+</ul></li>
+<li><strong>Öğrenci Toplulukları İçin Eşit ve Açık Kurallar + Dijital Uzlaşma Alanı:</strong>
+<ul>
+<li>Kulüp etkinlik izinleri, mekân tahsisi ve sosyal medya politikaları tüm topluluklara eşit, yazılı ve itiraz edilebilir ölçütlerle uygulanmalı; kampüs içi yemek, yurt, sınav ve ulaşım konularında öğrenci temsilcilerinin katıldığı açık <strong>geri bildirim masaları</strong> düzenli yayınlanmalıdır.</li>
+</ul></li>
+<li><strong>Sınav ve Kopya Krizlerinde Usul Güvencesi ve Adil Süreç:</strong>
+<ul>
+<li>Dijital grup veya yapay zeka kaynaklı kopya şüphesinde "toplu cezalandırma / toptan iptal" refleksinden kaçınılmalı; bireyselleştirilmiş delil incelemesi, savunma hakkına tam uyum ve yargı denetimine açık şeffaf gerekçe (<code>2547 m. 54</code>) gözetilmelidir.</li>
+</ul></li>
+</ol>
+
+<hr>
+
+<h2 id="kaynakça-ve-doğrulanmış-referanslar">Kaynakça ve Doğrulanmış Referanslar <a class="heading-anchor" href="#kaynakça-ve-doğrulanmış-referanslar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="akademik-çalışmalar-ve-açık-erişim">Akademik Çalışmalar ve Açık Erişim <a class="heading-anchor" href="#akademik-çalışmalar-ve-açık-erişim" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><em>Facebook İtiraf Sitelerinin Üniversite Öğrencileri Tarafından Kullanımına Yönelik Bir Çalışma</em>, <em>Gümüşhane Üniversitesi İletişim Fakültesi Elektronik Dergisi</em> (2015): <a href="https://dergipark.org.tr/en/download/article-file/83968" target="_blank" rel="noopener noreferrer">dergipark.org.tr</a></li>
+<li><em>Sosyal Medya Üzerinden Kriz Yönetimi: Krize Yanıt Verme Stratejileri Üzerine Bir Araştırma</em>, <em>Akdeniz Üniversitesi İletişim Fakültesi Dergisi (AKİL)</em>: <a href="https://dergipark.org.tr/tr/download/article-file/626304" target="_blank" rel="noopener noreferrer">dergipark.org.tr</a></li>
+<li><em>Afetlerde Kriz İletişimi ve Sosyal Medyanın Rolü: Acil Durum Yönetimi Öğrencilerinin Metaforik Değerlendirmeleri</em>, <em>Kent Akademisi</em>: <a href="https://dergipark.org.tr/en/pub/kent/article/1604678" target="_blank" rel="noopener noreferrer">dergipark.org.tr</a></li>
+<li>Üniversite öğrencilerinde siber zorbalık ve psikolojik etkiler araştırması: <a href="https://dergipark.org.tr/tr/pub/ijsi/article/837694" target="_blank" rel="noopener noreferrer">dergipark.org.tr</a></li>
+<li>İptal kültürü, dijital gözetim ve toplumsal denetim çalışması: <a href="https://dergipark.org.tr/tr/pub/imdergi/article/1692979" target="_blank" rel="noopener noreferrer">dergipark.org.tr</a></li>
+<li>Merkezi şikâyet mekanizmalarının (CİMER) kurum içi motivasyona etkisi: <a href="https://dergipark.org.tr/tr/pub/cybd/article/558627" target="_blank" rel="noopener noreferrer">dergipark.org.tr</a></li>
+<li>Sosyal medya kriz iletişimi, sosyal dinleme ve duygu analizi çalışması (<em>Marmara Üniversitesi Açık Erişim</em>): <a href="https://openaccess.marmara.edu.tr/entities/publication/fbad62f1-c527-451c-8706-98436d1b398b" target="_blank" rel="noopener noreferrer">openaccess.marmara.edu.tr</a></li>
+</ul>
+
+<h3 id="kvkk-yargı-kararları-ve-hukuki-analizler">KVKK, Yargı Kararları ve Hukuki Analizler <a class="heading-anchor" href="#kvkk-yargı-kararları-ve-hukuki-analizler" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>KVKK Kurul Kararı <code>2019/188</code> (<code>01/07/2019</code> — sınav sonuçlarının internette açık yayımlanması): <a href="https://www.kvkk.gov.tr/Icerik/5506/2019-188" target="_blank" rel="noopener noreferrer">kvkk.gov.tr</a></li>
+<li>KVKK Kurul Karar Özetleri (sosyal medyada sağlık raporu / özel nitelikli veri ifşası): <a href="https://www.kvkk.gov.tr/Icerik/5262/Kisisel-Verileri-Koruma-Kurumu-Karar-Ozetleri" target="_blank" rel="noopener noreferrer">kvkk.gov.tr</a></li>
+<li>KVKK Kurul Kararı <code>2020/145</code> (internet ortamında kimlik/nüfus bilgisi ifşası): <a href="https://www.kvkk.gov.tr/Icerik/6888/2020-145" target="_blank" rel="noopener noreferrer">kvkk.gov.tr</a></li>
+<li>KVKK Kurul Kararları (metin içinde künye ile atıf): <code>2019/138</code> (<code>16/05/2019</code> — WhatsApp yazışmaları ve TCK/KVKK görev sınırı); <code>2023/938</code> (<code>01/06/2023</code> — üniversite otomatik toplu e-posta bildirimi).</li>
+<li>KVKK'nin üniversitelere biyometrik veri (yoklama/kimlik doğrulama) uyarısı (Aralık 2026): <a href="https://www.aa.com.tr/tr/gundem/kvkkden-universitelere-yoklama-ve-kimlik-dogrulamada-biyometrik-veri-kullanimina-son-verilmesi-uyarisi/4150111" target="_blank" rel="noopener noreferrer">aa.com.tr</a></li>
+<li>Yargıtay'ın herkese açık hesaptan alınan fotoğrafların rıza dışı paylaşımını <code>TCK m. 136</code> kapsamında kişisel veri ihlali sayması: <a href="https://f.aa.com.tr/tr/gundem/yargitay-herkese-acik-hesaptan-alinan-fotograflarin-paylasilmasini-kisisel-veri-ihlali-saydi/3663310" target="_blank" rel="noopener noreferrer">f.aa.com.tr</a></li>
+<li>Anayasa Mahkemesi <code>E. 2020/76, K. 2023/172</code> (<code>5651</code> sayılı Kanun <code>m. 9</code> iptal kararı analizi; yürürlük: <code>10/10/2024</code>): <a href="https://www.erdem-erdem.av.tr/bilgi-bankasi/anayasa-mahkemesinin-5651-sayili-internet-kanununun-bazi-hukumlerine-iliskin-iptal-karari" target="_blank" rel="noopener noreferrer">erdem-erdem.av.tr</a></li>
+<li>Danıştay'ın kopya cezasının sicilden silinmesi yönündeki kararı: <a href="https://www.dha.com.tr/gundem/danistaydan-kopya-cezasinin-sicilden-silinmesini-isteyen-ogrenci-lehine-karar-2969787" target="_blank" rel="noopener noreferrer">dha.com.tr</a></li>
+</ul>
+
+<h3 id="doğrulanmış-basın-haberleri-saha-vakaları">Doğrulanmış Basın Haberleri (Saha Vakaları) <a class="heading-anchor" href="#doğrulanmış-basın-haberleri-saha-vakaları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>KYK yurdu asansör faciası ve kampüs tepkileri: <a href="https://www.birgun.net/haber/kyk-yurdundaki-asansor-faciasina-odtu-ogrencilerinden-tepki-olmeye-degil-yasamaya-geldik-478898" target="_blank" rel="noopener noreferrer">birgun.net</a> | <a href="https://onedio.com/haber/kyk-yurdunda-yasanan-felaket-hakkinda-asansore-binmeselerdi-diyen-hadsiz-kisi-tepkilerin-odaginda-1181187" target="_blank" rel="noopener noreferrer">onedio.com</a></li>
+<li>KYK yurtlarında hassas teraziyle yemek/porsiyon tartışmaları: <a href="https://haber.sol.org.tr/haber/altin-tartar-gibi-kofte-veriyorlar-kyk-yurtlarinda-hassas-teraziyle-yemek-donemi-403994" target="_blank" rel="noopener noreferrer">haber.sol.org.tr</a></li>
+<li>Discord erişim engeli (Ekim 2024) ve gerekçeleri: <a href="https://www.sozcu.com.tr/discord-kapandi-mi-neden-yasaklandi-p90813" target="_blank" rel="noopener noreferrer">sozcu.com.tr</a></li>
+<li>CİMER şikâyet kültürü ve akademide resmî başvuru gerilimi: <a href="https://kisadalga.net/haber/ozel-haber/sikayet-hattindan-ihbar-hattina-cimer-doktor-yuzume-bakmadi-ogretmen-gece-telefonunu-acmadi-136663" target="_blank" rel="noopener noreferrer">kisadalga.net</a> | <a href="https://www.gazeteduvar.com.tr/akademide-ucretsiz-izin-davasi-universite-cimere-yazmak-mobbing-dedi-haber-1520209" target="_blank" rel="noopener noreferrer">gazeteduvar.com.tr</a></li>
+<li>Kampüs kulüp odalarının boşaltılması ve öğrenci/akademisyen tepkileri: <a href="https://gazeteoksijen.com/turkiye/akademisyen-ve-ogrencilerden-tepki-bogazici-universitesi-guney-kampusteki-kulup-odalari-bosaltildi-264964" target="_blank" rel="noopener noreferrer">gazeteoksijen.com</a></li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="basvuru-basari-ve-basarisizlik-otopsisi.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Mobbing Başvurularında Başarı ve Başarısızlık Otopsisi: Üniversite Kurulları, KDK, TİHEK ve Yargı Mercileri</span></a><a class="pager-next" href="idari-personel-ve-kirilgan-gruplar-raporu.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Üniversitelerde İdari Personel ve Kırılgan Gruplar: Şikâyet Örüntüleri, Sendika/Rapor Bulguları ve Korunma Açıkları</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#yönetici-özeti">Yönetici Özeti</a></li>
+<li class="toc-h2"><a href="#1-öğrenciler-neden-resmî-kanallar-yerine-itiraf-sayfalarına-ve-sosyal-medya-ifşasına-yöneliyor">1. Öğrenciler Neden Resmî Kanallar Yerine İtiraf Sayfalarına ve Sosyal Medya İfşasına Yöneliyor?</a></li>
+<li class="toc-h3"><a href="#11-kurumsal-ve-sosyal-güvensizlik-ile-güvenli-alan-arayışı">1.1. Kurumsal ve Sosyal Güvensizlik ile &quot;Güvenli Alan&quot; Arayışı</a></li>
+<li class="toc-h3"><a href="#12-yanıt-alamama-sürünceme-ve-ancak-viral-olunca-çözülüyor-algısı">1.2. Yanıt Alamama, Sürünceme ve &quot;Ancak Viral Olunca Çözülüyor&quot; Algısı</a></li>
+<li class="toc-h3"><a href="#13-kolektif-görünürlük-siber-zorbalık-ve-iptallinç-kültürü-eşiği">1.3. Kolektif Görünürlük, Siber Zorbalık ve İptal/Linç Kültürü Eşiği</a></li>
+<li class="toc-h2"><a href="#2-hukuki-ve-kvkk-boyutu-itiraf-sayfaları-ifşa-ve-linç-kampanyalarının-risk-haritası">2. Hukuki ve KVKK Boyutu: İtiraf Sayfaları, İfşa ve Linç Kampanyalarının Risk Haritası</a></li>
+<li class="toc-h3"><a href="#21-türk-ceza-kanunu-5237-sayılı-tck-kapsamındaki-başlıca-riskler">2.1. Türk Ceza Kanunu (5237 Sayılı TCK) Kapsamındaki Başlıca Riskler</a></li>
+<li class="toc-h3"><a href="#22-kişisel-verileri-koruma-kurumu-6698-sayılı-kvkk-kararları-ve-üniversite-pratiği">2.2. Kişisel Verileri Koruma Kurumu (6698 Sayılı KVKK) Kararları ve Üniversite Pratiği</a></li>
+<li class="toc-h3"><a href="#23-5651-sayılı-kanun-ve-10-ekim-2024-sonrası-erişim-engeli-rejimi">2.3. 5651 Sayılı Kanun ve 10 Ekim 2024 Sonrası Erişim Engeli Rejimi</a></li>
+<li class="toc-h3"><a href="#24-2547-sayılı-kanun-m-54-disiplin-boyutu">2.4. 2547 Sayılı Kanun m. 54 Disiplin Boyutu</a></li>
+<li class="toc-h2"><a href="#3-kampüs-yurt-sınav-ve-topluluk-kaynaklı-dijital-kutuplaşma-örüntüleri">3. Kampüs, Yurt, Sınav ve Topluluk Kaynaklı Dijital Kutuplaşma Örüntüleri</a></li>
+<li class="toc-h3"><a href="#31-yurt-ve-barınma-krizleri-viral-kanıt-üretimi">3.1. Yurt ve Barınma Krizleri (Viral Kanıt Üretimi)</a></li>
+<li class="toc-h3"><a href="#32-sınav-kopya-ithamı-ve-platform-göçü-whatsapp-telegram-discord">3.2. Sınav, Kopya İthamı ve Platform Göçü (WhatsApp / Telegram / Discord)</a></li>
+<li class="toc-h3"><a href="#33-öğrenci-toplulukları-mekân-kısıtlamaları-ve-yankı-odaları">3.3. Öğrenci Toplulukları, Mekân Kısıtlamaları ve Yankı Odaları</a></li>
+<li class="toc-h3"><a href="#34-şikâyet-kültürü-ve-disiplindava-kısır-döngüsü">3.4. Şikâyet Kültürü ve Disiplin/Dava Kısır Döngüsü</a></li>
+<li class="toc-h2"><a href="#4-üniversitelerin-kriz-tepki-örüntüleri-ve-şeffaf-dijital-iletişim-önerileri">4. Üniversitelerin Kriz Tepki Örüntüleri ve Şeffaf Dijital İletişim Önerileri</a></li>
+<li class="toc-h3"><a href="#41-sık-görülen-tepki-örüntüleri-karşılaştırmalı-tablo">4.1. Sık Görülen Tepki Örüntüleri (Karşılaştırmalı Tablo)</a></li>
+<li class="toc-h3"><a href="#42-döngüyü-kırmaya-yönelik-şeffaf-dijital-iletişim-önerileri">4.2. Döngüyü Kırmaya Yönelik Şeffaf Dijital İletişim Önerileri</a></li>
+<li class="toc-h2"><a href="#kaynakça-ve-doğrulanmış-referanslar">Kaynakça ve Doğrulanmış Referanslar</a></li>
+<li class="toc-h3"><a href="#akademik-çalışmalar-ve-açık-erişim">Akademik Çalışmalar ve Açık Erişim</a></li>
+<li class="toc-h3"><a href="#kvkk-yargı-kararları-ve-hukuki-analizler">KVKK, Yargı Kararları ve Hukuki Analizler</a></li>
+<li class="toc-h3"><a href="#doğrulanmış-basın-haberleri-saha-vakaları">Doğrulanmış Basın Haberleri (Saha Vakaları)</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+name: Veri ve Kaynak Düzeltme
+description: Depodaki bir dosyada hatalı ifade, eski mevzuat atfı veya doğrulanabilir veri hatası bildirin.
+title: "[Veri Düzeltme]: "
+labels:
+  - veri-duzeltme
+  - inceleme-bekliyor
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Gizlilik Uyarısı:** Gerçek kişi adı, iletişim bilgisi, ekran görüntüsü veya ham kişisel veri **eklemeyin**. Yalnızca kamuya açık ve doğrulanabilir birincil kaynaklara dayanan düzeltme önerilerini paylaşın. KVKK/PII riski içeren bir içerik fark ettiyseniz herkese açık Issue açmak yerine `SECURITY.md` sürecini izleyin.
+  - type: input
+    id: dosya_yolu
+    attributes:
+      label: Dosya Yolu
+      description: Hatalı ifadenin bulunduğu dosyanın depo içi göreli yolu (ve mümkünse satır numarası).
+      placeholder: "Örn. hukuki-ve-idari-rehber/mevzuat-ozeti.md:42"
+    validations:
+      required: true
+  - type: textarea
+    id: hatali_ifade
+    attributes:
+      label: Hatalı İfade ve Önerilen Düzeltme
+      description: Mevcut hatalı ifadeyi (kişisel veri içermeden) alıntılayın ve doğrusuyla neden düzeltilmesi gerektiğini kısaca açıklayın.
+      placeholder: "Örn. 'X maddesi uyarınca ...' ifadesi güncel değişiklik nedeniyle 'Y' olarak güncellenmelidir."
+    validations:
+      required: true
+  - type: input
+    id: birincil_kaynak
+    attributes:
+      label: Doğrulanabilir Birincil Kaynak URL'si
+      description: Mevzuat (mevzuat.gov.tr, resmigazete.gov.tr), resmî kurum raporu veya hakemli yayın bağlantısı.
+      placeholder: "https://www.mevzuat.gov.tr/..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: anonim_onay
+    attributes:
+      label: Anonimlik ve Doğrulama Onayı
+      description: Göndermeden önce aşağıdaki maddeleri doğrulayın.
+      options:
+        - label: Bildirimimde gerçek kişi adı, iletişim bilgisi, kurum/bölüm/tarih birleşimi veya kişisel veri bulunmadığını onaylıyorum.
+          required: true
+        - label: Paylaştığım kaynak bağlantısının herkese açık, birincil ve doğrulanabilir olduğunu onaylıyorum.
+          required: true

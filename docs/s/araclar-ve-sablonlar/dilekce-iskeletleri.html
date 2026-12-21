@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kurumsal Başvuru ve Dilekçe İskeletleri">
+  <title>Kurumsal Başvuru ve Dilekçe İskeletleri — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araçlar ve Şablonlar</span><span aria-hidden="true">/</span><span>Kurumsal Başvuru ve Dilekçe İskeletleri</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araçlar ve Şablonlar</span>
+            <span class="source-pill">araclar-ve-sablonlar/dilekce-iskeletleri.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-sınav-kâğıdı-değerlendirme-gerekçesi-ve-yeniden-inceleme-talebi">1. Sınav Kâğıdı / Değerlendirme Gerekçesi ve Yeniden İnceleme Talebi</a></li>
+<li class="toc-h2"><a href="#2-lisansüstü-danışman-değişikliği-talebi">2. Lisansüstü Danışman Değişikliği Talebi</a></li>
+<li class="toc-h2"><a href="#3-psikolojik-taciz-yıldırma-iddiasına-ilişkin-kurum-içi-inceleme-başvurusu">3. Psikolojik Taciz / Yıldırma İddiasına İlişkin Kurum İçi İnceleme Başvurusu</a></li>
+<li class="toc-h2"><a href="#4-4982-sayılı-kanun-kapsamında-bilgi-edinme-ve-evrak-akıbeti-sorgulama">4. 4982 Sayılı Kanun Kapsamında Bilgi Edinme ve Evrak Akıbeti Sorgulama</a></li>
+<li class="toc-h2"><a href="#5-kamu-denetçiliği-kurumu-kdk-ombudsmanlık-başvuru-iskeleti-6328-sayılı-kanun">5. Kamu Denetçiliği Kurumu (KDK / Ombudsmanlık) Başvuru İskeleti (6328 Sayılı Kanun)</a></li>
+<li class="toc-h2"><a href="#6-tihek-ayrımcılık-temelli-işyerinde-yıldırma-başvuru-iskeleti-6701-sayılı-kanun">6. TİHEK Ayrımcılık Temelli İşyerinde Yıldırma Başvuru İskeleti (6701 Sayılı Kanun)</a></li>
+<li class="toc-h2"><a href="#7-bilimsel-araştırma-ve-yayın-etiği-kurulu-haksız-yazarlık-emek-gaspı-başvuru-iskeleti-2547-m-53a">7. Bilimsel Araştırma ve Yayın Etiği Kurulu (Haksız Yazarlık / Emek Gaspı) Başvuru İskeleti (2547 m. 53/A)</a></li>
+<li class="toc-h2"><a href="#8-cimer-yök-yapılandırılmış-idari-başvuru-iskeleti">8. CİMER / YÖK Yapılandırılmış İdari Başvuru İskeleti</a></li>
+<li class="toc-h2"><a href="#9-2547-sayılı-kanun-m-13b-4-görevlendirme-işlemine-ilişkin-yazılı-gerekçe-ve-yeniden-değerlendirme-talebi">9. 2547 Sayılı Kanun m. 13/b-4 Görevlendirme İşlemine İlişkin Yazılı Gerekçe ve Yeniden Değerlendirme Talebi</a></li>
+<li class="toc-h2"><a href="#10-engelli-öğrenci-personel-makul-düzenleme-ve-erişilebilirlik-talebi-5378-27672-rg-6701-sayılı-kanun">10. Engelli Öğrenci / Personel Makul Düzenleme ve Erişilebilirlik Talebi (5378 / 27672 RG / 6701 Sayılı Kanun)</a></li>
+<li class="toc-h2"><a href="#11-doğum-süt-veya-bakım-izni-sonrası-görev-ödenek-veya-akademik-hak-iadesi-talebi">11. Doğum, Süt veya Bakım İzni Sonrası Görev, Ödenek veya Akademik Hak İadesi Talebi</a></li>
+<li class="toc-h2"><a href="#ilgili-belgeler">İlgili Belgeler</a></li>
+</ul></details>
+          <h1 id="kurumsal-başvuru-ve-dilekçe-iskeletleri">Kurumsal Başvuru ve Dilekçe İskeletleri <a class="heading-anchor" href="#kurumsal-başvuru-ve-dilekçe-iskeletleri" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p><strong>Uyarı:</strong> Bu şablonlar genel yapısal örneklerdir; hukuki danışmanlık yerine geçmez. Başvuru öncesinde üniversitenizin ilgili yönetmeliğini, yetkili birimini ve güncel başvuru sürelerini kontrol edin. Dilekçelerinizi mutlaka <strong>tarih ve evrak kayıt numaralı (EBYS)</strong> olarak teslim edip imzalı/onaylı bir kopyasını saklayın.</p>
+
+<p><em>Aşağıdaki tüm iletişim alanları yalnızca yer tutucudur (<code>ad.soyad@ornek.edu.tr</code>, <code>[...]</code>). Gerçek kişisel verilerinizi doldurup herkese açık ortamlara yüklemeyin.</em></p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-sınav-kâğıdı-değerlendirme-gerekçesi-ve-yeniden-inceleme-talebi">1. Sınav Kâğıdı / Değerlendirme Gerekçesi ve Yeniden İnceleme Talebi <a class="heading-anchor" href="#1-sınav-kâğıdı-değerlendirme-gerekçesi-ve-yeniden-inceleme-talebi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<pre class="code-block" data-lang="text"><code class="language-text">T.C.
+[Üniversite Adı]
+[Fakülte / Yüksekokul / Bölüm Başkanlığı]&#x27;na
+
+Konu: Sınav / Değerlendirme Sonucunun Gerekçeli İncelenmesi Talebi
+
+[Tarih: GG.AA.YYYY]
+
+[Bölüm / Program Adı] programı [Sınıf] sınıf [Öğrenci No] numaralı öğrencisiyim.
+[Akademik Yıl / Dönem] döneminde aldığım [Ders Kodu - Ders Adı] dersinin
+[Vize / Final / Proje / Sözlü] değerlendirmesine ilişkin ilan edilen notum [Not]
+olarak görünmektedir.
+
+İlgili değerlendirmeye ait cevap kâğıdımın / çalışmamın maddi hata yönünden ve
+ilan edilmiş değerlendirme ölçütleri (rubrik) çerçevesinde yeniden incelenmesini,
+sonucun tarafıma yazılı ve gerekçeli olarak bildirilmesini arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: [Ad Soyad]
+Öğrenci No: [Öğrenci No]
+Kurumsal E-posta: ad.soyad@ornek.edu.tr
+İmza:
+
+Ekler:
+1. [Varsa teslim/yükleme zaman damgası veya ilan edilen rubrik kopyası]</code></pre>
+
+<hr>
+
+<h2 id="2-lisansüstü-danışman-değişikliği-talebi">2. Lisansüstü Danışman Değişikliği Talebi <a class="heading-anchor" href="#2-lisansüstü-danışman-değişikliği-talebi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<pre class="code-block" data-lang="text"><code class="language-text">T.C.
+[Üniversite Adı]
+[Enstitü Adı] Müdürlüğü&#x27;ne
+
+Konu: Tez Danışmanı Değişikliği Talebi
+
+[Tarih: GG.AA.YYYY]
+
+Enstitünüz [Anabilim Dalı / Program Adı] [Tezli Yüksek Lisans / Doktora]
+programı [Öğrenci No] numaralı öğrencisiyim. [Dönem] itibarıyla mevcut
+danışmanım [Unvan / Rol] ile tez sürecimi sürdürmekteyim.
+
+[Akademik çalışma yönelimi değişikliği / araştırma sürecindeki uyum sorunu
+nedeniyle] tez çalışmamı sağlıklı ve zamanında sürdürebilmek amacıyla danışman
+değişikliği yapılmasına ihtiyaç doğmuştur.
+
+Üniversitemiz Lisansüstü Eğitim ve Öğretim Yönetmeliği&#x27;nin ilgili hükümleri
+çerçevesinde danışman değişikliği talebimin değerlendirilmesini, mevcut tez
+aşamasında ürettiğim özgün çalışmaların ve akademik haklarımın gözetilmesini
+ve sonucun tarafıma yazılı olarak bildirilmesini arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: [Ad Soyad]
+Öğrenci No: [Öğrenci No]
+Kurumsal E-posta: ad.soyad@ornek.edu.tr
+İmza:
+
+Ekler:
+1. [Varsa önerilen yeni danışman kabul formu / güncel tez ilerleme özeti]
+2. [Varsa önceki danışmanla yapılmış tarihli yazışma özetleri]</code></pre>
+
+<hr>
+
+<h2 id="3-psikolojik-taciz-yıldırma-iddiasına-ilişkin-kurum-içi-inceleme-başvurusu">3. Psikolojik Taciz / Yıldırma İddiasına İlişkin Kurum İçi İnceleme Başvurusu <a class="heading-anchor" href="#3-psikolojik-taciz-yıldırma-iddiasına-ilişkin-kurum-içi-inceleme-başvurusu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<pre class="code-block" data-lang="text"><code class="language-text">T.C.
+[Üniversite Adı]
+[Rektörlük / Psikolojik Tacizle Mücadele Birimi / Etik Kurul]&#x27;a
+
+Konu: Tekrarlayan Olumsuz Tutum ve Uygulamalara İlişkin İdari İnceleme Talebi
+
+[Tarih: GG.AA.YYYY]
+
+Kurumunuz [Birim / Fakülte / Bölüm Adı] bünyesinde [Statü: Öğrenci / Araştırma
+Görevlisi / Öğretim Elemanı / İdari Personel] olarak görev yapmaktayım /
+öğrenim görmekteyim.
+
+[Başlangıç Tarihi] tarihinden bu yana süregelen ve aşağıda kronolojik olarak
+özetlenen somut olaylar, eğitim/çalışma sürecimi olumsuz etkilemekte ve
+sistematik bir yıldırma örüntüsü oluşturmaktadır:
+
+1. [GG.AA.YYYY - Yer/Kanal]: [Yorumsuz somut olay ve varsa tanık/belge referansı]
+2. [GG.AA.YYYY - Yer/Kanal]: [Yorumsuz somut olay ve varsa tanık/belge referansı]
+3. [GG.AA.YYYY - Yer/Kanal]: [Yorumsuz somut olay ve varsa tanık/belge referansı]
+
+6 Mart 2025 tarihli 2025/3 sayılı Cumhurbaşkanlığı Genelgesi, [statüye göre
+ilgili kanun: 2547 / 657 / 4857 ve TBK m. 417] ve ilgili mevzuat çerçevesinde;
+gizlilik ve kişisel verilerin korunması ilkeleri gözetilerek gerekli idari
+incelemenin başlatılmasını, süreç boyunca olası misillemelere karşı koruyucu
+tedbirlerin değerlendirilmesini ve sonucun tarafıma yazılı olarak bildirilmesini
+arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: [Ad Soyad]
+Kurumsal E-posta: ad.soyad@ornek.edu.tr
+İmza:
+
+Ekler:
+1. Kronolojik olay özeti
+2. [Varsa resmi e-posta çıktıları, önceki başvuru kayıt numaraları]</code></pre>
+
+<hr>
+
+<h2 id="4-4982-sayılı-kanun-kapsamında-bilgi-edinme-ve-evrak-akıbeti-sorgulama">4. 4982 Sayılı Kanun Kapsamında Bilgi Edinme ve Evrak Akıbeti Sorgulama <a class="heading-anchor" href="#4-4982-sayılı-kanun-kapsamında-bilgi-edinme-ve-evrak-akıbeti-sorgulama" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<pre class="code-block" data-lang="text"><code class="language-text">T.C.
+[Üniversite Adı]
+[Rektörlük / Bilgi Edinme Birimi]&#x27;ne
+
+Konu: 4982 Sayılı Bilgi Edinme Hakkı Kanunu Kapsamında Başvuru Akıbeti Talebi
+
+[Tarih: GG.AA.YYYY]
+
+[GG.AA.YYYY] tarihinde [İlgili Birim]&#x27;e sunduğum [Evrak Kayıt / EBYS Sayı No]
+sayılı dilekçem ile [kısa talep konusu] hakkında başvuruda bulundum. Ancak
+aradan geçen süre zarfında tarafıma yazılı bir yanıt ulaşmamıştır.
+
+4982 sayılı Bilgi Edinme Hakkı Kanunu kapsamında;
+1. Söz konusu başvurunun hangi birimde ve hangi aşamada olduğunun,
+2. Başvuru hakkında herhangi bir karar veya işlem tesis edilip edilmediğinin,
+3. Edildi ise karar tarih ve sayısının
+
+yasal süresi içinde tarafıma yazılı olarak bildirilmesini arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: [Ad Soyad]
+Kurumsal E-posta: ad.soyad@ornek.edu.tr
+İmza:
+
+Ekler:
+1. [Evrak kayıt numaralı önceki dilekçe kopyası]</code></pre>
+
+<hr>
+
+<h2 id="5-kamu-denetçiliği-kurumu-kdk-ombudsmanlık-başvuru-iskeleti-6328-sayılı-kanun">5. Kamu Denetçiliği Kurumu (KDK / Ombudsmanlık) Başvuru İskeleti (<code>6328</code> Sayılı Kanun) <a class="heading-anchor" href="#5-kamu-denetçiliği-kurumu-kdk-ombudsmanlık-başvuru-iskeleti-6328-sayılı-kanun" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><strong>Önemli Not:</strong> KDK yalnızca <strong>kamu idaresi</strong> niteliğindeki kurumları (devlet üniversiteleri vb.) inceler; vakıf üniversiteleri kapsam dışıdır. Kural olarak kurum içi idari başvuru yollarının tüketilmesi (veya 60 günlük cevapsızlık sonrası) ve ardından <strong>6 ay</strong> içinde başvuru yapılması gerekir. Yargı önünde görülen (derdest) veya hükme bağlanmış uyuşmazlıklar incelenemez (<code>6328</code> m. 17/3). Ayrıntılı emsal ve kabul koşulları için <a href="../arastirmalar/kdk-ve-tihek-emsal-kararlari.html">KDK ve TİHEK Emsal Kararları Raporu</a> belgesini inceleyebilirsiniz.</p>
+</blockquote>
+
+<pre class="code-block" data-lang="text"><code class="language-text">T.C.
+KAMU DENETÇİLİĞİ KURUMU BAŞKANLIĞI&#x27;NA
+(e-Başvuru: ombudsman.gov.tr veya fiziki teslim)
+
+Şikâyetçi Bilgileri:
+Ad Soyad: [Ad Soyad]
+T.C. Kimlik No: [Yalnızca resmî başvuru sırasında doldurulur]
+Statü / Görev: [Öğrenci / Araştırma Görevlisi / Öğretim Elemanı / İdari Personel]
+İletişim E-posta: ad.soyad@ornek.edu.tr
+İletişim / Tebligat Adresi: [Açık Tebligat Adresi]
+
+Şikâyet Edilen İdare: [Devlet Üniversitesi Adı / Rektörlüğü]
+Konu: [İşlem / eylem / idari ihmal / yetersiz ön inceleme] hakkında inceleme ve
+      tavsiye kararı verilmesi talebi.
+
+Başvuru Özeti ve Kronoloji:
+1. [GG.AA.YYYY]: [Olayın/işlemin yorumsuz özeti ve ilgili belge/EBYS referansı]
+2. [GG.AA.YYYY]: [Tekrarlayan olumsuz tutum veya idari ihmal — somut dayanak]
+3. [GG.AA.YYYY]: [Kuruma yapılan yazılı başvurunun tarih ve EBYS sayı numarası]
+4. [GG.AA.YYYY]: [Kurumun verdiği ret/eksik cevap tarihi veya 60 günlük zımni ret
+   süresinin dolduğu tarih]
+
+İyi Yönetim İlkeleri ve Hukuki Değerlendirme:
+Yukarıda özetlenen süreçte [şeffaflık / tarafsızlık / hesap verilebilirlik /
+makul sürede karar verme / etkin ve eksiksiz ön inceleme] ilkelerine aykırı
+hareket edildiği değerlendirilmektedir. İlgili uyuşmazlık hâlen herhangi bir
+yargı merciinde derdest değildir. *(Telafisi güç/imkânsız zarar nedeniyle
+doğrudan başvuruluyorsa bu gerekçe ayrıca açıkça yazılmalıdır.)*
+
+Talep (Net ve Ölçülebilir):
+6328 sayılı Kamu Denetçiliği Kurumu Kanunu kapsamında başvurumun incelenerek;
+1. [Örn. Şikâyet dosyasının tarafsız ve eksiksiz biçimde yeniden değerlendirilmesi /
+   usul hatası içeren işlemin düzeltilmesi / koruyucu idari tedbirlerin alınması],
+2. İlgili idareye bu yönde TAVSİYE KARARI verilmesi
+
+hususunda gereğini arz ederim.
+
+Tarih: [GG.AA.YYYY]
+Ad Soyad: [Ad Soyad]
+İmza:
+
+Ekler:
+1. Kronolojik olay ve yazışma özeti
+2. Kurum içi başvuru dilekçesi ve EBYS kayıt numarası kopyası
+3. Kurumun yazılı yanıtı (varsa) ve tebliğ tarihini gösterir belge
+4. [Varsa ilgili kurul kararları, resmî e-postalar, görev/takvim belgeleri]</code></pre>
+
+<hr>
+
+<h2 id="6-tihek-ayrımcılık-temelli-işyerinde-yıldırma-başvuru-iskeleti-6701-sayılı-kanun">6. TİHEK Ayrımcılık Temelli İşyerinde Yıldırma Başvuru İskeleti (<code>6701</code> Sayılı Kanun) <a class="heading-anchor" href="#6-tihek-ayrımcılık-temelli-işyerinde-yıldırma-başvuru-iskeleti-6701-sayılı-kanun" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><strong>Önemli Not:</strong> TİHEK hem <strong>devlet</strong> hem <strong>vakıf üniversitelerini</strong> kapsar. Ancak ihlal incelemesi için iki zorunlu eşik vardır:</p>
+
+<ol>
+<li><strong>Muhataba ön başvuru (<code>6701</code> m. 17/2):</strong> Kural olarak önce ilgili kurumdan düzeltme talep edilmeli ve <strong>30 gün</strong> beklenmelidir <em>(telafisi güç veya imkânsız zarar hâlleri hariç)</em>.</li>
+<li><strong>Ayrımcılık temeli (<code>6701</code> m. 3 — 15 temel):</strong> Yıldırma eylemleri mutlaka şu temellerden en az biriyle bağlantılı olmalıdır: <strong>cinsiyet, ırk, renk, dil, din, inanç, mezhep, felsefi ve siyasi görüş, etnik köken, servet, doğum, medeni hâl, sağlık durumu, engellilik, yaş</strong>.</li>
+</ol>
+
+<p>Normal e-posta/faks ile yapılan başvurularda dilekçe aslının <strong>15 gün</strong> içinde Kuruma ulaştırılması gerekir (KEP/e-Devlet/e-Başvuru hariç). İspat yükünün paylaştırılması (<code>m. 21/1</code>) ve emsaller için <a href="../arastirmalar/kdk-ve-tihek-emsal-kararlari.html">KDK ve TİHEK Emsal Kararları Raporu</a> belgesine bakabilirsiniz.</p>
+</blockquote>
+
+<pre class="code-block" data-lang="text"><code class="language-text">T.C.
+TÜRKİYE İNSAN HAKLARI VE EŞİTLİK KURUMU BAŞKANLIĞI&#x27;NA
+(e-Başvuru / KEP: tihek.gov.tr veya fiziki teslim)
+
+Başvuran Bilgileri:
+Ad Soyad: [Ad Soyad]
+T.C. Kimlik No: [Yalnızca resmî başvuru sırasında doldurulur]
+Kurumdaki Statü: [Akademik / İdari Personel / Araştırma Görevlisi / Öğrenci / Bursiyer]
+İletişim E-posta: ad.soyad@ornek.edu.tr
+Tebligat Adresi: [Açık Tebligat Adresi]
+
+Muhatap Kurum / Kişi: [Devlet veya Vakıf Üniversitesi Adı / İlgili Birim]
+İlişkilendirilen Ayrımcılık Temeli (`6701` m. 3): [15 temelden somut olaya uyan
+temel(ler) — ör. cinsiyet / sağlık durumu / engellilik / felsefi ve siyasi görüş / yaş]
+Başvuru Türü: [İşyerinde yıldırma / doğrudan ayrımcılık / makul düzenleme yapmama]
+
+1. Muhataba Ön Başvuru Bilgisi (`6701` m. 17/2):
+- Ön başvuru tarihi ve EBYS/kayıt no: [GG.AA.YYYY / Sayı No]
+- 30 günlük süre sonu / verilen cevap: [Tarih ve ret/cevapsızlık özeti]
+  *(Telafisi güç zarar istisnasına dayanılıyorsa somut gerekçesi yazılmalıdır.)*
+
+2. Olayların Kronolojisi ve İlliyet Bağı (Kuvvetli Emare / Karine):
+Aşağıdaki tekrarlayan eylemlerin yukarıda belirtilen ayrımcılık temeliyle
+bağlantılı olduğunu ve kişiyi dışlama / soğutma / bıktırma etkisi doğurduğunu
+gösteren somut olgular:
+1. [GG.AA.YYYY — Yer/Kanal]: [Somut işlem/olay ve emsal kişilere kıyasla farklı muamele]
+2. [GG.AA.YYYY — Yer/Kanal]: [Sağlık/gebelik/engellilik raporu veya önceki yargı
+   kararı gibi nesnel belgeye rağmen sürdürülen uygulama]
+3. [GG.AA.YYYY — Yer/Kanal]: [Sürekliliği gösteren diğer tarihli belge/yazışma]
+
+3. Talep:
+6701 sayılı Kanun&#x27;un 2, 3, 17, 21 ve 25. maddeleri kapsamında;
+1. Sunulan kuvvetli emareler ışığında ispat yükünün muhataba geçirilerek
+   ayrımcılık yasağı ve işyerinde yıldırma iddiamın incelenmesini,
+2. İhlalin tespiti hâlinde gerekli idari yaptırımın uygulanmasını ve ayrımcı
+   uygulamaların sonlandırılması yönünde karar verilmesini
+
+arz ederim.
+
+Tarih: [GG.AA.YYYY]
+Ad Soyad: [Ad Soyad]
+İmza:
+
+Ekler:
+1. Muhataba yapılan ön başvuru dilekçesi, kayıt numarası ve varsa cevabı
+2. Kronolojik olay çizelgesi
+3. [Kuvvetli emare belgeleri: görevlendirme yazıları, emsal kıyas verisi,
+   tıbbi/engellilik raporu, yargı iptal kararı, resmî yazışma örnekleri]</code></pre>
+
+<hr>
+
+<h2 id="7-bilimsel-araştırma-ve-yayın-etiği-kurulu-haksız-yazarlık-emek-gaspı-başvuru-iskeleti-2547-m-53a">7. Bilimsel Araştırma ve Yayın Etiği Kurulu (Haksız Yazarlık / Emek Gaspı) Başvuru İskeleti (<code>2547</code> m. 53/A) <a class="heading-anchor" href="#7-bilimsel-araştırma-ve-yayın-etiği-kurulu-haksız-yazarlık-emek-gaspı-başvuru-iskeleti-2547-m-53a" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><strong>Ön İnceleme Notu (<code>2547</code> m. 53/A):</strong> Yükseköğretim kurumlarında bilimsel araştırma ve yayın etiği ihlali iddialarında disiplin soruşturması öncesinde <strong>Bilimsel Araştırma ve Yayın Etiği Kurulu</strong> tarafından ön inceleme yapılması zorunludur. Haksız yazarlık, yazar adının çıkarılması veya emeğin izinsiz kullanımı iddialarında özellikle <strong>sürüm geçmişi, ham veri zaman damgaları ve resmî yazışma zinciri</strong> belirleyicidir. Kişisel verilerin ve gizli araştırma bilgilerinin korunması için <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a> belgesine dikkat edin.</p>
+</blockquote>
+
+<pre class="code-block" data-lang="text"><code class="language-text">T.C.
+[Üniversite Adı] Rektörlüğü&#x27;ne
+([İlgili Bilimsel Araştırma ve Yayın Etiği Kurulu]&#x27;na sunulmak üzere)
+
+Konu: Bilimsel Araştırma ve Yayın Etiği İhlali İddiası (Haksız Yazarlık /
+      Emek Katkısının Çıkarılması veya İzinsiz Kullanım) Hakkında Ön İnceleme Talebi
+
+[Tarih: GG.AA.YYYY]
+
+Kurumunuz [Fakülte / Enstitü / Bölüm Adı] bünyesinde [Statü: Öğrenci / Araştırma
+Görevlisi / Öğretim Elemanı / Bursiyer] olarak [çalışmaktayım / öğrenim
+görmekteyim].
+
+[Proje / Makale / Bildiri / Tez Çalışması Adı] başlıklı çalışmada aşağıda
+künye ve katkı dökümü sunulan bilimsel araştırma ve yayın etiği ihlali
+şüphesinin değerlendirilmesi amacıyla başvurmaktayım:
+
+1. İlgili Yayın / Çalışma Künyesi:
+- Başlık: [Yayın / Taslak Başlığı]
+- Yayın / Gönderim Yeri ve Tarihi: [Dergi / Konferans / Sistem Adı, GG.AA.YYYY]
+- DOI / ISBN / Başvuru No (varsa): [Numara]
+- İddia Türü: [Yazar adının haksız çıkarılması / katkısı olmayan kişinin
+  eklenmesi / yazarlık sırasının gerekçesiz değiştirilmesi / veri veya metnin
+  izinsiz kullanımı]
+
+2. Somut Katkı ve Zaman Damgalı Kronoloji:
+- [GG.AA.YYYY]: [Araştırma tasarımı, deney, veri toplama, analiz, kod veya
+  yazım katkısının kanıt referansıyla özeti]
+- [GG.AA.YYYY]: [Taslak gönderimi, sürüm/Git kaydı veya hakem süreci e-postası]
+- [GG.AA.YYYY]: [Yazar listesinde / kullanımda tespit edilen değişiklik ve varsa
+  muhataba gönderilen netleştirme e-postası]
+
+3. Hukuki ve Usuli Talep:
+2547 sayılı Yükseköğretim Kanunu&#x27;nun 53/A maddesi ve Yükseköğretim Kurumları
+Bilimsel Araştırma ve Yayın Etiği Yönergesi kapsamında;
+1. İddiamın yetkili Bilimsel Araştırma ve Yayın Etiği Kurulu tarafından
+   gizlilik ilkesi gözetilerek ön incelemeye alınmasını,
+2. Çalışmaya ilişkin ham veri, sürüm geçmişi ve katkı kayıtlarının delil olarak
+   korunması için gerekli tedbirlerin gözetilmesini,
+3. İnceleme sonucuna göre gerekli idari ve etik sürecin başlatılarak sonucun
+   tarafıma yazılı olarak bildirilmesini
+
+arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: [Ad Soyad]
+Kurumsal E-posta: ad.soyad@ornek.edu.tr
+İmza:
+
+Ekler:
+1. İlgili çalışma / yayın kopyası ve künye bilgisi
+2. Kronolojik katkı tablosu (tarihli taslak sürümleri / Git veya bulut zaman
+   damgaları / ham veri dizini)
+3. [Varsa yazarlık mutabakatına ve katkı paylaşımına dair e-posta çıktıları]
+4. [Varsa daha önce kuruma veya dergi editörlüğüne yapılan başvuru kayıtları]</code></pre>
+
+<hr>
+
+<h2 id="8-cimer-yök-yapılandırılmış-idari-başvuru-iskeleti">8. CİMER / YÖK Yapılandırılmış İdari Başvuru İskeleti <a class="heading-anchor" href="#8-cimer-yök-yapılandırılmış-idari-başvuru-iskeleti" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><strong>Kullanım İpucu:</strong> CİMER ve YÖK başvuruları kısa, taranabilir ve somut belge numaralı olduğunda çok daha hızlı ve doğru birime yönlendirilir. Mümkünse başvuru öncesinde kurum içi yazılı başvuru yapıp <strong>EBYS kayıt numarasını</strong> metne ekleyin. Genel süreç sıralaması için <a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Kademeli Başvuru Yol Haritası</a> belgesini inceleyebilirsiniz. <em>(CİMER/YÖK metinleri doğrudan ilgili üniversiteye yönlendirilebileceğinden, üçüncü kişi verilerini ve gereksiz kişisel yorumları eklemeyin.)</em></p>
+</blockquote>
+
+<pre class="code-block" data-lang="text"><code class="language-text">[Başvuru Kanalı: CİMER (cimer.gov.tr) / YÖK (yok.gov.tr — Bilgi Edinme ve Başvuru)]
+Başvuru Konusu: [Üniversite / Birim Adı] — [Kısa Konu: Örn. Yanıtsız Dilekçe /
+                Usulsüz Değerlendirme / Tekrarlayan Olumsuz Uygulama] İnceleme Talebi
+
+1. Başvuran Bilgisi ve Kurum İlişkisi:
+[Devlet / Vakıf] [Üniversite Adı], [Fakülte / Enstitü / Bölüm] bünyesinde
+[Öğrenci / Akademik Personel / İdari Personel / Bursiyer] olarak bulunmaktayım.
+İletişim E-posta: ad.soyad@ornek.edu.tr
+
+2. Önceki Kurum İçi Başvuru Kaydı (Varsa):
+- Tarih ve Birim: [GG.AA.YYYY — İlgili Birim / Rektörlük]
+- EBYS / Kayıt No: [Sayı No]
+- Durum: [Yanıt verilmedi (geçen süre: X gün) / Eksik veya gerekçesiz yanıt verildi]
+
+3. Olay Özeti (Kronolojik ve Yorumsuz):
+- [GG.AA.YYYY]: [Somut işlem veya olay 1 — varsa belge/e-posta/karar tarihi]
+- [GG.AA.YYYY]: [Somut işlem veya olay 2 — varsa tekrarlayan örüntü]
+- [GG.AA.YYYY]: [Mevzuat veya yönetmelik açısından tespit edilen aykırılık/eksiklik]
+
+4. İlgili Mevzuat / Politika Çerçevesi (Kısa Atıf):
+[Örn. 2547 sayılı Kanun ilgili hükümleri / 4982 sayılı Bilgi Edinme Hakkı Kanunu /
+6 Mart 2025 tarihli 2025/3 sayılı Cumhurbaşkanlığı Genelgesi / ilgili yönetmelik]
+
+5. Net ve Ölçülebilir Talep:
+1. Yukarıda belirtilen [işlem / cevapsız başvuru / etik veya idari inceleme
+   eksikliği] hakkında yetkili birimce denetim ve inceleme yapılmasını,
+2. [Örn. İlgili EBYS başvurumun yazılı ve gerekçeli biçimde yanıtlanması /
+   tarafsız idari inceleme başlatılması / sürecin YÖK tarafından izlenmesi],
+3. Yapılan işlem ve sonuç hakkında tarafıma yazılı bilgi verilmesini
+
+arz ederim.
+
+Tarih: [GG.AA.YYYY]
+Ad Soyad: [Ad Soyad]
+
+Eklenen Belgeler (varsa, PDF ve kişisel verilerden arındırılmış):
+1. [EBYS kayıt numaralı önceki dilekçe]
+2. [Kronolojik özet ve ilgili resmî yazışma / duyuru çıktıları]</code></pre>
+
+<hr>
+
+<h2 id="9-2547-sayılı-kanun-m-13b-4-görevlendirme-işlemine-ilişkin-yazılı-gerekçe-ve-yeniden-değerlendirme-talebi">9. <code>2547</code> Sayılı Kanun m. <code>13/b-4</code> Görevlendirme İşlemine İlişkin Yazılı Gerekçe ve Yeniden Değerlendirme Talebi <a class="heading-anchor" href="#9-2547-sayılı-kanun-m-13b-4-görevlendirme-işlemine-ilişkin-yazılı-gerekçe-ve-yeniden-değerlendirme-talebi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><strong>Not:</strong> İdari yargı dava açma süresi (<code>İYUK</code> kapsamında kural olarak tebliğden itibaren 60 gün) <strong>hak düşürücüdür</strong>. Kurum içi yeniden değerlendirme talebinin dava açma süresini nasıl etkilediğini (<code>İYUK m. 11</code>) bir avukat veya sendika hukuk birimiyle gecikmeden teyit edin.</p>
+</blockquote>
+
+<pre class="code-block" data-lang="text"><code class="language-text">T.C.
+[Üniversite Adı]
+[Rektörlük Makamı]&#x27;na
+
+Konu: 2547 Sayılı Kanun m. 13/b-4 Kapsamındaki Görevlendirme İşlemine İlişkin
+      Somut Hizmet Gereği Gerekçesi ve Yeniden Değerlendirme Talebi
+
+[Tarih: GG.AA.YYYY]
+
+Kurumunuz [Kadro Birimi / Fakülte / Bölüm Adı] bünyesinde [Unvan / Görev] olarak
+görev yapmaktayım. Tarafıma [Tebliğ Tarihi: GG.AA.YYYY] tarihinde tebliğ edilen
+[Yazı Tarih ve EBYS Sayı No] sayılı yazı ile 2547 sayılı Yükseköğretim Kanunu&#x27;nun
+13/b-4 maddesi uyarınca [Görevlendirilen Birim]&#x27;de [Süre / Süresiz] görevlendirilmeme
+karar verildiği bildirilmiştir.
+
+İlgili görevlendirme yazısında;
+1. Mevcut birimimdeki [ders, araştırma, laboratuvar veya idari hizmet] ihtiyacı,
+2. Görevlendirildiğim birimde uzmanlık alanıma ve kadro görev tanımıma uygun
+   somut kamu yararı / hizmet gereği,
+3. Görevlendirmenin başlangıç–bitiş süresi ve ölçütleri
+
+açıkça ortaya konulmamıştır. [Varsa önceki itiraz/sendikal/etik başvuru tarih ve
+kayıt numarası ile zamansal bağlantı notu: ...]
+
+İdare hukukunun kamu yararı, hizmet gerekleri, ölçülülük ve gerekçeli işlem
+ilkeleri çerçevesinde; söz konusu görevlendirme işleminin yeniden değerlendirilerek
+iptalini/kaldırılmasını, aksi hâlde görevlendirmenin somut hizmet gereği ve
+süresinin tarafıma yazılı olarak bildirilmesini arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: [Ad Soyad]
+Unvan / Sicil No: [Unvan / Sicil No]
+Kurumsal E-posta: ad.soyad@ornek.edu.tr
+İmza:
+
+Ekler:
+1. [Tebliğ edilen 13/b-4 görevlendirme yazısı kopyası]
+2. [Varsa önceki görevlendirme yazıları veya yürütülen ders/proje belgeleri]</code></pre>
+
+<hr>
+
+<h2 id="10-engelli-öğrenci-personel-makul-düzenleme-ve-erişilebilirlik-talebi-5378-27672-rg-6701-sayılı-kanun">10. Engelli Öğrenci / Personel Makul Düzenleme ve Erişilebilirlik Talebi (<code>5378</code> / <code>27672</code> RG / <code>6701</code> Sayılı Kanun) <a class="heading-anchor" href="#10-engelli-öğrenci-personel-makul-düzenleme-ve-erişilebilirlik-talebi-5378-27672-rg-6701-sayılı-kanun" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><strong>Önemli Not:</strong> Bu başvuru aynı zamanda <code>6701</code> sayılı TİHEK Kanunu <code>m. 17/2</code> uyarınca olası bir <strong>makul düzenleme yapmama suretiyle ayrımcılık</strong> başvurusu öncesinde <strong>muhataba ön başvuru</strong> (30 günlük bekleme süreci) işlevi görebilir. Öğrenciler için <strong><code>27672</code> RG <em>Yükseköğretim Kurumları Engelliler Danışma ve Koordinasyon Yönetmeliği</strong></em>, kamu personeli için <strong><code>657</code> s.K. <code>m. 53</code></strong>, tüm statüler için <strong><code>5378</code> sayılı Kanun</strong> ve <strong><code>6701</code> m. 5</strong> esas alınır. Başvurunun <strong>tarih ve EBYS kayıt numaralı</strong> teslim edilmesi önerilir.</p>
+</blockquote>
+
+<pre class="code-block" data-lang="text"><code class="language-text">T.C.
+[Üniversite Adı]
+[Rektörlük / Engelli Öğrenci Birimi / İlgili Fakülte veya Personel Daire Başkanlığı]&#x27;na
+
+Konu: 5378 Sayılı Kanun, 27672 RG Yönetmeliği ve 6701 Sayılı Kanun Kapsamında
+      Makul Düzenleme ve Erişilebilirlik Talebi
+
+[Tarih: GG.AA.YYYY]
+
+Kurumunuz [Fakülte / Enstitü / Bölüm / İdari Birim Adı] bünyesinde [Statü: Öğrenci /
+Akademik Personel / İdari Personel (`4/A`, `4/B`, `4/D`)] olarak [öğrenim görmekteyim /
+görev yapmaktayım]. [Ekte sunulan güncel engellilik / sağlık durumu raporu tarih ve
+özeti: ...] doğrultusunda, [eğitim-öğretim / sınav / çalışma] süreçlerine eşit
+koşullarda katılımımı sağlamak amacıyla makul düzenleme yapılmasına ihtiyaç
+duyulmaktadır.
+
+1. Mevcut Erişim / Uyarlama Engeli (Somut ve Tarihli):
+- [GG.AA.YYYY — Ders / Sınav / Laboratuvar / Çalışma Alanı / Dijital Portal]:
+  [Giderilmesi gereken somut engel — ör. okuyucu/işaretleyici/ek süre eksikliği,
+  ekran okuyucu uyumsuzluğu, erişilemeyen sınıf/asansör/çalışma alanı vb.]
+- [Varsa daha önce yapılan sözlü/yazılı taleplerin tarih ve kayıt numarası: ...]
+
+2. Talep Edilen Somut Makul Düzenlemeler:
+[5378 sayılı Engelliler Hakkında Kanun&#x27;un 14 ve 15. maddeleri / 14 Ağustos 2010
+tarihli ve 27672 sayılı Resmî Gazete Yönetmeliği (öğrenciler) / 657 sayılı Kanun
+m. 53 (engelli personel)] ve 6701 sayılı Kanun&#x27;un 5. maddesi kapsamında;
+1. [Örn. Sınavlarda ek süre, okuyucu/işaretleyici, büyük punto veya dijital uyumlu
+   soru kitapçığı sağlanması],
+2. [Örn. Ders materyalleri ve çevrim içi/EBYS platformlarının ekran okuyucu uyumlu
+   biçimde erişilebilir hâle getirilmesi],
+3. [Örn. Derslik / laboratuvar / çalışma yerinin fiziksel erişilebilirliğe uygun
+   olarak yeniden düzenlenmesi veya uygun birime geçici uyarlama yapılması],
+4. Düzenleme sürecinin ve alınan kararın tarafıma yazılı ve gerekçeli olarak
+   bildirilmesi
+
+hususunda gereğini arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: [Ad Soyad]
+Öğrenci / Sicil No: [Öğrenci veya Sicil No]
+Kurumsal E-posta: ad.soyad@ornek.edu.tr
+İmza:
+
+Ekler:
+1. [Güncel engellilik / sağlık kurulu raporu veya destek ihtiyacı belgesi]
+2. [Varsa önceki e-posta/dilekçe kayıtları ve ilgili sınav/görev programı]</code></pre>
+
+<hr>
+
+<h2 id="11-doğum-süt-veya-bakım-izni-sonrası-görev-ödenek-veya-akademik-hak-iadesi-talebi">11. Doğum, Süt veya Bakım İzni Sonrası Görev, Ödenek veya Akademik Hak İadesi Talebi <a class="heading-anchor" href="#11-doğum-süt-veya-bakım-izni-sonrası-görev-ödenek-veya-akademik-hak-iadesi-talebi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><strong>Önemli Not:</strong> Statüye göre <strong><code>657</code> sayılı Kanun <code>m. 104</code> (analık/süt izni) ve <code>m. 108</code> (aylıksız izin)</strong>, lisansüstü eğitimde doğum sonrası <strong>ek süre</strong> hükümleri, iş/sözleşme rejiminde <strong><code>4857</code> / <code>6098</code> TBK <code>m. 417</code></strong> ve cinsiyet/gebelik/annelik ayrımcılığı iddiasında <strong><code>6701</code> sayılı Kanun (<code>m. 3</code>, <code>m. 17/2</code>)</strong> dayanak oluşturur. Bu dilekçe, olası bir TİHEK ön başvurusu (30 günlük süre) öncesinde yazılı kayıt üretmek için de kullanılabilir.</p>
+</blockquote>
+
+<pre class="code-block" data-lang="text"><code class="language-text">T.C.
+[Üniversite Adı]
+[Rektörlük / İlgili Fakülte, Enstitü veya İnsan Kaynakları Birimi]&#x27;ne
+
+Konu: [Doğum / Analık / Süt / Bakım İzni] Sonrası Görev, Ödenek veya
+      Akademik Hak İadesi Talebi
+
+[Tarih: GG.AA.YYYY]
+
+Kurumunuz [Birim / Fakülte / Enstitü / Bölüm Adı] bünyesinde [Statü: Öğretim Elemanı /
+Araştırma Görevlisi / İdari Personel / Lisansüstü Öğrenci / Bursiyer] olarak
+[görev yapmaktayım / öğrenim görmekteyim].
+
+[Başlangıç – Bitiş Tarihleri: GG.AA.YYYY – GG.AA.YYYY] döneminde kullandığım
+[analık / doğum sonrası ücretsiz / süt / bakım izni] sonrasında [GG.AA.YYYY] tarihinde
+[göreve / öğrenime] dönüşüm gerçekleşmiştir. Ancak dönüş sonrasında aşağıdaki hak
+kayıpları / kısıtlamalarla karşılaşılmıştır:
+
+1. Somut Durum Özeti (Tarihli ve Belge Referanslı):
+- [GG.AA.YYYY]: [Örn. İzin öncesi kadro/ders/laboratuvar veya oda görevlendirmemin
+  gerekçesiz değiştirilmesi / uzak birime verilmesi]
+- [GG.AA.YYYY]: [Örn. Yasal süt izni saatlerinin uygulanmasına yönelik fiilî engel
+  veya ödenek/burs/sözleşme kesintisi]
+- [GG.AA.YYYY]: [Örn. İzin döneminin lisansüstü azami süre / proje teslim / atama
+  veya yükseltme faaliyet takviminden düşülmemesi]
+
+2. Hukuki Çerçeve ve Talep:
+Anayasa m. 10 (eşitlik ilkesi), [statüye göre: 657 sayılı Kanun m. 104 ve m. 108 /
+4857 sayılı İş Kanunu ve TBK m. 417 / ilgili Lisansüstü Yönetmelik] ve 6701 sayılı
+Kanun&#x27;un 3. maddesi kapsamında;
+1. İzin öncesindeki [görev tanımı, ders/araştırma sorumlulukları ve çalışma alanı]
+   haklarımın eski hâline iadesini (veya nesnel gerekçeli yazılı eşdeğer düzenleme
+   yapılmasını),
+2. [Süt izni kullanım takviminin / eksik ödenen ödenek veya bursun / sözleşme
+   haklarının] yasal çerçevede eksiksiz tanımlanmasını,
+3. İzin süresinin [lisansüstü azami süre / proje raporu / atama-yükseltme ve
+   performans değerlendirme takvimi] hesabında tarafıma dezavantaj oluşturmayacak
+   biçimde mahsup edilmesini (*ek süre / süre durdurma*),
+4. Yapılacak işlemin tarafıma yazılı ve gerekçeli olarak bildirilmesini
+
+arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: [Ad Soyad]
+Öğrenci / Sicil No: [Öğrenci veya Sicil No]
+Kurumsal E-posta: ad.soyad@ornek.edu.tr
+İmza:
+
+Ekler:
+1. [İzin onay yazısı ve işe/öğrenime dönüş dilekçesi / EBYS kayıt no]
+2. [İzin öncesi ders, görevlendirme, proje veya burs belgesi]
+3. [Varsa doğum/sağlık raporu veya ilgili yazışma özetleri]</code></pre>
+
+<hr>
+
+<h2 id="ilgili-belgeler">İlgili Belgeler <a class="heading-anchor" href="#ilgili-belgeler" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><a href="iletisim-ve-sinir-koyma-sablonlari.html">Pratik İletişim, Yazılı Teyit ve Sınır Koyma Şablonları</a></li>
+<li><a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Kademeli Başvuru Yol Haritası</a></li>
+<li><a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Hukuka Uygun Delil, Kayıt ve KVKK Rehberi</a></li>
+<li><a href="../arastirmalar/kdk-ve-tihek-emsal-kararlari.html">KDK ve TİHEK Emsal Kararları Raporu</a></li>
+<li><a href="../saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.html">Başvuru Başarı ve Başarısızlık Otopsisi</a></li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="danisman-ogrenci-mutabakat-metni.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Danışman–Öğrenci Çalışma ve Beklenti Mutabakatı</span></a><a class="pager-next" href="dogrulama-araclari/README.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Doğrulama Araçları</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-sınav-kâğıdı-değerlendirme-gerekçesi-ve-yeniden-inceleme-talebi">1. Sınav Kâğıdı / Değerlendirme Gerekçesi ve Yeniden İnceleme Talebi</a></li>
+<li class="toc-h2"><a href="#2-lisansüstü-danışman-değişikliği-talebi">2. Lisansüstü Danışman Değişikliği Talebi</a></li>
+<li class="toc-h2"><a href="#3-psikolojik-taciz-yıldırma-iddiasına-ilişkin-kurum-içi-inceleme-başvurusu">3. Psikolojik Taciz / Yıldırma İddiasına İlişkin Kurum İçi İnceleme Başvurusu</a></li>
+<li class="toc-h2"><a href="#4-4982-sayılı-kanun-kapsamında-bilgi-edinme-ve-evrak-akıbeti-sorgulama">4. 4982 Sayılı Kanun Kapsamında Bilgi Edinme ve Evrak Akıbeti Sorgulama</a></li>
+<li class="toc-h2"><a href="#5-kamu-denetçiliği-kurumu-kdk-ombudsmanlık-başvuru-iskeleti-6328-sayılı-kanun">5. Kamu Denetçiliği Kurumu (KDK / Ombudsmanlık) Başvuru İskeleti (6328 Sayılı Kanun)</a></li>
+<li class="toc-h2"><a href="#6-tihek-ayrımcılık-temelli-işyerinde-yıldırma-başvuru-iskeleti-6701-sayılı-kanun">6. TİHEK Ayrımcılık Temelli İşyerinde Yıldırma Başvuru İskeleti (6701 Sayılı Kanun)</a></li>
+<li class="toc-h2"><a href="#7-bilimsel-araştırma-ve-yayın-etiği-kurulu-haksız-yazarlık-emek-gaspı-başvuru-iskeleti-2547-m-53a">7. Bilimsel Araştırma ve Yayın Etiği Kurulu (Haksız Yazarlık / Emek Gaspı) Başvuru İskeleti (2547 m. 53/A)</a></li>
+<li class="toc-h2"><a href="#8-cimer-yök-yapılandırılmış-idari-başvuru-iskeleti">8. CİMER / YÖK Yapılandırılmış İdari Başvuru İskeleti</a></li>
+<li class="toc-h2"><a href="#9-2547-sayılı-kanun-m-13b-4-görevlendirme-işlemine-ilişkin-yazılı-gerekçe-ve-yeniden-değerlendirme-talebi">9. 2547 Sayılı Kanun m. 13/b-4 Görevlendirme İşlemine İlişkin Yazılı Gerekçe ve Yeniden Değerlendirme Talebi</a></li>
+<li class="toc-h2"><a href="#10-engelli-öğrenci-personel-makul-düzenleme-ve-erişilebilirlik-talebi-5378-27672-rg-6701-sayılı-kanun">10. Engelli Öğrenci / Personel Makul Düzenleme ve Erişilebilirlik Talebi (5378 / 27672 RG / 6701 Sayılı Kanun)</a></li>
+<li class="toc-h2"><a href="#11-doğum-süt-veya-bakım-izni-sonrası-görev-ödenek-veya-akademik-hak-iadesi-talebi">11. Doğum, Süt veya Bakım İzni Sonrası Görev, Ödenek veya Akademik Hak İadesi Talebi</a></li>
+<li class="toc-h2"><a href="#ilgili-belgeler">İlgili Belgeler</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

@@ -4,8 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="akademik-ayna: Türkiye'de yükseköğretimde psikolojik taciz (mobbing) için doğrulanmış veriler, 30 anonim örüntü kodu, üniversite olgunluk ölçeri ve çevrimdışı tanı aracı.">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0F172A" id="meta-theme-color">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="akademik-ayna">
+  <meta property="og:title" content="akademik-ayna — Yükseköğretimde Yapısal Kök Nedenler ve Çözüm Portalı">
+  <meta property="og:description" content="Doğrulanmış resmî istatistikler, 30 anonim örüntü kodu, karar ağacı, bilgi sınavı, S1–S4 olgunluk ölçeri ve çevrimdışı tanı aracı.">
+  <meta property="og:image" content="./assets/hero-akademik-ayna.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="akademik-ayna — Yükseköğretimde Yapısal Kök Nedenler ve Çözüm Portalı">
+  <meta name="twitter:description" content="Doğrulanmış resmî istatistikler, 30 anonim örüntü kodu, S1–S4 olgunluk ölçeri ve %100 çevrimdışı tanı aracı.">
+  <meta name="twitter:image" content="./assets/hero-akademik-ayna.jpg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <title>akademik-ayna — Yükseköğretimde Yapısal Kök Nedenler ve Çözüm Portalı</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("akademik-ayna-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0B1220" : "#0F172A");
+      } catch (_e) {}
+    })();
+  </script>
   <style>
     :root {
       --navy: #0F172A;
@@ -32,6 +57,34 @@
       --text: #0F172A;
       --text-secondary: #334155;
       --text-muted: #475569;
+      --link-color: #0F766E;
+      --link-hover: #0F172A;
+      --topbar-bg: rgba(15, 23, 42, 0.96);
+      --note-bg: #FFFBEB;
+      --note-border: #FDE68A;
+      --note-text: #78350F;
+      --privacy-bg: #F0FDFA;
+      --privacy-border: #99F6E4;
+      --privacy-text: #134E4A;
+      --input-focus-bg: #FFFFFF;
+      --risk-kritik-bg: #FEE2E2;
+      --risk-kritik-text: #B91C1C;
+      --risk-yuksek-bg: #FEF3C7;
+      --risk-yuksek-text: #92400E;
+      --risk-orta-bg: #CCFBF1;
+      --risk-orta-text: #115E59;
+      --q-yes-text: #064E3B;
+      --q-mid-text: #78350F;
+      --q-no-text: #7F1D1D;
+      --ok-text: #064E3B;
+      --chart-grid: #E2E8F0;
+      --chart-axis: #94A3B8;
+      --chart-tick: #64748B;
+      --chart-value: #0F172A;
+      --chart-label: #334155;
+      --chart-miss-fill: #F1F5F9;
+      --chart-miss-stroke: #94A3B8;
+      --bar-navy: #0F172A;
       --radius: 14px;
       --radius-sm: 9px;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
@@ -39,6 +92,124 @@
       --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
       --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --navy: #F1F5F9;
+      --navy-soft: #E2E8F0;
+      --navy-muted: #CBD5E1;
+      --teal: #14B8A6;
+      --teal-dark: #5EEAD4;
+      --teal-soft: rgba(20, 184, 166, 0.2);
+      --teal-tint: rgba(20, 184, 166, 0.12);
+      --ivory: #0B1220;
+      --surface: #131E32;
+      --surface-alt: #0F192B;
+      --border: #334155;
+      --border-soft: #1E293B;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --amber-soft: rgba(245, 158, 11, 0.2);
+      --amber-tint: rgba(245, 158, 11, 0.12);
+      --danger: #F87171;
+      --danger-soft: rgba(239, 68, 68, 0.2);
+      --danger-tint: rgba(239, 68, 68, 0.12);
+      --success: #34D399;
+      --success-soft: rgba(16, 185, 129, 0.2);
+      --text: #E2E8F0;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --link-color: #5EEAD4;
+      --link-hover: #CCFBF1;
+      --topbar-bg: rgba(11, 18, 32, 0.94);
+      --note-bg: rgba(217, 119, 6, 0.14);
+      --note-border: rgba(245, 158, 11, 0.35);
+      --note-text: #FDE68A;
+      --privacy-bg: rgba(13, 148, 136, 0.14);
+      --privacy-border: rgba(45, 212, 191, 0.35);
+      --privacy-text: #CCFBF1;
+      --input-focus-bg: #16233A;
+      --risk-kritik-bg: rgba(239, 68, 68, 0.22);
+      --risk-kritik-text: #FCA5A5;
+      --risk-yuksek-bg: rgba(245, 158, 11, 0.22);
+      --risk-yuksek-text: #FCD34D;
+      --risk-orta-bg: rgba(20, 184, 166, 0.22);
+      --risk-orta-text: #5EEAD4;
+      --q-yes-text: #A7F3D0;
+      --q-mid-text: #FDE68A;
+      --q-no-text: #FECACA;
+      --ok-text: #A7F3D0;
+      --chart-grid: #243248;
+      --chart-axis: #64748B;
+      --chart-tick: #94A3B8;
+      --chart-value: #F1F5F9;
+      --chart-label: #CBD5E1;
+      --chart-miss-fill: #1A2740;
+      --chart-miss-stroke: #64748B;
+      --bar-navy: #60A5FA;
+      --shadow-sm: 0 1px 4px rgba(2, 6, 23, 0.4);
+      --shadow: 0 10px 26px rgba(2, 6, 23, 0.5);
+      --shadow-lg: 0 20px 44px rgba(2, 6, 23, 0.65);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --navy: #F1F5F9;
+        --navy-soft: #E2E8F0;
+        --navy-muted: #CBD5E1;
+        --teal: #14B8A6;
+        --teal-dark: #5EEAD4;
+        --teal-soft: rgba(20, 184, 166, 0.2);
+        --teal-tint: rgba(20, 184, 166, 0.12);
+        --ivory: #0B1220;
+        --surface: #131E32;
+        --surface-alt: #0F192B;
+        --border: #334155;
+        --border-soft: #1E293B;
+        --amber: #F59E0B;
+        --amber-dark: #D97706;
+        --amber-soft: rgba(245, 158, 11, 0.2);
+        --amber-tint: rgba(245, 158, 11, 0.12);
+        --danger: #F87171;
+        --danger-soft: rgba(239, 68, 68, 0.2);
+        --danger-tint: rgba(239, 68, 68, 0.12);
+        --success: #34D399;
+        --success-soft: rgba(16, 185, 129, 0.2);
+        --text: #E2E8F0;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+        --link-color: #5EEAD4;
+        --link-hover: #CCFBF1;
+        --topbar-bg: rgba(11, 18, 32, 0.94);
+        --note-bg: rgba(217, 119, 6, 0.14);
+        --note-border: rgba(245, 158, 11, 0.35);
+        --note-text: #FDE68A;
+        --privacy-bg: rgba(13, 148, 136, 0.14);
+        --privacy-border: rgba(45, 212, 191, 0.35);
+        --privacy-text: #CCFBF1;
+        --input-focus-bg: #16233A;
+        --risk-kritik-bg: rgba(239, 68, 68, 0.22);
+        --risk-kritik-text: #FCA5A5;
+        --risk-yuksek-bg: rgba(245, 158, 11, 0.22);
+        --risk-yuksek-text: #FCD34D;
+        --risk-orta-bg: rgba(20, 184, 166, 0.22);
+        --risk-orta-text: #5EEAD4;
+        --q-yes-text: #A7F3D0;
+        --q-mid-text: #FDE68A;
+        --q-no-text: #FECACA;
+        --ok-text: #A7F3D0;
+        --chart-grid: #243248;
+        --chart-axis: #64748B;
+        --chart-tick: #94A3B8;
+        --chart-value: #F1F5F9;
+        --chart-label: #CBD5E1;
+        --chart-miss-fill: #1A2740;
+        --chart-miss-stroke: #64748B;
+        --bar-navy: #60A5FA;
+        --shadow-sm: 0 1px 4px rgba(2, 6, 23, 0.4);
+        --shadow: 0 10px 26px rgba(2, 6, 23, 0.5);
+        --shadow-lg: 0 20px 44px rgba(2, 6, 23, 0.65);
+      }
     }
 
     *, *::before, *::after {
@@ -67,20 +238,20 @@
     }
 
     a {
-      color: var(--teal-dark);
+      color: var(--link-color);
       text-decoration-thickness: 1px;
       text-underline-offset: 2px;
     }
 
     a:hover {
-      color: var(--navy);
+      color: var(--link-hover);
     }
 
     .skip-link {
       position: absolute;
       left: -9999px;
       top: 0;
-      background: var(--navy);
+      background: #0F172A;
       color: #FFFFFF;
       padding: 10px 18px;
       z-index: 1000;
@@ -89,9 +260,10 @@
       text-decoration: none;
     }
 
-    .skip-link:focus {
+    .skip-link:focus,
+    .skip-link:focus-visible {
       left: 0;
-      outline: 3px solid var(--amber);
+      outline: 3px solid #F59E0B;
       outline-offset: 2px;
     }
 
@@ -112,7 +284,7 @@
       position: sticky;
       top: 0;
       z-index: 90;
-      background: rgba(15, 23, 42, 0.96);
+      background: var(--topbar-bg);
       border-bottom: 1px solid rgba(148, 163, 184, 0.22);
       color: #F8FAFC;
       backdrop-filter: blur(8px);
@@ -122,7 +294,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       min-height: 64px;
       padding: 10px 0;
       flex-wrap: wrap;
@@ -158,35 +330,67 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-wrap: wrap;
     }
 
     .nav-links a {
       color: #E2E8F0;
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 7px 11px;
+      padding: 6px 9px;
       border-radius: 8px;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .nav-links a:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
     }
 
     .nav-links a.nav-cta {
-      background: var(--teal);
+      background: #0D9488;
       color: #FFFFFF;
-      padding: 7px 13px;
+      padding: 6px 12px;
     }
 
     .nav-links a.nav-cta:hover {
       background: #0F766E;
       color: #FFFFFF;
     }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #5EEAD4;
+    }
+
+    .theme-toggle svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+    [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    :root:not([data-theme="dark"]) .theme-toggle .icon-sun { display: none; }
+    :root:not([data-theme="dark"]) .theme-toggle .icon-moon { display: block; }
 
     /* Hero Section */
     .hero {
@@ -275,7 +479,7 @@
     }
 
     .btn-primary {
-      background: var(--teal);
+      background: #0D9488;
       color: #FFFFFF;
       box-shadow: 0 6px 18px rgba(13, 148, 136, 0.35);
     }
@@ -286,12 +490,12 @@
     }
 
     .btn-amber {
-      background: var(--amber);
+      background: #D97706;
       color: #FFFFFF;
     }
 
     .btn-amber:hover {
-      background: var(--amber-dark);
+      background: #B45309;
       color: #FFFFFF;
     }
 
@@ -458,25 +662,134 @@
 
     /* Notice Banner */
     .note-bar {
-      background: var(--amber-tint);
-      border: 1px solid #FDE68A;
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
       border-left: 4px solid var(--amber);
       border-radius: var(--radius-sm);
       padding: 12px 16px;
       font-size: 0.87rem;
-      color: #78350F;
+      color: var(--note-text);
       margin-bottom: 22px;
     }
 
     .privacy-bar {
-      background: var(--teal-tint);
-      border: 1px solid #99F6E4;
+      background: var(--privacy-bg);
+      border: 1px solid var(--privacy-border);
       border-left: 4px solid var(--teal);
       border-radius: var(--radius-sm);
       padding: 12px 16px;
       font-size: 0.87rem;
-      color: #134E4A;
+      color: var(--privacy-text);
       margin-bottom: 22px;
+    }
+
+    /* Quick Portal Cards & Onboarding Steps */
+    .portal-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .portal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .portal-card.accent-amber { border-left-color: var(--amber); }
+    .portal-card.accent-navy { border-left-color: var(--navy); }
+
+    .portal-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--teal);
+      box-shadow: var(--shadow);
+      color: inherit;
+    }
+
+    .portal-card-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-dark);
+    }
+
+    .portal-card h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .portal-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 800;
+      background: var(--teal-tint);
+      border: 1px solid var(--privacy-border);
+      color: var(--teal-dark);
+    }
+
+    .step-card h3 {
+      margin: 0;
+      font-size: 1.04rem;
+      color: var(--navy);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .step-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-soft);
     }
 
     /* Charts Grid */
@@ -532,9 +845,9 @@
     }
 
     .chart-toggle[aria-pressed="true"] {
-      background: var(--navy);
+      background: #0F172A;
       color: #FFFFFF;
-      border-color: var(--navy);
+      border-color: #0D9488;
     }
 
     .svg-wrap {
@@ -557,6 +870,11 @@
     .chart-bar:focus {
       opacity: 0.86;
       outline: none;
+    }
+
+    .chart-bar:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
     }
 
     .chart-readout {
@@ -748,24 +1066,27 @@
     }
 
     .chip-btn[aria-pressed="true"] {
-      background: var(--navy);
+      background: #0F172A;
       color: #FFFFFF;
-      border-color: var(--navy);
+      border-color: #0D9488;
     }
 
     .chip-btn.chip-kritik[aria-pressed="true"] {
-      background: var(--danger);
-      border-color: var(--danger);
+      background: #B91C1C;
+      border-color: #B91C1C;
+      color: #FFFFFF;
     }
 
     .chip-btn.chip-yuksek[aria-pressed="true"] {
-      background: var(--amber-dark);
-      border-color: var(--amber-dark);
+      background: #B45309;
+      border-color: #B45309;
+      color: #FFFFFF;
     }
 
     .chip-btn.chip-orta[aria-pressed="true"] {
-      background: var(--teal-dark);
-      border-color: var(--teal-dark);
+      background: #0F766E;
+      border-color: #0F766E;
+      color: #FFFFFF;
     }
 
     .search-bar {
@@ -788,7 +1109,7 @@
     }
 
     .search-input:focus {
-      background: #FFFFFF;
+      background: var(--input-focus-bg);
       border-color: var(--teal);
     }
 
@@ -836,8 +1157,9 @@
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 7px;
-      background: var(--navy);
+      background: #0F172A;
       color: #FFFFFF;
+      border: 1px solid rgba(94, 234, 212, 0.25);
       letter-spacing: 0.02em;
     }
 
@@ -851,18 +1173,18 @@
     }
 
     .risk-kritik {
-      background: var(--danger-soft);
-      color: var(--danger);
+      background: var(--risk-kritik-bg);
+      color: var(--risk-kritik-text);
     }
 
     .risk-yuksek {
-      background: var(--amber-soft);
-      color: #92400E;
+      background: var(--risk-yuksek-bg);
+      color: var(--risk-yuksek-text);
     }
 
     .risk-orta_yuksek {
-      background: var(--teal-soft);
-      color: #115E59;
+      background: var(--risk-orta-bg);
+      color: var(--risk-orta-text);
     }
 
     .pattern-card h3 {
@@ -1025,19 +1347,19 @@
     .q-opt input[value="2"]:checked + label {
       background: var(--success-soft);
       border-color: var(--success);
-      color: #064E3B;
+      color: var(--q-yes-text);
     }
 
     .q-opt input[value="1"]:checked + label {
       background: var(--amber-soft);
       border-color: var(--amber);
-      color: #78350F;
+      color: var(--q-mid-text);
     }
 
     .q-opt input[value="0"]:checked + label {
       background: var(--danger-soft);
       border-color: var(--danger);
-      color: #7F1D1D;
+      color: var(--q-no-text);
     }
 
     .maturity-sidebar {
@@ -1093,10 +1415,10 @@
       color: var(--navy);
     }
 
-    .level-S1 .level-pill { background: var(--danger-soft); color: var(--danger); }
-    .level-S2 .level-pill { background: var(--amber-soft); color: #92400E; }
-    .level-S3 .level-pill { background: var(--teal-soft); color: #115E59; }
-    .level-S4 .level-pill { background: var(--success-soft); color: var(--success); }
+    .level-S1 .level-pill { background: var(--risk-kritik-bg); color: var(--risk-kritik-text); }
+    .level-S2 .level-pill { background: var(--risk-yuksek-bg); color: var(--risk-yuksek-text); }
+    .level-S3 .level-pill { background: var(--risk-orta-bg); color: var(--risk-orta-text); }
+    .level-S4 .level-pill { background: var(--success-soft); color: var(--q-yes-text); }
 
     .progress-segments {
       display: grid;
@@ -1188,7 +1510,7 @@
     .recs-list li.ok-item {
       border-left-color: var(--success);
       background: var(--teal-tint);
-      color: #064E3B;
+      color: var(--ok-text);
     }
 
     .recs-list strong {
@@ -1248,10 +1570,10 @@
 
     /* Footer */
     .site-footer {
-      background: var(--navy);
+      background: #0F172A;
       color: #CBD5E1;
       padding: 34px 0;
-      border-top: 4px solid var(--teal);
+      border-top: 4px solid #0D9488;
       font-size: 0.86rem;
     }
 
@@ -1319,7 +1641,9 @@
       .hero-grid,
       .charts-grid,
       .visual-strip,
-      .footer-grid {
+      .footer-grid,
+      .portal-strip,
+      .steps-grid {
         grid-template-columns: 1fr;
       }
       .hero {
@@ -1350,15 +1674,70 @@
       }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     @media print {
-      .topbar, .hero-actions, .filter-panel, .score-actions {
-        display: none;
+      :root, [data-theme="dark"] {
+        --ivory: #FFFFFF;
+        --surface: #FFFFFF;
+        --surface-alt: #F8FAFC;
+        --navy: #0F172A;
+        --text: #0F172A;
+        --text-secondary: #1E293B;
+        --text-muted: #475569;
+        --border: #CBD5E1;
+        --border-soft: #E2E8F0;
+        --chart-grid: #CBD5E1;
+        --chart-axis: #475569;
+        --chart-tick: #334155;
+        --chart-value: #0F172A;
+        --chart-label: #0F172A;
+      }
+      body {
+        background: #FFFFFF;
+        color: #0F172A;
+      }
+      .topbar, .skip-link, .hero-actions, .portal-strip, .filter-panel, .score-actions, .chart-toggle, .theme-toggle {
+        display: none !important;
+      }
+      .hero {
+        background: #FFFFFF;
+        color: #0F172A;
+        border-bottom: 2px solid #0F172A;
+        padding: 18px 0;
+      }
+      .hero h1, .hero h1 span, .hero-lead, .hero-meta, .hero-meta strong {
+        color: #0F172A;
+      }
+      .kpi-section {
+        margin-top: 12px;
+      }
+      .kpi-card, .chart-card, .pattern-card, .q-group, .score-card, .recs-card, .step-card, .module-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .site-footer {
+        background: #FFFFFF;
+        color: #0F172A;
+        border-top: 2px solid #0F172A;
+      }
+      .site-footer h2, .site-footer a {
+        color: #0F172A;
       }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#icerik">Ana içeriğe atla</a>
+  <a class="skip-link" href="#icerik">İçeriğe atla</a>
 
   <header class="topbar">
     <div class="container topbar-inner">
@@ -1377,8 +1756,28 @@
         <a href="#veri">Veri Panosu</a>
         <a href="#oruntu">Örüntü Gezgini</a>
         <a href="#olgunluk">Olgunluk Ölçeri</a>
+        <a href="./s/index.html">Tüm Dokümanlar</a>
+        <a href="./karar-agaci.html">Karar Ağacı</a>
+        <a href="./quiz.html">Bilgi Sınavı</a>
         <a href="#moduller">Modüller</a>
         <a class="nav-cta" href="./arac.html">🔒 Çevrimdışı Araç</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Koyu temaya geç" title="Açık / Koyu Tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <span id="theme-toggle-label">Tema</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -1390,7 +1789,7 @@
         <div>
           <div class="hero-eyebrow">
             <span class="hero-dot" aria-hidden="true"></span>
-            Açık Kaynak Araştırma &amp; Çözüm Portalı · v1.1
+            Açık Kaynak Araştırma &amp; Çözüm Portalı · v3.0
           </div>
           <h1>Kurumların kendi <span>yapısal boşluklarına</span> bakabilmesi için.</h1>
           <p class="hero-lead">
@@ -1398,8 +1797,10 @@
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="./arac.html">🔒 Çevrimdışı Günlük &amp; Tanı Aracı</a>
-            <a class="btn btn-amber" href="#olgunluk">Olgunluk Ölçeri (S1–S4)</a>
-            <a class="btn btn-ghost-light" href="#oruntu">30 Örüntü Kodu</a>
+            <a class="btn btn-amber" href="./karar-agaci.html">Hangi Yol? Karar Ağacı</a>
+            <a class="btn btn-ghost-light" href="./s/index.html">Tüm Dokümanlar &amp; Arama</a>
+            <a class="btn btn-ghost-light" href="./quiz.html">Bilgi Sınavı</a>
+            <a class="btn btn-ghost-light" href="#olgunluk">Olgunluk Ölçeri (S1–S4)</a>
             <a class="btn btn-ghost-light" href="https://github.com/bahattinyunus/akademik-ayna" target="_blank" rel="noopener noreferrer">GitHub Deposu ↗</a>
           </div>
           <div class="hero-meta">
@@ -1445,11 +1846,73 @@
             <div class="kpi-sub">Kurum içi, KDK, TİHEK, etik kurul, 13/b-4, engellilik/izin + <span id="kpi-iletisim">12</span> iletişim şablonu</div>
           </article>
         </div>
+
+        <nav class="portal-strip" aria-label="Hızlı portal araçları">
+          <a class="portal-card" href="./s/index.html">
+            <span class="portal-card-kicker">Arama &amp; Okuma Dizini</span>
+            <h3>Tüm Dokümanlar &amp; Arama</h3>
+            <p>Depodaki araştırma raporlarını, dilekçe iskeletlerini ve çözüm rehberlerini tek sayfada arayın ve okuyun.</p>
+          </a>
+          <a class="portal-card accent-amber" href="./karar-agaci.html">
+            <span class="portal-card-kicker">Adım Adım Yönlendirme</span>
+            <h3>Hangi Yol? Karar Ağacı</h3>
+            <p>Rolünüze ve yaşadığınız duruma göre uygun idari, hukuki ve destek kanallarını dakikalar içinde haritalayın.</p>
+          </a>
+          <a class="portal-card accent-navy" href="./quiz.html">
+            <span class="portal-card-kicker">Farkındalık &amp; Pekiştirme</span>
+            <h3>Bilgi Sınavı</h3>
+            <p>Mevzuat, delil ilkeleri ve yapısal çözüm mekanizmaları hakkındaki bilginizi etkileşimli sorularla sınayın.</p>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- HOW TO USE / FIRST 3 STEPS -->
+    <section id="nasil-kullanilir" class="section" aria-labelledby="nasil-kullanilir-baslik">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Hızlı Başlangıç</span>
+            <h2 id="nasil-kullanilir-baslik">Nasıl Kullanılır? İlk 3 Adım</h2>
+            <p>
+              İster bireysel bir süreci yapılandırmak ister bir birimin kurumsal risklerini değerlendirmek için aşağıdaki üç adımı takip edebilirsiniz.
+            </p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>Durumu ve Yolu Belirleyin</h3>
+            <p>Karar ağacıyla rolünüze uygun başvuru kanallarını görün, 30 anonim örüntü kodu gezgininde benzer yapısal dinamikleri inceleyin.</p>
+            <div class="step-links">
+              <a href="./karar-agaci.html">Hangi Yol? Karar Ağacı →</a>
+              <a href="#oruntu">30 Örüntü Kodu →</a>
+            </div>
+          </article>
+          <article class="step-card">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>Dokümanlara Ulaşın &amp; Kayıt Tutun</h3>
+            <p>Tüm rapor ve dilekçe şablonlarını arama dizininden bulun; olay günlüğünüzü veriler yalnızca tarayıcınızda kalacak şekilde çevrimdışı araçta tutun.</p>
+            <div class="step-links">
+              <a href="./s/index.html">Tüm Dokümanlar &amp; Arama →</a>
+              <a href="./arac.html">Çevrimdışı Araç →</a>
+            </div>
+          </article>
+          <article class="step-card">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>Kurumu Ölçün &amp; Bilginizi Sınayın</h3>
+            <p>12 soruluk S1–S4 olgunluk ölçeriyle biriminizin eylem planını Markdown olarak indirin; bilgi sınavıyla temel kavramları pekiştirin.</p>
+            <div class="step-links">
+              <a href="#olgunluk">Olgunluk Ölçeri →</a>
+              <a href="./quiz.html">Bilgi Sınavı →</a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- VERIFIED DATA DASHBOARD -->
-    <section id="veri" class="section">
+    <section id="veri" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <div>
@@ -1572,7 +2035,7 @@
     </section>
 
     <!-- INTERACTIVE PATTERN EXPLORER -->
-    <section id="oruntu" class="section section-alt">
+    <section id="oruntu" class="section">
       <div class="container">
         <div class="section-head">
           <div>
@@ -1618,7 +2081,7 @@
     </section>
 
     <!-- MATURITY SELF-ASSESSMENT -->
-    <section id="olgunluk" class="section">
+    <section id="olgunluk" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <div>
@@ -1674,7 +2137,7 @@
     </section>
 
     <!-- MODULE DIRECTORY -->
-    <section id="moduller" class="section section-alt">
+    <section id="moduller" class="section">
       <div class="container">
         <div class="section-head">
           <div>
@@ -1751,12 +2214,18 @@
           betikler, hesaplayıcılar ve bu web portalının kaynak kodları <strong>MIT Lisansı</strong> ile sunulmaktadır.
         </p>
         <div class="footer-links">
+          <a href="./s/index.html">Tüm Dokümanlar &amp; Arama</a>
+          <a href="./karar-agaci.html">Hangi Yol? Karar Ağacı</a>
+          <a href="./quiz.html">Bilgi Sınavı</a>
           <a href="./arac.html">Çevrimdışı Günlük Aracı</a>
           <a href="https://github.com/bahattinyunus/akademik-ayna" target="_blank" rel="noopener noreferrer">GitHub Deposu</a>
           <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lisans (CC BY-SA 4.0 &amp; MIT)</a>
           <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Katkı Rehberi</a>
           <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/sozluk-ve-sss.md" target="_blank" rel="noopener noreferrer">Sözlük ve SSS</a>
         </div>
+        <p style="margin-top:12px;color:#CCFBF1;font-size:0.83rem;">
+          <strong>Gizlilik: izleyici/çerez yok, veriler tarayıcıda kalır.</strong>
+        </p>
       </div>
       <div class="disclaimer-box">
         <strong>Açık Hukuki Bilgilendirme Notu:</strong> Bu portal ve bağlı depo içerikleri yalnızca yapısal analiz, farkındalık ve genel şablon sunumu amaçlıdır; <strong>hukuki veya tıbbi danışmanlık yerine geçmez</strong>. Gerçek kişi veya kurum hedef gösterilmez, kişisel veri (PII) toplanmaz veya saklanmaz. Somut uyuşmazlıklarda yetkili birime, baro adli yardımına veya uzman bir hukukçuya başvurunuz.
@@ -1895,7 +2364,7 @@
             y1: y,
             x2: W - padR,
             y2: y,
-            stroke: t === 0 ? "#94A3B8" : "#E2E8F0",
+            stroke: t === 0 ? "var(--chart-axis)" : "var(--chart-grid)",
             "stroke-width": t === 0 ? 1.5 : 1
           }));
           svg.appendChild(svgEl("text", {
@@ -1903,7 +2372,7 @@
             y: y + 4,
             "text-anchor": "end",
             "font-size": 10.5,
-            fill: "#64748B",
+            fill: "var(--chart-tick)",
             "font-family": "system-ui, sans-serif"
           }, fmtInt(valLabel)));
         }
@@ -1925,8 +2394,8 @@
               width: barW,
               height: missH,
               rx: 4,
-              fill: "#F1F5F9",
-              stroke: "#94A3B8",
+              fill: "var(--chart-miss-fill)",
+              stroke: "var(--chart-miss-stroke)",
               "stroke-dasharray": "4 3",
               "stroke-width": 1.2,
               class: "chart-bar",
@@ -1945,7 +2414,7 @@
               y: my - 5,
               "text-anchor": "middle",
               "font-size": 9.5,
-              fill: "#64748B",
+              fill: "var(--chart-tick)",
               "font-family": "system-ui, sans-serif"
             }, "veri yok"));
           } else {
@@ -1976,7 +2445,7 @@
               "text-anchor": "middle",
               "font-size": 9.5,
               "font-weight": 700,
-              fill: "#0F172A",
+              fill: "var(--chart-value)",
               "font-family": "system-ui, sans-serif"
             }, it.shortVal || fmtInt(it.value)));
           }
@@ -1987,7 +2456,7 @@
             "text-anchor": "middle",
             "font-size": 11,
             "font-weight": 600,
-            fill: "#334155",
+            fill: "var(--chart-label)",
             "font-family": "system-ui, sans-serif"
           }, it.label));
         });
@@ -2007,7 +2476,7 @@
               label: String(y),
               value: r.deger,
               shortVal: (r.deger >= 1000 ? (r.deger / 1000).toFixed(1).replace(".", ",") + "b" : String(r.deger)),
-              color: y === 2018 ? "#D97706" : (y === 2022 ? "#0F172A" : "#0D9488"),
+              color: y === 2018 ? "#D97706" : (y === 2022 ? "var(--bar-navy)" : "#0D9488"),
               detail: y + ": " + fmtInt(r.deger) + " mobbing başvurusu — " + r.not
             });
           } else {
@@ -2037,7 +2506,7 @@
               label: String(r.yil),
               value: r.toplam,
               shortVal: fmtInt(r.toplam),
-              color: r.yil === 2025 ? "#D97706" : (r.universite_pay ? "#0D9488" : "#0F172A"),
+              color: r.yil === 2025 ? "#D97706" : (r.universite_pay ? "#0D9488" : "var(--bar-navy)"),
               detail: r.yil + ": " + fmtInt(r.toplam) + " yeni başvuru" + (r.not ? " — " + r.not : "")
             };
           });
@@ -2112,7 +2581,7 @@
             y1: padT,
             x2: gx,
             y2: padT + rowH * axes.length - 6,
-            stroke: "#E2E8F0",
+            stroke: "var(--chart-grid)",
             "stroke-width": 1
           }));
           svg.appendChild(svgEl("text", {
@@ -2120,7 +2589,7 @@
             y: H - 10,
             "text-anchor": "middle",
             "font-size": 10.5,
-            fill: "#64748B",
+            fill: "var(--chart-tick)",
             "font-family": "system-ui, sans-serif"
           }, String(g)));
         }
@@ -2142,7 +2611,7 @@
             "text-anchor": "end",
             "font-size": 11.5,
             "font-weight": 700,
-            fill: "#0F172A",
+            fill: "var(--chart-value)",
             "font-family": "system-ui, sans-serif"
           }, axis + " · " + AXIS_LABELS[axis]));
 
@@ -2192,7 +2661,7 @@
             "text-anchor": "start",
             "font-size": 11,
             "font-weight": 700,
-            fill: "#334155",
+            fill: "var(--chart-label)",
             "font-family": "system-ui, sans-serif"
           }, stats.toplam + " kod"));
         });
@@ -2698,12 +3167,101 @@
         updateMaturityUI();
       }
 
+      /* ---------------- THEME TOGGLE ---------------- */
+      var THEME_KEY = "akademik-ayna-theme";
+
+      function getCurrentTheme() {
+        var attr = document.documentElement.getAttribute("data-theme");
+        if (attr === "dark" || attr === "light") return attr;
+        try {
+          if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            return "dark";
+          }
+        } catch (_e) {}
+        return "light";
+      }
+
+      function applyTheme(theme, persist) {
+        var next = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+
+        var metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) {
+          metaTheme.setAttribute("content", next === "dark" ? "#0B1220" : "#0F172A");
+        }
+
+        var btn = document.getElementById("theme-toggle");
+        var lbl = document.getElementById("theme-toggle-label");
+        if (btn) {
+          var isDark = next === "dark";
+          btn.setAttribute("aria-pressed", String(isDark));
+          btn.setAttribute("aria-label", isDark ? "Açık temaya geç" : "Koyu temaya geç");
+          if (lbl) lbl.textContent = isDark ? "Açık" : "Koyu";
+        }
+
+        if (persist) {
+          try {
+            localStorage.setItem(THEME_KEY, next);
+          } catch (_e) {}
+        }
+      }
+
+      function initThemeToggle() {
+        applyTheme(getCurrentTheme(), false);
+
+        var btn = document.getElementById("theme-toggle");
+        if (btn) {
+          btn.addEventListener("click", function () {
+            var next = getCurrentTheme() === "dark" ? "light" : "dark";
+            applyTheme(next, true);
+          });
+        }
+
+        try {
+          if (window.matchMedia) {
+            var mq = window.matchMedia("(prefers-color-scheme: dark)");
+            var onChange = function (e) {
+              var saved = null;
+              try { saved = localStorage.getItem(THEME_KEY); } catch (_err) {}
+              if (saved !== "dark" && saved !== "light") {
+                applyTheme(e.matches ? "dark" : "light", false);
+              }
+            };
+            if (typeof mq.addEventListener === "function") {
+              mq.addEventListener("change", onChange);
+            }
+          }
+        } catch (_e) {}
+      }
+
+      /* ---------------- SERVICE WORKER ---------------- */
+      function registerServiceWorker() {
+        try {
+          if (!("serviceWorker" in navigator)) return;
+          var proto = window.location.protocol;
+          var host = window.location.hostname;
+          var isAllowedOrigin =
+            proto === "https:" ||
+            host === "localhost" ||
+            host === "127.0.0.1";
+          if (!isAllowedOrigin) return;
+
+          window.addEventListener("load", function () {
+            try {
+              navigator.serviceWorker.register("./sw.js").catch(function () {});
+            } catch (_e) {}
+          });
+        } catch (_e) {}
+      }
+
       /* ---------------- INIT ---------------- */
+      initThemeToggle();
       hydrateKPIs();
       renderCharts();
       renderStudiesTable();
       initPatternControls();
       initMaturityForm();
+      registerServiceWorker();
     })();
   </script>
 </body>

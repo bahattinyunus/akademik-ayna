@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bu atölye; öğretim elemanları, tez danışmanları, proje ve laboratuvar yürütücülerinin yüksek akademik standardı korurken güç asimetrisine bağlı mobbing ve etik ihlal risklerini azaltan…">
+  <title>Etik Mentorluk, Şeffaf Değerlendirme ve Danışmanlık Modülü (90 Dakika) — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Eğitim ve Atölye</span><span aria-hidden="true">/</span><span>Etik Mentorluk, Şeffaf Değerlendirme ve Danışmanlık Modülü (90 Dakika)</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Eğitim ve Atölye</span>
+            <span class="source-pill">egitim-ve-atolye/etik-mentorluk-ve-danismanlik-modulu.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-neden-şimdi-kısa-kanıt-temeli">1. Neden Şimdi? (Kısa Kanıt Temeli)</a></li>
+<li class="toc-h2"><a href="#2-dakika-dakika-atölye-planı-90-dakika">2. Dakika Dakika Atölye Planı (90 Dakika)</a></li>
+<li class="toc-h2"><a href="#3-bölüm-1-yapıcı-akademik-eleştiri-vs-aşağılama-0822-dk">3. Bölüm 1: Yapıcı Akademik Eleştiri vs. Aşağılama (08–22 dk)</a></li>
+<li class="toc-h3"><a href="#31-sbi-durum-davranış-etki-geri-bildirim-kalıbı">3.1. SBI (Durum – Davranış – Etki) Geri Bildirim Kalıbı</a></li>
+<li class="toc-h3"><a href="#32-karşılaştırmalı-dil-dönüşüm-tablosu">3.2. Karşılaştırmalı Dil Dönüşüm Tablosu</a></li>
+<li class="toc-h3"><a href="#33-hızlı-ikili-alıştırma-6-dakika">3.3. Hızlı İkili Alıştırma (6 Dakika)</a></li>
+<li class="toc-h2"><a href="#4-bölüm-2-rubrik-kalibrasyonu-egzersizi-2240-dk">4. Bölüm 2: Rubrik Kalibrasyonu Egzersizi (22–40 dk)</a></li>
+<li class="toc-h3"><a href="#41-kurgusal-değerlendirme-metni-egzersiz-örneği">4.1. Kurgusal Değerlendirme Metni (Egzersiz Örneği)</a></li>
+<li class="toc-h3"><a href="#42-kalibrasyon-puan-tablosu">4.2. Kalibrasyon Puan Tablosu</a></li>
+<li class="toc-h3"><a href="#43-grup-kıyaslama-ve-uzlaşı-kuralları-85-dk">4.3. Grup Kıyaslama ve Uzlaşı Kuralları (8+5 dk)</a></li>
+<li class="toc-h2"><a href="#5-bölüm-3-danışmanlık-sınırları-ve-zamanında-geri-dönüş-4055-dk">5. Bölüm 3: Danışmanlık Sınırları ve Zamanında Geri Dönüş (40–55 dk)</a></li>
+<li class="toc-h3"><a href="#51-örnek-danışmanlık-beklenti-ve-geri-dönüş-taahhütleri-sla">5.1. Örnek Danışmanlık Beklenti ve Geri Dönüş Taahhütleri (SLA)</a></li>
+<li class="toc-h3"><a href="#52-eş-danışmanlık-ve-sürtünmesiz-değişikliği-desteklemek">5.2. Eş-Danışmanlık ve Sürtünmesiz Değişikliği Desteklemek</a></li>
+<li class="toc-h3"><a href="#53-öz-değerlendirme-kontrolü-2-dakika">5.3. Öz Değerlendirme Kontrolü (2 Dakika)</a></li>
+<li class="toc-h2"><a href="#6-bölüm-4-credit-icmje-yazarlık-müzakere-egzersizi-5578-dk">6. Bölüm 4: CRediT / ICMJE Yazarlık Müzakere Egzersizi (55–78 dk)</a></li>
+<li class="toc-h3"><a href="#61-icmje-yazarlık-ölçütleri-4-koşulun-tamamı-gerekir">6.1. ICMJE Yazarlık Ölçütleri (4 Koşulun Tamamı Gerekir)</a></li>
+<li class="toc-h3"><a href="#62-credit-contributor-roles-taxonomy-ansiniso-z39104-2022-14-standart-rol">6.2. CRediT (Contributor Roles Taxonomy, ANSI/NISO Z39.104-2022) — 14 Standart Rol</a></li>
+<li class="toc-h3"><a href="#63-uygulamalı-kurgusal-müzakere-vakası-13-dk-grup-10-dk-paylaşım">6.3. Uygulamalı Kurgusal Müzakere Vakası (13 dk Grup + 10 dk Paylaşım)</a></li>
+<li class="toc-h3"><a href="#64-proje-başı-yazarlık-ve-katkı-mutabakatı-kontrol-listesi">6.4. Proje Başı Yazarlık ve Katkı Mutabakatı Kontrol Listesi</a></li>
+<li class="toc-h2"><a href="#7-kolaylaştırıcı-notları">7. Kolaylaştırıcı Notları</a></li>
+<li class="toc-h3"><a href="#71-sık-karşılaşılan-savunmacı-tepkiler-ve-yapıcı-yanıtlar">7.1. Sık Karşılaşılan Savunmacı Tepkiler ve Yapıcı Yanıtlar</a></li>
+<li class="toc-h3"><a href="#72-oturum-yönetimi-ve-uyarlama-ipuçları">7.2. Oturum Yönetimi ve Uyarlama İpuçları</a></li>
+</ul></details>
+          <h1 id="etik-mentorluk-şeffaf-değerlendirme-ve-danışmanlık-modülü-90-dakika">Etik Mentorluk, Şeffaf Değerlendirme ve Danışmanlık Modülü (90 Dakika) <a class="heading-anchor" href="#etik-mentorluk-şeffaf-değerlendirme-ve-danışmanlık-modülü-90-dakika" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<p>Bu atölye; öğretim elemanları, tez danışmanları, proje ve laboratuvar yürütücülerinin <strong>yüksek akademik standardı korurken güç asimetrisine bağlı mobbing ve etik ihlal risklerini azaltan</strong> somut yönetim ve iletişim araçlarını uygulamalı olarak deneyimlemeleri için tasarlanmıştır.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Bilgi</th><th style="text-align:left">Detay</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Hedef Kitle</strong></td><td style="text-align:left">Öğretim üyeleri, öğretim görevlileri, tez danışmanları, TÜBİTAK/BAP proje ve laboratuvar yürütücüleri</td></tr>
+<tr><td style="text-align:left"><strong>Süre</strong></td><td style="text-align:left"><strong>90 dakika</strong> (yüz yüze veya etkileşimli çevrim içi çalıştay)</td></tr>
+<tr><td style="text-align:left"><strong>Önerilen Grup</strong></td><td style="text-align:left">10–24 katılımcı (küçük masalarda 3–4 kişilik kalibrasyon/müzakere grupları)</td></tr>
+<tr><td style="text-align:left"><strong>Gerekli Materyaller</strong></td><td style="text-align:left">Örnek rubrik sayfası, 1 kurgusal proje özeti (kalibrasyon için), 1 kurgusal yazarlık vakası ve CRediT rol kartları</td></tr>
+<tr><td style="text-align:left"><strong>Dayanak Belgeler</strong></td><td style="text-align:left"><a href="../arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a> · <a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a> · <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Değişiklik Protokolü</a></td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="1-neden-şimdi-kısa-kanıt-temeli">1. Neden Şimdi? (Kısa Kanıt Temeli) <a class="heading-anchor" href="#1-neden-şimdi-kısa-kanıt-temeli" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><em><strong>Nature</em> 2019 Küresel Doktora Anketi (<em>n</em> = 6.320):</strong> Katılımcıların <strong>%21</strong>'i zorbalık yaşadığını, bu vakaların <strong>%48</strong>'inde failin danışman veya proje yürütücüsü olduğunu; <strong>%36</strong>'sı anksiyete/depresyon nedeniyle yardım aradığını ve <strong>%49</strong>'u kurumlarında "uzun çalışma saatleri kültürü" bulunduğunu bildirmiştir.</li>
+<li><em><strong>Nature</em> 2022 Lisansüstü Anketi (<em>n</em> = 3.253):</strong> Programdan genel memnuniyet <strong>%71</strong>'den <strong>%62</strong>'ye gerilemiş; yaklaşık <strong>%68</strong>'i sağlıklı iş-yaşam dengesini korumakta zorlandığını ifade etmiştir.</li>
+<li><strong>Türkiye Bağlamı (EBSAM 2021, <em>n</em> = 1.122):</strong> 50/d statüsündeki araştırma görevlilerinin <strong>%91,8</strong>'i doktora sonrası işsizlik kaygısı, <strong>%86,1</strong>'i odaklanamama ve <strong>%81,3</strong>'ü özlük haklarından memnuniyetsizlik bildirmiştir. Güvencesiz kadro ve yürütücüye bağlı bursiyerlik (5510 m. 5/b) ortamında <strong>belirsiz beklenti, keyfi notlandırma ve sözlü yazarlık vaatleri</strong>, kasıtlı olmasa dahi ağır bir güç baskısı üretmektedir.</li>
+<li><strong>Yönetim Sorumluluğu:</strong> <code>2025/3</code> sayılı Cumhurbaşkanlığı Genelgesi (6 Mart 2025), psikolojik tacizin önlenmesinde birincil sorumluluğun yönetimlerde olduğunu ve farkındalık eğitimlerinin önemini vurgular.</li>
+</ul>
+
+<blockquote>
+<p><strong>Ana Mesaj:</strong> Bu atölye "akademik standartları düşürmek" için değil; <strong>standartları görünür, adil, ölçülebilir ve denetlenebilir hâle getirerek</strong> hem öğrenciyi hem de danışmanı/yürütücüyü keyfiyet ve itibar riskinden korumak için tasarlanmıştır.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="2-dakika-dakika-atölye-planı-90-dakika">2. Dakika Dakika Atölye Planı (90 Dakika) <a class="heading-anchor" href="#2-dakika-dakika-atölye-planı-90-dakika" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">Zaman</th><th style="text-align:center">Süre</th><th style="text-align:left">Modül Bölümü</th><th style="text-align:left">Yöntem</th><th style="text-align:left">Somut Çıktı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center"><strong>00–08</strong></td><td style="text-align:center">8 dk</td><td style="text-align:left"><strong>Açılış, Güvenli Alan ve Kanıt Özeti</strong></td><td style="text-align:left">Mini sunum + veri paylaşımı</td><td style="text-align:left">"Niyet değil yapı" çerçevesi ve atölye sözleşmesi</td></tr>
+<tr><td style="text-align:center"><strong>08–22</strong></td><td style="text-align:center">14 dk</td><td style="text-align:left"><strong>Yapıcı Akademik Eleştiri vs. Aşağılama (<code>OA-04</code>)</strong></td><td style="text-align:left">Dil dönüşüm tablosu + ikili alıştırma</td><td style="text-align:left">SBI kalıbıyla 3 sert yorumun yapıcı eleştiriye çevrilmesi</td></tr>
+<tr><td style="text-align:center"><strong>22–40</strong></td><td style="text-align:center">18 dk</td><td style="text-align:left"><strong>Rubrik Kalibrasyonu Egzersizi (<code>OA-01</code>)</strong></td><td style="text-align:left">Bireysel puanlama (5 dk) + grup kıyaslaması (8 dk) + özet (5 dk)</td><td style="text-align:left">Puanlama sapmalarının görünür kılınması ve gerekçe standardı</td></tr>
+<tr><td style="text-align:center"><strong>40–55</strong></td><td style="text-align:center">15 dk</td><td style="text-align:left"><strong>Danışmanlık Sınırları ve Zamanında Geri Dönüş (<code>OA-02</code>, <code>OA-03</code>, <code>OA-05</code>)</strong></td><td style="text-align:left">Sunum + öz kontrol listesi</td><td style="text-align:left">Geri dönüş SLA'sı, kapsam sınırı ve dönemlik tutanak mutabakatı</td></tr>
+<tr><td style="text-align:center"><strong>55–78</strong></td><td style="text-align:center">23 dk</td><td style="text-align:left"><strong>CRediT / ICMJE Yazarlık Müzakere Egzersizi (<code>OA-06</code>, <code>AA-03</code>)</strong></td><td style="text-align:left">Küçük grup vaka müzakeresi (13 dk) + genel değerlendirme (10 dk)</td><td style="text-align:left">5 kişilik kurgusal makale için yazılı yazarlık ve rol tablosu</td></tr>
+<tr><td style="text-align:center"><strong>78–90</strong></td><td style="text-align:center">12 dk</td><td style="text-align:left"><strong>Kişisel Taahhüt ve Anonim Değerlendirme</strong></td><td style="text-align:left">Bireysel aksiyon seçimi + kapanış anketi</td><td style="text-align:left">Önümüzdeki dönem uygulanacak 2 somut adım</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="3-bölüm-1-yapıcı-akademik-eleştiri-vs-aşağılama-0822-dk">3. Bölüm 1: Yapıcı Akademik Eleştiri vs. Aşağılama (08–22 dk) <a class="heading-anchor" href="#3-bölüm-1-yapıcı-akademik-eleştiri-vs-aşağılama-0822-dk" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Güçlü akademik eleştiri <strong>sert, ayrıntılı ve dürüst</strong> olabilir; ancak her zaman <strong>işe/veriye/yönteme</strong> yönelir ve öğrencinin sonraki adımda neyi düzelteceğini gösterir. Aşağılama ise kişiyi, zekâyı veya aidiyeti hedef alır.</p>
+
+<h3 id="31-sbi-durum-davranış-etki-geri-bildirim-kalıbı">3.1. SBI (Durum – Davranış – Etki) Geri Bildirim Kalıbı <a class="heading-anchor" href="#31-sbi-durum-davranış-etki-geri-bildirim-kalıbı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Durum (Situation):</strong> <em>"Salı günkü seminer sunumunun 4. slaydında..."</em></li>
+<li><strong>Davranış / Çıktı (Behavior):</strong> <em>"...kontrol grubunun örneklem büyüklüğü ve hata payı belirtilmemiş..."</em></li>
+<li><strong>Etki ve Sonraki Adım (Impact / Action):</strong> <em>"...bu durum bulgunun güvenilirliğini değerlendirmeyi zorlaştırıyor. Revizyonda bu iki değeri ve yöntemsel sınırı ekler misin?"</em></li>
+</ul>
+
+<h3 id="32-karşılaştırmalı-dil-dönüşüm-tablosu">3.2. Karşılaştırmalı Dil Dönüşüm Tablosu <a class="heading-anchor" href="#32-karşılaştırmalı-dil-dönüşüm-tablosu" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kaçınılması Gereken (Kişi Odaklı / Aşağılayıcı)</th><th style="text-align:left">Yapıcı Akademik Eleştiri (Çıktı ve Çözüm Odaklı)</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><em>"Bu kadar basit şeyi bile anlamıyorsan burada ne işin var?"</em></td><td style="text-align:left"><em>"Bu kavramda temel bir boşluk var. Şu iki ön koşul başlığını gözden geçirip perşembe günü 10 dakika üzerinden geçelim."</em></td></tr>
+<tr><td style="text-align:left"><em>"Bu taslak çöp olmuş, tamamen baştan yaz."</em></td><td style="text-align:left"><em>"Yöntem bölümü araştırma sorusuyla örtüşmüyor; mevcut giriş korunabilir, ancak 3. bölümde veri analiz gerekçesini yeniden kurgulaman gerekiyor."</em></td></tr>
+<tr><td style="text-align:left"><em>"Hiç emek vermemişsin, umursamıyorsun."</em></td><td style="text-align:left"><em>"Teslim edilen metinde yalnızca 2 güncel kaynak var ve atıf biçimi tutarsız. Hedeflenen düzey için en az 8 hakemli kaynakla literatür karşılaştırması eklenmeli."</em></td></tr>
+<tr><td style="text-align:left"><em>"Senin zekân buna yetmez, kolay konu seç."</em></td><td style="text-align:left"><em>"Bu yöntem için ileri düzey istatistik deneyimi gerekiyor. Ek eğitim planlayalım mı, yoksa kapsamı mevcut zaman ve kaynakla uyumlu daraltalım mı?"</em></td></tr>
+<tr><td style="text-align:left"><em>"Herkesin önünde rezil oldun, biraz ciddiye al."</em></td><td style="text-align:left"><em>(Sınıf/lab içinde)</em>: <em>"Bu hesapta bir varsayım hatası görünüyor, tahtada birlikte kontrol edelim."</em> <em>(Sunum üslubu için)</em>: Özel görüşmede geri bildirim.</td></tr>
+<tr><td style="text-align:left"><em>"Geçen hafta söylemiştim, dinlemiyorsun."</em></td><td style="text-align:left"><em>"Önceki görüşmede kararlaştırdığımız sınır koşulları yeni grafikte yer almıyor; yanlış anlaşılma olmaması için revizyon maddelerini toplantı sonunda kısa e-postayla özetleyelim."</em></td></tr>
+</tbody>
+</table></div>
+
+<h3 id="33-hızlı-ikili-alıştırma-6-dakika">3.3. Hızlı İkili Alıştırma (6 Dakika) <a class="heading-anchor" href="#33-hızlı-ikili-alıştırma-6-dakika" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Çiftler aşağıdaki 3 ham yorumu SBI kalıbıyla yeniden yazar:</p>
+
+<ol>
+<li><em>"Literatür taraman yüzeysel, yüksek lisans seviyesine yakışmıyor."</em></li>
+<li><em>"Laboratuvarı hep batırıyorsun, cihazlara yaklaşma."</em></li>
+<li><em>"Sorulara cevap veremedin, belli ki projeyi başkası yapmış."</em></li>
+</ol>
+
+<hr>
+
+<h2 id="4-bölüm-2-rubrik-kalibrasyonu-egzersizi-2240-dk">4. Bölüm 2: Rubrik Kalibrasyonu Egzersizi (22–40 dk) <a class="heading-anchor" href="#4-bölüm-2-rubrik-kalibrasyonu-egzersizi-2240-dk" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Önceden ilan edilmemiş ölçütler (<code>OA-01</code>), aynı nitelikteki çalışmalara farklı notlar verilmesine ve savunma/itiraz süreçlerinde güven kaybına yol açar.</p>
+
+<h3 id="41-kurgusal-değerlendirme-metni-egzersiz-örneği">4.1. Kurgusal Değerlendirme Metni (Egzersiz Örneği) <a class="heading-anchor" href="#41-kurgusal-değerlendirme-metni-egzersiz-örneği" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Katılımcılara aşağıdaki kısa özeti dağıtın ve <a href="../cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a> ölçütleriyle <strong>bireysel olarak (5 dk)</strong> puanlamalarını isteyin (herhangi bir katılımcı diğerinin notunu görmez):</p>
+
+<blockquote>
+<p><strong>Kurgusal Öğrenci Proje Özeti:</strong> <em>"Bir üniversite kütüphanesinde öğrencilerin çalışma alanı doluluğunu tahmin etmek için 2 hafta boyunca günde 3 kez gözlem verisi topladım (n = 42 ölçüm). Amacım yoğun saatleri belirlemekti. Basit bir ortalama grafiği çizdim; hafta içi 14.00–17.00 arası doluluğun %85 üzerinde olduğunu buldum. Ancak sınav haftası verisi, hava durumu ve farklı kat ayrımı modele eklenmedi. Rapor düzenli başlıklarla yazılmış, 3 kaynakça verilmiş; fakat veri toplama yönteminin neden seçildiği açıklanmamış ve hata analizi yapılmamış. Sunumda 'neden 2 hafta yeterli?' sorusuna 'vaktim yetmedi' yanıtı verildi."</em></p>
+</blockquote>
+
+<h3 id="42-kalibrasyon-puan-tablosu">4.2. Kalibrasyon Puan Tablosu <a class="heading-anchor" href="#42-kalibrasyon-puan-tablosu" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Ölçüt</th><th style="text-align:center">Ağırlık</th><th style="text-align:center">Kendi Puanım (0–100)</th><th style="text-align:center">Grup Ortalaması</th><th style="text-align:center">En Düşük – En Yüksek</th><th style="text-align:left">Kısa Gerekçe (Rubrik İfadesiyle)</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Problem tanımı ve kapsam</strong></td><td style="text-align:center">%20</td><td style="text-align:center"><code>___</code></td><td style="text-align:center"><code>___</code></td><td style="text-align:center"><code>___ – ___</code></td><td style="text-align:left"></td></tr>
+<tr><td style="text-align:left"><strong>Yöntem ve teknik doğruluk</strong></td><td style="text-align:center">%30</td><td style="text-align:center"><code>___</code></td><td style="text-align:center"><code>___</code></td><td style="text-align:center"><code>___ – ___</code></td><td style="text-align:left"></td></tr>
+<tr><td style="text-align:left"><strong>Kanıt, veri ve analiz</strong></td><td style="text-align:center">%25</td><td style="text-align:center"><code>___</code></td><td style="text-align:center"><code>___</code></td><td style="text-align:center"><code>___ – ___</code></td><td style="text-align:left"></td></tr>
+<tr><td style="text-align:left"><strong>İletişim ve raporlama</strong></td><td style="text-align:center">%15</td><td style="text-align:center"><code>___</code></td><td style="text-align:center"><code>___</code></td><td style="text-align:center"><code>___ – ___</code></td><td style="text-align:left"></td></tr>
+<tr><td style="text-align:left"><strong>Zamanlama ve savunma</strong></td><td style="text-align:center">%10</td><td style="text-align:center"><code>___</code></td><td style="text-align:center"><code>___</code></td><td style="text-align:center"><code>___ – ___</code></td><td style="text-align:left"></td></tr>
+<tr><td style="text-align:left"><strong>Ağırlıklı Toplam</strong></td><td style="text-align:center"><strong>%100</strong></td><td style="text-align:center"><strong><code>___</code></strong></td><td style="text-align:center"><strong><code>___</code></strong></td><td style="text-align:center"><strong><code>___ – ___</code></strong></td><td style="text-align:left"></td></tr>
+</tbody>
+</table></div>
+
+<h3 id="43-grup-kıyaslama-ve-uzlaşı-kuralları-85-dk">4.3. Grup Kıyaslama ve Uzlaşı Kuralları (8+5 dk) <a class="heading-anchor" href="#43-grup-kıyaslama-ve-uzlaşı-kuralları-85-dk" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li>Kolaylaştırıcı tahtaya yalnızca en düşük ve en yüksek toplam puanı yazar.</li>
+<li><strong>15 puan ve üzeri sapma</strong> çıkan her ölçütte en düşük ve en yüksek puanı veren katılımcı, <strong>hangi yazılı rubrik ifadesine</strong> dayandığını 1'er dakikada açıklar.</li>
+<li><em>Çıkarım:</em> Rubrik olmadan aynı çalışmaya verilen 55 ile 82 arasındaki fark, öğrencinin emeğinden çok değerlendiricinin örtük beklentisini yansıtır.</li>
+<li><em>Kurumsal öneri:</em> Çok şubeli derslerde soru bazlı okuma, mümkün olan yazılılarda kör okuma ve not itirazlarında "yetersiz bulundu" yerine rubrik maddesine atıflı <strong>yazılı gerekçeli yanıt</strong> standardı benimsenmelidir.</li>
+</ul>
+
+<hr>
+
+<h2 id="5-bölüm-3-danışmanlık-sınırları-ve-zamanında-geri-dönüş-4055-dk">5. Bölüm 3: Danışmanlık Sınırları ve Zamanında Geri Dönüş (40–55 dk) <a class="heading-anchor" href="#5-bölüm-3-danışmanlık-sınırları-ve-zamanında-geri-dönüş-4055-dk" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Danışmanlık ilişkisinde en sık tıkanıklık yaratan iki uç vardır: <strong>(a)</strong> belirsiz ve yanıtsız süreçler (<code>OA-02</code>), <strong>(b)</strong> mesai/kapsam sınırı olmayan aşırı erişilebilirlik beklentisi (<code>OA-03</code>, <code>OA-05</code>).</p>
+
+<h3 id="51-örnek-danışmanlık-beklenti-ve-geri-dönüş-taahhütleri-sla">5.1. Örnek Danışmanlık Beklenti ve Geri Dönüş Taahhütleri (SLA) <a class="heading-anchor" href="#51-örnek-danışmanlık-beklenti-ve-geri-dönüş-taahhütleri-sla" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Süreç / Talep</th><th style="text-align:left">Önerilen Yazılı Standart</th><th style="text-align:left">Neyi Önler?</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Kısa idari / lojistik e-posta</strong></td><td style="text-align:left">Azami <strong>3–5 iş günü</strong> içinde yanıt <em>(yoğun dönemlerde otomatik "dönüş tarihi" bildirimi)</em></td><td style="text-align:left">Belirsizlik ve kaynak kilidi (<code>OA-02</code>)</td></tr>
+<tr><td style="text-align:left"><strong>Bölüm / tez taslağı geri bildirimi</strong></td><td style="text-align:left">Teslimden itibaren azami <strong>15–20 iş günü</strong> <em>(önceden takvimde işaretli)</em></td><td style="text-align:left">Süresiz bekletme ve mezuniyet gecikmesi (<code>OA-02</code>)</td></tr>
+<tr><td style="text-align:left"><strong>İletişim kanalı ve saatleri</strong></td><td style="text-align:left">Resmî e-posta / LMS öncelikli; acil iş güvenliği dışında <strong>mesai dışı anlık mesaj beklentisi yok</strong></td><td style="text-align:left">Sürekli erişilebilirlik baskısı (<code>OA-03</code>)</td></tr>
+<tr><td style="text-align:left"><strong>Görev kapsamı (bursiyer / Arş. Gör.)</strong></td><td style="text-align:left">Proje sözleşmesi ve laboratuvar görev matrisiyle sınırlı; kişisel/ticari işler kapsam dışı</td><td style="text-align:left">Angarya ve 5510 m. 13 belirsizliği (<code>OA-03</code>, <code>OA-05</code>)</td></tr>
+<tr><td style="text-align:left"><strong>Dönemlik tez izleme</strong></td><td style="text-align:left">Dönemde en az 1 kez kısa <strong>yazılı ilerleme tutanağı</strong> (tamamlanan iş + sonraki hedef + geri dönüş tarihi)</td><td style="text-align:left">Kapsamın sözlü ve keyfi değişimi (<code>OA-02</code>)</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="52-eş-danışmanlık-ve-sürtünmesiz-değişikliği-desteklemek">5.2. Eş-Danışmanlık ve Sürtünmesiz Değişikliği Desteklemek <a class="heading-anchor" href="#52-eş-danışmanlık-ve-sürtünmesiz-değişikliği-desteklemek" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Danışmanlar açısından <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Değişiklik Protokolü</a> "güven kaybı" değil <strong>yük paylaşımı ve koruma</strong> mekanizmasıdır:</p>
+
+<ul>
+<li>Eş-danışman veya bağımsız ikinci okuyucu, kör noktaları erken yakalar ve tatil/izin/yurtdışı dönemlerinde öğrenciyi tıkanmadan ilerletir.</li>
+<li>Danışman değişikliği bir kişisel başarısızlık ya da husumet konusu değil, araştırma yönelimi uyumlanması olarak görüldüğünde mevcut danışmanın da itibarı ve zamanı korunur.</li>
+<li>Eski danışmanın "onay/veto" yerine "bilgilendirme" konumunda olması ve sonraki jüride çıkar çatışması filtresi uygulanması profesyonel sınırı güçlendirir.</li>
+</ul>
+
+<h3 id="53-öz-değerlendirme-kontrolü-2-dakika">5.3. Öz Değerlendirme Kontrolü (2 Dakika) <a class="heading-anchor" href="#53-öz-değerlendirme-kontrolü-2-dakika" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Katılımcılar kendileri için sessizce işaretler:</p>
+
+<ul class="contains-task-list">
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Danışmanlık veya laboratuvar toplantılarında geri dönüş sürelerim yazılı olarak biliniyor mu?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Son 1 dönemde bir öğrenciden/bursiyerden araştırma dışı kişisel bir iş istedim mi?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> 50/d veya bursiyer bir araştırmacıyla konuşurken onun "hayır deme maliyetinin" yüksek olduğunu hesaba katıyor muyum?</li>
+</ul>
+
+<hr>
+
+<h2 id="6-bölüm-4-credit-icmje-yazarlık-müzakere-egzersizi-5578-dk">6. Bölüm 4: CRediT / ICMJE Yazarlık Müzakere Egzersizi (55–78 dk) <a class="heading-anchor" href="#6-bölüm-4-credit-icmje-yazarlık-müzakere-egzersizi-5578-dk" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Haksız yazarlık (<code>OA-06</code>, <code>AA-03</code>), <strong>YÖK / ÜAK Bilimsel Araştırma ve Yayın Etiği Yönergeleri m. 4/1-(e)</strong> kapsamında; aktif katkısı olmayanları yazar listesine eklemek (hediye/onursal yazarlık), aktif katkısı olanları dışlamak (hayalet yazarlık), sıralamayı gerekçesiz değiştirmek veya <strong>nüfuz kullanarak</strong> yazar listesine girmek şeklinde tanımlanır.</p>
+
+<h3 id="61-icmje-yazarlık-ölçütleri-4-koşulun-tamamı-gerekir">6.1. ICMJE Yazarlık Ölçütleri (4 Koşulun <strong>Tamamı</strong> Gerekir) <a class="heading-anchor" href="#61-icmje-yazarlık-ölçütleri-4-koşulun-tamamı-gerekir" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li>Çalışmanın tasarımına veya verilerin elde edilmesi, analizi ya da yorumlanmasına <strong>önemli katkı</strong>.</li>
+<li>Makalenin taslak olarak hazırlanması veya kritik entelektüel içerik bakımından <strong>gözden geçirilmesi</strong>.</li>
+<li>Yayımlanacak <strong>son sürümün onayı</strong>.</li>
+<li>Çalışmanın doğruluğu ve bütünlüğüne ilişkin <strong>hesap verebilirlik</strong> sorumluluğu.</li>
+</ol>
+
+<p><em>Tüm 4 ölçütü karşılamayan katkılar (ör. yalnızca dil kontrolü, rutin veri girişi, genel yönetim/bütçe imzası) yazarlık yerine <strong>Teşekkür (Acknowledgments)</strong> bölümünde anılır.</em></p>
+
+<h3 id="62-credit-contributor-roles-taxonomy-ansiniso-z39104-2022-14-standart-rol">6.2. CRediT (<em>Contributor Roles Taxonomy</em>, ANSI/NISO Z39.104-2022) — 14 Standart Rol <a class="heading-anchor" href="#62-credit-contributor-roles-taxonomy-ansiniso-z39104-2022-14-standart-rol" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Rol (İngilizce)</th><th style="text-align:left">Türkçe Karşılık</th><th style="text-align:left">Kısa Kapsam Notu</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Conceptualization</strong></td><td style="text-align:left">Kavramsallaştırma</td><td style="text-align:left">Fikir, araştırma sorusu ve amaç geliştirme</td></tr>
+<tr><td style="text-align:left"><strong>Data curation</strong></td><td style="text-align:left">Veri düzenleme</td><td style="text-align:left">Veri temizleme, etiketleme, meta veri ve arşivleme</td></tr>
+<tr><td style="text-align:left"><strong>Formal analysis</strong></td><td style="text-align:left">Biçimsel analiz</td><td style="text-align:left">İstatistiksel, matematiksel veya hesaplamalı çözümleme</td></tr>
+<tr><td style="text-align:left"><strong>Funding acquisition</strong></td><td style="text-align:left">Fon temini</td><td style="text-align:left">Proje/bütçe desteği sağlama <em>(tek başına yazarlık için yetersizdir)</em></td></tr>
+<tr><td style="text-align:left"><strong>Investigation</strong></td><td style="text-align:left">Araştırma / uygulama</td><td style="text-align:left">Deney, ölçüm veya saha verisi toplama</td></tr>
+<tr><td style="text-align:left"><strong>Methodology</strong></td><td style="text-align:left">Yöntem geliştirme</td><td style="text-align:left">Model, protokol veya deney tasarımı</td></tr>
+<tr><td style="text-align:left"><strong>Project administration</strong></td><td style="text-align:left">Proje yönetimi</td><td style="text-align:left">Koordinasyon ve yürütme takibi <em>(tek başına yazarlık için yetersizdir)</em></td></tr>
+<tr><td style="text-align:left"><strong>Resources</strong></td><td style="text-align:left">Kaynak sağlama</td><td style="text-align:left">Laboratuvar, cihaz, yazılım veya örnek temini <em>(tek başına yazarlık için yetersizdir)</em></td></tr>
+<tr><td style="text-align:left"><strong>Software</strong></td><td style="text-align:left">Yazılım geliştirme</td><td style="text-align:left">Kodlama, algoritma ve doğrulama</td></tr>
+<tr><td style="text-align:left"><strong>Supervision</strong></td><td style="text-align:left">Danışmanlık / gözetim</td><td style="text-align:left">Araştırma planlaması ve yürütülmesinde rehberlik</td></tr>
+<tr><td style="text-align:left"><strong>Validation</strong></td><td style="text-align:left">Doğrulama</td><td style="text-align:left">Sonuçların tekrar üretilebilirliği ve sağlamlık kontrolü</td></tr>
+<tr><td style="text-align:left"><strong>Visualization</strong></td><td style="text-align:left">Görselleştirme</td><td style="text-align:left">Grafik, tablo ve şekil hazırlama</td></tr>
+<tr><td style="text-align:left"><strong>Writing – original draft</strong></td><td style="text-align:left">İlk taslak yazımı</td><td style="text-align:left">Makalenin ana metnini oluşturma</td></tr>
+<tr><td style="text-align:left"><strong>Writing – review &amp; editing</strong></td><td style="text-align:left">Gözden geçirme ve düzenleme</td><td style="text-align:left">Kritik entelektüel revizyon ve metin düzenleme</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="63-uygulamalı-kurgusal-müzakere-vakası-13-dk-grup-10-dk-paylaşım">6.3. Uygulamalı Kurgusal Müzakere Vakası (13 dk Grup + 10 dk Paylaşım) <a class="heading-anchor" href="#63-uygulamalı-kurgusal-müzakere-vakası-13-dk-grup-10-dk-paylaşım" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>Bağlam:</strong> Bir TÜBİTAK/BAP araştırma projesinin çıktısı olarak yayımlanacak makale gönderime hazırlanmaktadır. Proje başında yazılı bir katkı protokolü <strong>yapılmamıştır</strong>. Beş kişinin fiili katkısı aşağıdadır:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kişi (Rol)</th><th style="text-align:left">Fiili Katkı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Katılımcı A (Doktora Öğrencisi)</strong></td><td style="text-align:left">Araştırma sorusunun geliştirilmesi, 8 aylık deney/veri toplama, istatistiksel analiz kodu, ilk taslak yazımı ve şekiller.</td></tr>
+<tr><td style="text-align:left"><strong>Katılımcı B (Proje Yürütücüsü / Danışman)</strong></td><td style="text-align:left">Fon temini, yöntem ve deney tasarımında haftalık yönlendirme, kritik entelektüel revizyon, son sürüm onayı ve sorumluluk üstlenme.</td></tr>
+<tr><td style="text-align:left"><strong>Katılımcı C (50/d Araştırma Görevlisi)</strong></td><td style="text-align:left">Verilerin temizlenmesi/düzenlenmesi, doğrulama testleri ve yöntem bölümünün ilk taslağının yazılması.</td></tr>
+<tr><td style="text-align:left"><strong>Katılımcı D (Lisans Proje Bursiyeri)</strong></td><td style="text-align:left">3 hafta boyunca hazır protokole göre rutin numune etiketleme ve tabloya aktarım; yazım ve revizyonda yer almadı.</td></tr>
+<tr><td style="text-align:left"><strong>Katılımcı E (Bölüm Yöneticisi)</strong></td><td style="text-align:left">Laboratuvar cihaz kullanım iznini ve idari yazışmaları imzaladı; araştırma verisine, analize veya taslak metne hiçbir entelektüel katkı sunmadı, ancak <em>"kurumsal gelenek gereği"</em> son yazar olarak eklenmek istiyor.</td></tr>
+</tbody>
+</table></div>
+
+<p><strong>Grup Görevi:</strong></p>
+
+<ol>
+<li>Her kişi için <strong>CRediT rollerini</strong> eşleştirin.</li>
+<li><strong>ICMJE 4 koşulunu</strong> kimler tam karşılıyor? Kimler yazar olmalı, kimler <em>Teşekkür</em> bölümünde anılmalı?</li>
+<li><strong>Katılımcı D'nin</strong> yazım aşamasında anlamlı katkı sunmak istemesi hâlinde hangi yol izlenmelidir?</li>
+<li><strong>Katılımcı E'nin</strong> talebine etik, profesyonel ve çatışmayı büyümeden yöneten <strong>yazılı yanıt</strong> cümlesi nedir?</li>
+<li>Bir sonraki projede bu belirsizliği en baştan önlemek için <strong>proje başı 4 maddelik mutabakat</strong> taslağı çıkarın.</li>
+</ol>
+
+<blockquote>
+<p><em>Kolaylaştırıcı İpucu (Çözüm Referansı):</em> Bu kurgusal tabloda A, B ve C (son sürüm onayı ve sorumlulukları tamamlandığında) ICMJE koşullarını karşılayan yazar adaylarıdır (ilk yazarlık için A'nın ana katkısı görünürdür). D yalnızca rutin veri aktarımı yaptıysa <em>Teşekkür</em> bölümünde anılır <em>(veya gelecekte yazarlığa hak kazanacaksa yazım/analiz sorumluluğu baştan planlanır)</em>. E'nin yalnızca idari imza ve kaynak erişimi sağlaması <strong>yazarlık hakkı doğurmaz</strong>; CRediT'teki <em>Resources</em> veya yönetim desteği tek başına ICMJE'yi karşılamadığı için E'ye <em>Teşekkür</em> bölümünde yer verilir. Hediye/onursal yazarlık baskısı <strong>YÖK/ÜAK Yayın Etiği Yönergesi m. 4/1-(e)</strong> ile çelişir.</p>
+</blockquote>
+
+<h3 id="64-proje-başı-yazarlık-ve-katkı-mutabakatı-kontrol-listesi">6.4. Proje Başı Yazarlık ve Katkı Mutabakatı Kontrol Listesi <a class="heading-anchor" href="#64-proje-başı-yazarlık-ve-katkı-mutabakatı-kontrol-listesi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul class="contains-task-list">
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Proje başlangıcında beklenen <strong>CRediT rolleri</strong> ve tahmini yazar sıralaması yazılı konuşuldu.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Sıralama veya kapsam değişikliğinin yalnızca <strong>somut katkı farkıyla ve tüm tarafların yazılı bilgisiyle</strong> güncelleneceği belirlendi.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Ham veri, kod (<code>git commit</code>) ve taslakların sürüm kontrollü ortak depoda tutulacağı kararlaştırıldı.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Anlaşmazlık durumunda başvurulacak bağımsız kanal (etik kurul / varsa <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlık</a>) biliniyor.</li>
+</ul>
+
+<hr>
+
+<h2 id="7-kolaylaştırıcı-notları">7. Kolaylaştırıcı Notları <a class="heading-anchor" href="#7-kolaylaştırıcı-notları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="71-sık-karşılaşılan-savunmacı-tepkiler-ve-yapıcı-yanıtlar">7.1. Sık Karşılaşılan Savunmacı Tepkiler ve Yapıcı Yanıtlar <a class="heading-anchor" href="#71-sık-karşılaşılan-savunmacı-tepkiler-ve-yapıcı-yanıtlar" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>"Biz kendi öğrenciliğimizde böyle sert yetiştik, güçlendik."</strong> → <em>"Zorluk ve yüksek akademik standart geliştiricidir; ancak araştırmalar kamusal aşağılama, güvencesizlik ve keyfi beklentinin öğrenmeyi değil kaygıyı ve beyin göçünü artırdığını gösteriyor. Hedefimiz çıtayı düşürmek değil, çıtayı şeffaf tutmak."</em></li>
+<li><strong>"Her şeyi yazılı tutanak ve rubriğe bağlamak güveni zedeler, bürokrasi yaratır."</strong> → <em>"Tersine, tek sayfalık dönemlik tutanak ve standart rubrik iki tarafı da yanlış anlamadan korur. İtiraz veya danışman değişikliği doğduğunda kişisel tartışma yerine nesnel kayıt konuşur."</em></li>
+<li><strong>"Yönetim bizden sayısal yayın baskısı yapıyor; zaman ayıramıyoruz."</strong> → <em>"Bu baskı çok gerçek ve yapısal. Bu yüzden bu atölye bireysel suçluluk üretmek için değil, erken aşamada yazılı mutabakat ve eş-danışmanlıkla sürtünme/revizyon maliyetini düşürmek için tasarlandı."</em></li>
+</ul>
+
+<h3 id="72-oturum-yönetimi-ve-uyarlama-ipuçları">7.2. Oturum Yönetimi ve Uyarlama İpuçları <a class="heading-anchor" href="#72-oturum-yönetimi-ve-uyarlama-ipuçları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Hiyerarşi hassasiyeti:</strong> Mümkünse bölüm başkanı/dekan ile aynı masada yeni araştırma görevlileri bulundurmayın; güç asimetrisi açık tartışmayı bastırır.</li>
+<li><strong>Çevrim içi uyarlama:</strong> Rubrik kalibrasyonu için anonim dijital anket, CRediT müzakeresi için 4 kişilik ara odalar (<em>breakout rooms</em>) kullanın.</li>
+<li><strong>Kapanış aksiyonu (78–90 dk):</strong> Her katılımcıdan tek bir kâğıda <em>"Gelecek dönem uygulayacağım 2 somut değişiklik"</em> (ör. ders izlencesine rubrik eklemek, dönemlik tez tutanağı başlatmak, proje başında CRediT tablosu imzalamak) yazması ve <a href="README.html">README değerlendirme sorularını</a> anonim doldurması istenir.</li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="README.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Eğitim ve Atölye Müfredatı (akademik-ayna)</span></a><a class="pager-next" href="oryantasyon-hak-ve-sinir-modulu.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Oryantasyon: Hak ve Sınır Modülü (60 Dakika)</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-neden-şimdi-kısa-kanıt-temeli">1. Neden Şimdi? (Kısa Kanıt Temeli)</a></li>
+<li class="toc-h2"><a href="#2-dakika-dakika-atölye-planı-90-dakika">2. Dakika Dakika Atölye Planı (90 Dakika)</a></li>
+<li class="toc-h2"><a href="#3-bölüm-1-yapıcı-akademik-eleştiri-vs-aşağılama-0822-dk">3. Bölüm 1: Yapıcı Akademik Eleştiri vs. Aşağılama (08–22 dk)</a></li>
+<li class="toc-h3"><a href="#31-sbi-durum-davranış-etki-geri-bildirim-kalıbı">3.1. SBI (Durum – Davranış – Etki) Geri Bildirim Kalıbı</a></li>
+<li class="toc-h3"><a href="#32-karşılaştırmalı-dil-dönüşüm-tablosu">3.2. Karşılaştırmalı Dil Dönüşüm Tablosu</a></li>
+<li class="toc-h3"><a href="#33-hızlı-ikili-alıştırma-6-dakika">3.3. Hızlı İkili Alıştırma (6 Dakika)</a></li>
+<li class="toc-h2"><a href="#4-bölüm-2-rubrik-kalibrasyonu-egzersizi-2240-dk">4. Bölüm 2: Rubrik Kalibrasyonu Egzersizi (22–40 dk)</a></li>
+<li class="toc-h3"><a href="#41-kurgusal-değerlendirme-metni-egzersiz-örneği">4.1. Kurgusal Değerlendirme Metni (Egzersiz Örneği)</a></li>
+<li class="toc-h3"><a href="#42-kalibrasyon-puan-tablosu">4.2. Kalibrasyon Puan Tablosu</a></li>
+<li class="toc-h3"><a href="#43-grup-kıyaslama-ve-uzlaşı-kuralları-85-dk">4.3. Grup Kıyaslama ve Uzlaşı Kuralları (8+5 dk)</a></li>
+<li class="toc-h2"><a href="#5-bölüm-3-danışmanlık-sınırları-ve-zamanında-geri-dönüş-4055-dk">5. Bölüm 3: Danışmanlık Sınırları ve Zamanında Geri Dönüş (40–55 dk)</a></li>
+<li class="toc-h3"><a href="#51-örnek-danışmanlık-beklenti-ve-geri-dönüş-taahhütleri-sla">5.1. Örnek Danışmanlık Beklenti ve Geri Dönüş Taahhütleri (SLA)</a></li>
+<li class="toc-h3"><a href="#52-eş-danışmanlık-ve-sürtünmesiz-değişikliği-desteklemek">5.2. Eş-Danışmanlık ve Sürtünmesiz Değişikliği Desteklemek</a></li>
+<li class="toc-h3"><a href="#53-öz-değerlendirme-kontrolü-2-dakika">5.3. Öz Değerlendirme Kontrolü (2 Dakika)</a></li>
+<li class="toc-h2"><a href="#6-bölüm-4-credit-icmje-yazarlık-müzakere-egzersizi-5578-dk">6. Bölüm 4: CRediT / ICMJE Yazarlık Müzakere Egzersizi (55–78 dk)</a></li>
+<li class="toc-h3"><a href="#61-icmje-yazarlık-ölçütleri-4-koşulun-tamamı-gerekir">6.1. ICMJE Yazarlık Ölçütleri (4 Koşulun Tamamı Gerekir)</a></li>
+<li class="toc-h3"><a href="#62-credit-contributor-roles-taxonomy-ansiniso-z39104-2022-14-standart-rol">6.2. CRediT (Contributor Roles Taxonomy, ANSI/NISO Z39.104-2022) — 14 Standart Rol</a></li>
+<li class="toc-h3"><a href="#63-uygulamalı-kurgusal-müzakere-vakası-13-dk-grup-10-dk-paylaşım">6.3. Uygulamalı Kurgusal Müzakere Vakası (13 dk Grup + 10 dk Paylaşım)</a></li>
+<li class="toc-h3"><a href="#64-proje-başı-yazarlık-ve-katkı-mutabakatı-kontrol-listesi">6.4. Proje Başı Yazarlık ve Katkı Mutabakatı Kontrol Listesi</a></li>
+<li class="toc-h2"><a href="#7-kolaylaştırıcı-notları">7. Kolaylaştırıcı Notları</a></li>
+<li class="toc-h3"><a href="#71-sık-karşılaşılan-savunmacı-tepkiler-ve-yapıcı-yanıtlar">7.1. Sık Karşılaşılan Savunmacı Tepkiler ve Yapıcı Yanıtlar</a></li>
+<li class="toc-h3"><a href="#72-oturum-yönetimi-ve-uyarlama-ipuçları">7.2. Oturum Yönetimi ve Uyarlama İpuçları</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

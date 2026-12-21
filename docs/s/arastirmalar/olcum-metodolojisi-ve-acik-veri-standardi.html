@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mevcut kampüs iklim anketi, 5 boyutlu (A–E) ve 25 kapalı uçlu 5&#x27;li Likert maddesi ile 3 isteğe bağlı açık uçlu yapısal sorudan oluşan bir erken uyarı aracıdır. Bu havuzun kurumsal karar…">
+  <title>Ölçüm Metodolojisi, k-Anonimlik Gizlilik Standardı ve Yıllık Şeffaflık Raporu Açık Veri Şeması — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araştırmalar ve Analizler</span><span aria-hidden="true">/</span><span>Ölçüm Metodolojisi, k-Anonimlik Gizlilik Standardı ve Yıllık Şeffaflık Raporu Açık Veri Şeması</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araştırmalar ve Analizler</span>
+            <span class="source-pill">arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#içindekiler">İçindekiler</a></li>
+<li class="toc-h2"><a href="#1-kampus-iklim-anketimd-için-psikometrik-doğrulama-ve-uygulama-rehberi">1. kampus-iklim-anketi.md İçin Psikometrik Doğrulama ve Uygulama Rehberi</a></li>
+<li class="toc-h3"><a href="#11-kapsam-geçerliği-content-validity">1.1. Kapsam Geçerliği (Content Validity)</a></li>
+<li class="toc-h3"><a href="#12-iç-tutarlılık-güvenirliği-cronbachs-alpha-ve-mcdonalds-omega">1.2. İç Tutarlılık Güvenirliği (Cronbach&#x27;s $\alpha$ ve McDonald&#x27;s $\omega$)</a></li>
+<li class="toc-h3"><a href="#13-test-tekrar-test-güvenirliği-zamansal-kararlılık">1.3. Test-Tekrar Test Güvenirliği (Zamansal Kararlılık)</a></li>
+<li class="toc-h3"><a href="#14-yapı-geçerliği-açımlayıcı-afa-ve-doğrulayıcı-faktör-analizi-dfa">1.4. Yapı Geçerliği: Açımlayıcı (AFA) ve Doğrulayıcı Faktör Analizi (DFA)</a></li>
+<li class="toc-h3"><a href="#15-uluslararası-ve-ulusal-ölçeklerle-eşleştirme-naq-r-ve-lipt-45">1.5. Uluslararası ve Ulusal Ölçeklerle Eşleştirme (NAQ-R ve LIPT-45)</a></li>
+<li class="toc-h3"><a href="#16-pilot-uygulama-ve-risk-skoru-iyileştirme-protokolü">1.6. Pilot Uygulama ve Risk Skoru İyileştirme Protokolü</a></li>
+<li class="toc-h2"><a href="#2-küçük-hücre-bastırma-ve-k-anonimlik-k-10-uygulama-protokolü">2. Küçük Hücre Bastırma ve k-Anonimlik (k &gt;= 10) Uygulama Protokolü</a></li>
+<li class="toc-h3"><a href="#21-temel-kavramlar-ve-tehdit-modeli">2.1. Temel Kavramlar ve Tehdit Modeli</a></li>
+<li class="toc-h3"><a href="#22-birincil-ve-ikincil-tamamlayıcı-bastırma-kuralları">2.2. Birincil ve İkincil (Tamamlayıcı) Bastırma Kuralları</a></li>
+<li class="toc-h3"><a href="#23-açık-uçlu-yanıtlar-soru-2628-ve-ombudsmanlık-metinleri-için-anonimleştirme">2.3. Açık Uçlu Yanıtlar (Soru 26–28) ve Ombudsmanlık Metinleri İçin Anonimleştirme</a></li>
+<li class="toc-h3"><a href="#24-bastırma-karar-akış-şeması">2.4. Bastırma Karar Akış Şeması</a></li>
+<li class="toc-h2"><a href="#3-yıllık-anonim-şeffaflık-raporu-için-standart-json-ve-csv-açık-veri-şeması">3. Yıllık Anonim Şeffaflık Raporu İçin Standart JSON ve CSV Açık Veri Şeması</a></li>
+<li class="toc-h3"><a href="#31-şema-tasarım-ilkeleri">3.1. Şema Tasarım İlkeleri</a></li>
+<li class="toc-h3"><a href="#32-json-veri-örneği-yillik-seffaflik-raporu-ornekjson-kurgusalanonim-veri">3.2. JSON Veri Örneği (yillik-seffaflik-raporu-ornek.json, Kurgusal/Anonim Veri)</a></li>
+<li class="toc-h3"><a href="#33-json-schema-draft-2020-12-doğrulama-özeti">3.3. JSON Schema (Draft 2020-12) Doğrulama Özeti</a></li>
+<li class="toc-h3"><a href="#34-standart-csv-şemaları-kurgusalanonim-örnek">3.4. Standart CSV Şemaları (Kurgusal/Anonim Örnek)</a></li>
+<li class="toc-h2"><a href="#4-mevcut-depo-tutarlılık-ve-kalite-denetim-notu">4. Mevcut Depo Tutarlılık ve Kalite Denetim Notu</a></li>
+<li class="toc-h3"><a href="#41-güçlü-yönler">4.1. Güçlü Yönler</a></li>
+<li class="toc-h3"><a href="#42-geliştirilebilir-noktalar-ve-tespit-edilen-boşluklar">4.2. Geliştirilebilir Noktalar ve Tespit Edilen Boşluklar</a></li>
+<li class="toc-h2"><a href="#5-kaynakça-ve-doğrulama-çerçevesi">5. Kaynakça ve Doğrulama Çerçevesi</a></li>
+</ul></details>
+          <h1 id="ölçüm-metodolojisi-k-anonimlik-gizlilik-standardı-ve-yıllık-şeffaflık-raporu-açık-veri-şeması">Ölçüm Metodolojisi, k-Anonimlik Gizlilik Standardı ve Yıllık Şeffaflık Raporu Açık Veri Şeması <a class="heading-anchor" href="#ölçüm-metodolojisi-k-anonimlik-gizlilik-standardı-ve-yıllık-şeffaflık-raporu-açık-veri-şeması" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<figure class="content-figure"><img src="../../assets/gorseller/acik-veri-ve-k-anonimlik.jpg" alt="Açık veri ve k-anonimlik illüstrasyonu" loading="lazy"></figure>
+
+<blockquote>
+<p><strong>Amaç:</strong> Bu teknik rapor ve denetim notu, <code>akademik-ayna</code> deposundaki anonim kampüs iklim anketi ile yıllık ombudsmanlık şeffaflık raporunun bilimsel geçerlik-güvenirliğini, istatistiksel ifşa kontrolü (SDC) standartlarını ve makinece okunabilir açık veri şemasını tanımlamak üzere hazırlanmıştır. Ayrıca mevcut ölçüm, tasarım ve doğrulama dosyalarına ilişkin somut tutarlılık ve kalite gözlemleri içerir.</p>
+
+<p><strong>Kapsam Notu:</strong> Bu belge yalnızca araştırma ve standart önerisi niteliğindedir; gerçek kişi, kurum veya birim verisi (PII) içermez. Bölüm 3'teki tüm sayısal örnekler kurgusal ve anonimdir.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="içindekiler">İçindekiler <a class="heading-anchor" href="#içindekiler" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ol>
+<li><a href="#1-kampus-iklim-anketimd-için-psikometrik-doğrulama-ve-uygulama-rehberi"><code>kampus-iklim-anketi.md</code> İçin Psikometrik Doğrulama ve Uygulama Rehberi</a></li>
+<li><a href="#2-küçük-hücre-bastırma-ve-k-anonimlik-k-10-uygulama-protokolü">Küçük Hücre Bastırma ve k-Anonimlik (<code>k &gt;= 10</code>) Uygulama Protokolü</a></li>
+<li><a href="#3-yıllık-anonim-şeffaflık-raporu-için-standart-json-ve-csv-açık-veri-şeması">Yıllık Anonim Şeffaflık Raporu İçin Standart JSON ve CSV Açık Veri Şeması</a></li>
+<li><a href="#4-mevcut-depo-tutarlılık-ve-kalite-denetim-notu">Mevcut Depo Tutarlılık ve Kalite Denetim Notu</a></li>
+<li><a href="#5-kaynakça-ve-doğrulama-çerçevesi">Kaynakça ve Doğrulama Çerçevesi</a></li>
+</ol>
+
+<hr>
+
+<h2 id="1-kampus-iklim-anketimd-için-psikometrik-doğrulama-ve-uygulama-rehberi">1. <code>kampus-iklim-anketi.md</code> İçin Psikometrik Doğrulama ve Uygulama Rehberi <a class="heading-anchor" href="#1-kampus-iklim-anketimd-için-psikometrik-doğrulama-ve-uygulama-rehberi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Mevcut <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">kampüs iklim anketi</a>, 5 boyutlu (A–E) ve 25 kapalı uçlu 5'li Likert maddesi ile 3 isteğe bağlı açık uçlu yapısal sorudan oluşan bir <strong>erken uyarı aracıdır</strong>. Bu havuzun kurumsal karar alma, boylamsal izleme ve üniversiteler arası karşılaştırmalarda savunulabilir biçimde kullanılabilmesi için aşamalı psikometrik doğrulamadan geçirilmesi gerekir.</p>
+
+<h3 id="11-kapsam-geçerliği-content-validity">1.1. Kapsam Geçerliği (Content Validity) <a class="heading-anchor" href="#11-kapsam-geçerliği-content-validity" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Madde havuzunun yükseköğretimde psikolojik taciz ve yapısal risk göstergelerini eksiksiz ve çarpıtmadan temsil ettiğini doğrulamak için saha uygulamasından önce uzman değerlendirmesi yürütülmelidir:</p>
+
+<ul>
+<li><strong>Uzman paneli:</strong> En az 7–10 kişilik disiplinler arası panel (ölçme ve değerlendirme, örgütsel psikoloji, yükseköğretim hukuku, öğrenci temsilcisi, araştırma görevlisi/akademisyen temsilcisi ve ombudsmanlık/etik kurul deneyimi olan uzman).</li>
+<li><strong>Nicel ölçütler:</strong>
+<ul>
+<li><strong>CVR (Lawshe Kapsam Geçerlik Oranı):</strong> Her madde "gerekli / yararlı ama gereksiz / gereksiz" olarak puanlanır. Örneğin 10 uzman için $\text{CVR} \ge 0.62$ hedeflenir.</li>
+<li><strong>I-CVI ve S-CVI/Ave:</strong> "İlgili" veya "oldukça ilgili" (3–4/4 puan) oranları üzerinden madde düzeyinde $\text{I-CVI} \ge 0.78$, ölçek genelinde $\text{S-CVI/Ave} \ge 0.90$ aranır.</li>
+</ul></li>
+<li><strong>Bilişsel görüşme (Cognitive Interviewing):</strong> Farklı statülerden (lisans, lisansüstü, araştırma görevlisi, öğretim üyesi, idari/kısmi zamanlı personel) 8–12 katılımcıyla sesli düşünme (<em>think-aloud</em>) görüşmesi yapılarak muğlak ifadeler (ör. Madde 15'teki "belirsizlik baskı aracı", Madde 9'daki "devrecilik", Madde 14'teki "adil katkı/yazarlık") test edilir.</li>
+<li><strong>Madde yönü dengesi (Onaylama Yanlılığı Riski):</strong> Mevcut anketteki 25 kapalı uçlu maddenin tamamı pozitif yönde kurulmuştur. Puanlamayı sade tutması avantaj olsa da <em>katılma/onaylama yanlılığı</em> (<em>acquiescence bias</em>) ve <em>düz çizgi yanıtlamaya</em> (<em>straight-lining</em>) açıktır. Geçerleme çalışmasında iki seçenek test edilmelidir: (a) her boyutta 1 adet ters kodlanan kontrol maddesi eklemek veya (b) pozitif yapıyı koruyup anket başına/sonuna 1 adet düşük dikkat filtresi (ör. sürtünmesiz tutarlılık kontrolü) ile yanıt süresi dağılımı denetimi koymak.</li>
+</ul>
+
+<h3 id="12-iç-tutarlılık-güvenirliği-cronbachs-alpha-ve-mcdonalds-omega">1.2. İç Tutarlılık Güvenirliği (Cronbach's $\alpha$ ve McDonald's $\omega$) <a class="heading-anchor" href="#12-iç-tutarlılık-güvenirliği-cronbachs-alpha-ve-mcdonalds-omega" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Klasik ölçme uygulamalarında yalnızca Cronbach's $\alpha$ raporlamak yaygın olsa da $\alpha$, tüm maddelerin gizil değişkene eşit yüklendiğini varsayan <strong>tau-eşdeğerlik</strong> (<em>tau-equivalence</em>) koşuluna duyarlıdır. Bu nedenle modern psikometri standartları uyarınca her alt boyut için <strong>Cronbach's $\alpha$ ve McDonald's $\omega$ birlikte</strong> raporlanmalıdır.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Metrik</th><th style="text-align:center">Eşik Aralığı</th><th style="text-align:left">Yorum</th><th style="text-align:left">Uygulama Kararı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">Cronbach's $\alpha$ / McDonald's $\omega$</td><td style="text-align:center">$&lt; 0.60$</td><td style="text-align:left">Yetersiz</td><td style="text-align:left">Alt boyut yapısını gözden geçir; madde çıkar veya yeniden yaz.</td></tr>
+<tr><td style="text-align:left">Cronbach's $\alpha$ / McDonald's $\omega$</td><td style="text-align:center">$0.60\text{–}0.69$</td><td style="text-align:left">Sınırda (yalnızca keşif amaçlı)</td><td style="text-align:left">Erken pilot için izlenebilir; kurumsal raporlama öncesi iyileştirme gerekir.</td></tr>
+<tr><td style="text-align:left">Cronbach's $\alpha$ / McDonald's $\omega$</td><td style="text-align:center">$0.70\text{–}0.79$</td><td style="text-align:left">Kabul edilebilir</td><td style="text-align:left">Standart kurumsal izleme raporlaması için uygundur.</td></tr>
+<tr><td style="text-align:left">Cronbach's $\alpha$ / McDonald's $\omega$</td><td style="text-align:center">$0.80\text{–}0.89$</td><td style="text-align:left">İyi</td><td style="text-align:left">Alt boyutlar arası karşılaştırma ve boylamsal izleme için güçlü düzey.</td></tr>
+<tr><td style="text-align:left">Cronbach's $\alpha$ / McDonald's $\omega$</td><td style="text-align:center">$0.90\text{–}0.95$</td><td style="text-align:left">Mükemmel</td><td style="text-align:left">Yüksek iç tutarlılık; madde dağılımını izle.</td></tr>
+<tr><td style="text-align:left">Cronbach's $\alpha$ / McDonald's $\omega$</td><td style="text-align:center">$&gt; 0.95$</td><td style="text-align:left">Madde tekrarı (redundancy) uyarısı</td><td style="text-align:left">Birbirinin aynısı/çok benzer maddeleri sadeleştirerek anket yorgunluğunu azalt.</td></tr>
+</tbody>
+</table></div>
+
+<ul>
+<li><strong>Düzeltilmiş madde-toplam korelasyonu (<em>Corrected Item-Total Correlation</em>):</strong> Her madde için $r_{it} \ge 0.30$ beklenir. Altındaki maddeler (ve çıkarıldığında $\alpha$'yı belirgin artıran maddeler) içerik değeri gözetilerek revize edilir.</li>
+<li><strong>Sıralı (ordinal) veri notu:</strong> 5'li Likert verisi çarpık dağıldığında (özellikle yüksek riskli birimlerde tavan/taban etkisi oluştuğunda) standart Pearson korelasyonu yerine <strong>polikorik korelasyon matrisi</strong> üzerinden hesaplanan ordinal $\alpha$ / $\omega$ değerleri de ek analiz olarak sunulmalıdır.</li>
+</ul>
+
+<h3 id="13-test-tekrar-test-güvenirliği-zamansal-kararlılık">1.3. Test-Tekrar Test Güvenirliği (Zamansal Kararlılık) <a class="heading-anchor" href="#13-test-tekrar-test-güvenirliği-zamansal-kararlılık" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>İklim algısı kısa aralıkta (ör. 2–3 hafta) dramatik biçimde değişmemelidir; bu nedenle aynı anonim eşleştirme anahtarıyla (kişisel veri tutmadan, katılımcının kendi ürettiği rastgele parola/token ile — ör. tek yönlü hashlenmiş, ham metni saklanmayan) test-tekrar test uygulanır:</p>
+
+<ul>
+<li><strong>Aralık:</strong> 14–21 gün (hafıza etkisini azaltacak kadar uzun, dönem içi kriz/sınav şoklarını dışlayacak kadar kısa; vize/final haftalarından kaçınılmalıdır).</li>
+<li><strong>Örneklem:</strong> En az $n = 60\text{–}100$ eşleştirilebilir katılımcı.</li>
+<li><strong>Hedef istatistik:</strong>
+<ul>
+<li><strong>Sınıf İçi Korelasyon Katsayısı (ICC, iki yönlü karma, mutlak uyum):</strong> $\text{ICC} \ge 0.70$ kabul edilebilir; $\text{ICC} \ge 0.80$ güçlü zamansal kararlılık.</li>
+<li><strong>Spearman $\rho$ veya Pearson $r$:</strong> $r \ge 0.70$ (karşılaştırma amaçlı; NAQ-R Türkçe uyarlamasında Aydın ve Öcel, 2009 çalışmasında test-tekrar test güvenirliği $.80$ olarak raporlanmıştır).</li>
+<li><strong>Ölçümün Standart Hatası (SEM) ve En Küçük Anlamlı Değişim (MDC):</strong> 6 aylık yeniden ölçümlerde 0.15 puanlık bir düşüşün gürültü mü gerçek bozulma mı olduğunu ayırt etmek için boyut bazlı SEM hesaplanmalıdır.</li>
+</ul></li>
+</ul>
+
+<h3 id="14-yapı-geçerliği-açımlayıcı-afa-ve-doğrulayıcı-faktör-analizi-dfa">1.4. Yapı Geçerliği: Açımlayıcı (AFA) ve Doğrulayıcı Faktör Analizi (DFA) <a class="heading-anchor" href="#14-yapı-geçerliği-açımlayıcı-afa-ve-doğrulayıcı-faktör-analizi-dfa" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Anketin kuramsal 5 boyutlu yapısının (A–E) ampirik veride doğrulanması iki bağımsız alt örneklemde (ör. toplam örneklemin rastgele %50/%50 bölünmesi veya farklı dönem/kampüs örneklemleri) yürütülmelidir:</p>
+
+<ol>
+<li><strong>Veri uygunluğu (AFA öncesi):</strong>
+<ul>
+<li>Kaiser-Meyer-Olkin ($\text{KMO}) \ge 0.80$ (asgari kabul $.70$).</li>
+<li>Bartlett Küresellik Testi: $p &lt; 0.001$.</li>
+<li>Faktörleme yöntemi: Likert verisi için <strong>WLSMV</strong> veya <strong>PAF / ULS</strong> + eğik döndürme (<em>Oblimin / Promax</em>; boyutların ilişkili olması beklendiğinden).</li>
+<li>Faktör sayısı kararı: Yalnızca özdeğer $&gt; 1$ (Kaiser ölçütü) değil; <strong>Paralel Analiz</strong> ve <em>scree plot</em> birlikte kullanılır.</li>
+<li>Yük eşikleri: Faktör yükü $\ge 0.40$, çapraz yük (<em>cross-loading</em>) farkı $\ge 0.20$.</li>
+</ul></li>
+<li><strong>Doğrulayıcı Faktör Analizi (DFA) uyum ölçütleri:</strong>
+<p>Hu ve Bentler (1999) kombinasyon ölçütleri temel alınır (tekil eşik yerine <strong>birleşik değerlendirme</strong> esastır; örneklem büyüklüğü ve model karmaşıklığıyla birlikte yorumlanır):</p></li>
+</ol>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Uyum İndeksi</th><th style="text-align:center">İyi Uyum (Hedef)</th><th style="text-align:center">Kabul Edilebilir Aralık</th><th style="text-align:left">Not</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">$\text{CFI}$</td><td style="text-align:center">$\ge 0.95$</td><td style="text-align:center">$0.90\text{–}0.94$</td><td style="text-align:left">Karşılaştırmalı uyum indeksi</td></tr>
+<tr><td style="text-align:left">$\text{TLI}$ (NNFI)</td><td style="text-align:center">$\ge 0.95$</td><td style="text-align:center">$0.90\text{–}0.94$</td><td style="text-align:left">Model karmaşıklığını cezalandırır</td></tr>
+<tr><td style="text-align:left">$\text{RMSEA}$</td><td style="text-align:center">$\le 0.06$</td><td style="text-align:center">$0.06\text{–}0.08$</td><td style="text-align:left">%90 güven aralığı ile raporlanmalıdır</td></tr>
+<tr><td style="text-align:left">$\text{SRMR}$</td><td style="text-align:center">$\le 0.08$</td><td style="text-align:center">$0.08\text{–}0.10$</td><td style="text-align:left">Faktör kovaryans sapmalarına duyarlıdır</td></tr>
+</tbody>
+</table></div>
+
+<ol>
+<li><strong>Ölçüm değişmezliği (<em>Measurement Invariance</em>):</strong>
+<p>Birim/statü (ör. lisans vs. lisansüstü, öğrenci vs. akademik personel) karşılaştırması yapılacaksa yapısal (configural), metrik (weak) ve skaler (strong) değişmezlik ($\Delta\text{CFI} \le 0.010$ ve $\Delta\text{RMSEA} \le 0.015$) test edilmelidir. Değişmezlik sağlanmazsa farklı statü gruplarının ham ortalamaları doğrudan sıralanmamalıdır.</p></li>
+</ol>
+
+<h3 id="15-uluslararası-ve-ulusal-ölçeklerle-eşleştirme-naq-r-ve-lipt-45">1.5. Uluslararası ve Ulusal Ölçeklerle Eşleştirme (NAQ-R ve LIPT-45) <a class="heading-anchor" href="#15-uluslararası-ve-ulusal-ölçeklerle-eşleştirme-naq-r-ve-lipt-45" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><code>kampus-iklim-anketi.md</code>, doğrudan tekil "kurban/fail" teşhisi koyan bir klinik ölçek değil, <strong>birim düzeyinde koruyucu faktör ve yapısal risk sinyali</strong> ölçen ters yönlü bir iklim aracıdır. Yine de yakınsak geçerlik (<em>convergent validity</em>) için temel literatür ölçekleriyle kavramsal eşleştirme yapılmalıdır:</p>
+
+<ul>
+<li><strong>NAQ-R (<em>Negative Acts Questionnaire–Revised</em>, Einarsen, Hoel &amp; Notelaers, 2009):</strong> 22 madde; orijinal Birleşik Krallık çalışmasında ($N = 5\,288$) 3 faktör (<em>işle ilgili yıldırma</em>, <em>kişiye yönelik yıldırma</em>, <em>fiziksel gözdağı</em>) ve Cronbach's $\alpha = .90$. Türkçe uyarlamalarda Aydın ve Öcel (2009; $N = 100$) tek faktörlü yapı ve $\alpha = .88$ (test-tekrar test $.80$), Karaahmet vd. (2013; NAQ-TR, $N = 456$) 4 faktörlü yapı (<em>kişisel tehdit ve izolasyon</em>, <em>işle ilgili tehdit</em>, <em>istikrarsızlaştırma</em>, <em>aşırı iş yükü</em>) ve $\alpha = .912$ raporlamıştır.</li>
+<li><strong>LIPT-45 (<em>Leymann Inventory of Psychological Terror</em>, Heinz Leymann, 1990'lar):</strong> 45 madde ve 5 boyut (<em>iletişim/kendini ifade</em>, <em>sosyal ilişkiler/izolasyon</em>, <em>kişisel itibar</em>, <em>mesleki durum ve yaşam kalitesi</em>, <em>fiziksel sağlık/tehdit</em>). Klasik Leymann operasyonel ölçütü en az haftada bir kez ve en az 6 ay süreklilik arar. Uluslararası uyarlamalarda $\alpha$ genellikle $0.80\text{–}0.92$ aralığındadır; Türkiye'de akademik/sağlık bilimleri ortamlarına yönelik uyarlamalarda $\alpha &gt; 0.80$ ve $\text{CFI/TLI} &gt; 0.90$ uyum düzeyleri bildirilmiştir.</li>
+<li><strong>Yükseköğretime özgü Türkçe ölçek referansları:</strong> Yakınsak geçerlik doğrulamalarında Yaman ve Cemaloğlu'nun eğitim/kurum bağlamlı Mobbing Ölçeği (23 madde, 4 faktör; $\alpha = .77\text{–}.91$) ile Önder ve Cemaloğlu (2025) tarafından yükseköğretim kurumlarına özgü geliştirilen Akademik Mobbing Ölçeği (32 madde, 6 faktör; genel $\alpha = .95$) tamamlayıcı karşılaştırma ölçütleri olarak değerlendirilebilir.</li>
+</ul>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">İklim Anketi Boyutu</th><th style="text-align:center">Madde Aralığı</th><th style="text-align:center">İlgili <code>akademik-ayna</code> Eksenleri</th><th style="text-align:left">NAQ-R Karşılık Boyutu</th><th style="text-align:left">LIPT-45 Karşılık Boyutu</th><th style="text-align:left">Yakınsak Geçerlik Beklentisi*</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>A. Değerlendirme ve Karar Şeffaflığı</strong></td><td style="text-align:center">1–5</td><td style="text-align:center"><code>OA</code>, <code>AA</code>, <code>ID</code></td><td style="text-align:left">İşle ilgili yıldırma (bilgi/kaynak/karar engelleme)</td><td style="text-align:left">Mesleki durum ve yaşam kalitesi; iletişim engelleme</td><td style="text-align:left">Negatif korelasyon (orta–güçlü)</td></tr>
+<tr><td style="text-align:left"><strong>B. İletişim Kültürü ve Saygı</strong></td><td style="text-align:center">6–10</td><td style="text-align:center"><code>OA</code>, <code>AA</code>, <code>AD</code></td><td style="text-align:left">Kişiye yönelik yıldırma ve fiziksel/sözel gözdağı</td><td style="text-align:left">Kendini ifade ve iletişim; kişisel itibar</td><td style="text-align:left">Negatif korelasyon (güçlü)</td></tr>
+<tr><td style="text-align:left"><strong>C. Görev, Yük ve Emek Adaleti</strong></td><td style="text-align:center">11–15</td><td style="text-align:center"><code>OA</code>, <code>AA</code>, <code>ID</code></td><td style="text-align:left">İşle ilgili yıldırma (aşırı/anlamsız iş, emeği yok sayma)</td><td style="text-align:left">Mesleki durum ve yaşam kalitesi</td><td style="text-align:left">Negatif korelasyon (güçlü)</td></tr>
+<tr><td style="text-align:left"><strong>D. Denetim, Güvenlik ve Başvuru Kanalları</strong></td><td style="text-align:center">16–20</td><td style="text-align:center"><code>OA</code>, <code>AA</code>, <code>ID</code></td><td style="text-align:left">Dolaylı koruyucu boyut (düşük güvende suskunluk sarmalı)</td><td style="text-align:left">Tehdit/misilleme ve sağlık/güvenlik riski (ters yön)</td><td style="text-align:left">Negatif korelasyon (orta)</td></tr>
+<tr><td style="text-align:left"><strong>E. Akran İklimi ve Dijital Ortam</strong></td><td style="text-align:center">21–25</td><td style="text-align:center"><code>AD</code>, <code>OA</code></td><td style="text-align:left">Kişiye yönelik dışlama/izolasyon (çevrim içi uzantı)</td><td style="text-align:left">Sosyal ilişkiler (izolasyon) ve kişisel itibar</td><td style="text-align:left">Negatif korelasyon (orta–güçlü)</td></tr>
+</tbody>
+</table></div>
+
+<p><em>\</em>İklim anketinde yüksek puan sağlıklı ortamı, NAQ-R/LIPT-45'te yüksek puan olumsuz davranış sıklığını gösterdiği için beklenen korelasyon <strong>negatiftir</strong> (ör. $r = -0.45$ ile $-0.70$ arası). Bu test yalnızca pilot doğrulama örneklemi içinde gönüllü ve tek oturumlu olarak yapılmalıdır.*</p>
+
+<blockquote>
+<p><strong>Kritik ayrım:</strong> NAQ-R ve LIPT-45 bireysel maruziyet sıklığını ölçer; <code>kampus-iklim-anketi.md</code> ise bireysel vaka tespit aracı değil, <strong>birim düzeyinde yapısal erken uyarı aracıdır</strong>. Bu nedenle NAQ-R veya LIPT'ten yüksek puan alan birimlerde doğrudan idari suçlama değil, bağımsız ombudsman eşliğinde nitel inceleme ve süreç denetimi başlatılmalıdır.</p>
+</blockquote>
+
+<h3 id="16-pilot-uygulama-ve-risk-skoru-iyileştirme-protokolü">1.6. Pilot Uygulama ve Risk Skoru İyileştirme Protokolü <a class="heading-anchor" href="#16-pilot-uygulama-ve-risk-skoru-iyileştirme-protokolü" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Aşama</th><th style="text-align:left">Hedef Örneklem</th><th style="text-align:left">Süre / Zamanlama</th><th style="text-align:left">Temel Çıktılar ve Çıkış Kriteri</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>1. Uzman ve Bilişsel Pilot</strong></td><td style="text-align:left">7–10 uzman + 8–12 katılımcı</td><td style="text-align:left">2 hafta</td><td style="text-align:left">$\text{I-CVI} \ge 0.78$, $\text{S-CVI/Ave} \ge 0.90$, anlaşılırlık revizyonu</td></tr>
+<tr><td style="text-align:left"><strong>2. Küçük Ölçekli Saha Pilotu</strong></td><td style="text-align:left">En az $N = 150\text{–}200$ (farklı rol/birim)</td><td style="text-align:left">2 hafta</td><td style="text-align:left">Ön $\alpha$/$\omega$, madde-toplam $r_{it}$, açık uçlu soru risk taraması, tamamlanma süresi (hedef $&lt; 7$ dk)</td></tr>
+<tr><td style="text-align:left"><strong>3. Ana Doğrulama (AFA + DFA)</strong></td><td style="text-align:left">$N \ge 400\text{–}600$ (ör. madde başına $\ge 10\text{–}20$ kişi; AFA ve DFA ayrı alt örneklemlerde)</td><td style="text-align:left">3–4 hafta (sınav dönemi dışı)</td><td style="text-align:left">$\text{CFI/TLI} \ge 0.95$, $\text{RMSEA} \le 0.06$, $\text{SRMR} \le 0.08$, ölçüm değişmezliği</td></tr>
+<tr><td style="text-align:left"><strong>4. Test-Tekrar Test &amp; Yakınsak Geçerlik</strong></td><td style="text-align:left">$n \ge 60\text{–}100$ eşleşmiş yanıt (anonim token ile)</td><td style="text-align:left">14–21 gün arayla</td><td style="text-align:left">$\text{ICC} \ge 0.70$, NAQ-R/LIPT ile beklenen negatif korelasyon</td></tr>
+</tbody>
+</table></div>
+
+<p><strong>Mevcut Risk Skoru Eşiklerine Eklenmesi Önerilen Tamamlayıcı Göstergeler:</strong> <code>kampus-iklim-anketi.md</code> şu an yalnızca boyut ortalamasına ($S \in [1, 5]$) bakmaktadır. Ortalama skor, birim içi kutuplaşmayı (bimodal dağılım) maskeleyebilir (ör. katılımcıların %70'i 4–5 verirken %30'u 1–2 verirse ortalama $\approx 3.55$ görünür). Bu nedenle her boyut için şunlar birlikte raporlanmalıdır:</p>
+
+<ul>
+<li><strong>Ortalama</strong> yanında <strong>medyan</strong>, <strong>standart sapma (SD)</strong> ve <strong>çeyrekler arası aralık (IQR)</strong>.</li>
+<li><strong>Düşük skor oranı (<em>Bottom-2-Box</em>):</strong> 1 veya 2 puan verenlerin yüzdesi (ör. $\ge \%25$ ise ortalama 3.00 üstünde olsa dahi "gizli alt grup riski" uyarısı verilir).</li>
+<li><strong>Boyut D kritik eşik kuralı:</strong> Güvenlik/misilleme boyutunda (özellikle <code>D-17</code>, <code>D-18</code>) genel ortalama ne olursa olsun <em>Bottom-2-Box</em> $\ge \%30$ ise bağımsız ön inceleme tetiklenir.</li>
+<li><strong>Katılım oranı ve yanıtlama yanlılığı notu:</strong> Hedef kitle büyüklüğüne göre yanıt oranı (ör. %15 altı düşük temsil uyarısı) şeffaf biçimde belirtilir.</li>
+</ul>
+
+<hr>
+
+<h2 id="2-küçük-hücre-bastırma-ve-k-anonimlik-k-10-uygulama-protokolü">2. Küçük Hücre Bastırma ve k-Anonimlik (<code>k &gt;= 10</code>) Uygulama Protokolü <a class="heading-anchor" href="#2-küçük-hücre-bastırma-ve-k-anonimlik-k-10-uygulama-protokolü" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><code>kampus-iklim-anketi.md</code> ve <code>ombudsmanlik-modeli.md</code> hâlihazırda <code>n &gt;= 10</code> eşiğini benimsemiştir. Ancak yalnızca $n &lt; 10$ olan hücreleri gizlemek (<strong>birincil bastırma</strong>), toplamlar veya çapraz kırılımlar üzerinden çıkarma işlemiyle gizli değerlerin yeniden hesaplanmasına (<strong>artık ifşa / <em>residual disclosure</strong></em>) açık bırakır.</p>
+
+<h3 id="21-temel-kavramlar-ve-tehdit-modeli">2.1. Temel Kavramlar ve Tehdit Modeli <a class="heading-anchor" href="#21-temel-kavramlar-ve-tehdit-modeli" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Yarı-tanımlayıcılar (<em>Quasi-identifiers</em>):</strong> Tek başına kişiyi belirlemese de birleştirildiğinde tekilleştiren değişkenler (ör. <code>birim + rol + sınıf/kıdem + yıl</code>).</li>
+<li><strong>k-Anonimlik ($k \ge 10$):</strong> Yayımlanan her tablo hücresinin veya çapraz sorgu çıktısının arkasında en az <strong>10 farklı katılımcı/dosya</strong> bulunması ilkesidir.</li>
+<li><strong>Doğrudan ve dolaylı ifşa riski:</strong> Küçük bölümlerde, özel laboratuvarlarda, tekil yüksek lisans/doktora gruplarında veya azınlık alt gruplarında <em>yerel bilgiye sahip bir okuyucu</em> (ör. bölüm başkanı veya akran grubu), dış bilgisiyle birleşik çıkarma yaparak bir kişinin yanıtını veya başvuru yaptığını tahmin edebilir.</li>
+<li><strong>Homojenlik (sıfır çeşitlilik) riski:</strong> $n = 12$ olsa bile tüm katılımcılar aynı şıkkı işaretlerse (ör. %100 "Kesinlikle Katılmıyorum") bireysel görüş ifşa olur. Bu nedenle oran/dağılım tablolarında <strong>$k$-anonimliğe ek olarak homojenlik kuralı</strong> uygulanır: herhangi bir yanıt kategorisinin yüzdesi $\%100$ (veya tek hücre hariç diğerleri toplamda $&lt; 5$ kişi) olduğunda kesin yüzde yerine <code>&gt; %90</code> veya <code>&lt; %10</code> aralığı yayımlanır.</li>
+</ul>
+
+<h3 id="22-birincil-ve-ikincil-tamamlayıcı-bastırma-kuralları">2.2. Birincil ve İkincil (Tamamlayıcı) Bastırma Kuralları <a class="heading-anchor" href="#22-birincil-ve-ikincil-tamamlayıcı-bastırma-kuralları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Adım 1 — Üst Birim Birleştirme (<em>Coarsening / Roll-up</em>):</strong>
+<p>Hücre bastırmadan önce mümkünse küçük birimler önceden tanımlı mantıksal bir üst kümeye birleştirilir (ör. 10'un altındaki bölüm/enstitü anabilim dalları → <code>DIGER-BIRLESTIRILMIS</code> veya fakülte düzeyi). Birleştirilen küme de $n &lt; 10$ ise daha üst düzeye (<code>KAMPUS-GENELI</code>) alınır.</p></li>
+<li><strong>Adım 2 — Birincil Bastırma (<em>Primary Suppression</em>):</strong>
+<ul>
+<li>Sayım tablolarında (ombudsmanlık başvuruları, tekrarlayan kök neden sayıları): <code>0 &lt; n &lt; 10</code> olan tüm hücreler bastırılır.</li>
+<li><code>n = 0</code> hücreleri: Sıfırın kendisi nadiren hassastır; ancak <strong>gizlilik ihlali, misilleme şikâyeti veya küçük birim × ağır ihlal</strong> gibi durumlarda <code>0</code> değerinin bilinmesi, aynı satırdaki diğer tekil gizli hücreyi açığa çıkarabilir. Bu nedenle sıfır hücreleri satır/sütun toplam sızıntısı denetimine dahil edilir.</li>
+<li>Ortalama/yüzde tablolarında (iklim anketi): <code>n &lt; 10</code> olan her alt boyut istatistiği ve <code>10 - n</code> farkıyla tekil kişiyi ortaya çıkarabilecek tamamlayıcı oranlar bastırılır.</li>
+</ul></li>
+<li><strong>Adım 3 — İkincil / Tamamlayıcı Bastırma (<em>Secondary / Complementary Suppression</em>):</strong>
+<p>Birincil olarak bastırılmış bir hücrenin bulunduğu <strong>her satır ve her sütunda</strong>, değerin toplamdan çıkarılarak hesaplanmasını engellemek için <strong>en az bir ek hücre daha</strong> bastırılır (mümkünse bilgi kaybını minimize etmek üzere en küçük uygun ikinci hücre veya 2×2 kare desen seçilir).</p>
+
+<p><strong>Pedagojik Örnek — Neden Yalnızca Birincil Bastırma Yetmez?</strong></p>
+
+<p><em>(Kurgusal sayım tablosu — satır toplamlarından sızıntı)</em></p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Birim</th><th style="text-align:center"><code>OA</code></th><th style="text-align:center"><code>AA</code></th><th style="text-align:center"><code>AD</code></th><th style="text-align:center"><code>ID</code></th><th style="text-align:center">Toplam</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><code>FAK-SAG</code> <em>(yalnız birincil bastırma — <strong>HATALI</strong>)</em></td><td style="text-align:center">14</td><td style="text-align:center"><code>*</code></td><td style="text-align:center">11</td><td style="text-align:center">10</td><td style="text-align:center">41</td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p>Yukarıdaki satırda <code>AA</code> bastırılmış olsa da okuyucu <code>41 - (14 + 11 + 10) = 6</code> hesabıyla <code>AA</code>'nın tam olarak <strong>6</strong> olduğunu kolayca bulur!</p>
+</blockquote>
+
+<p><strong>Doğru Uygulama (2×2 ikincil bastırma ile):</strong></p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Birim</th><th style="text-align:center"><code>OA</code></th><th style="text-align:center"><code>AA</code></th><th style="text-align:center"><code>AD</code></th><th style="text-align:center"><code>ID</code></th><th style="text-align:center">Toplam</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><code>FAK-MUH</code></td><td style="text-align:center">18</td><td style="text-align:center">11</td><td style="text-align:center">14</td><td style="text-align:center">12</td><td style="text-align:center">55</td></tr>
+<tr><td style="text-align:left"><code>FAK-SOS</code></td><td style="text-align:center">16</td><td style="text-align:center">10</td><td style="text-align:center">13</td><td style="text-align:center">10</td><td style="text-align:center">49</td></tr>
+<tr><td style="text-align:left"><code>FAK-SAG</code></td><td style="text-align:center">14</td><td style="text-align:center"><code>*</code></td><td style="text-align:center"><code>*</code></td><td style="text-align:center">10</td><td style="text-align:center">41</td></tr>
+<tr><td style="text-align:left"><code>DIGER-ENS</code></td><td style="text-align:center">12</td><td style="text-align:center"><code>*</code></td><td style="text-align:center"><code>*</code></td><td style="text-align:center">11</td><td style="text-align:center">38</td></tr>
+<tr><td style="text-align:left"><strong>Toplam</strong></td><td style="text-align:center"><strong>60</strong></td><td style="text-align:center"><strong>36</strong></td><td style="text-align:center"><strong>44</strong></td><td style="text-align:center"><strong>43</strong></td><td style="text-align:center"><strong>183</strong></td></tr>
+</tbody>
+</table></div>
+
+<p><em>(Bu 2×2 blokta satır gizli toplamları 17 ve 15, sütun gizli toplamları 15 ve 17'dir. Tekil değerler toplamlardan tek anlamlı biçimde çözülemez; birden fazla tam sayı dağılımı aynı marjinal toplamları sağlar.)</em></p></li>
+<li><strong>Adım 4 — Tek Tip Bastırma Etiketi (Sızıntı Önleme):</strong>
+<p>Kamuya açık JSON ve CSV dosyalarında <code>birincil_bastirma</code> ile <code>ikincil_bastirma</code> <strong>ayrı kodlarla etiketlenmez</strong>. Tüm bastırılmış hücreler tek tip bir kodla işaretlenir (JSON'da <code>null</code> + <code>&quot;durum&quot;: &quot;SUPPRESSED_K10&quot;</code>, CSV'de boş/<code>*</code> ve <code>durum = SUPPRESSED_K10</code>). Ayrı etiketleme, saldırgana hangi hücrenin kesin olarak <code>&lt; 10</code> olduğunu bildirir.</p></li>
+<li><strong>Adım 5 — Yıllar Arası ve Çoklu Rapor Fark Saldırısı (<em>Differencing Attack</em>) Kontrolü:</strong>
+<ul>
+<li>6 aylık ara ölçüm ile yıllık rapor arasında veya iki farklı filtrelenmiş pano arasında küçük farklar (ör. yeni katılan 2–3 kişi) ifşa üretebilir.</li>
+<li>Bu nedenle <strong>etkileşimli filtreli açık pano</strong> yerine yalnızca önceden denetlenmiş, statik yıllık rapor tabloları yayımlanmalıdır.</li>
+<li>Birim sınırları/birleştirme kümeleri yıldan yıla zorunlu olmadıkça değiştirilmez; değiştirilirse önceki yılla çapraz fark kontrolü yapılır.</li>
+</ul></li>
+</ol>
+
+<h3 id="23-açık-uçlu-yanıtlar-soru-2628-ve-ombudsmanlık-metinleri-için-anonimleştirme">2.3. Açık Uçlu Yanıtlar (Soru 26–28) ve Ombudsmanlık Metinleri İçin Anonimleştirme <a class="heading-anchor" href="#23-açık-uçlu-yanıtlar-soru-2628-ve-ombudsmanlık-metinleri-için-anonimleştirme" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Sayısal k-anonimlik, serbest metinlerdeki dolaylı kimlik ifşasını tek başına önlemez. Aşağıdaki adımlar zorunludur:</p>
+
+<ol>
+<li><strong>Ham metin paylaşımı yasağı:</strong> Açık uçlu yanıtların ham hâli birim yöneticileriyle veya kamuoyuyla paylaşılmaz; yalnızca hiyerarşiden bağımsız analiz ekibi erişir.</li>
+<li><strong>Otomatik + manuel PII temizleme:</strong> E-posta, telefon, TCKN, kişi adı, laboratuvar/oda numarası, benzersiz tarih-olay birleşimleri ve özgün ifade kalıpları temizlenir.</li>
+<li><strong>Tematik kodlama ve eşik:</strong> Açık uçlu yanıtlar tema bazında kodlanır; yalnızca en az <strong>$k \ge 10$</strong> farklı yanıtta tekrarlanan temalar birim düzeyinde raporlanır (daha az tekrarlayan temalar üst birim/kampüs genelinde birleştirilir veya yalnızca yapısal risk özeti olarak anonimleştirilir).</li>
+<li><strong>Sıralama ve zaman damgası gizleme:</strong> Yanıtlar kronolojik sıra veya kesin saat bilgisi olmadan karıştırılarak (<em>shuffled</em>) ve yalnızca dönem/ay düzeyinde saklanır.</li>
+</ol>
+
+<h3 id="24-bastırma-karar-akış-şeması">2.4. Bastırma Karar Akış Şeması <a class="heading-anchor" href="#24-bastırma-karar-akış-şeması" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart TD
+    A[&quot;Ham toplulaştırılmış tablo / birim kırılımı&quot;] --&gt; B{&quot;Hücre n &gt;= 10 mu?&quot;}
+    B -- &quot;Hayır (0 &lt; n &lt; 10)&quot; --&gt; C[&quot;Üst birimle birleştirme mümkün mü?&quot;]
+    C -- &quot;Evet&quot; --&gt; D[&quot;Üst kümeye al (ör. DIGER-BIRLESTIRILMIS) ve yeniden test et&quot;]
+    D --&gt; B
+    C -- &quot;Hayır&quot; --&gt; E[&quot;Birincil bastırma işaretle&quot;]
+    B -- &quot;Evet&quot; --&gt; F{&quot;Homojenlik riski var mı? (ör. %100 tek kategori)&quot;}
+    F -- &quot;Evet&quot; --&gt; G[&quot;Aralık göster (&gt;%90 / &lt;%10) veya bastır&quot;]
+    F -- &quot;Hayır&quot; --&gt; H[&quot;Birincil aday olarak tut&quot;]
+    E --&gt; I[&quot;Satır/sütun toplamlarından çıkarma (residual disclosure) testi&quot;]
+    G --&gt; I
+    H --&gt; I
+    I --&gt; J{&quot;Bastırılmış hücre tek başına çözülebiliyor mu?&quot;}
+    J -- &quot;Evet&quot; --&gt; K[&quot;İkincil bastırma uygula (2x2 blok veya ek küçük hücre)&quot;]
+    K --&gt; I
+    J -- &quot;Hayır&quot; --&gt; L[&quot;Tek tip etiketle yayımla (SUPPRESSED_K10 / &#x27;*&#x27;)&quot;]</code></pre></figure>
+
+<hr>
+
+<h2 id="3-yıllık-anonim-şeffaflık-raporu-için-standart-json-ve-csv-açık-veri-şeması">3. Yıllık Anonim Şeffaflık Raporu İçin Standart JSON ve CSV Açık Veri Şeması <a class="heading-anchor" href="#3-yıllık-anonim-şeffaflık-raporu-için-standart-json-ve-csv-açık-veri-şeması" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu şema, <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlık modeli</a> kapsamındaki "Yıllık Anonim Şeffaflık Raporu" ile <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">kampüs iklim anketi</a> sonuçlarını tek, makinece okunabilir ve <code>k &gt;= 10</code> uyumlu biçimde yayımlamak için tasarlanmıştır.</p>
+
+<h3 id="31-şema-tasarım-ilkeleri">3.1. Şema Tasarım İlkeleri <a class="heading-anchor" href="#31-şema-tasarım-ilkeleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Sürümleme:</strong> <code>schema_version</code> (<code>semver</code>, ör. <code>1.0.0</code>) zorunludur.</li>
+<li><strong>Konum ve birim anonimliği:</strong> Gerçek üniversite veya bölüm adı yerine kurum içi tutarlı anonim/küme kodları (veya kurum kendi raporunu yayımlıyorsa yalnızca <code>n &gt;= 10</code> üst birim kodları) kullanılır.</li>
+<li><strong>Ortalama yerine sağlam dağılım ölçüleri:</strong> Ombudsmanlık sürelerinde uç değer etkisini önlemek için <code>ortalama</code> yerine <strong><code>medyan</code>, <code>iqr</code> (Q3−Q1) ve <code>p90</code></strong> zorunlu tutulur.</li>
+<li><strong>Tek tip bastırma alanları:</strong> Bastırılmış hücrede sayısal değer <code>null</code> (CSV'de <code>*</code>) ve <code>durum = &quot;SUPPRESSED_K10&quot;</code> olarak yazılır; birincil/ikincil ayrımı dışa aktarılmaz.</li>
+<li><strong>Kodlama ve biçim:</strong> UTF-8 (BOM'suz), ISO 8601 tarih (<code>YYYY-MM-DD</code>), ondalık ayraç nokta (<code>.</code>), CSV sütun ayıracı virgül (<code>,</code>).</li>
+<li><strong>Sıfır PII garantisi:</strong> Hiçbir şema alanında ad, e-posta, telefon, TCKN, dosya numarası, tarih-saat damgası veya ham şikâyet metni bulunmaz.</li>
+</ul>
+
+<h3 id="32-json-veri-örneği-yillik-seffaflik-raporu-ornekjson-kurgusalanonim-veri">3.2. JSON Veri Örneği (<code>yillik-seffaflik-raporu-ornek.json</code>, Kurgusal/Anonim Veri) <a class="heading-anchor" href="#32-json-veri-örneği-yillik-seffaflik-raporu-ornekjson-kurgusalanonim-veri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Aşağıdaki örnekte tüm sayısal toplamlar ve ikincil bastırmalar Bölüm 2.2'deki 2×2 blok ile birebir tutarlıdır:</p>
+
+<pre class="code-block" data-lang="json"><code class="language-json">{
+  &quot;schema_version&quot;: &quot;1.0.0&quot;,
+  &quot;rapor_meta&quot;: {
+    &quot;rapor_id&quot;: &quot;RPT-ORNEK-2025-2026&quot;,
+    &quot;kurum_kodu&quot;: &quot;ORNEK-UNIV-001&quot;,
+    &quot;donem&quot;: &quot;2025-2026&quot;,
+    &quot;yayim_tarihi&quot;: &quot;2026-09-15&quot;,
+    &quot;anonimlik_standardi&quot;: &quot;k&gt;=10_birincil_ve_ikincil_bastirma&quot;,
+    &quot;k_esigi&quot;: 10,
+    &quot;veri_niteligi&quot;: &quot;kurgusal_ornek_veri&quot;,
+    &quot;lisans&quot;: &quot;CC-BY-SA-4.0&quot;
+  },
+  &quot;ombudsmanlik_ozet&quot;: {
+    &quot;toplam_basvuru&quot;: 183,
+    &quot;sla_sureleri_is_gunu&quot;: {
+      &quot;ilk_alindi_bildirimi&quot;: { &quot;hedef&quot;: 2, &quot;medyan&quot;: 1.5, &quot;iqr&quot;: 1.0, &quot;p90&quot;: 3.0 },
+      &quot;on_degerlendirme&quot;: { &quot;hedef&quot;: 7, &quot;medyan&quot;: 6.0, &quot;iqr&quot;: 3.0, &quot;p90&quot;: 9.0 },
+      &quot;arabuluculuk_kapanis&quot;: { &quot;hedef&quot;: 20, &quot;medyan&quot;: 16.0, &quot;iqr&quot;: 7.0, &quot;p90&quot;: 24.0 }
+    },
+    &quot;sonuc_dagilimi&quot;: [
+      { &quot;kanal&quot;: &quot;bilgilendirme_ve_yonlendirme&quot;, &quot;sayi&quot;: 47, &quot;oran&quot;: 0.257, &quot;durum&quot;: &quot;PUBLISHED&quot; },
+      { &quot;kanal&quot;: &quot;onleyici_arabuluculuk_cozum&quot;, &quot;sayi&quot;: 84, &quot;oran&quot;: 0.459, &quot;durum&quot;: &quot;PUBLISHED&quot; },
+      { &quot;kanal&quot;: &quot;resmi_etik_disiplin_yonlendirme&quot;, &quot;sayi&quot;: 34, &quot;oran&quot;: 0.186, &quot;durum&quot;: &quot;PUBLISHED&quot; },
+      { &quot;kanal&quot;: &quot;geri_cekilen_veya_takip_disi&quot;, &quot;sayi&quot;: 18, &quot;oran&quot;: 0.098, &quot;durum&quot;: &quot;PUBLISHED&quot; }
+    ],
+    &quot;kampus_geneli_guvenlik_gostergeleri&quot;: {
+      &quot;gizlilik_ihlali_bildirimi&quot;: { &quot;sayi&quot;: null, &quot;aralik&quot;: &quot;&lt;10&quot;, &quot;durum&quot;: &quot;SUPPRESSED_K10&quot; },
+      &quot;misilleme_suphesi_bildirimi&quot;: { &quot;sayi&quot;: 11, &quot;oran_toplam_basvuruya&quot;: 0.06, &quot;durum&quot;: &quot;PUBLISHED&quot; }
+    },
+    &quot;eksen_birim_matrisi&quot;: [
+      { &quot;birim_kodu&quot;: &quot;FAK-MUH&quot;, &quot;OA&quot;: 18, &quot;AA&quot;: 11, &quot;AD&quot;: 14, &quot;ID&quot;: 12, &quot;toplam&quot;: 55, &quot;bastirilan_alanlar&quot;: [] },
+      { &quot;birim_kodu&quot;: &quot;FAK-SOS&quot;, &quot;OA&quot;: 16, &quot;AA&quot;: 10, &quot;AD&quot;: 13, &quot;ID&quot;: 10, &quot;toplam&quot;: 49, &quot;bastirilan_alanlar&quot;: [] },
+      { &quot;birim_kodu&quot;: &quot;FAK-SAG&quot;, &quot;OA&quot;: 14, &quot;AA&quot;: null, &quot;AD&quot;: null, &quot;ID&quot;: 10, &quot;toplam&quot;: 41, &quot;bastirilan_alanlar&quot;: [&quot;AA&quot;, &quot;AD&quot;] },
+      { &quot;birim_kodu&quot;: &quot;DIGER-ENS&quot;, &quot;OA&quot;: 12, &quot;AA&quot;: null, &quot;AD&quot;: null, &quot;ID&quot;: 11, &quot;toplam&quot;: 38, &quot;bastirilan_alanlar&quot;: [&quot;AA&quot;, &quot;AD&quot;] }
+    ],
+    &quot;eksen_toplamlari&quot;: { &quot;OA&quot;: 60, &quot;AA&quot;: 36, &quot;AD&quot;: 44, &quot;ID&quot;: 43, &quot;toplam&quot;: 183 }
+  },
+  &quot;iklim_anketi_ozet&quot;: {
+    &quot;arac_surumu&quot;: &quot;kampus-iklim-anketi-v0.3&quot;,
+    &quot;toplam_gecerli_yanit&quot;: 253,
+    &quot;birim_sonuclari&quot;: [
+      {
+        &quot;birim_kodu&quot;: &quot;FAK-MUH&quot;,
+        &quot;n&quot;: 142,
+        &quot;katilim_orani&quot;: 0.34,
+        &quot;durum&quot;: &quot;PUBLISHED&quot;,
+        &quot;boyutlar&quot;: {
+          &quot;A_degerlendirme_seffafligi&quot;: { &quot;ortalama&quot;: 3.42, &quot;medyan&quot;: 3.60, &quot;sd&quot;: 0.88, &quot;iqr&quot;: 1.20, &quot;bottom_2_box_oran&quot;: 0.19, &quot;cronbach_alpha&quot;: 0.84, &quot;mcdonald_omega&quot;: 0.86 },
+          &quot;B_iletisim_saygi&quot;:           { &quot;ortalama&quot;: 3.71, &quot;medyan&quot;: 3.80, &quot;sd&quot;: 0.81, &quot;iqr&quot;: 1.00, &quot;bottom_2_box_oran&quot;: 0.12, &quot;cronbach_alpha&quot;: 0.87, &quot;mcdonald_omega&quot;: 0.88 },
+          &quot;C_gorev_yuk_emek&quot;:           { &quot;ortalama&quot;: 3.18, &quot;medyan&quot;: 3.20, &quot;sd&quot;: 0.96, &quot;iqr&quot;: 1.40, &quot;bottom_2_box_oran&quot;: 0.27, &quot;cronbach_alpha&quot;: 0.81, &quot;mcdonald_omega&quot;: 0.83 },
+          &quot;D_denetim_guven&quot;:            { &quot;ortalama&quot;: 2.74, &quot;medyan&quot;: 2.80, &quot;sd&quot;: 1.02, &quot;iqr&quot;: 1.40, &quot;bottom_2_box_oran&quot;: 0.38, &quot;cronbach_alpha&quot;: 0.86, &quot;mcdonald_omega&quot;: 0.87 },
+          &quot;E_akran_dijital&quot;:            { &quot;ortalama&quot;: 3.85, &quot;medyan&quot;: 4.00, &quot;sd&quot;: 0.76, &quot;iqr&quot;: 1.00, &quot;bottom_2_box_oran&quot;: 0.09, &quot;cronbach_alpha&quot;: 0.79, &quot;mcdonald_omega&quot;: 0.81 }
+        }
+      },
+      {
+        &quot;birim_kodu&quot;: &quot;FAK-SOS&quot;,
+        &quot;n&quot;: 87,
+        &quot;katilim_orani&quot;: 0.29,
+        &quot;durum&quot;: &quot;PUBLISHED&quot;,
+        &quot;boyutlar&quot;: {
+          &quot;A_degerlendirme_seffafligi&quot;: { &quot;ortalama&quot;: 3.55, &quot;medyan&quot;: 3.60, &quot;sd&quot;: 0.82, &quot;iqr&quot;: 1.00, &quot;bottom_2_box_oran&quot;: 0.14, &quot;cronbach_alpha&quot;: 0.83, &quot;mcdonald_omega&quot;: 0.85 },
+          &quot;B_iletisim_saygi&quot;:           { &quot;ortalama&quot;: 3.92, &quot;medyan&quot;: 4.00, &quot;sd&quot;: 0.74, &quot;iqr&quot;: 0.80, &quot;bottom_2_box_oran&quot;: 0.08, &quot;cronbach_alpha&quot;: 0.86, &quot;mcdonald_omega&quot;: 0.88 },
+          &quot;C_gorev_yuk_emek&quot;:           { &quot;ortalama&quot;: 3.29, &quot;medyan&quot;: 3.40, &quot;sd&quot;: 0.90, &quot;iqr&quot;: 1.20, &quot;bottom_2_box_oran&quot;: 0.22, &quot;cronbach_alpha&quot;: 0.80, &quot;mcdonald_omega&quot;: 0.82 },
+          &quot;D_denetim_guven&quot;:            { &quot;ortalama&quot;: 2.95, &quot;medyan&quot;: 3.00, &quot;sd&quot;: 0.95, &quot;iqr&quot;: 1.20, &quot;bottom_2_box_oran&quot;: 0.31, &quot;cronbach_alpha&quot;: 0.85, &quot;mcdonald_omega&quot;: 0.86 },
+          &quot;E_akran_dijital&quot;:            { &quot;ortalama&quot;: 4.04, &quot;medyan&quot;: 4.20, &quot;sd&quot;: 0.69, &quot;iqr&quot;: 0.80, &quot;bottom_2_box_oran&quot;: 0.06, &quot;cronbach_alpha&quot;: 0.78, &quot;mcdonald_omega&quot;: 0.80 }
+        }
+      },
+      {
+        &quot;birim_kodu&quot;: &quot;DIGER-ENS&quot;,
+        &quot;n&quot;: 24,
+        &quot;katilim_orani&quot;: 0.21,
+        &quot;durum&quot;: &quot;PUBLISHED&quot;,
+        &quot;birlestirme_notu&quot;: &quot;n&lt;10 olan iki alt enstitu bu kumede birlestirilmistir&quot;,
+        &quot;boyutlar&quot;: {
+          &quot;A_degerlendirme_seffafligi&quot;: { &quot;ortalama&quot;: 3.05, &quot;medyan&quot;: 3.00, &quot;sd&quot;: 0.99, &quot;iqr&quot;: 1.40, &quot;bottom_2_box_oran&quot;: 0.29, &quot;cronbach_alpha&quot;: null, &quot;mcdonald_omega&quot;: null },
+          &quot;B_iletisim_saygi&quot;:           { &quot;ortalama&quot;: 3.31, &quot;medyan&quot;: 3.40, &quot;sd&quot;: 0.94, &quot;iqr&quot;: 1.20, &quot;bottom_2_box_oran&quot;: 0.21, &quot;cronbach_alpha&quot;: null, &quot;mcdonald_omega&quot;: null },
+          &quot;C_gorev_yuk_emek&quot;:           { &quot;ortalama&quot;: 2.84, &quot;medyan&quot;: 2.80, &quot;sd&quot;: 1.01, &quot;iqr&quot;: 1.40, &quot;bottom_2_box_oran&quot;: 0.38, &quot;cronbach_alpha&quot;: null, &quot;mcdonald_omega&quot;: null },
+          &quot;D_denetim_guven&quot;:            { &quot;ortalama&quot;: 2.41, &quot;medyan&quot;: 2.40, &quot;sd&quot;: 0.98, &quot;iqr&quot;: 1.20, &quot;bottom_2_box_oran&quot;: 0.50, &quot;cronbach_alpha&quot;: null, &quot;mcdonald_omega&quot;: null },
+          &quot;E_akran_dijital&quot;:            { &quot;ortalama&quot;: 3.48, &quot;medyan&quot;: 3.60, &quot;sd&quot;: 0.85, &quot;iqr&quot;: 1.00, &quot;bottom_2_box_oran&quot;: 0.17, &quot;cronbach_alpha&quot;: null, &quot;mcdonald_omega&quot;: null }
+        }
+      }
+    ],
+    &quot;tekrarlayan_yapisal_kok_nedenler&quot;: [
+      { &quot;oruntu_kodu&quot;: &quot;ID-01&quot;, &quot;basvuru_sayisi&quot;: 29, &quot;durum&quot;: &quot;PUBLISHED&quot;, &quot;duzeltici_eylem&quot;: &quot;Gorev ve burs yenileme kosullarinin donem basi yazili ilani&quot; },
+      { &quot;oruntu_kodu&quot;: &quot;OA-02&quot;, &quot;basvuru_sayisi&quot;: 24, &quot;durum&quot;: &quot;PUBLISHED&quot;, &quot;duzeltici_eylem&quot;: &quot;Rubrik ve itiraz gerekcesi standardi pilotu&quot; },
+      { &quot;oruntu_kodu&quot;: &quot;AA-03&quot;, &quot;basvuru_sayisi&quot;: 14, &quot;durum&quot;: &quot;PUBLISHED&quot;, &quot;duzeltici_eylem&quot;: &quot;Yazarlik katki beyani formunun zorunlu kilinmasi&quot; }
+    ]
+  }
+}</code></pre>
+
+<blockquote>
+<p><strong>Not:</strong> Küçük örneklemde (<code>DIGER-ENS</code>, <code>n = 24</code>) güvenilirlik katsayıları (<code>cronbach_alpha</code>, <code>mcdonald_omega</code>) örnekleme hatası yüksek olacağından <code>null</code> bırakılır ve güvenirlik yalnızca kampüs geneli/büyük birimlerde (<code>n &gt;= 50</code> tercihen <code>n &gt;= 100</code>) raporlanır.</p>
+</blockquote>
+
+<h3 id="33-json-schema-draft-2020-12-doğrulama-özeti">3.3. JSON Schema (Draft 2020-12) Doğrulama Özeti <a class="heading-anchor" href="#33-json-schema-draft-2020-12-doğrulama-özeti" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Otomatik doğrulama için temel kısıtlar:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Alan Yolu</th><th style="text-align:left">Tip</th><th style="text-align:left">Kısıt</th><th style="text-align:left">Açıklama</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><code>schema_version</code></td><td style="text-align:left"><code>string</code></td><td style="text-align:left"><code>^\d+\.\d+\.\d+$</code></td><td style="text-align:left">Semantik şema sürümü</td></tr>
+<tr><td style="text-align:left"><code>rapor_meta.k_esigi</code></td><td style="text-align:left"><code>integer</code></td><td style="text-align:left"><code>minimum: 10</code></td><td style="text-align:left"><code>k &gt;= 10</code> alt sınırı zorunludur</td></tr>
+<tr><td style="text-align:left"><code>ombudsmanlik_ozet.eksen_birim_matrisi[].OA/AA/AD/ID</code></td><td style="text-align:left"><code>integer | null</code></td><td style="text-align:left"><code>null</code> veya <code>minimum: 10</code></td><td style="text-align:left"><strong>Otomatik kapı:</strong> <code>1..9</code> arası tam sayı şema doğrulamasından geçemez</td></tr>
+<tr><td style="text-align:left"><code>iklim_anketi_ozet.birim_sonuclari[].n</code></td><td style="text-align:left"><code>integer</code></td><td style="text-align:left"><code>minimum: 10</code></td><td style="text-align:left">10'un altında birim kaydı yayımlanamaz</td></tr>
+<tr><td style="text-align:left"><code>boyutlar.*.ortalama / medyan</code></td><td style="text-align:left"><code>number</code></td><td style="text-align:left"><code>1.00 .. 5.00</code></td><td style="text-align:left">5'li Likert aralığı</td></tr>
+<tr><td style="text-align:left"><code>boyutlar.*.bottom_2_box_oran</code></td><td style="text-align:left"><code>number</code></td><td style="text-align:left"><code>0.00 .. 1.00</code></td><td style="text-align:left">1–2 puan verenlerin oranı</td></tr>
+<tr><td style="text-align:left"><code>*.durum</code></td><td style="text-align:left"><code>enum</code></td><td style="text-align:left"><code>PUBLISHED</code>, <code>SUPPRESSED_K10</code></td><td style="text-align:left">Tek tip bastırma etiketi</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="34-standart-csv-şemaları-kurgusalanonim-örnek">3.4. Standart CSV Şemaları (Kurgusal/Anonim Örnek) <a class="heading-anchor" href="#34-standart-csv-şemaları-kurgusalanonim-örnek" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Açık veri yeniden kullanımını kolaylaştırmak için yıllık rapor <strong>iki düzleştirilmiş (<em>tidy</em>) CSV tablosu</strong> olarak yayımlanır:</p>
+
+<h4 id="a-ombudsmanlikeksenozetcsv">(a) <code>ombudsmanlik_eksen_ozet.csv</code> <a class="heading-anchor" href="#a-ombudsmanlikeksenozetcsv" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<pre class="code-block" data-lang="csv"><code class="language-csv">donem,birim_kodu,eksen_kodu,basvuru_sayisi,durum
+2025-2026,FAK-MUH,OA,18,PUBLISHED
+2025-2026,FAK-MUH,AA,11,PUBLISHED
+2025-2026,FAK-MUH,AD,14,PUBLISHED
+2025-2026,FAK-MUH,ID,12,PUBLISHED
+2025-2026,FAK-SOS,OA,16,PUBLISHED
+2025-2026,FAK-SOS,AA,10,PUBLISHED
+2025-2026,FAK-SOS,AD,13,PUBLISHED
+2025-2026,FAK-SOS,ID,10,PUBLISHED
+2025-2026,FAK-SAG,OA,14,PUBLISHED
+2025-2026,FAK-SAG,AA,*,SUPPRESSED_K10
+2025-2026,FAK-SAG,AD,*,SUPPRESSED_K10
+2025-2026,FAK-SAG,ID,10,PUBLISHED
+2025-2026,DIGER-ENS,OA,12,PUBLISHED
+2025-2026,DIGER-ENS,AA,*,SUPPRESSED_K10
+2025-2026,DIGER-ENS,AD,*,SUPPRESSED_K10
+2025-2026,DIGER-ENS,ID,11,PUBLISHED</code></pre>
+
+<h4 id="b-kampusiklimboyutozetcsv">(b) <code>kampus_iklim_boyut_ozet.csv</code> <a class="heading-anchor" href="#b-kampusiklimboyutozetcsv" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<pre class="code-block" data-lang="csv"><code class="language-csv">donem,birim_kodu,n,katilim_orani,boyut_kodu,ortalama,medyan,sd,iqr,bottom_2_box_oran,risk_bandi,durum
+2025-2026,FAK-MUH,142,0.34,A,3.42,3.60,0.88,1.20,0.19,orta_izleme,PUBLISHED
+2025-2026,FAK-MUH,142,0.34,B,3.71,3.80,0.81,1.00,0.12,orta_izleme,PUBLISHED
+2025-2026,FAK-MUH,142,0.34,C,3.18,3.20,0.96,1.40,0.27,orta_izleme_alt_grup_uyarisi,PUBLISHED
+2025-2026,FAK-MUH,142,0.34,D,2.74,2.80,1.02,1.40,0.38,yuksek_risk,PUBLISHED
+2025-2026,FAK-MUH,142,0.34,E,3.85,4.00,0.76,1.00,0.09,orta_izleme,PUBLISHED
+2025-2026,FAK-SOS,87,0.29,A,3.55,3.60,0.82,1.00,0.14,orta_izleme,PUBLISHED
+2025-2026,FAK-SOS,87,0.29,B,3.92,4.00,0.74,0.80,0.08,orta_izleme,PUBLISHED
+2025-2026,FAK-SOS,87,0.29,C,3.29,3.40,0.90,1.20,0.22,orta_izleme,PUBLISHED
+2025-2026,FAK-SOS,87,0.29,D,2.95,3.00,0.95,1.20,0.31,yuksek_risk,PUBLISHED
+2025-2026,FAK-SOS,87,0.29,E,4.04,4.20,0.69,0.80,0.06,dusuk_risk,PUBLISHED
+2025-2026,DIGER-ENS,24,0.21,A,3.05,3.00,0.99,1.40,0.29,orta_izleme_alt_grup_uyarisi,PUBLISHED
+2025-2026,DIGER-ENS,24,0.21,B,3.31,3.40,0.94,1.20,0.21,orta_izleme,PUBLISHED
+2025-2026,DIGER-ENS,24,0.21,C,2.84,2.80,1.01,1.40,0.38,yuksek_risk,PUBLISHED
+2025-2026,DIGER-ENS,24,0.21,D,2.41,2.40,0.98,1.20,0.50,yuksek_risk,PUBLISHED
+2025-2026,DIGER-ENS,24,0.21,E,3.48,3.60,0.85,1.00,0.17,orta_izleme,PUBLISHED</code></pre>
+
+<hr>
+
+<h2 id="4-mevcut-depo-tutarlılık-ve-kalite-denetim-notu">4. Mevcut Depo Tutarlılık ve Kalite Denetim Notu <a class="heading-anchor" href="#4-mevcut-depo-tutarlılık-ve-kalite-denetim-notu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu bölüm, mevcut depo dosyaları (<code>kampus-iklim-anketi.md</code>, <code>ombudsmanlik-modeli.md</code>, <code>kontroller.py</code>, <code>README.md</code>, <code>kalite-ve-gizlilik-kontrol.yml</code>, <code>vaka-taksonomisi/README.md</code>, <code>kaynakca/resmi-raporlar-ve-makaleler.md</code>) incelenerek ve <code>python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py</code> çalıştırılarak elde edilen <strong>gerçek bulgulara</strong> dayanır. Bu görev kapsamında mevcut hiçbir dosya değiştirilmemiştir.</p>
+
+<h3 id="41-güçlü-yönler">4.1. Güçlü Yönler <a class="heading-anchor" href="#41-güçlü-yönler" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Doğrulama aracı sıfır hatayla çalışıyor:</strong> <code>kontroller.py</code> yerel ortamda çalıştırıldığında 4 kontrolün tamamı (<code>Dosya adlari</code>, <code>PII / Gizlilik taramasi</code>, <code>Markdown baglanti ve anchor kontrolu</code>, <code>YAML yapi kontrolu</code>) <code>0 hata</code> ile geçmektedir.</li>
+<li><strong>Türkçe Unicode anchor ve TCKN sağlama zekâsı:</strong> <code>kontroller.py</code> içinde Türkçe <code>&#x27;İ&#x27;</code> dönüşümündeki birleşik nokta (<code>\u0307</code>) temizliği, kod bloklarının link taramasından hariç tutulması ve <code>is_valid_tckn</code> ile algoritma tabanlı TCKN doğrulaması oldukça temiz yazılmıştır.</li>
+<li><strong>CI en az ayrıcalık ilkesi:</strong> <code>.github/workflows/kalite-ve-gizlilik-kontrol.yml</code> içinde <code>permissions: contents: read</code> tanımlıdır ve harici bağımlılık riski bulunmamaktadır.</li>
+<li><strong>Çapraz disiplin ve taksonomi bütünlüğü:</strong> Dört ilişki ekseni (<code>OA</code>, <code>AA</code>, <code>AD</code>, <code>ID</code>) <code>README.md</code>, <code>vaka-taksonomisi/README.md</code> (toplam 22 örüntü kodu: <code>OA-01..06</code>, <code>AA-01..06</code>, <code>AD-01..05</code>, <code>ID-01..05</code>) ve <code>ombudsmanlik-modeli.md</code> arasında tutarlı biçimde kullanılmaktadır.</li>
+<li><strong>Bilimsel dürüstlük ve hukuki ihtiyat:</strong> <code>kaynakca/resmi-raporlar-ve-makaleler.md</code> sahte DOI/doğrulanmamış istatistik yasağını açıkça koymakta; <code>README.md</code> güncel <code>2025/3</code> sayılı Cumhurbaşkanlığı Genelgesi'ne ve açık bir hukuki uyarı notuna yer vermektedir.</li>
+<li><strong>Gizlilik odaklı anket tasarımı:</strong> <code>kampus-iklim-anketi.md</code> en baştan tekilleştirici kesişimleri toplamama, <code>n &gt;= 10</code> alt eşiği ve ham veriyi bağımsız analiz ekibiyle sınırlama ilkelerini içermektedir.</li>
+</ol>
+
+<h3 id="42-geliştirilebilir-noktalar-ve-tespit-edilen-boşluklar">4.2. Geliştirilebilir Noktalar ve Tespit Edilen Boşluklar <a class="heading-anchor" href="#42-geliştirilebilir-noktalar-ve-tespit-edilen-boşluklar" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">Öncelik</th><th style="text-align:left">Dosya / Bileşen</th><th style="text-align:left">Somut Tespit</th><th style="text-align:left">Önerilen İyileştirme</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center"><strong>Yüksek</strong></td><td style="text-align:left"><code>araclar-ve-sablonlar/dogrulama-araclari/kontroller.py</code> (satır 146)</td><td style="text-align:left"><code>check_pii</code> yalnızca <code>.md</code>, <code>.yml</code>, <code>.yaml</code> uzantılarını tarıyor. Açık veri şeması veya örnek veri dosyaları (<code>.json</code>, <code>.csv</code>, <code>.tsv</code>, <code>.txt</code>) eklendiğinde PII taraması bunları <strong>sessizce atlayacaktır</strong>.</td><td style="text-align:left">İleride PII tarama kapsamına <code>.json</code>, <code>.csv</code>, <code>.tsv</code>, <code>.txt</code> (ve isteğe bağlı olarak <code>k &gt;= 10</code> hücre kontrolü) eklenmeli.</td></tr>
+<tr><td style="text-align:center"><strong>Yüksek</strong></td><td style="text-align:left"><code>.github/workflows/kalite-ve-gizlilik-kontrol.yml</code> + <code>kontroller.py</code> (satır 205–244)</td><td style="text-align:left">CI iş akışı Python 3.12'yi <code>PyYAML</code> kurmadan çalıştırıyor. Bu nedenle GitHub Actions'ta <code>check_yaml_files</code> her zaman yalnızca regex tabanlı temel anahtar kontrolünü çalıştırıyor; girinti veya liste sözdizimi hataları kaçabilir.</td><td style="text-align:left">CI'a <code>PyYAML</code> kurulumu veya ayrılmış YAML doğrulama adımı eklenmesi değerlendirilmeli.</td></tr>
+<tr><td style="text-align:center"><strong>Yüksek</strong></td><td style="text-align:left"><code>araclar-ve-sablonlar/kampus-iklim-anketi.md</code> (Bölüm 1 ve 3)</td><td style="text-align:left"><code>n &lt; 10</code> birincil birleştirmeyi tanımlıyor; ancak <strong>ikincil (tamamlayıcı) bastırma</strong>, <strong>açık uçlu sorularda (26–28) PII/tematik eşik</strong>, <strong>homojenlik riski</strong> ve ortalama yanında <strong>SD / IQR / Bottom-2-Box</strong> göstergeleri yer almıyor.</td><td style="text-align:left">Bu belgenin Bölüm 1 ve 2'sindeki protokoller ankete entegre edilmeli.</td></tr>
+<tr><td style="text-align:center"><strong>Orta</strong></td><td style="text-align:left"><code>araclar-ve-sablonlar/kampus-iklim-anketi.md</code> (satır 3 &amp; 16)</td><td style="text-align:left">Giriş metni "25 maddelik" diyor (kapalı uçlu sayısı doğru) ancak toplamda 3 de isteğe bağlı açık uçlu soru (26–28) var. Ayrıca tüm kapalı uçlu maddeler pozitif yönlüdür (onaylama yanlılığı riski) ve <code>R1</code> Suskunluk Sarmalı referansı tıklanabilir göreli link değil.</td><td style="text-align:left">Giriş "25 kapalı uçlu + 3 açık uçlu" diye netleştirilmeli, <code>R1</code> ifadesi <code>geri-bildirim-donguleri.md</code> dosyasına bağlanmalı ve pilot aşamasında ters/dikkat maddesi test edilmeli.</td></tr>
+<tr><td style="text-align:center"><strong>Orta</strong></td><td style="text-align:left"><code>cozum-tasarimlari/ombudsmanlik-modeli.md</code> (satır 39–50)</td><td style="text-align:left">Yıllık rapor içeriğinde <strong>ortalama</strong> süreler isteniyor (küçük örneklemde uç değerlerden ciddi biçimde etkilenir). KPI'daki "başvuru kanalına güven" ifadesi anketin belirli bir madde koduyla (<code>D-16..D-20</code>) birebir eşleştirilmemiş; "aynı birimde tekrarlayan başvuru sayısı" göstergesi ise küçük birimlerde <code>n &gt;= 10</code> ile gerilim yaratabilir.</td><td style="text-align:left">Süreler <code>medyan / IQR / P90</code> olarak güncellenmeli, anket maddeleri kodlanmalı ve tekrarlayan başvuru KPI'ı kamuya açık raporda yalnızca <code>n &gt;= 10</code> birimler için veya oran/bant olarak tanımlanmalı.</td></tr>
+<tr><td style="text-align:center"><strong>Orta</strong></td><td style="text-align:left"><code>araclar-ve-sablonlar/dogrulama-araclari/kontroller.py</code> (satır 32, 124, 179)</td><td style="text-align:left"><code>PHONE_RE</code> yalnızca Türkiye cep telefonu (<code>05xx</code>) biçimlerini yakalıyor; sabit hat (<code>02xx/03xx/04xx</code>) veya parantezli <code>+90 (532)...</code> kalıpları kapsam dışı. <code>strip_code_fences</code> kapanış çiti uzunluğunu açılış çitiyle karşılaştırmıyor (CommonMark kuralı). <code>LINK_RE</code> iç içe parantezli veya referans stili (<code>[metin][ref]</code>) bağlantıları desteklemiyor.</td><td style="text-align:left">RegEx kapsamları ve birim testleri eklenerek kenar durumları güçlendirilmeli.</td></tr>
+<tr><td style="text-align:center"><strong>Düşük</strong></td><td style="text-align:left"><code>README.md</code> (satır 136–184 &amp; 152)</td><td style="text-align:left">Depo yapısı ağacı şu an <code>arastirmalar/</code> dizinini ve bu raporu içermiyor (bu görevde başka dosya düzenlenmediği için beklenen durum). Ayrıca <code>kampus-iklim-anketi.md</code> açıklaması yalnızca "25 maddelik" olarak geçiyor; CI açıklaması ise tam YAML ayrıştırması yapıldığı izlenimini verebilir.</td><td style="text-align:left">Faz 3 kapsamında <code>arastirmalar/</code> dizini <code>README.md</code> ağacına eklenmeli ve CI/anket açıklamaları güncellenmeli.</td></tr>
+<tr><td style="text-align:center"><strong>Düşük</strong></td><td style="text-align:left"><code>kaynakca/resmi-raporlar-ve-makaleler.md</code></td><td style="text-align:left">Leymann tipolojisi yer almakla birlikte psikometrik ölçek doğrulama kaynakları (NAQ-R, Türkçe uyarlamaları, yükseköğretim iklim anketi doğrulama çalışmaları ve istatistiksel ifşa kontrolü kaynakları) henüz eklenmemiş.</td><td style="text-align:left">Doğrulanmış DOI/URL kontrolleriyle Bölüm 3'e eklenmesi Faz 3'ü güçlendirir.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="5-kaynakça-ve-doğrulama-çerçevesi">5. Kaynakça ve Doğrulama Çerçevesi <a class="heading-anchor" href="#5-kaynakça-ve-doğrulama-çerçevesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu belgede atıf yapılan temel metodolojik ve psikometrik referanslar:</p>
+
+<ul>
+<li><strong>Aydın, O., &amp; Öcel, H. (2009).</strong> <em>İşyeri Zorbalığı Ölçeği: Geçerlik ve Güvenirlik Çalışması.</em> <em>Türk Psikoloji Yazıları</em>, 12(24), 94–103. (NAQ-R Türkçe uyarlaması; $N = 100$, tek faktör, $\alpha = .88$, test-tekrar test $r = .80$.)</li>
+<li><strong>Einarsen, S., Hoel, H., &amp; Notelaers, G. (2009).</strong> <em>Measuring exposure to bullying and harassment at work: Validity, factor structure and psychometric properties of the Negative Acts Questionnaire-Revised.</em> <em>Work &amp; Stress</em>, 23(1), 24–44. (22 madde, 3 faktör, $N = 5\,288$, $\alpha = .90$.)</li>
+<li><strong>Hu, L., &amp; Bentler, P. M. (1999).</strong> <em>Cutoff criteria for fit indexes in covariance structure analysis: Conventional criteria versus new alternatives.</em> <em>Structural Equation Modeling</em>, 6(1), 1–55. ($\text{CFI/TLI} \ge .95$, $\text{RMSEA} \le .06$, $\text{SRMR} \le .08$ birleşik değerlendirme ölçütleri.)</li>
+<li><strong>Karaahmet, E., Kiran, S., Atik, L., vd. (2013).</strong> <em>İş Yerinde Yıldırmaya Maruz Kalımı Ölçmek İçin Kullanılan Olumsuz Davranışlar Anketi Türkçe Formunun (NAQ-TR) Güvenilirliği.</em> <em>Anadolu Psikiyatri Dergisi</em>, 14(3), 275–282. ($N = 456$, 4 faktör, $\alpha = .912$.)</li>
+<li><strong>Leymann, H. (1990'lar).</strong> <em>Leymann Inventory of Psychological Terror (LIPT-45).</em> (45 madde, 5 boyut, haftada en az 1 / en az 6 ay süreklilik ölçütü.)</li>
+<li><strong>Önder &amp; Cemaloğlu (2025).</strong> <em>Academic Mobbing Scale.</em> (Türkiye yükseköğretim kurumlarına özgü 32 madde, 6 faktör, genel $\alpha = .95$.)</li>
+<li><strong>Yaman &amp; Cemaloğlu.</strong> <em>Mobbing Scale.</em> (23 madde, 4 faktör, alt boyut $\alpha = .77\text{–}.91$.)</li>
+<li><strong>İstatistiksel İfşa Kontrolü (SDC) Pratikleri:</strong> Yükseköğretim iklim anketlerinde <code>k &gt;= 10</code> anonimlik eşiği, birincil küçük hücre bastırma ve toplamlar üzerinden çıkarma sızıntısını önleyen ikincil (tamamlayıcı) bastırma yaklaşımları.</li>
+<li><strong>İlgili depo belgeleri:</strong> <a href="../README.html">README.md</a> · <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">kampus-iklim-anketi.md</a> · <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlik-modeli.md</a> · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/dogrulama-araclari/kontroller.py" target="_blank" rel="noopener noreferrer">kontroller.py</a> · <a href="../kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.html">geri-bildirim-donguleri.md</a> · <a href="../kaynakca/resmi-raporlar-ve-makaleler.html">resmi-raporlar-ve-makaleler.md</a></li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="lisansustu-ve-arastirma-gorevlisi-raporu.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Türkiye&#x27;de Lisansüstü Öğrenciler, 50/d ve 33/a Araştırma Görevlileri ile Proje Bursiyerlerinde Yapısal Mobbing Riskleri</span></a><a class="pager-next" href="politika-ve-mevzuat-reform-onerileri.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Türkiye&#x27;de Yükseköğretimde Mobbingle Mücadele: Güncel Mevzuat Boşlukları ve Aktör Bazlı Politika Reformu Önerileri</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#içindekiler">İçindekiler</a></li>
+<li class="toc-h2"><a href="#1-kampus-iklim-anketimd-için-psikometrik-doğrulama-ve-uygulama-rehberi">1. kampus-iklim-anketi.md İçin Psikometrik Doğrulama ve Uygulama Rehberi</a></li>
+<li class="toc-h3"><a href="#11-kapsam-geçerliği-content-validity">1.1. Kapsam Geçerliği (Content Validity)</a></li>
+<li class="toc-h3"><a href="#12-iç-tutarlılık-güvenirliği-cronbachs-alpha-ve-mcdonalds-omega">1.2. İç Tutarlılık Güvenirliği (Cronbach&#x27;s $\alpha$ ve McDonald&#x27;s $\omega$)</a></li>
+<li class="toc-h3"><a href="#13-test-tekrar-test-güvenirliği-zamansal-kararlılık">1.3. Test-Tekrar Test Güvenirliği (Zamansal Kararlılık)</a></li>
+<li class="toc-h3"><a href="#14-yapı-geçerliği-açımlayıcı-afa-ve-doğrulayıcı-faktör-analizi-dfa">1.4. Yapı Geçerliği: Açımlayıcı (AFA) ve Doğrulayıcı Faktör Analizi (DFA)</a></li>
+<li class="toc-h3"><a href="#15-uluslararası-ve-ulusal-ölçeklerle-eşleştirme-naq-r-ve-lipt-45">1.5. Uluslararası ve Ulusal Ölçeklerle Eşleştirme (NAQ-R ve LIPT-45)</a></li>
+<li class="toc-h3"><a href="#16-pilot-uygulama-ve-risk-skoru-iyileştirme-protokolü">1.6. Pilot Uygulama ve Risk Skoru İyileştirme Protokolü</a></li>
+<li class="toc-h2"><a href="#2-küçük-hücre-bastırma-ve-k-anonimlik-k-10-uygulama-protokolü">2. Küçük Hücre Bastırma ve k-Anonimlik (k &gt;= 10) Uygulama Protokolü</a></li>
+<li class="toc-h3"><a href="#21-temel-kavramlar-ve-tehdit-modeli">2.1. Temel Kavramlar ve Tehdit Modeli</a></li>
+<li class="toc-h3"><a href="#22-birincil-ve-ikincil-tamamlayıcı-bastırma-kuralları">2.2. Birincil ve İkincil (Tamamlayıcı) Bastırma Kuralları</a></li>
+<li class="toc-h3"><a href="#23-açık-uçlu-yanıtlar-soru-2628-ve-ombudsmanlık-metinleri-için-anonimleştirme">2.3. Açık Uçlu Yanıtlar (Soru 26–28) ve Ombudsmanlık Metinleri İçin Anonimleştirme</a></li>
+<li class="toc-h3"><a href="#24-bastırma-karar-akış-şeması">2.4. Bastırma Karar Akış Şeması</a></li>
+<li class="toc-h2"><a href="#3-yıllık-anonim-şeffaflık-raporu-için-standart-json-ve-csv-açık-veri-şeması">3. Yıllık Anonim Şeffaflık Raporu İçin Standart JSON ve CSV Açık Veri Şeması</a></li>
+<li class="toc-h3"><a href="#31-şema-tasarım-ilkeleri">3.1. Şema Tasarım İlkeleri</a></li>
+<li class="toc-h3"><a href="#32-json-veri-örneği-yillik-seffaflik-raporu-ornekjson-kurgusalanonim-veri">3.2. JSON Veri Örneği (yillik-seffaflik-raporu-ornek.json, Kurgusal/Anonim Veri)</a></li>
+<li class="toc-h3"><a href="#33-json-schema-draft-2020-12-doğrulama-özeti">3.3. JSON Schema (Draft 2020-12) Doğrulama Özeti</a></li>
+<li class="toc-h3"><a href="#34-standart-csv-şemaları-kurgusalanonim-örnek">3.4. Standart CSV Şemaları (Kurgusal/Anonim Örnek)</a></li>
+<li class="toc-h2"><a href="#4-mevcut-depo-tutarlılık-ve-kalite-denetim-notu">4. Mevcut Depo Tutarlılık ve Kalite Denetim Notu</a></li>
+<li class="toc-h3"><a href="#41-güçlü-yönler">4.1. Güçlü Yönler</a></li>
+<li class="toc-h3"><a href="#42-geliştirilebilir-noktalar-ve-tespit-edilen-boşluklar">4.2. Geliştirilebilir Noktalar ve Tespit Edilen Boşluklar</a></li>
+<li class="toc-h2"><a href="#5-kaynakça-ve-doğrulama-çerçevesi">5. Kaynakça ve Doğrulama Çerçevesi</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

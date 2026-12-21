@@ -1,0 +1,27 @@
+name: Harici Baglanti Kontrolu
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  harici-link-kontrol:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Harici baglantilari denetle ve ozeti yaz
+        continue-on-error: true
+        run: |
+          python araclar-ve-sablonlar/dogrulama-araclari/harici_link_kontrol.py --format markdown --max 400 >> "$GITHUB_STEP_SUMMARY"

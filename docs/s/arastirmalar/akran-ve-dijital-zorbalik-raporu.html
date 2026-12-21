@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Yükseköğretimde psikolojik taciz ve zorbalık, yalnızca üst–ast (öğretim elemanı–öğrenci veya idari hiyerarşi) ilişkileriyle sınırlı değildir. Öğrenci toplulukları, proje/yarışma takımları,…">
+  <title>Üniversitelerde Akran Zorbalığı, Devrecilik ve Dijital/Siber Zorbalık Araştırma Raporu — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araştırmalar ve Analizler</span><span aria-hidden="true">/</span><span>Üniversitelerde Akran Zorbalığı, Devrecilik ve Dijital/Siber Zorbalık Araştırma Raporu</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araştırmalar ve Analizler</span>
+            <span class="source-pill">arastirmalar/akran-ve-dijital-zorbalik-raporu.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-yönetici-özeti">1. Yönetici Özeti</a></li>
+<li class="toc-h2"><a href="#2-kavramsal-çerçeve-ve-taksonomi-eşleştirmesi">2. Kavramsal Çerçeve ve Taksonomi Eşleştirmesi</a></li>
+<li class="toc-h3"><a href="#21-ad-01ad-05-kodları-kök-nedenler-ve-müdahale-matrisi">2.1. AD-01–AD-05 Kodları, Kök Nedenler ve Müdahale Matrisi</a></li>
+<li class="toc-h3"><a href="#22-akran-ve-dijital-zorbalığın-kendini-besleyen-döngüsü">2.2. Akran ve Dijital Zorbalığın Kendini Besleyen Döngüsü</a></li>
+<li class="toc-h2"><a href="#3-türkiye-ve-dünya-literatüründe-ampirik-bulgular">3. Türkiye ve Dünya Literatüründe Ampirik Bulgular</a></li>
+<li class="toc-h3"><a href="#31-üniversite-öğrencilerinde-siber-zorbalık-yaygınlığı-ve-türkiye-çalışmaları">3.1. Üniversite Öğrencilerinde Siber Zorbalık Yaygınlığı ve Türkiye Çalışmaları</a></li>
+<li class="toc-h3"><a href="#32-devrecilik-hazing-kıdem-baskısı-ad-01-ve-raporlama-açığı">3.2. Devrecilik (Hazing), Kıdem Baskısı (AD-01) ve Raporlama Açığı</a></li>
+<li class="toc-h3"><a href="#33-kapalı-mesajlaşma-grupları-dijital-dışlama-ad-04-ve-klikleşme-ad-03">3.3. Kapalı Mesajlaşma Grupları, Dijital Dışlama (AD-04) ve Klikleşme (AD-03)</a></li>
+<li class="toc-h3"><a href="#34-çevrim-içi-itirafifşa-kültürü-ve-linç-sarmalı-ad-05">3.4. Çevrim İçi İtiraf/İfşa Kültürü ve Linç Sarmalı (AD-05)</a></li>
+<li class="toc-h2"><a href="#4-psikolojik-akademik-ve-sosyal-etkiler">4. Psikolojik, Akademik ve Sosyal Etkiler</a></li>
+<li class="toc-h2"><a href="#5-hukuki-idari-ve-kvkk-sorumluluk-boyutu">5. Hukuki, İdari ve KVKK Sorumluluk Boyutu</a></li>
+<li class="toc-h3"><a href="#51-yükseköğretim-disiplin-hukuku-2547-sayılı-kanun-m-54">5.1. Yükseköğretim Disiplin Hukuku (2547 sayılı Kanun m. 54)</a></li>
+<li class="toc-h3"><a href="#52-türk-ceza-kanunu-5237-sayılı-tck-kapsamındaki-başlıca-sorumluluklar">5.2. Türk Ceza Kanunu (5237 sayılı TCK) Kapsamındaki Başlıca Sorumluluklar</a></li>
+<li class="toc-h3"><a href="#53-kvkk-6698-sayılı-kanun-ve-5651-sayılı-kanun-m-9daki-güncel-değişiklik">5.3. KVKK (6698 sayılı Kanun) ve 5651 sayılı Kanun m. 9&#x27;daki Güncel Değişiklik</a></li>
+<li class="toc-h3"><a href="#54-güvenli-belgeleme-ve-karşı-ihlalden-kaçınma">5.4. Güvenli Belgeleme ve Karşı-İhlalden Kaçınma</a></li>
+<li class="toc-h2"><a href="#6-kanıta-dayalı-önleme-ve-müdahale-programları">6. Kanıta Dayalı Önleme ve Müdahale Programları</a></li>
+<li class="toc-h3"><a href="#61-seyirci-müdahale-eğitimi-bystander-intervention">6.1. Seyirci Müdahale Eğitimi (Bystander Intervention)</a></li>
+<li class="toc-h3"><a href="#62-dijital-kapsamlı-topluluk-davranış-kuralları-ad-01-ad-03-ad-04">6.2. Dijital Kapsamlı Topluluk Davranış Kuralları (AD-01, AD-03, AD-04)</a></li>
+<li class="toc-h3"><a href="#63-açık-kaynak-arşiv-protokolü-ile-kaynak-tekelini-kırma-ad-01-ad-02">6.3. Açık Kaynak Arşiv Protokolü ile Kaynak Tekelini Kırma (AD-01, AD-02)</a></li>
+<li class="toc-h3"><a href="#64-kurumsal-güven-ombudsmanlık-ve-şeffaf-iklim-izlemesi-ad-05">6.4. Kurumsal Güven, Ombudsmanlık ve Şeffaf İklim İzlemesi (AD-05)</a></li>
+<li class="toc-h3"><a href="#65-uygulama-ve-ölçüm-yol-haritası-ad-01ad-05">6.5. Uygulama ve Ölçüm Yol Haritası (AD-01–AD-05)</a></li>
+<li class="toc-h2"><a href="#7-metodolojik-sınırlar-ve-araştırma-boşlukları">7. Metodolojik Sınırlar ve Araştırma Boşlukları</a></li>
+<li class="toc-h2"><a href="#8-doğrulanmış-kaynakça">8. Doğrulanmış Kaynakça</a></li>
+<li class="toc-h3"><a href="#akademik-çalışmalar-ve-raporlar">Akademik Çalışmalar ve Raporlar</a></li>
+<li class="toc-h3"><a href="#resmî-mevzuat-ve-uluslararası-yasal-kaynaklar">Resmî Mevzuat ve Uluslararası Yasal Kaynaklar</a></li>
+</ul></details>
+          <h1 id="üniversitelerde-akran-zorbalığı-devrecilik-ve-dijitalsiber-zorbalık-araştırma-raporu">Üniversitelerde Akran Zorbalığı, Devrecilik ve Dijital/Siber Zorbalık Araştırma Raporu <a class="heading-anchor" href="#üniversitelerde-akran-zorbalığı-devrecilik-ve-dijitalsiber-zorbalık-araştırma-raporu" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p><strong>Kapsam ve Gizlilik Uyarısı:</strong> Bu rapor, yükseköğretim kurumlarında yatay ve kıdem temelli akran zorbalığı, devrecilik (<em>hazing</em>), kapalı mesajlaşma gruplarında dışlama, klikleşme ve çevrim içi itiraf/ifşa kültürünü doğrulanmış akademik literatür ve yürürlükteki mevzuat ekseninde incelemektedir. Raporda <strong>hiçbir kişisel veri (PII)</strong> yer almaz; yalnızca doğrulanmış bilimsel bulgular, resmî mevzuat referansları ve yapısal çözüm modelleri sunulur. Hukuki bölümler genel bilgilendirme amaçlıdır ve hukuki danışmanlık yerine geçmez.</p>
+</blockquote>
+
+<p><strong>İlişkili Depo Belgeleri:</strong></p>
+
+<ul>
+<li>Vaka taksonomisi: <a href="../vaka-taksonomisi/akran-ve-dijital-zorbalik.html">Akran ve Dijital Zorbalık Örüntüleri (<code>AD-01</code>–<code>AD-05</code>)</a></li>
+<li>Kök neden çerçevesi: <a href="../kok-neden-analizi/makro-yapisal-faktorler.html">Makro Yapısal Faktörler</a> · <a href="../kok-neden-analizi/mikro-davranissal-faktorler.html">Mikro Davranışsal Faktörler</a></li>
+<li>Çözüm tasarımları: <a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları</a> · <a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">Açık Kaynak Arşiv Protokolü</a> · <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Modeli</a></li>
+<li>Hukuk ve gizlilik: <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a> · <a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Mevzuat Özeti</a></li>
+<li>İzleme araçları: <a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">Kampüs İklim Anketi</a> · <a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a></li>
+</ul>
+
+<hr>
+
+<h2 id="1-yönetici-özeti">1. Yönetici Özeti <a class="heading-anchor" href="#1-yönetici-özeti" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Yükseköğretimde psikolojik taciz ve zorbalık, yalnızca üst–ast (öğretim elemanı–öğrenci veya idari hiyerarşi) ilişkileriyle sınırlı değildir. Öğrenci toplulukları, proje/yarışma takımları, laboratuvar grupları, ders sohbet kanalları ve anonim itiraf sayfaları, <strong>yatay ve kıdem temelli zorbalığın</strong> gündelik yaşamda yeniden üretildiği başlıca alanlardır.</p>
+
+<p>Doğrulanmış Türkiye ve dünya literatüründen öne çıkan temel göstergeler:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Alan</th><th style="text-align:left">Doğrulanmış Ampirik Bulgu</th><th style="text-align:left">Kaynak</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Türkiye'de Siber Mağduriyet ve Tanıklık</strong></td><td style="text-align:left">Bir devlet/İİBF örnekleminde (<em>n</em> = 610) öğrencilerin <strong>%41,8'i</strong> son 6 ayda en az bir kez siber mağduriyet yaşamış, yaklaşık <strong>%47'si</strong> siber zorbalığa tanık olmuştur.</td><td style="text-align:left">Dursun, Gökçe &amp; Aytaç (2020)</td></tr>
+<tr><td style="text-align:left"><strong>Akademik Başarı ve Başa Çıkma (Türkiye)</strong></td><td style="text-align:left"><em>n</em> = 859 üniversite öğrencisinde siber zorbalık ve mağduriyet, not ortalamaları ile <strong>negatif yönde anlamlı</strong>, duygulara yönelik/pasif başa çıkma tarzı ile pozitif yönde anlamlı ilişkilidir.</td><td style="text-align:left">Rodop vd. (2022)</td></tr>
+<tr><td style="text-align:left"><strong>Yüz Yüze Akran Zorbalığı Örüntüleri (Türkiye)</strong></td><td style="text-align:left"><em>n</em> = 35 öğrenciyle fenomenolojik çalışmada en sık bildirilen türler <strong>dedikodu, sosyal dışlama ve akademik zorbalık</strong>; tanık olunan olaylarda <strong>küçümseme ve alay etme</strong>dir.</td><td style="text-align:left">Sağbaş &amp; Kamer (2026)</td></tr>
+<tr><td style="text-align:left"><strong>Ruh Sağlığı Etkileri (Küresel Sentez)</strong></td><td style="text-align:left">32 çalışma (<em>n</em> = 29.593) sentezinde siber mağdurlarda depresyon (<strong>%15–%73</strong>), anksiyete (<strong>%27–%84,1</strong>), stres (<strong>%32–%75,2</strong>), intihar davranışı (<strong>%2–%29,9</strong>) ve madde kullanımı (<strong>aOR = 2,37</strong>) ile anlamlı ilişkiler bildirilmiştir.</td><td style="text-align:left">Arif vd. (2024)</td></tr>
+<tr><td style="text-align:left"><strong>Devrecilik (<em>Hazing</em>) ve Etiketleme Açığı</strong></td><td style="text-align:left">ABD'de 53 kurumda <em>n</em> = 11.482 lisans öğrencisinin kulüp/takım üyelerinde devrecilik tanımına giren davranışlara maruziyet <strong>%55</strong>'tir; ancak doğrudan sorulduğunda bu öğrencilerin büyük çoğunluğu (raporlarda <strong>%90–%95</strong> bandı) bunu "devrecilik" olarak etiketlememektedir.</td><td style="text-align:left">Allan &amp; Madden (2008)</td></tr>
+<tr><td style="text-align:left"><strong>Seyirci Müdahalesi Program Etkisi</strong></td><td style="text-align:left">12 okul temelli program (<em>n</em> = 12.874) meta-analizinde seyirci müdahale davranışında anlamlı artış (<strong>Hedges' <em>g</em> = 0,20</strong>, lise alt grubunda <em>g</em> = 0,43) bulunmuştur.</td><td style="text-align:left">Polanin, Espelage &amp; Pigott (2012)</td></tr>
+</tbody>
+</table></div>
+
+<p><strong>Temel Politika Çıkarımı:</strong> Bireysel "hesap engelleme" veya yalnızca cezalandırıcı "sıfır tolerans" söylemi, yapısal kök nedenleri ortadan kaldırmakta yetersiz kalmaktadır. Kanıta dayalı mücadele; (1) <strong>yazılı ve dijital kapsamlı davranış kuralları</strong>, (2) <strong>kaynak tekelini kıran açık kaynak arşivler</strong>, (3) <strong>beceri ve öz-yeterlilik odaklı seyirci müdahale eğitimi</strong>, (4) <strong>KVKK ve hukuki risk farkındalığı</strong> ve (5) <strong>çıkar çatışmasından arındırılmış bağımsız başvuru kanalları</strong> birlikte uygulandığında etkili olabilmektedir.</p>
+
+<hr>
+
+<h2 id="2-kavramsal-çerçeve-ve-taksonomi-eşleştirmesi">2. Kavramsal Çerçeve ve Taksonomi Eşleştirmesi <a class="heading-anchor" href="#2-kavramsal-çerçeve-ve-taksonomi-eşleştirmesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Akademik literatürde ve bu deponun vaka taksonomisinde incelenen akran/dijital zorbalık örüntüleri, geleneksel fiziksel çatışmalardan üç temel özellikle ayrılır: <strong>(a)</strong> zaman–mekân sınırının aşılması (dijital süreklilik), <strong>(b)</strong> izleyici kitlesinin genişliği ve kalıcılık (itibar aşınması), <strong>(c)</strong> kıdem, üyelik veya bilgi erişimi üzerinden kurulan gayriresmî güç asimetrisi.</p>
+
+<h3 id="21-ad-01ad-05-kodları-kök-nedenler-ve-müdahale-matrisi">2.1. <code>AD-01</code>–<code>AD-05</code> Kodları, Kök Nedenler ve Müdahale Matrisi <a class="heading-anchor" href="#21-ad-01ad-05-kodları-kök-nedenler-ve-müdahale-matrisi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Taksonomi Kodu</th><th style="text-align:left">Örüntü</th><th style="text-align:left">Akademik Karşılık</th><th style="text-align:left">Besleyen Kök Nedenler</th><th style="text-align:left">Doğrudan Depo Çözümü</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong><code>AD-01</code></strong></td><td style="text-align:left">Devrecilik ve Kıdem Baskısı</td><td style="text-align:left"><em>Hazing</em> (örtük/taciz/şiddet katmanlı ritüeller ve kıdem hiyerarşisi)</td><td style="text-align:left">Kuşaklararası aktarım (<a href="../kok-neden-analizi/mikro-davranissal-faktorler.html">Mikro 1</a>), Seyirci etkisi (<a href="../kok-neden-analizi/mikro-davranissal-faktorler.html">Mikro 5</a>)</td><td style="text-align:left"><a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları</a></td></tr>
+<tr><td style="text-align:left"><strong><code>AD-02</code></strong></td><td style="text-align:left">Ders Notu, Çıkmış Soru ve Kaynak Tekeli</td><td style="text-align:left">Bilgi asimetrisi ve grup içi kaynak kapıcılığı (<em>gatekeeping</em>)</td><td style="text-align:left">Kaynak tekelleştirme (<a href="../kok-neden-analizi/mikro-davranissal-faktorler.html">Mikro 2</a>), Dijital denetimsizlik (<a href="../kok-neden-analizi/makro-yapisal-faktorler.html">Makro 5</a>)</td><td style="text-align:left"><a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">Açık Kaynak Arşiv Protokolü</a></td></tr>
+<tr><td style="text-align:left"><strong><code>AD-03</code></strong></td><td style="text-align:left">Kulüp ve Proje Takımlarında Klikleşme</td><td style="text-align:left">Sosyal dışlama, klik oluşumu ve gayriresmî karar tekeli</td><td style="text-align:left">Tekelci bağımlılık (<a href="../kok-neden-analizi/makro-yapisal-faktorler.html">Makro 1</a>), Şeffaflık boşluğu (<a href="../kok-neden-analizi/makro-yapisal-faktorler.html">Makro 2</a>), Devrecilik (<a href="../kok-neden-analizi/mikro-davranissal-faktorler.html">Mikro 2</a>)</td><td style="text-align:left"><a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları</a></td></tr>
+<tr><td style="text-align:left"><strong><code>AD-04</code></strong></td><td style="text-align:left">Kapalı Mesajlaşma Gruplarında Dışlama ve Hedef Gösterme</td><td style="text-align:left">Siber dışlama (<em>cyber-ostracism</em>), anlık mesajlaşmada görmezden gelme ve alay</td><td style="text-align:left">Dijital denetimsizlik (<a href="../kok-neden-analizi/makro-yapisal-faktorler.html">Makro 5</a>), Bilgi asimetrisi (<a href="../kok-neden-analizi/mikro-davranissal-faktorler.html">Mikro 3</a>), Seyirci etkisi (<a href="../kok-neden-analizi/mikro-davranissal-faktorler.html">Mikro 5</a>)</td><td style="text-align:left">Kurumsal açık kanallar + <a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları</a> + <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a></td></tr>
+<tr><td style="text-align:left"><strong><code>AD-05</code></strong></td><td style="text-align:left">Çevrim İçi İfşa ve Linç Sarmalı</td><td style="text-align:left">Toksik ket vurulamama, anonim hedef gösterme, <em>doxxing</em> ve kitlesel aşağılama</td><td style="text-align:left">Dijital denetimsizlik (<a href="../kok-neden-analizi/makro-yapisal-faktorler.html">Makro 5</a>), Çıkar çatışmalı denetim (<a href="../kok-neden-analizi/makro-yapisal-faktorler.html">Makro 3</a>)</td><td style="text-align:left"><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a> + <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a></td></tr>
+</tbody>
+</table></div>
+
+<h3 id="22-akran-ve-dijital-zorbalığın-kendini-besleyen-döngüsü">2.2. Akran ve Dijital Zorbalığın Kendini Besleyen Döngüsü <a class="heading-anchor" href="#22-akran-ve-dijital-zorbalığın-kendini-besleyen-döngüsü" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart TD
+    A[&quot;Belirsiz Topluluk Kuralları ve Kapalı Kanallar (Makro 2 &amp; 5)&quot;] --&gt; B[&quot;Kıdem Baskısı, Kaynak Tekeli ve Klikleşme (AD-01, AD-02, AD-03)&quot;]
+    B --&gt; C[&quot;Kapalı Sohbetlerde Dışlama ve Anonimlik Kalkanı (AD-04)&quot;]
+    C --&gt; D[&quot;Seyirci Etkisi ve Misilleme Kaygısı (Mikro 5)&quot;]
+    E[&quot;Resmî Başvuru Kanallarına Güvensizlik (Makro 3)&quot;] --&gt; F[&quot;Çevrim İçi İtiraf / İfşa ve Linç Sarmalı (AD-05)&quot;]
+    D --&gt; F
+    F --&gt; G[&quot;Psikolojik Yıpranma, İhbar Açığı ve Normalleşme&quot;]
+    G -. &quot;Müdahale edilmezse bir sonraki döneme devir&quot; .-&gt; B</code></pre></figure>
+
+<hr>
+
+<h2 id="3-türkiye-ve-dünya-literatüründe-ampirik-bulgular">3. Türkiye ve Dünya Literatüründe Ampirik Bulgular <a class="heading-anchor" href="#3-türkiye-ve-dünya-literatüründe-ampirik-bulgular" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="31-üniversite-öğrencilerinde-siber-zorbalık-yaygınlığı-ve-türkiye-çalışmaları">3.1. Üniversite Öğrencilerinde Siber Zorbalık Yaygınlığı ve Türkiye Çalışmaları <a class="heading-anchor" href="#31-üniversite-öğrencilerinde-siber-zorbalık-yaygınlığı-ve-türkiye-çalışmaları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Erken dönem siber zorbalık araştırmalarının önemli bir bölümü ortaokul ve lise ergenlerine odaklanmış olsa da, son on yılda yürütülen çalışmalar üniversite düzeyinde de yüksek risk örüntülerinin sürdüğünü ortaya koymaktadır:</p>
+
+<ul>
+<li><strong>Dursun, Gökçe ve Aytaç (2020) — Yaygınlık, Tanıklık ve Mecra Analizi:</strong> Bir üniversitenin İktisadi ve İdari Bilimler Fakültesinde <strong>610</strong> öğrenciyle yürütülen tanımlayıcı araştırmada (<em>International Journal of Social Inquiry</em>, 13(2), 465–485), katılımcıların <strong>%41,8'i</strong> son altı ay içinde en az bir kez siber zorbalığa (siber mağduriyete) maruz kaldığını bildirmiştir. Öğrencilerin yaklaşık <strong>%47'si</strong> ise çevresinde yaşanan siber zorbalık olaylarına tanık olduğunu belirtmiştir. Mağdurlarda yoğun öfke, kaygı, üzüntü ve uyku problemleri öne çıkmaktadır.</li>
+<li><strong>Rodop, Yıldırım, Dikmen-Yıldız ve Gürtunca Hanif (2022) — Akademik Başarı ve Başa Çıkma:</strong> Toplam <strong>859</strong> üniversite öğrencisiyle Yenilenmiş Siber Zorbalık Envanteri-II (RCBI-II), Stresle Başa Çıkma Tarzları Ölçeği ve Portre Değerler Anketi kullanılarak gerçekleştirilen araştırmada (<em>Gençlik Araştırmaları Dergisi</em>, 10(26), 97–116), hem siber zorbalık uygulamanın hem de siber mağduriyetin <strong>genel not ortalamaları ile negatif yönde anlamlı</strong> ilişkili olduğu saptanmıştır. Duygulara yönelik/pasif başa çıkma tarzı ile zorbalık/mağduriyet arasında pozitif anlamlı ilişki görülmüş; olası bir siber zorbalıkta öğrencilerin en sık tercih ettiği tepki <strong>göndereni engellemek</strong> olarak tespit edilmiştir. Ayrıca siber zorbalık düzeyinin güç, başarı, evrensellik, iyilikseverlik, geleneksellik, uyma ve güvenlik değer yönelimleriyle bağlantılı olduğu raporlanmıştır.</li>
+<li><strong>Sağbaş ve Kamer (2026) — Kampüs İçi Akran Zorbalığı Deneyimleri:</strong> Ankara'daki <strong>35</strong> üniversite öğrencisiyle fenomenolojik (olgubilim) desende yürütülen nitel araştırmada (<em>TEKE Dergisi</em>, 15(1), 346–366), öğrencilerin en sık maruz kaldığı akran zorbalığı türlerinin <strong>dedikodu, sosyal dışlama ve akademik zorbalık</strong> olduğu; tanık olunan durumlarda ise <strong>küçümseme ve alay etme</strong> eylemlerinin öne çıktığı belirlenmiştir. Katılımcılar bu deneyimler karşısında üzülme, ağlama ve korkma gibi duygusal tepkiler vermekte; destek için çoğunlukla ailelerine, akademik danışmanlarına ve psikolojik danışmanlık birimlerine yönelmektedir. Bu bulgu, <code>AD-03</code> (klikleşme/dışlama) ve <code>AD-04</code> (kapalı grupta alay ve dedikodu) örüntülerinin Türkiye yükseköğretim bağlamındaki doğrudan yansımalarını destekler.</li>
+<li><strong>Byrne ve Hollingsworth (2025) — Yükseköğretim Sentezi ve Kurumsal Beklentiler:</strong> 2012–2022 yılları arasında yayımlanmış 341 hakemli makalenin taranıp ABD lisans öğrencilerine odaklanan <strong>51</strong> çalışmanın sentezlendiği sistematik derlemede (<em>Violence and Victims</em>, 40(3)), siber zorbalığın üniversite öğrencilerinin akademik başarısı, gelişimi ve ruh sağlığı üzerindeki etkileri ile öğrencilerin <strong>üniversite yönetimlerinden önleme ve yanıt süreçlerine yönelik beklentileri</strong> analiz edilmiştir. Çalışma ayrıca mevcut literatürde örneklem çeşitliliğinin sınırlı kaldığına ve daha kapsayıcı müdahale tasarımlarına ihtiyaç duyulduğuna dikkat çekmektedir.</li>
+</ul>
+
+<h3 id="32-devrecilik-hazing-kıdem-baskısı-ad-01-ve-raporlama-açığı">3.2. Devrecilik (<em>Hazing</em>), Kıdem Baskısı (<code>AD-01</code>) ve Raporlama Açığı <a class="heading-anchor" href="#32-devrecilik-hazing-kıdem-baskısı-ad-01-ve-raporlama-açığı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Devrecilik, bir gruba veya topluluğa katılma ya da grupta kalma koşulu olarak kişiyi küçük düşüren, aşağılayan, istismar eden veya riske atan —katılımcının görünürdeki "rızasından" bağımsız olarak— her türlü uygulama şeklinde tanımlanır. Uluslararası literatürde davranışlar genellikle üç katmanda ele alınır:</p>
+
+<ol>
+<li><strong>Örtük Devrecilik (<em>Subtle Hazing</em>):</strong> Güç dengesizliğini pekiştiren eylemler (yeni üyelerin söz hakkını kısıtlama, ekipman/kaynak erişimini kıdem onayına bağlama, angarya ve kişisel getir-götür işleri — <code>AD-01</code>, <code>AD-02</code>).</li>
+<li><strong>Taciz İçerikli Devrecilik (<em>Harassment Hazing</em>):</strong> Duygusal ıstırap veya fiziksel rahatsızlık yaratan pratikler (kamusal alay, uykusuz bırakma, sözlü aşağılama).</li>
+<li><strong>Şiddet İçerikli Devrecilik (<em>Violent Hazing</em>):</strong> Doğrudan fiziksel veya ağır psikolojik zarar doğuran zorlamalar.</li>
+</ol>
+
+<p>En kapsamlı ulusal çalışmalardan biri olan <strong>Allan ve Madden (2008)</strong> (<em>Hazing in View: College Students at Risk</em>), ABD'de <strong>53</strong> üniversiteden <strong>11.482</strong> lisans öğrencisiyle (18–25 yaş) çevrim içi anket ve 18 kampüste 300 öğrenci/personel ile nitel görüşme yürütmüştür. Araştırma iki kritik bulgu ortaya koymuştur:</p>
+
+<ul>
+<li>Kulüp, spor takımı ve öğrenci topluluklarına katılan öğrencilerin <strong>%55'i</strong> devrecilik tanımına giren davranışlara maruz kalmaktadır.</li>
+<li><strong>Algı ve Etiketleme Açığı:</strong> Bu davranışlara maruz kalan öğrencilerin büyük çoğunluğu (çalışmada ve ilişkili Kongre/StopHazing raporlamalarında yaklaşık <strong>%90–%95</strong> bandında vurgulanan kopukluk) doğrudan <em>"devreciliğe uğradım"</em> dememekte; eylemleri "gelenek", "şaka" veya "kaynaşma ritüeli" olarak normalleştirmektedir (<code>Mikro 1</code>).</li>
+</ul>
+
+<p>Bu normalleştirme ve sessizlik kodu nedeniyle <strong>eksik raporlama</strong> kronik hâle gelir. ABD'de Aralık 2024'te yasalaşan <strong>Stop Campus Hazing Act</strong> (H.R. 5646 / <em>Public Law 118-173</em>), bu sorunu salt bireysel disiplin vakası olarak değil kurumsal şeffaflık meselesi olarak ele almış; <em>Clery Act</em>'i güncelleyerek üniversitelere <strong>(1)</strong> standart devrecilik tanımı, <strong>(2)</strong> yıllık güvenlik raporlarında olay istatistikleri, <strong>(3)</strong> yılda en az iki kez güncellenen kamuya açık <em>Campus Hazing Transparency Report</em> (ihlaller ve yaptırımlar) ve <strong>(4)</strong> araştırma temelli kampüs çapında önleme/eğitim programları yükümlülüğü getirmiştir.</p>
+
+<h3 id="33-kapalı-mesajlaşma-grupları-dijital-dışlama-ad-04-ve-klikleşme-ad-03">3.3. Kapalı Mesajlaşma Grupları, Dijital Dışlama (<code>AD-04</code>) ve Klikleşme (<code>AD-03</code>) <a class="heading-anchor" href="#33-kapalı-mesajlaşma-grupları-dijital-dışlama-ad-04-ve-klikleşme-ad-03" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Üniversitelerde ders duyuruları, laboratuvar koordinesi, proje yönetimi ve öğrenci topluluğu kararları büyük ölçüde resmî öğrenme yönetim sistemleri (LMS) veya e-posta yerine kapalı anlık mesajlaşma gruplarında yürütülür (<a href="../kok-neden-analizi/makro-yapisal-faktorler.html">Makro 5</a>). Bu mimari, klikleşme (<code>AD-03</code>) ve dijital dışlamayı (<code>AD-04</code>) düşük maliyetli ve görünmez hâle getirir.</p>
+
+<ul>
+<li><strong>Williams'ın (2009) Zamansal İhtiyaç-Tehdit Modeli:</strong> Dışlanma (<em>ostracism</em>) üzerine geliştirilen ve <em>Cyberball</em> gibi deneysel paradigmalarla doğrulanan bu model (<em>Advances in Experimental Social Psychology</em>, 41, 275–314), dışlanmaya verilen tepkileri üç evrede açıklar:
+<ol>
+<li><strong>Refleksif Evre:</strong> Dışlanma anında ortaya çıkan otomatik psikolojik acı; dört temel insani ihtiyacı (<strong>aidiyet, özsaygı, kontrol ve anlamlı varoluş</strong>) doğrudan tehdit eder.</li>
+<li><strong>Düşünümsel (<em>Reflective</em>) Evre:</strong> Kişinin olayı anlamlandırma ve tehdit edilen ihtiyaçlarını yeniden tesis etme çabası (yeniden kabul görme girişimleri veya kaçınma).</li>
+<li><strong>Teslimiyet (<em>Resignation</em>) Evresi:</strong> Dışlanmanın kronikleşmesi hâlinde psikolojik kaynakların tükenmesi; yabancılaşma, çaresizlik, düşük özdeğer ve depresif belirtiler.</li>
+</ol></li>
+<li><strong>Anlık Mesajlaşma ve "Görüldü" İpuçları (Schneider vd., 2017):</strong> <em>Computers in Human Behavior</em> (73, 385–393) dergisinde yayımlanan deneysel çalışma, çevrim içi sosyal medyada ve mesajlaşma ortamlarında dışlanmanın temel ihtiyaçlar üzerindeki doğrudan olumsuz etkilerini incelemiştir. Özellikle anlık mesajlaşma araçlarındaki <em>"okundu/görüldü"</em> bilgisinden sonra bilinçli yanıtsızlık, grupta görmezden gelinme veya alternative alt grup ("yan grup") kurulup duyuruların geciktirilmesi, geleneksel dışlanmanın ekolojik olarak geçerli dijital biçimini oluşturur. Üniversite bağlamında bu durum yalnızca duygusal incinmeye değil, <strong>proje ve ders bilgisinden mahrum kalarak akademik dezavantaj yaşamaya</strong> da yol açar (<code>AD-02</code>, <code>AD-04</code>).</li>
+</ul>
+
+<h3 id="34-çevrim-içi-itirafifşa-kültürü-ve-linç-sarmalı-ad-05">3.4. Çevrim İçi İtiraf/İfşa Kültürü ve Linç Sarmalı (<code>AD-05</code>) <a class="heading-anchor" href="#34-çevrim-içi-itirafifşa-kültürü-ve-linç-sarmalı-ad-05" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Kampüs merkezli anonim itiraf sayfaları ve sosyal medya hedef göstermeleri, çevrim içi ortamların psikolojik mimarisiyle doğrudan bağlantılıdır. <strong>John Suler (2004)</strong> tarafından tanımlanan <strong>Çevrim İçi Ket Vurulamama Etkisi (<em>Online Disinhibition Effect</em>)</strong> (<em>CyberPsychology &amp; Behavior</em>, 7(3), 321–326), kişilerin dijital ortamda yüz yüze iletişimdeki sosyal frenleri bırakma eğilimini iyi huylu (<em>benign</em>) ve <strong>toksik (<em>toxic</em>)</strong> olmak üzere ikiye ayırır. Hakaret, aşağılama, iftira ve linç çağrıları toksik ket vurulamamanın ürünleridir ve Suler'in <strong>altı etkileşen faktörüyle</strong> doğrudan tetiklenir:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Suler (2004) Faktörü</th><th style="text-align:left">Psikolojik Mekanizma</th><th style="text-align:left">Kampüs İtiraf/İfşa Sayfalarındaki Karşılığı (<code>AD-05</code>)</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Çözülmeli Anonimlik</strong> (<em>Dissociative Anonymity</em>)</td><td style="text-align:left">"Kimliğimi bilmiyorsun."</td><td style="text-align:left">İtiraf sayfasına gönderilen mesajlarda hesap sorumluluğunun gerçek kimlikten koparılması.</td></tr>
+<tr><td style="text-align:left"><strong>Görünmezlik</strong> (<em>Invisibility</em>)</td><td style="text-align:left">"Tepkini görmüyorum."</td><td style="text-align:left">Hedef alınan öğrencinin yüz ifadesi, üzüntüsü veya kaygısı görülmediğinden empati freninin devre dışı kalması.</td></tr>
+<tr><td style="text-align:left"><strong>Eşzamansızlık</strong> (<em>Asynchronicity</em>)</td><td style="text-align:left">"Anında karşılık vermek zorunda değilim."</td><td style="text-align:left">İddia veya ekran görüntüsünün bırakılıp tepki sorumluluğundan hemen uzaklaşılabilmesi.</td></tr>
+<tr><td style="text-align:left"><strong>Solipsistik İçselleştirme</strong> (<em>Solipsistic Introjection</em>)</td><td style="text-align:left">"Kendi zihnimde kurguluyorum."</td><td style="text-align:left">Eksik bağlamlı metinlerin okuyucularca önyargı ve dedikoduyla tamamlanarak büyümesi.</td></tr>
+<tr><td style="text-align:left"><strong>Çözülmeli Hayal Gücü</strong> (<em>Dissociative Imagination</em>)</td><td style="text-align:left">"Burası sadece bir oyun/mizah."</td><td style="text-align:left">İfşanın "eğlence" veya "kampüs geyiği" olarak rasyonelleştirilmesi.</td></tr>
+<tr><td style="text-align:left"><strong>Otoritenin Küçümsenmesi</strong> (<em>Minimization of Authority</em>)</td><td style="text-align:left">"Burada kural/yaptırım yok."</td><td style="text-align:left">Kapalı/anonim platformlarda kurumsal denetim ve hukuki sonuç algısının zayıflaması (<a href="../kok-neden-analizi/makro-yapisal-faktorler.html">Makro 5</a>).</td></tr>
+</tbody>
+</table></div>
+
+<p><strong>Kurumsal Güven Bağlantısı:</strong> İtiraf/ifşa mekanizması yalnızca failin anonimlik arayışından değil, mağdur veya tanıkların <strong>"resmî yoldan sonuç alamayız, şikâyet edersek biz zarar görürüz"</strong> algısından (<a href="../kok-neden-analizi/makro-yapisal-faktorler.html">Makro 3</a>) da beslenir. Güvenilir ve hızlı çalışan bir <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">bağımsız ombudsmanlık kanalı</a> bulunmayan kampüslerde ifşa sayfaları gayriresmî bir "şikâyet veya intikam arenası" hâline gelir.</p>
+
+<hr>
+
+<h2 id="4-psikolojik-akademik-ve-sosyal-etkiler">4. Psikolojik, Akademik ve Sosyal Etkiler <a class="heading-anchor" href="#4-psikolojik-akademik-ve-sosyal-etkiler" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Siber zorbalık, dijital dışlama ve devreciliğin etkileri "geçici gençlik şakası" sınırlarını aşarak klinik ve akademik sonuçlar doğurabilmektedir. <strong>Arif, Qadir, Martins ve Khuwaja (2024)</strong> tarafından <em>PLOS Mental Health</em> dergisinde yayımlanan ve <strong>32 çalışma ile 29.593 üniversite öğrencisini</strong> kapsayan sistematik derlemenin başlıca çıktıları aşağıda özetlenmiştir:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Çıktı Alanı</th><th style="text-align:left">Çalışmalarda Anlamlı İlişki Oranı</th><th style="text-align:left">Bildirilen Yaygınlık / Etki</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Depresyon</strong></td><td style="text-align:left">20 çalışmanın 16'sı</td><td style="text-align:left">Mağdurlarda <strong>%15 – %73</strong> aralığında</td></tr>
+<tr><td style="text-align:left"><strong>Anksiyete (Kaygı)</strong></td><td style="text-align:left">15 çalışmanın 12'si</td><td style="text-align:left">Mağdurlarda <strong>%27 – %84,1</strong> aralığında</td></tr>
+<tr><td style="text-align:left"><strong>Stres</strong></td><td style="text-align:left">Raporlayan 3 çalışmanın tamamı</td><td style="text-align:left">Mağdurlarda <strong>%32 – %75,2</strong> aralığında</td></tr>
+<tr><td style="text-align:left"><strong>İntihar Davranışı / Düşüncesi</strong></td><td style="text-align:left">9 çalışmanın 4'ü</td><td style="text-align:left">Mağdurlarda <strong>%2 – %29,9</strong> aralığında</td></tr>
+<tr><td style="text-align:left"><strong>Madde Kullanımı Riski</strong></td><td style="text-align:left">Anlamlı risk artışı</td><td style="text-align:left"><strong>Düzeltilmiş olasılık oranı (aOR) = 2,37</strong></td></tr>
+<tr><td style="text-align:left"><strong>Özsaygı ve Akademik Üretkenlik</strong></td><td style="text-align:left">Zayıf ama anlamlı ilişkiler</td><td style="text-align:left">Düşük özsaygı, failden korku, konsantrasyon ve üretkenlik kaybı</td></tr>
+</tbody>
+</table></div>
+
+<p><em>Ek Türkiye ve Devrecilik Bağlamı:</em></p>
+
+<ul>
+<li><strong>Akademik Performans:</strong> Rodop vd. (2022), Türkiye'de üniversite öğrencilerinde hem zorbalık hem de mağduriyet arttıkça not ortalamalarının anlamlı biçimde düşebildiğini göstermiştir.</li>
+<li><strong>Kişilerarası Travma ve Ahlaki Yaralanma:</strong> StopHazing kaynaklı derleme ve değerlendirmelerde, devreciliğin (<em>hazing</em>) yalnızca fiziksel yaralanma değil, <strong>kişilerarası travma</strong>, güven kaybı, aşırı tetikte olma (<em>hypervigilance</em>) ve kişinin kendi değerlerine aykırı eylemlere zorlanmasından doğan <strong>ahlaki yaralanma (<em>moral injury</em>)</strong> riski taşıdığı vurgulanmaktadır.</li>
+<li><strong>Kronik Yalnızlaşma:</strong> Williams (2009) uyarınca özellikle birinci sınıf, yatay geçiş veya uluslararası öğrencilerin kapalı gruplardan sistematik dışlanması (<code>AD-02</code>, <code>AD-04</code>), <em>teslimiyet evresini</em> hızlandırarak kampüsten kopuş ve okulu bırakma eğilimlerini artırabilir.</li>
+</ul>
+
+<hr>
+
+<h2 id="5-hukuki-idari-ve-kvkk-sorumluluk-boyutu">5. Hukuki, İdari ve KVKK Sorumluluk Boyutu <a class="heading-anchor" href="#5-hukuki-idari-ve-kvkk-sorumluluk-boyutu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><strong>Önemli Güncellik Notu:</strong> Bu bölümde yer alan bilgiler, Mart 2025 – 2026 itibarıyla doğrulanan güncel mevzuat çerçevesini özetler; hukuki görüş niteliği taşımaz. Somut olaylarda güncel metinler <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> üzerinden kontrol edilmeli ve gerektiğinde bir avukattan destek alınmalıdır.</p>
+</blockquote>
+
+<p>Türk hukuk sisteminde <strong>"siber zorbalık"</strong> adıyla müstakil bir suç tipi bulunmamaktadır. Ancak devrecilik, kapalı grupta hedef gösterme, itiraf sayfası üzerinden ifşa ve ekran görüntüsü yayma fiilleri birden fazla hukuki disiplinin alanına girer.</p>
+
+<h3 id="51-yükseköğretim-disiplin-hukuku-2547-sayılı-kanun-m-54">5.1. Yükseköğretim Disiplin Hukuku (2547 sayılı Kanun m. 54) <a class="heading-anchor" href="#51-yükseköğretim-disiplin-hukuku-2547-sayılı-kanun-m-54" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Yürürlükten Kaldırılan Yönetmelik:</strong> Eski <em>Yükseköğretim Kurumları Öğrenci Disiplin Yönetmeliği</em>, Anayasa Mahkemesi iptal kararları doğrultusunda <strong>11 Mart 2023</strong> tarihinde tamamen yürürlükten kaldırılmıştır.</li>
+<li><strong>Güncel Dayanak:</strong> Öğrenci disiplin suç, ceza ve soruşturma usulleri doğrudan <strong>2547 sayılı Yükseköğretim Kanunu'nun 54. maddesi</strong> üzerinden yürütülür (<a href="../hukuki-ve-idari-rehber/mevzuat-ozeti.html">Mevzuat Özeti</a>). Üniversite personeline veya diğer öğrencilere yönelik dijital araçlar, sosyal medya ya da mesajlaşma grupları üzerinden işlenen şeref ve haysiyet zedeleyici, hakaret veya huzur bozucu eylemler fiilin ağırlığına göre kınama, 1 haftadan 1 aya kadar uzaklaştırma, 1–2 yarıyıl uzaklaştırma veya yükseköğretim kurumundan çıkarma yaptırımlarına konu olabilir.</li>
+<li><strong>Kurumsal Önleme Çerçevesi:</strong> <strong>6 Mart 2025</strong> tarihli ve 32833 sayılı Resmî Gazete'de yayımlanan <strong><code>2025/3</code> sayılı Cumhurbaşkanlığı Genelgesi</strong> (eski <code>2011/2</code> genelgesini ilga ederek), psikolojik tacizin önlenmesinde birincil sorumluluğun yönetimlerde olduğunu, incelemelerde gizlilik/itibar hassasiyetini ve farkındalık eğitimlerini vurgular. (Bu genelge öncelikle işyerlerini hedeflemekle birlikte kamu üniversitelerinde kurumsal iklim yaklaşımına normatif zemin sağlar.)</li>
+</ul>
+
+<h3 id="52-türk-ceza-kanunu-5237-sayılı-tck-kapsamındaki-başlıca-sorumluluklar">5.2. Türk Ceza Kanunu (5237 sayılı TCK) Kapsamındaki Başlıca Sorumluluklar <a class="heading-anchor" href="#52-türk-ceza-kanunu-5237-sayılı-tck-kapsamındaki-başlıca-sorumluluklar" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">TCK Maddesi</th><th style="text-align:left">Suç Tipi</th><th style="text-align:left"><code>AD</code> Kapsamındaki Tipik Örnekler</th><th style="text-align:left">Temel Hukuki Özellik</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>m. 136</strong></td><td style="text-align:left">Kişisel verileri hukuka aykırı olarak verme, yayma veya ele geçirme</td><td style="text-align:left">İsim, fotoğraf, telefon numarası veya özel yazışma <strong>ekran görüntülerinin</strong> rıza dışı kapalı grup/itiraf sayfasında yayılması (<code>AD-04</code>, <code>AD-05</code>)</td><td style="text-align:left"><strong>2 yıldan 4 yıla kadar hapis</strong>; şikâyete bağlı değildir, <strong>resen soruşturulur</strong> ve uzlaştırma kapsamı dışındadır.</td></tr>
+<tr><td style="text-align:left"><strong>m. 125</strong></td><td style="text-align:left">Hakaret (m. 125/2 iletiyle; aleniyet)</td><td style="text-align:left">İfşa görselleri veya grup mesajlarıyla küçük düşürücü/sövme niteliğinde hedef gösterme (<code>AD-04</code>, <code>AD-05</code>)</td><td style="text-align:left"><strong>3 aydan 2 yıla kadar hapis veya adli para cezası</strong>; kamuya açık/aleni mecralarda işlenmesi cezada artırım değerlendirmesine tabidir.</td></tr>
+<tr><td style="text-align:left"><strong>m. 132–134</strong></td><td style="text-align:left">Haberleşmenin ve özel hayatın gizliliğini ihlal</td><td style="text-align:left">Gizli ses/görüntü kaydı alınması veya özel yaşam alanına ilişkin görüntülerin ifşası (<code>AD-01</code>, <code>AD-05</code>)</td><td style="text-align:left"><strong>Mağdurun kendisi de</strong> ispat çabasıyla izinsiz kayıt yayımlarsa bu maddelerden sorumluluk riski doğabilir (<a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a>).</td></tr>
+<tr><td style="text-align:left"><strong>m. 106 / m. 107</strong></td><td style="text-align:left">Tehdit / Şantaj</td><td style="text-align:left">İfşa tehdidiyle baskı kurma, gruptan atılma veya zarar verme tehdidi (<code>AD-01</code>, <code>AD-05</code>)</td><td style="text-align:left">Somut tehdit ve zorlama unsuruna göre değerlendirilir.</td></tr>
+<tr><td style="text-align:left"><strong>m. 112 / m. 96</strong></td><td style="text-align:left">Eğitim-öğretim hakkının engellenmesi / Eziyet</td><td style="text-align:left">Sistematik baskı veya engelleme ile öğrencinin ders/kampüs erişimini bozma (<code>AD-01</code>, <code>AD-03</code>)</td><td style="text-align:left">Olayın sürekliliği ve ağırlığına göre gündeme gelebilir.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="53-kvkk-6698-sayılı-kanun-ve-5651-sayılı-kanun-m-9daki-güncel-değişiklik">5.3. KVKK (6698 sayılı Kanun) ve 5651 sayılı Kanun m. 9'daki Güncel Değişiklik <a class="heading-anchor" href="#53-kvkk-6698-sayılı-kanun-ve-5651-sayılı-kanun-m-9daki-güncel-değişiklik" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>6698 sayılı KVKK:</strong> Esas olarak veri sorumlularının ve kurumların (üniversiteler, kulüp veri işleme süreçleri dâhil) yükümlülüklerini düzenler ve idari para cezası öngörür (<a href="https://www.kvkk.gov.tr" target="_blank" rel="noopener noreferrer">kvkk.gov.tr</a>). Bireylerin kişisel verileri (fotoğraf, sohbet dökümü, iletişim bilgisi) rıza dışı yayması ise ceza hukuku boyutunda doğrudan TCK m. 135–136 sorumluluğunu gündeme getirir. Ayrıca açık araştırma ve topluluk raporlarında (<code>akademik-ayna</code> dâhil) <strong>tam anonimleştirme</strong> zorunludur.</li>
+<li><strong>5651 sayılı Kanun m. 9 İptal Kararı (Kritik Güncelleme):</strong> Kişilik haklarını ihlal eden internet içeriklerine sulh ceza hâkimliği kararıyla erişim engeli getirilmesini düzenleyen 5651 sayılı Kanun'un 9. maddesi, <strong>Anayasa Mahkemesi'nin E.2020/76, K.2023/172 sayılı kararı</strong> (10 Ocak 2024 tarihli ve 32425 sayılı Resmî Gazete; <a href="https://www.anayasa.gov.tr" target="_blank" rel="noopener noreferrer">anayasa.gov.tr</a>) ile iptal edilmiş ve iptal <strong>10 Ekim 2024</strong> tarihinde yürürlüğe girmiştir. Bu nedenle güncel uygulamada internetten içerik kaldırma/erişim engeli değerlendirilirken mülga m. 9 yerine:
+<ul>
+<li>Özel hayatın gizliliği ihlallerinde <strong>5651 s.K. m. 9/A</strong>,</li>
+<li>Katalog suçlarda <strong>5651 s.K. m. 8</strong>,</li>
+<li>Genel mahkemelerde kişilik haklarının korunması için <strong>TMK m. 24–25</strong> ve <strong>HMK m. 389 ihtiyati tedbir</strong>,</li>
+<li>Platform içi ihlal bildirimleri ve <strong>KVKK</strong> başvuru kanalları öne çıkmaktadır.</li>
+</ul></li>
+</ul>
+
+<h3 id="54-güvenli-belgeleme-ve-karşı-ihlalden-kaçınma">5.4. Güvenli Belgeleme ve Karşı-İhlalden Kaçınma <a class="heading-anchor" href="#54-güvenli-belgeleme-ve-karşı-ihlalden-kaçınma" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>İfşa ve ekran görüntüsü sarmalına karşılık mağdurun hukuki açıdan güvenli kalabilmesi için <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a> ilkeleri esastır:</p>
+
+<ol>
+<li><strong>Silinmeden önce yalnızca kişisel yedekte koruma:</strong> Tarih, saat ve gönderici bilgisini içeren kayıtları herkese açık sosyal medyada, itiraf sayfalarında veya Git depolarında <strong>yayınlamadan</strong>, yalnızca adli/idari mercilere sunulmak üzere özel cihazda saklayın.</li>
+<li><strong>Olay günlüğü tutma:</strong> Dağınık sözlü olayları veya dışlama örüntülerini yorum katmadan tarih–bağlam–tanık rolüyle kaydedin (<a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a>).</li>
+<li><strong>İzinsiz kayıttan kaçınma:</strong> Uzman hukuki görüşü olmadan gizli ses/görüntü kaydı almayın ve üçüncü kişilerin rızası olmadan tanık isimlerini açık platformlara yazmayın.</li>
+</ol>
+
+<hr>
+
+<h2 id="6-kanıta-dayalı-önleme-ve-müdahale-programları">6. Kanıta Dayalı Önleme ve Müdahale Programları <a class="heading-anchor" href="#6-kanıta-dayalı-önleme-ve-müdahale-programları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="61-seyirci-müdahale-eğitimi-bystander-intervention">6.1. Seyirci Müdahale Eğitimi (<em>Bystander Intervention</em>) <a class="heading-anchor" href="#61-seyirci-müdahale-eğitimi-bystander-intervention" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Kapalı gruplardaki dışlama (<code>AD-04</code>) ve devrecilik (<code>AD-01</code>), çoğu zaman aktif faillerden çok sessiz kalan çoğunluğun zımni onayıyla sürer (<a href="../kok-neden-analizi/mikro-davranissal-faktorler.html">Mikro 5</a>). <strong>Polanin, Espelage ve Pigott (2012)</strong> tarafından yürütülen ve <strong>12 okul temelli programı (<em>n</em> = 12.874 öğrenci)</strong> kapsayan meta-analiz (<em>School Psychology Review</em>, 41(1), 47–65), yapılandırılmış önleme programlarının seyirci müdahale davranışını anlamlı biçimde artırdığını göstermiştir (<strong>Hedges' <em>g</em> = 0,20</strong>, %95 GA [0,11; 0,29], <em>p</em> &lt; 0,001; lise alt grubunda <em>g</em> = 0,43, K–8 alt grubunda <em>g</em> = 0,14; mağdura empati alt analizinde 8 çalışmada <em>g</em> = 0,05).</p>
+
+<p>Yükseköğretim ve dijital ortamlara uyarlanırken yalnızca "farkındalık afişi" asmak yetersiz kalmaktadır. Güncel deneysel literatürün işaret ettiği üç tasarım ilkesi şunlardır:</p>
+
+<ol>
+<li><strong>Öz-Yeterlilik ve Beceri Eğitimi:</strong> Öğrencilere yalnızca "zorbalık kötüdür" demek yerine, güvenli biçimde nasıl müdahale edeceklerini (doğrudan tartışmaya girmeden konuyu değiştirme, mağdura özelden destek verme, platform içi ve kampüs içi bildirim mekanizmasını kullanma) rol oynama/senaryo temelli pratiklerle öğretmek.</li>
+<li><strong>Kişisel Sorumluluk ve Empati Aktivasyonu:</strong> Dijital ortamlarda olayın ciddiyetinin fark edilmesi, kişisel sorumluluk algısı ve empatiyle birleştiğinde pasif seyirciden destekleyiciye geçiş olasılığını artırır.</li>
+<li><strong>Dolaylı Müdahale Kanallarının Güçlendirilmesi:</strong> Üniversite öğrencileri sosyal misilleme riski nedeniyle kamusal çatışmadan çekinebilir; bu nedenle anonim/gizli işaretleme ve bağımsız danışman kanalları tasarımın merkezine konmalıdır.</li>
+</ol>
+
+<h3 id="62-dijital-kapsamlı-topluluk-davranış-kuralları-ad-01-ad-03-ad-04">6.2. Dijital Kapsamlı Topluluk Davranış Kuralları (<code>AD-01</code>, <code>AD-03</code>, <code>AD-04</code>) <a class="heading-anchor" href="#62-dijital-kapsamlı-topluluk-davranış-kuralları-ad-01-ad-03-ad-04" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Öğrenci kulüpleri, laboratuvar ekipleri ve yarışma takımlarında yazılı kural eksikliği, kararların kapalı sohbetlerde kilitlenmesine neden olur. Bu depoda sunulan <a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları Şablonu</a> şu kanıta dayalı korumaları içerir:</p>
+
+<ul>
+<li><strong>Dijital kapsam maddesi:</strong> Kuralların yalnızca fiziksel toplantılarda değil, WhatsApp/Discord benzeri mesajlaşma gruplarında, e-postada ve ortak çalışma araçlarında da geçerli olması.</li>
+<li><strong>Yönetim dışı iletişim kişisi:</strong> Dönem başında ilan edilen en az iki iletişim kişisinden birinin <strong>doğrudan yönetim kurulu dışından</strong> seçilmesi ve çıkar çatışmasında otomatik çekilme kuralı.</li>
+<li><strong>Kademeli ve şeffaf yaptırım:</strong> Özel yazılı uyarı → görev/iletişim kısıtı → geçici uzaklaştırma → tüzüğe uygun üyelik sonlandırma ve danışman yönlendirmesi.</li>
+</ul>
+
+<h3 id="63-açık-kaynak-arşiv-protokolü-ile-kaynak-tekelini-kırma-ad-01-ad-02">6.3. Açık Kaynak Arşiv Protokolü ile Kaynak Tekelini Kırma (<code>AD-01</code>, <code>AD-02</code>) <a class="heading-anchor" href="#63-açık-kaynak-arşiv-protokolü-ile-kaynak-tekelini-kırma-ad-01-ad-02" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Devreciliğin maddi dayanaklarından biri, ders notu, laboratuvar ipucu ve önceki ekip deneyimlerinin yalnızca "kapalı çevreye" açılmasıdır (<code>AD-02</code>). <a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">Açık Kaynak Arşiv Protokolü</a>:</p>
+
+<ul>
+<li>Telif ve gizlilik kurallarına uygun çalışma materyallerini sürüm kontrollü açık bir dizine taşır,</li>
+<li>"Sadece kulüp üyesi" veya "kıdemli onayı" bariyerlerini kaldırır,</li>
+<li>Yöneticilik/bakım yetkisini her yıl <strong>en az iki yeni gönüllü</strong> arasında devrederek bilginin tek bir klikte kilitlenmesini önler,</li>
+<li>Birinci sınıf ve yatay geçiş oryantasyonlarında bağlantıyı herkese eşit biçimde paylaşır.</li>
+</ul>
+
+<h3 id="64-kurumsal-güven-ombudsmanlık-ve-şeffaf-iklim-izlemesi-ad-05">6.4. Kurumsal Güven, Ombudsmanlık ve Şeffaf İklim İzlemesi (<code>AD-05</code>) <a class="heading-anchor" href="#64-kurumsal-güven-ombudsmanlık-ve-şeffaf-iklim-izlemesi-ad-05" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Çevrim içi ifşa sarmalını (<code>AD-05</code>) azaltmanın en kalıcı yolu, resmî başvuru kanallarını <strong>güvenilir, gizli ve misillemeden korunaklı</strong> hâle getirmektir. <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Modeli</a>, <em>Stop Campus Hazing Act</em>'in şeffaflık yaklaşımıyla uyumlu biçimde:</p>
+
+<ul>
+<li>Fakülte/bölüm hiyerarşisinden bağımsız raporlama hattı,</li>
+<li>Gizli danışma/arabuluculuk ve gerektiğinde resmî yönlendirme çift kanalı,</li>
+<li><code>n &gt;= 10</code> anonimlik eşiğiyle yayımlanan yıllık şeffaflık raporu ve</li>
+<li><a href="../araclar-ve-sablonlar/kampus-iklim-anketi.html">Kampüs İklim Anketi</a> üzerinden dönemlik risk izlemesi sunar.</li>
+</ul>
+
+<h3 id="65-uygulama-ve-ölçüm-yol-haritası-ad-01ad-05">6.5. Uygulama ve Ölçüm Yol Haritası (<code>AD-01</code>–<code>AD-05</code>) <a class="heading-anchor" href="#65-uygulama-ve-ölçüm-yol-haritası-ad-01ad-05" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Kod</th><th style="text-align:left">Önleyici Tasarım</th><th style="text-align:left">Erken Tespit Sinyali</th><th style="text-align:left">Güvenli Müdahale</th><th style="text-align:left">Ölçüm Metriği (KPI)</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong><code>AD-01</code></strong></td><td style="text-align:left">Oryantasyonda hak/sınır eğitimi; pozitif uyum/takım kurma etkinlikleri</td><td style="text-align:left">İklim anketinde kıdem baskısı skoru; yeni üye ayrılma oranı</td><td style="text-align:left">Topluluk danışmanı ve yönetim dışı iletişim kişisi incelemesi</td><td style="text-align:left">Yıllık devrecilik farkındalık ve psikolojik güvenlik skoru</td></tr>
+<tr><td style="text-align:left"><strong><code>AD-02</code></strong></td><td style="text-align:left"><a href="../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">Açık Kaynak Arşiv Protokolü</a> ve dönemlik devir</td><td style="text-align:left">Ders/lab kaynaklarına eşit erişim şikâyetleri</td><td style="text-align:left">Kurumsal LMS ortak havuzu oluşturma</td><td style="text-align:left">Arşivde güncel rehberi olan zorunlu ders oranı</td></tr>
+<tr><td style="text-align:left"><strong><code>AD-03</code></strong></td><td style="text-align:left">Yazılı görev dağılımı ve karar günlüğü; <a href="../cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları</a></td><td style="text-align:left">Kararların kapalı gruplardan çıkması; şeffaf olmayan üye eleme</td><td style="text-align:left">Çıkar çatışmasız inceleme, tüzük ve danışman denetimi</td><td style="text-align:left">Görev/bütçe şeffaflığı memnuniyet skoru</td></tr>
+<tr><td style="text-align:left"><strong><code>AD-04</code></strong></td><td style="text-align:left">Resmî duyuruların LMS/kurumsal e-postaya taşınması; seyirci müdahale eğitimi</td><td style="text-align:left">Anlık grup dışı bırakma veya bilgi asimetrisi bildirimleri</td><td style="text-align:left">Dolaylı destek, özel görüşme, kademeli davranış kuralı yanıtı</td><td style="text-align:left">İklim anketinde aidiyet ve dijital kapsayıcılık skoru</td></tr>
+<tr><td style="text-align:left"><strong><code>AD-05</code></strong></td><td style="text-align:left"><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Ombudsmanlık Modeli</a>; KVKK ve TCK m. 136 farkındalık oturumu</td><td style="text-align:left">Kampüs içi çözümsüz çatışmaların sosyal medyaya taşması</td><td style="text-align:left">Güvenli delil koruma (<a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a>), platform bildirimi, gerektiğinde hukuki/idari süreç</td><td style="text-align:left">"Resmî başvuru kanalına güven" skoru ve çözüm süresi (SLA)</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="7-metodolojik-sınırlar-ve-araştırma-boşlukları">7. Metodolojik Sınırlar ve Araştırma Boşlukları <a class="heading-anchor" href="#7-metodolojik-sınırlar-ve-araştırma-boşlukları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bilimsel dürüstlük gereği, bu rapordaki çıkarımların şu sınırları göz önünde bulundurulmalıdır:</p>
+
+<ol>
+<li><strong>Türkiye'de Devrecilik (<em>Hazing</em>) ve İtiraf Sayfalarına Özgü Veri Eksikliği:</strong> Türkiye literatüründe üniversite öğrencilerinde genel siber zorbalık ve yüz yüze akran zorbalığı üzerine hakemli çalışmalar bulunmakla birlikte, doğrudan öğrenci kulübü devreciliği veya anonim kampüs itiraf sayfalarına özgü geniş örneklemli ulusal yaygınlık verisi sınırlıdır.</li>
+<li><strong>Kesitsel Tasarım ve Nedensellik Sınırı:</strong> İncelenen siber zorbalık ve ruh sağlığı çalışmalarının önemli bir kısmı kesitsel öz-bildirim anketlerine dayanır; bu nedenle depresyon/anksiyete ve akademik düşüşle olan ilişkilerde çift yönlü nedensellik olasılığı göz ardı edilmemelidir.</li>
+<li><strong>Yükseköğretimde Müdahale Deneyleri:</strong> Seyirci müdahalesi meta-analizleri (ör. Polanin vd., 2012) büyük ölçüde K–12 örneklemlerine dayanmaktadır; üniversite kampüslerinde çevrim içi itiraf/ifşa sarmalını hedefleyen randomize kontrollü çalışmalar (RCT) henüz kısıtlıdır (Byrne &amp; Hollingsworth, 2025).</li>
+<li><strong>Hukuki Dinamizm:</strong> 5651 sayılı Kanun m. 9 iptal kararı örneğinde görüldüğü üzere, dijital ortamda kişilik hakları ve içerik kaldırma prosedürleri yasama/yargı kararlarıyla güncellenebilmektedir.</li>
+</ol>
+
+<hr>
+
+<h2 id="8-doğrulanmış-kaynakça">8. Doğrulanmış Kaynakça <a class="heading-anchor" href="#8-doğrulanmış-kaynakça" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="akademik-çalışmalar-ve-raporlar">Akademik Çalışmalar ve Raporlar <a class="heading-anchor" href="#akademik-çalışmalar-ve-raporlar" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Allan, E. J., &amp; Madden, M. (2008).</strong> <em>Hazing in View: College Students at Risk.</em> National Study of Student Hazing, University of Maine. (StopHazing çerçevesi ve raporları için: https://stophazing.org)</li>
+<li><strong>Arif, A., Qadir, M. A., Martins, R. S., &amp; Khuwaja, H. M. A. (2024).</strong> The impact of cyberbullying on mental health outcomes amongst university students: A systematic review. <em>PLOS Mental Health</em>. https://doi.org/10.1371/journal.pmen.0000166</li>
+<li><strong>Byrne, V. L., &amp; Hollingsworth, J. (2025).</strong> Actionable insights regarding cyberbullying among college students: A systematic review of the literature. <em>Violence and Victims</em>, 40(3). https://doi.org/10.1891/VV-2024-0136</li>
+<li><strong>Dursun, S., Gökçe, A., &amp; Aytaç, S. (2020).</strong> Siber zorbalık: Üniversite öğrencileri üzerine bir araştırma. <em>International Journal of Social Inquiry (IJSI)</em>, 13(2), 465–485. https://doi.org/10.37093/ijsi.837694</li>
+<li><strong>Polanin, J. R., Espelage, D. L., &amp; Pigott, T. D. (2012).</strong> A meta-analysis of school-based bullying prevention programs' effects on bystander intervention behavior. <em>School Psychology Review</em>, 41(1), 47–65. https://doi.org/10.1080/02796015.2012.12087375</li>
+<li><strong>Rodop, Ş., Yıldırım, S., Dikmen-Yıldız, P., &amp; Gürtunca Hanif, A. (2022).</strong> Üniversite öğrencilerinde siber zorbalık: Başa çıkma stratejileri, değer yönelimleri ve akademik başarılarıyla ilişkileri. <em>Gençlik Araştırmaları Dergisi (GAD)</em>, 10(26), 97–116. https://doi.org/10.52528/genclikarastirmalari.899396</li>
+<li><strong>Sağbaş, N. Ö., &amp; Kamer, S. T. (2026).</strong> Akran zorbalığı ve üniversite ortamındaki yansımaları: Nitel bir araştırma. <em>Uluslararası Türkçe Edebiyat Kültür Eğitim (TEKE) Dergisi</em>, 15(1), 346–366. https://doi.org/10.7884/teke.1784381</li>
+<li><strong>Schneider, F. M., Zwillich, B., Bindl, M. J., Hopp, F. R., Reich, S., &amp; Vorderer, P. (2017).</strong> Social media ostracism: The effects of being excluded online. <em>Computers in Human Behavior</em>, 73, 385–393. https://doi.org/10.1016/j.chb.2017.03.052</li>
+<li><strong>Suler, J. (2004).</strong> The online disinhibition effect. <em>CyberPsychology &amp; Behavior</em>, 7(3), 321–326. https://doi.org/10.1089/1094931041291295</li>
+<li><strong>Williams, K. D. (2009).</strong> Ostracism: A temporal need-threat model. <em>Advances in Experimental Social Psychology</em>, 41, 275–314. https://doi.org/10.1016/S0065-2601(08)00406-1</li>
+</ol>
+
+<h3 id="resmî-mevzuat-ve-uluslararası-yasal-kaynaklar">Resmî Mevzuat ve Uluslararası Yasal Kaynaklar <a class="heading-anchor" href="#resmî-mevzuat-ve-uluslararası-yasal-kaynaklar" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Mevzuat Bilgi Sistemi:</strong> 2547 sayılı Yükseköğretim Kanunu (m. 54), 5237 sayılı TCK (m. 96, 106, 107, 112, 125, 132–136), 6698 sayılı KVKK ve 5651 sayılı Kanun güncel metinleri — https://www.mevzuat.gov.tr</li>
+<li><strong>Resmî Gazete:</strong> <code>2025/3</code> sayılı Cumhurbaşkanlığı Genelgesi (6 Mart 2025, Sayı 32833) ve AYM E.2020/76, K.2023/172 kararı (10 Ocak 2024, Sayı 32425) — https://www.resmigazete.gov.tr</li>
+<li><strong>Anayasa Mahkemesi:</strong> 5651 sayılı Kanun m. 9 iptal kararı duyuruları — https://www.anayasa.gov.tr</li>
+<li><strong>Kişisel Verileri Koruma Kurumu (KVKK):</strong> Kişisel veri koruma ve anonimleştirme rehberleri — https://www.kvkk.gov.tr</li>
+<li><strong>Stop Campus Hazing Act (ABD, 2024):</strong> H.R. 5646 / <em>Public Law 118-173</em> — https://www.congress.gov/bill/118th-congress/house-bill/5646</li>
+</ol>
+
+<p>Ek literatür tarama anahtar kelimeleri ve kaynak ekleme şablonu için <a href="../kaynakca/resmi-raporlar-ve-makaleler.html">Resmî Kaynaklar ve Araştırma Rehberi</a> belgesine başvurabilirsiniz.</p>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="README.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Kapsamlı Araştırma Raporları (arastirmalar/)</span></a><a class="pager-next" href="disiplin-bazli-risk-analizleri.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Türkiye Yükseköğretiminde Disiplin Bazlı Akademik Mobbing Risk Analizleri</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-yönetici-özeti">1. Yönetici Özeti</a></li>
+<li class="toc-h2"><a href="#2-kavramsal-çerçeve-ve-taksonomi-eşleştirmesi">2. Kavramsal Çerçeve ve Taksonomi Eşleştirmesi</a></li>
+<li class="toc-h3"><a href="#21-ad-01ad-05-kodları-kök-nedenler-ve-müdahale-matrisi">2.1. AD-01–AD-05 Kodları, Kök Nedenler ve Müdahale Matrisi</a></li>
+<li class="toc-h3"><a href="#22-akran-ve-dijital-zorbalığın-kendini-besleyen-döngüsü">2.2. Akran ve Dijital Zorbalığın Kendini Besleyen Döngüsü</a></li>
+<li class="toc-h2"><a href="#3-türkiye-ve-dünya-literatüründe-ampirik-bulgular">3. Türkiye ve Dünya Literatüründe Ampirik Bulgular</a></li>
+<li class="toc-h3"><a href="#31-üniversite-öğrencilerinde-siber-zorbalık-yaygınlığı-ve-türkiye-çalışmaları">3.1. Üniversite Öğrencilerinde Siber Zorbalık Yaygınlığı ve Türkiye Çalışmaları</a></li>
+<li class="toc-h3"><a href="#32-devrecilik-hazing-kıdem-baskısı-ad-01-ve-raporlama-açığı">3.2. Devrecilik (Hazing), Kıdem Baskısı (AD-01) ve Raporlama Açığı</a></li>
+<li class="toc-h3"><a href="#33-kapalı-mesajlaşma-grupları-dijital-dışlama-ad-04-ve-klikleşme-ad-03">3.3. Kapalı Mesajlaşma Grupları, Dijital Dışlama (AD-04) ve Klikleşme (AD-03)</a></li>
+<li class="toc-h3"><a href="#34-çevrim-içi-itirafifşa-kültürü-ve-linç-sarmalı-ad-05">3.4. Çevrim İçi İtiraf/İfşa Kültürü ve Linç Sarmalı (AD-05)</a></li>
+<li class="toc-h2"><a href="#4-psikolojik-akademik-ve-sosyal-etkiler">4. Psikolojik, Akademik ve Sosyal Etkiler</a></li>
+<li class="toc-h2"><a href="#5-hukuki-idari-ve-kvkk-sorumluluk-boyutu">5. Hukuki, İdari ve KVKK Sorumluluk Boyutu</a></li>
+<li class="toc-h3"><a href="#51-yükseköğretim-disiplin-hukuku-2547-sayılı-kanun-m-54">5.1. Yükseköğretim Disiplin Hukuku (2547 sayılı Kanun m. 54)</a></li>
+<li class="toc-h3"><a href="#52-türk-ceza-kanunu-5237-sayılı-tck-kapsamındaki-başlıca-sorumluluklar">5.2. Türk Ceza Kanunu (5237 sayılı TCK) Kapsamındaki Başlıca Sorumluluklar</a></li>
+<li class="toc-h3"><a href="#53-kvkk-6698-sayılı-kanun-ve-5651-sayılı-kanun-m-9daki-güncel-değişiklik">5.3. KVKK (6698 sayılı Kanun) ve 5651 sayılı Kanun m. 9&#x27;daki Güncel Değişiklik</a></li>
+<li class="toc-h3"><a href="#54-güvenli-belgeleme-ve-karşı-ihlalden-kaçınma">5.4. Güvenli Belgeleme ve Karşı-İhlalden Kaçınma</a></li>
+<li class="toc-h2"><a href="#6-kanıta-dayalı-önleme-ve-müdahale-programları">6. Kanıta Dayalı Önleme ve Müdahale Programları</a></li>
+<li class="toc-h3"><a href="#61-seyirci-müdahale-eğitimi-bystander-intervention">6.1. Seyirci Müdahale Eğitimi (Bystander Intervention)</a></li>
+<li class="toc-h3"><a href="#62-dijital-kapsamlı-topluluk-davranış-kuralları-ad-01-ad-03-ad-04">6.2. Dijital Kapsamlı Topluluk Davranış Kuralları (AD-01, AD-03, AD-04)</a></li>
+<li class="toc-h3"><a href="#63-açık-kaynak-arşiv-protokolü-ile-kaynak-tekelini-kırma-ad-01-ad-02">6.3. Açık Kaynak Arşiv Protokolü ile Kaynak Tekelini Kırma (AD-01, AD-02)</a></li>
+<li class="toc-h3"><a href="#64-kurumsal-güven-ombudsmanlık-ve-şeffaf-iklim-izlemesi-ad-05">6.4. Kurumsal Güven, Ombudsmanlık ve Şeffaf İklim İzlemesi (AD-05)</a></li>
+<li class="toc-h3"><a href="#65-uygulama-ve-ölçüm-yol-haritası-ad-01ad-05">6.5. Uygulama ve Ölçüm Yol Haritası (AD-01–AD-05)</a></li>
+<li class="toc-h2"><a href="#7-metodolojik-sınırlar-ve-araştırma-boşlukları">7. Metodolojik Sınırlar ve Araştırma Boşlukları</a></li>
+<li class="toc-h2"><a href="#8-doğrulanmış-kaynakça">8. Doğrulanmış Kaynakça</a></li>
+<li class="toc-h3"><a href="#akademik-çalışmalar-ve-raporlar">Akademik Çalışmalar ve Raporlar</a></li>
+<li class="toc-h3"><a href="#resmî-mevzuat-ve-uluslararası-yasal-kaynaklar">Resmî Mevzuat ve Uluslararası Yasal Kaynaklar</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Saha taraması aşağıdaki kamusal kaynak kümelerinde yürütülmüştür:">
+  <title>Açık Platformlarda Öğrenci Şikâyet ve Yorum Analizi (Saha İstihbaratı Raporu) — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Saha İstihbaratı</span><span aria-hidden="true">/</span><span>Açık Platformlarda Öğrenci Şikâyet ve Yorum Analizi (Saha İstihbaratı Raporu)</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Saha İstihbaratı</span>
+            <span class="source-pill">saha-istihbarati/ogrenci-sikayet-ve-yorum-analizi.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-yöntem-ve-taranan-platform-profili">1. Yöntem ve Taranan Platform Profili</a></li>
+<li class="toc-h2"><a href="#2-anonimleştirilmiş-şikâyet-kümeleri">2. Anonimleştirilmiş Şikâyet Kümeleri</a></li>
+<li class="toc-h3"><a href="#21-keyfi-notlandırma-çan-eğrisi-bütünleme-ve-itiraz-duvarı">2.1. Keyfi Notlandırma, Çan Eğrisi, Bütünleme ve İtiraz Duvarı</a></li>
+<li class="toc-h3"><a href="#22-yoklama-devamsızlık-ve-mazeret-sınavı-baskısı">2.2. Yoklama, Devamsızlık ve Mazeret Sınavı Baskısı</a></li>
+<li class="toc-h3"><a href="#23-danışman-ilgisizliği-tez-kilidi-jüri-gerilimi-ve-burs-kaybı-kaygısı">2.3. Danışman İlgisizliği, Tez Kilidi, Jüri Gerilimi ve Burs Kaybı Kaygısı</a></li>
+<li class="toc-h3"><a href="#24-öğrenci-işleri-ve-enstitü-iletişimsizliği-belgekayıt-ve-geçiş-gecikmeleri">2.4. Öğrenci İşleri ve Enstitü İletişimsizliği, Belge/Kayıt ve Geçiş Gecikmeleri</a></li>
+<li class="toc-h3"><a href="#25-ders-içi-aşağılama-sözlüjüri-zorbalığı-ve-kutsal-çile-kültürü">2.5. Ders İçi Aşağılama, Sözlü/Jüri Zorbalığı ve &quot;Kutsal Çile&quot; Kültürü</a></li>
+<li class="toc-h3"><a href="#26-akrandevrecilik-grup-ödevi-emeği-sömürüsü-kulüp-klikleşmesi-ve-kapalı-gruplar">2.6. Akran/Devrecilik, Grup Ödevi Emeği Sömürüsü, Kulüp Klikleşmesi ve Kapalı Gruplar</a></li>
+<li class="toc-h3"><a href="#27-görüş-kimlik-veya-şikâyet-geçmişi-nedeniyle-fişleme-ve-ayrımcılık-kaygısı">2.7. Görüş, Kimlik veya Şikâyet Geçmişi Nedeniyle Fişleme ve Ayrımcılık Kaygısı</a></li>
+<li class="toc-h2"><a href="#3-öğrencilerin-en-sık-kullandığı-çözüm-ve-hayatta-kalma-stratejileri">3. Öğrencilerin En Sık Kullandığı Çözüm ve Hayatta Kalma Stratejileri</a></li>
+<li class="toc-h2"><a href="#4-mevcut-depodaki-22-örüntü-kodunda-eksik-kalan-kör-noktalar">4. Mevcut Depodaki 22 Örüntü Kodunda Eksik Kalan Kör Noktalar</a></li>
+<li class="toc-h3"><a href="#41-yeni-örüntü-kodu-önerileri">4.1. Yeni Örüntü Kodu Önerileri</a></li>
+<li class="toc-h3"><a href="#42-mevcut-kodlarda-derinleştirilmesi-önerilen-alt-boyutlar">4.2. Mevcut Kodlarda Derinleştirilmesi Önerilen Alt Boyutlar</a></li>
+<li class="toc-h2"><a href="#5-doğrulanan-platform-ve-kaynak-referansları">5. Doğrulanan Platform ve Kaynak Referansları</a></li>
+</ul></details>
+          <h1 id="açık-platformlarda-öğrenci-şikâyet-ve-yorum-analizi-saha-istihbaratı-raporu">Açık Platformlarda Öğrenci Şikâyet ve Yorum Analizi (Saha İstihbaratı Raporu) <a class="heading-anchor" href="#açık-platformlarda-öğrenci-şikâyet-ve-yorum-analizi-saha-istihbaratı-raporu" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p><strong>Kapsam ve Gizlilik Beyanı:</strong> Bu rapor, açık erişimli platformlarda (Ekşi Sözlük, Ekşi Duyuru, Uludağ Sözlük, Şikayetvar, Reddit <code>r/UniversityTR</code> ve <code>r/Turkey</code>, bağımsız haber portalları ve hukuk/mevzuat blogları) kamusal olarak tartışılan lisans ve lisansüstü öğrenci şikâyet temalarının <strong>anonimleştirilmiş yapısal özetidir</strong>. Raporda hiçbir kullanıcı adı (<code>@handle</code> veya yazar rumuzu), gerçek kişi adı, iletişim bilgisi, TCKN, kurum/bölüm hedef göstermesi veya tekil bir kişiyi işaret eden doğrudan alıntı yer almaz. Yalnızca doğrulanmış arama sonuçlarında tekrarlanan örüntüler, öğrenci başa çıkma stratejileri ve <a href="../vaka-taksonomisi/README.html">Vaka Taksonomisi</a> içindeki mevcut 22 örüntü koduyla karşılaştırmalı kör nokta analizi sunulur.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-yöntem-ve-taranan-platform-profili">1. Yöntem ve Taranan Platform Profili <a class="heading-anchor" href="#1-yöntem-ve-taranan-platform-profili" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Saha taraması aşağıdaki kamusal kaynak kümelerinde yürütülmüştür:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Platform / Kaynak Kümesi</th><th style="text-align:left">Öne Çıkan Şikâyet Odakları</th><th style="text-align:left">Tipik Anlatım Biçimi</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Ekşi Sözlük / Ekşi Duyuru / Uludağ Sözlük</strong></td><td style="text-align:left">Çan eğrisi opaklığı, bütünleme zorluğu, kâğıt okuma keyfiliği, tez danışmanı ilgisizliği, sözlü/jüri baskısı, devrecilik, rapor–devamsızlık çelişkisi</td><td style="text-align:left">İronik/deneyimsel paylaşımlar, kronik şikâyet başlıkları, akran tavsiyeleri</td></tr>
+<tr><td style="text-align:left"><strong>Şikayetvar</strong></td><td style="text-align:left">Öğrenci işleri ve enstitü iletişimsizliği, belge/diploma/transkript gecikmesi, OBS/TYBS teknik hataları, harç/tez ücreti tahakkuku, burs/yurt kesintileri, yaz okulu–tek ders sınavı takvim çakışmaları</td><td style="text-align:left">Somut süreç tıkanıklığı, tarih/ücret mağduriyeti ve kurumsal yanıt arayışı</td></tr>
+<tr><td style="text-align:left"><strong>Reddit (<code>r/UniversityTR</code>, <code>r/Turkey</code>)</strong></td><td style="text-align:left">Not itirazı sonrası "takıntı" kaygısı, CİMER şikâyeti ve ders değerlendirme anketi anonimliği, danışman onayı gecikmesi, grup ödevi "bedavacılığı", WhatsApp gruplarında görünmezlik, zorunlu kitap baskısı, kulüp/yurt klikleşmesi</td><td style="text-align:left">Soru–cevap, stratejik taktik paylaşımı, "sessiz kal / bitirip çık" vs. resmi başvuru tartışması</td></tr>
+<tr><td style="text-align:left"><strong>Bağımsız Basın, Meslek Örgütleri ve Mevzuat Blogları</strong></td><td style="text-align:left">Fişleme/soruşturma ve ayrımcılık iddiaları, tez konusu baskısı, tıp intörnlük/asistanlık nöbet mobbingi, mimarlık jürisi tükenmişliği, TÜBİTAK 2210/2211 burs iptal ve geri ödeme süreçleri</td><td style="text-align:left">Vaka/rapor özeti, hukuki hak ve süre bilgilendirmesi</td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p><strong>Metodolojik Not:</strong> Açık platform paylaşımları istatistiksel olarak tüm öğrenci evrenini temsil eden bir örneklem değildir; özellikle yüksek stres, belirsizlik ve çözümsüzlük üreten deneyimler daha görünür olma eğilimindedir. Bu rapor yaygınlık yüzdesi iddia etmez, tekrarlayan <strong>yapısal mekanizmaları</strong> haritalar.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="2-anonimleştirilmiş-şikâyet-kümeleri">2. Anonimleştirilmiş Şikâyet Kümeleri <a class="heading-anchor" href="#2-anonimleştirilmiş-şikâyet-kümeleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="21-keyfi-notlandırma-çan-eğrisi-bütünleme-ve-itiraz-duvarı">2.1. Keyfi Notlandırma, Çan Eğrisi, Bütünleme ve İtiraz Duvarı <a class="heading-anchor" href="#21-keyfi-notlandırma-çan-eğrisi-bütünleme-ve-itiraz-duvarı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Saha yorumlarında değerlendirme süreçlerine yönelik şikâyetler dört alt kalıpta yoğunlaşmaktadır:</p>
+
+<ol>
+<li><strong>Çan eğrisi (bağıl değerlendirme) opaklığı ve "ters çan":</strong> İstatistiksel formüllerin (T/Z skorları) görünürde nesnel olmasına rağmen harf notu kesme noktalarının (CC/DC eşikleri ve alt–üst sınırlar) öğretim elemanının inisiyatifine bırakıldığına dair yaygın bir güvensizlik mevcuttur. Sınıf ortalamasının yüksek olduğu derslerde 75–80 bandındaki puanların düşük harf notuna veya başarısızlığa düşmesi ("ters çan") kadar, belirli derslerde <em>"kimse AA alamaz"</em> normunun sürdürülmesi de tekrar eden bir temadır.</li>
+<li><strong>Kâğıt okuma ve kanaat notu tutarsızlığı:</strong> Özellikle klasik/açık uçlu sınavlarda rubrik bulunmaması, değerlendirmenin puanlama hatasına ve okuyucunun yorgunluk/ruh hali etkisine açık olduğu algısını güçlendirmektedir.</li>
+<li><strong>Bütünleme sınavının cezalandırıcı algısı:</strong> Bütünleme haftası yalnızca telafi fırsatı olarak değil, sıklıkla finalden daha detaycı ve ağır sorularla karşılaşılan, öğrencinin yaz planlarını ve bütçesini bozan bir "eleme turu" olarak betimlenmektedir.</li>
+<li><strong>Not itirazında şekli inceleme ve misilleme kaygısı:</strong> Üniversitelerde itiraz süresinin genellikle 3–5 iş günü gibi kısa bir pencereye sıkıştırılması hak arayışını zorlaştırmaktadır. Öğrenciler, bariz puanlama/toplama hatalarında dahi dilekçenin <em>"maddi hata yoktur"</em> yanıtıyla kapandığını ve itiraz edenin sonraki sınavlarda hedef alınabileceği endişesiyle çoğu zaman itirazdan vazgeçtiğini bildirmektedir.</li>
+</ol>
+
+<h3 id="22-yoklama-devamsızlık-ve-mazeret-sınavı-baskısı">2.2. Yoklama, Devamsızlık ve Mazeret Sınavı Baskısı <a class="heading-anchor" href="#22-yoklama-devamsızlık-ve-mazeret-sınavı-baskısı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Mevzuat katılığı ile birim bazlı uygulama farklarının kesiştiği alanda şu örüntüler öne çıkmaktadır:</p>
+
+<ul>
+<li><strong>Rapor–devamsızlık ayrımında bilgi uçurumu:</strong> Öğrencilerin önemli bir bölümü sağlık raporunun devamsızlığı düşürdüğünü varsayarken, birçok üniversitede rapor yalnızca o tarihteki sınavdan muafiyet/mazeret hakkı doğurmakta, teorik (%70) ve uygulamalı (%80) devam zorunluluğunu kaldırmamaktadır. Bu kuralın önceden açık biçimde anlatılmaması dönem sonunda ani "devamsızlıktan kalma" (DZ) krizlerine yol açmaktadır.</li>
+<li><strong>Rapor kabulünde tutarsız bürokrasi:</strong> 3–5 iş günü teslim süresi aşımı, sınav saati ile muayene/rapor başlangıç saatinin birebir örtüşmemesi, özel hastane veya tek hekim raporlarına yönelik kurum/fakülte bazlı ek onay şartları ve aynı üniversite içindeki farklı bölümlerin çelişkili kabul kararları, öğrencide "mazeret hakkının engellendiği" algısı yaratmaktadır.</li>
+<li><strong>Katı yoklama ve devam tartışması:</strong> Özellikle dersi dışarıdan çalışıp sınavdan geçebilecek öğrencilerde yoklama zorunluluğu, verimlilik değil kontrol aracı olarak algılanmakta; çalışma zorunluluğu olan veya kronik sağlık sorunu yaşayan öğrencilerde ek baskı üretmektedir.</li>
+</ul>
+
+<h3 id="23-danışman-ilgisizliği-tez-kilidi-jüri-gerilimi-ve-burs-kaybı-kaygısı">2.3. Danışman İlgisizliği, Tez Kilidi, Jüri Gerilimi ve Burs Kaybı Kaygısı <a class="heading-anchor" href="#23-danışman-ilgisizliği-tez-kilidi-jüri-gerilimi-ve-burs-kaybı-kaygısı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Lisansüstü platform paylaşımları, tek bir imzaya ve tek bir kişiye bağlı süreçlerin yarattığı ağır kırılganlığı göstermektedir:</p>
+
+<ul>
+<li><strong>"Hayalet danışman" ve azami süre çelişkisi:</strong> Gönderilen tez taslaklarına, makalelere veya ders kayıt onaylarına haftalarca/aylarca yanıt verilmemesi; toplantı taleplerinin sürekli ertelenmesi ve buna rağmen YÖK/enstitü azami süre baskısının öğrenciye fatura edilmesi en sık aktarılan şikâyettir.</li>
+<li><strong>Gerekçesiz kapsam uzatma ve "salmama" örüntüsü:</strong> Laboratuvarda, projede veya bölüm işleyişinde nitelikli iş gücü olarak çalışan bursiyer/araştırmacıların mezuniyetlerinin <em>"henüz erken / veri eksik"</em> gibi muğlak gerekçelerle uzatıldığı yönünde tekrar eden anlatımlar bulunmaktadır.</li>
+<li><strong>Tez konusu müdahalesi ve jüri gerilimi:</strong> Özellikle sosyal bilimlerde hassas veya güncel konuların "sakıncalı" bulunarak sınırlandırılabildiği, tez savunmalarında ise bilimsel eleştirinin ötesine geçip danışman–jüri arasındaki husumetlerin veya kişisel egoların öğrenci üzerinden dışavurulduğu ("bu tezi sen mi yazdın?" türü itibarsızlaştırıcı sorular ve orantısız düzeltme/red kararları) bildirilmektedir.</li>
+<li><strong>Danışman değişikliğinin kâğıt üstünde kalması:</strong> Yönetmelikte tanımlanan danışman değiştirme hakkının pratikte <em>"başka hocanın öğrencisini almama"</em> ve <em>"bölüm içi huzur bozulmasın"</em> refleksi nedeniyle fiilen işletilemediği vurgulanmaktadır.</li>
+<li><strong>Burs ve ekonomik kırılganlık kıskacı:</strong> Danışman raporunun olumsuz girilmesi veya onay/imza gecikmesi yüzünden azami süreye takılma, TÜBİTAK BİDEB (2210/2211) burslarının durdurulması veya iptal edilerek <strong>yasal faiziyle geri istenmesi</strong> tehdidine dönüşmektedir. Ayrıca enflasyon karşısında yetersiz kalan burs tutarları, güncellemelerin gecikmesi, yaş sınırı engelleri, KYK yurt başvurularının büyükşehirlerde lisansüstü öğrencilere sınırlı/kapalı olması ve e-Devlet'e geç işlenen kayıt silme işlemlerinin KYK bursunu yakması ek mağduriyet katmanları oluşturmaktadır.</li>
+</ul>
+
+<h3 id="24-öğrenci-işleri-ve-enstitü-iletişimsizliği-belgekayıt-ve-geçiş-gecikmeleri">2.4. Öğrenci İşleri ve Enstitü İletişimsizliği, Belge/Kayıt ve Geçiş Gecikmeleri <a class="heading-anchor" href="#24-öğrenci-işleri-ve-enstitü-iletişimsizliği-belgekayıt-ve-geçiş-gecikmeleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Şikayetvar ve öğrenci forumlarında idari eksen yalnızca "ilgisiz personel" değil, çok katmanlı bir <strong>süreç ve sistem arızası</strong> olarak tarif edilmektedir:</p>
+
+<ul>
+<li><strong>Erişilemeyen birimler ve yanıtsız kanallar:</strong> Telefonların açılmaması veya sürekli meşgul çalması, resmi e-postalara haftalarca dönüş yapılmaması ve çağrı merkezlerinin süre/yetki sınırlarıyla talepleri <em>"yoğunluk var / sistem yok"</em> diyerek kapatması.</li>
+<li><strong>Belge, mezuniyet ve tahakkuk gecikmeleri:</strong> Öğrenci belgesi, transkript, geçici mezuniyet belgesi ve diplomaların aylarca onaylanmaması veya basılmaması (iş başvurularının yanması); OBS/UBYS'de ders seçme, öğrenci affı/geçiş evrakı yükleme ekranlarının çalışmaması; mezuniyet aşamasındaki lisansüstü öğrencilere beklenmedik/hatalı tez veya katkı payı borçları çıkarılması.</li>
+<li><strong>Geçiş, intibak ve takvim uyuşmazlıkları:</strong> Yatay geçişte kayıt öncesi <em>"tüm dersleriniz sayılacak"</em> güvencesine rağmen intibak komisyonunun 0,5–1 kredilik veya AKTS farkları nedeniyle alttan ders yüklemesi ve dönem uzatması; önceki üniversitedeki hazırlık muafiyetinin yeni kurumda tanınmaması; tek ders sınavı sonucu açıklanmadan yaz okulu kaydının kapanması ve sınavı geçen öğrencinin yatırdığı yaz okulu ücretinin iade edilmemesi.</li>
+<li><strong>Dijital burs/proje platformlarında teknik tıkanıklık:</strong> TÜBİTAK TYBS gibi başvuru/rapor sistemlerinde son gün çökmesi, danışman panelinde başvuruların görünmemesi, onay linklerinin hata vermesi ve <em>"veri bulunamadı"</em> uyarılarının doğrudan hak kaybı riski üretmesi.</li>
+</ul>
+
+<h3 id="25-ders-içi-aşağılama-sözlüjüri-zorbalığı-ve-kutsal-çile-kültürü">2.5. Ders İçi Aşağılama, Sözlü/Jüri Zorbalığı ve "Kutsal Çile" Kültürü <a class="heading-anchor" href="#25-ders-içi-aşağılama-sözlüjüri-zorbalığı-ve-kutsal-çile-kültürü" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Kürsü dokunulmazlığı ve sözlü sınav subjektifliği:</strong> Kalabalık amfilerde veya yazılı iz bırakmayan sözlü sınavlarda bilimsel geri bildirimin yerini kişiliğe, zekâya veya emeğe yönelik alaycı ve küçük düşürücü ifadelerin alabildiği sıkça aktarılmaktadır. Pedagojik formasyon yerine yalnızca yayın/unvan ölçütlü yükseltme düzeni bu sorunun yapısal nedenlerinden biri olarak gösterilmektedir.</li>
+<li><strong>Disiplin-özgü "kutsal çile" normalizasyonu:</strong> Mimarlık stüdyo jürilerindeki kronik uykusuzluk, maket/pafta yıpranması ve kamu önünde sert/yıkıcı eleştiri ile tıp fakültelerindeki intörnlük/asistanlık 36 saate varan kesintisiz nöbetleri ve kıdem hiyerarşisi kaynaklı psikolojik baskı, <em>"biz de böyle yetiştik, işin fıtratında var"</em> söylemiyle meşrulaştırılmaktadır.</li>
+<li><strong>Ticari/zorunlu kaynak baskısı (ek sinyal):</strong> Bazı öğretim elemanlarının kendi kitaplarını zorunlu kaynak yapması, sınav sorularını yalnızca o kitabın detaylarına bağlaması ve fotokopi/ikinci el kullanımına ders içinde tepki göstermesi, akademik özerklik sınırını aşan bir mali baskı ve etik ihlal şikâyeti olarak öne çıkmaktadır.</li>
+</ul>
+
+<h3 id="26-akrandevrecilik-grup-ödevi-emeği-sömürüsü-kulüp-klikleşmesi-ve-kapalı-gruplar">2.6. Akran/Devrecilik, Grup Ödevi Emeği Sömürüsü, Kulüp Klikleşmesi ve Kapalı Gruplar <a class="heading-anchor" href="#26-akrandevrecilik-grup-ödevi-emeği-sömürüsü-kulüp-klikleşmesi-ve-kapalı-gruplar" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Grup ödevinde "bedavacılık" (free-riding) sömürüsü:</strong> Bireysel katkı ölçümü yapılmayan toplu notlandırmalarda, ortalamasını korumak isteyen öğrencinin tüm araştırma/yazım/sunum yükünü tek başına üstlendiği, katkı sunmayan diğer üyelerin yalnızca isim yazdırarak aynı notu aldığı belirtilmektedir. Hocaların <em>"kendi aranızda çözün"</em> yanıtı, emeği sömürülen öğrenciyi sosyal dışlanma riskiyle baş başa bırakmaktadır.</li>
+<li><strong>Kulüp ve topluluklarda klikleşme ve devrecilik:</strong> Bazı köklü topluluk ve proje takımlarında yönetimin dar bir arkadaş grubunda kilitlenmesi; şeffaf olmayan görev ve bütçe paylaşımı; alt dönemlere <em>"abi/abla"</em> hitabı, lojistik angarya ve buyurgan WhatsApp dili üzerinden kıdem baskısı kurulması; itiraz edenlerin dışlanması veya etkinliklerden soyutlanması sıkça rapor edilmektedir.</li>
+<li><strong>Kapalı ve gürültülü mesajlaşma grupları:</strong> Sınıf/bölüm WhatsApp grupları ders iptali ve ödev duyuruları için fiilen zorunlu hale geldiği için öğrenciler bu kanallardan çıkamamakta; ancak genel/tanışma gruplarında ticari/reklam veya ideolojik yönlendirme, bilgi kirliliği ve klik dışı kalan öğrencilerin sorularının yanıtsız bırakılması ("grup içi görünmezlik") yaygın rahatsızlık kaynaklarıdır.</li>
+<li><strong>Yurt ve sosyal çevre dışlaması:</strong> Özellikle içe dönük öğrenciler veya dominant sosyal kliğe uymayanlar için yurt odalarında ve küçük bölüm çevrelerinde örtük dışlanma ve yalnızlaşma deneyimleri bildirilmektedir.</li>
+</ul>
+
+<h3 id="27-görüş-kimlik-veya-şikâyet-geçmişi-nedeniyle-fişleme-ve-ayrımcılık-kaygısı">2.7. Görüş, Kimlik veya Şikâyet Geçmişi Nedeniyle Fişleme ve Ayrımcılık Kaygısı <a class="heading-anchor" href="#27-görüş-kimlik-veya-şikâyet-geçmişi-nedeniyle-fişleme-ve-ayrımcılık-kaygısı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>CİMER şikâyetinin aşağı sızması ve ifşa korkusu:</strong> Öğrencilerin dış denetim sanarak başvurduğu CİMER şikâyetlerinin çoğu zaman rektörlük → dekanlık → bölüm başkanlığı zincirinden doğrudan şikâyet edilen akademisyene/birime bilgi istemiyle inmesi, resmi yazışmalarda kimliğin tahmin edilebilir veya öğrenilebilir olması, <em>"şikâyetçi/sorunlu öğrenci"</em> etiketiyle fişlenme korkusunu büyütmektedir.</li>
+<li><strong>Ders değerlendirme anketlerinde anonimlik şüphesi:</strong> Anketler teknik olarak anonim ve not kesinleşmesi sonrası görünür olsa da, özellikle 15–30 kişilik seçmeli veya lisansüstü derslerde yazım üslubu, imla alışkanlığı veya yaşanan tekil bir olaya atıf üzerinden kimlik tespiti yapılabileceğine dair güçlü bir çekince bulunmaktadır. Bazı öğrenciler bu nedenle anketi hiç doldurmamakta veya eleştiriyi törpülemektedir.</li>
+<li><strong>Görüş/kimlik/özel yaşam kaynaklı ayrımcılık ve soruşturma iklimi:</strong> Bağımsız basın ve sendika raporlarında, öğrenci ve araştırma görevlilerine yönelik disiplin soruşturmaları, fişleme iddiaları, özel yaşamın denetlenmesi ve güvenlik soruşturmaları/bağlantı gerekçeli ayrımcılık kaygıları kamusal gündemin tekrarlayan başlıkları arasında yer almaktadır.</li>
+</ul>
+
+<hr>
+
+<h2 id="3-öğrencilerin-en-sık-kullandığı-çözüm-ve-hayatta-kalma-stratejileri">3. Öğrencilerin En Sık Kullandığı Çözüm ve Hayatta Kalma Stratejileri <a class="heading-anchor" href="#3-öğrencilerin-en-sık-kullandığı-çözüm-ve-hayatta-kalma-stratejileri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Açık platform paylaşımlarından derlenen başa çıkma davranışları, <strong>pasif uyum</strong> ile <strong>belgeli hak arama</strong> arasında geniş bir spektruma yayılmaktadır:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Strateji Türü</th><th style="text-align:left">Uygulama Biçimi</th><th style="text-align:left">Algılanan Fayda</th><th style="text-align:left">Taşıdığı Risk / Yan Etki</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Taktiksel Sessizlik ve Duygusal Mesafe</strong></td><td style="text-align:left">Mezun olana/not kesinleşene kadar çatışmadan kaçınma, süreci "bitirilmesi gereken evrak" gibi görme</td><td style="text-align:left">Kısa vadede misilleme ve süre uzaması riskini düşürür</td><td style="text-align:left">Sorun görünmez kalır; döngü sonraki döneme devreder</td></tr>
+<tr><td style="text-align:left"><strong>Yazılı İz Bırakma</strong></td><td style="text-align:left">Danışman taslaklarını, toplantı özetlerini, dilekçe ve itirazları kurumsal e-posta veya evrak kayıtlı yürütme</td><td style="text-align:left">Olası soruşturma/enstitü/mahkeme sürecinde <em>"öğrenci ilgisizdi"</em> savunmasını çürütür</td><td style="text-align:left">Bazı hocalar yazılı teyit talebine savunmacı/sert tepki verebilir</td></tr>
+<tr><td style="text-align:left"><strong>Kolektif Hareket ve Temsilci Kullanımı</strong></td><td style="text-align:left">Aynı danışmana/hoca dersine bağlı öğrencilerle ortak iletişim, toplu dilekçe veya bölüm temsilcisi üzerinden yumuşak bildirim</td><td style="text-align:left">Tekil hedef olma riskini azaltır; ciddiyet düzeyini yükseltir</td><td style="text-align:left">Toplu eylemde öncülerin fişlenme riski sürebilir</td></tr>
+<tr><td style="text-align:left"><strong>Üslup Maskeleme (Anket &amp; İtiraz)</strong></td><td style="text-align:left">Anketlerde özel olay detayı vermeden genel, akademik ve yapıcı dil kullanma; itirazı yalnızca maddi hata odaklı sınırlama</td><td style="text-align:left">Kimlik tahmini ve misilleme ihtimalini azaltır</td><td style="text-align:left">Sistematik/ağır vakaların raporlanmasını engeller</td></tr>
+<tr><td style="text-align:left"><strong>Üniversite İçi Alternatif Yardım</strong></td><td style="text-align:left">Bölüm sekreterliğiyle iletişim, tarafsız başka akademisyenlerle istişare, mevzuatı ezbere bilerek öğrenci işlerine gitme</td><td style="text-align:left">Bürokratik engeli hızlı aşma şansı sunar</td><td style="text-align:left">Kurumsal kültürün kapalı olduğu birimlerde tıkanabilir</td></tr>
+<tr><td style="text-align:left"><strong>Dış Denetim ve Yargı Yolları</strong></td><td style="text-align:left">CİMER, YÖK Bilgi Edinme, KDK (Ombudsmanlık), TÜBİTAK/idari kararlara karşı 60 günlük iptal davası</td><td style="text-align:left">Kurum içi tıkanmayı aşma ve resmi kayıt üretme imkânı</td><td style="text-align:left">CİMER'in kuruma geri havalesi nedeniyle ifşa/misilleme kaygısı ve uzun yargı süreci</td></tr>
+<tr><td style="text-align:left"><strong>Ayrılma / Çıkış</strong></td><td style="text-align:left">Başka üniversiteye geçiş, kulüpten ayrılma, lisansüstü programı veya akademiyi tamamen bırakıp özel sektöre yönelme</td><td style="text-align:left">Bireysel ruh sağlığını anlık korur</td><td style="text-align:left">Yüksek zaman/emek/burs kaybı ve beyin göçü</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="4-mevcut-depodaki-22-örüntü-kodunda-eksik-kalan-kör-noktalar">4. Mevcut Depodaki 22 Örüntü Kodunda Eksik Kalan Kör Noktalar <a class="heading-anchor" href="#4-mevcut-depodaki-22-örüntü-kodunda-eksik-kalan-kör-noktalar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Mevcut <a href="../vaka-taksonomisi/README.html">Vaka Taksonomisi</a> dört eksende toplam <strong>22 örüntü kodu</strong> içermektedir (<code>OA-01</code>–<code>OA-06</code>, <code>AA-01</code>–<code>AA-06</code>, <code>AD-01</code>–<code>AD-05</code>, <code>ID-01</code>–<code>ID-05</code>). Saha verileriyle karşılaştırıldığında aşağıdaki <strong>7 yeni örüntü kodu önerisi</strong> ve <strong>3 alt-boyut genişletmesi</strong> tespit edilmiştir.</p>
+
+<h3 id="41-yeni-örüntü-kodu-önerileri">4.1. Yeni Örüntü Kodu Önerileri <a class="heading-anchor" href="#41-yeni-örüntü-kodu-önerileri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Önerilen Kod</th><th style="text-align:left">Önerilen Başlık</th><th style="text-align:left">Neden Mevcut 22 Kodda Eksik / Yetersiz?</th><th style="text-align:left">Saha Dayanağı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong><code>OA-07</code></strong></td><td style="text-align:left"><strong>Yoklama, Devamsızlık ve Mazeret Hakkı Üzerinden Cezalandırıcı Denetim</strong></td><td style="text-align:left"><code>OA-01</code> puanlama ve rubriğe, <code>ID-03</code> evrak kaydına odaklanır. Sağlık raporunun devamsızlıktan düşmemesi bilgisinin gizlenmesi, sınav/rapor saati çakışması ve özel/tek hekim hastane ayrımı üzerinden mazeret reddi hiçbir kodda açıkça tanımlanmamıştır.</td><td style="text-align:left">Ekşi Sözlük, Reddit, üniversite yönetmelik tartışmaları (§2.2)</td></tr>
+<tr><td style="text-align:left"><strong><code>OA-08</code></strong></td><td style="text-align:left"><strong>Zorunlu Kendi Kaynağı / Ticari Materyal Baskısı</strong></td><td style="text-align:left"><code>OA-03</code> iş gücü angaryasını, <code>OA-06</code> öğrenci emeğinin gaspını kapsar. Öğrencinin öğretim elemanına ait kitabı/materyali orijinal olarak almaya zorlanması, fotokopi/ikinci el kullanımına tepki ve sınavın bu kaynağa kilitlenmesi farklı bir <strong>mali çıkar çatışması</strong> örüntüsüdür.</td><td style="text-align:left">Reddit, DonanımHaber, şikâyet tartışmaları (§2.5)</td></tr>
+<tr><td style="text-align:left"><strong><code>OA-09</code></strong></td><td style="text-align:left"><strong>Öğrenci Şikâyet, Anket veya Görüş/Kimlik Kaynaklı Fişleme ve Misilleme</strong></td><td style="text-align:left"><code>AA-06</code> yalnızca <em>akademisyen–akademisyen</em> eksenindeki disiplin soruşturmasını kapsar. Lisans/lisansüstü öğrencilerde CİMER şikâyetinin aynı hocaya inmesiyle ifşa, küçük sınıfta değerlendirme anketinden üslup tespiti, <em>"sorunlu öğrenci"</em> etiketi ve görüş/kimlik kaynaklı ayrımcılık kaygısı <code>OA</code> ekseninde boşluktur.</td><td style="text-align:left">Reddit (<code>r/hukuk</code>, <code>r/UniversityTR</code>), Bianet, T24, Gazete Duvar (§2.7)</td></tr>
+<tr><td style="text-align:left"><strong><code>OA-10</code></strong></td><td style="text-align:left"><strong>"Kutsal Çile" Kılıflı Ağır Fiziksel ve Zamansal Yıpratma (Jüri / Stüdyo / Klinik Nöbet)</strong></td><td style="text-align:left"><code>OA-04</code> sözel/kamusal aşağılamayı kapsar; ancak mimarlık jürilerindeki sistematik uykusuzluk/tükenmişlik ritüeli ve tıp intörnlük/asistanlıktaki 36 saate varan kesintisiz nöbet baskısı, yalnızca hakaretle değil <strong>bedensel ve zamansal sınır ihlaliyle</strong> işleyen ve mesleki sosyalizasyon diye normalleştirilen bir örüntüdür.</td><td style="text-align:left">Ekşi Sözlük, NTV, TTB, Cumhuriyet, Bianet, Mobbing Derneği (§2.5)</td></tr>
+<tr><td style="text-align:left"><strong><code>AD-06</code></strong></td><td style="text-align:left"><strong>Grup Ödevi ve Ortak Proje Emeği Sömürüsü ("Bedavacılık")</strong></td><td style="text-align:left"><code>OA-06</code> ve <code>AA-03</code> hiyerarşik/yukarıdan aşağıya emek gaspını tanımlar. Akran düzeyinde bireysel katkı ölçümü eksikliğinden doğan, yükün tek öğrencide toplanması ve <em>"kendi aranızda çözün"</em> yanıtıyla sömürünün sürdürülmesi <code>AD</code> ekseninde yoktur.</td><td style="text-align:left">Reddit (<code>r/UniversityTR</code>), Uludağ Sözlük (§2.6)</td></tr>
+<tr><td style="text-align:left"><strong><code>ID-06</code></strong></td><td style="text-align:left"><strong>Akademik Takvim, Geçiş, İntibak ve Belge Gecikmesi Kaynaklı Zincirleme Mağduriyet</strong></td><td style="text-align:left"><code>ID-03</code>/<code>ID-04</code> kasıtlı dilekçe oyalama ve yanıtsızlığı kapsar. Oysa sahadaki en yoğun idari şikâyetler; tek ders sınavı–yaz okulu çakışması (iadesiz ücret), yatay geçiş/hazırlık muafiyet uyuşmazlığı, 0,5–1 kredi yüzünden dönem uzaması, geç bildirilen kayıt silme nedeniyle KYK bursu yanması ve geç basılan diplomadan kaynaklı iş kaybı gibi <strong>yapısal takvim ve entegrasyon arızalarıdır</strong>.</td><td style="text-align:left">Şikayetvar, eğitim/intibak blogları (§2.4)</td></tr>
+<tr><td style="text-align:left"><strong><code>ID-07</code></strong></td><td style="text-align:left"><strong>Dijital Başvuru, Anket ve Şikâyet Sistemlerinde Anonimlik / Teknik Güvenilirlik Zafiyeti</strong></td><td style="text-align:left">Mevcut depo dijital izlenebilirliği çözüm olarak önerse de, <em>fiilen çalışan</em> dijital kanalların (OBS, TYBS, CİMER) son gün çökmesiyle hak kaybı üretmesi, veri/onay kaybı, şikâyet akışının muhataba sızması ve yaş/statü kaynaklı algoritmik dışlama üretmesini ayrı bir kurumsal örüntü olarak kodlamamaktadır.</td><td style="text-align:left">Şikayetvar, Reddit (<code>r/UniversityTR</code>, <code>r/hukuk</code>) (§2.3, §2.4, §2.7)</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="42-mevcut-kodlarda-derinleştirilmesi-önerilen-alt-boyutlar">4.2. Mevcut Kodlarda Derinleştirilmesi Önerilen Alt Boyutlar <a class="heading-anchor" href="#42-mevcut-kodlarda-derinleştirilmesi-önerilen-alt-boyutlar" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong><code>OA-01</code> (Keyfi ve Gerekçesiz Notlandırma):</strong> <em>Bağıl değerlendirme (çan eğrisi) kesme noktası opaklığı</em>, <em>"ters çan"</em> kaynaklı öngörülemez başarısızlık ve <em>finalden sistematik biçimde daha ağır bütünleme</em> alt göstergeleri eklenmelidir.</li>
+<li><strong><code>OA-02</code> (Tez ve Danışmanlık Kilidi) × <code>OA-05</code> (Burs, Laboratuvar ve Referans Baskısı):</strong> İki kod arasındaki çapraz etki olarak <strong>azami süre + TÜBİTAK 2210/2211 burs iptali ve faizli geri ödeme kıskacı</strong> ayrıca işaretlenmelidir; çünkü bu etkileşim tekil gecikmeden çok daha ağır bir ekonomik caydırıcılık yaratmaktadır.</li>
+<li><strong><code>AD-04</code> (Kapalı Mesajlaşma Gruplarında Dışlama):</strong> Açık hakaret ve dışlamanın yanı sıra, <em>resmi bilgi için zorunlu hale gelen bölüm gruplarındaki bilgi kirliliği, ticari/ideolojik yönlendirme ve soruların sistematik yanıtsız bırakılması ("görünmezleştirme")</em> sinyali eklenmelidir.</li>
+</ul>
+
+<hr>
+
+<h2 id="5-doğrulanan-platform-ve-kaynak-referansları">5. Doğrulanan Platform ve Kaynak Referansları <a class="heading-anchor" href="#5-doğrulanan-platform-ve-kaynak-referansları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><strong>Bağlantı Notu:</strong> Aşağıdaki bağlantılar tarama sırasında döndürülen doğrulanmış arama yönlendirme (redirect) bağlantılarıdır; hedef sayfaların güncel erişilebilirliği zaman içinde değişebilir.</p>
+</blockquote>
+
+<ol>
+<li><strong>Notlandırma, çan eğrisi, bütünleme ve itiraz temaları:</strong>
+<ul>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFEbMbCJknIblv_h-fXBbkJ8oduDamje71470W0ieEidc83dptWo1t65IW44Sw6hNYMcpRObdVLMcCoeGSsTOGuw06H6xiVwO0JdWoJ_MGzoNZH5L9QOnpeDQK6rfglgMvpw3dmMkNYpoln" target="_blank" rel="noopener noreferrer">Ekşi Duyuru – Bağıl değerlendirme / çan eğrisi ve hoca inisiyatifi tartışmaları</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3B4F5JlYXU-ysmp9-0t83bxaWWVkvSkGuk9vY1CMzhLfA-ieFVjodF5bwN7G-Kv3Her_u9Gsx8t0Mycf7n-kMXHEHEl3L38eIAOYmuNuJEzp2haxd4OKAwnNBhfPyrdElf7RrWEUpZNNOMpofu01ZslCOSuxN0eKxg_DjvzLh4sLw5TVlccTr6VHTENVI" target="_blank" rel="noopener noreferrer">Ekşi Duyuru – Bütünleme sınavları ve zorluk deneyimleri</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHBKXV6HAS_JId5oq6FfZAJjkas2ePwfJVAxQM0a2vCQuMBciwwFkLi1peTm2wkjZlr9vfwRSXBXipBEblxpxQ0bnFf559b36NZvH1qR27AfiCNtytUbIQYNRTqQ_rv6p2hajLOxaBgmNkNgYAD" target="_blank" rel="noopener noreferrer">Ekşi Duyuru – Sınav notuna itiraz süreçleri</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHa2skquMs5Z9tkW66adXr3taOTAqu7tTvGEH6aqUFBWdySAab2GByB0eR28h5NLZ17YHzldBvXxbXpBF68ybB0novJbJ71J0pqeWiofN2NHww4G2yvXOaKHeaMmnIrTKyj4lz9LhOkasVcV6yf4FxZaNhu6w==" target="_blank" rel="noopener noreferrer">Reddit <code>r/UniversityTR</code> – Not itirazı, süre ve hoca tepkisi kaygısı</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEiKWymvFAu5ipTgQAZotq2_HDYC-13kcHB3cgsydn--d7zvxC4dOahgmVUdDtHcL7v7AHV0y69UOMHQMGOUw1GC8Exq7QBWjobb2xHbdLo1p_iC-rPBU6GXyu_prtLlCYYoFhw2TXxUAdA86E8o40cu7JAHKajy" target="_blank" rel="noopener noreferrer">Uludağ Sözlük – Devamsızlık ve DZ harf notu tartışmaları</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG3dEhqoJGn8fMeNdst_ySpfcq9Cex-_sSDsKH7bnueUiCTZnzvdkW-hKDtIyT9ezvjJLTp5i6a9s3RRAZcXkWVl0MSJ4VJHKo_Eu985WvazWQxfnOFd18B_f2l7OnTlR8alZCH-ylDQYTidLAb8ZhkuTfIwNV-mt9FXxq_u9_FL1gV7cTnTFR3X3IUc3lw0xhZ45IyjTZWslcXdag==" target="_blank" rel="noopener noreferrer">Reddit – Sağlık raporu ve özel hastane kabul tartışmaları</a></li>
+</ul></li>
+<li><strong>Tez danışmanlığı, lisansüstü mobbing ve TÜBİTAK burs süreçleri:</strong>
+<ul>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFT4dkfhY6SutE_KilrizUSJ-78224yicW8jfxm3XMESHWYykXH_-llHN58TjW16JEvdK3ISMWJLIq1hul4DJhwBk4oKlQbL3rnt5kkv9ruA2cRIjukewsCU1Ppj3Ue8eHKAUVuhfVHqXAtQEnCRNcDE7nw_QxVyWBY2pn9PQxf6Isjsd0OL1z3XX1G9NS_gIaEWV_sMjGslDu5n_-1j-8=" target="_blank" rel="noopener noreferrer">Ekşi Duyuru – Tez danışmanı iletişimsizliği ve geri dönüş gecikmeleri</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEpFy1Ga6nwSMFbWL_r6MKtQQifUXBQoUZbBhx8B-0I5kllj7g1K7MssXcpFZ67AZs6dcPmBFQXZ_IPcCMStv2I6uoRPopP4cdRxtaVoCJYtFS8-jkarQEsPEzRtoTbpGKxV43vdFCa4VL7qhAE8vIj2o=" target="_blank" rel="noopener noreferrer">Uludağ Sözlük – Akademik danışman tutumları ve iletişim sorunları</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFICxTSaSyIdFSuSpacQSqrhUsDvW_Y_lUfU5zytpSa8KufjxbghLUzuXmY_58IXFqRvzeBWM5icOVT3IqLSGhmzOqcvFVlg8XKLJBHkw3GnkyRxxHFYolTA5WulMpbLI02lzUOEQ_xqYaor7oKeS8HQw2lbvMLvXhbV6r8xmdV5c4s2g==" target="_blank" rel="noopener noreferrer">Reddit <code>r/Turkey</code> – Danışman baskısı, angarya ve akademiden uzaklaşma</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHyLPLoBjC5fqtxvkZYGmWFxIYYJn2gKPaWbQp65K2DvDiibmqJENrKX02h4Li9NlmG_hUJlawOf63EnZORPy2O5rLgGp2mfo3WX1zyTAF9QHUNYiWpAtfuJ-sMAGdk5LfQFpIebdZs7V4lGcVkBSeu_AhxyopL-JuSScxKdkZEMEYblxoIGQ==" target="_blank" rel="noopener noreferrer">Akademi Mevzuat – Danışman uyuşmazlığında yazılı delil ve değişiklik süreci</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-ir3abZDf53USUIbuKzecL7BodhzsLFglywz3TdokVmPnYa9-oSbYPcoNmcxgxPTT-o3qWkW0sKpIw9Q6smZkZyO5-5fO3WrlF-I7oXxLeX-bJGXtuvmIqHlCD155qs1kbSbDJ0CH-_rywV2KCJcdzvQREOICmMGMnZugege6" target="_blank" rel="noopener noreferrer">Mobbing ile Mücadele Derneği – Akademide mobbing ve kariyer engelleme</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGeM6DR466tObH_hYT2bdL4jHaZmfKSwXScPR7IIVfB016hN8-kxnnvoU8HmnGPtsJoehE_pRFwJqHrgThzRA03eiM3qpI3uV53HXRhFUbglUZoSylj1OBzZImJG1p2OGO1JLd98W7zN4BU6TONWtS2PZ-KIcSh1iU=" target="_blank" rel="noopener noreferrer">Akademik Hukuk – TÜBİTAK BİDEB burs iptali, geri ödeme ve 60 günlük dava süreci</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHhDMOHiRIIjiiH2MdXFY8qADkskQxGchoeOYPCU-zH-D_1srftJoM0iIJGPXSR83MP-CFXB4YwbziUsfmIeiHsAbUqZmfmbcNy1M1P4e-IPez34fpIIPITAGmxsNYGzmUx9QubKpeud5K1SgVc53Yd794YANQMNQZ2fvdEool2-zn4VJAnr2bKcZOeJMvHL0bay6Mb2MRzNhQY" target="_blank" rel="noopener noreferrer">Şikayetvar – TÜBİTAK TYBS teknik ve danışman onay aksaklıkları</a></li>
+</ul></li>
+<li><strong>Öğrenci işleri, enstitü iletişimsizliği, belge, geçiş ve burs mağduriyetleri:</strong>
+<ul>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGAJfHSH-ozWACGqllK_AcPxHUipKA9091D1BFpGxlGc7l1GwShmCKsCDkI0bW00KwJIolVBiFTsPM-7kuik-Lc6WqqF70JeAkds3OxcljYD4Sp6nRmd2I=" target="_blank" rel="noopener noreferrer">Şikayetvar – Enstitü iletişimsizliği, tez ücreti ve diploma gecikmesi</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHFZ7LBkkQitm05sqqJ2MrrxOpvTil_x_gwT3HtlcEmTWDSNTNCzVd52JMsuFQiPbkfQlBTZPtPs0GkSKsiGO8qjnchBhbbR7tdFFk1QIzDF-32PuoROlP6wJPzsb2dOU85rlx5nKOWqxc5Tu27faOOAdn6pd-QODlnFF1zVNROnkaLkBtThagbYzTxYkl6qHlJWt0qcuKJkXuuDKC_77To48c1tCcim0ffFYf9JZ-2bH6pAg==" target="_blank" rel="noopener noreferrer">Şikayetvar – e-Devlet/sistem üzerinden belge taleplerinin beklemede kalması</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHcQ_5p6KyoTMk7SIt8AOvcxP2l1YBrxLgXRCmBdYToRd2K92KawyeSOoODe-9oXNoBOaMXSOTNrwKcBQtGSehiWEW7gVfTwuZkKuEEtSq7b5e39uZuexmadfa19rMKrWtpEhn-Yb_J8jXit5Rsbs9K8GuYys6Q-a95_ouu" target="_blank" rel="noopener noreferrer">Şikayetvar – Tek ders sınavı–yaz okulu takvim çakışması ve ücret iadesi</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHtwzupD6nOZAWA_PoQ5W2iPefxz1defi_yTyXfMOljPvpXvHvMZcDOtc5Yqx3hl6yO6cDflrAEZzboxC2KSxNYIKBFoK7XSL_AXwkhdvv5_1iVAYfUNKScvDvWQ7Srcz4s8w==" target="_blank" rel="noopener noreferrer">Şikayetvar – Yatay geçiş sonrası AKTS/kredi intibak sorunları</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFMoiHw00o16b8LQIx36Bx6gKjEOqhyL81o_ONJfiql2gL_tgtr_rm-x13qXhdI1IlVdv_iMgGuShxDOJhEPA6uHldDDD7qTpT6-Y3LoGx69OLre4TrMN2HlBlegip_bmUhQa_PcWhubFHaecAKLYukDEPgTveLUZ8bJK-b" target="_blank" rel="noopener noreferrer">Şikayetvar – Kayıt silmenin geç işlenmesi sonucu KYK bursu kesintisi</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEw1bfthU0UzE0ZBESWyiLWjd05mKDwvEui8jjIMAJGJOgCiPEAdbktBwbwNXQ4DkZ-snnpINnnsCLT1IAOO0qrJ-aDGe-aRA_dvHydVBoz0oKZ3d2fRwE9joMy65Ik63d5kaa8gFxWtCSDc3qn6yOVPluzep-s3uiGVRIxp0qq7g34ic703yoyAorPOQZS7Qfwev5jY2xeYKTksHcup_zz1UVPaI8ebg==" target="_blank" rel="noopener noreferrer">Şikayetvar – Yüksek lisans burslarında süre/yaş sınırı şikâyetleri</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG31yAJWnV4DM6j-Td7W5utBex_JzKczotitlOFifzLDaiDOZLgtjs07LI1NhrXxaymmQpcq8k170N1DXpawS5IxGmHn-DfqvpsNHM9mk9UUv3kdqiGjcOh8_Iticb9CoW34xMf4uA6sOyvf9PsZqwOaNJndM5x9ZlWGpVgJqSOk1lkoSc08fAXRAMbCllzba65zPA_SIrhKQuK9dVumEOtzA==" target="_blank" rel="noopener noreferrer">Reddit <code>r/UniversityTR</code> – Danışman onayı ve öğrenci işleri deneyimleri</a></li>
+</ul></li>
+<li><strong>Ders içi/jüri/nöbet baskısı, zorunlu materyal ve akran/dijital dinamikler:</strong>
+<ul>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEgdOmmpUJauHfjQjkQYDodMdR64JQuMl166Oo6MdykLwYFFJj694X36Kdv2b2wblD9txhSdIBfHdlNU9qgTynt0bou8V6DaMSor1eDEZ7JTV_Jf7y-8R7sW-L4FOP4Qsnp8lo5Iu0FqYeiQkmkPdK3VcQdpK6DtyfZFUNFCRxomO1q0qesbu0U0NfqP4dU1TIPrQp9rWc94m3vLw==" target="_blank" rel="noopener noreferrer">NTV – Tıpta uzun nöbet saatleri ve mobbing tartışmaları</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHyegEYhwibF7qP4MyJqH0rWOt2E63sxdJ4L_Yo3H466W6mc0sI-rFjDXyIZl4X3Usgu8LUz3hKFYLcx_L9YzbajHHA0dRqoQtjvA_4gG80SkS27bDKwErH7Ph3j1crvqQLw_KqwEiBTnEmQkQc5uopoL6vohwncKd-evn3rokptfVVufpH6Cc=" target="_blank" rel="noopener noreferrer">TTB – Sağlık eğitiminde psikolojik şiddet ve mobbing açıklamaları</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0dyycB0Zi_chYWsu-E26cBbszfo16QaP8l13MjsC1IlZsYBB3_dXDJ0IkNo9aiBH4UJHl_uf31b29MbK7Ibo3AR7Pa8I3FUgP1i4bhuO0WbSaPzU5FIlbaltewprFf3twQ_agMvVaNwJgTQXLBy5ZFP1rZ2A6jgNGvZxmQhDXqkc53Hq_m-OGrBnwpmP7mNZ6YTD2VPkkEgYhjham9uwdblzOg9X3nYBTFcWhrzLw-Q-3pB9g" target="_blank" rel="noopener noreferrer">Cumhuriyet – Tıp öğrencilerinin psikolojik şiddet ve mobbing protestoları</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFuQcXdFMmCkhzwCUXC9zhV60jUfW25JHpgmmEoYL-IgyjjXFBUNRoqttbXkmqvBGTx0Yxf6K2wl35BMQScP4P4dA1VLPztDrgfAH4xWOJd9pXNZxD350Q4c3plT03NHv5XBYDiaeK4kv_9QXUu_4wfM6SPujp5fJ4SUI0XEs-4J0nt3hWjm8wcta3u7fP7SGNa6CRm4cO_Ibp0B05N76mMxpDnfJvNHMK0rQ==" target="_blank" rel="noopener noreferrer">Reddit – Akademisyenin kendi kitabını zorunlu tutması tartışması</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEtJGslhfIAA_otYJdthMHABQwpw87QDx4q8p1r-qcEW4JfwRSTKi8NyPdWlkHAG-0japQj9BiBYZs7ke4Dt9h2mVOhMZ86rJk1bJNQ8pmwNPfdTAbQVAKIaAn_pdQihhRFmEWfjRntF02crkQ3a9Ns1lBNFP-QsKgpSV7n9Jqk84-B1f2XFdKuz0si-FU0mAquNS4MP4t-Va_zDcyVRwWgCtwIBqLcl42xHIUsOw==" target="_blank" rel="noopener noreferrer">Reddit <code>r/UniversityTR</code> – Grup ödevlerinde iş yükü dengesizliği</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF2DYOgxZRdi6R7Gx7tk-BSVf7d5LbSmcVEzkmvKsWlsZgLfdyGDNwKq8RIXn3upH-gk_8oKbTju3ABB3Pf0iLyir8wZtkTX8K_45avMuxzrk433BG7kw4QSoh_KBa8uJUucNXnzpMxEeMm6XOE0E4NTYS7rSEe" target="_blank" rel="noopener noreferrer">Reddit <code>r/UniversityTR</code> – WhatsApp bölüm gruplarında görünmezlik ve sosyal dinamikler</a></li>
+</ul></li>
+<li><strong>Fişleme, anket anonimliği, şikâyet sızması ve ayrımcılık kaygıları:</strong>
+<ul>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH2JDFe0DndzlPIZDJxU3Lj8D2QZlhT0-qnrBHCrTRo3n-VgRu9UbD1oFszhA0Gc5zRcbeBdKsHdNq-nVTd547oeVCGg3J3Ih7DN1mF3XgjC3gjps-IrJoq59Q_qLpA_feH0PS5lpNXOk6-wZaHH27VuUd-RP-LWr2dwXghTwfqT54DTJh8yCkPOQHvxYsx3g==" target="_blank" rel="noopener noreferrer">Reddit <code>r/hukuk</code> – CİMER şikâyetlerinin gizliliği ve hoca misillemesi kaygısı</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHNsUTgAteVRtOSgtwIweK93E7geSyf8mxteay6QYFglq38tDkKN80xGfa7Ga6y4xDt-Ut9vcsWYJCnNq9aLbocjX4a7y2HGsWVNhNxQyrKEzWLHOlcr8HoPvD4_2avJ1SFKlI8RaPXiKyWAi2Jo0ogUwaczNsuC33KTbfXLmmgwsJX0kpeEark-YpiexX_y1dsleeC6wQRfDK1yvKX" target="_blank" rel="noopener noreferrer">Reddit – Küçük sınıflarda ders değerlendirme anketi anonimlik tartışması</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHcQmE_3B8zA3uYr4q9Dyz7_HHbMbbUO9NgAXjMI1KHkERmgrY9YoF8oixokVk4KNnIMnGY7G4JKhB2t69BwSRS-50xWsYJ57ztKkAW65VGLmiE9eXwygebbTEyQTltWzhfWyqJuQ9zaCoGI3u_m096iPCkbW6aTgvEpxF664fMQOefkfJHT7QjQ==" target="_blank" rel="noopener noreferrer">Bianet – Üniversitelerde soruşturma, fişleme iddiaları ve öğrenci hak arayışları</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFjKx8ul70fMkeRKqLe1NORqnEj7H03Bpuxc8m4CIwA50xA6W4cDpgSR7ReYQq99lgHZmEL4wKZSmzdBgexK2oEKPORk0_BIE0etdpdv19TB4R9IPlH-zj5Pa1uakU0Ca4l6DAFABbFsKCTIwogLtMhxxdhxzBPSJYHcTqYPG7bW5wrIrW" target="_blank" rel="noopener noreferrer">T24 – Yükseköğretimde hak ihlalleri ve ayrımcılık raporları</a></li>
+<li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGwadPRg-nB-5MkoAcaMrhlrGVgVETeUd6CM_cAEJuxGdTpD6aE2Js2K9A4Zw4R8IN-vtH9VfXoTW5lJAMmCRm6nkZZDLf-RF_OhxXgw9n3Bc66rPpy4aVQNz5LgDkhKBPvIMfyNQWgFeNQcwZHJeV2IHQs11aXyRn4Dyo5tN8AUl9rpg2DMYb3bw6GiIlU4DtqugsZCwVZ" target="_blank" rel="noopener noreferrer">Gazete Duvar – Tez danışmanı değişikliği ve lisansüstü hak mücadeleleri</a></li>
+</ul></li>
+</ol>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="idari-personel-ve-kirilgan-gruplar-raporu.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Üniversitelerde İdari Personel ve Kırılgan Gruplar: Şikâyet Örüntüleri, Sendika/Rapor Bulguları ve Korunma Açıkları</span></a><a class="pager-next" href="resmi-sikayet-istatistikleri.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Türkiye&#x27;de Mobbing ve Yükseköğretim Şikâyetlerine İlişkin Doğrulanmış Resmî İstatistikler</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-yöntem-ve-taranan-platform-profili">1. Yöntem ve Taranan Platform Profili</a></li>
+<li class="toc-h2"><a href="#2-anonimleştirilmiş-şikâyet-kümeleri">2. Anonimleştirilmiş Şikâyet Kümeleri</a></li>
+<li class="toc-h3"><a href="#21-keyfi-notlandırma-çan-eğrisi-bütünleme-ve-itiraz-duvarı">2.1. Keyfi Notlandırma, Çan Eğrisi, Bütünleme ve İtiraz Duvarı</a></li>
+<li class="toc-h3"><a href="#22-yoklama-devamsızlık-ve-mazeret-sınavı-baskısı">2.2. Yoklama, Devamsızlık ve Mazeret Sınavı Baskısı</a></li>
+<li class="toc-h3"><a href="#23-danışman-ilgisizliği-tez-kilidi-jüri-gerilimi-ve-burs-kaybı-kaygısı">2.3. Danışman İlgisizliği, Tez Kilidi, Jüri Gerilimi ve Burs Kaybı Kaygısı</a></li>
+<li class="toc-h3"><a href="#24-öğrenci-işleri-ve-enstitü-iletişimsizliği-belgekayıt-ve-geçiş-gecikmeleri">2.4. Öğrenci İşleri ve Enstitü İletişimsizliği, Belge/Kayıt ve Geçiş Gecikmeleri</a></li>
+<li class="toc-h3"><a href="#25-ders-içi-aşağılama-sözlüjüri-zorbalığı-ve-kutsal-çile-kültürü">2.5. Ders İçi Aşağılama, Sözlü/Jüri Zorbalığı ve &quot;Kutsal Çile&quot; Kültürü</a></li>
+<li class="toc-h3"><a href="#26-akrandevrecilik-grup-ödevi-emeği-sömürüsü-kulüp-klikleşmesi-ve-kapalı-gruplar">2.6. Akran/Devrecilik, Grup Ödevi Emeği Sömürüsü, Kulüp Klikleşmesi ve Kapalı Gruplar</a></li>
+<li class="toc-h3"><a href="#27-görüş-kimlik-veya-şikâyet-geçmişi-nedeniyle-fişleme-ve-ayrımcılık-kaygısı">2.7. Görüş, Kimlik veya Şikâyet Geçmişi Nedeniyle Fişleme ve Ayrımcılık Kaygısı</a></li>
+<li class="toc-h2"><a href="#3-öğrencilerin-en-sık-kullandığı-çözüm-ve-hayatta-kalma-stratejileri">3. Öğrencilerin En Sık Kullandığı Çözüm ve Hayatta Kalma Stratejileri</a></li>
+<li class="toc-h2"><a href="#4-mevcut-depodaki-22-örüntü-kodunda-eksik-kalan-kör-noktalar">4. Mevcut Depodaki 22 Örüntü Kodunda Eksik Kalan Kör Noktalar</a></li>
+<li class="toc-h3"><a href="#41-yeni-örüntü-kodu-önerileri">4.1. Yeni Örüntü Kodu Önerileri</a></li>
+<li class="toc-h3"><a href="#42-mevcut-kodlarda-derinleştirilmesi-önerilen-alt-boyutlar">4.2. Mevcut Kodlarda Derinleştirilmesi Önerilen Alt Boyutlar</a></li>
+<li class="toc-h2"><a href="#5-doğrulanan-platform-ve-kaynak-referansları">5. Doğrulanan Platform ve Kaynak Referansları</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

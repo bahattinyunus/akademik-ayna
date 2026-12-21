@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Türkiye&#x27;de yükseköğretim kurumları ve genel çalışma hayatında psikolojik taciz (mobbing) başvurularının önemli bir bölümü, olayın yaşanıp yaşanmadığı tartışılmadan usul aşamasında elenir;…">
+  <title>Mobbing Başvurularında Başarı ve Başarısızlık Otopsisi: Üniversite Kurulları, KDK, TİHEK ve Yargı Mercileri — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Saha İstihbaratı</span><span aria-hidden="true">/</span><span>Mobbing Başvurularında Başarı ve Başarısızlık Otopsisi: Üniversite Kurulları, KDK, TİHEK ve Yargı Mercileri</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Saha İstihbaratı</span>
+            <span class="source-pill">saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#giriş-dosyalar-neden-haklıyken-kaybedilir">Giriş: Dosyalar Neden &quot;Haklıyken&quot; Kaybedilir?</a></li>
+<li class="toc-h2"><a href="#1-en-sık-görülen-10-başarısızlık-ve-ret-nedeni">1. En Sık Görülen 10 Başarısızlık ve Ret Nedeni</a></li>
+<li class="toc-h3"><a href="#a-usul-hataları-esasa-geçmeden-elenme">A. Usul Hataları (Esasa Geçmeden Elenme)</a></li>
+<li class="toc-h3"><a href="#b-esas-ve-delil-hataları-incelemeye-girip-kaybedilme">B. Esas ve Delil Hataları (İncelemeye Girip Kaybedilme)</a></li>
+<li class="toc-h2"><a href="#2-başarıya-ulaşan-başvuruların-ortak-8-özelliği">2. Başarıya Ulaşan Başvuruların Ortak 8 Özelliği</a></li>
+<li class="toc-h2"><a href="#3-başvuru-öncesi-otopsi-kendi-kendini-kontrol-tablosu">3. Başvuru Öncesi Otopsi: Kendi Kendini Kontrol Tablosu</a></li>
+<li class="toc-h3"><a href="#son-kontrol-göndermeden-önce-7-maddelik-öz-değerlendirme">Son Kontrol: Göndermeden Önce 7 Maddelik Öz-Değerlendirme</a></li>
+<li class="toc-h2"><a href="#ilgili-proje-belgeleri">İlgili Proje Belgeleri</a></li>
+</ul></details>
+          <h1 id="mobbing-başvurularında-başarı-ve-başarısızlık-otopsisi-üniversite-kurulları-kdk-tihek-ve-yargı-mercileri">Mobbing Başvurularında Başarı ve Başarısızlık Otopsisi: Üniversite Kurulları, KDK, TİHEK ve Yargı Mercileri <a class="heading-anchor" href="#mobbing-başvurularında-başarı-ve-başarısızlık-otopsisi-üniversite-kurulları-kdk-tihek-ve-yargı-mercileri" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p><strong>Hukuki Sorumluluk Reddi:</strong> Bu rapor yalnızca genel bilgilendirme, araştırma ve süreç farkındalığı amacıyla hazırlanmıştır; <strong>hukuki danışmanlık, avukatlık hizmeti veya bağlayıcı hukuki mütalaa yerine geçmez</strong>. Mevzuat hükümleri, başvuru/itiraz süreleri ve yüksek mahkeme içtihatları zaman içinde değişebilir; her somut uyuşmazlık kendi delil yapısına, kişi statüsüne ve görevli yargı koluna göre farklı sonuç doğurabilir. Herhangi bir resmî başvuru veya dava öncesinde güncel mevzuatın ve emsal kararların resmî kaynaklardan (<code>mevzuat.gov.tr</code>, <code>anayasa.gov.tr</code>, <code>kararlar.ombudsman.gov.tr</code>, <code>tihek.gov.tr</code>) teyit edilmesi ve bir avukattan destek alınması önerilir. Bu belgede kişi veya kurum hedef gösterilmemekte; hiçbir gerçek ad, soyad, baş harf, e-posta, telefon numarası veya kimlik numarasına (PII) yer verilmemektedir. Yalnızca kamuya açık resmî karar künyeleri üzerinden analiz yapılmıştır.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="giriş-dosyalar-neden-haklıyken-kaybedilir">Giriş: Dosyalar Neden "Haklıyken" Kaybedilir? <a class="heading-anchor" href="#giriş-dosyalar-neden-haklıyken-kaybedilir" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Türkiye'de yükseköğretim kurumları ve genel çalışma hayatında psikolojik taciz (mobbing) başvurularının önemli bir bölümü, olayın yaşanıp yaşanmadığı tartışılmadan <strong>usul aşamasında</strong> elenir; esasa geçilen dosyaların bir kısmı ise <strong>yanlış ispat stratejisi</strong> veya <strong>kümülatif örüntünün kurulamaması</strong> nedeniyle reddedilir.</p>
+
+<p>Bu otopsi raporu, depodaki doğrulanmış <a href="../arastirmalar/yargi-kararlari-ve-ictihat-analizi.html">yargı içtihatları analizi</a> ve <a href="../arastirmalar/kdk-ve-tihek-emsal-kararlari.html">KDK–TİHEK emsal kararları raporu</a> üzerine inşa edilerek üç soruya uygulamalı yanıt verir:</p>
+
+<ol>
+<li>Başvurular <strong>hangi 10 temel usul ve esas hatası</strong> yüzünden reddedilir?</li>
+<li>Başarıya (tavsiye, ihlal/ceza, iptal veya tazminata) ulaşan dosyaların <strong>ortak 8 özelliği</strong> nelerdir?</li>
+<li>Başvuru göndermeden önce merci bazında <strong>hangi kritik riskler</strong> kontrol edilmelidir?</li>
+</ol>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart TD
+    A[&quot;Mobbing / Yıldırma Başvurusu&quot;] --&gt; B{&quot;1. Usul Filtresi&quot;}
+    B --&gt;|&quot;Kayıtsız başvuru / Süre aşımı / Ön başvuru eksik / Yanlış merci / Ayrımcılık temeli yok (TİHEK)&quot;| R1[&quot;Usulden Ret / Kabul Edilemezlik / Görevsizlik&quot;]
+    B --&gt;|&quot;Usul şartları tamam&quot;| C{&quot;2. Esas ve Delil Filtresi&quot;}
+    C --&gt;|&quot;Tekil olay / Soyut iddia / Eş zamanlı belge-sağlık eksikliği / İptal edilmemiş seri işlemler / Hukuka aykırı kayıt&quot;| R2[&quot;Esastan Ret / İhlal Yok / İspat Edilemedi&quot;]
+    C --&gt;|&quot;Bütüncül örüntü + somut emare/belge + nedensellik&quot;| S[&quot;Başarı Eşiği: Tavsiye / İhlal ve İdari Para Cezası / İptal / Tazminat&quot;]</code></pre></figure>
+
+<hr>
+
+<h2 id="1-en-sık-görülen-10-başarısızlık-ve-ret-nedeni">1. En Sık Görülen 10 Başarısızlık ve Ret Nedeni <a class="heading-anchor" href="#1-en-sık-görülen-10-başarısızlık-ve-ret-nedeni" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Aşağıdaki hataların ilk beşi <strong>usul</strong> (dosyanın esasına hiç girilmeden kapanmasına yol açan), son beşi ise <strong>esas ve delil</strong> kaynaklıdır.</p>
+
+<h3 id="a-usul-hataları-esasa-geçmeden-elenme">A. Usul Hataları (Esasa Geçmeden Elenme) <a class="heading-anchor" href="#a-usul-hataları-esasa-geçmeden-elenme" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="1-ebys-evrak-kayıtsızlığı-iz-bırakmayan-başvuru">1. EBYS / Evrak Kayıtsızlığı (İz Bırakmayan Başvuru) <a class="heading-anchor" href="#1-ebys-evrak-kayıtsızlığı-iz-bırakmayan-başvuru" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Otopsi bulgusu:</strong> Sözlü şikâyetler, yüz yüze görüşmeler, telefon aramaları, WhatsApp/kısa mesaj üzerinden iletilen gayriresmî talepler ya da evrak kayıt numarası alınmadan elden bırakılan dilekçeler kurumsal hafızada "hiç yapılmamış" sayılır.</li>
+<li><strong>Yol açtığı sonuç:</strong>
+<ul>
+<li>İdarenin başvuruya cevap vermediği (zımni ret) veya şikâyeti sürüncemede bıraktığı ispatlanamaz.</li>
+<li>KDK ve TİHEK'in aradığı <strong>ön başvuru şartının</strong> yerine getirildiği belgelenemez.</li>
+<li>Dava açma sürelerinin başlangıç ve durma tarihleri güvenilir biçimde hesaplanamaz.</li>
+</ul></li>
+<li><strong>Tipik kırılma anı:</strong> Üniversite içinde "önce sözlü konuşayım, ortam gerilmesin" yaklaşımıyla aylarca kayıt dışı beklemek; süreç sonunda disiplin cezası veya sözleşme feshi geldiğinde elde hiçbir önceki başvuru izinin bulunmaması.</li>
+</ul>
+
+<h4 id="2-zamanaşımı-ve-hak-düşürücü-sürelerin-kaçırılması">2. Zamanaşımı ve Hak Düşürücü Sürelerin Kaçırılması <a class="heading-anchor" href="#2-zamanaşımı-ve-hak-düşürücü-sürelerin-kaçırılması" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Otopsi bulgusu:</strong> Mobbing uzun bir zamana yayıldığı için başvuranlar sıklıkla "tüm olaylar bitsin, topluca başvurayım" hatasına düşer. Oysa her merciin kendi katı süre rejimi vardır:
+<ul>
+<li><strong>İdari yargı (iptal davası):</strong> Özel kanunda aksi belirtilmedikçe idare mahkemelerinde <strong>60 günlük</strong> genel dava açma süresi uygulanır (<code>2577</code> sayılı İYUK m. 7). Disiplin cezası, geçici görevlendirme veya sözleşme yenilememe işlemine süresinde dava açılmazsa işlem kesinleşir.</li>
+<li><strong>İdareye başvuru ve zımni ret (<code>İYUK m. 10, 11, 13</code>):</strong> 14 Temmuz 2021'de yürürlüğe giren <code>7331</code> sayılı Kanun ile idarenin başvuruya cevap vermeme (zımni ret) süresi <strong>60 günden 30 güne</strong>, kesin olmayan cevaplarda azami bekleme süresi ise <strong>6 aydan 4 aya</strong> indirilmiştir. İdari eylemden doğan tam yargı başvurularında öğrenmeden itibaren <strong>1 yıl</strong>, her hâlükârda eylem tarihinden itibaren <strong>5 yıl</strong> (<code>İYUK m. 13</code>) sınırı gözetilir.</li>
+<li><strong>KDK (<code>6328</code> sayılı Kanun m. 17):</strong> İdarenin cevabının tebliğinden (veya zımni ret süresinin bitiminden) itibaren <strong>6 ay</strong> içinde başvurulmalıdır. Dava açma süresi içinde yapılan KDK/TİHEK başvurusu dava süresini durdurur; ancak süre <em>dolduktan sonra</em> yapılan başvuru kaçmış süreyi canlandırmaz.</li>
+<li><strong>AYM bireysel başvuru (<code>6216</code> sayılı Kanun m. 47):</strong> Nihai kararın tebliğinden veya <strong>öğrenilmesinden itibaren 30 gün</strong> içinde yapılmalıdır. Uygulamada kararın resmî tebliğinden önce <strong>UYAP'tan açılıp okunması</strong> öğrenme tarihi sayılabildiğinden süre aşımı sıkça yaşanır.</li>
+<li><strong>İş mahkemesi (adli yargı):</strong> İşverenin gözetme borcuna aykırılık (<code>TBK m. 417</code>) kapsamında açılan tazminat davalarında Yargıtay uygulaması genel olarak <strong>10 yıllık sözleşme zamanaşımını</strong> (<code>TBK m. 146</code>) esas alırken, doğrudan mobbingi uygulayan kişiye karşı haksız fiil temelli taleplerde öğrenmeden itibaren <strong>2 yıl</strong> ve her hâlükârda <strong>10 yıl</strong> (<code>TBK m. 72</code>; suç teşkil ediyorsa daha uzun ceza zamanaşımı) gündeme gelir.</li>
+</ul></li>
+<li><strong>Doğrulanmış içtihat notu:</strong> Süre aşımına uğramış veya süresinde dava edilmemiş işlemlere dayanarak sonradan açılan mobbing tazminat davalarında idari yargı olumsuz sonuca gitmektedir (<em>Danıştay 2. Daire, E. 2018/708, K. 2020/3225</em>).</li>
+</ul>
+
+<h4 id="3-ön-başvuru-ve-olağan-kanun-yollarının-tüketilmemesi">3. Ön Başvuru ve Olağan Kanun Yollarının Tüketilmemesi <a class="heading-anchor" href="#3-ön-başvuru-ve-olağan-kanun-yollarının-tüketilmemesi" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Otopsi bulgusu:</strong> Başvuranın, bir üst veya bağımsız merciin kapısını çalmadan önce zorunlu ön adımı atlaması dosyayı esasa hiç girilmeden kapatır:
+<ul>
+<li><strong>KDK (<code>6328</code> m. 17):</strong> İdari başvuru yolları tüketilmemişse (<em>telafisi güç veya imkânsız zarar</em> ya da sürekli tutum istisnaları dışındaysa) incelenemezlik / ilgili idareye gönderme kararı verilir.</li>
+<li><strong>TİHEK (<code>6701</code> m. 17/2):</strong> Muhataba (üniversite/işveren) ihlalin düzeltilmesi için yazılı ön başvuru yapılmadan ve <strong>30 günlük</strong> cevap süresi beklenmeden (<em>telafisi güç zarar</em> istisnası hariç) gidilen başvurular kabul edilemez.</li>
+<li><strong>İş Mahkemesi (<code>7036</code> m. 3):</strong> Vakıf üniversitesi idari/destek personeli gibi iş hukukuna tabi davalarda <strong>dava şartı arabuluculuk</strong> tüketilmeden açılan dava usulden reddedilir.</li>
+<li><strong>AYM (<code>6216</code> m. 45):</strong> İlk derece, istinaf ve temyiz gibi olağan kanun yolları usulüne uygun tüketilmeden yapılan bireysel başvurular doğrudan kabul edilemez bulunur.</li>
+</ul></li>
+</ul>
+
+<h4 id="4-yanlış-mahkeme-yanlış-merci-seçimi-özellikle-vakıf-üniversiteleri">4. Yanlış Mahkeme / Yanlış Merci Seçimi (Özellikle Vakıf Üniversiteleri) <a class="heading-anchor" href="#4-yanlış-mahkeme-yanlış-merci-seçimi-özellikle-vakıf-üniversiteleri" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Otopsi bulgusu:</strong> En pahalı usul hatalarından biri uyuşmazlığı yanlış yargı koluna veya yetkisiz kuruma götürmektir:
+<ul>
+<li><strong>Vakıf üniversitesi akademik personeli vs. idari/destek personeli ayrımı:</strong> Uygulamada vakıf üniversitesi çalışanları sıklıkla iş sözleşmesi imzaladığı için tüm uyuşmazlıkların iş mahkemesinde görüleceğini varsayar. Oysa <strong>Uyuşmazlık Mahkemesi</strong>, 2012'den 2026'ya uzanan istikrarlı kararlarında (<em>E. 2012/189, K. 2012/234</em>; <em>E. 2020/479, K. 2020/626</em>; <em>E. 2024/155, K. 2024/413</em>; <em>E. 2025/626, K. 2026/153</em>) <strong>vakıf üniversitesi akademik personelinin</strong> (öğretim üyesi, öğretim görevlisi, araştırma görevlisi vb.) fesih ve parasal hak uyuşmazlıklarında <strong>idari yargıyı</strong> görevli saymaktadır. Buna karşılık <strong>idari ve destek personelinin</strong> bireysel iş sözleşmesine dayalı uyuşmazlıklarında <strong>iş mahkemeleri (adli yargı)</strong> görevlidir.</li>
+<li><strong>KDK'nın yetki sınırı:</strong> KDK yalnızca <em>kamu idarelerini</em> (devlet üniversiteleri vb.) denetler; <strong>vakıf üniversitelerine</strong> ilişkin iş sözleşmesi uyuşmazlıkları KDK kapsamı dışındadır. Ayrıca yargıda görülmekte olan (derdest) veya karara bağlanmış dosyalar da KDK tarafından incelenemez (<code>6328</code> m. 17/3).</li>
+<li><strong>TİHEK'in konu sınırı:</strong> Yasama/yargı yetkisi kapsamındaki işlemler, HSK kararları ve yargı denetimi dışı işlemler TİHEK'e taşınamaz (<code>6701</code> m. 17/4).</li>
+</ul></li>
+<li><strong>Risk:</strong> Görevsizlik kararları aylarca zaman kaybına, yargılama gideri riskine ve görevsizlik sonrası kısa başvuru sürelerinin kaçırılması hâlinde kesin hak kaybına yol açar.</li>
+</ul>
+
+<h4 id="5-ayrımcılık-temeli-eksikliği-tihek-ve-4857-m-5-eşiği">5. Ayrımcılık Temeli Eksikliği (TİHEK ve 4857 m. 5 Eşiği) <a class="heading-anchor" href="#5-ayrımcılık-temeli-eksikliği-tihek-ve-4857-m-5-eşiği" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Otopsi bulgusu:</strong> Başvuranlar TİHEK'i "genel mobbing mahkemesi" sanarak kişisel husumet, kaba yönetim veya ağır iş yükünü doğrudan başvuruya taşır. Oysa <code>6701</code> sayılı Kanun <code>m. 2/1-g</code> uyarınca TİHEK'in işyerinde yıldırma incelemesi yapabilmesi için eylemin <code>m. 3</code>'teki <strong>15 ayrımcılık temelinden</strong> (<em>cinsiyet, ırk, renk, dil, din, inanç, mezhep, felsefi ve siyasi görüş, etnik köken, servet, doğum, medeni hâl, sağlık durumu, engellilik, yaş</em>) <strong>en az biriyle illiyet (nedensellik) bağına</strong> sahip olması zorunludur.</li>
+<li><strong>Benzer sınır iş hukukunda da vardır:</strong> Her mobbing kararı otomatik olarak <code>4857</code> sayılı Kanun <code>m. 5</code> uyarınca <strong>ayrımcılık tazminatı</strong> doğurmaz; kanunda sayılan temellerden biri ayrıca iddia ve ispat edilmelidir (<em>Yargıtay 9. HD, E. 2016/9885, K. 2019/17630</em>).</li>
+</ul>
+
+<hr>
+
+<h3 id="b-esas-ve-delil-hataları-incelemeye-girip-kaybedilme">B. Esas ve Delil Hataları (İncelemeye Girip Kaybedilme) <a class="heading-anchor" href="#b-esas-ve-delil-hataları-incelemeye-girip-kaybedilme" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="6-tekil-münferit-olayı-mobbing-olarak-sunma-ve-yönetim-hakkı-sınırı">6. Tekil / Münferit Olayı "Mobbing" Olarak Sunma ve Yönetim Hakkı Sınırı <a class="heading-anchor" href="#6-tekil-münferit-olayı-mobbing-olarak-sunma-ve-yönetim-hakkı-sınırı" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Otopsi bulgusu:</strong> Tek bir tartışma, anlık kırıcı söz, tek seferlik görev değişikliği, sınav itirazı ya da hukuki sınırlar içindeki rutin yönetim talimatları yüksek yargı ve KDK nezdinde mobbing eşiğini aşmaz (<em>Yargıtay HGK, E. 2016/1427, K. 2021/53</em>; <em>KDK, B. No: 2019/1866</em>; <em>KDK, B. No: 2020/102972</em>).</li>
+<li><strong>Kritik nüans:</strong> <strong>Hedef alınma + süreklilik/tekrarlanma + sistematik yıldırma/pasifize etme kastı</strong> üçlüsü kurulmadıkça eylem "yönetim hakkı" veya "işyeri sürtüşmesi" olarak nitelenir. Ayrıca taraflar arasındaki <strong>etki-tepki ilişkisi</strong> baskın görülürse, idari işlemlerde şekli kusur bulunsa bile mobbing/ağır hizmet kusuru eşiği aşılmayabilir (<em>Danıştay İDDK, E. 2024/657, K. 2025/692</em>).</li>
+<li><strong>AYM filtresi:</strong> Her olumsuz sicil, disiplin işlemi veya sözleşme uzatmama otomatik olarak Anayasa m. 17 ihlali düzeyine ulaşmaz (<em>AYM, B. No: 2019/39548</em>).</li>
+</ul>
+
+<h4 id="7-soyut-iddia-yorum-yüklü-anlatım-ve-genel-tanık-beyanları">7. Soyut İddia, Yorum Yüklü Anlatım ve Genel Tanık Beyanları <a class="heading-anchor" href="#7-soyut-iddia-yorum-yüklü-anlatım-ve-genel-tanık-beyanları" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Otopsi bulgusu:</strong> <em>"Bana sürekli baskı yapıyorlar"</em>, <em>"bölümde dışlandım"</em>, <em>"kötü davranıyorlardı"</em> biçimindeki tarih, yer, kişi rolü ve somut fiil içermeyen dilekçeler her merci önünde reddedilir (<em>KDK, B. No: 2026/14172</em>; <em>AYM, B. No: 2015/19519</em>; <em>Yargıtay HGK, E. 2016/1427, K. 2021/53</em>).</li>
+<li><strong>Yaklaşık ispat yanılgısı:</strong> Yargıtay'daki <strong>yaklaşık ispat</strong> (<em>22. HD, E. 2013/693, K. 2013/30811</em>) ve TİHEK'teki <strong>ispat yükü paylaşımı</strong> (<code>6701</code> m. 21/1), <em>"hiç delil sunmadan soyut iddiayla kazanılabilir"</em> anlamına gelmez. Davacı <strong>kuşku uyandıracak güçlü olguları ve karine başlangıcını</strong> ortaya koymadan ispat yükü karşı tarafa geçmez.</li>
+</ul>
+
+<h4 id="8-eş-zamanlı-sağlık-kaydı-ve-kurumsal-yazışma-eksikliği">8. Eş Zamanlı Sağlık Kaydı ve Kurumsal Yazışma Eksikliği <a class="heading-anchor" href="#8-eş-zamanlı-sağlık-kaydı-ve-kurumsal-yazışma-eksikliği" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Otopsi bulgusu:</strong> Birçok dosyada ne olay dönemine ait kurumsal e-posta/yazılı talimat zinciri ne de baskı sürecinin psikolojik/fiziksel etkisini olay tarihleriyle örtüştüren hastane/uzman raporu bulunur.</li>
+<li><strong>Zayıf vs. güçlü delil farkı:</strong>
+<ul>
+<li><em>Zayıf:</em> Süreç bittikten aylar sonra alınan tek seferlik istirahat raporu veya yalnızca sözlü iddia.</li>
+<li><em>Güçlü:</em> Seri işlemlerin yoğunlaştığı dönemle <strong>birebir çakışan</strong> ve süreklilik gösteren psikiyatri/sağlık kayıtları (depresif duygu durumu, anksiyete, uyku bozukluğu vb.) ile yıpratıcı görevlendirme ve yazışma zincirleri (<em>AYM, B. No: 2018/27032</em>; <em>Yargıtay HGK, E. 2017/3017, K. 2018/99</em>; <em>Yargıtay 9. HD, E. 2021/12218, K. 2021/16601</em>).</li>
+</ul></li>
+<li>Ayrıca maddi tazminat taleplerinde varsayımsal gelecek kazanç kayıpları (<em>"emekli olmasaydım daha uzun çalışırdım"</em>) reddedilir; yalnızca belgelenmiş doğrudan zararlar kabul görür (<em>Yargıtay 9. HD, E. 2016/9885, K. 2019/17630</em>).</li>
+</ul>
+
+<h4 id="9-iptal-edilmemiş-veya-dava-dışı-bırakılmış-seri-işlemler">9. İptal Edilmemiş veya Dava Dışı Bırakılmış Seri İşlemler <a class="heading-anchor" href="#9-iptal-edilmemiş-veya-dava-dışı-bırakılmış-seri-işlemler" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Otopsi bulgusu:</strong> Akademik/kamusal alanda mobbingin en görünür araçları olan geçici görevlendirme, disiplin cezası, ders yükü değişikliği veya kadro/sözleşme kararlarına karşı zamanında iptal davası açılmayıp yıllar sonra yalnızca "mobbing tazminatı" davası açılması ciddi bir zafiyettir (<em>Danıştay 2. Daire, E. 2018/708, K. 2020/3225</em>). İdari yargı, kesinleşmiş ve hukuka aykırılığı saptanmamış işlemlerden yola çıkarak mobbing kabulünde oldukça çekimserdir.</li>
+<li><strong>Önemli karşı denge:</strong> İptal kararı verilmesi tek başına <em>otomatik</em> manevi tazminat garantisi de değildir (<em>Danıştay İDDK, E. 2024/657, K. 2025/692</em>); ancak iptal kararları olmaksızın sistematik hukuka aykırılığı ve ağır hizmet kusurunu kanıtlamak çok daha zordur.</li>
+</ul>
+
+<h4 id="10-gizli-hukuka-aykırı-kayıt-ve-kvkk-ihlali-riski">10. Gizli / Hukuka Aykırı Kayıt ve KVKK İhlali Riski <a class="heading-anchor" href="#10-gizli-hukuka-aykırı-kayıt-ve-kvkk-ihlali-riski" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Otopsi bulgusu:</strong> İspat kaygısıyla önceden planlanarak gizli ses/görüntü kaydı almak (<code>TCK m. 132–134</code>) veya kapalı yazışma ekran görüntülerini sosyal medyada/üçüncü kişilerle paylaşmak mağdurun kendi dosyasını sabote etmesine yol açar.</li>
+<li><strong>Çifte tehlike:</strong>
+<ul>
+<li><code>Anayasa m. 38/6</code>, <code>HMK m. 189/2</code> ve <code>CMK m. 206/2</code> uyarınca hukuka aykırı delil yargılamada hükme esas alınmaz.</li>
+<li>Yargıtay'ın "ani gelişen, başka türlü ispat imkânı bulunmayan ve üçüncü kişilerle paylaşılmayan kayıt" istisnası oldukça <strong>dar ve risklidir</strong>; önceden tasarlanmış, haftalarca/günlerce tuzak mantığıyla alınan kayıtlar reddedildiği gibi kaydı alan kişi hakkında <strong>ceza soruşturması</strong> ve <strong>işten/görevden çıkarma (güven sarsıcı davranış)</strong> riski doğurur.</li>
+</ul></li>
+<li>Güvenli belgeleme ve anonimleştirme sınırları için bkz. <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Hukuka Uygun Delil, Kayıt ve KVKK Rehberi</a>.</li>
+</ul>
+
+<hr>
+
+<h2 id="2-başarıya-ulaşan-başvuruların-ortak-8-özelliği">2. Başarıya Ulaşan Başvuruların Ortak 8 Özelliği <a class="heading-anchor" href="#2-başarıya-ulaşan-başvuruların-ortak-8-özelliği" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Doğrulanmış yüksek yargı, KDK ve TİHEK kararlarında lehe sonuç (tavsiye, ihlal/idari para cezası, iptal veya tazminat) alan dosyalar incelendiğinde sekiz ortak yapısal özellik öne çıkar:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">#</th><th style="text-align:left">Ortak Başarı Özelliği</th><th style="text-align:left">Somut Mekanizma ve Doğrulanmış Karar Karşılığı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>1</strong></td><td style="text-align:left"><strong>Belgeye Dayalı, Kesintisiz Kronoloji</strong></td><td style="text-align:left">Olayların tarih, saat, yer, kişi rolü ve EBYS/e-posta referansıyla tek tek değil <strong>dönemsel bir örüntü</strong> halinde sunulması; <em>"bu tek bir tartışma değil, süreklilik arz eden bir yıldırma zinciridir"</em> mesajının açıkça kurulması (<em>AYM, B. No: 2018/27032</em>; <em>Yargıtay HGK, E. 2012/9-1925, K. 2013/1407</em>; <em>9. HD, E. 2021/12218, K. 2021/16601</em>).</td></tr>
+<tr><td style="text-align:left"><strong>2</strong></td><td style="text-align:left"><strong>Önceden İptal Edilmiş İşlemler veya Resmî Tespitler</strong></td><td style="text-align:left">Disiplin cezaları, görevlendirmeler, tez/unvan iptalleri veya sözleşme fesihlerinin yargı ya da üst kurul kararlarıyla hukuka aykırı bulunmuş olması; KDK/TİHEK önünde ise iptal kararına rağmen benzer uygulamaların sürdürülmesi (<em>AYM, B. No: 2018/27032</em>; <em>Danıştay 8. Daire, E. 2008/10606, K. 2012/1736</em>; <em>TİHEK, B. No: 2020/1065, K. No: 2020/267</em>; Konya Ereğli Belediyesi TİHEK emsali).</td></tr>
+<tr><td style="text-align:left"><strong>3</strong></td><td style="text-align:left"><strong>Güçlü Emare Sunumuyla İspat Yükünün Karşı Tarafa Geçirilmesi</strong></td><td style="text-align:left">Kesin/matematiksel kanıt aranmayan iş hukuku ve TİHEK ekseninde; tutarlı tanık anlatımları, e-postalar, emsal çalışanlardan farklı muamele kayıtları ve görev yeri değişiklikleriyle <strong>yaklaşık ispat</strong> eşiğinin aşılması (<em>Yargıtay 22. HD, E. 2013/693, K. 2013/30811</em>; <em>HGK, E. 2017/3017, K. 2018/99</em>; <code>6701</code> m. 21/1).</td></tr>
+<tr><td style="text-align:left"><strong>4</strong></td><td style="text-align:left"><strong>Eş Zamanlı Klinik / Sağlık ve Yazılı İz Desteği</strong></td><td style="text-align:left">Psikolojik baskının yoğunlaştığı dönemle örtüşen psikiyatri/hastane raporları, ağlama krizleri/tedavi kayıtları ve çelişkili sözlü talimatları nazikçe teyit eden kurumsal e-postalar (<em>AYM, B. No: 2018/27032</em>; <em>Yargıtay 9. HD, E. 2007/9154, K. 2008/13307</em>; <em>HGK, E. 2017/3017, K. 2018/99</em>).</td></tr>
+<tr><td style="text-align:left"><strong>5</strong></td><td style="text-align:left"><strong>Kişisel Niyet Tahmini Yerine "Usul İhlali" ve "İyi Yönetim" Çerçevesi</strong></td><td style="text-align:left">Özellikle KDK ve idari yargıda <em>"bana garezi var"</em> demek yerine; şikâyet edilen kişinin ifadesinin alınmaması, görev tanımının soruşturmadan sonra tebliğ edilmesi, ders programının/uzak görevlendirmelerin objektif ölçüte dayanmaması gibi <strong>somut usul hatalarına</strong> odaklanmak (<em>KDK, B. No: 2026/18490</em>; <em>KDK, B. No: 2015/4226</em>; <em>Danıştay 2. Daire, E. 2015/6046, K. 2017/6537</em>).</td></tr>
+<tr><td style="text-align:left"><strong>6</strong></td><td style="text-align:left"><strong>Doğru Statü, Doğru Merci ve Tam Tüketilmiş Ön Başvuru</strong></td><td style="text-align:left">Devlet vs. vakıf üniversitesi ve akademik vs. idari personel ayrımının en başta netleştirilmesi; EBYS kayıtlı ön başvuru, süre hesabı ve gerekiyorsa dava şartı arabuluculuğun eksiksiz tamamlanması (<em>Uyuşmazlık Mahkemesi HB, E. 2012/189–2012/234</em> ile <em>E. 2025/626–2026/153</em> arası çizgi).</td></tr>
+<tr><td style="text-align:left"><strong>7</strong></td><td style="text-align:left"><strong>TİHEK İçin Açık Ayrımcılık Temeli ve İlliyet Bağı</strong></td><td style="text-align:left"><code>6701</code> sayılı Kanun <code>m. 3</code>'teki korunan temellerden birinin (ör. cinsiyet/gebelik–süt izni, siyasi görüş, sağlık durumu/engellilikte makul düzenleme eksikliği) somut zaman çizelgesiyle ve karşılaştırmalı emsallerle ilişkilendirilmesi (<em>ihlal emsali: TİHEK, B. No: 2020/1065, K. No: 2020/267</em>; <em>yükseköğretim inceleme/emsal çerçevesi: B. No: 2021/1071, K. No: 2022/698; B. No: 2022/840, K. No: 2023/460; B. No: 2025/535, K. No: 2025/907</em>).</td></tr>
+<tr><td style="text-align:left"><strong>8</strong></td><td style="text-align:left"><strong>Geniş ve Esnek Hukuki Niteleme + Bütüncül Talep</strong></td><td style="text-align:left">Adli yargıda yalnızca dar "mobbing" etiketine sıkışmayıp <strong>kişilik haklarının ihlali</strong> ve işverenin gözetme borcuna aykırılık olgularının da açıkça ileri sürülmesi (<em>Yargıtay 9. HD, E. 2015/30391, K. 2017/16011</em>); idari yargı ve AYM'de ise olayların tek tek değil <strong>kümülatif bütünlük</strong> içinde incelenmesinin açıkça talep edilmesi (<em>Danıştay 8. Daire, E. 2012/5245, K. 2018/3740</em>; <em>AYM, B. No: 2015/7108</em>).</td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p><strong>Önemli Stratejik Not (TİHEK'e Özgü Caydırıcılık):</strong> KDK kararları bağlayıcı değilken, TİHEK ihlal hâlinde idari para cezası uygular ve kamu kurumlarına kesilen cezalar kusurlu kamu görevlisine <strong>rücu edilir</strong> (<code>6701</code> m. 25/2). Ancak bu kanal yalnızca ayrımcılık temeli kurulabilen dosyalarda çalışır.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="3-başvuru-öncesi-otopsi-kendi-kendini-kontrol-tablosu">3. Başvuru Öncesi Otopsi: Kendi Kendini Kontrol Tablosu <a class="heading-anchor" href="#3-başvuru-öncesi-otopsi-kendi-kendini-kontrol-tablosu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Aşağıdaki tablo, dosyayı göndermeden hemen önce her bir merci için <strong>en kritik ret riskini</strong> ve <strong>önleyici adımı</strong> tek bakışta kontrol etmek üzere hazırlanmıştır:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Merci</th><th style="text-align:left">En Kritik Ret / Başarısızlık Riski</th><th style="text-align:left">Önleyici Adım (Göndermeden Önce Kontrol)</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Üniversite Kurum İçi Kurullar</strong> <em>(Rektörlük, Etik, Psikolojik Taciz Birimi, Enstitü/Dekanlık)</em></td><td style="text-align:left">Sözlü/kayıtsız başvuru nedeniyle işlem yapılmaması, soyut şikâyet, belirsiz talep veya çıkar çatışması</td><td style="text-align:left">Dilekçeyi <strong>tarih ve EBYS evrak kayıt numaralı</strong> teslim edin; yorumsuz kronoloji ve ölçülebilir talep yazın (ör. <em>"ders kâğıdının/işlemin incelenmesi"</em>, <em>"idari soruşturma başlatılması"</em>). İlgili birimle çıkar çatışması varsa bir üst makama (Rektörlük) başvurun (<a href="../araclar-ve-sablonlar/dilekce-iskeletleri.html">Dilekçe İskeletleri</a>).</td></tr>
+<tr><td style="text-align:left"><strong>KDK</strong> <em>(Kamu Denetçiliği Kurumu — <code>6328</code>)</em></td><td style="text-align:left">Zorunlu idari başvuru tüketilmemesi, <strong>6 aylık</strong> sürenin kaçırılması, davanın derdest/sonuçlanmış olması, vakıf üni. yetkisizliği, soyut iddia</td><td style="text-align:left">Yalnızca <strong>kamu idareleri</strong> (devlet üniversiteleri) için kullanın. Ön başvuruyu EBYS ile belgeleyin; dava açma süresi içinde başvurarak süreyi durdurmayı hesaplayın. "Mobbing var" demekle yetinmeyip <strong>usulsüz ön inceleme, tebligat/görev tanımı eksikliği ve iyi yönetim ihlallerini</strong> belgeleyin.</td></tr>
+<tr><td style="text-align:left"><strong>TİHEK</strong> <em>(<code>6701</code> — Devlet ve Vakıf Üni.)</em></td><td style="text-align:left"><strong><code>m. 3</code> ayrımcılık temeliyle illiyet bağının olmaması</strong>, muhataba ön başvuru + <strong>30 gün</strong> bekleme şartının atlanması, 15 günlük asıl belge teyidinin kaçırılması (normal e-posta/faks)</td><td style="text-align:left"><code>m. 3</code>'teki 15 temelden (cinsiyet, siyasi görüş, sağlık/engellilik, yaş vb.) hangisinin ihlal edildiğini somut olay ve <strong>emsal çalışan karşılaştırmasıyla</strong> yazın. Öncesinde muhataba yazılı düzeltme talebi iletin. e-Başvuru / e-Devlet / KEP kullanarak şekil riskini azaltın; <strong>ispat yükü paylaşımı (<code>m. 21/1</code>)</strong> için kuvvetli emare dosyası ekleyin.</td></tr>
+<tr><td style="text-align:left"><strong>İdari Yargı</strong> <em>(İdare Mahkemesi — İptal &amp; Tam Yargı)</em></td><td style="text-align:left"><strong>60 günlük</strong> iptal süresinin kaçırılması, seri işlemlerin dava dışı bırakılması, <code>İYUK m. 10/11/13</code> <strong>30 günlük zımni ret</strong> hesabında hata, etki-tepki dengesi ve soyut tazminat talebi</td><td style="text-align:left">Her kritik idari işleme (disiplin cezası, görevlendirme, sözleşme feshi/yenilememe) <strong>süresinde ayrı iptal davası</strong> değerlendirin. Tam yargıda <strong>iptal edilen işlemler + eş zamanlı sağlık raporları + ağır hizmet kusuru</strong> zincirini kurun; vakıf üni. akademik personelinde güncel Uyuşmazlık Mahkemesi çizgisini avukatla teyit edin.</td></tr>
+<tr><td style="text-align:left"><strong>Adli Yargı</strong> <em>(İş Mahkemesi — <code>4857</code> / <code>TBK m. 417</code>)</em></td><td style="text-align:left">Yanlış görevli mahkeme (vakıf üni. akademik personel), <strong>zorunlu arabuluculuk</strong> eksikliği, soyut tanık, hukuka aykırı gizli ses kaydı, varsayımsal maddi tazminat talebi</td><td style="text-align:left">Öncelikle <strong>idari/destek personeli</strong> veya iş hukuku kapsamındaki statünüzü doğrulayın; dava öncesi <code>7036</code> m. 3 kapsamında <strong>arabuluculuk</strong> tamamlayın. Delil dosyasını e-posta, yazılı talimat, görgüye dayalı tanık ve dönemsel sağlık raporlarıyla kurun. Yalnızca "mobbing" değil <strong>kişilik hakkı ihlalini</strong> de talep metninde belirtin.</td></tr>
+<tr><td style="text-align:left"><strong>AYM</strong> <em>(Bireysel Başvuru — <code>6216</code>)</em></td><td style="text-align:left">Olağan kanun yollarının tüketilmemesi, <strong>30 günlük</strong> sürenin kaçırılması (UYAP'tan okuma tarihi!), kanun yolu şikâyeti görünümü / açıkça dayanaktan yoksunluk</td><td style="text-align:left">İstinaf/temyiz dâhil tüm yollar bittikten sonra <strong>UYAP görüntüleme ve tebliğ tarihini</strong> dikkatle izleyip 30 gün dolmadan başvurun. Derece mahkemelerinin <strong>kümülatif tabloyu ve sağlık raporlarını tartışmadığını</strong> somut gerekçe hatalarıyla ortaya koyun; salt "delilleri yanlış takdir etti" çizgisinden kaçının.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="son-kontrol-göndermeden-önce-7-maddelik-öz-değerlendirme">Son Kontrol: Göndermeden Önce 7 Maddelik Öz-Değerlendirme <a class="heading-anchor" href="#son-kontrol-göndermeden-önce-7-maddelik-öz-değerlendirme" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul class="contains-task-list">
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> <strong>Statü ve merci doğru mu?</strong> (Devlet vs. vakıf üniversitesi; akademik vs. idari personel; öğrenci vs. çalışan.)</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> <strong>Resmî kayıt var mı?</strong> (Önceki başvuruların EBYS tarih/sayı numaraları veya resmî e-posta çıktıları klasörde mi?)</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> <strong>Süre hesabı güvenli mi?</strong> (60 gün iptal, 30 gün <code>İYUK</code> zımni ret, 6 ay KDK, 30 gün TİHEK ön başvuru, 30 gün AYM / UYAP öğrenme tarihi kontrol edildi mi?)</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> <strong>Süreklilik görünür mü?</strong> (Olaylar yorumdan arındırılmış tek bir kronoloji tablosunda birleştirildi mi?)</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> <strong>Eş zamanlı objektif delil var mı?</strong> (Kurumsal yazışma, iptal kararı, görevlendirme kayıtları, tarihli sağlık/psikiyatri raporu, somut görgü tanıkları.)</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> <strong>Hukuka aykırı delil riski elendi mi?</strong> (Planlı/gizli ses-görüntü kaydı veya açık ortamda kişisel veri ifşası bulunmuyor mu?)</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> <strong>Talep ölçülü ve eksiksiz mi?</strong> (Mevzuata uygun, somut sonuç isteyen ve gerekiyorsa kişilik hakkı / usul hatası / ayrımcılık temeli ayrımını doğru kuran metin hazırlandı mı?)</li>
+</ul>
+
+<hr>
+
+<h2 id="ilgili-proje-belgeleri">İlgili Proje Belgeleri <a class="heading-anchor" href="#ilgili-proje-belgeleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><a href="../arastirmalar/yargi-kararlari-ve-ictihat-analizi.html">Türkiye'de Yükseköğretim ve İşyerinde Mobbing: Doğrulanmış Yargı Kararları ve İçtihat Analizi</a></li>
+<li><a href="../arastirmalar/kdk-ve-tihek-emsal-kararlari.html">Kamu Denetçiliği Kurumu (KDK) ve TİHEK Emsal Kararları, İspat Standartları ve Rehberler Raporu</a></li>
+<li><a href="../hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Kademeli Başvuru Yol Haritası</a></li>
+<li><a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Hukuka Uygun Delil, Kayıt ve KVKK Rehberi</a></li>
+<li><a href="../araclar-ve-sablonlar/dilekce-iskeletleri.html">Kurumsal Başvuru ve Dilekçe İskeletleri</a></li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="basina-yansimis-vakalar-analizi.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Basına, TBMM Kayıtlarına ve Meslek Örgütü Açıklamalarına Yansımış Üniversite Mobbing Vakaları: Yapısal Analiz Raporu</span></a><a class="pager-next" href="dijital-sikayet-ve-kampus-dinamikleri.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Dijital Şikâyet, İtiraf Sayfaları ve Kampüs Dinamikleri: Türkiye Saha İstihbarat Raporu</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#giriş-dosyalar-neden-haklıyken-kaybedilir">Giriş: Dosyalar Neden &quot;Haklıyken&quot; Kaybedilir?</a></li>
+<li class="toc-h2"><a href="#1-en-sık-görülen-10-başarısızlık-ve-ret-nedeni">1. En Sık Görülen 10 Başarısızlık ve Ret Nedeni</a></li>
+<li class="toc-h3"><a href="#a-usul-hataları-esasa-geçmeden-elenme">A. Usul Hataları (Esasa Geçmeden Elenme)</a></li>
+<li class="toc-h3"><a href="#b-esas-ve-delil-hataları-incelemeye-girip-kaybedilme">B. Esas ve Delil Hataları (İncelemeye Girip Kaybedilme)</a></li>
+<li class="toc-h2"><a href="#2-başarıya-ulaşan-başvuruların-ortak-8-özelliği">2. Başarıya Ulaşan Başvuruların Ortak 8 Özelliği</a></li>
+<li class="toc-h2"><a href="#3-başvuru-öncesi-otopsi-kendi-kendini-kontrol-tablosu">3. Başvuru Öncesi Otopsi: Kendi Kendini Kontrol Tablosu</a></li>
+<li class="toc-h3"><a href="#son-kontrol-göndermeden-önce-7-maddelik-öz-değerlendirme">Son Kontrol: Göndermeden Önce 7 Maddelik Öz-Değerlendirme</a></li>
+<li class="toc-h2"><a href="#ilgili-proje-belgeleri">İlgili Proje Belgeleri</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

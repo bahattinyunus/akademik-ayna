@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kavramlar Türk alfabesi sırasına göre dizilmiştir; sayı ile başlayan mevzuat ve kadro terimleri listenin sonunda (0–9) yer almaktadır.">
+  <title>Kavramlar Sözlüğü ve Sıkça Sorulan Sorular (SSS) — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../index.html">Portal</a><a href="index.html" class="active">Dokümanlar</a><a href="../arac.html">Olay Günlüğü</a><a href="../karar-agaci.html">Karar Ağacı</a><a href="../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../index.html">Portal</a><span aria-hidden="true">/</span><a href="index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Genel Bakış ve Başvuru</span><span aria-hidden="true">/</span><span>Kavramlar Sözlüğü ve Sıkça Sorulan Sorular (SSS)</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Genel Bakış ve Başvuru</span>
+            <span class="source-pill">sozluk-ve-sss.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#içindekiler">İçindekiler</a></li>
+<li class="toc-h2"><a href="#bölüm-1-kavramlar-sözlüğü-41-kavram">Bölüm 1: Kavramlar Sözlüğü (41 Kavram)</a></li>
+<li class="toc-h3"><a href="#a">A</a></li>
+<li class="toc-h3"><a href="#b">B</a></li>
+<li class="toc-h3"><a href="#c-ç">C – Ç</a></li>
+<li class="toc-h3"><a href="#d-e">D – E</a></li>
+<li class="toc-h3"><a href="#h">H</a></li>
+<li class="toc-h3"><a href="#i-i">I – İ</a></li>
+<li class="toc-h3"><a href="#k">K</a></li>
+<li class="toc-h3"><a href="#l-m">L – M</a></li>
+<li class="toc-h3"><a href="#n-o">N – O</a></li>
+<li class="toc-h3"><a href="#r-s">R – S</a></li>
+<li class="toc-h3"><a href="#t">T</a></li>
+<li class="toc-h3"><a href="#y">Y</a></li>
+<li class="toc-h3"><a href="#09">0–9</a></li>
+<li class="toc-h2"><a href="#bölüm-2-sıkça-sorulan-sorular-25-sss">Bölüm 2: Sıkça Sorulan Sorular (25 SSS)</a></li>
+<li class="toc-h3"><a href="#kategori-1-genel-ve-kavramsal">Kategori 1: Genel ve Kavramsal</a></li>
+<li class="toc-h3"><a href="#kategori-2-öğrenci-ve-lisansüstü">Kategori 2: Öğrenci ve Lisansüstü</a></li>
+<li class="toc-h3"><a href="#kategori-3-akademikidari-personel-ve-hukuk">Kategori 3: Akademik/İdari Personel ve Hukuk</a></li>
+<li class="toc-h3"><a href="#kategori-4-gizlilik-katkı-ve-akademik-ayna">Kategori 4: Gizlilik, Katkı ve akademik-ayna</a></li>
+</ul></details>
+          <h1 id="kavramlar-sözlüğü-ve-sıkça-sorulan-sorular-sss">Kavramlar Sözlüğü ve Sıkça Sorulan Sorular (SSS) <a class="heading-anchor" href="#kavramlar-sözlüğü-ve-sıkça-sorulan-sorular-sss" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p><strong>Hukuki Bilgilendirme ve Kapsam Uyarısı:</strong> Bu belge, Türkiye yükseköğretim sisteminde psikolojik taciz (mobbing), güç asimetrisi, araştırma etiği, ölçüm araçları ve başvuru yollarına ilişkin temel kavramları nesnel biçimde tanımlamak ve sık sorulan sorulara özet yanıt vermek amacıyla hazırlanmıştır. <strong>Hukuki danışmanlık, avukatlık görüşü veya psikolojik/klinik tanı yerine geçmez.</strong> Mevzuat hükümleri ve başvuru süreleri zamanla değişebilir; resmî işlem öncesinde güncel metinlerin <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> ve <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a> üzerinden ve gerekiyorsa bir avukatla teyit edilmesi önerilir.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="içindekiler">İçindekiler <a class="heading-anchor" href="#içindekiler" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><a href="#bölüm-1-kavramlar-sözlüğü-41-kavram">Bölüm 1: Kavramlar Sözlüğü (41 Kavram)</a></li>
+<li><a href="#bölüm-2-sıkça-sorulan-sorular-25-sss">Bölüm 2: Sıkça Sorulan Sorular (25 SSS)</a>
+<ul>
+<li><a href="#kategori-1-genel-ve-kavramsal">Kategori 1: Genel ve Kavramsal</a></li>
+<li><a href="#kategori-2-öğrenci-ve-lisansüstü">Kategori 2: Öğrenci ve Lisansüstü</a></li>
+<li><a href="#kategori-3-akademikidari-personel-ve-hukuk">Kategori 3: Akademik/İdari Personel ve Hukuk</a></li>
+<li><a href="#kategori-4-gizlilik-katkı-ve-akademik-ayna">Kategori 4: Gizlilik, Katkı ve akademik-ayna</a></li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h2 id="bölüm-1-kavramlar-sözlüğü-41-kavram">Bölüm 1: Kavramlar Sözlüğü (41 Kavram) <a class="heading-anchor" href="#bölüm-1-kavramlar-sözlüğü-41-kavram" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Kavramlar Türk alfabesi sırasına göre dizilmiştir; sayı ile başlayan mevzuat ve kadro terimleri listenin sonunda (<strong>0–9</strong>) yer almaktadır.</p>
+
+<h3 id="a">A <a class="heading-anchor" href="#a" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>Akran Zorbalığı</strong> Aynı veya benzer hiyerarşik konumdaki öğrenciler (ya da çalışma arkadaşları) arasında kıdem, bilgi tekeli, sosyal grup baskısı veya dijital kanallar üzerinden yürütülen sistematik dışlama, alay, hedef gösterme ve yıpratma örüntüleridir. Akademik bağlamda kapalı mesajlaşma gruplarında dışlama, ders notu/çıkmış soru saklama ve çevrim içi itiraf/linç sayfalarını kapsar (<code>AD-01</code>–<code>AD-05</code>). → <em>İlgili belgeler:</em> <a href="vaka-taksonomisi/akran-ve-dijital-zorbalik.html">Akran ve Dijital Zorbalık Örüntüleri</a> · <a href="arastirmalar/akran-ve-dijital-zorbalik-raporu.html">Akran ve Dijital Zorbalık Raporu</a></p>
+
+<p><strong>Algı Aşınması (<em>Gaslighting</em>)</strong> Kişinin kendi gözlemlerinden, hafızasından veya mantıklı değerlendirmesinden şüphe etmesine yol açan sistematik manipülasyon örüntüsüdür. Akademik ortamlarda sözlü olarak verilen bir görevin veya onayın inkâr edilmesi, açık ölçüt dışındaki değişikliklerin "sen yanlış hatırlıyorsun" şeklinde geçiştirilmesi ya da meşru itirazların aşırı duyarlılık olarak etiketlenmesi biçiminde görülür. Yazılı iletişim ve <a href="araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a> bu örüntünün görünür kılınmasında temel korunma aracıdır. → <em>İlgili belge:</em> <a href="kok-neden-analizi/mikro-davranissal-faktorler.html">Mikro ve Davranışsal Faktörler</a></p>
+
+<p><strong>AYM Bireysel Başvuru</strong> Anayasa'da güvence altına alınmış temel hak ve özgürlüklerden (ör. m. 17 maddi ve manevi varlığı koruma ve geliştirme hakkı, m. 36 mahkemeye erişim hakkı) birinin kamu gücü tarafından ihlal edildiği iddiasıyla, olağan kanun yollarının tüketilmesinin ardından Anayasa Mahkemesi'ne yapılan başvurudur. AYM, mobbing iddialarında olayların tek tek değil bütüncül/kümülatif değerlendirilip değerlendirilmediğini ve açık keyfilik bulunup bulunmadığını inceler; bir kanun yolu/temyiz mercii gibi hareket etmez. → <em>İlgili belge:</em> <a href="arastirmalar/yargi-kararlari-ve-ictihat-analizi.html">Yargı Kararları ve İçtihat Analizi</a></p>
+
+<h3 id="b">B <a class="heading-anchor" href="#b" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>Beyin Göçü</strong> Yükseköğrenim görmüş nitelikli bireylerin eğitim veya kariyer amacıyla yurt dışında uzun süreli ikamet etme eğilimidir. TÜİK <em>Yükseköğretim Beyin Göçü İstatistikleri</em> lisans mezunlarının yurt dışı çıkış oranını izler (ör. 2015'te %1,6 iken 2025'te %2,2; Bilişim ve İletişim Teknolojilerinde 2025'te %7,0; Moleküler Biyoloji ve Genetik'te 2024'te %15,0). Bu seri doğrudan mobbing nedenselliği ölçmez; ancak güvencesiz kadro, danışman tekeli ve öngörülebilir kariyer yolu eksikliği gibi itici yapısal risklerle birlikte değerlendirilir. → <em>İlgili belge:</em> <a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a></p>
+
+<p><strong>Bilimsel Araştırma ve Yayın Etiği Kurulu</strong> <code>2547</code> sayılı Yükseköğretim Kanunu m. 53/A ve ilgili YÖK/ÜAK yönergeleri çerçevesinde, bilimsel araştırma ve yayın etiği ihlali (ör. haksız yazarlık, intihal, uydurma, çarpıtma) iddialarını disiplin soruşturması öncesinde bilimsel/etik açıdan incelemekle görevli kuruldur. → <em>İlgili belgeler:</em> <a href="hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Mevzuat Özeti</a> · <a href="vaka-taksonomisi/akademisyen-akademisyen.html">Akademisyen ↔ Akademisyen Taksonomisi</a></p>
+
+<p><strong>Bystander Effect (<em>Seyirci Etkisi</em>)</strong> Bir olayın veya zorbalığın tanık sayısının arttıkça bireylerin müdahale etme sorumluluğunu birbirine bırakması ve sessiz kalması eğilimidir. Akademide buna misilleme kaygısı, kariyer/not bağımlılığı ve "kurum nasıl olsa ilgilenmez" algısı eşlik eder. Beceri temelli seyirci müdahale eğitimleri ve anonim erken uyarı kanalları bu döngüyü kırmak için tasarlanır. → <em>İlgili belgeler:</em> <a href="kok-neden-analizi/mikro-davranissal-faktorler.html">Mikro ve Davranışsal Faktörler</a> · <a href="kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.html">Sistem Geri Bildirim Döngüleri</a></p>
+
+<h3 id="c-ç">C – Ç <a class="heading-anchor" href="#c-ç" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>CİMER</strong> Cumhurbaşkanlığı İletişim Merkezi; vatandaşların, öğrencilerin ve kamu çalışanlarının şikâyet, ihbar ve bilgi taleplerini resmî kayıt altına alarak ilgili kuruma yönlendiren merkezi dijital başvuru kanalıdır. <code>2025/3</code> sayılı Cumhurbaşkanlığı Genelgesi'nde mobbing başvuruları için öne çıkarılan ulusal kanallar arasındadır; ancak yönlendirme çoğu zaman şikâyet edilen kurumun kendi içine yapılabildiğinden çıkar çatışması riski gözetilmelidir. → <em>İlgili belge:</em> <a href="hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Kademeli Başvuru Yol Haritası</a></p>
+
+<p><strong>CRediT (<em>Contributor Roles Taxonomy</em>)</strong> Akademik yayınlardaki bireysel katkıları <strong>14 standart rolde</strong> (ör. <em>Conceptualization</em>, <em>Data Curation</em>, <em>Formal Analysis</em>, <em>Investigation</em>, <em>Methodology</em>, <em>Software</em>, <em>Writing – Original Draft</em>, <em>Supervision</em>) açık ve makinece okunabilir biçimde sınıflandıran <strong>ANSI/NISO Z39.104-2022</strong> standardıdır. Kıdem temelli belirsizliği azaltarak haksız yazarlık riskini önlemeye yardımcı olur. → <em>İlgili belge:</em> <a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a></p>
+
+<p><strong>Çıkar Çatışması</strong> Bir inceleme, değerlendirme, jüri, atama veya şikâyet sürecinde karar vericinin ya da kurul üyesinin kişisel, mesleki, mali veya hiyerarşik bağları nedeniyle tarafsızlığının zedelenmesi (ya da zedelenmiş görünmesi) durumudur. Şikâyet edilen yöneticinin kendi birimi içinde soruşturma sürecini kontrol etmesi en tipik kurumsal çıkar çatışması örneğidir. → <em>İlgili belgeler:</em> <a href="kok-neden-analizi/makro-yapisal-faktorler.html">Makro ve Yapısal Faktörler</a> · <a href="cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli</a></p>
+
+<h3 id="d-e">D – E <a class="heading-anchor" href="#d-e" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>Devrecilik (<em>Hazing</em>)</strong> Bir öğrenci topluluğuna, kulübe, proje takımına, laboratuvara veya bölüme yeni katılan kişilerin "gelenek", "kabul şartı" ya da "uyum" gerekçesiyle aşağılayıcı, dışlayıcı, bunaltıcı veya güvenlik riski doğuran uygulamalara tabi tutulmasıdır (<code>AD-01</code>). Mağdurların bir kısmı bu davranışları normalleştirerek "devrecilik" olarak etiketlemeyebilir. → <em>İlgili belgeler:</em> <a href="vaka-taksonomisi/akran-ve-dijital-zorbalik.html">Akran ve Dijital Zorbalık Örüntüleri</a> · <a href="cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları</a></p>
+
+<p><strong>EBYS (Elektronik Belge Yönetim Sistemi)</strong> Türkiye'deki kamu kurumlarında ve devlet üniversitelerinde resmî dilekçe, yazı, tutanak ve kararların tarih-sayı numarası alarak elektronik ortamda kaydedildiği ve izlenebildiği sistemdir. Başvurunun yapıldığını ve kurumca ne kadar süre yanıtlanmadığını ispatlamak açısından temel belgeleme aracıdır (<code>ID-03</code>, <code>ID-04</code>). → <em>İlgili belgeler:</em> <a href="hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a> · <a href="araclar-ve-sablonlar/dilekce-iskeletleri.html">Dilekçe İskeletleri</a></p>
+
+<p><strong>Eş-Danışmanlık</strong> Lisansüstü tez ve araştırma süreçlerinde öğrencinin tek bir öğretim üyesinin onay ve değerlendirme tekeline sıkışmasını önlemek amacıyla ikinci bir danışmanın veya izleme komitesinin sürece yapısal olarak dâhil edilmesidir. Güç asimetrisini ve danışman değişikliğindeki çıkış maliyetini azaltır. → <em>İlgili belge:</em> <a href="cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Sürtünmesiz Danışman Değişikliği Protokolü</a></p>
+
+<h3 id="h">H <a class="heading-anchor" href="#h" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>Haksız Yazarlık</strong> Bilimsel Araştırma ve Yayın Etiği Yönergeleri m. 4/1-(e) uyarınca; aktif katkısı olmayan kişileri yazar listesine eklemek, aktif katkısı olanları çıkarmak, yazar sırasını gerekçesiz değiştirmek veya nüfuz kullanarak ismini yazarlar arasına dâhil ettirmektir (<code>OA-06</code>, <code>AA-03</code>). → <em>İlgili belgeler:</em> <a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a> · <a href="vaka-taksonomisi/ogrenci-akademisyen.html">Öğrenci–Akademisyen Taksonomisi</a></p>
+
+<p><strong>Hayalet / Hediye Yazarlık</strong> Haksız yazarlığın iki yaygın alt biçimidir. <strong>Hayalet yazarlık</strong> (<em>ghost authorship</em>), araştırmaya/yazıma önemli katkı sunan bir öğrencinin, araştırma görevlisinin veya bursiyerin yazar listesinden çıkarılmasıdır. <strong>Hediye/onursal yazarlık</strong> (<em>gift/honorary authorship</em>) ise aktif bilimsel katkısı olmayan kıdemli, yönetici veya idari konumdaki bir kişinin nezaket ya da hiyerarşik baskı nedeniyle yazar olarak eklenmesidir. → <em>İlgili belgeler:</em> <a href="vaka-taksonomisi/akademisyen-akademisyen.html">Akademisyen ↔ Akademisyen Taksonomisi</a> · <a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a></p>
+
+<h3 id="i-i">I – İ <a class="heading-anchor" href="#i-i" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>ICMJE (<em>International Committee of Medical Journal Editors</em>)</strong> Bilimsel yayınlarda yazarlık için dört koşulun <strong>tamamının</strong> karşılanmasını şart koşan uluslararası standart çerçevedir: (1) önemli bilimsel katkı, (2) taslak yazımı veya kritik entelektüel gözden geçirme, (3) son sürümün onayı ve (4) çalışmanın doğruluğu/bütünlüğüne dair hesap verebilirlik. Tüm ölçütleri karşılamayan katkılar teşekkür bölümünde anılır. → <em>İlgili belge:</em> <a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a></p>
+
+<p><strong>ILO C190 / R206</strong> Uluslararası Çalışma Örgütü'nün (ILO) 2019'da kabul ettiği <em>Şiddet ve Taciz Sözleşmesi (No. 190)</em> ve uygulama rehberi niteliğindeki <em>Tavsiye Kararı (No. 206)</em>. C190, şiddet ve tacizden arındırılmış çalışma dünyası hakkını tanıyan ilk bağlayıcı küresel sözleşmedir (yürürlük: 25 Haziran 2021; Türkiye onaylamamıştır). R206 Paragraf 7(g) şikâyetçiler, mağdurlar, tanıklar ve bilgi verenlerin misillemeye karşı korunmasını açıkça önerir. → <em>İlgili belge:</em> <a href="arastirmalar/uluslararasi-modeller-ve-kiyaslama.html">Uluslararası Modeller ve Kıyaslama</a></p>
+
+<p><strong>İkincil Hücre Bastırma (<em>Secondary Cell Suppression</em>)</strong> Toplulaştırılmış anket veya şeffaflık raporlarında küçük grupları (<code>k &lt; 10</code>) gizlemek (birincil bastırma) tek başına yeterli olmadığında, satır/sütun toplamlarından geriye doğru çıkarma yapılarak gizlenen sayının bulunmasını önlemek amacıyla en az bir ek hücrenin daha gizlenmesi tekniğidir. → <em>İlgili belge:</em> <a href="arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.html">Ölçüm Metodolojisi ve Açık Veri Standardı</a></p>
+
+<p><strong>İdari Yargı</strong> Devlet üniversiteleri gibi kamu idarelerinin (ve Uyuşmazlık Mahkemesi'nin istikrarlı içtihadına göre <strong>vakıf üniversitesi akademik personelinin</strong>) işlem, eylem ve hizmet kusurlarına karşı iptal ve tam yargı (tazminat) davalarının görüldüğü yargı koludur (İdare Mahkemeleri ve Danıştay). İdari işlemlerde hak düşürücü dava açma sürelerine ve Anayasa m. 129 kuralına dikkat edilmelidir. → <em>İlgili belgeler:</em> <a href="arastirmalar/yargi-kararlari-ve-ictihat-analizi.html">Yargı Kararları ve İçtihat Analizi</a> · <a href="hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Kademeli Başvuru Yol Haritası</a></p>
+
+<p><strong>IOA (<em>International Ombuds Association</em>)</strong> Örgütsel ve üniversite ombuds programlarının mesleki çerçevesini dört temel standartla tanımlayan uluslararası meslek kuruluşudur (2022 revize metin): <strong>Bağımsızlık (<em>Independence</em>)</strong>, <strong>Tarafsızlık (<em>Neutrality &amp; Impartiality</em>)</strong>, <strong>Resmî Olmama (<em>Informality</em>)</strong> ve <strong>Gizlilik (<em>Confidentiality</em>)</strong>. Resmî olmayan ombuds görüşmesinin kurum açısından hukuki bildirim (<em>notice</em>) oluşturmaması temel ilkedir. → <em>İlgili belgeler:</em> <a href="arastirmalar/uluslararasi-modeller-ve-kiyaslama.html">Uluslararası Modeller ve Kıyaslama</a> · <a href="cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli</a></p>
+
+<h3 id="k">K <a class="heading-anchor" href="#k" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>k-Anonimlik (<code>k &gt;= 10</code>)</strong> Açık veya kurum içi iklim anketi raporlarında herhangi bir yanıtlayıcının demografik/birim kombinasyonuyla (fakülte, statü, cinsiyet vb.) yeniden tanımlanamaması için her yayımlanan hücrenin en az <code>k</code> kişiden oluşmasını şart koşan istatistiksel gizlilik ilkesidir. <code>akademik-ayna</code> standardı yükseköğretim birimleri için en az <code>k &gt;= 10</code> eşiğini ve ikincil hücre bastırmayı önerir. → <em>İlgili belgeler:</em> <a href="arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.html">Ölçüm Metodolojisi ve Açık Veri Standardı</a> · <a href="araclar-ve-sablonlar/kampus-iklim-anketi.html">Anonim Kampüs İklim Anketi</a></p>
+
+<p><strong>KDK (<code>6328</code> sayılı Kanun)</strong> Kamu Denetçiliği Kurumu (TBMM'ye bağlı ulusal ombudsmanlık). Kamu idaresi niteliğindeki kurumların (devlet üniversiteleri dâhil) işlem, eylem ve ihmallerini hukuka ve hakkaniyete uygunluk açısından ücretsiz inceler; ayrımcılık temeli şartı aramaz. Kural olarak kurum içi başvuru yollarının tüketilmesi gerekir; kararları bağlayıcı değil <strong>tavsiye</strong> veya <strong>dostane çözüm</strong> niteliğindedir. → <em>İlgili belge:</em> <a href="arastirmalar/kdk-ve-tihek-emsal-kararlari.html">KDK ve TİHEK Emsal Kararları</a></p>
+
+<p><strong>Kısmi Zamanlı / Bursiyer</strong> Üniversite bünyesinde belirli süreli sözleşmeyle çalışan kısmi zamanlı öğrenciler ile TÜBİTAK/BAP proje bursiyerleridir. Proje bursiyerleri <code>5510</code> sayılı Kanun m. 5/b kapsamında yalnızca kısa vadeli sigorta kollarına (iş kazası ve meslek hastalığı) tabidir. İşe giriş/çıkış ve devamlılık süreçlerinin tek bir yürütücüye bağlı olması statü kırılganlığını (<code>ID-01</code>, <code>OA-05</code>) artırır. → <em>İlgili belgeler:</em> <a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a> · <a href="vaka-taksonomisi/idari-surecler.html">İdari Süreçler Taksonomisi</a></p>
+
+<p><strong>Klikleşme</strong> Öğrenci kulüpleri, proje takımları, laboratuvarlar veya akademik bölümlerde resmî görev tanımı dışındaki dar bir iç grubun bilgiyi, kaynakları, seçim/temsil süreçlerini ve karar mekanizmalarını tekelde tutarak diğer üyeleri sistematik biçimde dışlamasıdır (<code>AD-03</code>). → <em>İlgili belgeler:</em> <a href="vaka-taksonomisi/akran-ve-dijital-zorbalik.html">Akran ve Dijital Zorbalık Örüntüleri</a> · <a href="kok-neden-analizi/mikro-davranissal-faktorler.html">Mikro ve Davranışsal Faktörler</a></p>
+
+<p><strong>Kör Okuma</strong> Sınav, ödev, proje veya jüri değerlendirmelerinde değerlendiricinin öğrencinin veya adayın kimliğini görmeden, önceden ilan edilmiş rubrik üzerinden puanlama yapmasıdır. Önyargı ve keyfî puanlama riskini azaltan şeffaflık mekanizmalarındandır. → <em>İlgili belge:</em> <a href="cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a></p>
+
+<p><strong>KVKK (<code>6698</code> sayılı Kanun)</strong> Kişisel Verilerin Korunması Kanunu. Kimliği belirli veya belirlenebilir gerçek kişiye ait verilerin işlenmesi, saklanması, paylaşılması ve anonimleştirilmesi sınırlarını belirler. Ekran görüntüsü, kapalı mesaj dökümü veya kimlik belirleyici ayrıntıların açık platformlarda paylaşılması KVKK ve TCK bakımından ciddi hukuki risk doğurur. → <em>İlgili belgeler:</em> <a href="hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a> · <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a></p>
+
+<h3 id="l-m">L – M <a class="heading-anchor" href="#l-m" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>LIPT (<em>Leymann Inventory of Psychological Terror</em>)</strong> Heinz Leymann tarafından 1980'lerde geliştirilen ve psikolojik terör davranışlarını 5 boyutta <strong>45 maddeyle</strong> sınıflandıran kurucu mobbing envanteridir. Leymann'ın klasik operasyonel tanımı, münferit çatışmayı mobbingden ayırmak için haftada en az bir kez ve en az 6 ay süren sistematik tekrar ölçütünü kullanır. → <em>İlgili belge:</em> <a href="arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.html">Psikolojik Etki ve Kurumsal Maliyet</a></p>
+
+<p><strong>MBI (<em>Maslach Burnout Inventory</em>)</strong> Christina Maslach ve Susan Jackson tarafından geliştirilen, Türkçeye Canan Ergin (1992) tarafından uyarlanan <strong>22 maddelik</strong> tükenmişlik ölçeğidir. Üç alt boyutu ölçer: <em>Duygusal Tükenme</em>, <em>Duyarsızlaşma</em> ve <em>Kişisel Başarı</em> (düşük düzeyde azalmış yeterlik algısı). Kronik mobbingin bireysel yıpranma çıktısını izlemek için kullanılır. → <em>İlgili belge:</em> <a href="arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.html">Psikolojik Etki ve Kurumsal Maliyet</a></p>
+
+<p><strong>Misilleme (<em>Retaliation</em>)</strong> Mobbing, etik ihlal veya usulsüzlük bildiriminde bulunan kişiye, tanığa ya da destek sağlayanlara yönelik açık veya örtük cezalandırıcı karşılık verilmesidir (ör. düşük not, tez geciktirme, kapsam dışı ağır görev, istenmeyen birim değişikliği, sözleşme yenilememe veya jüri engelleme). Kurumsal önleme modellerinde 60. ve 180. gün izleme maddesiyle takip edilir. → <em>İlgili belgeler:</em> <a href="cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli</a> · <a href="arastirmalar/uluslararasi-modeller-ve-kiyaslama.html">Uluslararası Modeller ve Kıyaslama</a></p>
+
+<p><strong>Mobbing (Psikolojik Taciz / Yıldırma)</strong> İşyerinde veya yükseköğretim ortamında bir veya birden fazla kişi tarafından, genellikle süreklilik ve tekrar gösteren, güç asimetrisine veya grup baskısına dayanan; hedef kişiyi dışlamayı, yıpratmayı, susturmayı ya da ortamdan uzaklaştırmayı amaçlayan veya bu sonucu doğuran sistematik olumsuz davranışlar bütünüdür. Tekil/münferit çatışmalardan ve ölçütlü, gerekçeli akademik/idari değerlendirmelerden ayrılır. → <em>İlgili belgeler:</em> <a href="README.html">README.md</a> · <a href="vaka-taksonomisi/README.html">Vaka Taksonomisi</a></p>
+
+<h3 id="n-o">N – O <a class="heading-anchor" href="#n-o" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>NAQ-R (<em>Negative Acts Questionnaire–Revised</em>)</strong> Einarsen, Hoel ve Notelaers (2009) tarafından doğrulanan, Türkçeye Aydın ve Öcel (2009) tarafından uyarlanan <strong>22 maddelik</strong> öz-bildirim ölçeğidir. Maddelerde "mobbing" veya "zorbalık" etiketini doğrudan kullanmadan işe yönelik, kişiye yönelik ve fiziksel olarak yıldırmaya yönelik olumsuz davranışlara maruziyet sıklığını ölçerek etiketleme yanlılığını azaltır. → <em>İlgili belge:</em> <a href="arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.html">Psikolojik Etki ve Kurumsal Maliyet</a></p>
+
+<p><strong>OIA (<em>Office of the Independent Adjudicator for Higher Education</em>)</strong> Birleşik Krallık'ta (İngiltere ve Galler) <em>Higher Education Act 2004</em> uyarınca kurulmuş bağımsız yükseköğretim öğrenci şikâyet inceleme organıdır. Üniversite içi yollar tüketildiğinde verilen <em>Completion of Procedures</em> yazısı üzerine sürecin adil ve kurallara uygun yürütülüp yürütülmediğini inceler. Türkiye'de yükseköğretime özgü tam karşılığı henüz yoktur. → <em>İlgili belge:</em> <a href="arastirmalar/uluslararasi-modeller-ve-kiyaslama.html">Uluslararası Modeller ve Kıyaslama</a></p>
+
+<p><strong>Ombudsmanlık</strong> Bir kurum veya kamu idaresinde hiyerarşiden bağımsız, tarafsız, gizlilik esaslı ve resmî disiplin sürecinden ayrı çalışan erken çözüm, yönlendirme ve sistemik geri bildirim mekanizmasıdır. Ulusal düzeyde <a href="arastirmalar/kdk-ve-tihek-emsal-kararlari.html">KDK (<code>6328</code>)</a> bu işlevi kamu idareleri için üstlenirken, üniversite içi bağımsız kampüs ombudsmanlık ofisleri Türkiye'de hâlen gelişim alanındadır. → <em>İlgili belge:</em> <a href="cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli</a></p>
+
+<h3 id="r-s">R – S <a class="heading-anchor" href="#r-s" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>Rubrik</strong> Bir sınavın, ödevin, proje tesliminin veya jüri değerlendirmesinin hangi ölçütlere göre ve hangi puan ağırlıklarıyla değerlendirileceğini önceden ilan eden yazılı puanlama kılavuzudur. Keyfî notlandırmayı azaltarak gerekçeli geri bildirim ve itiraz süreçlerini somutlaştırır. → <em>İlgili belge:</em> <a href="cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a></p>
+
+<p><strong>Sessiz İstifa (<em>Quiet Quitting</em>)</strong> Çalışanın veya araştırmacının resmen görevden ayrılmadan psikolojik olarak geri çekilmesi, ek çaba ve gönüllü katkıyı bırakarak yalnızca zorunlu asgari sınırda kalmasıdır. Türkiye'de yapılan ampirik çalışmalarda mobbing maruziyeti ile sessiz istifa tutumları arasında güçlü pozitif ilişki saptanmıştır. → <em>İlgili belgeler:</em> <a href="arastirmalar/turkiye-akademik-literatur-taramasi.html">Türkiye Akademik Literatür Taraması</a> · <a href="arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.html">Psikolojik Etki ve Kurumsal Maliyet</a></p>
+
+<h3 id="t">T <a class="heading-anchor" href="#t" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>TBK m. 417 (<code>6098</code> sayılı Türk Borçlar Kanunu)</strong> İşverenin, hizmet ilişkisinde çalışanın kişiliğini koruma, saygı gösterme, dürüstlük ilkelerine uygun düzen sağlama ve işçinin özellikle <strong>psikolojik ve cinsel tacize uğramaması için gerekli önlemleri alma</strong> yükümlülüğünü düzenleyen temel kanun maddesidir. Vakıf üniversitesi çalışanları için doğrudan, kamu görevlileri bakımından ise idarenin koruma borcu kapsamında referans alınır. → <em>İlgili belgeler:</em> <a href="hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Mevzuat Özeti</a> · <a href="arastirmalar/yargi-kararlari-ve-ictihat-analizi.html">Yargı Kararları ve İçtihat Analizi</a></p>
+
+<p><strong>Tekelci Bağımlılık</strong> Bir öğrencinin, araştırma görevlisinin veya çalışanın not, tez onayı, laboratuvar erişimi, burs, referans ya da kadro gibi kritik kariyer/eğitim çıktılarında tek bir karar vericiye bağımlı olması ve alternatif çıkış maliyetinin çok yüksek bulunması hâlidir. Mobbingin en güçlü makro kök nedenlerindendir. → <em>İlgili belgeler:</em> <a href="kok-neden-analizi/makro-yapisal-faktorler.html">Makro ve Yapısal Faktörler</a> · <a href="cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık Protokolü</a></p>
+
+<p><strong>TİHEK (<code>6701</code> sayılı Kanun)</strong> Türkiye İnsan Hakları ve Eşitlik Kurumu. Hem kamu kurumlarını (devlet üniversiteleri) hem özel hukuk tüzel kişilerini (vakıf üniversiteleri) kapsar; ancak işyerinde yıldırma incelemesi yapabilmesi için eylemin Kanun m. 3'teki <strong>15 ayrımcılık temelinden</strong> (cinsiyet, ırk, renk, dil, din, inanç, mezhep, felsefi/siyasi görüş, etnik köken, servet, doğum, medeni hâl, sağlık durumu, engellilik, yaş) en az biriyle bağlantılı olması gerekir. İhlal hâlinde idari para cezası uygulayabilir. → <em>İlgili belge:</em> <a href="arastirmalar/kdk-ve-tihek-emsal-kararlari.html">KDK ve TİHEK Emsal Kararları</a></p>
+
+<h3 id="y">Y <a class="heading-anchor" href="#y" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>Yaklaşık İspat</strong> Doğrudan yazılı delil bulmanın doğası gereği güç olduğu mobbing ve ayrımcılık uyuşmazlıklarında, kesin ve şüpheden uzak kanıt yerine iddianın gerçekliğine dair tutarlı ve kuvvetli emarelerin sunulmasının yeterli görülmesi ilkesidir. Yargıtay iş hukuku uygulamasında yerleşiktir ve <code>6701</code> m. 21/1 kapsamında ayrımcılık iddialarında ispat yükünü karşı tarafa geçirir; ancak soyut iddia tek başına yeterli değildir. → <em>İlgili belgeler:</em> <a href="arastirmalar/yargi-kararlari-ve-ictihat-analizi.html">Yargı Kararları ve İçtihat Analizi</a> · <a href="arastirmalar/kdk-ve-tihek-emsal-kararlari.html">KDK ve TİHEK Emsal Kararları</a></p>
+
+<h3 id="09">0–9 <a class="heading-anchor" href="#09" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong><code>2025/3</code> Cumhurbaşkanlığı Genelgesi</strong> <strong>6 Mart 2025 tarihli ve 32833 sayılı Resmî Gazete</strong>'de yayımlanan <em>İşyerlerinde Psikolojik Tacizin (Mobbing) Önlenmesi</em> konulu genelgedir; önceki <code>2011/2</code> sayılı genelgeyi yürürlükten kaldırmıştır. Önleme sorumluluğunu öncelikle işveren ve yöneticilere yükler, Psikolojik Tacizle Mücadele Kurulu'nu genişletir, gizlilik/itibar hassasiyetini vurgular ve ALO 170, CİMER, TBMM Dilekçe Komisyonu, TİHEK ve KDK kanallarına işaret eder. → <em>İlgili belgeler:</em> <a href="hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Mevzuat Özeti</a> · <a href="arastirmalar/politika-ve-mevzuat-reform-onerileri.html">Politika ve Mevzuat Reform Önerileri</a></p>
+
+<p><strong><code>2547</code> m. 53 / 54 (Yükseköğretim Kanunu)</strong> <code>2547</code> sayılı Kanun'un disiplin hükümleridir. <strong>Madde 53</strong> akademik ve ilgili personel disiplin işlerini (ceza türleri, <code>m. 53/A</code> araştırma etiği ön incelemesi ve <code>m. 53/C</code> zamanaşımı süreleri); <strong>Madde 54</strong> ise öğrenci disiplin suç ve cezalarını, savunma ve itiraz haklarını düzenler. → <em>İlgili belge:</em> <a href="hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Mevzuat Özeti</a></p>
+
+<p><strong><code>50/d</code> ve <code>33/a</code> (Araştırma Görevlisi Kadro Statüleri)</strong> <code>2547</code> sayılı Kanun kapsamındaki iki farklı araştırma görevlisi atama rejimidir. <strong><code>50/d</code></strong> statüsü (Ek m. 38 ile birlikte 1 Ocak 2018'den itibaren esas hâle gelen) lisansüstü eğitime bağlı, yıllık yenilenen ve mezuniyet sonrası belirli sürelerde ilişik kesilmesine tabi güvencesiz bir kadrodur. <strong><code>33/a</code></strong> ise öğrencilikten bağımsız, kural olarak en fazla 3 yıllık sürelerle atanan ve görece daha yüksek süreklilik sunan kadrodur. <code>7437</code> s. Kanun'la tanınan tek seferlik <code>33/a</code> geçiş başvuru süresi 9 Ağustos 2023'te dolmuştur. → <em>İlgili belge:</em> <a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a></p>
+
+<hr>
+
+<h2 id="bölüm-2-sıkça-sorulan-sorular-25-sss">Bölüm 2: Sıkça Sorulan Sorular (25 SSS) <a class="heading-anchor" href="#bölüm-2-sıkça-sorulan-sorular-25-sss" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="kategori-1-genel-ve-kavramsal">Kategori 1: Genel ve Kavramsal <a class="heading-anchor" href="#kategori-1-genel-ve-kavramsal" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>1. <code>akademik-ayna</code> bir şikâyet duvarı veya ifşa platformu mudur?</strong> Hayır. <code>akademik-ayna</code>, gerçek kişi veya kurumları hedef göstermeden mobbingi yapısal, kurumsal ve davranışsal kök nedenlerine indirgeyen ve uygulanabilir çözüm modelleri üreten açık kaynaklı bir araştırma ve araç arşividir. Ayrıntılar için <a href="README.html">README.md</a> dosyasına bakabilirsiniz.</p>
+
+<p><strong>2. Her sert eleştiri, düşük not veya anlaşmazlık mobbing midir?</strong> Hayır. Önceden ilan edilmiş nesnel ölçütlere (rubrik, sınav yönergesi, iş tanımı) dayanan ve itiraza açık değerlendirmeler ile tekil çatışmalar mobbing değildir. Mobbing genellikle <strong>süreklilik/tekrar</strong>, <strong>güç asimetrisi</strong> ve <strong>yıpratıcı/dışlayıcı etki</strong> unsurlarını taşır. Bkz. <a href="vaka-taksonomisi/README.html">Vaka Taksonomisi</a>.</p>
+
+<p><strong>3. Bir davranış örüntüsünün mobbing riski taşıdığını nasıl ayırt edebilirim?</strong> Olayın haftalara veya karar döngülerine yayılıp yayılmadığına, taraflar arasında not/tez/kadro/burs kaynaklı güç farkı olup olmadığına ve hedef kişinin üretimini ya da itiraz kapasitesini sistemli biçimde düşürüp düşürmediğine bakılır. Kodlanmış göstergeler için <a href="vaka-taksonomisi/README.html">vaka-taksonomisi/</a> altındaki dosyaları inceleyebilirsiniz.</p>
+
+<p><strong>4. Mobbing neden yalnızca bireysel "kötü karakter" ile açıklanamaz?</strong> Çünkü tekil danışman/yönetici bağımlılığı, denetlenemeyen sözlü kararlar, çıkar çatışmalı şikâyet kurulları ve güvencesiz kadro rejimleri (<code>50/d</code>, bursiyer) gibi <strong>makro</strong> yapılar ile otorite kültürü ve seyirci etkisi gibi <strong>mikro</strong> dinamikler birbirini besleyerek sorunu normalleştirir. Bkz. <a href="kok-neden-analizi/makro-yapisal-faktorler.html">Makro Faktörler</a> ve <a href="kok-neden-analizi/mikro-davranissal-faktorler.html">Mikro Faktörler</a>.</p>
+
+<p><strong>5. Mobbingin psikolojik ve kurumsal sonuçları ölçülebilir mi?</strong> Evet. Bireysel maruziyet LIPT ve NAQ-R gibi ölçeklerle, tükenmişlik çıktısı MBI ile, birim bazlı erken risk sinyali ise <code>k &gt;= 10</code> gizlilik eşiğine uygun <a href="araclar-ve-sablonlar/kampus-iklim-anketi.html">Anonim Kampüs İklim Anketi</a> ile ölçülebilir. Kurumsal ve sağlık etkileri için bkz. <a href="arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.html">Psikolojik Etki ve Kurumsal Maliyet</a>.</p>
+
+<p><strong>6. Türkiye'deki üniversitelerde mobbing yalnızca üstten asta mı olur?</strong> Ampirik literatürde dikey (üstten asta) mobbing baskın olmakla birlikte, akademisyenler arası yatay dışlama (<code>AA</code>) ve öğrenciler/akranlar arası devrecilik, kaynak tekeli ile dijital zorbalık (<code>AD</code>) da yaygındır. Bkz. <a href="arastirmalar/turkiye-akademik-literatur-taramasi.html">Türkiye Akademik Literatür Taraması</a> ve <a href="arastirmalar/akran-ve-dijital-zorbalik-raporu.html">Akran ve Dijital Zorbalık Raporu</a>.</p>
+
+<p><strong>7. Bu depodaki bilgiler avukat veya hukuki danışmanlık yerine geçer mi?</strong> Hayır. Hukuki ve idari içeriklerin tamamı genel süreç haritalama ve farkındalık amacı taşır. Somut uyuşmazlıklarda hak düşürücü süreler ve yargı kolu seçimi kritik olduğundan güncel mevzuat teyidi ve profesyonel hukuki destek alınması önerilir.</p>
+
+<hr>
+
+<h3 id="kategori-2-öğrenci-ve-lisansüstü">Kategori 2: Öğrenci ve Lisansüstü <a class="heading-anchor" href="#kategori-2-öğrenci-ve-lisansüstü" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>8. Ders notum gerekçesiz veya tutarsız düşürüldüyse ne yapabilirim?</strong> Öncelikle sınav kâğıdı/rubrik incelemesi ve yazılı itiraz için bölüm veya dekanlık yönergesindeki kısa itiraz sürelerini kontrol edin. Talebinizi resmî/EBYS kayıt numaralı dilekçeyle iletin; şablon için <a href="araclar-ve-sablonlar/dilekce-iskeletleri.html">Dilekçe İskeletleri</a> ve önleyici ölçüt modeli için <a href="cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html">Şeffaf Değerlendirme Rubriği</a> dosyalarına bakın.</p>
+
+<p><strong>9. Tez danışmanım taslaklarıma yanıt vermiyor veya danışman değişikliğimi engelliyorsa hangi yollar var?</strong> İletişimi kurumsal e-posta üzerinden sürdürün ve tarihli teslim kayıtlarını saklayın. Lisansüstü danışman değişikliğinde yetkili kurul kural olarak Enstitü Yönetim Kurulu'dur (EYK); mevcut enstitü yönergenizi inceleyerek gerekçeli değişiklik talebinde bulunabilirsiniz. Yapısal model için bkz. <a href="cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Değişiklik Protokolü</a>.</p>
+
+<p><strong>10. Tez veya proje emeğimden çıkarılırsam (hayalet yazarlık) ne yapabilirim?</strong> Taslak sürümlerinizi, veri/kod depolarınızı (Git zaman damgaları) ve e-posta yazışmalarınızı kişisel yedeğinizde koruyun. Haksız yazarlık iddiaları <code>2547</code> m. 53/A kapsamında Bilimsel Araştırma ve Yayın Etiği Kurullarınca incelenebilir. Uluslararası ölçütler (ICMJE ve CRediT) için bkz. <a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a>.</p>
+
+<p><strong>11. Proje bursiyeriyim; yürütücüyle sorun yaşarsam hukuki korumam var mı?</strong> TÜBİTAK/BAP proje bursiyerleri <code>5510</code> m. 5/b kapsamında yalnızca kısa vadeli sigorta kollarına tabi olduğundan statü kırılganlığı yüksektir. Buna rağmen proje sözleşmesi/burs şartnamesi, üst birim (Dekanlık/Rektörlük/fon kurumu), ayrımcılık varsa TİHEK (<code>6701</code>) ve suç unsuru varsa TCK kapsamındaki yollar açıktır. Bkz. <a href="hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Mevzuat Özeti</a>.</p>
+
+<p><strong>12. Öğrenci kulüplerinde devrecilik veya kapalı WhatsApp/Discord gruplarında dışlama yaşarsam ne yapabilirim?</strong> Kanıtları herkese açık itiraf/sosyal medya sayfalarında ifşa etmek KVKK ve TCK riski doğurur. Bunun yerine olayları <a href="araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a> ile kaydedip ilgili kulüp danışmanına, Sağlık Kültür Spor (SKS) birimine veya Öğrenci Dekanlığına başvurabilirsiniz. Önleyici kural metni için bkz. <a href="cozum-tasarimlari/topluluk-davranis-kurallari.html">Topluluk Davranış Kuralları</a>.</p>
+
+<p><strong>13. Üst dönemlerden çıkmış soru veya ders notu saklama sorununu kulüp/bölüm olarak nasıl çözebiliriz?</strong> Bilgi tekelini ve devreciliği kırmanın en etkili yolu, telif/izin sınırlarına uygun biçimde tüm dönemlerin eşit eriştiği kalıcı bir dijital arşiv kurmaktır. Bkz. <a href="cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html">Açık Kaynak Arşiv Protokolü</a>.</p>
+
+<hr>
+
+<h3 id="kategori-3-akademikidari-personel-ve-hukuk">Kategori 3: Akademik/İdari Personel ve Hukuk <a class="heading-anchor" href="#kategori-3-akademikidari-personel-ve-hukuk" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>14. <code>2025/3</code> sayılı Cumhurbaşkanlığı Genelgesi yükseköğretimde neyi değiştirdi?</strong> 6 Mart 2025'te yayımlanan <code>2025/3</code> Genelgesi <code>2011/2</code> sayılı genelgeyi yürürlükten kaldırmış; önleme sorumluluğunu öncelikle işveren/yöneticilere yüklemiş, Psikolojik Tacizle Mücadele Kurulu'nu genişletmiş (Adalet Bakanlığı, TİHEK, KDK dâhil), gizlilik/itibar hassasiyetini ve ALO 170, CİMER, TBMM, TİHEK, KDK kanallarını vurgulamıştır. Bkz. <a href="arastirmalar/politika-ve-mevzuat-reform-onerileri.html">Politika ve Mevzuat Reform Önerileri</a>.</p>
+
+<p><strong>15. Devlet üniversitesi ile vakıf üniversitesi çalışanlarının dava yolu neden farklıdır?</strong> Uyuşmazlık Mahkemesi'nin istikrarlı içtihadına göre devlet üniversitesi personeli ile <strong>vakıf üniversitesi akademik personelinin</strong> görev kaynaklı uyuşmazlıklarında <strong>idari yargı (İdare Mahkemesi)</strong> görevlidir. <strong>Vakıf üniversitesi idari/destek personelinin</strong> iş sözleşmesi ve TBK m. 417 uyuşmazlıklarında ise zorunlu arabuluculuk ve <strong>İş Mahkemesi (adli yargı)</strong> görevlidir. Bkz. <a href="arastirmalar/yargi-kararlari-ve-ictihat-analizi.html">Yargı Kararları ve İçtihat Analizi</a>.</p>
+
+<p><strong>16. KDK (<code>6328</code>) ile TİHEK (<code>6701</code>) arasındaki temel fark nedir?</strong> <strong>KDK</strong> yalnızca kamu idarelerini (devlet üniversiteleri) inceler, ayrımcılık temeli şartı aramaz ve bağlayıcı olmayan <strong>tavsiye / dostane çözüm</strong> kararları verir. <strong>TİHEK</strong> hem kamu hem özel kurumları (vakıf üniversiteleri dâhil) kapsar, ihlal için <code>m. 3</code>'teki <strong>15 ayrımcılık temelinden</strong> biriyle bağ arar ve <strong>idari para cezası</strong> uygulayabilir. Bkz. <a href="arastirmalar/kdk-ve-tihek-emsal-kararlari.html">KDK ve TİHEK Emsal Kararları</a>.</p>
+
+<p><strong>17. Gizlice ses veya görüntü kaydı almak delil olarak kullanılabilir mi?</strong> İzinsiz ses/görüntü kaydı <strong>TCK m. 132–134</strong> (haberleşmenin ve özel hayatın gizliliğini ihlal) ve KVKK kapsamında ciddi cezai risk taşır; istisnai yargı içtihatları her somut olayda otomatik koruma sağlamaz. Uzman hukuki görüşü almadan gizli kayıt yapılmamalı ve hiçbir koşulda açık ortamda yayımlanmamalıdır. Bkz. <a href="hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a>.</p>
+
+<p><strong>18. Sözlü mobbingi hukuka uygun biçimde nasıl belgeleyebilirim?</strong> Her olayın hemen ardından tarih, saat, yer, somut ifadeler ve tanık rolünü kişisel cihazınızda <a href="araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a> ile not edin; çelişkili sözlü talepleri kurumsal e-postayla nazikçe teyit edin; resmî dilekçelerinizde EBYS kayıt numarasını ve gerekirse yetkili sağlık kuruluşu raporlarını saklayın.</p>
+
+<p><strong>19. Disiplin soruşturması ve dava açma süreleri kaçırılırsa ne olur?</strong> <code>2547</code> m. 53/C disiplin zamanaşımı (ör. uyarma/kınama/kesme/kademe ilerlemesi için 1 ay, meslekten çıkarma için 6 ay içinde başlama), KDK (6 ay), idari yargı iptal ve iş hukuku arabuluculuk/dava süreleri <strong>hak düşürücü</strong> olabilir. Tebliğ tarihini mutlaka belgeleyin; idari yargı kararları hukuka aykırı işlemlere süresinde dava açılmasının tazminat aşamasında belirleyici olduğunu gösterir. Bkz. <a href="hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Mevzuat Özeti</a>.</p>
+
+<p><strong>20. <code>50/d</code> araştırma görevlisiyim; <code>33/a</code> kadrosuna otomatik geçiş hakkım var mı?</strong> Hayır. <code>7437</code> sayılı Kanunla <code>2547</code> sayılı Kanun'a eklenen Geçici Madde 84'ün tek seferlik geçiş başvuru süresi <strong>9 Ağustos 2023</strong>'te dolmuştur. Bu tarihten sonra atanan <code>50/d</code>'li araştırma görevlileri için otomatik geçiş yoktur; ancak yeni açılan <code>33/a</code> ilanlarına genel başvuru yapılabilir. Bkz. <a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">Lisansüstü ve Araştırma Görevlisi Raporu</a>.</p>
+
+<hr>
+
+<h3 id="kategori-4-gizlilik-katkı-ve-akademik-ayna">Kategori 4: Gizlilik, Katkı ve <code>akademik-ayna</code> <a class="heading-anchor" href="#kategori-4-gizlilik-katkı-ve-akademik-ayna" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p><strong>21. Kendi yaşadığım olayı <code>akademik-ayna</code> Issue bölümüne isim vererek yazabilir miyim?</strong> Hayır. Gerçek kişi adları, unvan/tarih/bölüm/ders kombinasyonu üzerinden tekil bir kişiyi işaret eden ayrıntılar, ekran görüntüleri, mesaj dökümleri ve devam eden soruşturma belgeleri kesinlikle kabul edilmez ve incelenmeden kapatılır. Bkz. <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a> ve <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/.github/ISSUE_TEMPLATE/oruntu-bildirimi.yml" target="_blank" rel="noopener noreferrer">Anonim Örüntü Bildirimi</a>.</p>
+
+<p><strong>22. Depoda sehven kişisel veri (PII) fark edersem ne yapmalıyım?</strong> İlgili veriyi herkese açık yeni bir Issue içine <strong>kopyalamayın</strong>. Yalnızca dosya adı ve satır numarasını belirterek doğrudan depo yöneticileriyle iletişime geçip kaldırma talebinde bulunun. Ayrıntılar için <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a> dosyasına bakın.</p>
+
+<p><strong>23. Kampüs iklim anketinde yanıtlayanların kimliği açığa çıkabilir mi?</strong> Standart tasarımda ad/öğrenci no/e-posta toplanmaz ve herhangi bir alt grubun <code>k &lt; 10</code> olması hâlinde hücre bastırılır; toplamdan geriye doğru çıkarımı önlemek için ikincil hücre bastırma uygulanır. Bkz. <a href="arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.html">Ölçüm Metodolojisi ve Açık Veri Standardı</a>.</p>
+
+<p><strong>24. Katkı göndermeden önce teknik kontrolleri kendi bilgisayarımda nasıl çalıştırırım?</strong> Sıfır bağımlılıklı Python 3 betiğini depo kök dizininden çalıştırarak dosya adlarını, UTF-8 kodlamasını, PII taramasını, dahili Markdown bağlantı/anchor'larını ve <code>.github/</code> YAML dosyalarını doğrulayabilirsiniz:</p>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py</code></pre>
+
+<p>Ayrıntılar için <a href="araclar-ve-sablonlar/dogrulama-araclari/README.html">Doğrulama Araçları README</a> dosyasına bakın.</p>
+
+<p><strong>25. <code>akademik-ayna</code> içeriklerini üniversitemin yönergesinde veya akademik çalışmamda kullanabilir miyim?</strong> Evet. Depo çift lisanslıdır: tüm dokümanlar, rehberler, şablonlar, araştırma raporları ve görseller <strong>CC BY-SA 4.0</strong> (atıf vererek ve aynı lisansla paylaşarak), <code>araclar-ve-sablonlar/dogrulama-araclari/</code> altındaki betikler ise <strong>MIT Lisansı</strong> altındadır. Tam metin için <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a> dosyasına bakabilirsiniz.</p>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="SUPPORT.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Destek ve Yönlendirme Rehberi (Support)</span></a><a class="pager-next" href="kok-neden-analizi/makro-yapisal-faktorler.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Makro (Yapısal ve Kurumsal) Kök Nedenler</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#içindekiler">İçindekiler</a></li>
+<li class="toc-h2"><a href="#bölüm-1-kavramlar-sözlüğü-41-kavram">Bölüm 1: Kavramlar Sözlüğü (41 Kavram)</a></li>
+<li class="toc-h3"><a href="#a">A</a></li>
+<li class="toc-h3"><a href="#b">B</a></li>
+<li class="toc-h3"><a href="#c-ç">C – Ç</a></li>
+<li class="toc-h3"><a href="#d-e">D – E</a></li>
+<li class="toc-h3"><a href="#h">H</a></li>
+<li class="toc-h3"><a href="#i-i">I – İ</a></li>
+<li class="toc-h3"><a href="#k">K</a></li>
+<li class="toc-h3"><a href="#l-m">L – M</a></li>
+<li class="toc-h3"><a href="#n-o">N – O</a></li>
+<li class="toc-h3"><a href="#r-s">R – S</a></li>
+<li class="toc-h3"><a href="#t">T</a></li>
+<li class="toc-h3"><a href="#y">Y</a></li>
+<li class="toc-h3"><a href="#09">0–9</a></li>
+<li class="toc-h2"><a href="#bölüm-2-sıkça-sorulan-sorular-25-sss">Bölüm 2: Sıkça Sorulan Sorular (25 SSS)</a></li>
+<li class="toc-h3"><a href="#kategori-1-genel-ve-kavramsal">Kategori 1: Genel ve Kavramsal</a></li>
+<li class="toc-h3"><a href="#kategori-2-öğrenci-ve-lisansüstü">Kategori 2: Öğrenci ve Lisansüstü</a></li>
+<li class="toc-h3"><a href="#kategori-3-akademikidari-personel-ve-hukuk">Kategori 3: Akademik/İdari Personel ve Hukuk</a></li>
+<li class="toc-h3"><a href="#kategori-4-gizlilik-katkı-ve-akademik-ayna">Kategori 4: Gizlilik, Katkı ve akademik-ayna</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

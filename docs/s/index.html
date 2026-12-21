@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="akademik-ayna tüm Markdown dokümantasyon arşivi ve Türkçe karakter duyarsız çevrimdışı tam metin arama.">
+  <title>Dokümantasyon Arşivi — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../index.html">Portal</a><a href="index.html" class="active">Dokümanlar</a><a href="../arac.html">Olay Günlüğü</a><a href="../karar-agaci.html">Karar Ağacı</a><a href="../quiz.html">Öz-Test</a></nav></div></header>
+  <main class="page-shell" id="main-content">
+    <section class="index-hero">
+      <h1>Dokümantasyon Arşivi</h1>
+      <p>akademik-ayna deposundaki tüm rehberler, araştırmalar, saha istihbaratı raporları, araç şablonları ve veri dokümanları tek bir çevrimdışı ve aranabilir arşivde.</p>
+      <div class="stats-row">
+        <span class="stat-chip">91 Doküman</span>
+        <span class="stat-chip">15 Kategori</span>
+        <span class="stat-chip">14 Görsel</span>
+        <span class="stat-chip">Sıfır Harici Bağımlılık</span>
+      </div>
+    </section>
+    <section class="search-panel" aria-label="Tam metin arama">
+      <label class="search-label" for="arama-girdisi">Türkçe karakter duyarsız arama (ör. ogrenci, seffaflik, ombudsman, mevzuat)</label>
+      <div class="search-row">
+        <input id="arama-girdisi" class="search-input" type="search" placeholder="Başlık, konu, kavram veya dosya adı yazın…" autocomplete="off">
+        <button id="arama-temizle" class="search-clear" type="button">Temizle</button>
+      </div>
+      <div class="filter-chips" role="group" aria-label="Kategori filtresi">
+        <button type="button" class="filter-chip active" data-cat="">Tümü</button> <button type="button" class="filter-chip" data-cat="_kok">Genel Bakış ve Başvuru (6)</button> <button type="button" class="filter-chip" data-cat="kok-neden-analizi">Kök Neden Analizi (4)</button> <button type="button" class="filter-chip" data-cat="vaka-taksonomisi">Vaka Taksonomisi (5)</button> <button type="button" class="filter-chip" data-cat="hukuki-ve-idari-rehber">Hukuki ve İdari Rehber (3)</button> <button type="button" class="filter-chip" data-cat="cozum-tasarimlari">Çözüm Tasarımları (5)</button> <button type="button" class="filter-chip" data-cat="araclar-ve-sablonlar">Araçlar ve Şablonlar (9)</button> <button type="button" class="filter-chip" data-cat="arastirmalar">Araştırmalar ve Analizler (13)</button> <button type="button" class="filter-chip" data-cat="saha-istihbarati">Saha İstihbaratı (9)</button> <button type="button" class="filter-chip" data-cat="rol-rehberleri">Rol Rehberleri (6)</button> <button type="button" class="filter-chip" data-cat="egitim-ve-atolye">Eğitim ve Atölye (4)</button> <button type="button" class="filter-chip" data-cat="uygulama-rehberleri">Uygulama Rehberleri (5)</button> <button type="button" class="filter-chip" data-cat="ornek-vaka-calismalari">Örnek Vaka Çalışmaları (9)</button> <button type="button" class="filter-chip" data-cat="hizli-basvuru-kartlari">Hızlı Başvuru Kartları (11)</button> <button type="button" class="filter-chip" data-cat="kaynakca">Kaynakça (1)</button> <button type="button" class="filter-chip" data-cat="veri-setleri">Veri Setleri (1)</button>
+      </div>
+      <p id="arama-durum" class="search-status" aria-live="polite"></p>
+    </section>
+    <div id="arama-sonuclari" class="results-grid" hidden></div>
+    <div id="kategori-indeksi">
+<section class="cat-section" data-cat-section="_kok"><h2>Genel Bakış ve Başvuru <span class="cat-count">6</span></h2><div class="doc-grid">
+<a class="doc-tile" href="CHANGELOG.html"><span class="doc-tile-cat">Genel Bakış ve Başvuru</span><span class="doc-tile-title">Değişiklik Günlüğü (Changelog)</span><p class="doc-tile-summary">Bu dosya, akademik-ayna deposundaki sürümlerin Keep a Changelog düzeninde özet tarihçesini sunar. Proje Anlamsal Sürümleme yaklaşımını takip eder.</p><span class="doc-tile-path">CHANGELOG.md</span></a>
+<a class="doc-tile" href="README.en.html"><span class="doc-tile-cat">Genel Bakış ve Başvuru</span><span class="doc-tile-title">akademik-ayna (Academic Mirror)</span><p class="doc-tile-summary">Live Portal: akademik-ayna Web Portal · Searchable Docs (91 pages) · Decision Tree · Quiz · Offline Incident Log &amp; Triage Tool</p><span class="doc-tile-path">README.en.md</span></a>
+<a class="doc-tile" href="README.html"><span class="doc-tile-cat">Genel Bakış ve Başvuru</span><span class="doc-tile-title">akademik-ayna</span><p class="doc-tile-summary">Canlı Portal: akademik-ayna Web Portalı · Tüm Dokümanlar &amp; Arama · Karar Ağacı · Bilgi Sınavı · Çevrimdışı Günlük &amp; Tanı Aracı</p><span class="doc-tile-path">README.md</span></a>
+<a class="doc-tile" href="SECURITY.html"><span class="doc-tile-cat">Genel Bakış ve Başvuru</span><span class="doc-tile-title">Güvenlik ve Gizlilik Bildirim Politikası (Security Policy)</span><p class="doc-tile-summary">akademik-ayna, Türkiye&#x27;deki yükseköğretim kurumlarında mobbingin kök nedenlerini ve kurumsal çözüm mekanizmalarını belgeleyen açık kaynaklı bir bilgi deposudur. Bu depoda kişisel veri…</p><span class="doc-tile-path">SECURITY.md</span></a>
+<a class="doc-tile" href="SUPPORT.html"><span class="doc-tile-cat">Genel Bakış ve Başvuru</span><span class="doc-tile-title">Destek ve Yönlendirme Rehberi (Support)</span><p class="doc-tile-summary">Bu sayfa, akademik-ayna deposunu kullanırken nereden yardım alabileceğinizi ve hangi konuların bu deponun kapsamı dışında olduğunu açıklar.</p><span class="doc-tile-path">SUPPORT.md</span></a>
+<a class="doc-tile" href="sozluk-ve-sss.html"><span class="doc-tile-cat">Genel Bakış ve Başvuru</span><span class="doc-tile-title">Kavramlar Sözlüğü ve Sıkça Sorulan Sorular (SSS)</span><p class="doc-tile-summary">Kavramlar Türk alfabesi sırasına göre dizilmiştir; sayı ile başlayan mevzuat ve kadro terimleri listenin sonunda (0–9) yer almaktadır.</p><span class="doc-tile-path">sozluk-ve-sss.md</span></a>
+</div></section>
+<section class="cat-section" data-cat-section="kok-neden-analizi"><h2>Kök Neden Analizi <span class="cat-count">4</span></h2><div class="doc-grid">
+<a class="doc-tile" href="kok-neden-analizi/makro-yapisal-faktorler.html"><span class="doc-tile-cat">Kök Neden Analizi</span><span class="doc-tile-title">Makro (Yapısal ve Kurumsal) Kök Nedenler</span><p class="doc-tile-summary">Yükseköğretim kurumlarında psikolojik taciz (mobbing) çoğu zaman yalnızca bireysel mizaç sorunlarından kaynaklanmaz. Karar alma mimarisi, denetim bağımsızlığı ve teşvik sistemleri belirli…</p><span class="doc-tile-path">kok-neden-analizi/makro-yapisal-faktorler.md</span></a>
+<a class="doc-tile" href="kok-neden-analizi/mikro-davranissal-faktorler.html"><span class="doc-tile-cat">Kök Neden Analizi</span><span class="doc-tile-title">Mikro (Kültürel, Psikolojik ve Grup İçi) Kök Nedenler</span><p class="doc-tile-summary">Yapısal boşluklar olgunlaşmış olsa bile mobbingin gündelik hayatta nasıl yeniden üretildiğini anlamak için kültürel kabulleri, bilgi asimetrisini ve grup içi dinamikleri incelemek gerekir.…</p><span class="doc-tile-path">kok-neden-analizi/mikro-davranissal-faktorler.md</span></a>
+<a class="doc-tile" href="kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.html"><span class="doc-tile-cat">Kök Neden Analizi</span><span class="doc-tile-title">Sistem Geri Bildirim Döngüleri (Pekiştirici ve Dengeleyici Dinamikler)</span><p class="doc-tile-summary">Mobbing bir kez oluştuğunda kendi kendini besleyen pekiştirici döngüler (R) üzerinden derinleşir. Kalıcı çözüm ise semptomları geçici olarak bastırmak değil, bu döngüleri kıran dengeleyici…</p><span class="doc-tile-path">kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.md</span></a>
+<a class="doc-tile" href="kok-neden-analizi/nedensellik-diyagramlari/ishikawa-balik-kilcigi.html"><span class="doc-tile-cat">Kök Neden Analizi</span><span class="doc-tile-title">Ishikawa (Balık Kılçığı) Diyagramı: Üniversitelerde Mobbingin Kök Nedenleri</span><p class="doc-tile-summary">Ishikawa diyagramı, bir sorunu tek bir suçluya indirgemek yerine birbirinden beslenen neden kategorilerine ayırmayı sağlar. Aşağıdaki şema, yükseköğretim kurumlarında mobbingin ortaya…</p><span class="doc-tile-path">kok-neden-analizi/nedensellik-diyagramlari/ishikawa-balik-kilcigi.md</span></a>
+</div></section>
+<section class="cat-section" data-cat-section="vaka-taksonomisi"><h2>Vaka Taksonomisi <span class="cat-count">5</span></h2><div class="doc-grid">
+<a class="doc-tile" href="vaka-taksonomisi/README.html"><span class="doc-tile-cat">Vaka Taksonomisi</span><span class="doc-tile-title">Vaka Taksonomisi (Anonim Örüntü Sınıflandırması)</span><p class="doc-tile-summary">Bu dizin, gerçek kişi veya kurum adı vermeden Türkiye&#x27;deki yükseköğretim ortamlarında tekrarlayan psikolojik taciz ve güç kötüye kullanımı örüntülerini sistematik biçimde sınıflandırır.</p><span class="doc-tile-path">vaka-taksonomisi/README.md</span></a>
+<a class="doc-tile" href="vaka-taksonomisi/akademisyen-akademisyen.html"><span class="doc-tile-cat">Vaka Taksonomisi</span><span class="doc-tile-title">Akademisyen–Akademisyen Ekseni Örüntüleri (AA)</span><p class="doc-tile-summary">Bu dosya akademik personel (araştırma görevlileri, öğretim görevlileri ve öğretim üyeleri) arasında dikey veya yatay olarak ortaya çıkabilen yıldırma ve dışlama örüntülerini özetler.…</p><span class="doc-tile-path">vaka-taksonomisi/akademisyen-akademisyen.md</span></a>
+<a class="doc-tile" href="vaka-taksonomisi/akran-ve-dijital-zorbalik.html"><span class="doc-tile-cat">Vaka Taksonomisi</span><span class="doc-tile-title">Akran ve Dijital Zorbalık Örüntüleri (AD)</span><p class="doc-tile-summary">Üniversitelerde mobbing yalnızca üst–ast hiyerarşisiyle sınırlı değildir. Öğrenci toplulukları, proje takımları, laboratuvar grupları ve çevrim içi mesajlaşma kanallarında yatay veya kıdem…</p><span class="doc-tile-path">vaka-taksonomisi/akran-ve-dijital-zorbalik.md</span></a>
+<a class="doc-tile" href="vaka-taksonomisi/idari-surecler.html"><span class="doc-tile-cat">Vaka Taksonomisi</span><span class="doc-tile-title">İdari Süreçler ve Kurumsal Yapı Örüntüleri (ID)</span><p class="doc-tile-summary">Bu dosya idari personel, sözleşmeli/kısmi zamanlı çalışanlar, bursiyerler ve öğrencilerle kurum arasındaki bürokratik süreçlerde görülen yapısal yıldırma örüntülerini kapsar. Kodlama…</p><span class="doc-tile-path">vaka-taksonomisi/idari-surecler.md</span></a>
+<a class="doc-tile" href="vaka-taksonomisi/ogrenci-akademisyen.html"><span class="doc-tile-cat">Vaka Taksonomisi</span><span class="doc-tile-title">Öğrenci–Akademisyen Ekseni Örüntüleri (OA)</span><p class="doc-tile-summary">Bu dosya lisans ve lisansüstü eğitimde akademik otorite ile değerlendirme gücünün kötüye kullanımına dair anonimleştirilmiş yapısal örüntüleri içerir. Kodlama ve yöntem açıklaması için Vaka…</p><span class="doc-tile-path">vaka-taksonomisi/ogrenci-akademisyen.md</span></a>
+</div></section>
+<section class="cat-section" data-cat-section="hukuki-ve-idari-rehber"><h2>Hukuki ve İdari Rehber <span class="cat-count">3</span></h2><div class="doc-grid">
+<a class="doc-tile" href="hukuki-ve-idari-rehber/basvuru-yol-haritasi.html"><span class="doc-tile-cat">Hukuki ve İdari Rehber</span><span class="doc-tile-title">Kademeli Başvuru Yol Haritası</span><p class="doc-tile-summary">Kurum içi başvurudan sonuç alınamadığında, cevapsız bırakıldığında veya çıkar çatışması şüphesi bulunduğunda statüye göre değerlendirilebilecek kanallar:</p><span class="doc-tile-path">hukuki-ve-idari-rehber/basvuru-yol-haritasi.md</span></a>
+<a class="doc-tile" href="hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html"><span class="doc-tile-cat">Hukuki ve İdari Rehber</span><span class="doc-tile-title">Hukuka Uygun Delil, Kayıt ve KVKK Rehberi</span><p class="doc-tile-summary">Mobbing iddialarında en kritik darboğazlardan biri ispat güçlüğüdür. Ancak ispat çabası sırasında hukuka aykırı yöntemlere başvurmak, mağdurun kendisini ceza veya KVKK sorumluluğuyla karşı…</p><span class="doc-tile-path">hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.md</span></a>
+<a class="doc-tile" href="hukuki-ve-idari-rehber/mevzuat-ozeti.html"><span class="doc-tile-cat">Hukuki ve İdari Rehber</span><span class="doc-tile-title">Statüye Göre Güncel Mevzuat Özeti</span><p class="doc-tile-summary">Somut olaydaki fiilin ağırlığına ve niteliğine göre gündeme gelebilecek başlıca maddeler:</p><span class="doc-tile-path">hukuki-ve-idari-rehber/mevzuat-ozeti.md</span></a>
+</div></section>
+<section class="cat-section" data-cat-section="cozum-tasarimlari"><h2>Çözüm Tasarımları <span class="cat-count">5</span></h2><div class="doc-grid">
+<a class="doc-tile" href="cozum-tasarimlari/acik-kaynak-arsiv-protokolu.html"><span class="doc-tile-cat">Çözüm Tasarımları</span><span class="doc-tile-title">Açık Kaynak Bölüm ve Topluluk Arşiv Protokolü</span><p class="doc-tile-summary">Devrecilik ve kaynak tekelini (AD-01, AD-02) kırmanın en pratik yollarından biri, kapalı mesajlaşma gruplarında dolaşan bilgiyi herkesin eşit erişebildiği, sürüm kontrollü ve gönüllü…</p><span class="doc-tile-path">cozum-tasarimlari/acik-kaynak-arsiv-protokolu.md</span></a>
+<a class="doc-tile" href="cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html"><span class="doc-tile-cat">Çözüm Tasarımları</span><span class="doc-tile-title">Eş-Danışmanlık ve Sürtünmesiz Danışman Değişikliği Protokolü</span><p class="doc-tile-summary">Lisansüstü eğitimde öğrencinin araştırma konusu, laboratuvar erişimi, yayın onayı ve mezuniyet sürecinin tek bir kişiye kilitlenmesi (OA-02, OA-05, OA-06) en yüksek çıkış maliyetli yapısal…</p><span class="doc-tile-path">cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.md</span></a>
+<a class="doc-tile" href="cozum-tasarimlari/ombudsmanlik-modeli.html"><span class="doc-tile-cat">Çözüm Tasarımları</span><span class="doc-tile-title">Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli</span><p class="doc-tile-summary">Mevcut disiplin ve etik süreçleri çoğu zaman hiyerarşik yapıya gömülü olduğundan çıkar çatışması riskini artırır. Bu belge, üniversitelerin mevcut idari yapıları içinde uyarlayabileceği…</p><span class="doc-tile-path">cozum-tasarimlari/ombudsmanlik-modeli.md</span></a>
+<a class="doc-tile" href="cozum-tasarimlari/seffaf-degerlendirme-rubrigi.html"><span class="doc-tile-cat">Çözüm Tasarımları</span><span class="doc-tile-title">Şeffaf Değerlendirme Rubriği ve İtiraz Protokolü</span><p class="doc-tile-summary">Keyfi ve gerekçesiz notlandırma (OA-01), akademik gücü en görünmez biçimde kötüye kullanmaya açık alanlardan biridir. Bu model, değerlendirme ölçütlerini dönem başında açık, ölçülebilir ve…</p><span class="doc-tile-path">cozum-tasarimlari/seffaf-degerlendirme-rubrigi.md</span></a>
+<a class="doc-tile" href="cozum-tasarimlari/topluluk-davranis-kurallari.html"><span class="doc-tile-cat">Çözüm Tasarımları</span><span class="doc-tile-title">Öğrenci Toplulukları ve Proje Takımları için Davranış Kuralları (Örnek Şablon)</span><p class="doc-tile-summary">Bu metin, öğrenci kulüpleri, laboratuvar ekipleri ve yarışma takımlarının kendi tüzüklerine doğrudan uyarlayabileceği kısa ve uygulanabilir bir davranış çerçevesi sunar (AD-01, AD-03,…</p><span class="doc-tile-path">cozum-tasarimlari/topluluk-davranis-kurallari.md</span></a>
+</div></section>
+<section class="cat-section" data-cat-section="araclar-ve-sablonlar"><h2>Araçlar ve Şablonlar <span class="cat-count">9</span></h2><div class="doc-grid">
+<a class="doc-tile" href="araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.html"><span class="doc-tile-cat">Araçlar ve Şablonlar</span><span class="doc-tile-title">Açık Veri Şemaları ve İklim Anketi Hesaplayıcısı</span><p class="doc-tile-summary">Bu dizin, Anonim Kampüs İklim Anketi ile Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli belgelerini doğrudan çalıştırılabilir veri şemalarına, tamamen kurgusal/anonim örnek dosyalara ve sıfır…</p><span class="doc-tile-path">araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.md</span></a>
+<a class="doc-tile" href="araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.html"><span class="doc-tile-cat">Araçlar ve Şablonlar</span><span class="doc-tile-title">Danışman–Öğrenci Çalışma ve Beklenti Mutabakatı</span><p class="doc-tile-summary">İlgili çerçeve ve çözüm belgeleri: Uluslararası Modeller ve Kıyaslama · Eş-Danışmanlık ve Sürtünmesiz Değişiklik Protokolü · Lisansüstü ve Araştırma Görevlisi Raporu · Öğrenci–Akademisyen…</p><span class="doc-tile-path">araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.md</span></a>
+<a class="doc-tile" href="araclar-ve-sablonlar/dilekce-iskeletleri.html"><span class="doc-tile-cat">Araçlar ve Şablonlar</span><span class="doc-tile-title">Kurumsal Başvuru ve Dilekçe İskeletleri</span><p class="doc-tile-summary">Kurumsal Başvuru ve Dilekçe İskeletleri</p><span class="doc-tile-path">araclar-ve-sablonlar/dilekce-iskeletleri.md</span></a>
+<a class="doc-tile" href="araclar-ve-sablonlar/dogrulama-araclari/README.html"><span class="doc-tile-cat">Araçlar ve Şablonlar</span><span class="doc-tile-title">Doğrulama Araçları</span><p class="doc-tile-summary">Bu dizin, akademik-ayna deposunun gizlilik, adlandırma ve bağlantı bütünlüğünü koruyan sıfır bağımlılıklı teknik kontrol araçlarını içerir.</p><span class="doc-tile-path">araclar-ve-sablonlar/dogrulama-araclari/README.md</span></a>
+<a class="doc-tile" href="araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.html"><span class="doc-tile-cat">Araçlar ve Şablonlar</span><span class="doc-tile-title">Pratik İletişim, Yazılı Teyit ve Sınır Koyma Şablonları</span><p class="doc-tile-summary">Kullanım amacı: Sözlü olarak talep edilen yeni görev, tez/proje yön değişikliği veya teslim tarihi güncellemesini karşılıklı netlik sağlamak için yazılı kayda geçirmek.</p><span class="doc-tile-path">araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.md</span></a>
+<a class="doc-tile" href="araclar-ve-sablonlar/kampus-iklim-anketi.html"><span class="doc-tile-cat">Araçlar ve Şablonlar</span><span class="doc-tile-title">Anonim Kampüs İklim Anketi (Erken Uyarı Aracı)</span><p class="doc-tile-summary">Tekil ihbar kanalları misilleme kaygısı nedeniyle çoğu zaman yetersiz kalır (R1 Suskunluk Sarmalı). Bu anket, bireyleri değil birimlerdeki yapısal risk eğilimlerini görünür kılmak için…</p><span class="doc-tile-path">araclar-ve-sablonlar/kampus-iklim-anketi.md</span></a>
+<a class="doc-tile" href="araclar-ve-sablonlar/olay-gunlugu-sablonu.html"><span class="doc-tile-cat">Araçlar ve Şablonlar</span><span class="doc-tile-title">Olay Günlüğü Şablonu</span><p class="doc-tile-summary">Doldurulmuş kayıtların hukuki kullanımı ve gizlilik sınırları için Delil ve KVKK Rehberi belgesini inceleyin.</p><span class="doc-tile-path">araclar-ve-sablonlar/olay-gunlugu-sablonu.md</span></a>
+<a class="doc-tile" href="araclar-ve-sablonlar/ornek-universite-yonergesi.html"><span class="doc-tile-cat">Araçlar ve Şablonlar</span><span class="doc-tile-title">Yükseköğretim Kurumlarında Psikolojik Tacizi (Mobbing) Önleme, Destek ve Bağımsız Ombudsmanlık Yönergesi (Örnek Senato Taslağı)</span><p class="doc-tile-summary">MADDE 1 – (1) Bu Yönergenin amacı; [Üniversite Adı] bünyesinde insan onuruna saygılı, eşitlikçi, güvenli ve kapsayıcı bir eğitim, araştırma ve çalışma ortamı oluşturmak; psikolojik taciz…</p><span class="doc-tile-path">araclar-ve-sablonlar/ornek-universite-yonergesi.md</span></a>
+<a class="doc-tile" href="araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.html"><span class="doc-tile-cat">Araçlar ve Şablonlar</span><span class="doc-tile-title">Proje Yazarlık, Katkı ve Veri Erişim Protokolü</span><p class="doc-tile-summary">İlgili çerçeve ve çözüm belgeleri: Uluslararası Modeller ve Kıyaslama · Eş-Danışmanlık ve Sürtünmesiz Değişiklik Protokolü · Öğrenci–Akademisyen Vaka Taksonomisi · Akademisyen–Akademisyen…</p><span class="doc-tile-path">araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md</span></a>
+</div></section>
+<section class="cat-section" data-cat-section="arastirmalar"><h2>Araştırmalar ve Analizler <span class="cat-count">13</span></h2><div class="doc-grid">
+<a class="doc-tile" href="arastirmalar/README.html"><span class="doc-tile-cat">Araştırmalar ve Analizler</span><span class="doc-tile-title">Kapsamlı Araştırma Raporları (arastirmalar/)</span><p class="doc-tile-summary">Bu dizin, akademik-ayna projesinin kanıt temelini oluşturan 12 derinlemesine araştırma raporunu içerir. Tüm raporlar birincil resmî portallar, hakemli yayınlar, yüksek yargı kararları ve…</p><span class="doc-tile-path">arastirmalar/README.md</span></a>
+<a class="doc-tile" href="arastirmalar/akran-ve-dijital-zorbalik-raporu.html"><span class="doc-tile-cat">Araştırmalar ve Analizler</span><span class="doc-tile-title">Üniversitelerde Akran Zorbalığı, Devrecilik ve Dijital/Siber Zorbalık Araştırma Raporu</span><p class="doc-tile-summary">Yükseköğretimde psikolojik taciz ve zorbalık, yalnızca üst–ast (öğretim elemanı–öğrenci veya idari hiyerarşi) ilişkileriyle sınırlı değildir. Öğrenci toplulukları, proje/yarışma takımları,…</p><span class="doc-tile-path">arastirmalar/akran-ve-dijital-zorbalik-raporu.md</span></a>
+<a class="doc-tile" href="arastirmalar/disiplin-bazli-risk-analizleri.html"><span class="doc-tile-cat">Araştırmalar ve Analizler</span><span class="doc-tile-title">Türkiye Yükseköğretiminde Disiplin Bazlı Akademik Mobbing Risk Analizleri</span><p class="doc-tile-summary">Üniversitelerde psikolojik taciz (mobbing) ve güç kötüye kullanımı yalnızca bireylerin kişilik özelliklerinden değil, her akademik alanın üretim biçimi, değerlendirme yöntemi, hiyerarşi…</p><span class="doc-tile-path">arastirmalar/disiplin-bazli-risk-analizleri.md</span></a>
+<a class="doc-tile" href="arastirmalar/kdk-ve-tihek-emsal-kararlari.html"><span class="doc-tile-cat">Araştırmalar ve Analizler</span><span class="doc-tile-title">Kamu Denetçiliği Kurumu (KDK) ve TİHEK Emsal Kararları, İspat Standartları ve Rehberler Raporu</span><p class="doc-tile-summary">Türkiye&#x27;de yükseköğretim kurumları ve kamu/işyeri bağlamında yıldırma (mobbing), ayrımcılık ve usulsüz idari süreç iddialarının yargı dışı bağımsız denetim mercileri arasında Kamu…</p><span class="doc-tile-path">arastirmalar/kdk-ve-tihek-emsal-kararlari.md</span></a>
+<a class="doc-tile" href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html"><span class="doc-tile-cat">Araştırmalar ve Analizler</span><span class="doc-tile-title">Türkiye&#x27;de Lisansüstü Öğrenciler, 50/d ve 33/a Araştırma Görevlileri ile Proje Bursiyerlerinde Yapısal Mobbing Riskleri</span><p class="doc-tile-summary">Yükseköğretimde erken kariyer araştırmacıları — lisansüstü öğrenciler, 2547 sayılı Yükseköğretim Kanunu&#x27;nun 50/d ve 33/a maddeleri kapsamındaki araştırma görevlileri ile TÜBİTAK/BAP proje…</p><span class="doc-tile-path">arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md</span></a>
+<a class="doc-tile" href="arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.html"><span class="doc-tile-cat">Araştırmalar ve Analizler</span><span class="doc-tile-title">Ölçüm Metodolojisi, k-Anonimlik Gizlilik Standardı ve Yıllık Şeffaflık Raporu Açık Veri Şeması</span><p class="doc-tile-summary">Mevcut kampüs iklim anketi, 5 boyutlu (A–E) ve 25 kapalı uçlu 5&#x27;li Likert maddesi ile 3 isteğe bağlı açık uçlu yapısal sorudan oluşan bir erken uyarı aracıdır. Bu havuzun kurumsal karar…</p><span class="doc-tile-path">arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md</span></a>
+<a class="doc-tile" href="arastirmalar/politika-ve-mevzuat-reform-onerileri.html"><span class="doc-tile-cat">Araştırmalar ve Analizler</span><span class="doc-tile-title">Türkiye&#x27;de Yükseköğretimde Mobbingle Mücadele: Güncel Mevzuat Boşlukları ve Aktör Bazlı Politika Reformu Önerileri</span><p class="doc-tile-summary">Türkiye&#x27;de yükseköğretim kurumları; akademik unvan hiyerarşisi, tekil danışmanlık/jüri bağımlılığı, süreli kadro ve sözleşme rejimleri ile kurum içi disiplin yapısının aynı elde toplanması…</p><span class="doc-tile-path">arastirmalar/politika-ve-mevzuat-reform-onerileri.md</span></a>
+<a class="doc-tile" href="arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.html"><span class="doc-tile-cat">Araştırmalar ve Analizler</span><span class="doc-tile-title">Akademik Mobbing: Ölçüm Ölçekleri, Bireysel Etkiler ve Kurumsal/Makroekonomik Maliyetler</span><p class="doc-tile-summary">Akademik mobbing (psikolojik taciz/yıldırma ve istismarcı süpervizyon), bireysel bir &quot;iletişim anlaşmazlığı&quot; değil; hiyerarşik güç asimetrisi, güvencesiz sözleşmeler ve kapalı denetim…</p><span class="doc-tile-path">arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.md</span></a>
+<a class="doc-tile" href="arastirmalar/turkiye-akademik-literatur-taramasi.html"><span class="doc-tile-cat">Araştırmalar ve Analizler</span><span class="doc-tile-title">Türkiye&#x27;deki Üniversitelerde Mobbing: Doğrulanmış Akademik Literatür Taraması</span><p class="doc-tile-summary">Bu literatür taraması, Türkiye&#x27;deki yükseköğretim kurumlarında psikolojik taciz (mobbing / işyerinde yıldırma) olgusunu dört temel paydaş ekseninde ampirik, metodolojik ve kurumsal…</p><span class="doc-tile-path">arastirmalar/turkiye-akademik-literatur-taramasi.md</span></a>
+<a class="doc-tile" href="arastirmalar/turkiye-universite-politika-ve-birimleri.html"><span class="doc-tile-cat">Araştırmalar ve Analizler</span><span class="doc-tile-title">Türkiye&#x27;deki Üniversitelerde Psikolojik Taciz (Mobbing) ile Mücadele Politikaları, Birimleri ve Yapısal Kıyaslama Raporu</span><p class="doc-tile-summary">Üniversite yönergeleri çoğunlukla aşağıdaki ulusal mevzuat ve politika belgelerine dayanılarak hazırlanmaktadır:</p><span class="doc-tile-path">arastirmalar/turkiye-universite-politika-ve-birimleri.md</span></a>
+<a class="doc-tile" href="arastirmalar/uluslararasi-modeller-ve-kiyaslama.html"><span class="doc-tile-cat">Araştırmalar ve Analizler</span><span class="doc-tile-title">Yükseköğretimde Mobbing Önleme ve Bağımsız Ombudsmanlık: Uluslararası Modeller ve Türkiye (2547 / YÖK) Uyarlama Raporu</span><p class="doc-tile-summary">Uluslararası yükseköğretim uygulamaları, mobbing ve güç suistimalini yalnızca bireysel bir disiplin sorunu olarak değil; yönetişim, araştırma bütünlüğü ve kurumsal güvenlik sorunu olarak…</p><span class="doc-tile-path">arastirmalar/uluslararasi-modeller-ve-kiyaslama.md</span></a>
+<a class="doc-tile" href="arastirmalar/yargi-kararlari-ve-ictihat-analizi.html"><span class="doc-tile-cat">Araştırmalar ve Analizler</span><span class="doc-tile-title">Türkiye&#x27;de Yükseköğretim ve İşyerinde Mobbing: Doğrulanmış Yargı Kararları ve İçtihat Analizi</span><p class="doc-tile-summary">Bu analiz, Türkiye&#x27;de yükseköğretim kurumları ve genel çalışma hayatında psikolojik taciz (mobbing) iddialarına ilişkin Anayasa Mahkemesi (AYM), Danıştay (2. Daire, 8. Daire ve İDDK),…</p><span class="doc-tile-path">arastirmalar/yargi-kararlari-ve-ictihat-analizi.md</span></a>
+<a class="doc-tile" href="arastirmalar/zaman-cizelgesi-ve-donum-noktalari.html"><span class="doc-tile-cat">Araştırmalar ve Analizler</span><span class="doc-tile-title">Türkiye Yükseköğretiminde Mobbingle Mücadele: Doğrulanmış Mevzuat ve Dönüm Noktaları Zaman Çizelgesi (1981–2026)</span><p class="doc-tile-summary">Bu 45 yıllık çizgi üç belirgin dönüşümü görünür kılar:</p><span class="doc-tile-path">arastirmalar/zaman-cizelgesi-ve-donum-noktalari.md</span></a>
+</div></section>
+<section class="cat-section" data-cat-section="saha-istihbarati"><h2>Saha İstihbaratı <span class="cat-count">9</span></h2><div class="doc-grid">
+<a class="doc-tile" href="saha-istihbarati/README.html"><span class="doc-tile-cat">Saha İstihbaratı</span><span class="doc-tile-title">Saha İstihbaratı, Şikâyet Analizi ve Veri Değerlendirme Sentezi (saha-istihbarati/)</span><p class="doc-tile-summary">Bu dizin, Türkiye&#x27;deki üniversitelerde mobbing üzerine kamuya açık resmî şikâyet istatistiklerini, basına ve TBMM/yargı kayıtlarına yansımış yaşanmış vakaları, anonimleştirilmiş…</p><span class="doc-tile-path">saha-istihbarati/README.md</span></a>
+<a class="doc-tile" href="saha-istihbarati/akademisyen-ve-asistan-tanikliklari.html"><span class="doc-tile-cat">Saha İstihbaratı</span><span class="doc-tile-title">Akademisyen ve Asistan Tanıklıkları: Sendika, TTB ve Mesleki Saha Raporlarından Yıldırma Taktikleri</span><p class="doc-tile-summary">2547 sayılı Yükseköğretim Kanunu&#x27;nun 13/b-4 maddesi rektörlere, gerekli gördüğü hallerde üniversite içindeki birimler arasında öğretim elemanı ve idari personel görevlendirme yetkisi tanır.…</p><span class="doc-tile-path">saha-istihbarati/akademisyen-ve-asistan-tanikliklari.md</span></a>
+<a class="doc-tile" href="saha-istihbarati/basina-yansimis-vakalar-analizi.html"><span class="doc-tile-cat">Saha İstihbaratı</span><span class="doc-tile-title">Basına, TBMM Kayıtlarına ve Meslek Örgütü Açıklamalarına Yansımış Üniversite Mobbing Vakaları: Yapısal Analiz Raporu</span><p class="doc-tile-summary">Vaka analizleri, bu deponun anonim taksonomi standardı (vaka-taksonomisi/README.md) ile uyumlu dört ilişki ekseni üzerinden etiketlenmiştir:</p><span class="doc-tile-path">saha-istihbarati/basina-yansimis-vakalar-analizi.md</span></a>
+<a class="doc-tile" href="saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.html"><span class="doc-tile-cat">Saha İstihbaratı</span><span class="doc-tile-title">Mobbing Başvurularında Başarı ve Başarısızlık Otopsisi: Üniversite Kurulları, KDK, TİHEK ve Yargı Mercileri</span><p class="doc-tile-summary">Türkiye&#x27;de yükseköğretim kurumları ve genel çalışma hayatında psikolojik taciz (mobbing) başvurularının önemli bir bölümü, olayın yaşanıp yaşanmadığı tartışılmadan usul aşamasında elenir;…</p><span class="doc-tile-path">saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.md</span></a>
+<a class="doc-tile" href="saha-istihbarati/dijital-sikayet-ve-kampus-dinamikleri.html"><span class="doc-tile-cat">Saha İstihbaratı</span><span class="doc-tile-title">Dijital Şikâyet, İtiraf Sayfaları ve Kampüs Dinamikleri: Türkiye Saha İstihbarat Raporu</span><p class="doc-tile-summary">Türkiye&#x27;deki yükseköğretim ekosisteminde öğrenci şikâyetlerinin ve kampüs gerilimlerinin yönü, geleneksel resmî başvuru kanallarından (dekanlık, rektörlük, öğrenci işleri, etik kurullar)…</p><span class="doc-tile-path">saha-istihbarati/dijital-sikayet-ve-kampus-dinamikleri.md</span></a>
+<a class="doc-tile" href="saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.html"><span class="doc-tile-cat">Saha İstihbaratı</span><span class="doc-tile-title">Üniversitelerde İdari Personel ve Kırılgan Gruplar: Şikâyet Örüntüleri, Sendika/Rapor Bulguları ve Korunma Açıkları</span><p class="doc-tile-summary">akademik-ayna deposunun mevcut belgeleri güçlü bir biçimde akademik hiyerarşi (OA, AA), lisansüstü/50/d kırılganlığı ve akran/dijital zorbalık (AD) eksenlerine odaklanmaktadır. Buna…</p><span class="doc-tile-path">saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.md</span></a>
+<a class="doc-tile" href="saha-istihbarati/ogrenci-sikayet-ve-yorum-analizi.html"><span class="doc-tile-cat">Saha İstihbaratı</span><span class="doc-tile-title">Açık Platformlarda Öğrenci Şikâyet ve Yorum Analizi (Saha İstihbaratı Raporu)</span><p class="doc-tile-summary">Saha taraması aşağıdaki kamusal kaynak kümelerinde yürütülmüştür:</p><span class="doc-tile-path">saha-istihbarati/ogrenci-sikayet-ve-yorum-analizi.md</span></a>
+<a class="doc-tile" href="saha-istihbarati/resmi-sikayet-istatistikleri.html"><span class="doc-tile-cat">Saha İstihbaratı</span><span class="doc-tile-title">Türkiye&#x27;de Mobbing ve Yükseköğretim Şikâyetlerine İlişkin Doğrulanmış Resmî İstatistikler</span><p class="doc-tile-summary">Baz dönem: 19 Mart 2011–30 Kasım 2024 (toplam 144.392 başvuru) ve 2022–2024 dönemi resmî açıklamaları.</p><span class="doc-tile-path">saha-istihbarati/resmi-sikayet-istatistikleri.md</span></a>
+<a class="doc-tile" href="saha-istihbarati/saha-anketleri-ve-nicel-bulgular.html"><span class="doc-tile-cat">Saha İstihbaratı</span><span class="doc-tile-title">Türkiye&#x27;de Üniversiteler ve Akademide Mobbing: Doğrulanmış Nicel Saha Anketleri ve Yaygınlık Bulguları</span><p class="doc-tile-summary">Türkiye&#x27;de yükseköğretim ve bağlantılı akademik/eğitim/sağlık ortamlarında ölçülen mobbing yaygınlığı, kullanılan örneklem çerçevesi ve ölçüm yöntemine göre dramatik biçimde değişmektedir:</p><span class="doc-tile-path">saha-istihbarati/saha-anketleri-ve-nicel-bulgular.md</span></a>
+</div></section>
+<section class="cat-section" data-cat-section="rol-rehberleri"><h2>Rol Rehberleri <span class="cat-count">6</span></h2><div class="doc-grid">
+<a class="doc-tile" href="rol-rehberleri/README.html"><span class="doc-tile-cat">Rol Rehberleri</span><span class="doc-tile-title">Rol Bazlı Saha Rehberleri</span><p class="doc-tile-summary">Akademik mobbing, haksız değerlendirme, kapsam dışı iş yükü ve akran/dijital zorbalık; üniversite içindeki konumunuza (statünüze) göre farklı riskler, farklı başvuru yolları ve farklı…</p><span class="doc-tile-path">rol-rehberleri/README.md</span></a>
+<a class="doc-tile" href="rol-rehberleri/akademisyen-ve-idari-personel-rehberi.html"><span class="doc-tile-cat">Rol Rehberleri</span><span class="doc-tile-title">Akademisyen ve İdari Personel İçin Saha Rehberi</span><p class="doc-tile-summary">Bu belge; devlet veya vakıf üniversitelerinde görev yapan öğretim üyeleri, öğretim görevlileri, araştırma görevlileri, kadrolu/sözleşmeli idari ve destek personeli ile proje bursiyerleri…</p><span class="doc-tile-path">rol-rehberleri/akademisyen-ve-idari-personel-rehberi.md</span></a>
+<a class="doc-tile" href="rol-rehberleri/lisans-ogrencisi-rehberi.html"><span class="doc-tile-cat">Rol Rehberleri</span><span class="doc-tile-title">Lisans Öğrencisi Saha Rehberi</span><p class="doc-tile-summary">Lisans eğitimi; sınav ve proje değerlendirmeleri, sınıf içi iletişim, öğrenci toplulukları, burs süreçleri ve kapalı mesajlaşma gruplarının kesiştiği yoğun bir alandır. Bu rehber,…</p><span class="doc-tile-path">rol-rehberleri/lisans-ogrencisi-rehberi.md</span></a>
+<a class="doc-tile" href="rol-rehberleri/lisansustu-ve-arastirma-gorevlisi-rehberi.html"><span class="doc-tile-cat">Rol Rehberleri</span><span class="doc-tile-title">Lisansüstü Öğrenci, Araştırma Görevlisi ve Bursiyer Saha Rehberi</span><p class="doc-tile-summary">Tezli yüksek lisans/doktora öğrencileri, 50/d ve 33/a araştırma görevlileri ile TÜBİTAK/BAP proje bursiyerleri; aynı araştırma ortamında çalışsa da farklı iş güvencesi, sigorta ve…</p><span class="doc-tile-path">rol-rehberleri/lisansustu-ve-arastirma-gorevlisi-rehberi.md</span></a>
+<a class="doc-tile" href="rol-rehberleri/tanik-ve-destekci-rehberi.html"><span class="doc-tile-cat">Rol Rehberleri</span><span class="doc-tile-title">Tanık, Meslektaş ve Destekçi İçin Saha Rehberi</span><p class="doc-tile-summary">Yükseköğretim kurumlarında psikolojik taciz ve dışlama örüntüleri çoğu zaman yalnızca fail ile mağdur arasında değil, sessiz kalan çevrenin yarattığı iklim içinde sürer. Tanıkların sessiz…</p><span class="doc-tile-path">rol-rehberleri/tanik-ve-destekci-rehberi.md</span></a>
+<a class="doc-tile" href="rol-rehberleri/yonetici-ve-bolum-baskani-rehberi.html"><span class="doc-tile-cat">Rol Rehberleri</span><span class="doc-tile-title">Yönetici, Bölüm Başkanı ve Ekip Lideri İçin Saha Rehberi</span><p class="doc-tile-summary">2025/3 sayılı Cumhurbaşkanlığı Genelgesi (6 Mart 2025, Resmî Gazete s. 32833) psikolojik tacizin önlenmesini öncelikle işveren ve yöneticilerin sorumluluğu olarak tanımlamaktadır.…</p><span class="doc-tile-path">rol-rehberleri/yonetici-ve-bolum-baskani-rehberi.md</span></a>
+</div></section>
+<section class="cat-section" data-cat-section="egitim-ve-atolye"><h2>Eğitim ve Atölye <span class="cat-count">4</span></h2><div class="doc-grid">
+<a class="doc-tile" href="egitim-ve-atolye/README.html"><span class="doc-tile-cat">Eğitim ve Atölye</span><span class="doc-tile-title">Eğitim ve Atölye Müfredatı (akademik-ayna)</span><p class="doc-tile-summary">Bu dizin, üniversite kampüslerinde psikolojik taciz (mobbing), devrecilik, dijital dışlama ve güç asimetrisine bağlı riskleri önlemek ve güvenli müdahale becerisi kazandırmak için…</p><span class="doc-tile-path">egitim-ve-atolye/README.md</span></a>
+<a class="doc-tile" href="egitim-ve-atolye/etik-mentorluk-ve-danismanlik-modulu.html"><span class="doc-tile-cat">Eğitim ve Atölye</span><span class="doc-tile-title">Etik Mentorluk, Şeffaf Değerlendirme ve Danışmanlık Modülü (90 Dakika)</span><p class="doc-tile-summary">Bu atölye; öğretim elemanları, tez danışmanları, proje ve laboratuvar yürütücülerinin yüksek akademik standardı korurken güç asimetrisine bağlı mobbing ve etik ihlal risklerini azaltan…</p><span class="doc-tile-path">egitim-ve-atolye/etik-mentorluk-ve-danismanlik-modulu.md</span></a>
+<a class="doc-tile" href="egitim-ve-atolye/oryantasyon-hak-ve-sinir-modulu.html"><span class="doc-tile-cat">Eğitim ve Atölye</span><span class="doc-tile-title">Oryantasyon: Hak ve Sınır Modülü (60 Dakika)</span><p class="doc-tile-summary">Bu modül, üniversiteye yeni başlayan lisans/lisansüstü birinci sınıf ve yatay geçiş öğrencilerinin ilk haftalarda akademik haklarını, sağlıklı sınırlarını, dijital güvenlik ilkelerini ve…</p><span class="doc-tile-path">egitim-ve-atolye/oryantasyon-hak-ve-sinir-modulu.md</span></a>
+<a class="doc-tile" href="egitim-ve-atolye/seyirci-mudahale-atolyesi.html"><span class="doc-tile-cat">Eğitim ve Atölye</span><span class="doc-tile-title">Seyirci Müdahale Atölyesi: 5D Modeli ve 8 Rol Yapma Senaryosu</span><p class="doc-tile-summary">Zorbalık, devrecilik ve dışlama çoğu zaman aktif faillerden çok, sessiz kalan çoğunluğun &quot;ne yapacağını bilememesi&quot; ve misilleme kaygısıyla sürer. Bu atölye, katılımcılara kanıta dayalı 5D…</p><span class="doc-tile-path">egitim-ve-atolye/seyirci-mudahale-atolyesi.md</span></a>
+</div></section>
+<section class="cat-section" data-cat-section="uygulama-rehberleri"><h2>Uygulama Rehberleri <span class="cat-count">5</span></h2><div class="doc-grid">
+<a class="doc-tile" href="uygulama-rehberleri/README.html"><span class="doc-tile-cat">Uygulama Rehberleri</span><span class="doc-tile-title">akademik-ayna Kurumsal ve Akademik Uygulama Rehberleri</span><p class="doc-tile-summary">Bu dizin, akademik-ayna kapsamındaki analizleri, çözüm tasarımlarını ve hukuki/ölçüm araçlarını kampüste doğrudan uygulanabilir adım adım kılavuzlara dönüştürür. Belgeler; üniversite üst…</p><span class="doc-tile-path">uygulama-rehberleri/README.md</span></a>
+<a class="doc-tile" href="uygulama-rehberleri/bolum-ve-enstitu-pilot-uygulama-kilavuzu.html"><span class="doc-tile-cat">Uygulama Rehberleri</span><span class="doc-tile-title">Bölüm ve Enstitü Pilot Uygulama Kılavuzu (14 Hafta / 1 Akademik Dönem)</span><p class="doc-tile-summary">Bu kılavuz, tek bir bölümde veya lisansüstü enstitüde büyük bir yeniden yapılanma ya da ek bütçe gerektirmeden 1 akademik dönemlik (14 hafta) önleyici şeffaflık ve iklim iyileştirme…</p><span class="doc-tile-path">uygulama-rehberleri/bolum-ve-enstitu-pilot-uygulama-kilavuzu.md</span></a>
+<a class="doc-tile" href="uygulama-rehberleri/kriz-ve-basvuru-akisi-protokolu.html"><span class="doc-tile-cat">Uygulama Rehberleri</span><span class="doc-tile-title">Kampüs Ombudsmanlığı ve Destek Birimi Kriz ve Başvuru Akışı Protokolü (0–180. Gün SOP)</span><p class="doc-tile-summary">Bu Standart İşletim Prosedürü (SOP); bağımsız kampüs ombudsmanı veya destek birimi görevlilerinin bir başvuruyu aldığı ilk günden (Gün 0) 180. gün misilleme kontrol takibi ve yıllık anonim…</p><span class="doc-tile-path">uygulama-rehberleri/kriz-ve-basvuru-akisi-protokolu.md</span></a>
+<a class="doc-tile" href="uygulama-rehberleri/ogrenci-kulubu-kurulum-kiti.html"><span class="doc-tile-cat">Uygulama Rehberleri</span><span class="doc-tile-title">Öğrenci Kulübü, Proje Takımı ve Laboratuvar Grubu Kurulum Kiti</span><p class="doc-tile-summary">Bu uygulama rehberi; öğrenci kulüpleri, yarışma/proje takımları ve laboratuvar gruplarının devrecilik, kaynak tekeli, dijital hedef gösterme ve keyfî görev dağılımını (AD-01, AD-02, AD-03,…</p><span class="doc-tile-path">uygulama-rehberleri/ogrenci-kulubu-kurulum-kiti.md</span></a>
+<a class="doc-tile" href="uygulama-rehberleri/senato-sunum-ve-ikna-paketi.html"><span class="doc-tile-cat">Uygulama Rehberleri</span><span class="doc-tile-title">Üniversite Senatosu ve Mütevelli Heyeti İçin Sunum ve İkna Paketi</span><p class="doc-tile-summary">Bu belge, bir üniversitede önleyici psikolojik taciz (mobbing) politikası, 1 dönemlik bölüm/enstitü pilotu ve bağımsız ombudsmanlık mimarisi için Senato veya Mütevelli Heyeti&#x27;nden karar…</p><span class="doc-tile-path">uygulama-rehberleri/senato-sunum-ve-ikna-paketi.md</span></a>
+</div></section>
+<section class="cat-section" data-cat-section="ornek-vaka-calismalari"><h2>Örnek Vaka Çalışmaları <span class="cat-count">9</span></h2><div class="doc-grid">
+<a class="doc-tile" href="ornek-vaka-calismalari/README.html"><span class="doc-tile-cat">Örnek Vaka Çalışmaları</span><span class="doc-tile-title">Örnek Vaka Çalışmaları (Kurgusal ve Anonim Uçtan Uca Rehberler)</span><p class="doc-tile-summary">Bu dizindeki vakalar tek başına okunabileceği gibi, eğitim atölyelerinde veya bireysel hazırlıkta üç farklı amaçla kullanılabilir:</p><span class="doc-tile-path">ornek-vaka-calismalari/README.md</span></a>
+<a class="doc-tile" href="ornek-vaka-calismalari/vaka-01-lisans-notlandirma-itirazi.html"><span class="doc-tile-cat">Örnek Vaka Çalışmaları</span><span class="doc-tile-title">Vaka 01: Lisans Notlandırma İtirazı ve Mazeret Sınavı Engeli (OA-01 / OA-07)</span><p class="doc-tile-summary">Statü ve kurum: Bir devlet üniversitesinde öğrenim gören lisans öğrencisi (Öğrenci A).</p><span class="doc-tile-path">ornek-vaka-calismalari/vaka-01-lisans-notlandirma-itirazi.md</span></a>
+<a class="doc-tile" href="ornek-vaka-calismalari/vaka-02-doktora-tez-kilidi-ve-danisman-degisikligi.html"><span class="doc-tile-cat">Örnek Vaka Çalışmaları</span><span class="doc-tile-title">Vaka 02: Doktora Tez Kilidi ve Danışman Değişikliği (OA-02 / OA-05)</span><p class="doc-tile-summary">Statü ve kurum: Bir devlet üniversitesinin enstitüsünde kayıtlı doktora öğrencisi (Öğrenci B), aynı zamanda laboratuvar erişimine bağlı araştırma görevlisi.</p><span class="doc-tile-path">ornek-vaka-calismalari/vaka-02-doktora-tez-kilidi-ve-danisman-degisikligi.md</span></a>
+<a class="doc-tile" href="ornek-vaka-calismalari/vaka-03-13b4-gorevlendirme-ve-idari-yargi-suresi.html"><span class="doc-tile-cat">Örnek Vaka Çalışmaları</span><span class="doc-tile-title">Vaka 03: 2547 m. 13/b-4 Görevlendirme ve İdari Yargı Süresi (AA-07)</span><p class="doc-tile-summary">Statü ve kurum: Bir devlet üniversitesinde görev yapan öğretim elemanı (Akademisyen C).</p><span class="doc-tile-path">ornek-vaka-calismalari/vaka-03-13b4-gorevlendirme-ve-idari-yargi-suresi.md</span></a>
+<a class="doc-tile" href="ornek-vaka-calismalari/vaka-04-vakif-universitesi-sozlesme-yenilememe.html"><span class="doc-tile-cat">Örnek Vaka Çalışmaları</span><span class="doc-tile-title">Vaka 04: Vakıf Üniversitesinde Sözleşme Yenilememe — İki Statü, İki Yargı Kolu (ID-01 / AA-06)</span><p class="doc-tile-summary">Aynı kurgusal vakıf üniversitesinde, işleyişle ilgili yazılı itiraz ve etik/idari bildirim yaptıktan sonra benzer biçimde baskı gören ve sözleşmesi yenilenmeyen iki farklı statüdeki çalışan…</p><span class="doc-tile-path">ornek-vaka-calismalari/vaka-04-vakif-universitesi-sozlesme-yenilememe.md</span></a>
+<a class="doc-tile" href="ornek-vaka-calismalari/vaka-05-dogum-izni-sonrasi-dislama.html"><span class="doc-tile-cat">Örnek Vaka Çalışmaları</span><span class="doc-tile-title">Vaka 05: Doğum ve Süt İzni Sonrası Dışlama (AA-08)</span><p class="doc-tile-summary">Statü ve kurum: Bir devlet üniversitesinde görev yapan araştırma görevlisi / öğretim elemanı (Akademisyen E).</p><span class="doc-tile-path">ornek-vaka-calismalari/vaka-05-dogum-izni-sonrasi-dislama.md</span></a>
+<a class="doc-tile" href="ornek-vaka-calismalari/vaka-06-kulup-kliklesmesi-ve-dijital-hedef-gosterme.html"><span class="doc-tile-cat">Örnek Vaka Çalışmaları</span><span class="doc-tile-title">Vaka 06: Kulüp Klikleşmesi ve Dijital Hedef Gösterme (AD-03 / AD-04 / AD-05)</span><p class="doc-tile-summary">Statü ve kurum: Bir üniversitenin öğrenci topluluğunda / proje takımında aktif görev alan lisans öğrencisi (Öğrenci F).</p><span class="doc-tile-path">ornek-vaka-calismalari/vaka-06-kulup-kliklesmesi-ve-dijital-hedef-gosterme.md</span></a>
+<a class="doc-tile" href="ornek-vaka-calismalari/vaka-07-engelli-ogrenci-sinav-uyarlamasi.html"><span class="doc-tile-cat">Örnek Vaka Çalışmaları</span><span class="doc-tile-title">Vaka 07: Engelli Öğrenci Sınav Uyarlaması ve Makul Düzenleme (ID-07)</span><p class="doc-tile-summary">Statü ve kurum: Bir devlet üniversitesinde öğrenim gören engelli lisans öğrencisi (Öğrenci G).</p><span class="doc-tile-path">ornek-vaka-calismalari/vaka-07-engelli-ogrenci-sinav-uyarlamasi.md</span></a>
+<a class="doc-tile" href="ornek-vaka-calismalari/vaka-08-haksiz-yazarlik-ve-etik-kurulu.html"><span class="doc-tile-cat">Örnek Vaka Çalışmaları</span><span class="doc-tile-title">Vaka 08: Haksız Yazarlık ve Bilimsel Araştırma ve Yayın Etiği Kurulu (OA-06 / AA-03)</span><p class="doc-tile-summary">Statü ve kurum: Bir devlet üniversitesinde yüksek lisans öğrencisi / araştırma görevlisi (Araştırmacı H).</p><span class="doc-tile-path">ornek-vaka-calismalari/vaka-08-haksiz-yazarlik-ve-etik-kurulu.md</span></a>
+</div></section>
+<section class="cat-section" data-cat-section="hizli-basvuru-kartlari"><h2>Hızlı Başvuru Kartları <span class="cat-count">11</span></h2><div class="doc-grid">
+<a class="doc-tile" href="hizli-basvuru-kartlari/README.html"><span class="doc-tile-cat">Hızlı Başvuru Kartları</span><span class="doc-tile-title">Hızlı Başvuru Kartları ve Kaynak Haritası</span><p class="doc-tile-summary">Her biri tek A4 sayfasına sığacak yoğunlukta, yazdırılabilir ve doğrudan uygulanabilir 9 rol/statü kartı ile depo içi arama hızını artıran Kaynak Haritası bu dizinde toplanmıştır.</p><span class="doc-tile-path">hizli-basvuru-kartlari/README.md</span></a>
+<a class="doc-tile" href="hizli-basvuru-kartlari/kart-01-lisans-ogrencisi.html"><span class="doc-tile-cat">Hızlı Başvuru Kartları</span><span class="doc-tile-title">Kart 01 — Lisans Öğrencisi (Hızlı Başvuru Kartı)</span><p class="doc-tile-summary">Kimin için: Devlet veya vakıf üniversitesi lisans/ön lisans öğrencileri (OA-01 sınav/rubrik, OA-03 angarya, OA-04 aşağılama, OA-05 burs, AD-01–AD-05 kulüp/devrecilik/ifşa). Genel…</p><span class="doc-tile-path">hizli-basvuru-kartlari/kart-01-lisans-ogrencisi.md</span></a>
+<a class="doc-tile" href="hizli-basvuru-kartlari/kart-02-lisansustu-ve-arastirma-gorevlisi.html"><span class="doc-tile-cat">Hızlı Başvuru Kartları</span><span class="doc-tile-title">Kart 02 — Lisansüstü Öğrenci ve Araştırma Görevlisi (50/d / 33/a)</span><p class="doc-tile-summary">Kimin için: Tezli YL/doktora öğrencileri ile 50/d veya 33/a araştırma görevlileri (OA-02 tez kilidi, OA-03 lab/mesai, OA-05 erişim/burs, OA-06/AA-03 haksız yazarlık, AA-01 kadro/ilan).…</p><span class="doc-tile-path">hizli-basvuru-kartlari/kart-02-lisansustu-ve-arastirma-gorevlisi.md</span></a>
+<a class="doc-tile" href="hizli-basvuru-kartlari/kart-03-devlet-universitesi-akademik-personel.html"><span class="doc-tile-cat">Hızlı Başvuru Kartları</span><span class="doc-tile-title">Kart 03 — Devlet Üniversitesi Akademik Personel</span><p class="doc-tile-summary">Kimin için: Devlet üniversitesinde görevli öğretim üyeleri, öğretim görevlileri ve kadrolu akademik personel (AA-01 kadro/ilan, AA-02 jüri, AA-03 yazarlık, AA-04 orantısız yük, AA-05…</p><span class="doc-tile-path">hizli-basvuru-kartlari/kart-03-devlet-universitesi-akademik-personel.md</span></a>
+<a class="doc-tile" href="hizli-basvuru-kartlari/kart-04-devlet-universitesi-idari-personel.html"><span class="doc-tile-cat">Hızlı Başvuru Kartları</span><span class="doc-tile-title">Kart 04 — Devlet Üniversitesi İdari Personel (4/A, 4/B, 4/D)</span><p class="doc-tile-summary">Kimin için: Devlet üniversitesinde görevli 4/A memur, 4/B sözleşmeli personel ve 4/D sürekli işçiler (ID-01–ID-05: sözleşme/görev belirsizliği, 13/b-4 sürgün, muvafakat/tayin, bürokratik…</p><span class="doc-tile-path">hizli-basvuru-kartlari/kart-04-devlet-universitesi-idari-personel.md</span></a>
+<a class="doc-tile" href="hizli-basvuru-kartlari/kart-05-vakif-universitesi-akademik-personel.html"><span class="doc-tile-cat">Hızlı Başvuru Kartları</span><span class="doc-tile-title">Kart 05 — Vakıf Üniversitesi Akademik Personel</span><p class="doc-tile-summary">Kimin için: Vakıf üniversitelerinde sözleşmeli/kadro görevli öğretim üyeleri, öğretim görevlileri ve araştırma görevlileri. KRİTİK FARK: İş sözleşmeniz bulunsa dahi yargı uyuşmazlıklarında…</p><span class="doc-tile-path">hizli-basvuru-kartlari/kart-05-vakif-universitesi-akademik-personel.md</span></a>
+<a class="doc-tile" href="hizli-basvuru-kartlari/kart-06-vakif-universitesi-idari-destek-personeli.html"><span class="doc-tile-cat">Hızlı Başvuru Kartları</span><span class="doc-tile-title">Kart 06 — Vakıf Üniversitesi İdari ve Destek Personeli</span><p class="doc-tile-summary">Kimin için: Vakıf üniversitelerinde 4857 sayılı İş Kanunu kapsamında bireysel iş sözleşmesiyle çalışan idari, teknik, büro ve destek personeli (ID-01–ID-05, TBK m. 417). KRİTİK FARK:…</p><span class="doc-tile-path">hizli-basvuru-kartlari/kart-06-vakif-universitesi-idari-destek-personeli.md</span></a>
+<a class="doc-tile" href="hizli-basvuru-kartlari/kart-07-bursiyer-ve-kismi-zamanli.html"><span class="doc-tile-cat">Hızlı Başvuru Kartları</span><span class="doc-tile-title">Kart 07 — Proje Bursiyeri ve Kısmi Zamanlı Öğrenci</span><p class="doc-tile-summary">Kimin için: TÜBİTAK/BAP proje bursiyerleri (5510 m. 5/b — 6676 s.K.), bireysel bursiyerler (BİDEB vb.) ve kısmi zamanlı öğrenciler (2547 m. 46). Uluslararası öğrenciyseniz ikamet/çalışma…</p><span class="doc-tile-path">hizli-basvuru-kartlari/kart-07-bursiyer-ve-kismi-zamanli.md</span></a>
+<a class="doc-tile" href="hizli-basvuru-kartlari/kart-08-tanik-ve-destekci.html"><span class="doc-tile-cat">Hızlı Başvuru Kartları</span><span class="doc-tile-title">Kart 08 — Tanık, Meslektaş ve Destekçi (Hızlı Başvuru Kartı)</span><p class="doc-tile-summary">Kimin için: Bir aşağılama, dışlama, kapsam dışı angarya, kulüp devreciliği veya dijital linçe tanıklık eden öğrenci, akademisyen ve idari personel. Temel ilke: Kendini riske atan…</p><span class="doc-tile-path">hizli-basvuru-kartlari/kart-08-tanik-ve-destekci.md</span></a>
+<a class="doc-tile" href="hizli-basvuru-kartlari/kart-09-yonetici-ve-bolum-baskani.html"><span class="doc-tile-cat">Hızlı Başvuru Kartları</span><span class="doc-tile-title">Kart 09 — Yönetici, Bölüm Başkanı ve Birim Lideri</span><p class="doc-tile-summary">Kimin için: Bölüm başkanları, dekanlar, enstitü müdürleri, laboratuvar/proje yürütücüleri ve öğrenci kulübü başkanları. Temel Dayanak: 2025/3 sayılı Cumhurbaşkanlığı Genelgesi önleme…</p><span class="doc-tile-path">hizli-basvuru-kartlari/kart-09-yonetici-ve-bolum-baskani.md</span></a>
+<a class="doc-tile" href="hizli-basvuru-kartlari/kaynak-haritasi.html"><span class="doc-tile-cat">Hızlı Başvuru Kartları</span><span class="doc-tile-title">Kaynak Haritası: &quot;Ne Arıyorsan Oraya Git&quot;</span><p class="doc-tile-summary">Bu dosya, akademik-ayna deposundaki rehber, şablon, mevzuat, içtihat, araştırma ve yönetim belgelerine 46 somut soru/ihtiyaç üzerinden tek tıkla ulaşmanızı sağlar. Sonda tüm roller için Rol…</p><span class="doc-tile-path">hizli-basvuru-kartlari/kaynak-haritasi.md</span></a>
+</div></section>
+<section class="cat-section" data-cat-section="kaynakca"><h2>Kaynakça <span class="cat-count">1</span></h2><div class="doc-grid">
+<a class="doc-tile" href="kaynakca/resmi-raporlar-ve-makaleler.html"><span class="doc-tile-cat">Kaynakça</span><span class="doc-tile-title">Resmî Kaynaklar, Mevzuat ve Araştırma Rehberi</span><p class="doc-tile-summary">Bu dosya yalnızca doğrulanmış birincil resmî portallar, uluslararası temel çerçeveler ve akademik literatür tarama rehberini içerir. Doğrulanmamış istatistik, hayali makale veya sahte DOI…</p><span class="doc-tile-path">kaynakca/resmi-raporlar-ve-makaleler.md</span></a>
+</div></section>
+<section class="cat-section" data-cat-section="veri-setleri"><h2>Veri Setleri <span class="cat-count">1</span></h2><div class="doc-grid">
+<a class="doc-tile" href="veri-setleri/README.html"><span class="doc-tile-cat">Veri Setleri</span><span class="doc-tile-title">Doğrulanmış Açık Veri Setleri (veri-setleri/)</span><p class="doc-tile-summary">Bu dizin, saha-istihbarati/ raporlarından derlenen doğrulanmış resmî şikâyet istatistiklerini, geniş örneklemli saha anketlerini ve akademik-ayna 30 örüntü kodlu risk/çözüm eşleştirme…</p><span class="doc-tile-path">veri-setleri/README.md</span></a>
+</div></section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+  <script src="arama-indeksi.js"></script>
+  <script>
+(function () {
+  var data = window.AYNA_ARAMA || [];
+  var input = document.getElementById('arama-girdisi');
+  var clearBtn = document.getElementById('arama-temizle');
+  var statusEl = document.getElementById('arama-durum');
+  var resultsEl = document.getElementById('arama-sonuclari');
+  var indexEl = document.getElementById('kategori-indeksi');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.filter-chip'));
+  var activeCat = '';
+
+  function trNorm(str) {
+    if (!str) return '';
+    var map = {
+      'ç': 'c', 'Ç': 'c', 'ğ': 'g', 'Ğ': 'g',
+      'ı': 'i', 'I': 'i', 'İ': 'i',
+      'ö': 'o', 'Ö': 'o', 'ş': 's', 'Ş': 's',
+      'ü': 'u', 'Ü': 'u'
+    };
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var ch = str[i];
+      out += map[ch] || ch;
+    }
+    return out.toLowerCase()
+      .replace(/\u0307/g, '')
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function render() {
+    var qNorm = trNorm(input.value);
+    var terms = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
+    var sections = Array.prototype.slice.call(indexEl.querySelectorAll('.cat-section'));
+
+    if (!terms.length) {
+      resultsEl.hidden = true;
+      resultsEl.innerHTML = '';
+      indexEl.hidden = false;
+      var shown = 0;
+      sections.forEach(function (sec) {
+        var cat = sec.getAttribute('data-cat-section');
+        var visible = !activeCat || cat === activeCat;
+        sec.hidden = !visible;
+        if (visible) {
+          shown += sec.querySelectorAll('.doc-tile').length;
+        }
+      });
+      statusEl.textContent = shown + ' doküman listeleniyor.';
+      return;
+    }
+
+    var matches = [];
+    for (var i = 0; i < data.length; i++) {
+      var item = data[i];
+      if (activeCat && item.kategoriKod !== activeCat) continue;
+      var ok = true;
+      var score = 0;
+      var titleNorm = trNorm(item.baslik);
+      for (var t = 0; t < terms.length; t++) {
+        var term = terms[t];
+        if (item.arama.indexOf(term) === -1) {
+          ok = false;
+          break;
+        }
+        if (titleNorm.indexOf(term) !== -1) score += 10;
+        if (item.yol.toLowerCase().indexOf(term) !== -1) score += 3;
+        score += 1;
+      }
+      if (ok) {
+        matches.push({ item: item, score: score });
+      }
+    }
+
+    matches.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      return a.item.yol.localeCompare(b.item.yol);
+    });
+
+    indexEl.hidden = true;
+    resultsEl.hidden = false;
+    statusEl.textContent = matches.length + ' eşleşen doküman bulundu.';
+
+    if (!matches.length) {
+      resultsEl.innerHTML = '<p style="grid-column:1/-1;color:var(--text-muted);font-weight:600;">Arama ölçütlerine uygun doküman bulunamadı.</p>';
+      return;
+    }
+
+    var htmlParts = [];
+    for (var m = 0; m < matches.length; m++) {
+      var it = matches[m].item;
+      htmlParts.push(
+        '<a class="doc-tile" href="' + esc(it.yol) + '">' +
+        '<span class="doc-tile-cat">' + esc(it.kategori) + '</span>' +
+        '<span class="doc-tile-title">' + esc(it.baslik) + '</span>' +
+        '<p class="doc-tile-summary">' + esc(it.ozet) + '</p>' +
+        '<span class="doc-tile-path">' + esc(it.kaynak) + '</span>' +
+        '</a>'
+      );
+    }
+    resultsEl.innerHTML = htmlParts.join('');
+  }
+
+  input.addEventListener('input', render);
+  clearBtn.addEventListener('click', function () {
+    input.value = '';
+    activeCat = '';
+    chips.forEach(function (c) {
+      c.classList.toggle('active', c.getAttribute('data-cat') === '');
+    });
+    render();
+    input.focus();
+  });
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      activeCat = chip.getAttribute('data-cat') || '';
+      chips.forEach(function (c) {
+        c.classList.toggle('active', c === chip);
+      });
+      render();
+    });
+  });
+
+  render();
+})();
+  </script>
+</body>
+</html>

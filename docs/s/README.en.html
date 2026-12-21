@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Live Portal: akademik-ayna Web Portal · Searchable Docs (91 pages) · Decision Tree · Quiz · Offline Incident Log &amp; Triage Tool">
+  <title>akademik-ayna (Academic Mirror) — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../index.html">Portal</a><a href="index.html" class="active">Dokümanlar</a><a href="../arac.html">Olay Günlüğü</a><a href="../karar-agaci.html">Karar Ağacı</a><a href="../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../index.html">Portal</a><span aria-hidden="true">/</span><a href="index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Genel Bakış ve Başvuru</span><span aria-hidden="true">/</span><span>akademik-ayna (Academic Mirror)</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Genel Bakış ve Başvuru</span>
+            <span class="source-pill">README.en.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#contents">Contents</a></li>
+<li class="toc-h2"><a href="#purpose-and-design-principles">Purpose and Design Principles</a></li>
+<li class="toc-h2"><a href="#conceptual-framework-and-4-relationship-axes">Conceptual Framework and 4 Relationship Axes</a></li>
+<li class="toc-h2"><a href="#macro-and-micro-root-cause-summary">Macro and Micro Root Cause Summary</a></li>
+<li class="toc-h2"><a href="#key-research-highlights">Key Research Highlights</a></li>
+<li class="toc-h3"><a href="#field-intelligence-open-data-v11">Field Intelligence &amp; Open Data (v1.1)</a></li>
+<li class="toc-h2"><a href="#legal-and-institutional-framework-in-türkiye">Legal and Institutional Framework in Türkiye</a></li>
+<li class="toc-h3"><a href="#critical-distinction-state-vs-foundation-university-jurisdiction">Critical Distinction: State vs. Foundation University Jurisdiction</a></li>
+<li class="toc-h2"><a href="#repository-map">Repository Map</a></li>
+<li class="toc-h2"><a href="#automated-verification-tool">Automated Verification Tool</a></li>
+<li class="toc-h2"><a href="#privacy-anonymization-and-contribution-rules">Privacy, Anonymization, and Contribution Rules</a></li>
+<li class="toc-h2"><a href="#dual-license">Dual License</a></li>
+</ul></details>
+          <h1 id="akademik-ayna-academic-mirror">akademik-ayna <em>(Academic Mirror)</em> <a class="heading-anchor" href="#akademik-ayna-academic-mirror" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<p><a href="README.html">Türkçe</a> | <a href="README.en.html">English</a></p>
+
+<blockquote>
+<p><strong>So institutions can look at their own structural gaps:</strong> An open-source research archive, taxonomy, and solution-design toolkit aimed at moving discussions of psychological harassment (<em>mobbing</em>), bullying, and abuse of power in Turkish higher education away from individual blame toward <strong>structural, institutional, and behavioral root causes</strong> — paired with adaptable prevention protocols.</p>
+</blockquote>
+
+<p><a href="#dual-license"><span class="md-badge">Content License: CC BY-SA 4.0</span></a> <a href="#dual-license"><span class="md-badge">Tools License: MIT</span></a> <a href="#repository-map"><span class="md-badge">Status: v3.0</span></a> <a href="https://bahattinyunus.github.io/akademik-ayna/" target="_blank" rel="noopener noreferrer"><span class="md-badge">Live Portal: GitHub Pages</span></a> <a href="#conceptual-framework-and-4-relationship-axes"><span class="md-badge">Focus: Root Causes &amp; Solutions</span></a></p>
+
+<p><strong>Live Portal:</strong> <a href="https://bahattinyunus.github.io/akademik-ayna/" target="_blank" rel="noopener noreferrer">akademik-ayna Web Portal</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/s/index.html" target="_blank" rel="noopener noreferrer">Searchable Docs (91 pages)</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html" target="_blank" rel="noopener noreferrer">Decision Tree</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/quiz.html" target="_blank" rel="noopener noreferrer">Quiz</a> · <a href="https://bahattinyunus.github.io/akademik-ayna/arac.html" target="_blank" rel="noopener noreferrer">Offline Incident Log &amp; Triage Tool</a></p>
+
+<figure class="content-figure"><img src="../assets/gorseller/hero-akademik-ayna.jpg" alt="akademik-ayna hero illustration" loading="lazy"></figure>
+
+<p><em>Audience note: This English overview is maintained for international researchers, ombuds and research-integrity networks (<strong>IOA</strong>, <strong>ENOHE</strong>, <strong>ENRIO</strong>, <strong>ALLEA</strong>), and international students or early-career scholars studying and working in Türkiye. Detailed working documents, templates, and primary Turkish legal analyses are currently authored in Turkish.</em></p>
+
+<hr>
+
+<h2 id="contents">Contents <a class="heading-anchor" href="#contents" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><a href="#purpose-and-design-principles">Purpose and Design Principles</a></li>
+<li><a href="#conceptual-framework-and-4-relationship-axes">Conceptual Framework and 4 Relationship Axes</a></li>
+<li><a href="#macro-and-micro-root-cause-summary">Macro and Micro Root Cause Summary</a></li>
+<li><a href="#key-research-highlights">Key Research Highlights</a></li>
+<li><a href="#legal-and-institutional-framework-in-türkiye">Legal and Institutional Framework in Türkiye</a></li>
+<li><a href="#repository-map">Repository Map</a></li>
+<li><a href="#automated-verification-tool">Automated Verification Tool</a></li>
+<li><a href="#privacy-anonymization-and-contribution-rules">Privacy, Anonymization, and Contribution Rules</a></li>
+<li><a href="#dual-license">Dual License</a></li>
+</ul>
+
+<hr>
+
+<h2 id="purpose-and-design-principles">Purpose and Design Principles <a class="heading-anchor" href="#purpose-and-design-principles" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><code>akademik-ayna</code> is <strong>not</strong> a complaint wall, naming-and-shaming forum, or legal aid service. It is built around three analytical questions:</p>
+
+<ol>
+<li><strong>Why does it happen?</strong> Mapping the power asymmetries, incentive distortions, precarious contracts, and oversight blind spots that generate or sustain workplace and campus mobbing.</li>
+<li><strong>How does it operate?</strong> Classifying anonymized, recurring behavioral patterns across academic, administrative, and peer/digital contexts to make hidden mechanisms legible.</li>
+<li><strong>How can it be fixed?</strong> Pairing every identified root cause with practical, adaptable mechanisms — protocols, rubrics, survey tools, governance blueprints, and measurable indicators.</li>
+</ol>
+
+<p>Core design principles:</p>
+
+<ul>
+<li><strong>System-oriented, not person-oriented:</strong> No real names, identifying department/year/course combinations, screenshots, or raw personal data are accepted.</li>
+<li><strong>Evidence-grounded:</strong> Legal citations trace to primary official portals (<code>mevzuat.gov.tr</code>, <code>resmigazete.gov.tr</code>, <code>ombudsman.gov.tr</code>, <code>tihek.gov.tr</code>); empirical claims trace to peer-reviewed literature, theses, or official institutional datasets. Unverified statistics and fabricated citations are explicitly excluded.</li>
+<li><strong>Zero-dependency quality assurance:</strong> A standard-library Python validator enforces naming, UTF-8, PII screening, relative link/anchor integrity, and YAML structure on every contribution.</li>
+</ul>
+
+<hr>
+
+<h2 id="conceptual-framework-and-4-relationship-axes">Conceptual Framework and 4 Relationship Axes <a class="heading-anchor" href="#conceptual-framework-and-4-relationship-axes" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>For analytical rigor, the project distinguishes <strong>mobbing</strong> from isolated interpersonal conflicts and legitimate evaluation:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Category</th><th style="text-align:left">Distinguishing Characteristics</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Mobbing (Psychological Harassment)</strong></td><td style="text-align:left">Typically persistent, repeated, systematic behaviors grounded in power asymmetry or group pressure that aim at — or result in — excluding, wearing down, silencing, or pushing a target out</td></tr>
+<tr><td style="text-align:left"><strong>Isolated Conflict</strong></td><td style="text-align:left">Single or time-bounded disagreements without systematic repetition, generally resolvable through dialogue or mediation</td></tr>
+<tr><td style="text-align:left"><strong>Legitimate Academic / Administrative Evaluation</strong></td><td style="text-align:left">Criticism or performance feedback anchored in pre-announced objective criteria (rubric, syllabus, job description), justified in writing, and open to appeal</td></tr>
+</tbody>
+</table></div>
+
+<figure class="content-figure"><img src="../assets/gorseller/dort-iliski-ekseni.jpg" alt="Four relationship axes isometric campus illustration" loading="lazy"></figure>
+
+<p>Patterns are coded across four axes in <a href="vaka-taksonomisi/README.html">vaka-taksonomisi/README.md</a>:</p>
+
+<ol>
+<li><strong><code>OA</code> — Academic Staff → Student</strong> (<code>OA-01</code>–<code>OA-08</code>): Arbitrary grading, public humiliation, thesis/supervision bottlenecks, off-scope chores, scholarship/lab gatekeeping, unfair authorship, attendance/excuse-exam pressure, and opinion/complaint-based discrimination concerns. → <a href="vaka-taksonomisi/ogrenci-akademisyen.html">ogrenci-akademisyen.md</a></li>
+<li><strong><code>AA</code> — Academic Staff ↔ Academic Staff</strong> (<code>AA-01</code>–<code>AA-08</code>): Obstruction in hiring/juries/assignments, ghost/gift authorship, disproportionate workloads, administrative exclusion, <code>2547</code> Art. <code>13/b-4</code> punitive temporary assignments, and post-parental/medical-leave marginalization. → <a href="vaka-taksonomisi/akademisyen-akademisyen.html">akademisyen-akademisyen.md</a></li>
+<li><strong><code>AD</code> — Peer and Digital Bullying</strong> (<code>AD-01</code>–<code>AD-07</code>): Hazing, hoarding past exams/notes, clique gatekeeping in clubs and project teams, exclusion in closed messaging apps, online doxxing/pile-ons, group-project exploitation, and campus/exam-triggered digital polarization. → <a href="vaka-taksonomisi/akran-ve-dijital-zorbalik.html">akran-ve-dijital-zorbalik.md</a></li>
+<li><strong><code>ID</code> — Administrative Processes and Institutional Structure</strong> (<code>ID-01</code>–<code>ID-07</code>): Precarity of fixed-term/part-time/scholarship statuses, ambiguous job descriptions, bureaucratic stalling, unanswered petitions, student-affairs/transcript delays, and accessibility/adaptation gaps for disabled and international students/staff. → <a href="vaka-taksonomisi/idari-surecler.html">idari-surecler.md</a></li>
+</ol>
+
+<hr>
+
+<h2 id="macro-and-micro-root-cause-summary">Macro and Micro Root Cause Summary <a class="heading-anchor" href="#macro-and-micro-root-cause-summary" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<figure class="content-figure"><img src="../assets/gorseller/kok-neden-buzdagi.jpg" alt="Root cause iceberg illustration" loading="lazy"></figure>
+
+<p>Campus mobbing persists through reinforcing feedback loops between <strong>macro (structural/institutional)</strong> conditions and <strong>micro (cultural/behavioral)</strong> dynamics. Full analyses and causal diagrams:</p>
+
+<ul>
+<li><a href="kok-neden-analizi/makro-yapisal-faktorler.html">Macro and Structural Factors</a></li>
+<li><a href="kok-neden-analizi/mikro-davranissal-faktorler.html">Micro and Behavioral Factors</a></li>
+<li><a href="kok-neden-analizi/nedensellik-diyagramlari/ishikawa-balik-kilcigi.html">Ishikawa (Fishbone) Diagram</a></li>
+<li><a href="kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.html">System Feedback Loops (<code>R1–R3</code>, <code>B1–B2</code>)</a></li>
+</ul>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart TD
+    subgraph MACRO[&quot;Macro Layer (Structural &amp; Institutional)&quot;]
+        M1[&quot;Asymmetric power &amp; monopoly dependency (grades, thesis, juries, tenure)&quot;]
+        M2[&quot;Transparency &amp; criteria gaps (unreviewable oral/discretionary decisions)&quot;]
+        M3[&quot;Conflicted oversight &amp; impunity perception&quot;]
+        M4[&quot;Performance pressure &amp; resource scarcity&quot;]
+    end
+
+    subgraph MICRO[&quot;Micro Layer (Cultural &amp; Behavioral)&quot;]
+        K1[&quot;Authority culture &amp; intergenerational transmission&quot;]
+        K2[&quot;Information asymmetry &amp; isolation (unawareness of rights)&quot;]
+        K3[&quot;Burden of proof &amp; fear of retaliation&quot;]
+        K4[&quot;Bystander effect &amp; clique conformity&quot;]
+    end
+
+    M1 --&gt; D[&quot;Normalization of Mobbing Cycles&quot;]
+    M2 --&gt; D
+    M3 --&gt; D
+    M4 --&gt; D
+    K1 --&gt; D
+    K2 --&gt; D
+    K3 --&gt; D
+    K4 --&gt; D
+    D --&gt; C[&quot;Outcome: Silence, productivity loss, brain drain, psychological harm&quot;]
+    C -. &quot;Unreported harm reinforces impunity&quot; .-&gt; M3</code></pre></figure>
+
+<hr>
+
+<h2 id="key-research-highlights">Key Research Highlights <a class="heading-anchor" href="#key-research-highlights" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>The repository includes <strong>11 verified research reports</strong> indexed in <a href="arastirmalar/README.html">arastirmalar/README.md</a>, <strong>8 field-intelligence reports</strong> in <a href="saha-istihbarati/README.html">saha-istihbarati/README.md</a>, and <strong>machine-readable verified CSV datasets</strong> in <a href="veri-setleri/README.html">veri-setleri/README.md</a>. Selected highlights:</p>
+
+<ol>
+<li><strong>Turkish Academic Literature Synthesis</strong> (<a href="arastirmalar/turkiye-akademik-literatur-taramasi.html">turkiye-akademik-literatur-taramasi.md</a>) — Synthesizes <strong>20 verified works</strong> (17 peer-reviewed articles + 3 YÖK theses). Recurring patterns include the dominance of vertical (supervisor-to-subordinate) mobbing, elevated vulnerability among doctoral students, research assistants, and administrative staff, and strong positive correlations between mobbing exposure and burnout, organizational silence, and quiet quitting.</li>
+<li><strong>Higher Court Jurisprudence</strong> (<a href="arastirmalar/yargi-kararlari-ve-ictihat-analizi.html">yargi-kararlari-ve-ictihat-analizi.md</a>) — Examines <strong>22 high-court rulings</strong> (Constitutional Court / AYM, Council of State / Danıştay &amp; İDDK, Court of Cassation / Yargıtay, and Court of Jurisdictional Disputes / Uyuşmazlık Mahkemesi). Highlights cumulative/holistic assessment (<em>Zülküf Kılıç</em>, <code>2018/27032</code>), <em>prima facie</em> proof (<em>yaklaşık ispat</em>) in labor courts, and the critical jurisdiction split for foundation universities.</li>
+<li><strong>Ombudsman (KDK) and Equality Body (TİHEK) Precedents</strong> (<a href="arastirmalar/kdk-ve-tihek-emsal-kararlari.html">kdk-ve-tihek-emsal-kararlari.md</a>) — Contrasts admissibility rules, shared burden of proof (<code>6701</code> Art. 21/1), the 15-ground discrimination nexus required by TİHEK, and verified public decisions.</li>
+<li><strong>Turkish University Policies and Units Benchmark</strong> (<a href="arastirmalar/turkiye-universite-politika-ve-birimleri.html">turkiye-universite-politika-ve-birimleri.md</a>) — Compares publicly available <code>.edu.tr</code> policies and units across <strong>17 state and foundation universities</strong> on an <code>S1–S4</code> structural maturity scale, documenting fragmented scope (often omitting graduate students or grant fellows), lack of structural independence from rectorates, and the scarcity of annual anonymized transparency reports.</li>
+<li><strong>International Models and Adaptation Matrix</strong> (<a href="arastirmalar/uluslararasi-modeller-ve-kiyaslama.html">uluslararasi-modeller-ve-kiyaslama.md</a>) — Compares <strong>IOA</strong> (2022) 4 core standards (Independence, Neutrality, Informality, Confidentiality), UK <strong>OIA</strong> &amp; <strong>OfS Condition E6</strong> (effective 1 August 2025) and <em>Dignity at Work and Study</em> policies, US ombuds offices &amp; <strong>AAMC</strong> graduate mentoring compacts, EU <strong>Horizon Europe GEP</strong> eligibility requirements (binding on Türkiye as an Associated Country) &amp; <strong>ALLEA</strong> 2023 Code of Conduct for Research Integrity, <strong>ENOHE/ENRIO</strong> networks, and <strong>ILO C190/R206</strong> (noting that Türkiye has not ratified C190).</li>
+<li><strong>Graduate Students, Research Assistants (<code>50/d</code>–<code>33/a</code>), and Grant Fellows</strong> (<a href="arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.html">lisansustu-ve-arastirma-gorevlisi-raporu.md</a>) — Contextualizes global <em>Nature</em> PhD/graduate surveys (2019: <code>n = 6,320</code>, 21% reported bullying, with 48% of those reporting perpetrators naming a supervisor/PI; 2022: <code>n = 3,253</code>) alongside Türkiye's precarious <code>50/d</code> research assistant regime (EBSAM 2021, <code>n = 1,122</code>: 91.8% post-PhD unemployment anxiety; one-off <code>33/a</code> transition window closed 9 August 2023), short-term social insurance coverage of project grant fellows (<code>5510</code> Art. 5/b), <strong>ICMJE/CRediT</strong> authorship standards, and <strong>TurkStat (TÜİK)</strong> higher-education brain-drain trends (overall 1.6% in 2015 to 2.2% in 2025; ICT 7.0% in 2025; Molecular Biology &amp; Genetics 15.0% in 2024 — cited strictly with methodological caveat that the series does not directly isolate mobbing causality).</li>
+<li><strong>Peer and Digital Bullying</strong> (<a href="arastirmalar/akran-ve-dijital-zorbalik-raporu.html">akran-ve-dijital-zorbalik-raporu.md</a>) — Examines <code>AD-01</code>–<code>AD-05</code> patterns, cyber-ostracism, hazing labeling gaps, KVKK/TCK/Law <code>5651</code> boundaries, and bystander intervention evidence.</li>
+<li><strong>Psychological Impact and Institutional Cost</strong> (<a href="arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.html">psikolojik-etki-ve-kurumsal-maliyet.md</a>) — Reviews <strong>LIPT</strong>, <strong>NAQ-R</strong>, <strong>MBI</strong>, and <strong>GHQ-12</strong> scales, meta-analytic links to depression/anxiety/PTSD/burnout, sleep disruption, and cardiovascular risk, and non-reductive frameworks for evaluating preventive ombuds offices.</li>
+<li><strong>Policy and Legislative Reform Roadmap</strong> (<a href="arastirmalar/politika-ve-mevzuat-reform-onerileri.html">politika-ve-mevzuat-reform-onerileri.md</a>) — Evaluates Presidential Circular <code>2025/3</code> and Law <code>2547</code> gaps with tiered recommendations from student clubs to YÖK and legislators.</li>
+<li><strong>Measurement Methodology and Open Data Standard</strong> (<a href="arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.html">olcum-metodolojisi-ve-acik-veri-standardi.md</a>) — Specifies psychometric validation guidelines for the 25-item <a href="araclar-ve-sablonlar/kampus-iklim-anketi.html">Campus Climate Survey</a>, <strong><code>k &gt;= 10</code> small-cell and secondary suppression</strong> (<em>k-anonymity</em>), and machine-readable JSON/CSV transparency-report schemas.</li>
+<li><strong>Discipline-Specific Risk Analyses</strong> (<a href="arastirmalar/disiplin-bazli-risk-analizleri.html">disiplin-bazli-risk-analizleri.md</a>) — Compares structural risk profiles and targeted preventive interventions across Medicine/Health, Engineering/Labs, Social Sciences &amp; Humanities, Architecture/Fine Arts/Conservatory, and Law/Economics.</li>
+</ol>
+
+<h3 id="field-intelligence-open-data-v11">Field Intelligence &amp; Open Data (<code>v1.1</code>) <a class="heading-anchor" href="#field-intelligence-open-data-v11" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Official Complaint Statistics</strong> (<a href="saha-istihbarati/resmi-sikayet-istatistikleri.html">resmi-sikayet-istatistikleri.md</a>): 61 verified data rows from ALO 170 (<code>2011–2025</code>: 164,355 cumulative mobbing calls; universities rank 3rd inside public-sector share at 6.85%), KDK (universities rank 3rd most-complained institution group in 2022 &amp; 2024; 21,034 total applications in 2025), TİHEK (<code>2025</code>: 4,191 applications, 61 violation rulings), CİMER, and TBMM.</li>
+<li><strong>Publicly Reported Cases &amp; Complaint Autopsy:</strong> 21 anonymized structural case files (<a href="saha-istihbarati/basina-yansimis-vakalar-analizi.html">basina-yansimis-vakalar-analizi.md</a>), anonymized open-platform student complaint clusters (<a href="saha-istihbarati/ogrenci-sikayet-ve-yorum-analizi.html">ogrenci-sikayet-ve-yorum-analizi.md</a>), union/TTB testimonies (<a href="saha-istihbarati/akademisyen-ve-asistan-tanikliklari.html">akademisyen-ve-asistan-tanikliklari.md</a>), 8 vulnerable groups (<a href="saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.html">idari-personel-ve-kirilgan-gruplar-raporu.md</a>), 20 quantitative surveys (<a href="saha-istihbarati/saha-anketleri-ve-nicel-bulgular.html">saha-anketleri-ve-nicel-bulgular.md</a>), digital confession-page/KVKK dynamics (<a href="saha-istihbarati/dijital-sikayet-ve-kampus-dinamikleri.html">dijital-sikayet-ve-kampus-dinamikleri.md</a>), and the 10-failure / 8-success petition autopsy (<a href="saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.html">basvuru-basari-ve-basarisizlik-otopsisi.md</a>).</li>
+<li><strong>Interactive &amp; CLI Tooling:</strong> 100% offline 3-tab HTML tool (<a href="../arac.html">cevrimdisi-olay-gunlugu-ve-tani-araci.html</a>), climate-survey CLI (<code>iklim_analiz.py</code>), verified datasets (<code>dogrulanmis_saha_calismalari.csv</code>, <code>oruntu_frekans_ve_risk_haritasi.csv</code>), and dataset verifier (<code>veri_ozetleyici.py</code>).</li>
+</ul>
+
+<hr>
+
+<h2 id="legal-and-institutional-framework-in-türkiye">Legal and Institutional Framework in Türkiye <a class="heading-anchor" href="#legal-and-institutional-framework-in-türkiye" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<blockquote>
+<p><strong>Disclaimer:</strong> The summary below is for general informational and comparative research purposes only and does <strong>not</strong> constitute legal advice. Applicable rules, deadlines, and forums depend on individual status and current legislation. Always verify current texts at <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> and <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a> and consult qualified legal counsel.</p>
+</blockquote>
+
+<figure class="content-figure"><img src="../assets/gorseller/hukuki-yol-haritasi.jpg" alt="Four-tiered legal escalation roadmap illustration" loading="lazy"></figure>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Instrument / Institution</th><th style="text-align:left">Role in Higher Education Mobbing Cases</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Presidential Circular <code>2025/3</code></strong> <em>(6 March 2025, Official Gazette No. 32833)</em></td><td style="text-align:left">Replaced Circular <code>2011/2</code>. Places primary prevention duty on employers/managers, expands the national Anti-Mobbing Board (adding the Ministry of Justice, TİHEK, KDK, and Public Ethics Board), stresses confidentiality and reputation safeguards, and highlights ALO 170, CİMER, TBMM Petition Committee, TİHEK, and KDK.</td></tr>
+<tr><td style="text-align:left"><strong>Law No. <code>2547</code> (Higher Education Law)</strong></td><td style="text-align:left"><strong>Art. 53:</strong> Staff discipline (including Art. 53/A Scientific Research and Publication Ethics Board preliminary review, and Art. 53/C statutory limitation periods). <strong>Art. 54:</strong> Student discipline, defense, and appeal rights.</td></tr>
+<tr><td style="text-align:left"><strong>KDK — Ombudsman Institution</strong> <em>(Law No. <code>6328</code>)</em></td><td style="text-align:left">Free external review of <strong>public administrations only</strong> (including state universities), <strong>no discrimination ground required</strong>, after internal remedies are exhausted (with irreparable-harm exceptions). Issues non-binding <strong>recommendations</strong> or friendly settlements; pauses litigation deadlines when filed in time.</td></tr>
+<tr><td style="text-align:left"><strong>TİHEK — Human Rights &amp; Equality Institution</strong> <em>(Law No. <code>6701</code>)</em></td><td style="text-align:left">Covers <strong>both public and private entities</strong> (state and foundation universities). Requires a nexus to at least one of <strong>15 statutory discrimination grounds</strong> (sex, race, color, language, religion, belief, sect, philosophical/political opinion, ethnic origin, wealth, birth, marital status, health, disability, age). Applies shared burden of proof (Art. 21/1) and can impose <strong>administrative fines</strong>.</td></tr>
+<tr><td style="text-align:left"><strong>KVKK — Personal Data Protection Law</strong> <em>(Law No. <code>6698</code>)</em></td><td style="text-align:left">Governs lawful processing, retention, disclosure, and anonymization of personal data. Uploading screenshots, closed chat logs, or identifying combinations to public forums creates severe KVKK and criminal liability risks (see also Turkish Penal Code <code>5237</code> Arts. 132–134 on unauthorized recordings).</td></tr>
+<tr><td style="text-align:left"><strong>Constitution Art. 17 &amp; 129; TBK Art. 417</strong></td><td style="text-align:left">Constitutional protection of bodily/spiritual integrity (Art. 17) and suing the administration rather than individual civil servants (Art. 129); employer duty to protect workers against psychological harassment (Turkish Code of Obligations Art. 417).</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="critical-distinction-state-vs-foundation-university-jurisdiction">Critical Distinction: State vs. Foundation University Jurisdiction <a class="heading-anchor" href="#critical-distinction-state-vs-foundation-university-jurisdiction" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>In Türkiye, the competent court depends on both the institution type and the person's legal status (settled jurisprudence of the Court of Jurisdictional Disputes — <em>Uyuşmazlık Mahkemesi</em>):</p>
+
+<ul>
+<li><strong>State universities</strong> (students, academic staff, and administrative staff): Generally <strong>administrative courts</strong> (<em>İdare Mahkemesi</em>) and <strong>KDK</strong> (external non-binding review).</li>
+<li><strong>Foundation universities — academic staff</strong>: Despite being employed under contracts, disputes linked to their public-service academic function fall under <strong>administrative courts</strong> (<em>İdare Mahkemesi</em>).</li>
+<li><strong>Foundation universities — administrative / support staff</strong>: Governed by Labor Law No. <code>4857</code> and TBK Art. 417; disputes go to mandatory <strong>mediation and labor courts</strong> (<em>İş Mahkemesi</em>, civil judiciary).</li>
+</ul>
+
+<p>See <a href="hukuki-ve-idari-rehber/mevzuat-ozeti.html">Statüye Göre Mevzuat Özeti</a>, <a href="hukuki-ve-idari-rehber/basvuru-yol-haritasi.html">Başvuru Yol Haritası</a>, and <a href="hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Delil ve KVKK Rehberi</a> for full details.</p>
+
+<hr>
+
+<h2 id="repository-map">Repository Map <a class="heading-anchor" href="#repository-map" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<pre class="code-block" data-lang="text"><code class="language-text">akademik-ayna/
+├── README.md                                          # Main Turkish overview
+├── README.en.md                                       # This English overview
+├── CITATION.cff                                       # Academic citation metadata (CFF 1.2.0)
+├── CHANGELOG.md                                       # Release changelog
+├── sozluk-ve-sss.md                                   # Turkish Glossary (41 terms) &amp; FAQ (25 Q&amp;As)
+├── CONTRIBUTING.md                                    # Contribution &amp; anonymization rules (TR)
+├── CONTRIBUTING.en.md                                 # Contribution &amp; anonymization rules (EN)
+├── CODE_OF_CONDUCT.md                                 # Participant code of conduct
+├── SECURITY.md                                        # Responsible KVKK/PII disclosure policy
+├── SUPPORT.md                                         # Help &amp; official channel guidance
+├── LICENSE                                            # Dual license (CC BY-SA 4.0 &amp; MIT)
+├── .github/                                           # Issue/PR templates, CODEOWNERS, dependabot, CI &amp; Pages
+├── docs/                                              # PWA portal, docs/s/ (91 pages), decision tree, quiz &amp; offline tool
+├── ornek-vaka-calismalari/                            # 8 anonymized fictional end-to-end case studies
+├── hizli-basvuru-kartlari/                            # 9 printable A4 quick-reference cards &amp; 46-item resource map
+├── uygulama-rehberleri/                               # Senate deck, 14-week pilot, 7-day club &amp; crisis SOP
+├── rol-rehberleri/                                    # 5 role-based field guides &amp; 48-hour action matrix
+├── egitim-ve-atolye/                                  # 3 facilitation modules (orientation, 5D, ethics)
+├── kok-neden-analizi/                                 # Macro/micro root causes &amp; diagrams
+│   ├── makro-yapisal-faktorler.md
+│   ├── mikro-davranissal-faktorler.md
+│   └── nedensellik-diyagramlari/                      # Ishikawa &amp; R1-R3/B1-B2 feedback loops
+├── vaka-taksonomisi/                                  # 30 anonymized pattern codes (OA, AA, AD, ID)
+├── hukuki-ve-idari-rehber/                            # Roadmap, legislation matrix, evidence/KVKK
+├── cozum-tasarimlari/                                 # Prevention &amp; governance protocols
+│   ├── ombudsmanlik-modeli.md                         # Independent campus ombuds blueprint
+│   ├── es-danismanlik-ve-degisiklik-protokolu.md      # Co-supervision &amp; frictionless switching
+│   ├── seffaf-degerlendirme-rubrigi.md                # Blind grading &amp; appealable rubrics
+│   ├── acik-kaynak-arsiv-protokolu.md                 # Open archive against resource hoarding
+│   └── topluluk-davranis-kurallari.md                 # Club &amp; project team code of conduct
+├── araclar-ve-sablonlar/                              # Templates, CLI tools &amp; offline web tool
+│   ├── olay-gunlugu-sablonu.md                        # Incident log template (private use)
+│   ├── dilekce-iskeletleri.md                         # 11 institutional petition skeletons
+│   ├── iletisim-ve-sinir-koyma-sablonlari.md          # 12 written boundary/confirmation templates
+│   ├── ornek-universite-yonergesi.md                  # 32+1 article model Senate directive
+│   ├── kampus-iklim-anketi.md                         # 25+3 item anonymous early-warning survey
+│   ├── acik-veri-ve-hesaplayicilar/                   # JSON Schema, iklim_analiz.py, dilekce_uretici.py, offline HTML tool
+│   └── dogrulama-araclari/                            # kontroller.py, site_senkronize.py, site_uret.py &amp; harici_link_kontrol.py
+├── tests/                                             # Zero-dependency Python unittest suite
+├── arastirmalar/                                      # 12 verified research reports &amp; timeline
+├── saha-istihbarati/                                  # 8 field-intelligence &amp; complaint analysis reports
+├── veri-setleri/                                      # Verified CSV datasets &amp; veri_ozetleyici.py
+├── kaynakca/resmi-raporlar-ve-makaleler.md            # Primary official &amp; academic bibliography
+└── gorseller/                                         # 14 editorial illustrations (11 JPG + 3 SVG)</code></pre>
+
+<hr>
+
+<h2 id="automated-verification-tool">Automated Verification Tool <a class="heading-anchor" href="#automated-verification-tool" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Before submitting a Pull Request, run the zero-dependency Python 3 validator from the repository root:</p>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py --check
+python araclar-ve-sablonlar/dogrulama-araclari/site_uret.py --check
+python araclar-ve-sablonlar/dogrulama-araclari/kontroller.py
+python veri-setleri/veri_ozetleyici.py
+python araclar-ve-sablonlar/dogrulama-araclari/harici_link_kontrol.py --list-only
+python -m unittest discover -s tests -v</code></pre>
+
+<p>It checks:</p>
+
+<ol>
+<li><strong>ASCII-only, space-free file and directory names</strong></li>
+<li><strong>UTF-8 encoding and non-empty image assets</strong></li>
+<li><strong>PII screening</strong> across <code>.md</code>, <code>.yml</code>, <code>.yaml</code>, <code>.json</code>, <code>.csv</code>, <code>.txt</code>, <code>.html</code>, and <code>.js</code> files (real email domains, Turkish mobile/landline phone formats, and checksum-valid 11-digit national ID / TCKN patterns)</li>
+<li><strong>Relative Markdown links and GitHub-compatible heading anchors</strong> (including Turkish Unicode slug rules)</li>
+<li><strong>Basic YAML structural checks</strong> for <code>.github/</code> templates and workflows</li>
+</ol>
+
+<p>See <a href="araclar-ve-sablonlar/dogrulama-araclari/README.html">araclar-ve-sablonlar/dogrulama-araclari/README.md</a> for usage details and exit codes.</p>
+
+<hr>
+
+<h2 id="privacy-anonymization-and-contribution-rules">Privacy, Anonymization, and Contribution Rules <a class="heading-anchor" href="#privacy-anonymization-and-contribution-rules" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Please review <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.en.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.en.md</a> (<a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">TR</a>) and <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">CODE_OF_CONDUCT.md</a> before opening an Issue or Pull Request:</p>
+
+<ul>
+<li><strong>Strictly prohibited:</strong> Real names, usernames, emails, phone numbers, national IDs, identifying university/department/year/course combinations, screenshots, audio/video recordings, chat dumps, completed personal incident logs, or unverified accusations.</li>
+<li><strong>Required for submissions:</strong> Generalized systemic framing, primary source links for legal/statistical claims, alignment with at least one root cause and one preventive/corrective mechanism, and clean ASCII file/folder names.</li>
+<li><strong>Reporting accidental PII:</strong> Do <strong>not</strong> copy personal data into a public Issue; contact maintainers directly or reference only the file path and line number.</li>
+</ul>
+
+<p>International collaborators, ombuds offices, and researchers are welcome to contribute translations, comparative models, or anonymized methodological feedback via Pull Requests or the structured <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/.github/ISSUE_TEMPLATE/cozum-onerisi.yml" target="_blank" rel="noopener noreferrer">Issue templates</a>.</p>
+
+<hr>
+
+<h2 id="dual-license">Dual License <a class="heading-anchor" href="#dual-license" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>This repository uses a dual license (full text in <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>):</p>
+
+<ul>
+<li><strong>Documentation, guides, taxonomy, research reports, templates, and illustrations</strong> (everything outside <code>araclar-ve-sablonlar/dogrulama-araclari/</code>): <strong><a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></strong> (Attribution–ShareAlike 4.0 International)</li>
+<li><strong>Scripts and technical verification tools</strong> (<code>araclar-ve-sablonlar/dogrulama-araclari/</code>): <strong>MIT License</strong></li>
+</ul>
+
+<hr>
+
+<p><em>Systemic problems grow in structural blind spots rather than individual anger alone. First map the mechanism accurately, then build the tools that repair it.</em></p>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="CHANGELOG.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Değişiklik Günlüğü (Changelog)</span></a><a class="pager-next" href="README.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">akademik-ayna</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#contents">Contents</a></li>
+<li class="toc-h2"><a href="#purpose-and-design-principles">Purpose and Design Principles</a></li>
+<li class="toc-h2"><a href="#conceptual-framework-and-4-relationship-axes">Conceptual Framework and 4 Relationship Axes</a></li>
+<li class="toc-h2"><a href="#macro-and-micro-root-cause-summary">Macro and Micro Root Cause Summary</a></li>
+<li class="toc-h2"><a href="#key-research-highlights">Key Research Highlights</a></li>
+<li class="toc-h3"><a href="#field-intelligence-open-data-v11">Field Intelligence &amp; Open Data (v1.1)</a></li>
+<li class="toc-h2"><a href="#legal-and-institutional-framework-in-türkiye">Legal and Institutional Framework in Türkiye</a></li>
+<li class="toc-h3"><a href="#critical-distinction-state-vs-foundation-university-jurisdiction">Critical Distinction: State vs. Foundation University Jurisdiction</a></li>
+<li class="toc-h2"><a href="#repository-map">Repository Map</a></li>
+<li class="toc-h2"><a href="#automated-verification-tool">Automated Verification Tool</a></li>
+<li class="toc-h2"><a href="#privacy-anonymization-and-contribution-rules">Privacy, Anonymization, and Contribution Rules</a></li>
+<li class="toc-h2"><a href="#dual-license">Dual License</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

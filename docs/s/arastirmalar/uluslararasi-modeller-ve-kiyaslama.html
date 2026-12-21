@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Uluslararası yükseköğretim uygulamaları, mobbing ve güç suistimalini yalnızca bireysel bir disiplin sorunu olarak değil; yönetişim, araştırma bütünlüğü ve kurumsal güvenlik sorunu olarak…">
+  <title>Yükseköğretimde Mobbing Önleme ve Bağımsız Ombudsmanlık: Uluslararası Modeller ve Türkiye (2547 / YÖK) Uyarlama Raporu — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araştırmalar ve Analizler</span><span aria-hidden="true">/</span><span>Yükseköğretimde Mobbing Önleme ve Bağımsız Ombudsmanlık: Uluslararası Modeller ve Türkiye (2547 / YÖK) Uyarlama Raporu</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araştırmalar ve Analizler</span>
+            <span class="source-pill">arastirmalar/uluslararasi-modeller-ve-kiyaslama.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#yönetici-özeti">Yönetici Özeti</a></li>
+<li class="toc-h2"><a href="#1-ioa-international-ombuds-association-standartları">1. IOA (International Ombuds Association) Standartları</a></li>
+<li class="toc-h3"><a href="#dört-temel-standart">Dört Temel Standart</a></li>
+<li class="toc-h2"><a href="#2-birleşik-krallık-oia-ofs-condition-e6-ve-dignity-at-work-and-study">2. Birleşik Krallık: OIA, OfS Condition E6 ve &quot;Dignity at Work and Study&quot;</a></li>
+<li class="toc-h3"><a href="#21-oia-office-of-the-independent-adjudicator-for-higher-education">2.1. OIA (Office of the Independent Adjudicator for Higher Education)</a></li>
+<li class="toc-h3"><a href="#22-ofs-condition-e6-ve-kurumsal-dignity-at-work-and-study-politikaları">2.2. OfS Condition E6 ve Kurumsal &quot;Dignity at Work and Study&quot; Politikaları</a></li>
+<li class="toc-h2"><a href="#3-abd-modeli-üniversite-ombuds-ofisleri-ve-lisansüstü-mentorluk-sözleşmesi">3. ABD Modeli: Üniversite Ombuds Ofisleri ve Lisansüstü Mentorluk Sözleşmesi</a></li>
+<li class="toc-h3"><a href="#31-üniversite-ombuds-ofisleri">3.1. Üniversite Ombuds Ofisleri</a></li>
+<li class="toc-h3"><a href="#32-aamc-lisansüstü-mentorluk-sözleşmesi-grad-compact">3.2. AAMC Lisansüstü Mentorluk Sözleşmesi (Grad Compact)</a></li>
+<li class="toc-h2"><a href="#4-avrupa-birliği-ve-avrupa-yükseköğretim-çerçevesi">4. Avrupa Birliği ve Avrupa Yükseköğretim Çerçevesi</a></li>
+<li class="toc-h3"><a href="#41-horizon-europe-ve-cinsiyet-eşitliği-planı-gep-uygunluk-ölçütü">4.1. Horizon Europe ve Cinsiyet Eşitliği Planı (GEP) Uygunluk Ölçütü</a></li>
+<li class="toc-h3"><a href="#42-allea-araştırma-bütünlüğü-kodu-2023-revize-baskısı">4.2. ALLEA Araştırma Bütünlüğü Kodu (2023 Revize Baskısı)</a></li>
+<li class="toc-h3"><a href="#43-avrupa-ombudsman-ve-araştırma-bütünlüğü-ağları">4.3. Avrupa Ombudsman ve Araştırma Bütünlüğü Ağları</a></li>
+<li class="toc-h2"><a href="#5-ilo-190-sayılı-şiddet-ve-taciz-sözleşmesi-c190-2019-ve-206-sayılı-tavsiye-kararı-r206">5. ILO 190 Sayılı Şiddet ve Taciz Sözleşmesi (C190, 2019) ve 206 Sayılı Tavsiye Kararı (R206)</a></li>
+<li class="toc-h2"><a href="#6-türkiye-yükseköğretim-sistemine-2547-yök-uyarlama-matrisi">6. Türkiye Yükseköğretim Sistemine (2547 / YÖK) Uyarlama Matrisi</a></li>
+<li class="toc-h2"><a href="#7-hızlı-adaptasyon-önerileri">7. Hızlı Adaptasyon Önerileri</a></li>
+<li class="toc-h3"><a href="#a-mevzuat-değişikliği-beklemeden-kısa-vadeli-adımlar-06-ay">A. Mevzuat Değişikliği Beklemeden Kısa Vadeli Adımlar (0–6 Ay)</a></li>
+<li class="toc-h3"><a href="#b-orta-vadeli-ulusal-ve-kurumlararası-öneriler-618-ay">B. Orta Vadeli Ulusal ve Kurumlararası Öneriler (6–18 Ay)</a></li>
+<li class="toc-h2"><a href="#8-doğrulanmış-resmî-kaynaklar">8. Doğrulanmış Resmî Kaynaklar</a></li>
+</ul></details>
+          <h1 id="yükseköğretimde-mobbing-önleme-ve-bağımsız-ombudsmanlık-uluslararası-modeller-ve-türkiye-2547-yök-uyarlama-raporu">Yükseköğretimde Mobbing Önleme ve Bağımsız Ombudsmanlık: Uluslararası Modeller ve Türkiye (2547 / YÖK) Uyarlama Raporu <a class="heading-anchor" href="#yükseköğretimde-mobbing-önleme-ve-bağımsız-ombudsmanlık-uluslararası-modeller-ve-türkiye-2547-yök-uyarlama-raporu" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<figure class="content-figure"><img src="../../assets/gorseller/cozum-mimarisi-ombudsman.jpg" alt="Bağımsız kampüs ombudsmanlığı pavyonu illüstrasyonu" loading="lazy"></figure>
+
+<blockquote>
+<p><strong>Kapsam ve Sorumluluk Notu:</strong> Bu belge, yükseköğretimde psikolojik taciz (mobbing) önleme, araştırma bütünlüğü ve bağımsız ombudsmanlık alanında doğrulanmış uluslararası çerçeveleri karşılaştıran bir politika analizi çalışmasıdır; hukuki görüş yerine geçmez. Uyarlama önerilerinde yürürlükteki Türkiye mevzuatı bakımından güncel metinler <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> ve <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a> üzerinden teyit edilmelidir.</p>
+</blockquote>
+
+<h2 id="yönetici-özeti">Yönetici Özeti <a class="heading-anchor" href="#yönetici-özeti" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Uluslararası yükseköğretim uygulamaları, mobbing ve güç suistimalini yalnızca bireysel bir disiplin sorunu olarak değil; <strong>yönetişim, araştırma bütünlüğü ve kurumsal güvenlik</strong> sorunu olarak ele almaktadır. İncelenen beş temel eksen —<strong>IOA ombudsmanlık standartları</strong>, <strong>İngiltere OIA ve <em>Dignity at Work and Study</em> çerçevesi</strong>, <strong>ABD üniversite ombuds ofisleri ile AAMC lisansüstü mentorluk sözleşmesi</strong>, <strong>AB Horizon Europe GEP ve ALLEA Araştırma Bütünlüğü Kodu</strong>, <strong>ILO C190/R206 standartları</strong>— üç ortak tasarım ilkesinde birleşmektedir:</p>
+
+<ol>
+<li><strong>Hiyerarşik bağımsızlık ve gizlilik:</strong> Şikâyet edilen yönetime bağlı olmayan, çıkar çatışmasından arınmış erken çözüm ve destek kanalları.</li>
+<li><strong>Önleyici ve yazılı beklenti yönetimi:</strong> Tek kişilik danışman bağımlılığını azaltan şeffaf mentorluk sözleşmeleri ve eşitlik/saygınlık politikaları.</li>
+<li><strong>Misilleme koruması ve şeffaf izleme:</strong> Başvuru sahibi, tanık ve bildirimde bulunanların korunması; anonim/toplulaştırılmış verilerle yıllık kurumsal hesap verebilirlik.</li>
+</ol>
+
+<p>Bu rapor, söz konusu modelleri <strong>2547 sayılı Yükseköğretim Kanunu</strong>, <strong>YÖK düzenlemeleri</strong>, <strong>2025/3 sayılı Cumhurbaşkanlığı Genelgesi</strong> ve <strong>devlet–vakıf üniversitesi ayrımı</strong> ekseninde karşılaştırarak hızlı uygulanabilir uyarlama adımları sunar.</p>
+
+<hr>
+
+<h2 id="1-ioa-international-ombuds-association-standartları">1. IOA (International Ombuds Association) Standartları <a class="heading-anchor" href="#1-ioa-international-ombuds-association-standartları" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Uluslararası Ombudsmanlık Derneği (<strong>IOA</strong>), örgütsel ve kampüs ombuds programlarının mesleki sınırlarını <strong>Code of Ethics (Etik Kurallar)</strong> ve <strong>Standards of Practice (Uygulama Standartları)</strong> ile tanımlar. 2022 yılında güncellenen revize metinler; önsözünde <em>"adalet, hakkaniyet ve saygı" (fairness, equity, and respect)</em> ilkelerini öne çıkarmış ve her ombuds ofisinin üst yönetimce onaylanmış, IOA standartlarıyla uyumlu yazılı bir <strong>tüzüğe (charter / terms of reference)</strong> sahip olmasını vurgulamıştır.</p>
+
+<h3 id="dört-temel-standart">Dört Temel Standart <a class="heading-anchor" href="#dört-temel-standart" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Standart</th><th style="text-align:left">Operasyonel Anlamı</th><th style="text-align:left">Kampüs Mobbing Önlemedeki Rolü</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>1. Independence (Bağımsızlık)</strong></td><td style="text-align:left">Ofis; yapı, işlev ve görünüm itibarıyla en üst düzeyde bağımsızdır. İK, hukuk veya şikâyet edilen fakülte/bölüm hattına değil doğrudan en üst makama (ör. rektör/mütevelli/yönetim kurulu) raporlar; bütçe, personel ve hangi konuya dâhil olacağı konusunda tek başına takdir yetkisine sahiptir. Çift görev yasağı esastır.</td><td style="text-align:left">Disiplin amirlerinin veya bölüm başkanlarının incelemeyi baskılamasını ve çıkar çatışmasını yapısal olarak sınırlar.</td></tr>
+<tr><td style="text-align:left"><strong>2. Neutrality &amp; Impartiality (Tarafsızlık ve Yansızlık)</strong></td><td style="text-align:left">Ombudsman atanmış bir tarafsız aktördür; bireysel ziyaretçi veya yönetim adına savunuculuk yapmaz. Kişileri değil <strong>adil ve eşit işleyen süreçleri</strong> savunur; gerçek veya algılanan çıkar çatışmalarından kaçınır.</td><td style="text-align:left">Tarafların (öğrenci, asistan, öğretim üyesi, idari personel) sürece güvenini artırır; önyargı iddialarını azaltır.</td></tr>
+<tr><td style="text-align:left"><strong>3. Informality (Resmî Olmayan Yapı)</strong></td><td style="text-align:left">Ofis, resmî yargısal veya idari soruşturma kanallarının dışında (<em>off-the-record</em>) çalışır. Ombudsmana başvurmak kurum açısından <strong>"resmî bildirim / hukuki tebligat" (notice)</strong> anlamına gelmez. Karar alma, ceza verme veya resmî soruşturmaya katılma yetkisi yoktur; koçluk, mekik diplomasisi ve gönüllü arabuluculuk yürütür.</td><td style="text-align:left">Henüz disiplin eşiğine gelmemiş gerilimlerin erken çözülmesini sağlar; başvuru sahibinin kontrol kaybı kaygısını düşürür.</td></tr>
+<tr><td style="text-align:left"><strong>4. Confidentiality (Gizlilik)</strong></td><td style="text-align:left">Ziyaretçinin kimliği ve görüşme içeriği hukukun izin verdiği azami ölçüde gizli tutulur; açık izin olmadan paylaşılmaz. Ombudsman resmî iç/dış süreçlerde tanıklık yapmaktan kaçınır. <strong>Tek dar istisna:</strong> Önlenemeyen <strong>ciddi ve yakın zarar riski</strong> (ör. fiziksel şiddet veya acil tehlike) ya da mesleki görevi kötüye kullanma suçlamasına karşı savunma gereğidir.</td><td style="text-align:left">Hiyerarşik misilleme korkusu nedeniyle sessiz kalınan vakaların güvenli biçimde yüzeye çıkmasını ve sistemik örüntü raporlamasını mümkün kılar.</td></tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p><strong>Tasarım Notu (İki Kanallı Yapı ile İlişki):</strong> Bu depoda yer alan <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli</a>, IOA'nın dört ilkesini Türkiye yükseköğretim gerçekliğine uyarlarken resmî olmayan önleyici kanal ile <strong>resmî yönlendirme kanalını</strong> birbirinden keskin biçimde ayırır. IOA standardına tam uyum için ombudsmanlık biriminin <strong>kendisinin soruşturmacı veya karar verici olmaması</strong> ve ağır ihlallerde yönlendirmenin yalnızca başvuru sahibinin bilgilendirilmiş rızasıyla (yakın zarar istisnası hariç) yapılması kritik önemdedir.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="2-birleşik-krallık-oia-ofs-condition-e6-ve-dignity-at-work-and-study">2. Birleşik Krallık: OIA, OfS Condition E6 ve "Dignity at Work and Study" <a class="heading-anchor" href="#2-birleşik-krallık-oia-ofs-condition-e6-ve-dignity-at-work-and-study" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Birleşik Krallık (İngiltere ve Galler) yükseköğretim sistemi, <strong>kurum içi saygınlık politikaları</strong> ile <strong>bağımsız dış denetim</strong> mekanizmasını bir arada çalıştırır.</p>
+
+<h3 id="21-oia-office-of-the-independent-adjudicator-for-higher-education">2.1. OIA (Office of the Independent Adjudicator for Higher Education) <a class="heading-anchor" href="#21-oia-office-of-the-independent-adjudicator-for-higher-education" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Yasal Dayanak:</strong> <strong>Higher Education Act 2004</strong> uyarınca kurulmuş, İngiltere ve Galler'deki yükseköğretim kurumlarına yönelik bağımsız öğrenci şikâyet inceleme organıdır.</li>
+<li><strong>İşleyiş (<em>Completion of Procedures</em>):</strong> Öğrenci, üniversite içi başvuru yollarını tükettiğinde kurum tarafından verilen <strong>Completion of Procedures</strong> (Süreç Tamamlandı) yazısıyla OIA'ya başvurabilir. OIA; sürecin kendi kurallarına uygun, adil, zamanında ve makul yürütülüp yürütülmediğini inceler; haklı bulunan başvurularda özür, sürecin yeniden görülmesi veya usul hatası/mağduriyet nedeniyle tazminat tavsiyesi verebilir.</li>
+<li><strong>Good Practice Framework (İyi Uygulama Çerçevesi):</strong> OIA'nın çerçevesi; erişilebilirlik, açıklık, adalet, bağımsızlık, gizlilik, kapsayıcılık, esneklik, orantılılık, zamanındalık ve öğrenci deneyimini iyileştirme olmak üzere <strong>10 temel ilke</strong> üzerine kuruludur. Özellikle:
+<ul>
+<li><strong>Akademik olmayan disiplin süreçleri</strong> (zorbalık, tehdit, taciz vb.) için şeffaf davranış standartları öngörür.</li>
+<li><strong>Taciz ve cinsel suistimal bildirimlerinin ele alınması</strong> rehberi; <strong>travmaya duyarlı yaklaşım (trauma-informed approach)</strong> ile her iki taraf için usuli adaleti dengeler. Davranış değerlendirmesinde mağdurun algısı, olayın bağlamı ve davranışın bu etkiyi doğurmasının makul olup olmadığı (<strong>nesnel ölçüt</strong>) birlikte tartılır.</li>
+<li>Üniversitenin ayrı bir saygınlık prosedürü yoksa, öğrencinin taciz/zorbalık şikâyetini ana öğrenci şikâyet kanalı üzerinden iletebilmesini şart koşar.</li>
+</ul></li>
+</ul>
+
+<h3 id="22-ofs-condition-e6-ve-kurumsal-dignity-at-work-and-study-politikaları">2.2. OfS Condition E6 ve Kurumsal "Dignity at Work and Study" Politikaları <a class="heading-anchor" href="#22-ofs-condition-e6-ve-kurumsal-dignity-at-work-and-study-politikaları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>Office for Students (OfS) – Condition E6:</strong> İngiltere'de yükseköğretim düzenleyicisi OfS'nin taciz ve cinsel suistimalle mücadeleyi düzenleyen <strong>Condition E6</strong> koşulu <strong>1 Ağustos 2025</strong> itibarıyla tam olarak yürürlüğe girmiştir; kurumların önleyici tedbir, şeffaf politika ve koruma standartlarını düzenleyici yükümlülük hâline getirir.</li>
+<li><strong>Dignity at Work and Study Politikaları:</strong> Birleşik Krallık üniversiteleri (ör. <strong>University of York</strong>, <strong>The University of Manchester</strong>), yalnızca personele uygulanan klasik İK politikaları yerine <strong>kayıtlı öğrencileri, akademik/idari personeli, yüklenicileri ve ziyaretçileri</strong> tek çatıda kapsayan <em>Dignity at Work and Study</em> (Çalışma ve Eğitim Yaşamında Saygınlık) politikaları uygular:
+<ul>
+<li><em>Çapraz statü vakaları:</em> Öğrencinin personele veya başka bir öğrenciye yönelik şikâyetlerinde (biri iş sözleşmesine, diğeri öğrenci disiplin yönetmeliğine tabi olduğundan) açık ve ayrı prosedür yolları tanımlanır.</li>
+<li><em>Anonim bildirim şeffaflığı:</em> Anonim bildirim kanalları desteklenir; ancak isimli şikâyetçi olmadan soruşturmanın ne ölçüde yürütülebileceği açıkça belirtilir.</li>
+</ul></li>
+</ul>
+
+<hr>
+
+<h2 id="3-abd-modeli-üniversite-ombuds-ofisleri-ve-lisansüstü-mentorluk-sözleşmesi">3. ABD Modeli: Üniversite Ombuds Ofisleri ve Lisansüstü Mentorluk Sözleşmesi <a class="heading-anchor" href="#3-abd-modeli-üniversite-ombuds-ofisleri-ve-lisansüstü-mentorluk-sözleşmesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>ABD yükseköğretiminde özellikle araştırma üniversiteleri, <strong>resmî olmayan ombuds ofisi</strong> ile <strong>önleyici yazılı mentorluk sözleşmelerini</strong> birbirini tamamlayan iki araç olarak kullanır.</p>
+
+<h3 id="31-üniversite-ombuds-ofisleri">3.1. Üniversite Ombuds Ofisleri <a class="heading-anchor" href="#31-üniversite-ombuds-ofisleri" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>MIT Ombuds Office</strong> ve <strong>Stanford University Office of the Ombuds</strong> gibi köklü örnekler; öğrenciler, öğretim üyeleri, doktora sonrası araştırmacılar (postdoc) ve personel için <strong>gizli, bağımsız, resmî olmayan ve tarafsız</strong> başvuru noktaları sunar.</li>
+<li>İşlevleri arasında; seçenek analizi, iletişim koçluğu, tarafların rızasıyla resmî olmayan arabuluculuk, kurumsal politika ve prosedürlere yönlendirme ve <strong>kimlik ifşa etmeden sistemik eğilimlerin</strong> üst yönetime raporlanması yer alır.</li>
+</ul>
+
+<h3 id="32-aamc-lisansüstü-mentorluk-sözleşmesi-grad-compact">3.2. AAMC Lisansüstü Mentorluk Sözleşmesi (<em>Grad Compact</em>) <a class="heading-anchor" href="#32-aamc-lisansüstü-mentorluk-sözleşmesi-grad-compact" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>AAMC (Association of American Medical Colleges)</strong> tarafından <em>GREAT Group</em> ve <em>Council of Faculty and Academic Societies (CFAS)</em> iş birliğiyle ilk kez <strong>2008</strong>'de yayımlanan ve <strong>2016–2017</strong>'de kapsamlı olarak güncellenen <strong><em>Compact Between Biomedical Graduate Students and Their Research Advisors</em></strong>, lisansüstü danışman–öğrenci ilişkisini yapılandıran öncü bir çerçevedir.</li>
+<li><strong>Üçlü Taahhüt Yapısı:</strong>
+<ol>
+<li><strong>Araştırma Danışmanının (Mentor) Taahhütleri:</strong> Güvenli ve destekleyici araştırma ortamı sağlama, düzenli geri bildirim verme, araştırma etiği ve bütünlüğünü modelleme, mesleki gelişimi ve çeşitlenen kariyer yollarını destekleme, mümkün olduğunda mali/kaynak sürekliliğini gözetme.</li>
+<li><strong>Lisansüstü Öğrencinin (Mentee) Taahhütleri:</strong> Kendi bilimsel ve mesleki gelişiminin sorumluluğunu alma, akademik dürüstlük ve laboratuvar güvenliğine uyma, danışmanıyla açık iletişim kurma.</li>
+<li><strong>Program ve Kurumun Taahhütleri:</strong> Şeffaf mezuniyet/ilerleme politikaları oluşturma, anlaşmazlık hâlinde başvuru kanalları sunma ve ilişki sürdürülemez hâle geldiğinde <strong>laboratuvar/danışman değişikliği</strong> için yapılandırılmış mekanizmalar sağlama.</li>
+</ol></li>
+<li><strong>Ombuds Ofisi ile Kesişim:</strong> Mentorluk sözleşmesi bağlayıcı bir disiplin sözleşmesinden ziyade <strong>özelleştirilebilir bir beklenti şablonu</strong> olarak kullanılır. Çalışma saatleri, yazarlık, veri erişimi veya ilerleme konularında uyuşmazlık çıktığında öğrenci veya danışman, misilleme korkusu olmadan üniversite ombuds ofisine başvurabilir. Bu yaklaşım, depodaki <a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">Eş-Danışmanlık ve Sürtünmesiz Danışman Değişikliği Protokolü</a> ile doğrudan örtüşmektedir.</li>
+</ul>
+
+<hr>
+
+<h2 id="4-avrupa-birliği-ve-avrupa-yükseköğretim-çerçevesi">4. Avrupa Birliği ve Avrupa Yükseköğretim Çerçevesi <a class="heading-anchor" href="#4-avrupa-birliği-ve-avrupa-yükseköğretim-çerçevesi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Avrupa yaklaşımı, güvenli ve saygılı araştırma ortamını <strong>fon uygunluk koşulları</strong> ve <strong>araştırma bütünlüğü standartları</strong> üzerinden yapısal bir zorunluluğa bağlamaktadır.</p>
+
+<h3 id="41-horizon-europe-ve-cinsiyet-eşitliği-planı-gep-uygunluk-ölçütü">4.1. Horizon Europe ve Cinsiyet Eşitliği Planı (GEP) Uygunluk Ölçütü <a class="heading-anchor" href="#41-horizon-europe-ve-cinsiyet-eşitliği-planı-gep-uygunluk-ölçütü" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>AB'nin 2021–2027 araştırma ve yenilik çerçeve programı <strong>Horizon Europe</strong> kapsamında, <strong>2022 ve sonrasında kapanan çağrılarda</strong> AB Üye Devletleri ile <strong>Asosiye Ülkelerde</strong> (Türkiye dâhil) yerleşik kamu kurumları, <strong>yükseköğretim kurumları (devlet ve vakıf/özel)</strong> ve araştırma kuruluşları için <strong>Gender Equality Plan (GEP)</strong> sahibi olmak zorunlu bir <strong>uygunluk ölçütü (eligibility criterion)</strong> hâline gelmiştir.</p>
+
+<p>Dört zorunlu süreç koşulu:</p>
+
+<ol>
+<li><strong>Kamuya Açık Belge:</strong> Üst yönetimce imzalanmış, kurum web sitesinde yayımlanmış ve kurum içinde duyurulmuş resmî belge.</li>
+<li><strong>Tahsis Edilmiş Kaynak ve Uzmanlık:</strong> Planın uygulanması için ayrılmış insan kaynağı, uzmanlık ve kurumsal kapasite taahhüdü.</li>
+<li><strong>Veri Toplama ve İzleme:</strong> Personel (ve uygun olduğu ölçüde öğrenciler) için cinsiyete göre ayrıştırılmış veri toplama ve göstergelere dayalı yıllık raporlama.</li>
+<li><strong>Eğitim ve Farkındalık:</strong> Personel ve karar vericilere yönelik cinsiyet eşitliği ve bilinçdışı önyargı eğitimleri.</li>
+</ol>
+
+<p>Avrupa Komisyonu'nun önerdiği beş tematik içerik alanından biri doğrudan <strong>"cinsel taciz dâhil toplumsal cinsiyete dayalı şiddete karşı önlemler"</strong>dir. Bu eksen, Avrupa Araştırma Alanı (ERA) politika gündemi ve <strong>GenderSAFE</strong> gibi destekleyici AB girişimleriyle sıfır tolerans protokolleri, güvenli bildirim ve misilleme koruması araçlarını yaygınlaştırmaktadır.</p>
+
+<h3 id="42-allea-araştırma-bütünlüğü-kodu-2023-revize-baskısı">4.2. ALLEA Araştırma Bütünlüğü Kodu (2023 Revize Baskısı) <a class="heading-anchor" href="#42-allea-araştırma-bütünlüğü-kodu-2023-revize-baskısı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Avrupa Bilimler ve Beşeri Bilimler Akademileri Federasyonu (<strong>ALLEA</strong>) tarafından yayımlanan <strong><em>The European Code of Conduct for Research Integrity – Revised Edition 2023</em></strong> (DOI: <code>10.26356/ECOC</code>), AB fonlu araştırmaların temel referans belgesidir.</p>
+
+<ul>
+<li>Dört temel ilke: <strong>Güvenilirlik (Reliability), Dürüstlük (Honesty), Saygı (Respect) ve Hesap Verebilirlik (Accountability)</strong>.</li>
+<li><strong>2023 Güncellemesinin Kritik Katkısı:</strong> Araştırma suistimalini yalnızca uydurma, çarpıtma ve intihal (FFP) sınırında tutmaz; <strong>araştırma kültürünü</strong> doğrudan bütünlüğün parçası sayar. Ayrımcılık, dışlama, <strong>güç dengesizlikleri</strong>, yetersiz danışmanlık/mentorluk ve toksik laboratuvar/çalışma ortamlarının bilimsel güvenilirliği ve veri bütünlüğünü bizzat zedelediğini açıkça kabul eder.</li>
+</ul>
+
+<h3 id="43-avrupa-ombudsman-ve-araştırma-bütünlüğü-ağları">4.3. Avrupa Ombudsman ve Araştırma Bütünlüğü Ağları <a class="heading-anchor" href="#43-avrupa-ombudsman-ve-araştırma-bütünlüğü-ağları" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ul>
+<li><strong>ENOHE (European Network of Ombuds in Higher Education):</strong> Avrupa'daki üniversite ombudsmanları, şikâyet görevlileri ve hak koruyucularını bir araya getirerek yükseköğretimde adalet ve iyi yönetişim standartlarını paylaşır.</li>
+<li><strong>ENRIO (European Network of Research Integrity Offices):</strong> Ulusal araştırma bütünlüğü ofisleri ve ombuds kurullarını (ör. ulusal araştırma bütünlüğü/akademik etik ombudsmanlık yapıları) koordine ederek iyi bilimsel uygulama ve etik ihlal inceleme usullerinde deneyim aktarımı sağlar.</li>
+</ul>
+
+<hr>
+
+<h2 id="5-ilo-190-sayılı-şiddet-ve-taciz-sözleşmesi-c190-2019-ve-206-sayılı-tavsiye-kararı-r206">5. ILO 190 Sayılı Şiddet ve Taciz Sözleşmesi (C190, 2019) ve 206 Sayılı Tavsiye Kararı (R206) <a class="heading-anchor" href="#5-ilo-190-sayılı-şiddet-ve-taciz-sözleşmesi-c190-2019-ve-206-sayılı-tavsiye-kararı-r206" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Uluslararası Çalışma Örgütü (<strong>ILO</strong>) tarafından <strong>2019</strong> yılında kabul edilen <strong>C190</strong> ve eki niteliğindeki <strong>R206</strong>, yükseköğretim kurumları dâhil tüm çalışma dünyasında şiddet ve tacizi önlemeye yönelik en güncel küresel standarttır.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Belge</th><th style="text-align:left">Hukuki Nitelik ve Tarih</th><th style="text-align:left">Öne Çıkan Hükümler</th><th style="text-align:left">Onay / Türkiye Durumu</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>C190 – Violence and Harassment Convention, 2019 (No. 190)</strong></td><td style="text-align:left">Hukuken <strong>bağlayıcı</strong> uluslararası sözleşme. Kabul: <strong>2019</strong>; yürürlüğe giriş: <strong>25 Haziran 2021</strong>.</td><td style="text-align:left">Toplumsal cinsiyete dayalı şiddet ve taciz dâhil şiddet ve tacizden arındırılmış çalışma dünyası hakkını tanıyan ilk küresel sözleşme. <strong>Madde 10:</strong> Erişilebilir, güvenli, adil ve etkili bildirim/uyuşmazlık çözüm mekanizmaları ile <strong>misillemeye karşı koruma</strong> yükümlülüğü.</td><td style="text-align:left">ILO <strong>NORMLEX</strong> veritabanında <strong>58 üye devlet</strong> tarafından onaylanmıştır (güncel sayı dinamiktir). <strong>Türkiye C190'ı onaylamamıştır.</strong></td></tr>
+<tr><td style="text-align:left"><strong>R206 – Violence and Harassment Recommendation, 2019 (No. 206)</strong></td><td style="text-align:left">Bağlayıcı olmayan, uygulamaya yol gösteren <strong>tavsiye kararı</strong> (onaya tabi değildir).</td><td style="text-align:left"><strong>Paragraf 7:</strong> İşyeri politikaları; şikâyet ve soruşturma usullerini, bildirimlerin gereğinin yapılacağına dair taahhüdü, gizlilik ve mahremiyeti içermelidir. <strong>Paragraf 7(g):</strong> <strong>Şikâyetçiler, mağdurlar, tanıklar ve bilgi verenlerin (whistle-blowers)</strong> mağduriyet veya <strong>misillemeye karşı korunması</strong> açıkça sayılır.</td><td style="text-align:left">Uygulama rehberi niteliğindedir; üniversite içi yönergeler ve etik/mobbing politika belgeleri için doğrudan referans alınabilir.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="6-türkiye-yükseköğretim-sistemine-2547-yök-uyarlama-matrisi">6. Türkiye Yükseköğretim Sistemine (2547 / YÖK) Uyarlama Matrisi <a class="heading-anchor" href="#6-türkiye-yükseköğretim-sistemine-2547-yök-uyarlama-matrisi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Türkiye'de yükseköğretimde psikolojik tacizle mücadelede <strong>2547 sayılı Kanun</strong> (özellikle m. 53 personel disiplin ve bilimsel araştırma/yayın etiği ön incelemesi, m. 54 öğrenci disiplin), <strong>6 Mart 2025 tarihli ve 32833 sayılı Resmî Gazete'de yayımlanan 2025/3 sayılı Cumhurbaşkanlığı Genelgesi</strong> (<em>İşyerlerinde Psikolojik Tacizin (Mobbing) Önlenmesi</em>), <strong>6328 sayılı KDK Kanunu</strong>, <strong>6701 sayılı TİHEK Kanunu</strong> ve <strong>6698 sayılı KVKK</strong> temel çerçeveyi oluşturmaktadır. Ancak <strong>devlet</strong> ve <strong>vakıf</strong> üniversitelerindeki hukuki rejim farklılıkları, uyarlamada dikkate alınmalıdır.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Uluslararası Çerçeve / Mekanizma</th><th style="text-align:left">Türkiye Mevcut Durumu</th><th style="text-align:left">Devlet Üniversitesi Bağlamı</th><th style="text-align:left">Vakıf Üniversitesi Bağlamı</th><th style="text-align:left">Uyarlama Boşluğu ve Tasarım İhtiyacı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>IOA 4 Temel Standart</strong> (Bağımsızlık, Tarafsızlık, Resmî Olmama, Gizlilik)</td><td style="text-align:left">2025/3 Genelgesi sonrası bazı üniversiteler <em>Mobbinge Karşı Destek Birimi</em> kurmuştur; ancak tek tip bağımsızlık tüzüğü ve <em>"notice oluşturmama"</em> kuralı yaygın değildir.</td><td style="text-align:left">Birimler çoğunlukla Rektörlüğe bağlı kurulur; yönetici baskısı/çıkar çatışması riski sürer. <code>2547</code> m. 14 Senato yetkisiyle özerk tüzük çıkarılabilir.</td><td style="text-align:left">Mütevelli Heyeti ve üst yönetime raporlama riski vardır; İK birimiyle birleşik yapı bağımsızlık algısını zedeler.</td><td style="text-align:left"><strong>Doğrudan talimat veremeyen karma kurul</strong> gözetimi, çift görev yasağı ve resmî disiplin kanalından ayrılmış gizli önleyici kanal (<a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlik-modeli.md</a>).</td></tr>
+<tr><td style="text-align:left"><strong>İngiltere OIA</strong> (Bağımsız Dış İnceleme ve <em>Good Practice Framework</em>)</td><td style="text-align:left">Ulusal düzeyde yükseköğretime özgü bir OIA karşılığı yoktur. Kısmi benzerler: <strong>KDK (6328)</strong>, <strong>TİHEK (6701, ayrımcılık temelli)</strong>, <strong>YÖK</strong> ve idari yargı.</td><td style="text-align:left"><strong>KDK</strong> kamu idaresi niteliğindeki devlet üniversitelerini hukuk ve hakkaniyet yönünden inceler; ancak önce iç yolların tüketilmesi gerekir. İptal/tazminat yolu <strong>İdare Mahkemesi</strong> (Anayasa m. 129).</td><td style="text-align:left">Vakıf üniversitesi çalışanları iş hukuku (<code>4857</code>, <code>6098</code> TBK m. 417) kapsamındadır; uyuşmazlıklarda arabuluculuk ve <strong>İş Mahkemesi</strong> öne çıkar. KDK erişimi işlem türüne göre sınırlıdır.</td><td style="text-align:left">Devlet ve vakıf üniversiteleri için <strong>tutarlı usul adaleti rehberi</strong>; travmaya duyarlı yaklaşım ve makul süre taahhütlerinin (SLA) standartlaştırılması; uzun vadede KDK içinde yükseköğretim ihtisas masası.</td></tr>
+<tr><td style="text-align:left"><strong>Dignity at Work and Study</strong> (Tek Çatı Politika)</td><td style="text-align:left">Öğrenci disiplin (<code>2547</code> m. 54) ile personel disiplin (<code>2547</code> m. 53; <code>657</code> m. 125; <code>4857</code>) ayrı düzenlenir; birleşik kampüs saygınlık politikası nadirdir.</td><td style="text-align:left">Öğrencinin öğretim elemanına veya idari personele yönelik şikâyeti için açık köprü prosedürler ve anonim bildirim sınırları çoğu yönergede eksiktir.</td><td style="text-align:left">Sözleşmeli/işçi statüsündeki personel ile öğrenciler arasındaki şikâyetlerde İK–Disiplin–Etik koordinasyonu kuruma göre değişir.</td><td style="text-align:left">Tüm kampüs paydaşlarını (öğrenci, akademisyen, idari personel, bursiyer, yüklenici) kapsayan <strong>çapraz statü başvuru şemalı</strong> tek politika ve anonim bildirim kuralı.</td></tr>
+<tr><td style="text-align:left"><strong>ABD AAMC Graduate Compact</strong> (Mentorluk Sözleşmesi ve Danışman Değişikliği)</td><td style="text-align:left">YÖK <em>Lisansüstü Eğitim ve Öğretim Yönetmeliği</em>'nde tez danışmanı ve konusu <strong>Enstitü Yönetim Kurulu (EYK)</strong> kararıyla belirlenir; değişiklik usulleri üniversite senato yönergelerine bırakılmıştır.</td><td style="text-align:left">Uygulamada mevcut danışmanın onayı fiilî veto işlevi görebilir; veri/yazarlık paylaşımı yazılı mutabakata nadiren bağlanır.</td><td style="text-align:left">Benzer biçimde proje/burs bütçesi tek yürütücüye bağlı olduğundan çıkış maliyeti yüksektir; sözleşme güvencesi daha kırılgan olabilir.</td><td style="text-align:left">Dönemlik yazılı ilerleme tutanağı, başlangıçta veri/yazarlık mutabakatı ve <strong>mevcut danışmanın "onay" değil "bilgilendirme" imzasıyla</strong> yürüyen sürtünmesiz değişiklik (<a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">es-danismanlik-ve-degisiklik-protokolu.md</a>).</td></tr>
+<tr><td style="text-align:left"><strong>Horizon Europe GEP &amp; ALLEA 2023</strong> (Veri, Eğitim ve Araştırma Kültürü)</td><td style="text-align:left">Türkiye Horizon Europe <strong>Asosiye Ülke</strong> olduğundan projelere başvuran üniversiteler <strong>GEP</strong> bulundurmak zorundadır. Ancak <code>2547</code> m. 53/A araştırma etiği süreçleri ağırlıkla klasik ihlallere odaklıdır.</td><td style="text-align:left">GEP belgeleri çoğu zaman yalnızca proje uygunluğu için hazırlanıp yıllık izleme ve yaptırım/önleme ağıyla bütünleşmeyebilir.</td><td style="text-align:left">Özel/vakıf statüde de Horizon Europe fonu için GEP zorunludur; uygulama kaynaklarının sürekliliği kurumsal iradeye bağlıdır.</td><td style="text-align:left">GEP'in zorunlu 4 sürecinin (kamuya açıklık, kaynak, yıllık veri, eğitim) <strong>gerçek kampüs iklimi izlemesiyle</strong> birleştirilmesi; ALLEA 2023'teki araştırma kültürü ve mentorluk ilkelerinin üniversite etik yönergelerine aktarılması.</td></tr>
+<tr><td style="text-align:left"><strong>ILO C190 &amp; R206</strong> (Misilleme Koruması)</td><td style="text-align:left">Türkiye C190'ı <strong>onaylamamıştır</strong>. <strong>2025/3 Genelgesi</strong> gizlilik ve yönetici sorumluluğunu vurgular; ancak kapsamlı, yaptırımlı bir <strong>tanık/bildirimci (whistle-blower) koruma kanunu</strong> yoktur.</td><td style="text-align:left">Disiplin soruşturması zamanaşımı (<code>2547</code> m. 53/C) ve hiyerarşik sicil/jüri/görevlendirme süreçlerinde örtülü misilleme izlemesi kurumsal standart değildir.</td><td style="text-align:left">Belirli süreli sözleşme yenilememe veya işten çıkarma riski nedeniyle sessizlik eğilimi daha yüksek olabilir (<code>6098</code> TBK m. 417 dava sonrası devreye girer).</td><td style="text-align:left">Kurum içi yönergelerde <strong>60. ve 180. gün misilleme kontrol takibi</strong>, geçici koruyucu tedbirler ve tanık/bildirimci güvencesinin yazılı olarak tanımlanması.</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="7-hızlı-adaptasyon-önerileri">7. Hızlı Adaptasyon Önerileri <a class="heading-anchor" href="#7-hızlı-adaptasyon-önerileri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="a-mevzuat-değişikliği-beklemeden-kısa-vadeli-adımlar-06-ay">A. Mevzuat Değişikliği Beklemeden Kısa Vadeli Adımlar (0–6 Ay) <a class="heading-anchor" href="#a-mevzuat-değişikliği-beklemeden-kısa-vadeli-adımlar-06-ay" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Üniversite Senatoları, Mütevelli Heyetleri ve Enstitü Kurulları; <code>2547</code> sayılı Kanun'un 14. maddesi, YÖK <em>Lisansüstü Eğitim ve Öğretim Yönetmeliği</em> ve <strong>2025/3 sayılı Cumhurbaşkanlığı Genelgesi</strong> çerçevesinde aşağıdaki adımları hemen hayata geçirebilir:</p>
+
+<ol>
+<li><strong>IOA Uyumlu Bağımsız Ombudsmanlık Yönergesi:</strong> Ofisin görev, sınır ve <em>"notice oluşturmama"</em> kurallarını açık bir tüzükle tanımlamak; çıkar çatışmasında otomatik çekilme ilkesini işletmek; resmî soruşturma ile önleyici arabuluculuk kanallarını ayırmak (<a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">ombudsmanlik-modeli.md</a>).</li>
+<li><strong>Lisansüstü "Mentorluk ve Araştırma Beklenti Sözleşmesi":</strong> AAMC <em>Grad Compact</em> yapısını Türkçeye ve disiplinlere uyarlayarak tez başlangıcında dönemlik geri bildirim, veri/kod sahipliği ve yazarlık ölçütlerini yazılı hâle getirmek; mevcut danışmanın tekelci onayını kaldıran EYK odaklı sürtünmesiz değişiklik prosedürü oluşturmak (<a href="../cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.html">es-danismanlik-ve-degisiklik-protokolu.md</a>).</li>
+<li><strong>Tek Çatı "Üniversite Yaşamında Saygınlık" Politikası:</strong> <em>Dignity at Work and Study</em> mantığıyla öğrenci, akademisyen, idari personel ve bursiyerlerin tamamını kapsayan; çapraz statü şikâyet akışlarını ve anonim bildirimin işlem sınırlarını şeffaf biçimde açıklayan tek metin yayımlamak.</li>
+<li><strong>Horizon Europe GEP'i Kağıt Üzerinden Çıkarmak:</strong> Mevcut GEP yükümlülüğünü kaldıraç olarak kullanıp taciz ve mobbing önleme eğitimlerini yönetici/danışman oryantasyonuna dâhil etmek; KVKK ve <code>n &gt;= 10</code> küçük birim gizlilik eşiğine uygun <strong>yıllık anonim şeffaflık raporu</strong> yayımlamak.</li>
+<li><strong>Misilleme Kontrol Mekanizması:</strong> ILO R206 Paragraf 7(g) çizgisinde; başvuru sahibi ve tanıkların not, jüri, ders yükü, proje görevi veya sözleşme süreçlerini <strong>60 ve 180. günlerde</strong> kontrol eden standart bir izleme adımı eklemek.</li>
+</ol>
+
+<h3 id="b-orta-vadeli-ulusal-ve-kurumlararası-öneriler-618-ay">B. Orta Vadeli Ulusal ve Kurumlararası Öneriler (6–18 Ay) <a class="heading-anchor" href="#b-orta-vadeli-ulusal-ve-kurumlararası-öneriler-618-ay" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>YÖK Düzeyinde Ortak Usul Çerçevesi:</strong> Devlet ve vakıf üniversiteleri arasında koruma uçurumunu kapatacak, OIA <em>Good Practice Framework</em>'ün 10 ilkesinden esinlenen ulusal bir <strong>"Yükseköğretimde Saygınlık ve Şikâyet Yönetimi İyi Uygulama Çerçevesi"</strong> hazırlanması.</li>
+<li><strong>Dış Bağımsız Denetim Kapasitesinin Güçlendirilmesi:</strong> <strong>6328 sayılı Kanun</strong> kapsamında KDK bünyesinde yükseköğretim uyuşmazlıklarında uzmanlaşmış inceleme biriminin veya YÖK çatısı dışında bağımsız dış hakemlik mekanizmasının değerlendirilmesi.</li>
+<li><strong>Araştırma Bütünlüğü Tanımının Genişletilmesi:</strong> <code>2547</code> m. 53/A kapsamındaki bilimsel araştırma ve yayın etiği ilkelerinin <strong>ALLEA 2023</strong> yaklaşımı doğrultusunda güvenli mentorluk, adil katkı/yazarlık ve güç dengesizliklerinin önlenmesini kapsayacak şekilde güncellenmesi.</li>
+<li><strong>Vakıf Üniversitelerinde Sözleşme Güvencesi Şeffaflığı:</strong> Mobbing veya etik bildirim sonrasında gerçekleşen sözleşme yenilememe kararlarında nesnel gerekçe ve üst kurul inceleme standardı getirilerek <strong>ILO C190/R206</strong> misilleme yasağı standardına yaklaşılması.</li>
+</ol>
+
+<hr>
+
+<h2 id="8-doğrulanmış-resmî-kaynaklar">8. Doğrulanmış Resmî Kaynaklar <a class="heading-anchor" href="#8-doğrulanmış-resmî-kaynaklar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><strong>International Ombuds Association (IOA)</strong> – Code of Ethics &amp; Standards of Practice (2022 revize çerçeve): <a href="https://www.ombudsassociation.org" target="_blank" rel="noopener noreferrer">https://www.ombudsassociation.org</a></li>
+<li><strong>Office of the Independent Adjudicator for Higher Education (OIA)</strong> – <em>Good Practice Framework</em>: <a href="https://www.oiahe.org.uk/resources-and-publications/good-practice-framework/" target="_blank" rel="noopener noreferrer">https://www.oiahe.org.uk/resources-and-publications/good-practice-framework/</a> ve kurum ana sayfası <a href="https://www.oiahe.org.uk" target="_blank" rel="noopener noreferrer">https://www.oiahe.org.uk</a></li>
+<li><strong>Office for Students (OfS)</strong> – <em>Condition E6: Harassment and sexual misconduct</em> (1 Ağustos 2025 tam yürürlük): <a href="https://www.officeforstudents.org.uk/publications/condition-e6-harassment-and-sexual-misconduct/" target="_blank" rel="noopener noreferrer">https://www.officeforstudents.org.uk/publications/condition-e6-harassment-and-sexual-misconduct/</a> ve rehber portalı <a href="https://www.officeforstudents.org.uk/advice-and-guidance/student-wellbeing-and-protection/prevent-and-address-harassment-and-sexual-misconduct/" target="_blank" rel="noopener noreferrer">https://www.officeforstudents.org.uk/advice-and-guidance/student-wellbeing-and-protection/prevent-and-address-harassment-and-sexual-misconduct/</a></li>
+<li><strong>University of York</strong> – <em>Dignity at Work and Study Policy Hub</em>: <a href="https://www.york.ac.uk/about/departments/support-and-administrative/equality-diversity/policy/dignity/" target="_blank" rel="noopener noreferrer">https://www.york.ac.uk/about/departments/support-and-administrative/equality-diversity/policy/dignity/</a></li>
+<li><strong>The University of Manchester</strong> – <em>Dignity at Work and Study Policy</em>: <a href="https://documents.manchester.ac.uk/display.aspx?DocID=22734" target="_blank" rel="noopener noreferrer">https://documents.manchester.ac.uk/display.aspx?DocID=22734</a></li>
+<li><strong>MIT Ombuds Office</strong>: <a href="https://ombudsoffice.mit.edu/" target="_blank" rel="noopener noreferrer">https://ombudsoffice.mit.edu/</a></li>
+<li><strong>Stanford University Office of the Ombuds</strong>: <a href="https://ombuds.stanford.edu/" target="_blank" rel="noopener noreferrer">https://ombuds.stanford.edu/</a></li>
+<li><strong>Association of American Medical Colleges (AAMC)</strong> – <em>Compact Between Biomedical Graduate Students and Their Research Advisors</em> (2008; 2016–2017 güncellemesi): <a href="https://www.aamc.org/gradcompact" target="_blank" rel="noopener noreferrer">https://www.aamc.org/gradcompact</a></li>
+<li><strong>European Commission (Horizon Europe)</strong> – <em>Gender Equality in Research and Innovation (GEP Eligibility Criterion)</em>: <a href="https://research-and-innovation.ec.europa.eu/strategy/strategy-2020-2024/democracy-and-human-rights/gender-equality-research-and-innovation_en" target="_blank" rel="noopener noreferrer">https://research-and-innovation.ec.europa.eu/strategy/strategy-2020-2024/democracy-and-human-rights/gender-equality-research-and-innovation_en</a></li>
+<li><strong>ALLEA</strong> – <em>The European Code of Conduct for Research Integrity – Revised Edition 2023</em>: <a href="https://allea.org/european-code-of-conduct/" target="_blank" rel="noopener noreferrer">https://allea.org/european-code-of-conduct/</a> | DOI: <a href="https://doi.org/10.26356/ECOC" target="_blank" rel="noopener noreferrer">https://doi.org/10.26356/ECOC</a></li>
+<li><strong>ENOHE (European Network of Ombuds in Higher Education)</strong>: <a href="https://enohe.net" target="_blank" rel="noopener noreferrer">https://enohe.net</a></li>
+<li><strong>ENRIO (European Network of Research Integrity Offices)</strong>: <a href="https://enrio.eu" target="_blank" rel="noopener noreferrer">https://enrio.eu</a></li>
+<li><strong>ILO NORMLEX</strong> – <em>Ratifications of C190 (Violence and Harassment Convention, 2019)</em> ve <em>R206</em>: <a href="https://www.ilo.org/dyn/normlex/en/f?p=1000:12000:::NO:12000:P12000_INSTRUMENT_ID:3993810" target="_blank" rel="noopener noreferrer">https://www.ilo.org/dyn/normlex/en/f?p=1000:12000:::NO:12000:P12000_INSTRUMENT_ID:3993810</a> ve <a href="https://www.ilo.org" target="_blank" rel="noopener noreferrer">https://www.ilo.org</a></li>
+<li><strong>Türkiye Mevzuat ve Kurumsal Kaynaklar:</strong> <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> (<code>2547</code>, <code>6328</code>, <code>6701</code>, <code>4857</code>, <code>6098</code>, <code>6698</code>), <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a> (<code>2025/3</code> sayılı Cumhurbaşkanlığı Genelgesi, 6 Mart 2025 / 32833) ve Kamu Denetçiliği Kurumu <a href="https://www.ombudsman.gov.tr" target="_blank" rel="noopener noreferrer">https://www.ombudsman.gov.tr</a></li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="turkiye-universite-politika-ve-birimleri.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Türkiye&#x27;deki Üniversitelerde Psikolojik Taciz (Mobbing) ile Mücadele Politikaları, Birimleri ve Yapısal Kıyaslama Raporu</span></a><a class="pager-next" href="yargi-kararlari-ve-ictihat-analizi.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Türkiye&#x27;de Yükseköğretim ve İşyerinde Mobbing: Doğrulanmış Yargı Kararları ve İçtihat Analizi</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#yönetici-özeti">Yönetici Özeti</a></li>
+<li class="toc-h2"><a href="#1-ioa-international-ombuds-association-standartları">1. IOA (International Ombuds Association) Standartları</a></li>
+<li class="toc-h3"><a href="#dört-temel-standart">Dört Temel Standart</a></li>
+<li class="toc-h2"><a href="#2-birleşik-krallık-oia-ofs-condition-e6-ve-dignity-at-work-and-study">2. Birleşik Krallık: OIA, OfS Condition E6 ve &quot;Dignity at Work and Study&quot;</a></li>
+<li class="toc-h3"><a href="#21-oia-office-of-the-independent-adjudicator-for-higher-education">2.1. OIA (Office of the Independent Adjudicator for Higher Education)</a></li>
+<li class="toc-h3"><a href="#22-ofs-condition-e6-ve-kurumsal-dignity-at-work-and-study-politikaları">2.2. OfS Condition E6 ve Kurumsal &quot;Dignity at Work and Study&quot; Politikaları</a></li>
+<li class="toc-h2"><a href="#3-abd-modeli-üniversite-ombuds-ofisleri-ve-lisansüstü-mentorluk-sözleşmesi">3. ABD Modeli: Üniversite Ombuds Ofisleri ve Lisansüstü Mentorluk Sözleşmesi</a></li>
+<li class="toc-h3"><a href="#31-üniversite-ombuds-ofisleri">3.1. Üniversite Ombuds Ofisleri</a></li>
+<li class="toc-h3"><a href="#32-aamc-lisansüstü-mentorluk-sözleşmesi-grad-compact">3.2. AAMC Lisansüstü Mentorluk Sözleşmesi (Grad Compact)</a></li>
+<li class="toc-h2"><a href="#4-avrupa-birliği-ve-avrupa-yükseköğretim-çerçevesi">4. Avrupa Birliği ve Avrupa Yükseköğretim Çerçevesi</a></li>
+<li class="toc-h3"><a href="#41-horizon-europe-ve-cinsiyet-eşitliği-planı-gep-uygunluk-ölçütü">4.1. Horizon Europe ve Cinsiyet Eşitliği Planı (GEP) Uygunluk Ölçütü</a></li>
+<li class="toc-h3"><a href="#42-allea-araştırma-bütünlüğü-kodu-2023-revize-baskısı">4.2. ALLEA Araştırma Bütünlüğü Kodu (2023 Revize Baskısı)</a></li>
+<li class="toc-h3"><a href="#43-avrupa-ombudsman-ve-araştırma-bütünlüğü-ağları">4.3. Avrupa Ombudsman ve Araştırma Bütünlüğü Ağları</a></li>
+<li class="toc-h2"><a href="#5-ilo-190-sayılı-şiddet-ve-taciz-sözleşmesi-c190-2019-ve-206-sayılı-tavsiye-kararı-r206">5. ILO 190 Sayılı Şiddet ve Taciz Sözleşmesi (C190, 2019) ve 206 Sayılı Tavsiye Kararı (R206)</a></li>
+<li class="toc-h2"><a href="#6-türkiye-yükseköğretim-sistemine-2547-yök-uyarlama-matrisi">6. Türkiye Yükseköğretim Sistemine (2547 / YÖK) Uyarlama Matrisi</a></li>
+<li class="toc-h2"><a href="#7-hızlı-adaptasyon-önerileri">7. Hızlı Adaptasyon Önerileri</a></li>
+<li class="toc-h3"><a href="#a-mevzuat-değişikliği-beklemeden-kısa-vadeli-adımlar-06-ay">A. Mevzuat Değişikliği Beklemeden Kısa Vadeli Adımlar (0–6 Ay)</a></li>
+<li class="toc-h3"><a href="#b-orta-vadeli-ulusal-ve-kurumlararası-öneriler-618-ay">B. Orta Vadeli Ulusal ve Kurumlararası Öneriler (6–18 Ay)</a></li>
+<li class="toc-h2"><a href="#8-doğrulanmış-resmî-kaynaklar">8. Doğrulanmış Resmî Kaynaklar</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

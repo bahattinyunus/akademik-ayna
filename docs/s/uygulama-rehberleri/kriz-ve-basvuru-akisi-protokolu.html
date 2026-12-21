@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bu Standart İşletim Prosedürü (SOP); bağımsız kampüs ombudsmanı veya destek birimi görevlilerinin bir başvuruyu aldığı ilk günden (Gün 0) 180. gün misilleme kontrol takibi ve yıllık anonim…">
+  <title>Kampüs Ombudsmanlığı ve Destek Birimi Kriz ve Başvuru Akışı Protokolü (0–180. Gün SOP) — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Uygulama Rehberleri</span><span aria-hidden="true">/</span><span>Kampüs Ombudsmanlığı ve Destek Birimi Kriz ve Başvuru Akışı Protokolü (0–180. Gün SOP)</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Uygulama Rehberleri</span>
+            <span class="source-pill">uygulama-rehberleri/kriz-ve-basvuru-akisi-protokolu.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-uçtan-uca-süreç-akışı-0180-gün">1. Uçtan Uca Süreç Akışı (0–180. Gün)</a></li>
+<li class="toc-h2"><a href="#2-rol-ve-yetki-sınırları-özeti">2. Rol ve Yetki Sınırları Özeti</a></li>
+<li class="toc-h2"><a href="#3-adım-adım-standart-işletim-prosedürü-0180-gün">3. Adım Adım Standart İşletim Prosedürü (0–180. Gün)</a></li>
+<li class="toc-h3"><a href="#aşama-1-gün-02-gizli-alındı-takip-no-ve-acil-risk-kontrolü-sla-2-iş-günü">Aşama 1 — Gün 0–2: Gizli Alındı, Takip No ve Acil Risk Kontrolü (SLA: 2 İş Günü)</a></li>
+<li class="toc-h3"><a href="#aşama-2-gün-37-çıkar-çatışması-taraması-ön-değerlendirme-ve-çift-kanallı-yönlendirme-sla-7-iş-günü">Aşama 2 — Gün 3–7: Çıkar Çatışması Taraması, Ön Değerlendirme ve Çift Kanallı Yönlendirme (SLA: 7 İş Günü)</a></li>
+<li class="toc-h3"><a href="#aşama-3-gün-827-önleyici-arabuluculuk-veya-yapılandırılmış-resmî-dosya-iletimi">Aşama 3 — Gün 8–27: Önleyici Arabuluculuk veya Yapılandırılmış Resmî Dosya İletimi</a></li>
+<li class="toc-h3"><a href="#aşama-4-geçici-misilleme-koruma-tedbirleri-süreç-boyunca-en-fazla-90-gün">Aşama 4 — Geçici Misilleme Koruma Tedbirleri (Süreç Boyunca, En Fazla 90 Gün)</a></li>
+<li class="toc-h3"><a href="#aşama-5-gün-60-ve-gün-180-misilleme-kontrol-takibi">Aşama 5 — Gün 60 ve Gün 180: Misilleme Kontrol Takibi</a></li>
+<li class="toc-h3"><a href="#aşama-6-kapanış-imha-ve-k-10-uyumlu-yıllık-şeffaflık-raporu-aktarımı">Aşama 6 — Kapanış, İmha ve k &gt;= 10 Uyumlu Yıllık Şeffaflık Raporu Aktarımı</a></li>
+<li class="toc-h2"><a href="#4-hızlı-sla-ve-kontrol-listesi-masaüstü-özeti">4. Hızlı SLA ve Kontrol Listesi (Masaüstü Özeti)</a></li>
+<li class="toc-h2"><a href="#ilgili-proje-belgeleri">İlgili Proje Belgeleri</a></li>
+</ul></details>
+          <h1 id="kampüs-ombudsmanlığı-ve-destek-birimi-kriz-ve-başvuru-akışı-protokolü-0180-gün-sop">Kampüs Ombudsmanlığı ve Destek Birimi Kriz ve Başvuru Akışı Protokolü (0–180. Gün SOP) <a class="heading-anchor" href="#kampüs-ombudsmanlığı-ve-destek-birimi-kriz-ve-başvuru-akışı-protokolü-0180-gün-sop" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<p>Bu Standart İşletim Prosedürü (SOP); bağımsız kampüs ombudsmanı veya destek birimi görevlilerinin bir başvuruyu aldığı ilk günden (<code>Gün 0</code>) 180. gün misilleme kontrol takibi ve yıllık anonim şeffaflık raporu aktarımına kadar izleyeceği operasyonel adımları tanımlar. Çerçeve, <a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli</a> ve <a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html">Örnek Üniversite Yönergesi</a> ile uyumlu olarak kurgulanmıştır.</p>
+
+<blockquote>
+<p><strong>Hukuki Bilgilendirme Uyarısı:</strong> Bu belge yalnızca kurum içi operasyonel süreç tasarımı ve bilgilendirme amacıyla hazırlanmış <strong>örnek SOP metnidir</strong>; bağlayıcı mevzuat, hukuki danışmanlık veya avukatlık görüşü yerine geçmez. Kurum tarafından yürürlüğe alınmadan önce; <strong>Hukuk Müşavirliği</strong>, ilgili kurullar ve güncel resmî mevzuat metinleri (<code>mevzuat.gov.tr</code>, <code>resmigazete.gov.tr</code>) üzerinden devlet veya vakıf üniversitesi statüsüne göre teyit ve uyarlanması zorunludur. Metinde herhangi bir gerçek kişiye veya kuruma ait kişisel veri (PII) bulunmamaktadır; köşeli parantezli alanlar (<code>[...]</code>) kurumsal uyarlama yer tutucusudur.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-uçtan-uca-süreç-akışı-0180-gün">1. Uçtan Uca Süreç Akışı (0–180. Gün) <a class="heading-anchor" href="#1-uçtan-uca-süreç-akışı-0180-gün" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart TD
+    A[&quot;Başvuru Alındı (Gün 0)&quot;] --&gt; B{&quot;Yakın / Ciddi Zarar Riski var mı?&quot;}
+    B --&gt;|&quot;Evet&quot;| C[&quot;Dar Gizlilik İstisnası ve Acil Güvenlik Müdahalesi&quot;]
+    C --&gt; D[&quot;Asgari Bilgi Paylaşımı + Şifreli İstisna Tutanağı&quot;]
+    B --&gt;|&quot;Hayır&quot;| E[&quot;Gün 0-2: Gizli Alındı, Takip No ve Notice Uyarısı&quot;]
+    D --&gt; E
+    E --&gt; F{&quot;Gün 3-7: Çıkar Çatışması Taraması&quot;}
+    F --&gt;|&quot;Var / Algılanan Bağ&quot;| G[&quot;Otomatik Çekilme ve Yedek / Bağımsız Uzmana Devir&quot;]
+    G --&gt; H[&quot;Gün 3-7: Ön Değerlendirme ve Kanal Seçimi&quot;]
+    F --&gt;|&quot;Yok&quot;| H
+    H --&gt; I{&quot;Çift Kanallı Yönlendirme&quot;}
+    I --&gt;|&quot;Gönüllü Rıza + Uygun Vaka&quot;| J[&quot;Gün 8-27: Önleyici Arabuluculuk (20 İş Günü SLA)&quot;]
+    I --&gt;|&quot;Ağır İhlal / Rızalı Resmî Talep&quot;| K[&quot;Gün 8-27: Yapılandırılmış Resmî Dosya İletimi&quot;]
+    I --&gt;|&quot;Kapsam Dışı&quot;| L[&quot;Kurum İçi / Dışı Rehberlik ve Kapanış&quot;]
+    J --&gt; M[&quot;Mutabakat Özeti veya Kapanış Notu&quot;]
+    K --&gt; N[&quot;2547 m. 53/C ve Dış Merci Süre Hatırlatması&quot;]
+    M --&gt; O[&quot;Geçici Misilleme Koruma Tedbirleri (En Fazla 90 Gün)&quot;]
+    N --&gt; O
+    O --&gt; P[&quot;Gün 60: Misilleme Kontrol Takibi&quot;]
+    P --&gt; Q{&quot;Risk Sinyali var mı?&quot;}
+    Q --&gt;|&quot;Evet&quot;| R[&quot;Yeniden Koruma / İvedilikle Resmî Yönlendirme&quot;]
+    R --&gt; S[&quot;Gün 180: Son Misilleme Kontrol Takibi&quot;]
+    Q --&gt;|&quot;Hayır&quot;| S
+    S --&gt; T[&quot;Ham Notların İmhası (30 İş Günü) ve Arşiv Saklama&quot;]
+    T --&gt; U[&quot;k&gt;=10 Uyumlu Anonim Kapanış ve Yıllık Şeffaflık Raporu&quot;]</code></pre></figure>
+
+<hr>
+
+<h2 id="2-rol-ve-yetki-sınırları-özeti">2. Rol ve Yetki Sınırları Özeti <a class="heading-anchor" href="#2-rol-ve-yetki-sınırları-özeti" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Rol</th><th style="text-align:left">Yapabilir</th><th style="text-align:left">Yapamaz</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Ombudsman / Ofis Uzmanı</strong></td><td style="text-align:left">Gizli dinleme, hak/süre bilgilendirmesi, önleyici arabuluculuk, yapılandırılmış resmî yönlendirme, geçici tedbir önerisi, 60./180. gün takip</td><td style="text-align:left">Disiplin soruşturması açma, zorunlu ifade alma, ceza verme, idari işlem iptali, hukuki karar üretme</td></tr>
+<tr><td style="text-align:left"><strong>Karma Denetim Kurulu</strong></td><td style="text-align:left">Usul uyumu, SLA performansı, çıkar çatışması bildirimleri ve yıllık anonim rapor onayı</td><td style="text-align:left">Bireysel dosya içeriğine veya taraf kimlik bilgilerine erişme</td></tr>
+<tr><td style="text-align:left"><strong>Fakülte / Bölüm / Üst Yönetim</strong></td><td style="text-align:left">Geçici koruyucu tedbirleri tarafsız biçimde uygulama, resmî kanalda yetkili inceleme yürütme</td><td style="text-align:left">Devam eden dosya hakkında Ofis'e talimat verme, gizli görüşme kaydı talep etme</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="3-adım-adım-standart-işletim-prosedürü-0180-gün">3. Adım Adım Standart İşletim Prosedürü (0–180. Gün) <a class="heading-anchor" href="#3-adım-adım-standart-işletim-prosedürü-0180-gün" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<h3 id="aşama-1-gün-02-gizli-alındı-takip-no-ve-acil-risk-kontrolü-sla-2-iş-günü">Aşama 1 — Gün 0–2: Gizli Alındı, Takip No ve Acil Risk Kontrolü (SLA: 2 İş Günü) <a class="heading-anchor" href="#aşama-1-gün-02-gizli-alındı-takip-no-ve-acil-risk-kontrolü-sla-2-iş-günü" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Güvenli kayıt açılışı:</strong> Başvuru <code>[Güvenli Başvuru Portalı]</code>, şifreli e-posta, kapalı posta veya yüz yüze randevuyla ulaştığında üniversitenin genel EBYS/ortak sürücüsüne kimlik içeren gayriresmî not <strong>girilmez</strong>. Yalnızca MFA korumalı, erişim loglu ve şifreli Ofis ortamında <strong>gizli takip numarası</strong> üretilir (örn. <code>[YIL]-[KOD]</code>).</li>
+<li><strong>Yakın/ciddi zarar riski kontrolü (dar gizlilik istisnası):</strong> İlk 24 saat içinde fiziksel şiddet, ağır tehdit, kendine/başkasına zarar veya kanunen bildirimi zorunlu ağır suç şüphesi taranır.
+<ul>
+<li><strong>Risk yoksa:</strong> Standart gizlilik ve rıza ilkesi uygulanır.</li>
+<li><strong>Risk varsa:</strong> Yalnızca <strong>asgari bilgi paylaşımı</strong> ilkesiyle gizlilik istisnası işletilir; acil güvenlik/sağlık mercilerine bildirim yapılır. Güvenlik riskini artırmadıkça başvuru sahibine en kısa sürede bilgi verilir ve istisnanın gerekçesi, zamanı ve paylaşılan asgari kapsam şifreli kayıt altına alınır.</li>
+</ul></li>
+<li><strong>Yazılı alındı bildirimi (en geç 2 iş günü):</strong> Başvuru sahibine onayladığı güvenli kanaldan şu 5 unsur iletilir:
+<ul>
+<li>Gizli takip numarası</li>
+<li>Atanan temsilci/uzman bilgisi (çıkar çatışması kontrolüne tabi)</li>
+<li><em><strong>Notice</em> (resmî bildirim) ayrımı uyarısı:</strong> Önleyici/gayriresmî kanala başvurmanın kurum açısından resmî şikâyet dilekçesi, tebligat, disiplin soruşturması başlangıcı veya zamanaşımı/hak düşürücü süreleri kesen işlem anlamına <strong>gelmediği</strong></li>
+<li>Gizlilik sınırları ve dar istisna özeti</li>
+<li>Acil psikososyal destek ve <a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">hukuka uygun delil/kayıt sınırları</a> hatırlatması (özellikle izinsiz ses/görüntü kaydı riski)</li>
+</ul></li>
+<li><strong>Süre hassasiyeti bayrağı:</strong> Yakın güvenlik riski veya dolmak üzere olan hak düşürücü/zamanaşımı süresi tespit edilirse 2 ve 7 iş günlük SLA beklenmeksizin <strong>ivedilikle</strong> Aşama 2 ve 3'e geçilir.</li>
+</ol>
+
+<p><strong>Çıktı:</strong> Gizli takip numarası, acil risk kontrol formu (Evet/Hayır + varsa istisna tutanağı), yazılı alındı bildirimi.</p>
+
+<hr>
+
+<h3 id="aşama-2-gün-37-çıkar-çatışması-taraması-ön-değerlendirme-ve-çift-kanallı-yönlendirme-sla-7-iş-günü">Aşama 2 — Gün 3–7: Çıkar Çatışması Taraması, Ön Değerlendirme ve Çift Kanallı Yönlendirme (SLA: 7 İş Günü) <a class="heading-anchor" href="#aşama-2-gün-37-çıkar-çatışması-taraması-ön-değerlendirme-ve-çift-kanallı-yönlendirme-sla-7-iş-günü" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<ol>
+<li><strong>Çıkar çatışması taraması ve otomatik çekilme:</strong> Atanan görevli, taraflarla veya ilgili birimle doğrudan/dolaylı hiyerarşik, ailevi, ekonomik, kişisel, ortak proje/yayın, tez danışmanlığı veya jüri üyeliği bağı olup olmadığını kontrol eder.
+<ul>
+<li>Gerçek veya <strong>algılanan</strong> bağ varsa görevli, taraf itirazını beklemeksizin <strong>derhâl ve otomatik olarak çekilir</strong>; dosya yedek uzmana devredilir.</li>
+<li>Şikâyet Ofis Başkanı/Ombudsman, Kurul üyesi, Rektör veya üst yönetim üyesine ilişkinse ilgili kişi süreçten tamamen dışlanır; dosya <strong>kurum dışı bağımsız gözlemci</strong> gözetiminde bağımsız arabulucu/uzmana yönlendirilir ve dış merciler hakkında bilgi verilir.</li>
+</ul></li>
+<li><strong>Ön değerlendirme görüşmesi (yorumsuz olgu tespiti):</strong> Başvuru sahibinin onayıyla tarih dizini, ilişkili belge izleri, eksen kodu (<code>OA</code>, <code>AA</code>, <code>AD</code>, <code>ID</code>) ve varsa önceki başvuru kayıtları incelenir (<a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a> formatıyla uyumlu).
+<ul>
+<li><strong>Sık yapılan usul hataları kontrolü:</strong> <a href="../saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.html">Başvuru Başarı ve Başarısızlık Otopsisi</a> bulguları doğrultusunda şu 4 kritik nokta en başta doğrulanır:
+<ol>
+<li>Önceki resmî başvuruların EBYS tarih/sayı izi var mı?</li>
+<li>Kişinin statüsüne göre doğru merci hangisi (devlet vs. vakıf üniversitesi; akademik vs. idari/destek personeli; öğrenci)?</li>
+<li>Tekil olay mı yoksa tekrarlayan örüntü / usul ihlali mi var?</li>
+<li>Hukuka aykırı gizli kayıt veya KVKK ihlali riski taşıyan materyal mevcut mu?</li>
+</ol></li>
+</ul></li>
+<li><strong>Çift kanallı yönlendirme kararı (en geç 7. iş günü gerekçeli yazılı bildirim):</strong>
+<ul>
+<li><strong>Kanal 1 — Önleyici/Gayriresmî Arabuluculuk:</strong> Yalnızca <strong>her iki tarafın özgür ve bilgilendirilmiş rızasıyla</strong>; ağır şiddet, tehdit, cinsel taciz veya telafisi güç ağır güç asimetrisi <strong>bulunmayan</strong> dosyalarda önerilir.</li>
+<li><strong>Kanal 2 — Resmî Disiplin ve Etik Yönlendirme:</strong> Ağır ihlal, ayrımcılık, tehdit, araştırma etiği ihlali, misilleme veya tekrarlayan örüntü hâllerinde <strong>başvuru sahibinin bilgilendirilmiş rızasıyla</strong> yapılandırılmış dosya aktarımına karar verilir.</li>
+<li><strong>Eksik bilgi/belge talebi:</strong> En fazla 5 iş günü ek süre tanınır.</li>
+<li><strong>Kapsam dışı:</strong> Uygun kurum içi veya dışı mercilere rehberlik yapılarak dosya kapatılır.</li>
+<li><em>(Hatırlatma: Başvuru sahibi Kanal 1'i denemeden doğrudan Kanal 2'ye veya kurum dışı yasal mercilere başvurma hakkına her zaman sahiptir.)</em></li>
+</ul></li>
+</ol>
+
+<p><strong>Çıktı:</strong> İmzalı/onaylı çıkar çatışması beyanı, eksen/risk etiketli ön değerlendirme notu, yazılı kanal yönlendirme bildirimi.</p>
+
+<hr>
+
+<h3 id="aşama-3-gün-827-önleyici-arabuluculuk-veya-yapılandırılmış-resmî-dosya-iletimi">Aşama 3 — Gün 8–27: Önleyici Arabuluculuk veya Yapılandırılmış Resmî Dosya İletimi <a class="heading-anchor" href="#aşama-3-gün-827-önleyici-arabuluculuk-veya-yapılandırılmış-resmî-dosya-iletimi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<blockquote>
+<p><strong>Süre Notu:</strong> <code>Gün 8–27</code> penceresi, ön değerlendirme sonrası <a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html">Örnek Üniversite Yönergesi</a> ile uyumlu <strong>20 iş günlük</strong> çözüm SLA'sını karşılar. Arabuluculukta yalnızca tarafların ortak yazılı rızasıyla bir defaya mahsus <strong>en fazla 10 iş günü</strong> ek süre kullanılabilir.</p>
+</blockquote>
+
+<h4 id="seçenek-a-önleyicigayriresmî-arabuluculuk-kanalı">Seçenek A — Önleyici/Gayriresmî Arabuluculuk Kanalı <a class="heading-anchor" href="#seçenek-a-önleyicigayriresmî-arabuluculuk-kanalı" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li>Tarafların gizlilik ve gönüllülük taahhüdü yeniden teyit edilir; taraflar hiçbir biçimde oturuma zorlanamaz.</li>
+<li>Kolaylaştırıcı görüşme yalnızca <strong>gelecekteki iletişim, görev ve çalışma düzenini</strong> netleştirmeye odaklanır.</li>
+<li><strong>Mutabakat sağlanırsa:</strong> Tarafların onayladığı <strong>gizli mutabakat özeti</strong> hazırlanır; bu belge disiplin suçu ikrarı olarak kullanılamaz.</li>
+<li><strong>Mutabakat sağlanamazsa / taraflardan biri çekilirse:</strong> Gerekçesiz <strong>kapanış notu</strong> düzenlenir ve başvuru sahibine Kanal 2 ile dış başvuru hakları ve süreleri yazılı olarak yeniden hatırlatılır.</li>
+</ul>
+
+<h4 id="seçenek-b-yapılandırılmış-resmî-dosya-iletimi">Seçenek B — Yapılandırılmış Resmî Dosya İletimi <a class="heading-anchor" href="#seçenek-b-yapılandırılmış-resmî-dosya-iletimi" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li>Dosya, başvuru sahibinin bilgilendirilmiş rızasıyla ve <strong>yalnızca şu 4 başlığı</strong> içerecek biçimde şifreli/gizli kanalla yetkili mercie (<code>2547</code> m. 53/53-A/54 uyarınca disiplin veya etik kurulu; <code>657</code>/<code>4857</code> kapsamında yetkili makamlar) iletilir:
+<ol>
+<li>Yorumsuz olgu özeti ve kronolojik tarih dizini</li>
+<li>Başvuru sahibinin sunduğu hukuka uygun belge referansları</li>
+<li>Geçici koruyucu tedbir ve misilleme risk önerisi</li>
+<li>İlgili mevzuat ve statü koordinasyon notu (çapraz statü vakalarında —örn. öğrenci–akademik personel— mükerrer travmayı azaltmak için gizlilik uyum notu)</li>
+</ol></li>
+<li><strong>Kesin dışlama kuralı:</strong> Gayriresmî/önleyici görüşmelerde alınan kişisel notlar ve duygusal aktarım kayıtları resmî yönlendirme dosyasına <strong>kesinlikle eklenmez</strong>.</li>
+</ul>
+
+<h4 id="zorunlu-yazılı-süre-hatırlatması-2547-m-53c-ve-dış-merciler">Zorunlu Yazılı Süre Hatırlatması (<code>2547</code> m. 53/C ve Dış Merciler) <a class="heading-anchor" href="#zorunlu-yazılı-süre-hatırlatması-2547-m-53c-ve-dış-merciler" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p>Resmî yönlendirme veya kapanış bildiriminde başvuru sahibine ilgili süreler yazılı olarak hatırlatılır ve güncel hükümlerin avukattan/resmî mevzuattan teyit edilmesi önerilir:</p>
+
+<ul>
+<li><strong><code>2547</code> sayılı Kanun m. 53/C (soruşturmaya başlama ve ceza zamanaşımı):</strong>
+<ul>
+<li>Uyarma, kınama, aylıktan/ücretten kesme ve kademe ilerlemesinin durdurulması cezalarında öğrenmeden itibaren <strong>1 ay</strong>,</li>
+<li>Öğretim mesleğinden/kamu görevinden çıkarma cezasında öğrenmeden itibaren <strong>6 ay</strong> soruşturmaya başlama süresi,</li>
+<li>Fiilin işlenmesinden itibaren <strong>2 yıl</strong> (çıkarma cezalarında <strong>6 yıl</strong>) ceza zamanaşımı.</li>
+</ul></li>
+<li><strong>Genel başvuru ve yargı süreleri (özet hatırlatma, ayrıntı için <a href="../saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.html">Otopsi Raporu</a>):</strong>
+<ul>
+<li>İdari yargıda iptal davası: genel olarak <strong>60 gün</strong> (<code>2577</code> İYUK m. 7); idareye başvuruda zımni ret süresi <strong>30 gün</strong>.</li>
+<li><strong>KDK</strong> (devlet üniversiteleri): cevaptan/zımni retten itibaren <strong>6 ay</strong> (<code>6328</code> m. 17).</li>
+<li><strong>TİHEK</strong> (ayrımcılık temelli hâllerde): muhataba yazılı ön başvuru + <strong>30 gün</strong> cevap bekleme şartı (<code>6701</code> m. 17/2).</li>
+<li><strong>İş hukuku</strong> (vakıf üniversitesi idari/destek personeli gibi iş sözleşmesine tabi çalışanlar): dava şartı arabuluculuk (<code>7036</code> m. 3).</li>
+<li><strong>AYM bireysel başvuru:</strong> olağan yollar tükendikten sonra tebliğ veya öğrenmeden (UYAP'tan okuma dâhil) itibaren <strong>30 gün</strong> (<code>6216</code> m. 47).</li>
+</ul></li>
+</ul>
+
+<p><strong>Çıktı:</strong> Gizli mutabakat özeti / gerekçesiz kapanış notu veya yapılandırılmış resmî yönlendirme dosyası + yazılı süre hatırlatma belgesi.</p>
+
+<hr>
+
+<h3 id="aşama-4-geçici-misilleme-koruma-tedbirleri-süreç-boyunca-en-fazla-90-gün">Aşama 4 — Geçici Misilleme Koruma Tedbirleri (Süreç Boyunca, En Fazla 90 Gün) <a class="heading-anchor" href="#aşama-4-geçici-misilleme-koruma-tedbirleri-süreç-boyunca-en-fazla-90-gün" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Başvuru sahibi veya tanıkların eğitim, araştırma ya da çalışma süreçlerinde olağan dışı veya cezalandırıcı değişiklik riski doğduğunda Ofis, <strong>tarafsız yetkili makamlara</strong> geçici koruma/izleme tedbiri önerir. Bu tedbirler karşı tarafı cezalandırma amacı taşımaz; süreklilik ve tarafsızlık güvencesidir.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">İzleme Alanı</th><th style="text-align:left">Risk Sinyali Örneği</th><th style="text-align:left">Örnek Geçici Tedbir</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><strong>Not / Sınav / Lab Değerlendirmesi</strong></td><td style="text-align:left">Gerekçesiz rubrik değişikliği, ani not düşüşü, lab erişiminin kesilmesi</td><td style="text-align:left">Bağımsız ikinci okuyucu/değerlendirici atanması, yazılı rubrik zorunluluğu</td></tr>
+<tr><td style="text-align:left"><strong>Tez / Yeterlik / Jüri</strong></td><td style="text-align:left">Tez kapsamının keyfî daraltılması, TİK/savunma jürisinde çıkar çatışması</td><td style="text-align:left">Jüri bileşiminin gözden geçirilmesi, danışman/çalışma grubu değişikliği kolaylaştırması</td></tr>
+<tr><td style="text-align:left"><strong>Görevlendirme / Ders Yükü / Burs</strong></td><td style="text-align:left">Kapsam dışı angarya, ders/nöbet yükünde ani dengesizlik, burs kesilme tehdidi</td><td style="text-align:left">Yazılı ve şeffaf görev dağılımı, geçici mekân/mesai düzenlemesi</td></tr>
+<tr><td style="text-align:left"><strong>Performans / Kadro / Sözleşme</strong></td><td style="text-align:left">Nesnel gerekçesiz olumsuz değerlendirme, sözleşme yenilememe girişimi</td><td style="text-align:left">Nesnel ölçüt doğrulaması ve üst/çatışmasız kurul izleme kaydı</td></tr>
+</tbody>
+</table></div>
+
+<ul>
+<li><strong>Süre ve gözden geçirme:</strong> Tedbirler en fazla <strong>90 gün</strong> için önerilir; ihtiyaç sürüyorsa gerekçe yenilenerek yeniden değerlendirilir ve nihai sonuç kesinleştiğinde gözden geçirilir.</li>
+<li><strong>Misilleme iddiasının önceliği:</strong> Her türlü yeni misilleme şüphesi, asıl başvurudan <strong>bağımsız ve öncelikli</strong> olarak incelenir.</li>
+</ul>
+
+<hr>
+
+<h3 id="aşama-5-gün-60-ve-gün-180-misilleme-kontrol-takibi">Aşama 5 — Gün 60 ve Gün 180: Misilleme Kontrol Takibi <a class="heading-anchor" href="#aşama-5-gün-60-ve-gün-180-misilleme-kontrol-takibi" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Dosyanın kapanmasından, mutabakat özetinin imzalanmasından veya resmî yönlendirmeden itibaren <strong>60. ve 180. günlerde</strong> Ofis aşağıdaki kontrolü uygular:</p>
+
+<ol class="contains-task-list">
+<li>Başvuru sahibinin onayladığı güvenli kanal üzerinden kısa ve gizli kontrol iletişimi kurulur (gerektiğinde tanıklar için de ayrı güven kontrolü yapılır).</li>
+<li>Kısa kontrol listesi teyit edilir:
+<ul class="contains-task-list">
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Not, sınav, staj veya laboratuvar değerlendirmesinde olağan dışı değişiklik oldu mu?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Tez konusu, yeterlik, TİK veya savunma jürisinde baskı/değişiklik yaşandı mı?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Ders yükü, görevlendirme, proje rolü veya burs sürekliliğinde kısıtlama oldu mu?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Performans değerlendirmesi, kadro, sözleşme yenileme veya dışlama/referans tehdidi gelişti mi?</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> Gizlilik ihlali şüphesi oluştu mu?</li>
+</ul></li>
+<li><strong>Eylem kuralı:</strong>
+<ul>
+<li><strong>Risk yoksa:</strong> Takip sonucu şifreli özet kayda işlenir; 60. günde dosya takvimde 180. güne taşınır, 180. günde Aşama 6'ya geçilir.</li>
+<li><strong>Risk sinyali varsa:</strong> 48 saat içinde yeniden önleyici koruma, geçici izleme tedbiri veya bilgilendirilmiş rızayla resmî yönlendirme başlatılır.</li>
+</ul></li>
+</ol>
+
+<p><strong>Çıktı:</strong> Tarihli 60. ve 180. gün takip sonucu (Risk Yok / Yeniden Eylem Başlatıldı).</p>
+
+<hr>
+
+<h3 id="aşama-6-kapanış-imha-ve-k-10-uyumlu-yıllık-şeffaflık-raporu-aktarımı">Aşama 6 — Kapanış, İmha ve <code>k &gt;= 10</code> Uyumlu Yıllık Şeffaflık Raporu Aktarımı <a class="heading-anchor" href="#aşama-6-kapanış-imha-ve-k-10-uyumlu-yıllık-şeffaflık-raporu-aktarımı" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<h4 id="1-saklama-ve-güvenli-imha-kvkk-uyumu">1. Saklama ve Güvenli İmha (KVKK Uyumu) <a class="heading-anchor" href="#1-saklama-ve-güvenli-imha-kvkk-uyumu" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<ul>
+<li><strong>Gayriresmî/önleyici kanal ham notları:</strong> Arabuluculuk veya danışma oturumlarına ait geçici çalışma notları, dosya kapanışından sonra —mevzuatta daha uzun zorunlu süre yoksa— en geç <strong>30 iş günü</strong> içinde geri döndürülemez biçimde imha edilir.</li>
+<li><strong>Yapılandırılmış yönlendirme ve arşiv kayıtları:</strong> Alındı/kapanış özetleri, gizlilik istisnası tutanakları, resmî yönlendirme üst yazıları ve 60./180. gün takip sonuçları erişim kısıtlı ve şifreli arşivde <strong>en az 5 yıl</strong> <em>(daha uzun zamanaşımı veya devam eden yargı süreci varsa süreç kesinleşinceye kadar)</em> saklanır; süre sonunda KVKK'ya uygun olarak silinir, yok edilir veya geri döndürülemez biçimde anonimleştirilir.</li>
+</ul>
+
+<h4 id="2-yıllık-anonim-şeffaflık-raporu-veri-aktarım-kuralları-k-10">2. Yıllık Anonim Şeffaflık Raporu Veri Aktarım Kuralları (<code>k &gt;= 10</code>) <a class="heading-anchor" href="#2-yıllık-anonim-şeffaflık-raporu-veri-aktarım-kuralları-k-10" aria-label="Bu başlığa bağlantı">#</a></h4>
+
+<p>Kapanan her dosyadan raporlama tablosuna <strong>yalnızca kimlikten tamamen arındırılmış sayısal alanlar</strong> aktarılır (ad-soyad, öğrenci/sicil no, IP adresi, kesin saat damgası, benzersiz birim-yıl-danışman kesişimi ve serbest metin <strong>aktarılmaz</strong>):</p>
+
+<ul>
+<li>Eksen kodu (<code>OA</code>, <code>AA</code>, <code>AD</code>, <code>ID</code>) ve kanal türü (önleyici / resmî yönlendirme)</li>
+<li>SLA süreleri: ilk alındı, ön değerlendirme, arabuluculuk/yönlendirme (raporda ortalama yerine/yanında <strong>medyan, <code>IQR</code> ve <code>P90</code></strong> verilir)</li>
+<li>Sonuç türü, gizlilik ihlali / misilleme şikâyeti sayısı ve 60./180. gün takip tamamlama durumu</li>
+</ul>
+
+<p><strong>İstatistiksel ifşa kontrolü (<code>k &gt;= 10</code>):</strong></p>
+
+<ol>
+<li><strong>Üst birim birleştirme:</strong> <code>10</code>'un altında başvurusu olan bölüm/lab/alt birimler tekil raporlanmaz; fakülte/kampüs düzeyinde birleştirilir.</li>
+<li><strong>Birincil bastırma:</strong> <code>0 &lt; n &lt; 10</code> olan tüm kırılım hücreleri bastırılır (<code>n = 0</code> hücreleri de toplam sızıntısı yönünden kontrol edilir).</li>
+<li><strong>İkincil (tamamlayıcı) bastırma:</strong> Bastırılan hücrenin bulunduğu satır ve sütunda, toplamdan çıkarma yoluyla geri hesaplamayı engellemek için <strong>en az bir ek hücre daha</strong> bastırılır.</li>
+<li><strong>Homojenlik kuralı:</strong> <code>n &gt;= 10</code> olsa bile tek kategori %100 veya karşı kategoriler toplamı <code>&lt; 5</code> ise kesin yüzde yerine <code>&gt; %90</code> / <code>&lt; %10</code> aralığı yayımlanır.</li>
+<li><strong>Tek tip bastırma etiketi:</strong> Birincil ve ikincil bastırma ayrıştırılmaz; tamamı tek tip kodla (<code>SUPPRESSED_K10</code> veya <code>*</code>) işaretlenir ve statik yıllık tablo olarak yayımlanır.</li>
+</ol>
+
+<hr>
+
+<h2 id="4-hızlı-sla-ve-kontrol-listesi-masaüstü-özeti">4. Hızlı SLA ve Kontrol Listesi (Masaüstü Özeti) <a class="heading-anchor" href="#4-hızlı-sla-ve-kontrol-listesi-masaüstü-özeti" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul class="contains-task-list">
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> <strong>Gün 0–2:</strong> Takip no üretildi, yakın zarar riski tarandı (gerekirse dar istisna tutanağı), <em>notice</em> uyarısı içeren gizli alındı gönderildi.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> <strong>Gün 3–7:</strong> Çıkar çatışması beyanı tamamlandı (bağ varsa otomatik çekilme), statü/merci/delil riski kontrol edildi, kanal kararı yazılı bildirildi.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> <strong>Gün 8–27:</strong> Arabuluculuk (20 iş günü SLA) veya ham notsuz yapılandırılmış resmî dosya iletimi + <strong><code>2547</code> m. 53/C</strong> ve dış merci süre hatırlatması yapıldı.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> <strong>Tedbirler:</strong> Gerektiğinde not, tez, görev veya burs için en fazla 90 günlük geçici izleme tedbiri önerildi.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> <strong>Gün 60 ve 180:</strong> Misilleme kontrol takipleri tamamlandı; risk sinyali varsa yeniden aksiyon açıldı.</li>
+<li class="task-item"><input type="checkbox" disabled aria-label="Görev durumu"> <strong>Kapanış:</strong> Ham notlar 30 iş günü içinde imha edildi; rapor aktarımı <code>k &gt;= 10</code> (birincil + ikincil bastırma) ve <code>medyan / IQR / P90</code> kurallarına uygun doğrulandı.</li>
+</ul>
+
+<hr>
+
+<h2 id="ilgili-proje-belgeleri">İlgili Proje Belgeleri <a class="heading-anchor" href="#ilgili-proje-belgeleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ul>
+<li><a href="../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli</a></li>
+<li><a href="../araclar-ve-sablonlar/ornek-universite-yonergesi.html">Örnek Üniversite Yönergesi (Senato Taslağı)</a></li>
+<li><a href="../araclar-ve-sablonlar/olay-gunlugu-sablonu.html">Olay Günlüğü Şablonu</a></li>
+<li><a href="../hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.html">Hukuka Uygun Delil, Kayıt ve KVKK Rehberi</a></li>
+<li><a href="../saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.html">Mobbing Başvurularında Başarı ve Başarısızlık Otopsisi</a></li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="bolum-ve-enstitu-pilot-uygulama-kilavuzu.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Bölüm ve Enstitü Pilot Uygulama Kılavuzu (14 Hafta / 1 Akademik Dönem)</span></a><a class="pager-next" href="ogrenci-kulubu-kurulum-kiti.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Öğrenci Kulübü, Proje Takımı ve Laboratuvar Grubu Kurulum Kiti</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-uçtan-uca-süreç-akışı-0180-gün">1. Uçtan Uca Süreç Akışı (0–180. Gün)</a></li>
+<li class="toc-h2"><a href="#2-rol-ve-yetki-sınırları-özeti">2. Rol ve Yetki Sınırları Özeti</a></li>
+<li class="toc-h2"><a href="#3-adım-adım-standart-işletim-prosedürü-0180-gün">3. Adım Adım Standart İşletim Prosedürü (0–180. Gün)</a></li>
+<li class="toc-h3"><a href="#aşama-1-gün-02-gizli-alındı-takip-no-ve-acil-risk-kontrolü-sla-2-iş-günü">Aşama 1 — Gün 0–2: Gizli Alındı, Takip No ve Acil Risk Kontrolü (SLA: 2 İş Günü)</a></li>
+<li class="toc-h3"><a href="#aşama-2-gün-37-çıkar-çatışması-taraması-ön-değerlendirme-ve-çift-kanallı-yönlendirme-sla-7-iş-günü">Aşama 2 — Gün 3–7: Çıkar Çatışması Taraması, Ön Değerlendirme ve Çift Kanallı Yönlendirme (SLA: 7 İş Günü)</a></li>
+<li class="toc-h3"><a href="#aşama-3-gün-827-önleyici-arabuluculuk-veya-yapılandırılmış-resmî-dosya-iletimi">Aşama 3 — Gün 8–27: Önleyici Arabuluculuk veya Yapılandırılmış Resmî Dosya İletimi</a></li>
+<li class="toc-h3"><a href="#aşama-4-geçici-misilleme-koruma-tedbirleri-süreç-boyunca-en-fazla-90-gün">Aşama 4 — Geçici Misilleme Koruma Tedbirleri (Süreç Boyunca, En Fazla 90 Gün)</a></li>
+<li class="toc-h3"><a href="#aşama-5-gün-60-ve-gün-180-misilleme-kontrol-takibi">Aşama 5 — Gün 60 ve Gün 180: Misilleme Kontrol Takibi</a></li>
+<li class="toc-h3"><a href="#aşama-6-kapanış-imha-ve-k-10-uyumlu-yıllık-şeffaflık-raporu-aktarımı">Aşama 6 — Kapanış, İmha ve k &gt;= 10 Uyumlu Yıllık Şeffaflık Raporu Aktarımı</a></li>
+<li class="toc-h2"><a href="#4-hızlı-sla-ve-kontrol-listesi-masaüstü-özeti">4. Hızlı SLA ve Kontrol Listesi (Masaüstü Özeti)</a></li>
+<li class="toc-h2"><a href="#ilgili-proje-belgeleri">İlgili Proje Belgeleri</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>

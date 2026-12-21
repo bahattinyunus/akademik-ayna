@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="akademik-ayna Bilgi Sınavı: %100 çevrimdışı, 3 bölüm × 8 soru = 24 soruluk hak, prosedür, 5D seyirci müdahalesi, KVKK ve anonimleştirme testi.">
+  <meta name="color-scheme" content="light dark">
+  <title>Bilgi Sınavı — akademik-ayna</title>
+  <style>
+    :root {
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --navy-muted: #334155;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --teal-tint: #F0FDFA;
+      --ivory: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --amber-tint: #FFFBEB;
+      --amber-text: #78350F;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --danger-tint: #FEF2F2;
+      --danger-text: #7F1D1D;
+      --success: #047857;
+      --success-soft: #D1FAE5;
+      --success-tint: #ECFDF5;
+      --success-text: #064E3B;
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ivory: #0B1120;
+        --surface: #111827;
+        --surface-alt: #1E293B;
+        --border: #334155;
+        --border-soft: #1F2937;
+        --navy-muted: #CBD5E1;
+        --teal-tint: rgba(13, 148, 136, 0.16);
+        --teal-soft: rgba(45, 212, 191, 0.22);
+        --teal-dark: #2DD4BF;
+        --amber-tint: rgba(217, 119, 6, 0.15);
+        --amber-soft: rgba(245, 158, 11, 0.22);
+        --amber-text: #FDE68A;
+        --danger-tint: rgba(185, 28, 28, 0.2);
+        --danger-soft: rgba(248, 113, 113, 0.24);
+        --danger-text: #FECACA;
+        --success-tint: rgba(4, 120, 87, 0.2);
+        --success-soft: rgba(52, 211, 153, 0.22);
+        --success-text: #A7F3D0;
+        --text: #F1F5F9;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+        --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--ivory);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--teal-dark);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: var(--amber);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      z-index: 1000;
+      font-weight: 700;
+      border-radius: 0 0 var(--radius-sm) 0;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 0;
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      color: #F8FAFC;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 62px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #F8FAFC;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      color: #CCFBF1;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .nav-links a.active {
+      background: rgba(13, 148, 136, 0.28);
+      color: #CCFBF1;
+    }
+
+    /* Hero */
+    .page-hero {
+      background: linear-gradient(135deg, #0F172A 0%, #162238 58%, #123338 100%);
+      color: #F8FAFC;
+      border-bottom: 4px solid var(--teal);
+      padding: 34px 0 38px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(13, 148, 136, 0.22);
+      border: 1px solid rgba(94, 234, 212, 0.4);
+      color: #CCFBF1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2DD4BF;
+    }
+
+    .page-hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+
+    .page-hero p {
+      margin: 0;
+      max-width: 68ch;
+      color: #CBD5E1;
+      font-size: 0.97rem;
+    }
+
+    main {
+      flex: 1;
+      padding: 28px 0 54px;
+    }
+
+    .privacy-bar {
+      background: var(--teal-tint);
+      border: 1px solid rgba(13, 148, 136, 0.35);
+      border-left: 4px solid var(--teal);
+      border-radius: var(--radius-sm);
+      padding: 11px 15px;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-head {
+      padding: 18px 24px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .card-body {
+      padding: 26px 24px 28px;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 24px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    /* Mode Selector */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .mode-card {
+      text-align: left;
+      font-family: inherit;
+      background: var(--surface);
+      border: 2px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--text);
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .mode-card:hover {
+      border-color: var(--teal);
+      background: var(--teal-tint);
+      transform: translateY(-1px);
+    }
+
+    .mode-card.featured {
+      border-color: var(--teal);
+      background: var(--teal-tint);
+    }
+
+    .mode-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .mode-card.featured .mode-badge {
+      background: var(--teal);
+    }
+
+    .mode-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .mode-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Progress & Meta */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--border-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0D9488 0%, #0F766E 100%);
+      transition: width 0.25s ease;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--teal-dark);
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      margin: 0 0 20px;
+      font-size: clamp(1.1rem, 2vw, 1.32rem);
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    /* Answer Choices */
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      padding: 13px 16px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 2px solid var(--border-soft);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 12px;
+      align-items: start;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--teal);
+      background: var(--teal-tint);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .choice-btn.is-correct {
+      border-color: var(--success);
+      background: var(--success-tint);
+      color: var(--success-text);
+    }
+
+    .choice-btn.is-correct .choice-key {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+    }
+
+    .choice-btn.is-wrong {
+      border-color: var(--danger);
+      background: var(--danger-tint);
+      color: var(--danger-text);
+    }
+
+    .choice-btn.is-wrong .choice-key {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .choice-btn.is-muted {
+      opacity: 0.65;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: 18px;
+      border-radius: 11px;
+      padding: 15px 17px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      border: 1px solid transparent;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-tint);
+      border-color: rgba(4, 120, 87, 0.35);
+      border-left: 4px solid var(--success);
+      color: var(--success-text);
+    }
+
+    .feedback-box.err {
+      background: var(--danger-tint);
+      border-color: rgba(185, 28, 28, 0.35);
+      border-left: 4px solid var(--danger);
+      color: var(--danger-text);
+    }
+
+    .feedback-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+    }
+
+    .feedback-box p {
+      margin: 0 0 8px;
+    }
+
+    .feedback-source {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: var(--surface);
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+    }
+
+    .feedback-source:hover {
+      border-color: var(--teal);
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #0F766E;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #FFFFFF;
+    }
+
+    .btn-amber:hover:not(:disabled) {
+      background: var(--amber-dark);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--teal);
+      background: var(--teal-tint);
+      color: var(--teal-dark);
+    }
+
+    /* Results Screen */
+    .result-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--teal);
+      margin-bottom: 22px;
+    }
+
+    .big-score {
+      font-size: 2.35rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .big-score span {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1px solid rgba(13, 148, 136, 0.35);
+    }
+
+    .level-badge.warn {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border-color: rgba(217, 119, 6, 0.4);
+    }
+
+    .level-badge.low {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: rgba(185, 28, 28, 0.4);
+    }
+
+    .section-scores {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+
+    .sec-score-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+
+    .sec-score-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .sec-score-num {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 7px;
+    }
+
+    .mini-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border-soft);
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: 999px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .review-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 0.88rem;
+    }
+
+    .review-item strong {
+      color: var(--text);
+    }
+
+    .review-item p {
+      margin: 5px 0 7px;
+      color: var(--text-secondary);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: #CBD5E1;
+      padding: 32px 0;
+      border-top: 3px solid var(--teal);
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .site-footer h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: #FFFFFF;
+    }
+
+    .site-footer p {
+      margin: 0 0 12px;
+      font-size: 0.85rem;
+      color: #CBD5E1;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+
+    .footer-links a {
+      color: #5EEAD4;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .disclaimer-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-left: 4px solid var(--amber);
+      border-radius: 9px;
+      padding: 13px 15px;
+      font-size: 0.82rem;
+      color: #E2E8F0;
+    }
+
+    @media (max-width: 720px) {
+      .mode-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-head,
+      .card-body,
+      .card-foot {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+
+      .topbar,
+      .card-foot,
+      .no-print,
+      .privacy-bar {
+        display: none !important;
+      }
+
+      .page-hero {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border-bottom: 2px solid #0F172A !important;
+        padding: 12px 0 !important;
+      }
+
+      .page-hero h1,
+      .page-hero p,
+      .eyebrow {
+        color: #000000 !important;
+        background: transparent !important;
+      }
+
+      .card,
+      .result-banner,
+      .sec-score-card,
+      .review-item {
+        box-shadow: none !important;
+        background: #FFFFFF !important;
+        border-color: #CBD5E1 !important;
+        color: #000000 !important;
+        break-inside: avoid;
+      }
+
+      .site-footer {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border-top: 1px solid #0F172A !important;
+      }
+
+      .site-footer h2,
+      .site-footer p,
+      .disclaimer-box,
+      .footer-links a {
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ana içeriğe geç</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html" aria-label="akademik-ayna ana portala dön">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+        </span>
+        <span>akademik-ayna</span>
+      </a>
+      <nav class="nav-links" aria-label="Araçlar ve gezinme">
+        <a href="./index.html">← Ana Portal</a>
+        <a href="./karar-agaci.html">Karar Ağacı</a>
+        <a href="./quiz.html" class="active" aria-current="page">Bilgi Sınavı</a>
+        <a href="./arac.html">Olay Günlüğü</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>%100 Çevrimdışı · 3 Bölüm × 8 Soru = 24 Soru</span>
+      <h1>akademik-ayna Bilgi Sınavı</h1>
+      <p>
+        Yükseköğretimde hak arama süreleri, 5D seyirci müdahalesi ve KVKK / k-anonimlik / hukuka uygun delil konularındaki bilginizi test edin.
+        Tüm sorular yalnızca depodaki doğrulanmış belgelerden üretilmiştir; her yanıtın ardından anında gerekçe ve kaynak bağlantısı gösterilir.
+      </p>
+    </div>
+  </section>
+
+  <main id="main-content" class="container">
+    <div class="privacy-bar">
+      <strong>Tam Gizlilik &amp; Çevrimdışı Çalışma:</strong> Sınav skorunuz ve yanıtlarınız yalnızca tarayıcınızın belleğinde tutulur; hiçbir sunucuya gönderilmez. Klavye kısayolları: seçenek için <code class="mono">1–4</code>, sonraki soru için <code class="mono">Enter</code>.
+    </div>
+
+    <section class="card" id="quiz-card" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>akademik-ayna — Bilgi Sınavı</h2>
+        <p>
+          Soru içerikleri ve rehber metinleri <strong>CC BY-SA 4.0</strong>; bu çevrimdışı web aracının kaynak kodu <strong>MIT Lisansı</strong> ile sunulmaktadır.
+        </p>
+        <div class="footer-links">
+          <a href="./index.html">Ana Portal (index.html)</a>
+          <a href="./karar-agaci.html">Karar Ağacı</a>
+          <a href="./arac.html">Olay Günlüğü Aracı</a>
+          <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lisans</a>
+        </div>
+      </div>
+      <div class="disclaimer-box">
+        <strong>Hukuki Bilgilendirme Notu:</strong> Bu sınav eğitim ve farkındalık amaçlıdır; <strong>hukuki danışmanlık yerine geçmez</strong>. Başvuru ve dava öncesinde güncel mevzuatı (<code class="mono">mevzuat.gov.tr</code>) ve gerekiyorsa bir avukat görüşünü teyit ediniz.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var BLOB = "https://github.com/bahattinyunus/akademik-ayna/blob/main/";
+
+      var SECTIONS = [
+        {
+          id: "haklar",
+          title: "Bölüm 1: Hak, Prosedür ve Süreler",
+          shortTitle: "Hak & Süreler",
+          desc: "EBYS, İYUK 60 gün / zımni ret 30 gün, 4982 15 iş günü, vakıf üni. yargı kolu, KDK 6 ay, TİHEK 15 temel & 30 gün ön başvuru, 2547 m. 53/C."
+        },
+        {
+          id: "seyirci",
+          title: "Bölüm 2: Seyirci Müdahalesi 5D ve Tanık/Destekçi",
+          shortTitle: "5D Müdahale",
+          desc: "Distract, Delegate, Document, Delay, Direct; aktif dinleme, özerklik ilkesi ve misilleme riskini yönetme."
+        },
+        {
+          id: "kvkk",
+          title: "Bölüm 3: Anonimleştirme, KVKK ve Delil",
+          shortTitle: "KVKK & Delil",
+          desc: "TCK m. 132–134 gizli kayıt riski, ekran görüntüsü/ifşa, k >= 10, ikincil bastırma, homojenlik ve PII yer tutucuları."
+        }
+      ];
+
+      /* 3 sections × 8 questions = 24 verified questions */
+      var QUESTIONS = [
+        /* === BÖLÜM 1: HAK, PROSEDÜR VE SÜRELER (8 Soru) === */
+        {
+          id: "H1",
+          section: "haklar",
+          question: "Saha otopsisine göre, kurum içi şikâyette sözlü görüşme veya kayıtsız dilekçe yerine EBYS / evrak kayıt numarası almanın en kritik usuli işlevi nedir?",
+          options: [
+            "Otomatik olarak idari para cezası uygulanmasını sağlar.",
+            "Zımni ret süresini başlatmayı, KDK/TİHEK ön başvuru şartını belgelemeyi ve dava süresini güvenilir biçimde hesaplamayı sağlar.",
+            "Dilekçenin mutlaka aynı gün kabul edileceğini garanti eder.",
+            "Gizli ses kaydı alma yetkisi doğurur."
+          ],
+          correct: 1,
+          explanation: "Kayıtsız veya sözlü şikâyetler kurumsal hafızada 'hiç yapılmamış' sayılır; EBYS numarası hem ön başvuruyu hem zımni ret ve dava sürelerinin başlangıcını ispatlar.",
+          sourceLabel: "Başarı / Başarısızlık Otopsisi",
+          sourcePath: "saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.md"
+        },
+        {
+          id: "H2",
+          section: "haklar",
+          question: "Özel kanunda aksi belirtilmedikçe idare mahkemelerinde iptal davası açma genel süresi (İYUK m. 7) kaç gündür ve 7331 s.K. ile idarenin zımni ret süresi kaç güne indirilmiştir?",
+          options: [
+            "İptal davası 30 gün / zımni ret 15 gün",
+            "İptal davası 60 gün / zımni ret 30 gün (kesin olmayan cevaplarda azami 4 ay)",
+            "İptal davası 90 gün / zımni ret 60 gün",
+            "İptal davası 6 ay / zımni ret 60 gün"
+          ],
+          correct: 1,
+          explanation: "İYUK m. 7 kapsamında genel iptal dava açma süresi 60 gündür. 7331 sayılı Kanun ile idarenin başvuruya cevap vermeme (zımni ret) süresi 60 günden 30 güne, kesin olmayan cevaplarda bekleme süresi ise azami 4 aya indirilmiştir.",
+          sourceLabel: "Başarı / Başarısızlık Otopsisi",
+          sourcePath: "saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.md"
+        },
+        {
+          id: "H3",
+          section: "haklar",
+          question: "4982 sayılı Bilgi Edinme Hakkı Kanunu kapsamında kurum içi başvuru akıbeti ve belge sorgulamalarında takip edilen yasal yanıt süresi nedir?",
+          options: [
+            "3 iş günü",
+            "7 takvim günü",
+            "15 iş günü",
+            "6 ay"
+          ],
+          correct: 2,
+          explanation: "4982 sayılı Kanun kapsamındaki bilgi edinme ve evrak akıbeti başvurularında yasal yanıt süresi 15 iş günü olarak takip edilir; yanıtsız dilekçeler için Dilekçe İskeleti #4 kullanılır.",
+          sourceLabel: "Dilekçe İskeleti #4 (4982)",
+          sourcePath: "araclar-ve-sablonlar/dilekce-iskeletleri.md"
+        },
+        {
+          id: "H4",
+          section: "haklar",
+          question: "Uyuşmazlık Mahkemesinin 2012–2026 arası istikrarlı içtihadına göre vakıf üniversitesi çalışanlarında görevli yargı kolu ayrımı aşağıdakilerden hangisidir?",
+          options: [
+            "Hem akademik hem idari personel iş mahkemesinde dava açar.",
+            "Hem akademik hem idari personel idare mahkemesinde dava açar.",
+            "Akademik personel → İdare Mahkemesi; idari ve destek personel → Arabuluculuk ve İş Mahkemesi.",
+            "Akademik personel → İş Mahkemesi; idari personel → İdare Mahkemesi."
+          ],
+          correct: 2,
+          explanation: "İş sözleşmesi bulunsa dahi vakıf üniversitesi akademik personelinin fesih ve parasal hak uyuşmazlıklarında İdare Mahkemesi; idari ve destek personelinin bireysel iş sözleşmesi uyuşmazlıklarında ise (dava şartı arabuluculuk sonrası) İş Mahkemesi görevlidir.",
+          sourceLabel: "Başarı / Başarısızlık Otopsisi",
+          sourcePath: "saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.md"
+        },
+        {
+          id: "H5",
+          section: "haklar",
+          question: "Kamu Denetçiliği Kurumu (KDK — 6328 sayılı Kanun) başvuruları için aşağıdakilerden hangisi doğrudur?",
+          options: [
+            "Vakıf üniversitelerinin tüm iş sözleşmesi uyuşmazlıklarını inceler ve süre sınırı yoktur.",
+            "Yalnızca kamu idarelerini (devlet üni. vb.) inceler; idarenin cevabı veya zımni ret bitiminden itibaren 6 ay içinde başvurulmalıdır.",
+            "Mahkemede görülmekte olan (derdest) davalara da paralel tavsiye kararı verir.",
+            "Ön başvuru yapmadan doğrudan gidilmek zorundadır."
+          ],
+          correct: 1,
+          explanation: "KDK yalnızca kamu idarelerini denetler (vakıf üni. kapsam dışıdır). Kural olarak kurum içi idari başvuru tüketilmeli ve cevabın tebliği veya zımni ret bitiminden itibaren 6 ay içinde başvurulmalıdır; derdest veya karara bağlanmış dosyalar incelenmez (6328 m. 17/3).",
+          sourceLabel: "Başvuru Yol Haritası",
+          sourcePath: "hukuki-ve-idari-rehber/basvuru-yol-haritasi.md"
+        },
+        {
+          id: "H6",
+          section: "haklar",
+          question: "TİHEK'in (6701 sayılı Kanun) bir 'işyerinde yıldırma' başvurusunu esastan inceleyebilmesi için hangi iki zorunlu eşik birlikte aranır?",
+          options: [
+            "Yalnızca devlet üniversitesi çalışanı olmak ve noter ihtarnamesi göndermek.",
+            "En az 10 tanık imzası ve psikiyatri raporu eklemek.",
+            "6701 m. 3'teki 15 ayrımcılık temelinden biriyle illiyet bağı + muhataba yazılı ön başvuru yapıp kural olarak 30 gün beklemek.",
+            "Önce AYM bireysel başvuru yapmak ve 1 yıl beklemek."
+          ],
+          correct: 2,
+          explanation: "TİHEK hem devlet hem vakıf üniversitelerini kapsar; ancak 6701 m. 3'teki 15 ayrımcılık temelinden en az biriyle bağ kurulmalı ve telafisi güç zarar istisnası hariç muhataba yazılı düzeltme talebi iletilip 30 gün beklenmelidir (m. 17/2).",
+          sourceLabel: "Başarı / Başarısızlık Otopsisi",
+          sourcePath: "saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.md"
+        },
+        {
+          id: "H7",
+          section: "haklar",
+          question: "2547 sayılı Kanun m. 53/C uyarınca personel disiplin işlerinde soruşturmaya başlama ve ceza verme zamanaşımı süreleri doğru olarak hangi şıkta verilmiştir?",
+          options: [
+            "Uyarma/kınama vb. 1 ay, meslekten/kamu görevinden çıkarmada 6 ay içinde soruşturmaya başlama; fiilden itibaren 2 yıl (meslekten çıkarmada 6 yıl) geçince ceza verilemez.",
+            "Tüm cezalar için 15 gün içinde soruşturma ve 1 yıl ceza zamanaşımı.",
+            "Tüm cezalar için 6 ay içinde soruşturma ve 10 yıl ceza zamanaşımı.",
+            "2547 sayılı Kanunda disiplin zamanaşımı süresi bulunmaz."
+          ],
+          correct: 0,
+          explanation: "2547 m. 53/C'ye göre uyarma, kınama, aylıktan/ücretten kesme ve kademe ilerlemesinin durdurulmasında 1 ay; üniversite öğretim mesleğinden çıkarma ve kamu görevinden çıkarmada 6 ay içinde soruşturmaya başlanmalıdır. Fiilden itibaren 2 yıl (meslekten çıkarmada 6 yıl) geçerse ceza verilemez.",
+          sourceLabel: "Statüye Göre Mevzuat Özeti",
+          sourcePath: "hukuki-ve-idari-rehber/mevzuat-ozeti.md"
+        },
+        {
+          id: "H8",
+          section: "haklar",
+          question: "Kısmi zamanlı öğrenciler (2547 m. 46) ve TÜBİTAK/BAP proje bursiyerleri (5510 m. 5/b — 6676 s.K.) bakımından hangi ifade doğrudur?",
+          options: [
+            "Her iki grup da tam kapsamlı 4857 İş Kanunu kıdem/ihbar tazminatına hak kazanır.",
+            "İşçi olarak kabul edilmezler; 4857 güvenceleri ve emeklilik primi kapsamı dışında olup yalnızca kısa vadeli sigorta kolları uygulanır.",
+            "Kısmi zamanlı öğrenciler haftada en fazla 45 saat çalıştırılabilir.",
+            "Proje bursiyerleri doğrudan 657 m. 4/A memur sayılır."
+          ],
+          correct: 1,
+          explanation: "2547 m. 46 uyarınca kısmi zamanlı öğrenciler işçi sayılmaz (haftalık azami 15 saat). 5510 m. 5/b kapsamındaki proje bursiyerleri de yalnızca kısa vadeli sigorta kolları kapsamındadır; 4857 ve emeklilik prim kolları dışındadır.",
+          sourceLabel: "Statüye Göre Mevzuat Özeti",
+          sourcePath: "hukuki-ve-idari-rehber/mevzuat-ozeti.md"
+        },
+
+        /* === BÖLÜM 2: SEYİRCİ MÜDAHALESİ 5D VE TANIK/DESTEKÇİ (8 Soru) === */
+        {
+          id: "S1",
+          section: "seyirci",
+          question: "5D Seyirci Müdahalesi modelinde yüksek güç asimetrisi veya ağır misilleme riski varsa hangi adımlara öncelik verilmelidir?",
+          options: [
+            "Doğrudan yüksek sesle tartışmaya girmek (uzun D5).",
+            "Önce D1 (Dikkat Dağıt) veya D2 (Yönlendir / Destek Al); ardından D4 (Sonrasında Destek) ve güvenli D3 (Belgele).",
+            "Olayı gizlice videoya çekip kampüs itiraf sayfasında yayımlamak.",
+            "Hiçbir şey yapmadan mağdurun kendi kendine çözmesini beklemek."
+          ],
+          correct: 1,
+          explanation: "Yüksek güç asimetrisinde doğrudan yüzleşme misilleme riski taşır; bu nedenle düşük riskli D1 (Dikkat Dağıt) veya D2 (Destek Al) ile başlayıp ardından D4 (Sonrasında Destek) ve hukuka uygun D3 (Belgele) uygulanır.",
+          sourceLabel: "Seyirci Müdahale Atölyesi (5D)",
+          sourcePath: "egitim-ve-atolye/seyirci-mudahale-atolyesi.md"
+        },
+        {
+          id: "S2",
+          section: "seyirci",
+          question: "5D modelindeki 'D4 — Delay (Sonrasında Destek Ol)' adımını diğerlerinden ayıran temel özellik nedir?",
+          options: [
+            "Yalnızca üst düzey yöneticiler tarafından uygulanabilir.",
+            "Anlık müdahale yapılamadığında bile her durumda uygulanabilen en düşük riskli ve en güçlü adımlardan biridir.",
+            "Mağdurun adına habersiz şikâyet dilekçesi vermeyi gerektirir.",
+            "Yalnızca yazılı sınav itirazlarında kullanılır."
+          ],
+          correct: 1,
+          explanation: "Olay geçtikten sonra hedef alınan kişiye özelden ulaşıp yalnız olmadığını göstermek ve neye ihtiyaç duyduğunu sormak (D4) düşük risklidir ve anlık müdahale mümkün olmasa dahi her zaman uygulanabilir.",
+          sourceLabel: "Seyirci Müdahale Atölyesi (5D)",
+          sourcePath: "egitim-ve-atolye/seyirci-mudahale-atolyesi.md"
+        },
+        {
+          id: "S3",
+          section: "seyirci",
+          question: "5D modelinde 'D5 — Direct (Doğrudan Sınır Koy)' uygulanırken kaçınılması gereken temel hata hangisidir?",
+          options: [
+            "Sakin ve davranış odaklı konuşmak.",
+            "Kısa bir sınır cümlesini uzun bir tartışmaya/münazaraya çevirmek.",
+            "Güvenli akran ortamında kısa bir duruş sergilemek.",
+            "Gerektiğinde tartışmayı kapatıp gündeme dönmek."
+          ],
+          correct: 1,
+          explanation: "D5 bir münazara değil, kısa, sakin, yargısız ve davranış odaklı bir sınır cümlesidir; uzun tartışmaya çevirmek gerginliği ve hedef almayı büyütebilir.",
+          sourceLabel: "Seyirci Müdahale Atölyesi (5D)",
+          sourcePath: "egitim-ve-atolye/seyirci-mudahale-atolyesi.md"
+        },
+        {
+          id: "S4",
+          section: "seyirci",
+          question: "Bir tanık olarak 'D3 — Document (Belgele)' adımını hukuka ve KVKK'ye uygun biçimde uygulamanın doğru yolu hangisidir?",
+          options: [
+            "Yorumsuz zaman–bağlam–somut ifade notu alıp hiçbir yere yayımlamadan yalnızca özel cihazda saklamak.",
+            "Kişisel niyet tahmini ekleyip sınıf sohbet grubunda paylaşmak.",
+            "Gizli ses kaydı alıp kanıt olarak herkese açık depoya yüklemek.",
+            "Sadece olaydan aylar sonra genel bir 'kötü davranıyordu' özeti yazmak."
+          ],
+          correct: 0,
+          explanation: "D3'ün risk düzeyinin düşük kalması, gizli kayıt ve ifşa yapılmamasına bağlıdır; tarih, saat, yer, somut ifadeler ve tanık rolleri yorumsuz biçimde özel cihazda tutulmalıdır.",
+          sourceLabel: "Tanık ve Destekçi Rehberi",
+          sourcePath: "rol-rehberleri/tanik-ve-destekci-rehberi.md"
+        },
+        {
+          id: "S5",
+          section: "seyirci",
+          question: "Aktif dinleme rehberine göre, mobbing veya dışlama yaşadığını anlatan bir kişiye aşağıdaki cümlelerden hangisi tercih edilmelidir?",
+          options: [
+            "\"Abartıyorsun, herkes aynı şeyi yaşıyor.\"",
+            "\"Hoca/amir çok yoğun, öyle demek istememiştir.\"",
+            "\"Niyetinden bağımsız olarak o ifade/uygulama seni rahatsız etmiş ve çalışma koşullarını etkilemiş.\"",
+            "\"Şikâyet etsen hiçbir şey değişmez, boşuna uğraşma.\""
+          ],
+          correct: 2,
+          explanation: "Olayı normalleştiren veya faili mazeretlendiren cümleler suskunluk sarmalını besler; destekleyici aktif dinleme ise duyguyu doğrular ve niyet okumadan etkiyi kabul eder.",
+          sourceLabel: "Tanık ve Destekçi Rehberi",
+          sourcePath: "rol-rehberleri/tanik-ve-destekci-rehberi.md"
+        },
+        {
+          id: "S6",
+          section: "seyirci",
+          question: "Tanık ve destekçi rehberindeki 'özerklik ilkesi' gereği mağdur adına hangi davranıştan kaçınılmalıdır?",
+          options: [
+            "Birlikte başvuru yol haritasını incelemeyi teklif etmek.",
+            "Akut zarar riski yokken, mağdurun rızası olmadan onun adına şikâyet açmak veya yöneticisiyle konuşmak.",
+            "Olay günlüğünü düzenlerken eşlik etmeyi önermek.",
+            "Kendi destek sınırlarını açıkça belirtmek."
+          ],
+          correct: 1,
+          explanation: "Mağdurun adına izinsiz karar almak özerkliğini elinden alır ve habersiz tırmanma nedeniyle misilleme riskini artırabilir; destekçi 'kurtarıcı' değil bilgi ve seçenek sunan eşlikçi olmalıdır.",
+          sourceLabel: "Tanık ve Destekçi Rehberi",
+          sourcePath: "rol-rehberleri/tanik-ve-destekci-rehberi.md"
+        },
+        {
+          id: "S7",
+          section: "seyirci",
+          question: "Kampüs merkezli anonim bir itiraf sayfasında bir öğrencinin fotoğrafıyla suçlayıcı bir gönderi dolaşırken (AD-05) kaçınılması gereken tepki hangisidir?",
+          options: [
+            "\"Bu doğrulanmamış ve kişisel veri içeriyor, paylaşımı durduralım\" demek (D1).",
+            "Grup yöneticisinden kaldırmasını istemek ve platforma ihlal bildirimi yapmak (D2).",
+            "Faili cezalandırmak amacıyla karşı linç başlatmak veya ekran görüntüsünü 'doğru mu bu?' diye sınıf grubuna taşımak.",
+            "Hedef alınan öğrenciye özelden destek mesajı yazmak (D4)."
+          ],
+          correct: 2,
+          explanation: "Doğrulanmamış suçlayıcı gönderiyi grup içine taşımak veya karşı linç başlatmak zararı büyütür, yeni bir AD-05 sarmalı üretir ve TCK m. 125/136 ile KVKK riski yaratır.",
+          sourceLabel: "Seyirci Müdahale Atölyesi (Senaryo 5)",
+          sourcePath: "egitim-ve-atolye/seyirci-mudahale-atolyesi.md"
+        },
+        {
+          id: "S8",
+          section: "seyirci",
+          question: "Tanık ve destekçi için hem mağduru hem kendisini misilleme riskinden koruyarak yapısal destek vermenin en etkili yolu hangisidir?",
+          options: [
+            "Sadece kişisel sohbetlerde dedikodu yaymak.",
+            "Bilgi tekelini kırmak, şeffaf değerlendirme rubriği, yazılı davranış kuralları ve k >= 10 anonim iklim anketi gibi ortak kuralları normalleştirmek.",
+            "Tüm sorumlu kişileri anonim hesaplarla sosyal medyada etiketlemek.",
+            "Ders notlarını yalnızca yakın arkadaş grubunda tutmak."
+          ],
+          correct: 1,
+          explanation: "Tekil kahramanlık yerine şeffaf rubrik, açık kaynak arşiv, yönetim dışı iletişim kişisi ve k >= 10 anonim iklim anketi gibi yapısal önlemler hem mağduru hem tanığı misilleme riskine karşı korur.",
+          sourceLabel: "Tanık ve Destekçi Rehberi",
+          sourcePath: "rol-rehberleri/tanik-ve-destekci-rehberi.md"
+        },
+
+        /* === BÖLÜM 3: ANONİMLEŞTİRME, KVKK VE DELİL (8 Soru) === */
+        {
+          id: "K1",
+          section: "kvkk",
+          question: "Önceden planlanmış gizli/izinsiz ses veya görüntü kaydı almanın (TCK m. 132–134) hukuki riski nedir?",
+          options: [
+            "Tüm mahkemelerde otomatik olarak en güçlü delil kabul edilir.",
+            "Anayasa m. 38/6, HMK m. 189/2 ve CMK m. 206/2 uyarınca hükme esas alınmama ve kaydı alan kişi için ceza soruşturması / görevden çıkarma riski doğurur.",
+            "Yalnızca yazılı izinsiz fotoğrafları kapsar, ses kayıtları serbesttir.",
+            "Üniversite öğrencilerini hiçbir koşulda bağlamaz."
+          ],
+          correct: 1,
+          explanation: "İzinsiz ses/görüntü kaydı TCK m. 132–134 kapsamında ciddi cezai risk taşır; Yargıtay'ın 'ani gelişen ve başka türlü ispat imkânı olmayan' dar istisnası önceden tasarlanmış kayıtlarda koruma sağlamaz.",
+          sourceLabel: "Delil ve KVKK Rehberi",
+          sourcePath: "hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.md"
+        },
+        {
+          id: "K2",
+          section: "kvkk",
+          question: "Kapalı sohbet gruplarındaki ekran görüntülerini veya isim/fotoğraf içeren e-postaları sosyal medyada ya da GitHub gibi açık depolarda yayımlamanın temel riski nedir?",
+          options: [
+            "Hiçbir riski yoktur; ifade özgürlüğü kapsamında otomatik olarak korunur.",
+            "Kişisel verilerin hukuka aykırı yayılması (KVKK ve TCK m. 136) riski doğurur ve mağdurun haklı konumunu zayıflatır.",
+            "Sadece 200 kişiden büyük gruplarda sorun olur.",
+            "Yalnızca telif hakkı ihlali oluşturur."
+          ],
+          correct: 1,
+          explanation: "Kapalı iletişim dökümleri ve tanımlayıcı ekran görüntüleri sosyal medya, itiraf sayfaları veya açık depolara yüklenemez; bu durum KVKK ve TCK m. 136 kapsamında hukuki sorumluluk doğurur.",
+          sourceLabel: "Delil ve KVKK Rehberi",
+          sourcePath: "hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.md"
+        },
+        {
+          id: "K3",
+          section: "kvkk",
+          question: "k-Anonimlik (k >= 10) uygulamasında yalnızca n < 10 hücrelerini gizlemek (birincil bastırma) neden tek başına YETERLİ değildir?",
+          options: [
+            "Çünkü n = 10 sayısı istatistiksel olarak çok küçüktür.",
+            "Okuyucu, satır/sütun toplamlarından görünen hücreleri çıkararak gizlenen sayıyı tam olarak hesaplayabilir (artık ifşa / residual disclosure).",
+            "Çünkü CSV dosyaları '*' karakterini desteklemez.",
+            "Çünkü KVKK yalnızca e-posta adreslerini korur."
+          ],
+          correct: 1,
+          explanation: "Bir satırda sadece tek hücre bastırılmışsa (ör. toplam 41, diğerleri 14+11+10 = 35), okuyucu bastırılan hücrenin 6 olduğunu basit çıkarmayla bulabilir; buna artık ifşa (residual disclosure) denir.",
+          sourceLabel: "Ölçüm Metodolojisi ve k-Anonimlik",
+          sourcePath: "arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md"
+        },
+        {
+          id: "K4",
+          section: "kvkk",
+          question: "İkincil (tamamlayıcı) bastırma yapılan kamuya açık JSON/CSV şeffaflık raporlarında neden birincil ve ikincil bastırma AYRI etiketlenmez?",
+          options: [
+            "Dosya boyutunu küçültmek için.",
+            "Ayrı etiketleme, hangi hücrenin kesin olarak < 10 olduğunu saldırgana belli edeceği için tüm bastırılan hücreler tek tip kodla ('SUPPRESSED_K10' / '*') işaretlenir.",
+            "JSON standardı yalnızca tek bir null türüne izin verir.",
+            "Raporu renklendirmek zor olacağı için."
+          ],
+          correct: 1,
+          explanation: "Hem birincil hem ikincil bastırılan hücreler tek tip etiketle (JSON'da null + 'SUPPRESSED_K10', CSV'de '*') yayımlanır; aksi hâlde saldırgan birincil etiketli hücrenin kesinlikle 0 < n < 10 olduğunu öğrenir.",
+          sourceLabel: "Ölçüm Metodolojisi ve k-Anonimlik",
+          sourcePath: "arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md"
+        },
+        {
+          id: "K5",
+          section: "kvkk",
+          question: "Bir birimde yanıt sayısı n = 12 olsa bile katılımcıların %100'ü aynı şıkkı işaretlerse hangi gizlilik riski doğar ve nasıl önlenir?",
+          options: [
+            "Risk yoktur; n >= 10 sağlandığı sürece %100 yayımlanır.",
+            "Homojenlik (sıfır çeşitlilik) riski doğar; kesin yüzde yerine '> %90' / '< %10' aralığı yayımlanır veya hücre bastırılır.",
+            "Katılımcıların adı eklenerek şeffaflık artırılır.",
+            "Yanıtların yarısı rastgele silinir."
+          ],
+          correct: 1,
+          explanation: "Homojenlik riskinde gruptaki herkesin aynı görüşte olduğu açığa çıkar; bu nedenle kesin yüzde yerine aralık (> %90 veya < %10) gösterilir ya da bastırma uygulanır.",
+          sourceLabel: "Ölçüm Metodolojisi ve k-Anonimlik",
+          sourcePath: "arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md"
+        },
+        {
+          id: "K6",
+          section: "kvkk",
+          question: "Açık araştırma veya topluluk raporuna aktarılacak bir örnek metin hangisi olmalıdır?",
+          options: [
+            "\"X Üni. Y Mühendisliği'nde 2025 Güz'de Z hocanın ABC-301 dersinde 12 kişiye yapılan uygulama...\"",
+            "\"Dr. [Ad Soyad] bana WhatsApp'tan şu mesajı attı: [ekran görüntüsü]\"",
+            "\"Bir devlet üniversitesinin mühendislik alanında, önceden ilan edilmiş rubriği bulunmayan zorunlu bir derste dönem ortasında değerlendirme ağırlıkları gerekçesiz değiştirilmektedir.\"",
+            "\"Bizim bölüm başkanı geçen ay arkadaşımın kadrosunu engelledi.\""
+          ],
+          correct: 2,
+          explanation: "Üniversite + fakülte + bölüm + dönem + ders/lab kombinasyonu yarı-tanımlayıcıdır ve kişiyi tekilleştirebilir. Doğru anonimleştirme kişi/kurum işaret etmeyen yapısal örüntüyü aktarır.",
+          sourceLabel: "Delil ve KVKK Rehberi",
+          sourcePath: "hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.md"
+        },
+        {
+          id: "K7",
+          section: "kvkk",
+          question: "Dilekçe iskeletleri ve doğrulama aracında (kontroller.py) açıkça izin verilen PII yer tutucu e-posta alan adı örneği hangisidir?",
+          options: [
+            "Gerçek kurumsal .edu.tr e-posta adresi",
+            "Gerçek kişisel Gmail/Outlook adresi",
+            "ad.soyad@ornek.edu.tr (izinli yer tutucular: ornek.edu.tr, example.com, example.org, example.net, universite.edu.tr)",
+            "Öğrenci numarası + telefon numarası"
+          ],
+          correct: 2,
+          explanation: "Depo genelinde hiçbir gerçek ad, e-posta, telefon veya TCKN bulunamaz; şablonlarda yalnızca [Ad Soyad], [...] ve ad.soyad@ornek.edu.tr gibi izinli yer tutucular kullanılır.",
+          sourceLabel: "Dilekçe İskeletleri & Doğrulama Kuralları",
+          sourcePath: "araclar-ve-sablonlar/dilekce-iskeletleri.md"
+        },
+        {
+          id: "K8",
+          section: "kvkk",
+          question: "Doğrulanmış yüksek yargı kararlarına ve saha otopsisine göre aşağıdakilerden hangisi EN GÜÇLÜ hukuka uygun delil zincirini oluşturur?",
+          options: [
+            "Olaylar bittikten aylar sonra alınan tek seferlik istirahat raporu ve sözlü iddia.",
+            "Önceden planlanmış gizli ses kayıtları ve sosyal medya yorumları.",
+            "Kronolojik olay günlüğü + kurumsal e-posta/EBYS yazışmaları + sürüm/zaman damgaları + baskı dönemiyle birebir örtüşen eş zamanlı sağlık/psikiyatri kayıtları.",
+            "Tarih ve yer belirtmeyen genel tanık cümleleri ('çok kötü davranıyorlardı')."
+          ],
+          correct: 2,
+          explanation: "Sürekliliği belgeleyen kronoloji, yazılı/EBYS izleri, zaman damgaları ve seri işlemlerin yoğunlaştığı dönemle örtüşen klinik/sağlık kayıtları (AYM 2018/27032; Yargıtay HGK 2017/3017) en güçlü hukuka uygun delil yapısını kurar.",
+          sourceLabel: "Başarı / Başarısızlık Otopsisi",
+          sourcePath: "saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.md"
+        }
+      ];
+
+      var state = {
+        mode: "home", /* "home" | "playing" | "results" */
+        pool: [],
+        index: 0,
+        answers: {}, /* qId -> selectedIdx */
+        sectionFilter: "ALL"
+      };
+
+      function el(tag, attrs, text) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            if (k === "className") node.className = String(attrs[k]);
+            else node.setAttribute(k, String(attrs[k]));
+          });
+        }
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function getSection(secId) {
+        return SECTIONS.find(function (s) { return s.id === secId; });
+      }
+
+      function countCorrect(pool) {
+        var c = 0;
+        pool.forEach(function (q) {
+          if (state.answers[q.id] === q.correct) c += 1;
+        });
+        return c;
+      }
+
+      function getLevel(pct) {
+        if (pct >= 88) return { label: "Usta / Rehber Düzeyi", cls: "", note: "Hak arama, güvenli müdahale ve KVKK/anonimleştirme ilkelerine yüksek düzeyde hâkimsiniz." };
+        if (pct >= 71) return { label: "Yetkin", cls: "", note: "Temel usul, süre ve koruma kurallarını güçlü biçimde biliyorsunuz; yanlış yanıtladığınız birkaç nüansı gözden geçirmeniz yeterli." };
+        if (pct >= 50) return { label: "Gelişmekte", cls: "warn", note: "İyi bir temel var; ancak kritik süreler veya KVKK/5D sınırlarında eksik kalan kaynakları tekrar incelemeniz önerilir." };
+        return { label: "Başlangıç / Farkındalık", cls: "low", note: "Süre kaybı ve hukuki risklerden kaçınmak için aşağıdaki kaynak belgelerini ve Karar Ağacı aracını sırayla inceleyin." };
+      }
+
+      function startQuiz(filter, customPool) {
+        state.sectionFilter = filter;
+        if (customPool) {
+          state.pool = customPool.slice();
+        } else if (filter === "ALL") {
+          state.pool = QUESTIONS.slice();
+        } else {
+          state.pool = QUESTIONS.filter(function (q) { return q.section === filter; });
+        }
+        state.index = 0;
+        state.answers = {};
+        state.mode = "playing";
+        render();
+      }
+
+      function buildMarkdownSummary() {
+        var total = state.pool.length;
+        var correct = countCorrect(state.pool);
+        var pct = Math.round((correct / total) * 100);
+        var lvl = getLevel(pct);
+        var dateStr = new Date().toISOString().slice(0, 10);
+
+        var lines = [
+          "# akademik-ayna — Bilgi Sınavı Sonuç Özeti",
+          "",
+          "- **Tarih:** " + dateStr,
+          "- **Toplam Skor:** " + correct + " / " + total + " (%" + pct + ")",
+          "- **Seviye Rozeti:** " + lvl.label,
+          "- **Değerlendirme:** " + lvl.note,
+          "",
+          "## Bölüm Bazlı Sonuçlar",
+          ""
+        ];
+
+        SECTIONS.forEach(function (sec) {
+          var sub = state.pool.filter(function (q) { return q.section === sec.id; });
+          if (!sub.length) return;
+          var sc = countCorrect(sub);
+          lines.push("- **" + sec.title + ":** " + sc + " / " + sub.length + " (%" + Math.round((sc / sub.length) * 100) + ")");
+        });
+
+        var wrong = state.pool.filter(function (q) { return state.answers[q.id] !== q.correct; });
+        if (wrong.length) {
+          lines.push("", "## Eksik Konu Önerileri (Yanlış Yanıtlanan Sorular)", "");
+          wrong.forEach(function (q) {
+            lines.push("### " + q.id + " — " + q.question);
+            lines.push("- **Doğru Yanıt:** " + q.options[q.correct]);
+            lines.push("- **Gerekçe:** " + q.explanation);
+            lines.push("- **Kaynak:** [" + q.sourceLabel + "](" + BLOB + q.sourcePath + ")");
+            lines.push("");
+          });
+        } else {
+          lines.push("", "## Tebrikler!", "", "Tüm soruları doğru yanıtladınız.");
+        }
+
+        lines.push("---", "*Bu çıktı genel bilgilendirme amaçlıdır; hukuki danışmanlık değildir. (CC BY-SA 4.0 / MIT)*");
+        return lines.join("\n");
+      }
+
+      function downloadMd(filename, text) {
+        var blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function renderHome(card) {
+        var head = el("div", { className: "card-head" });
+        head.appendChild(el("strong", null, "Çalışma Modu Seçin"));
+        card.appendChild(head);
+
+        var body = el("div", { className: "card-body" });
+        body.appendChild(el("h2", { style: "margin:0 0 8px;font-size:1.35rem;" }, "Nasıl başlamak istersiniz?"));
+        body.appendChild(el("p", { style: "margin:0;color:var(--text-muted);font-size:0.94rem;" }, "Tam sınavda 3 bölüm art arda gelir (toplam 24 soru). Dilerseniz tek bir bölümü seçerek odaklanmış pratik yapabilirsiniz."));
+
+        var grid = el("div", { className: "mode-grid" });
+
+        var allBtn = el("button", { type: "button", className: "mode-card featured" });
+        allBtn.appendChild(el("span", { className: "mode-badge" }, "24 SORU · TÜMÜ"));
+        allBtn.appendChild(el("span", { className: "mode-title" }, "Tam Bilgi Sınavı (3 Bölüm)"));
+        allBtn.appendChild(el("span", { className: "mode-desc" }, "Hak/Prosedür/Süreler + 5D Seyirci Müdahalesi + KVKK/Anonimleştirme & Delil."));
+        allBtn.addEventListener("click", function () { startQuiz("ALL"); });
+        grid.appendChild(allBtn);
+
+        SECTIONS.forEach(function (sec, idx) {
+          var b = el("button", { type: "button", className: "mode-card" });
+          b.appendChild(el("span", { className: "mode-badge" }, "BÖLÜM " + (idx + 1) + " · 8 SORU"));
+          b.appendChild(el("span", { className: "mode-title" }, sec.shortTitle));
+          b.appendChild(el("span", { className: "mode-desc" }, sec.desc));
+          b.addEventListener("click", function () { startQuiz(sec.id); });
+          grid.appendChild(b);
+        });
+
+        body.appendChild(grid);
+        card.appendChild(body);
+      }
+
+      function renderQuestion(card) {
+        var q = state.pool[state.index];
+        var sec = getSection(q.section);
+        var answered = state.answers.hasOwnProperty(q.id);
+        var selected = state.answers[q.id];
+        var total = state.pool.length;
+        var pct = Math.round(((state.index + (answered ? 1 : 0)) / total) * 100);
+
+        var head = el("div", { className: "card-head" });
+        var meta = el("div", { className: "quiz-meta" });
+        meta.appendChild(el("span", null, "Soru " + (state.index + 1) + " / " + total + " · " + q.id));
+        meta.appendChild(el("span", { className: "score-pill" }, "Doğru: " + countCorrect(state.pool)));
+        head.appendChild(meta);
+
+        var track = el("div", { className: "progress-track", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct), "aria-label": "Sınav ilerlemesi" });
+        var fill = el("div", { className: "progress-fill" });
+        fill.style.width = pct + "%";
+        track.appendChild(fill);
+        head.appendChild(track);
+        card.appendChild(head);
+
+        var body = el("div", { className: "card-body" });
+        body.appendChild(el("span", { className: "section-tag" }, sec.title));
+        body.appendChild(el("h2", { className: "question-text" }, q.question));
+
+        var list = el("div", { className: "choices-list" });
+        var letters = ["A", "B", "C", "D"];
+        q.options.forEach(function (optText, idx) {
+          var cls = "choice-btn";
+          if (answered) {
+            if (idx === q.correct) cls += " is-correct";
+            else if (idx === selected) cls += " is-wrong";
+            else cls += " is-muted";
+          }
+          var btn = el("button", { type: "button", className: cls });
+          if (answered) btn.disabled = true;
+          btn.appendChild(el("span", { className: "choice-key" }, letters[idx]));
+          btn.appendChild(el("span", null, optText));
+          btn.addEventListener("click", function () {
+            if (!state.answers.hasOwnProperty(q.id)) {
+              state.answers[q.id] = idx;
+              render();
+            }
+          });
+          list.appendChild(btn);
+        });
+        body.appendChild(list);
+
+        if (answered) {
+          var isOk = selected === q.correct;
+          var fb = el("div", { className: "feedback-box " + (isOk ? "ok" : "err") });
+          fb.appendChild(el("h3", null, isOk ? "✓ Doğru yanıt!" : "✗ Yanlış yanıt — Doğrusu: " + letters[q.correct]));
+          fb.appendChild(el("p", null, q.explanation));
+          fb.appendChild(el("a", {
+            className: "feedback-source",
+            href: BLOB + q.sourcePath,
+            target: "_blank",
+            rel: "noopener noreferrer"
+          }, "Kaynak: " + q.sourceLabel + " ↗"));
+          body.appendChild(fb);
+        }
+
+        card.appendChild(body);
+
+        var foot = el("div", { className: "card-foot no-print" });
+        var leftBtns = el("div", { className: "btn-group" });
+        var homeBtn = el("button", { type: "button", className: "btn btn-outline" }, "↺ Bölüm Seçimine Dön");
+        homeBtn.addEventListener("click", function () {
+          state.mode = "home";
+          render();
+        });
+        leftBtns.appendChild(homeBtn);
+        foot.appendChild(leftBtns);
+
+        var rightBtns = el("div", { className: "btn-group" });
+        var isLast = state.index === total - 1;
+        var nextBtn = el("button", { type: "button", className: "btn btn-primary", id: "quiz-next-btn" }, isLast ? "Sonuçları Gör →" : "Sonraki Soru →");
+        nextBtn.disabled = !answered;
+        nextBtn.addEventListener("click", function () {
+          if (isLast) {
+            state.mode = "results";
+          } else {
+            state.index += 1;
+          }
+          render();
+        });
+        rightBtns.appendChild(nextBtn);
+        foot.appendChild(rightBtns);
+        card.appendChild(foot);
+      }
+
+      function renderResults(card) {
+        var total = state.pool.length;
+        var correct = countCorrect(state.pool);
+        var pct = Math.round((correct / total) * 100);
+        var lvl = getLevel(pct);
+        var wrong = state.pool.filter(function (q) { return state.answers[q.id] !== q.correct; });
+
+        var head = el("div", { className: "card-head" });
+        head.appendChild(el("strong", null, "Sınav Tamamlandı · Performans Özeti"));
+        card.appendChild(head);
+
+        var body = el("div", { className: "card-body" });
+
+        var banner = el("div", { className: "result-banner" });
+        var scoreWrap = el("div");
+        var big = el("div", { className: "big-score" }, String(correct));
+        big.appendChild(el("span", null, " / " + total + " (%" + pct + ")"));
+        scoreWrap.appendChild(big);
+        scoreWrap.appendChild(el("p", { style: "margin:6px 0 0;font-size:0.9rem;color:var(--text-secondary);max-width:52ch;" }, lvl.note));
+        banner.appendChild(scoreWrap);
+
+        var badgeCls = "level-badge" + (lvl.cls ? " " + lvl.cls : "");
+        banner.appendChild(el("span", { className: badgeCls }, "Seviye: " + lvl.label));
+        body.appendChild(banner);
+
+        /* Section breakdown */
+        body.appendChild(el("h3", { style: "margin:0 0 8px;font-size:1.02rem;" }, "Bölüm Bazlı Skor"));
+        var sGrid = el("div", { className: "section-scores" });
+        SECTIONS.forEach(function (sec) {
+          var sub = state.pool.filter(function (q) { return q.section === sec.id; });
+          if (!sub.length) return;
+          var sc = countCorrect(sub);
+          var sp = Math.round((sc / sub.length) * 100);
+          var scard = el("div", { className: "sec-score-card" });
+          scard.appendChild(el("div", { className: "sec-score-title" }, sec.shortTitle));
+          scard.appendChild(el("div", { className: "sec-score-num" }, sc + " / " + sub.length + " (%" + sp + ")"));
+          var bar = el("div", { className: "mini-bar" });
+          var bfill = el("div", { className: "mini-bar-fill" });
+          bfill.style.width = sp + "%";
+          bar.appendChild(bfill);
+          scard.appendChild(bar);
+          sGrid.appendChild(scard);
+        });
+        body.appendChild(sGrid);
+
+        /* Wrong-answer review / recommendations */
+        if (wrong.length) {
+          body.appendChild(el("h3", { style: "margin:10px 0 6px;font-size:1.02rem;" }, "Eksik Konu Önerileri (" + wrong.length + " soru)"));
+          var rList = el("div", { className: "review-list" });
+          wrong.forEach(function (q) {
+            var item = el("div", { className: "review-item" });
+            item.appendChild(el("strong", null, q.id + " · " + q.question));
+            var p1 = el("p");
+            p1.appendChild(el("strong", null, "Doğru yanıt: "));
+            p1.appendChild(document.createTextNode(q.options[q.correct]));
+            item.appendChild(p1);
+            item.appendChild(el("p", null, q.explanation));
+            item.appendChild(el("a", {
+              className: "feedback-source",
+              href: BLOB + q.sourcePath,
+              target: "_blank",
+              rel: "noopener noreferrer"
+            }, "İncele: " + q.sourceLabel + " ↗"));
+            rList.appendChild(item);
+          });
+          body.appendChild(rList);
+        } else {
+          var perf = el("div", { className: "feedback-box ok" });
+          perf.appendChild(el("h3", null, "✓ Mükemmel — Tüm soruları doğru yanıtladınız!"));
+          perf.appendChild(el("p", null, "Somut bir süreç planlamak için Karar Ağacı aracına geçebilirsiniz."));
+          body.appendChild(perf);
+        }
+
+        card.appendChild(body);
+
+        var foot = el("div", { className: "card-foot no-print" });
+        var left = el("div", { className: "btn-group" });
+        var restart = el("button", { type: "button", className: "btn btn-primary" }, "↺ Yeniden Başla");
+        restart.addEventListener("click", function () {
+          state.mode = "home";
+          render();
+        });
+        left.appendChild(restart);
+
+        if (wrong.length) {
+          var retryWrong = el("button", { type: "button", className: "btn btn-amber" }, "Yanlışları Tekrar Çöz (" + wrong.length + ")");
+          retryWrong.addEventListener("click", function () {
+            startQuiz("RETRY", wrong);
+          });
+          left.appendChild(retryWrong);
+        }
+        foot.appendChild(left);
+
+        var right = el("div", { className: "btn-group" });
+        var dl = el("button", { type: "button", className: "btn btn-outline" }, "↓ Sonuç Özetini .md İndir");
+        dl.addEventListener("click", function () {
+          downloadMd("akademik-ayna-quiz-sonuc.md", buildMarkdownSummary());
+        });
+        var pr = el("button", { type: "button", className: "btn btn-outline" }, "⎙ Yazdır");
+        pr.addEventListener("click", function () { window.print(); });
+        right.appendChild(dl);
+        right.appendChild(pr);
+        foot.appendChild(right);
+        card.appendChild(foot);
+      }
+
+      function render() {
+        var card = document.getElementById("quiz-card");
+        card.textContent = "";
+        if (state.mode === "home") renderHome(card);
+        else if (state.mode === "playing") renderQuestion(card);
+        else renderResults(card);
+      }
+
+      /* Keyboard shortcuts: 1-4 answer, Enter next */
+      document.addEventListener("keydown", function (e) {
+        if (state.mode !== "playing") return;
+        var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        var q = state.pool[state.index];
+        if (!q) return;
+        if (["1", "2", "3", "4"].indexOf(e.key) !== -1 && !state.answers.hasOwnProperty(q.id)) {
+          e.preventDefault();
+          state.answers[q.id] = Number(e.key) - 1;
+          render();
+        } else if (e.key === "Enter" && state.answers.hasOwnProperty(q.id) && tag !== "button" && tag !== "a") {
+          e.preventDefault();
+          var nextBtn = document.getElementById("quiz-next-btn");
+          if (nextBtn) nextBtn.click();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

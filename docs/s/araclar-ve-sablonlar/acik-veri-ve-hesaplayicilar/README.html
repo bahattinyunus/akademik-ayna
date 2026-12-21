@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bu dizin, Anonim Kampüs İklim Anketi ile Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli belgelerini doğrudan çalıştırılabilir veri şemalarına, tamamen kurgusal/anonim örnek dosyalara ve sıfır…">
+  <title>Açık Veri Şemaları ve İklim Anketi Hesaplayıcısı — akademik-ayna</title>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../../index.html">Portal</a><a href="../../index.html" class="active">Dokümanlar</a><a href="../../../arac.html">Olay Günlüğü</a><a href="../../../karar-agaci.html">Karar Ağacı</a><a href="../../../quiz.html">Öz-Test</a></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araçlar ve Şablonlar</span><span aria-hidden="true">/</span><span>Açık Veri Şemaları ve İklim Anketi Hesaplayıcısı</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araçlar ve Şablonlar</span>
+            <span class="source-pill">araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#dosya-içeriği">Dosya İçeriği</a></li>
+<li class="toc-h2"><a href="#iklimanalizpy-kullanımı">iklimanaliz.py Kullanımı</a></li>
+<li class="toc-h3"><a href="#temel-komutlar">Temel Komutlar</a></li>
+<li class="toc-h3"><a href="#hesaplanan-boyutlar-ve-metrikler">Hesaplanan Boyutlar ve Metrikler</a></li>
+<li class="toc-h2"><a href="#dilekceureticipy-kullanımı">dilekceuretici.py Kullanımı</a></li>
+<li class="toc-h2"><a href="#güvenlik-ve-k-anonimlik-ilkeleri">Güvenlik ve k-Anonimlik İlkeleri</a></li>
+<li class="toc-h2"><a href="#lisans">Lisans</a></li>
+</ul></details>
+          <h1 id="açık-veri-şemaları-ve-iklim-anketi-hesaplayıcısı">Açık Veri Şemaları ve İklim Anketi Hesaplayıcısı <a class="heading-anchor" href="#açık-veri-şemaları-ve-iklim-anketi-hesaplayıcısı" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<figure class="content-figure"><img src="../../../assets/gorseller/acik-veri-ve-k-anonimlik.jpg" alt="Açık veri ve k-anonimlik illüstrasyonu" loading="lazy"></figure>
+
+<p>Bu dizin, <a href="../kampus-iklim-anketi.html">Anonim Kampüs İklim Anketi</a> ile <a href="../../cozum-tasarimlari/ombudsmanlik-modeli.html">Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli</a> belgelerini doğrudan çalıştırılabilir veri şemalarına, <strong>tamamen kurgusal/anonim örnek dosyalara</strong> ve sıfır bağımlılıklı bir analiz CLI aracına dönüştürür.</p>
+
+<blockquote>
+<p><strong>Önemli Gizlilik Notu:</strong> Bu dizindeki tüm CSV ve JSON örnekleri eğitim, test ve şema doğrulama amaçlı <strong>kurgusal verilerdir</strong> (<code>&quot;veri_turu&quot;: &quot;kurgusal-ornek&quot;</code>). Gerçek kişi, birim, e-posta, telefon veya kimlik numarası içermez.</p>
+</blockquote>
+
+<h2 id="dosya-içeriği">Dosya İçeriği <a class="heading-anchor" href="#dosya-içeriği" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Dosya</th><th style="text-align:left">Tür</th><th style="text-align:left">Açıklama</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_sema.json" target="_blank" rel="noopener noreferrer">seffaflik_raporu_sema.json</a></td><td style="text-align:left">JSON Schema Draft 2020-12</td><td style="text-align:left">Yıllık anonim şeffaflık raporu için doğrulama şeması (<code>SUPPRESSED_K10</code>, <code>SUPPRESSED_SECONDARY</code> ve <code>medyan / IQR / P90</code> SLA metriklerini destekler).</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json" target="_blank" rel="noopener noreferrer">ornek_seffaflik_raporu.json</a></td><td style="text-align:left">Örnek JSON</td><td style="text-align:left">Şemayla %100 uyumlu kurgusal rapor. 2×2 <code>birim_x_kanal_matrisi</code> bloğunda birincil + ikincil bastırma ve <code>ornek_iklim_anketi_ozet.csv</code> ile birebir tutarlı genel özet yer alır.</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_ombudsmanlik_ozet.csv" target="_blank" rel="noopener noreferrer">ornek_ombudsmanlik_ozet.csv</a></td><td style="text-align:left">Örnek CSV</td><td style="text-align:left"><code>OA</code>, <code>AA</code>, <code>AD</code>, <code>ID</code> eksen bazlı ve <code>TOPLAM</code> satırlı kurgusal ombudsmanlık özeti (<code>n = 128</code>).</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv" target="_blank" rel="noopener noreferrer">ornek_iklim_anketi_ozet.csv</a></td><td style="text-align:left">Örnek CSV</td><td style="text-align:left">25 kapalı uçlu madde (<code>q01</code>–<code>q25</code>, 1–5 Likert) ve 3 kurgusal birim içeren örnek anket verisi (<code>BIRIM_A</code>: 14, <code>BIRIM_B</code>: 12, <code>BIRIM_C</code>: 7 yanıt).</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py" target="_blank" rel="noopener noreferrer">iklim_analiz.py</a></td><td style="text-align:left">Python 3.10+ CLI</td><td style="text-align:left">Sıfır dış bağımlılıklı analiz aracı. k-anonimlik birincil/ikincil bastırma, dağılım ölçüleri, Bottom-2-Box, Cronbach α ve risk sınıflandırması üretir.</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py" target="_blank" rel="noopener noreferrer">dilekce_uretici.py</a></td><td style="text-align:left">Python 3.10+ CLI</td><td style="text-align:left">%100 yerel, sıfır dış bağımlılıklı dilekçe taslağı üretici. <code>1</code>–<code>11</code> numaralı tüm şablonları (<code>--list</code>, <code>--sample</code>, <code>--json-input</code>, <code>--interactive</code>, <code>--output</code>) hukuki uyarı ve EBYS hatırlatmasıyla üretir.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="iklimanalizpy-kullanımı"><code>iklim_analiz.py</code> Kullanımı <a class="heading-anchor" href="#iklimanalizpy-kullanımı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Araç yalnızca Python 3.10+ standart kütüphanesini kullanır (<code>pip install</code> gerekmez) ve Windows terminalinde UTF-8 uyumludur.</p>
+
+<h3 id="temel-komutlar">Temel Komutlar <a class="heading-anchor" href="#temel-komutlar" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Markdown raporu (varsayılan, <code>min_k = 10</code>):</p>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py \
+  araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv</code></pre>
+
+<p>JSON çıktısı (otomasyon ve pano entegrasyonu için):</p>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py \
+  araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv \
+  --format json</code></pre>
+
+<p>Windows PowerShell tek satır örneği:</p>
+
+<pre class="code-block" data-lang="powershell"><code class="language-powershell">python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv --min-k 10 --format markdown</code></pre>
+
+<p>Farklı bir asgari eşik ile deneme (ör. simülasyon amaçlı <code>--min-k 5</code>; gerçek raporlamada <strong><code>n &gt;= 10</code></strong> önerilir):</p>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py \
+  araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv \
+  --min-k 5 --format markdown</code></pre>
+
+<h3 id="hesaplanan-boyutlar-ve-metrikler">Hesaplanan Boyutlar ve Metrikler <a class="heading-anchor" href="#hesaplanan-boyutlar-ve-metrikler" aria-label="Bu başlığa bağlantı">#</a></h3>
+
+<p>Boyut eşleştirmesi <a href="../kampus-iklim-anketi.html">kampus-iklim-anketi.md</a> ölçeğiyle birebir aynıdır:</p>
+
+<ul>
+<li><strong><code>A</code> (<code>q01</code>–<code>q05</code>):</strong> Değerlendirme ve Karar Şeffaflığı</li>
+<li><strong><code>B</code> (<code>q06</code>–<code>q10</code>):</strong> İletişim Kültürü ve Saygı</li>
+<li><strong><code>C</code> (<code>q11</code>–<code>q15</code>):</strong> Görev, Yük ve Emek Adaleti</li>
+<li><strong><code>D</code> (<code>q16</code>–<code>q20</code>):</strong> Denetim, Güvenlik ve Başvuru Kanalları</li>
+<li><strong><code>E</code> (<code>q21</code>–<code>q25</code>):</strong> Akran İklimi ve Dijital Ortam</li>
+<li><strong><code>GENEL</code> (<code>q01</code>–<code>q25</code>):</strong> Genel İklim İndeksi</li>
+</ul>
+
+<p>Her boyut için:</p>
+
+<ul>
+<li><strong>Ortalama</strong> ve <strong>Standart Sapma (<code>SD</code>)</strong> (örneklem, <code>ddof=1</code>)</li>
+<li><strong>Medyan</strong> ve <strong>IQR (<code>Q3 - Q1</code>)</strong> (doğrusal interpolasyonlu / R-7 yöntemi)</li>
+<li><strong>Bottom-2-Box (<code>%</code>):</strong> İlgili boyuttaki tüm madde yanıtları içinde <code>1</code> veya <code>2</code> seçilme yüzdesi</li>
+<li><strong>Cronbach Alfa (<code>α</code>):</strong> Boyut içi iç tutarlılık katsayısı (varyans <code>0</code> veya <code>n &lt; 2</code> ise JSON'da <code>null</code>, Markdown'da <code>—</code>)</li>
+<li><strong>Risk Düzeyi:</strong>
+<ul>
+<li><code>4.00 – 5.00</code>: Düşük risk</li>
+<li><code>3.00 – 3.99</code>: Orta / İzleme</li>
+<li><code>2.00 – 2.99</code>: Yüksek risk</li>
+<li><code>1.00 – 1.99</code>: Kritik sistemik sinyal</li>
+</ul></li>
+</ul>
+
+<h2 id="dilekceureticipy-kullanımı"><code>dilekce_uretici.py</code> Kullanımı <a class="heading-anchor" href="#dilekceureticipy-kullanımı" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>%100 yerel çalışan ve ağ bağlantısı gerektirmeyen dilekçe taslağı üreticisi <code>1</code>–<code>11</code> numaralı kurumsal başvuru şablonlarını (bkz. <a href="../dilekce-iskeletleri.html">dilekce-iskeletleri.md</a>) tek bir CLI altında toplar. Üretilen her taslağın üstünde <strong>hukuki sorumluluk reddi</strong> ve <strong>EBYS kayıt numarası hatırlatması</strong> otomatik olarak yer alır.</p>
+
+<p>Tüm şablonları mevzuat ve kritik süre notlarıyla listeleme:</p>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --list</code></pre>
+
+<p>İzinli yer tutucularla (<code>[Ad Soyad]</code>, <code>ad.soyad@ornek.edu.tr</code>, <code>[Üniversite Adı]</code> vb.) örnek dilekçe üretme:</p>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --template 9 --sample</code></pre>
+
+<p>Yerel JSON dosyasından doldurma ve UTF-8 dosyaya kaydetme (eksik alanlar varsayılan yer tutucuyla korunur):</p>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py \
+  --template 10 --json-input alanlar.json --output taslak.txt</code></pre>
+
+<p>Etkileşimli (adım adım terminal) doldurma:</p>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash">python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --template 11 --interactive</code></pre>
+
+<h2 id="güvenlik-ve-k-anonimlik-ilkeleri">Güvenlik ve k-Anonimlik İlkeleri <a class="heading-anchor" href="#güvenlik-ve-k-anonimlik-ilkeleri" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<ol>
+<li><strong>Birincil Bastırma (<code>SUPPRESSED_K10</code>):</strong> Yanıt sayısı <code>n &lt; min_k</code> (varsayılan <code>10</code>) olan birimler ayrı raporlanmaz; tam kişi sayıları ve skorları gizlenir.</li>
+<li><strong>İkincil (Tamamlayıcı) Bastırma (<code>SUPPRESSED_SECONDARY</code>):</strong>
+<ul>
+<li><code>iklim_analiz.py</code> içinde tam olarak <strong>1 birim</strong> birincil bastırıldığında, <code>TUM_BIRIMLER</code> toplamından fark alınarak gizli birimin geri hesaplanmasını önlemek için <strong>en küçük ikinci birim</strong> otomatik olarak <code>SUPPRESSED_SECONDARY</code> ile bastırılır.</li>
+<li><code>ornek_seffaflik_raporu.json</code> içindeki <code>birim_x_kanal_matrisi</code> (2×2 tablo) bloğunda satır ve sütun toplamları açıkken tek bir küçük hücreyi korumak için kalan üç iç hücre de <code>SUPPRESSED_SECONDARY</code> olarak maskelenir.</li>
+</ul></li>
+<li><strong>PII Yasağı:</strong> Bu araç veya şemalar gerçek kurumlarda kullanılmadan önce ham CSV dosyalarından ad-soyad, e-posta, telefon, öğrenci/sicil numarası ve tekilleştirici demografik kesişimler kesinlikle çıkarılmalıdır. Depodaki doğrulama kontrolü için bkz. <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/araclar-ve-sablonlar/dogrulama-araclari/kontroller.py" target="_blank" rel="noopener noreferrer">kontroller.py</a>.</li>
+</ol>
+
+<h2 id="lisans">Lisans <a class="heading-anchor" href="#lisans" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Bu depodaki <a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">çift lisans yapısı</a> uyarınca:</p>
+
+<ul>
+<li><strong><code>iklim_analiz.py</code></strong> ve <strong><code>dilekce_uretici.py</code></strong> kaynak kodları <strong>MIT Lisansı</strong> ile lisanslanmıştır.</li>
+<li>Bu <code>README.md</code>, şema açıklamaları ve örnek şablon/veri belgeleri <strong>CC BY-SA 4.0</strong> ile sunulmaktadır.</li>
+</ul>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="../../cozum-tasarimlari/topluluk-davranis-kurallari.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Öğrenci Toplulukları ve Proje Takımları için Davranış Kuralları (Örnek Şablon)</span></a><a class="pager-next" href="../danisman-ogrenci-mutabakat-metni.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Danışman–Öğrenci Çalışma ve Beklenti Mutabakatı</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#dosya-içeriği">Dosya İçeriği</a></li>
+<li class="toc-h2"><a href="#iklimanalizpy-kullanımı">iklimanaliz.py Kullanımı</a></li>
+<li class="toc-h3"><a href="#temel-komutlar">Temel Komutlar</a></li>
+<li class="toc-h3"><a href="#hesaplanan-boyutlar-ve-metrikler">Hesaplanan Boyutlar ve Metrikler</a></li>
+<li class="toc-h2"><a href="#dilekceureticipy-kullanımı">dilekceuretici.py Kullanımı</a></li>
+<li class="toc-h2"><a href="#güvenlik-ve-k-anonimlik-ilkeleri">Güvenlik ve k-Anonimlik İlkeleri</a></li>
+<li class="toc-h2"><a href="#lisans">Lisans</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+</body>
+</html>
