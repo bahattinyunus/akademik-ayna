@@ -7,7 +7,10 @@
 [![İçerik Lisansı: CC BY-SA 4.0](https://img.shields.io/badge/Icerik-CC%20BY--SA%204.0-lightgrey.svg)](#lisans)
 [![Araç Lisansı: MIT](https://img.shields.io/badge/Araclar-MIT-blue.svg)](#lisans)
 [![Durum: v2.0](https://img.shields.io/badge/Durum-v2.0%20Tam%20Platform%20%26%20Web%20Portali-success.svg)](#yol-haritasi)
+[![Web Portalı: Canlı](https://img.shields.io/badge/Web%20Portali-GitHub%20Pages-0D9488.svg)](https://bahattinyunus.github.io/akademik-ayna/)
 [![Odak: Kök Neden ve Çözüm](https://img.shields.io/badge/Odak-Kok%20Neden%20%26%20Cozum-0e8a16.svg)](#kök-nedenden-çözüme-dönüşüm-matrisi)
+
+**Canlı Portal:** [akademik-ayna Web Portalı](https://bahattinyunus.github.io/akademik-ayna/) · [Çevrimdışı Olay Günlüğü & Tanı Aracı](https://bahattinyunus.github.io/akademik-ayna/arac.html)
 
 ![akademik-ayna hero illüstrasyonu](./gorseller/hero-akademik-ayna.jpg)
 

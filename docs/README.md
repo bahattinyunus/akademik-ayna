@@ -1,6 +1,10 @@
 # akademik-ayna Statik Web Portalı (`docs/`)
 
-Bu klasör, **akademik-ayna** projesinin GitHub Pages üzerinden yayınlanan statik web portalını barındırır.
+**Canlı Adresler:**
+- Ana Portal: [https://bahattinyunus.github.io/akademik-ayna/](https://bahattinyunus.github.io/akademik-ayna/)
+- Çevrimdışı Olay Günlüğü ve Tanı Aracı: [https://bahattinyunus.github.io/akademik-ayna/arac.html](https://bahattinyunus.github.io/akademik-ayna/arac.html)
+
+Bu klasör, **akademik-ayna** projesinin GitHub Pages üzerinden yayınlanan statik web portalını barındırır (`docs/.nojekyll` ile Jekyll işlemesi devre dışıdır).
 
 ## İçerik
 

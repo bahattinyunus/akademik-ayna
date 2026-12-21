@@ -6,8 +6,11 @@
 
 [![Content License: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC%20BY--SA%204.0-lightgrey.svg)](#dual-license)
 [![Tools License: MIT](https://img.shields.io/badge/Tools-MIT-blue.svg)](#dual-license)
-[![Status: v0.4](https://img.shields.io/badge/Status-v0.4%20Research%20%26%20Visual%20Release-success.svg)](#repository-map)
+[![Status: v2.0](https://img.shields.io/badge/Status-v2.0%20Full%20Platform%20%26%20Web%20Portal-success.svg)](#repository-map)
+[![Live Portal: GitHub Pages](https://img.shields.io/badge/Web%20Portal-GitHub%20Pages-0D9488.svg)](https://bahattinyunus.github.io/akademik-ayna/)
 [![Focus: Root Causes & Solutions](https://img.shields.io/badge/Focus-Root%20Causes%20%26%20Solutions-0e8a16.svg)](#conceptual-framework-and-4-relationship-axes)
+
+**Live Portal:** [akademik-ayna Web Portal](https://bahattinyunus.github.io/akademik-ayna/) · [Offline Incident Log & Triage Tool](https://bahattinyunus.github.io/akademik-ayna/arac.html)
 
 ![akademik-ayna hero illustration](./gorseller/hero-akademik-ayna.jpg)
 
