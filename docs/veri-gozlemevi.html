@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="akademik-ayna Açık Veri Gözlemevi: OpenAlex ve PubMed/Europe PMC akademik yayınları, 2000-2026 bibliyometrik trend, ROR-doğrulanmış Türkiye üniversite envanteri, 35 yargı/KDK/TİHEK içtihadı ve resmî zaman serisi gezgini.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0F172A" id="meta-theme-color">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <title>Açık Veri Gözlemevi — akademik-ayna</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("akademik-ayna-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0B1220" : "#0F172A");
+      } catch (_e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --navy-muted: #334155;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --teal-tint: #F0FDFA;
+      --ivory: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --amber-tint: #FFFBEB;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --success: #047857;
+      --success-soft: #D1FAE5;
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --link-color: #0F766E;
+      --topbar-bg: rgba(15, 23, 42, 0.96);
+      --chart-grid: #E2E8F0;
+      --chart-axis: #94A3B8;
+      --chart-tick: #64748B;
+      --chart-text: #334155;
+      --chart-bar-secondary: #0F172A;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --navy: #F1F5F9;
+      --navy-soft: #E2E8F0;
+      --navy-muted: #CBD5E1;
+      --teal: #14B8A6;
+      --teal-dark: #5EEAD4;
+      --teal-soft: rgba(20, 184, 166, 0.22);
+      --teal-tint: rgba(20, 184, 166, 0.12);
+      --ivory: #0B1220;
+      --surface: #131E32;
+      --surface-alt: #0F192B;
+      --border: #334155;
+      --border-soft: #1E293B;
+      --amber: #F59E0B;
+      --amber-dark: #FCD34D;
+      --amber-soft: rgba(245, 158, 11, 0.22);
+      --amber-tint: rgba(245, 158, 11, 0.12);
+      --danger: #F87171;
+      --danger-soft: rgba(239, 68, 68, 0.22);
+      --success: #34D399;
+      --success-soft: rgba(16, 185, 129, 0.22);
+      --text: #E2E8F0;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --link-color: #5EEAD4;
+      --topbar-bg: rgba(11, 18, 32, 0.94);
+      --chart-grid: #243248;
+      --chart-axis: #64748B;
+      --chart-tick: #94A3B8;
+      --chart-text: #CBD5E1;
+      --chart-bar-secondary: #60A5FA;
+      --shadow-sm: 0 1px 4px rgba(2, 6, 23, 0.4);
+      --shadow: 0 10px 28px rgba(2, 6, 23, 0.5);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--ivory);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px;
+      background: var(--teal-dark); color: #fff; padding: 10px 16px;
+      border-radius: 8px; z-index: 200; font-weight: 700; text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .topbar-inner {
+      max-width: 1280px; margin: 0 auto; padding: 10px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: #F8FAFC; text-decoration: none; font-weight: 800; font-size: 1rem; letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px; background: var(--teal);
+      display: grid; place-items: center; color: #FFFFFF; font-size: 0.78rem; font-weight: 800;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #CBD5E1; text-decoration: none; font-size: 0.82rem; font-weight: 600;
+      padding: 6px 10px; border-radius: 7px; transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #FFFFFF; background: rgba(255, 255, 255, 0.12);
+    }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.1); color: #F8FAFC; border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 7px; padding: 5px 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .theme-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+
+    .hero {
+      padding: 36px 0 26px;
+      background: linear-gradient(135deg, #0F172A 0%, #134E4A 100%);
+      color: #F8FAFC;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .hero-eyebrow {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: rgba(20, 184, 166, 0.22); border: 1px solid rgba(94, 234, 212, 0.35);
+      color: #99F6E4; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.03em; margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(1.65rem, 3vw, 2.35rem); letter-spacing: -0.02em; }
+    .hero p { margin: 0; max-width: 78ch; color: #CBD5E1; font-size: 0.98rem; }
+    .hero-meta {
+      margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; color: #E2E8F0;
+    }
+    .hero-meta span {
+      background: rgba(255, 255, 255, 0.1); padding: 4px 10px; border-radius: 999px;
+    }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px; margin: 22px 0;
+    }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .kpi-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .kpi-val { font-size: 1.7rem; font-weight: 800; color: var(--navy); margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.78rem; color: var(--text-secondary); }
+
+    .charts-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px;
+    }
+    @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow-sm);
+    }
+    .panel-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .panel-head h2 { margin: 0; font-size: 1.05rem; color: var(--navy); }
+    .panel-head p { margin: 3px 0 0; font-size: 0.8rem; color: var(--text-muted); }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text-secondary);
+      border-radius: 999px; padding: 4px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; }
+
+    .tabs-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 14px;
+      border-bottom: 2px solid var(--border-soft); padding-bottom: 10px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary);
+      border-radius: var(--radius-sm); padding: 9px 14px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;
+      background: var(--surface-alt); padding: 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+    }
+    .toolbar input[type="search"], .toolbar select {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 7px; padding: 7px 10px; font-size: 0.85rem; font-family: inherit;
+    }
+    .toolbar input[type="search"] { flex: 1 1 220px; min-width: 180px; }
+    .toolbar label.check-lbl {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); cursor: pointer;
+    }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--navy);
+      border-radius: 7px; padding: 7px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary { background: var(--teal-dark); border-color: var(--teal-dark); color: #FFFFFF; }
+    .btn:hover { opacity: 0.92; }
+
+    .result-info {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;
+    }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: var(--radius-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 680px; }
+    thead th {
+      text-align: left; background: var(--surface-alt); color: var(--navy);
+      padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 700; white-space: nowrap;
+    }
+    tbody td {
+      padding: 9px 12px; border-bottom: 1px solid var(--border-soft); vertical-align: top; color: var(--text-secondary);
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--teal-tint); }
+    td a { color: var(--link-color); text-decoration: none; font-weight: 600; }
+    td a:hover { text-decoration: underline; }
+    .mono { font-family: var(--font-mono); font-size: 0.78rem; }
+
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+    }
+    .b-s4 { background: var(--success-soft); color: var(--success); }
+    .b-s3 { background: var(--teal-soft); color: var(--teal-dark); }
+    .b-s2 { background: var(--amber-soft); color: var(--amber-dark); }
+    .b-none { background: var(--surface-alt); color: var(--text-muted); }
+    .b-bad { background: var(--danger-soft); color: var(--danger); }
+
+    .pager {
+      display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; font-size: 0.84rem;
+    }
+
+    .footer {
+      margin-top: 34px; padding: 22px 0; border-top: 1px solid var(--border-soft);
+      font-size: 0.82rem; color: var(--text-muted);
+    }
+    .footer a { color: var(--link-color); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    @media print {
+      .topbar, .toolbar, .pager, .tabs-bar { display: none !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; margin-bottom: 20px; }
+      body { background: #FFFFFF; color: #000000; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">Ana içeriğe atla</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">AA</span>
+        <span>akademik-ayna</span>
+      </a>
+      <nav class="nav-links" aria-label="Ana gezinme">
+        <a href="./index.html">Portal</a>
+        <a href="./veri-gozlemevi.html" class="active" aria-current="page">Veri Gözlemevi</a>
+        <a href="./s/index.html">Dokümanlar</a>
+        <a href="./dilekce-araci.html">Dilekçe</a>
+        <a href="./iklim-analiz.html">İklim Lab</a>
+        <a href="./sure-hesaplayici.html">Süreler</a>
+        <a href="./karar-agaci.html">Karar Ağacı</a>
+        <a href="./quiz.html">Sınav</a>
+        <a href="./en.html" lang="en">EN</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">☾ Koyu</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-eyebrow">v5.0 · %100 Çevrimdışı Açık Veri Gözlemevi</span>
+      <h1>Açık Veri Gözlemevi ve Kanıt Gezgini</h1>
+      <p>
+        OpenAlex ve Europe PMC / PubMed birincil bilimsel API'lerinden çekilen hakemli yayınlar, 2000–2026 bibliyometrik eğilim serisi,
+        ROR-doğrulanmış Türkiye yükseköğretim kurumları (`.edu.tr` politika denetimli 29 kurum), 35 yüksek yargı/KDK/TİHEK içtihadı ve
+        resmî şikâyet/YÖK zaman serileri — tamamı tarayıcınızda yerel ve sıfır takip ile çalışır.
+      </p>
+      <div class="hero-meta" id="hero-meta">
+        <span>Son çekim: —</span>
+        <span>0 harici CDN · 0 çerez · RAM içi filtreleme</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="icerik" class="container">
+    <section class="kpi-grid" aria-label="Özet göstergeler" id="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Hakemli Yayın (OA + PubMed)</div><div class="kpi-val" id="kpi-pub">—</div><div class="kpi-sub" id="kpi-pub-sub">OpenAlex + Europe PMC</div></div>
+      <div class="kpi-card"><div class="kpi-label">Açık Erişim Oranı</div><div class="kpi-val" id="kpi-oa">—</div><div class="kpi-sub">OpenAlex kayıtlarında</div></div>
+      <div class="kpi-card"><div class="kpi-label">Türkiye Üniversite Envanteri</div><div class="kpi-val" id="kpi-uni">—</div><div class="kpi-sub" id="kpi-uni-sub">ROR-doğrulanmış</div></div>
+      <div class="kpi-card"><div class="kpi-label">İçtihat &amp; Kurul Kararı</div><div class="kpi-val" id="kpi-ic">—</div><div class="kpi-sub">AYM · Danıştay · Yargıtay · KDK · TİHEK</div></div>
+      <div class="kpi-card"><div class="kpi-label">Zaman Serisi &amp; Saha Kaydı</div><div class="kpi-val" id="kpi-zs">—</div><div class="kpi-sub" id="kpi-zs-sub">ALO 170 · KDK · TİHEK · YÖK · TÜİK</div></div>
+    </section>
+
+    <section class="charts-grid" aria-label="Etkileşimli grafikler">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>2000–2026 Bibliyometrik Yayın Eğilimi</h2>
+            <p id="trend-summary">OpenAlex yıllık yayın sayıları (group_by=publication_year)</p>
+          </div>
+          <div class="chip-group" id="trend-chips" role="group" aria-label="Trend serisi seç">
+            <button type="button" class="chip active" data-series="kuresel_akademik_mobbing">Küresel Akademi</button>
+            <button type="button" class="chip" data-series="turkiye_mobbing_genel">TR Mobbing</button>
+            <button type="button" class="chip" data-series="turkiye_akademik_mobbing">TR Akademi</button>
+            <button type="button" class="chip" data-series="tip_egitimi_zorbalik">Tıp Eğitimi</button>
+          </div>
+        </div>
+        <div class="svg-wrap" id="chart-trend"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Türkiye Üniversiteleri Politika Olgunluğu</h2>
+            <p id="uni-chart-summary">Kamuya açık .edu.tr denetimli kurumların S2–S4 dağılımı</p>
+          </div>
+        </div>
+        <div class="svg-wrap" id="chart-uni"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Yüksek Yargı, KDK ve TİHEK İçtihatları</h2>
+            <p>Doğrulanmış 35 karar/dosyanın merci gruplarına göre dağılımı</p>
+          </div>
+        </div>
+        <div class="svg-wrap" id="chart-ictihat"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>OpenAlex Literatür Kategorileri ve Erişim</h2>
+            <p>Türkiye yükseköğretim, küresel karşılaştırma ve tıp/sağlık asistanlığı</p>
+          </div>
+        </div>
+        <div class="svg-wrap" id="chart-lit"></div>
+      </article>
+    </section>
+
+    <section class="panel" aria-label="Veri gezgini">
+      <div class="tabs-bar" role="tablist" aria-label="Veri seti sekmeleri">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="lit">1. Akademik Literatür</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="uni">2. Üniversite Envanteri</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ic">3. Yargı &amp; Kurul İçtihatları</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="zs">4. Resmî Zaman Serisi &amp; Saha</button>
+      </div>
+
+      <!-- TAB 1: LITERATUR -->
+      <div class="tab-panel active" id="panel-lit" role="tabpanel">
+        <div class="toolbar">
+          <input type="search" id="lit-q" placeholder="Başlık, dergi, konu veya DOI ara..." aria-label="Literatürde ara">
+          <select id="lit-src" aria-label="Kaynak seç">
+            <option value="all">Tüm Kaynaklar</option>
+            <option value="OpenAlex">OpenAlex</option>
+            <option value="PubMed">Europe PMC / PubMed</option>
+          </select>
+          <select id="lit-cat" aria-label="Kategori seç">
+            <option value="all">Tüm Kategoriler</option>
+            <option value="turkiye_yuksekogretim">Türkiye Yükseköğretim</option>
+            <option value="kuresel_karsilastirma">Küresel Karşılaştırma</option>
+            <option value="tip_saglik_asistan">Tıp / Sağlık Asistan</option>
+            <option value="turkiye_saglik_akademi">PubMed: Türkiye Sağlık</option>
+            <option value="kuresel_tip_akademi">PubMed: Küresel Tıp</option>
+          </select>
+          <select id="lit-sort" aria-label="Sıralama">
+            <option value="cited">En çok atıf</option>
+            <option value="year">En yeni yıl</option>
+          </select>
+          <label class="check-lbl"><input type="checkbox" id="lit-oa"> Yalnızca Açık Erişim</label>
+          <button type="button" class="btn" id="lit-csv">CSV</button>
+          <button type="button" class="btn" id="lit-json">JSON</button>
+        </div>
+        <div class="result-info"><span id="lit-count">—</span><span>Dış bağlantılar yeni sekmede açılır</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Yıl</th><th>Başlık &amp; Kaynak</th><th>Kategori</th><th>Atıf</th><th>OA</th><th>Bağlantı</th></tr></thead>
+            <tbody id="lit-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pager" id="lit-pager"></div>
+      </div>
+
+      <!-- TAB 2: UNIVERSITELER -->
+      <div class="tab-panel" id="panel-uni" role="tabpanel">
+        <div class="toolbar">
+          <input type="search" id="uni-q" placeholder="Üniversite, şehir, birim veya alan adı ara..." aria-label="Üniversite ara">
+          <select id="uni-level" aria-label="Politika düzeyi">
+            <option value="all">Tüm Kurumlar</option>
+            <option value="audited">Denetlenen .edu.tr Kurumlar</option>
+            <option value="S4">S4 — Bütüncül Destek</option>
+            <option value="S3">S3 — Müstakil Birim/Kurul</option>
+            <option value="S2">S2 — Komşu Birim / Dolaylı</option>
+            <option value="taranmadi">Henüz Taranmadı</option>
+          </select>
+          <select id="uni-type" aria-label="Kurum türü">
+            <option value="all">Tüm Türler</option>
+            <option value="devlet">Devlet</option>
+            <option value="vakif">Vakıf</option>
+            <option value="devlet_veya_belirtilmedi">Belirtilmedi</option>
+          </select>
+          <select id="uni-sort" aria-label="Sıralama">
+            <option value="level">Politika düzeyi</option>
+            <option value="cited">Atıf sayısı</option>
+            <option value="works">Yayın sayısı</option>
+          </select>
+          <button type="button" class="btn" id="uni-csv">CSV</button>
+          <button type="button" class="btn" id="uni-json">JSON</button>
+        </div>
+        <div class="result-info"><span id="uni-count">—</span><span>Kaynak: OpenAlex Institutions (ROR) + .edu.tr politika taraması</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kurum</th><th>Şehir / Tür</th><th>Seviye</th><th>Birim / Çerçeve</th><th>Yayın</th><th>Atıf</th><th>Bağlantı</th></tr></thead>
+            <tbody id="uni-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pager" id="uni-pager"></div>
+      </div>
+
+      <!-- TAB 3: ICTIHAT -->
+      <div class="tab-panel" id="panel-ic" role="tabpanel">
+        <div class="toolbar">
+          <input type="search" id="ic-q" placeholder="Karar no, mevzuat, bağlam veya ilke ara..." aria-label="İçtihat ara">
+          <select id="ic-merci" aria-label="Merci grubu">
+            <option value="all">Tüm Merciler</option>
+            <option value="AYM">AYM</option>
+            <option value="Danistay">Danıştay / İDDK</option>
+            <option value="Yargitay">Yargıtay</option>
+            <option value="Uyusmazlik">Uyuşmazlık Mahkemesi</option>
+            <option value="KDK">KDK (Ombudsmanlık)</option>
+            <option value="TIHEK">TİHEK</option>
+          </select>
+          <select id="ic-sonuc" aria-label="Sonuç kategorisi">
+            <option value="all">Tüm Sonuçlar</option>
+            <option value="ihlal_veya_kabul">İhlal / Kabul / Tavsiye</option>
+            <option value="kismen_tavsiye">Kısmen Tavsiye / Kısmen Kabul</option>
+            <option value="ret_veya_kabul_edilemezlik">Ret / Kabul Edilemezlik</option>
+            <option value="gorev_veya_usul">Görev / Usul</option>
+            <option value="inceleme_dosyasi">İnceleme Dosyası</option>
+          </select>
+          <button type="button" class="btn" id="ic-csv">CSV</button>
+          <button type="button" class="btn" id="ic-json">JSON</button>
+        </div>
+        <div class="result-info"><span id="ic-count">—</span><span>Genel bilgilendirmedir; avukat görüşü yerine geçmez</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID / Yıl</th><th>Merci</th><th>Esas / Başvuru</th><th>Sonuç</th><th>Temel İlke &amp; Mevzuat</th><th>Rapor</th></tr></thead>
+            <tbody id="ic-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: ZAMAN SERISI & SAHA -->
+      <div class="tab-panel" id="panel-zs" role="tabpanel">
+        <div class="toolbar">
+          <input type="search" id="zs-q" placeholder="Kurum, metrik, dönem veya açıklama ara..." aria-label="Zaman serisinde ara">
+          <select id="zs-kurum" aria-label="Kurum filtresi">
+            <option value="all">Tüm Kurumlar</option>
+            <option value="ALO 170">ALO 170</option>
+            <option value="KDK">KDK</option>
+            <option value="TIHEK">TİHEK</option>
+            <option value="CIMER">CİMER</option>
+            <option value="TBMM">TBMM</option>
+            <option value="YOK">YÖK</option>
+            <option value="TUIK">TÜİK</option>
+          </select>
+          <button type="button" class="btn" id="zs-csv">CSV (Zaman Serisi)</button>
+          <button type="button" class="btn" id="zs-json">JSON</button>
+        </div>
+        <div class="result-info"><span id="zs-count">—</span><span>Doğrulanmış resmî istatistik ve yükseköğretim bağlam verileri</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Kurum</th><th>Metrik</th><th>Dönem</th><th>Değer</th><th>Açıklama</th></tr></thead>
+            <tbody id="zs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>akademik-ayna v5.0 Açık Veri Gözlemevi</strong> · İçerik: CC BY-SA 4.0 · Araçlar: MIT ·
+      <a href="./index.html">Ana Portal</a> ·
+      <a href="./s/veri-setleri/README.html">Veri Sözlüğü</a> ·
+      <a href="./s/arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.html">Rapor #16</a> ·
+      <a href="./en.html" lang="en">English Portal</a>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./gozlemevi-verisi.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var OBS = window.AKADEMIK_AYNA_GOZLEMEVI || {
+        meta: {}, trend: [], openalex: [], pubmed: [],
+        universiteler: [], ictihatlar: [], zaman_serisi: [],
+        universite_ozet: { politika_duzeyi: {}, dogrulanan_kurum_turu: {} },
+        ictihat_ozet: { merci_dagilimi: {}, sonuc_dagilimi: {} }
+      };
+      var DATA = window.AKADEMIK_AYNA_DATA || { ozet_kpi: {}, saha_calismalari: [] };
+
+      // Theme toggle (localStorage yalnizca tema tercihi icindir)
+      var themeBtn = document.getElementById("theme-toggle");
+      function syncThemeBtn() {
+        var dark = document.documentElement.getAttribute("data-theme") === "dark";
+        themeBtn.textContent = dark ? "☀ Açık" : "☾ Koyu";
+        themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+        var meta = document.getElementById("meta-theme-color");
+        if (meta) meta.setAttribute("content", dark ? "#0B1220" : "#0F172A");
+      }
+      themeBtn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("akademik-ayna-theme", next); } catch (_e) {}
+        syncThemeBtn();
+        renderAllCharts();
+      });
+      syncThemeBtn();
+
+      function norm(s) {
+        return String(s || "")
+          .replace(/ç/g, "c").replace(/Ç/g, "c")
+          .replace(/ğ/g, "g").replace(/Ğ/g, "g")
+          .replace(/ı/g, "i").replace(/I/g, "i").replace(/İ/g, "i")
+          .replace(/ö/g, "o").replace(/Ö/g, "o")
+          .replace(/ş/g, "s").replace(/Ş/g, "s")
+          .replace(/ü/g, "u").replace(/Ü/g, "u")
+          .toLowerCase();
+      }
+      function fmt(n) { return Number(n || 0).toLocaleString("tr-TR"); }
+      function el(tag, attrs, text) {
+        var node = document.createElement(tag);
+        if (attrs) Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+        if (text !== undefined) node.textContent = String(text);
+        return node;
+      }
+      function svgEl(tag, attrs, text) {
+        var node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        if (attrs) Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+        if (text !== undefined) node.textContent = String(text);
+        return node;
+      }
+      function downloadBlob(name, mime, content) {
+        var blob = new Blob([content], { type: mime });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+      function toCsv(rows, cols) {
+        function esc(v) {
+          var s = String(v === null || v === undefined ? "" : v);
+          if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+          return s;
+        }
+        return [cols.join(",")].concat(rows.map(function (r) {
+          return cols.map(function (c) { return esc(r[c]); }).join(",");
+        })).join("\n") + "\n";
+      }
+
+      // KPIs
+      var m = OBS.meta || {};
+      var totalPub = (m.openalex_sayisi || 0) + (m.pubmed_sayisi || 0);
+      var oaPct = m.openalex_sayisi ? Math.round((m.openalex_acik_erisim_sayisi || 0) * 1000 / m.openalex_sayisi) / 10 : 0;
+      document.getElementById("kpi-pub").textContent = fmt(totalPub);
+      document.getElementById("kpi-pub-sub").textContent = fmt(m.openalex_sayisi) + " OpenAlex · " + fmt(m.pubmed_sayisi) + " PubMed";
+      document.getElementById("kpi-oa").textContent = "%" + oaPct.toLocaleString("tr-TR");
+      document.getElementById("kpi-uni").textContent = fmt(m.universite_sayisi);
+      document.getElementById("kpi-uni-sub").textContent = fmt(m.politika_dogrulanan_sayisi) + " .edu.tr politika profili doğrulandı";
+      document.getElementById("kpi-ic").textContent = fmt(m.ictihat_sayisi);
+      document.getElementById("kpi-zs").textContent = fmt((m.zaman_serisi_sayisi || 0) + ((DATA.ozet_kpi && DATA.ozet_kpi.saha_kayit_sayisi) || 0));
+      document.getElementById("kpi-zs-sub").textContent = fmt(m.zaman_serisi_sayisi) + " zaman serisi + " + fmt((DATA.ozet_kpi && DATA.ozet_kpi.saha_kayit_sayisi) || 0) + " saha/resmî kayıt";
+
+      var metaBox = document.getElementById("hero-meta");
+      metaBox.innerHTML = "";
+      metaBox.appendChild(el("span", null, "Son canlı çekim: " + (m.cekim_tarihi || "—")));
+      metaBox.appendChild(el("span", null, "8 CSV veri seti · " + fmt(totalPub + (m.universite_sayisi || 0) + (m.ictihat_sayisi || 0) + (m.zaman_serisi_sayisi || 0)) + "+ canlı/yapılandırılmış satır"));
+      metaBox.appendChild(el("span", null, "0 harici CDN · 0 çerez · RAM içi işlem"));
+
+      // Charts
+      var activeTrendSeries = "kuresel_akademik_mobbing";
+      var SERIES_LABELS = {
+        kuresel_akademik_mobbing: "Küresel Akademik Mobbing",
+        turkiye_mobbing_genel: "Türkiye Genel Mobbing Yayınları",
+        turkiye_akademik_mobbing: "Türkiye Akademik Mobbing Yayınları",
+        tip_egitimi_zorbalik: "Tıp Eğitimi ve Asistanlıkta Zorbalık"
+      };
+
+      function cssVar(name, fallback) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+      }
+
+      function renderTrendChart() {
+        var box = document.getElementById("chart-trend");
+        box.innerHTML = "";
+        var rows = OBS.trend || [];
+        if (!rows.length) { box.textContent = "Veri yok."; return; }
+        var W = 560, H = 220, padL = 44, padR = 14, padT = 18, padB = 34;
+        var maxV = Math.max.apply(null, rows.map(function (r) { return r[activeTrendSeries] || 0; }).concat([1]));
+        var sumV = rows.reduce(function (a, r) { return a + (r[activeTrendSeries] || 0); }, 0);
+        var peakRow = rows.reduce(function (best, r) { return (r[activeTrendSeries] || 0) > (best[activeTrendSeries] || 0) ? r : best; }, rows[0]);
+        document.getElementById("trend-summary").textContent =
+          SERIES_LABELS[activeTrendSeries] + " · Toplam: " + fmt(sumV) + " · Zirve: " + peakRow.yil + " (" + fmt(peakRow[activeTrendSeries]) + ")";
+
+        var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": SERIES_LABELS[activeTrendSeries] });
+        var grid = cssVar("--chart-grid", "#E2E8F0");
+        var tick = cssVar("--chart-tick", "#64748B");
+        var teal = cssVar("--teal", "#0D9488");
+
+        var steps = 4;
+        for (var i = 0; i <= steps; i++) {
+          var y = padT + (H - padT - padB) * (1 - i / steps);
+          svg.appendChild(svgEl("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: grid, "stroke-width": 1 }));
+          svg.appendChild(svgEl("text", { x: padL - 6, y: y + 4, "text-anchor": "end", fill: tick, "font-size": 10 }, fmt(Math.round(maxV * i / steps))));
+        }
+
+        var bw = (W - padL - padR) / rows.length;
+        rows.forEach(function (r, idx) {
+          var val = r[activeTrendSeries] || 0;
+          var h = (H - padT - padB) * (val / maxV);
+          var x = padL + idx * bw + 1.5;
+          var y = H - padB - h;
+          var rect = svgEl("rect", { x: x, y: y, width: Math.max(2, bw - 3), height: Math.max(0, h), rx: 2, fill: teal, opacity: r.yil === 2026 ? "0.7" : "0.95" });
+          rect.appendChild(svgEl("title", null, r.yil + ": " + fmt(val) + " yayın"));
+          svg.appendChild(rect);
+          if (idx % 5 === 0 || idx === rows.length - 1) {
+            svg.appendChild(svgEl("text", { x: x + (bw - 3) / 2, y: H - 14, "text-anchor": "middle", fill: tick, "font-size": 10 }, r.yil));
+          }
+        });
+        box.appendChild(svg);
+      }
+
+      function renderHBarChart(containerId, items, colorVar) {
+        var box = document.getElementById(containerId);
+        box.innerHTML = "";
+        if (!items.length) { box.textContent = "Veri yok."; return; }
+        var W = 540, rowH = 32, padL = 165, padR = 54, padT = 10, padB = 10;
+        var H = padT + padB + items.length * rowH;
+        var maxV = Math.max.apply(null, items.map(function (d) { return d.value; }).concat([1]));
+        var txt = cssVar("--chart-text", "#334155");
+        var grid = cssVar("--chart-grid", "#E2E8F0");
+        var defaultColor = cssVar(colorVar || "--teal", "#0D9488");
+
+        var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img" });
+        items.forEach(function (d, i) {
+          var y = padT + i * rowH;
+          var barW = Math.max(2, (W - padL - padR) * (d.value / maxV));
+          svg.appendChild(svgEl("text", { x: padL - 10, y: y + 18, "text-anchor": "end", fill: txt, "font-size": 11.5, "font-weight": 600 }, d.label));
+          svg.appendChild(svgEl("rect", { x: padL, y: y + 5, width: W - padL - padR, height: 18, rx: 4, fill: grid, opacity: "0.45" }));
+          svg.appendChild(svgEl("rect", { x: padL, y: y + 5, width: barW, height: 18, rx: 4, fill: d.color || defaultColor }));
+          svg.appendChild(svgEl("text", { x: padL + barW + 8, y: y + 18, fill: txt, "font-size": 11.5, "font-weight": 700 }, fmt(d.value)));
+        });
+        box.appendChild(svg);
+      }
+
+      function renderAllCharts() {
+        renderTrendChart();
+        var ud = (OBS.universite_ozet && OBS.universite_ozet.politika_duzeyi) || {};
+        var ut = (OBS.universite_ozet && OBS.universite_ozet.dogrulanan_kurum_turu) || {};
+        document.getElementById("uni-chart-summary").textContent =
+          "Denetlenen " + fmt(m.politika_dogrulanan_sayisi) + " kurum (" + fmt(ut.devlet || 0) + " devlet, " + fmt(ut.vakif || 0) + " vakıf) · Taranmayan: " + fmt(ud.taranmadi || 0);
+        renderHBarChart("chart-uni", [
+          { label: "S4 · Bütüncül Destek", value: ud.S4 || 0, color: cssVar("--success", "#047857") },
+          { label: "S3 · Müstakil Kurul/Birim", value: ud.S3 || 0, color: cssVar("--teal", "#0D9488") },
+          { label: "S2 · Komşu Birim/Dolaylı", value: ud.S2 || 0, color: cssVar("--amber", "#D97706") },
+          { label: "Taranmadı (Envanter)", value: ud.taranmadi || 0, color: cssVar("--chart-axis", "#94A3B8") }
+        ]);
+        var md = (OBS.ictihat_ozet && OBS.ictihat_ozet.merci_dagilimi) || {};
+        renderHBarChart("chart-ictihat", [
+          { label: "Yargıtay (HD / HGK)", value: md.Yargitay || 0, color: cssVar("--teal", "#0D9488") },
+          { label: "TİHEK", value: md.TIHEK || 0, color: cssVar("--amber", "#D97706") },
+          { label: "AYM", value: md.AYM || 0, color: cssVar("--chart-bar-secondary", "#0F172A") },
+          { label: "Danıştay / İDDK", value: md.Danistay || 0, color: cssVar("--chart-bar-secondary", "#0F172A") },
+          { label: "KDK (Ombudsmanlık)", value: md.KDK || 0, color: cssVar("--teal", "#0D9488") },
+          { label: "Uyuşmazlık Mah.", value: md.Uyusmazlik || 0, color: cssVar("--chart-axis", "#64748B") }
+        ]);
+        var kd = m.openalex_kategori_dagilimi || {};
+        renderHBarChart("chart-lit", [
+          { label: "TR Yükseköğretim", value: kd.turkiye_yuksekogretim || 0, color: cssVar("--teal", "#0D9488") },
+          { label: "Küresel Karşılaştırma", value: kd.kuresel_karsilastirma || 0, color: cssVar("--chart-bar-secondary", "#0F172A") },
+          { label: "Tıp / Sağlık Asistan", value: kd.tip_saglik_asistan || 0, color: cssVar("--amber", "#D97706") },
+          { label: "OpenAlex Açık Erişim", value: m.openalex_acik_erisim_sayisi || 0, color: cssVar("--success", "#047857") }
+        ]);
+      }
+
+      document.querySelectorAll("#trend-chips .chip").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("#trend-chips .chip").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          activeTrendSeries = btn.getAttribute("data-series");
+          renderTrendChart();
+        });
+      });
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-tab");
+          document.querySelectorAll(".tab-btn").forEach(function (b) {
+            var act = b === btn;
+            b.classList.toggle("active", act);
+            b.setAttribute("aria-selected", act ? "true" : "false");
+          });
+          document.querySelectorAll(".tab-panel").forEach(function (p) {
+            p.classList.toggle("active", p.id === "panel-" + target);
+          });
+        });
+      });
+
+      function renderPager(boxId, page, totalPages, onPage) {
+        var box = document.getElementById(boxId);
+        box.innerHTML = "";
+        if (totalPages <= 1) return;
+        var prev = el("button", { type: "button", class: "btn" }, "← Önceki");
+        prev.disabled = page <= 1;
+        prev.addEventListener("click", function () { onPage(page - 1); });
+        var info = el("span", null, "Sayfa " + page + " / " + totalPages);
+        var next = el("button", { type: "button", class: "btn" }, "Sonraki →");
+        next.disabled = page >= totalPages;
+        next.addEventListener("click", function () { onPage(page + 1); });
+        box.appendChild(prev); box.appendChild(info); box.appendChild(next);
+      }
+
+      // Combined literature list
+      var ALL_LIT = []
+        .concat((OBS.openalex || []).map(function (r) {
+          return {
+            kaynak: "OpenAlex",
+            id: r.openalex_id,
+            doi: r.doi,
+            yil: r.yil,
+            baslik: r.baslik,
+            dergi: r.dergi_veya_kaynak,
+            kategori: r.kategori,
+            atif_sayisi: r.atif_sayisi,
+            acik_erisim: r.acik_erisim,
+            ek: r.birincil_konu
+          };
+        }))
+        .concat((OBS.pubmed || []).map(function (r) {
+          return {
+            kaynak: "PubMed",
+            id: "PMID:" + r.pmid,
+            doi: r.doi,
+            yil: r.yil,
+            baslik: r.baslik,
+            dergi: r.dergi,
+            kategori: r.kapsam,
+            atif_sayisi: r.atif_sayisi,
+            acik_erisim: r.acik_erisim,
+            ek: r.pmcid !== "—" ? r.pmcid : ""
+          };
+        }));
+
+      var litPage = 1, PAGE_SIZE = 25, litFiltered = [];
+      function applyLit() {
+        var q = norm(document.getElementById("lit-q").value);
+        var src = document.getElementById("lit-src").value;
+        var cat = document.getElementById("lit-cat").value;
+        var onlyOa = document.getElementById("lit-oa").checked;
+        var sortBy = document.getElementById("lit-sort").value;
+
+        litFiltered = ALL_LIT.filter(function (r) {
+          if (src !== "all" && r.kaynak !== src) return false;
+          if (cat !== "all" && r.kategori !== cat) return false;
+          if (onlyOa && !r.acik_erisim) return false;
+          if (q && norm(r.baslik + " " + r.dergi + " " + r.doi + " " + r.ek + " " + r.id).indexOf(q) === -1) return false;
+          return true;
+        });
+        litFiltered.sort(function (a, b) {
+          if (sortBy === "year") return (b.yil - a.yil) || (b.atif_sayisi - a.atif_sayisi);
+          return (b.atif_sayisi - a.atif_sayisi) || (b.yil - a.yil);
+        });
+        var totalPages = Math.max(1, Math.ceil(litFiltered.length / PAGE_SIZE));
+        if (litPage > totalPages) litPage = totalPages;
+        var slice = litFiltered.slice((litPage - 1) * PAGE_SIZE, litPage * PAGE_SIZE);
+        document.getElementById("lit-count").textContent = fmt(litFiltered.length) + " kayıt gösteriliyor (toplam " + fmt(ALL_LIT.length) + ")";
+        var tb = document.getElementById("lit-tbody"); tb.innerHTML = "";
+        slice.forEach(function (r) {
+          var tr = el("tr");
+          tr.appendChild(el("td", { class: "mono" }, r.yil));
+          var tdT = el("td");
+          tdT.appendChild(el("div", { style: "font-weight:700;color:var(--navy)" }, r.baslik));
+          tdT.appendChild(el("div", { style: "font-size:0.77rem;color:var(--text-muted)" }, r.dergi + (r.ek ? " · " + r.ek : "")));
+          tr.appendChild(tdT);
+          tr.appendChild(el("td", null, r.kaynak + " / " + r.kategori));
+          tr.appendChild(el("td", { class: "mono" }, fmt(r.atif_sayisi)));
+          var tdOa = el("td");
+          tdOa.appendChild(el("span", { class: "badge " + (r.acik_erisim ? "b-s4" : "b-none") }, r.acik_erisim ? "OA" : "Kapalı"));
+          tr.appendChild(tdOa);
+          var tdL = el("td");
+          var href = r.doi ? ("https://doi.org/" + r.doi) : (r.kaynak === "OpenAlex" ? ("https://openalex.org/" + r.id) : ("https://pubmed.ncbi.nlm.nih.gov/" + r.id.replace("PMID:", "") + "/"));
+          var a = el("a", { href: href, target: "_blank", rel: "noopener noreferrer" }, r.doi ? "DOI ↗" : r.kaynak + " ↗");
+          tdL.appendChild(a);
+          tr.appendChild(tdL);
+          tb.appendChild(tr);
+        });
+        renderPager("lit-pager", litPage, totalPages, function (p) { litPage = p; applyLit(); });
+      }
+      ["lit-q", "lit-src", "lit-cat", "lit-sort", "lit-oa"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", function () { litPage = 1; applyLit(); });
+        document.getElementById(id).addEventListener("change", function () { litPage = 1; applyLit(); });
+      });
+      document.getElementById("lit-csv").addEventListener("click", function () {
+        downloadBlob("akademik-ayna-literatur.csv", "text/csv;charset=utf-8", toCsv(litFiltered, ["kaynak", "id", "doi", "yil", "baslik", "dergi", "kategori", "atif_sayisi", "acik_erisim"]));
+      });
+      document.getElementById("lit-json").addEventListener("click", function () {
+        downloadBlob("akademik-ayna-literatur.json", "application/json;charset=utf-8", JSON.stringify(litFiltered, null, 2));
+      });
+
+      // Universities
+      var uniPage = 1, uniFiltered = [];
+      var LEVEL_RANK = { S4: 0, S3: 1, S2: 2, S1: 3, taranmadi: 4 };
+      function applyUni() {
+        var q = norm(document.getElementById("uni-q").value);
+        var lvl = document.getElementById("uni-level").value;
+        var typ = document.getElementById("uni-type").value;
+        var sortBy = document.getElementById("uni-sort").value;
+        uniFiltered = (OBS.universiteler || []).filter(function (u) {
+          if (lvl === "audited" && u.denetim_durumu !== "dogrulandi_edu_tr") return false;
+          else if (lvl !== "all" && lvl !== "audited" && u.politika_duzeyi !== lvl) return false;
+          if (typ !== "all" && u.kurum_turu !== typ) return false;
+          if (q && norm(u.kurum_adi + " " + u.sehir + " " + u.politika_birim_adi + " " + u.alan_adi).indexOf(q) === -1) return false;
+          return true;
+        });
+        uniFiltered.sort(function (a, b) {
+          if (sortBy === "cited") return b.atif_sayisi - a.atif_sayisi;
+          if (sortBy === "works") return b.yayin_sayisi - a.yayin_sayisi;
+          return (LEVEL_RANK[a.politika_duzeyi] - LEVEL_RANK[b.politika_duzeyi]) || (b.atif_sayisi - a.atif_sayisi);
+        });
+        var totalPages = Math.max(1, Math.ceil(uniFiltered.length / PAGE_SIZE));
+        if (uniPage > totalPages) uniPage = totalPages;
+        var slice = uniFiltered.slice((uniPage - 1) * PAGE_SIZE, uniPage * PAGE_SIZE);
+        document.getElementById("uni-count").textContent = fmt(uniFiltered.length) + " kurum (toplam " + fmt((OBS.universiteler || []).length) + ")";
+        var tb = document.getElementById("uni-tbody"); tb.innerHTML = "";
+        slice.forEach(function (u) {
+          var tr = el("tr");
+          var tdN = el("td");
+          tdN.appendChild(el("div", { style: "font-weight:700;color:var(--navy)" }, u.kurum_adi));
+          tdN.appendChild(el("div", { class: "mono", style: "color:var(--text-muted)" }, u.alan_adi));
+          tr.appendChild(tdN);
+          tr.appendChild(el("td", null, u.sehir + " · " + u.kurum_turu));
+          var tdB = el("td");
+          var bCls = u.politika_duzeyi === "S4" ? "b-s4" : u.politika_duzeyi === "S3" ? "b-s3" : u.politika_duzeyi === "S2" ? "b-s2" : "b-none";
+          tdB.appendChild(el("span", { class: "badge " + bCls }, u.politika_duzeyi));
+          tr.appendChild(tdB);
+          tr.appendChild(el("td", null, u.politika_birim_adi));
+          tr.appendChild(el("td", { class: "mono" }, fmt(u.yayin_sayisi)));
+          tr.appendChild(el("td", { class: "mono" }, fmt(u.atif_sayisi)));
+          var tdL = el("td");
+          if (u.ror_id && u.ror_id !== "—") {
+            tdL.appendChild(el("a", { href: "https://ror.org/" + u.ror_id, target: "_blank", rel: "noopener noreferrer" }, "ROR ↗"));
+          } else {
+            tdL.textContent = "—";
+          }
+          tr.appendChild(tdL);
+          tb.appendChild(tr);
+        });
+        renderPager("uni-pager", uniPage, totalPages, function (p) { uniPage = p; applyUni(); });
+      }
+      ["uni-q", "uni-level", "uni-type", "uni-sort"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", function () { uniPage = 1; applyUni(); });
+        document.getElementById(id).addEventListener("change", function () { uniPage = 1; applyUni(); });
+      });
+      document.getElementById("uni-csv").addEventListener("click", function () {
+        downloadBlob("akademik-ayna-universiteler.csv", "text/csv;charset=utf-8", toCsv(uniFiltered, ["openalex_kurum_id", "ror_id", "kurum_adi", "sehir", "kurum_turu", "alan_adi", "yayin_sayisi", "atif_sayisi", "politika_duzeyi", "politika_birim_adi", "denetim_durumu"]));
+      });
+      document.getElementById("uni-json").addEventListener("click", function () {
+        downloadBlob("akademik-ayna-universiteler.json", "application/json;charset=utf-8", JSON.stringify(uniFiltered, null, 2));
+      });
+
+      // Ictihat
+      var icFiltered = [];
+      var SONUC_LBL = {
+        ihlal_veya_kabul: ["İhlal/Kabul", "b-s4"],
+        kismen_tavsiye: ["Kısmen", "b-s2"],
+        ret_veya_kabul_edilemezlik: ["Ret", "b-bad"],
+        gorev_veya_usul: ["Görev/Usul", "b-s3"],
+        inceleme_dosyasi: ["İnceleme", "b-none"]
+      };
+      function applyIc() {
+        var q = norm(document.getElementById("ic-q").value);
+        var merci = document.getElementById("ic-merci").value;
+        var sonuc = document.getElementById("ic-sonuc").value;
+        icFiltered = (OBS.ictihatlar || []).filter(function (r) {
+          if (merci !== "all" && r.merci_grubu !== merci) return false;
+          if (sonuc !== "all" && r.sonuc_kategorisi !== sonuc) return false;
+          if (q && norm(r.merci + " " + r.esas_veya_basvuru_no + " " + r.karar_no + " " + r.sektor_veya_baglam + " " + r.temel_ilke + " " + r.ilgili_mevzuat).indexOf(q) === -1) return false;
+          return true;
+        });
+        document.getElementById("ic-count").textContent = fmt(icFiltered.length) + " karar (toplam " + fmt((OBS.ictihatlar || []).length) + ")";
+        var tb = document.getElementById("ic-tbody"); tb.innerHTML = "";
+        icFiltered.forEach(function (r) {
+          var tr = el("tr");
+          tr.appendChild(el("td", { class: "mono" }, r.karar_id + "\n" + r.yil));
+          tr.appendChild(el("td", { style: "font-weight:700;color:var(--navy)" }, r.merci));
+          tr.appendChild(el("td", { class: "mono" }, r.esas_veya_basvuru_no + (r.karar_no !== "—" ? " / " + r.karar_no : "")));
+          var tdS = el("td");
+          var sInfo = SONUC_LBL[r.sonuc_kategorisi] || [r.sonuc_kategorisi, "b-none"];
+          tdS.appendChild(el("span", { class: "badge " + sInfo[1] }, sInfo[0]));
+          tr.appendChild(tdS);
+          var tdP = el("td");
+          tdP.appendChild(el("div", { style: "font-weight:600;color:var(--text)" }, r.temel_ilke));
+          tdP.appendChild(el("div", { style: "font-size:0.76rem;color:var(--text-muted)" }, r.ilgili_mevzuat + " · " + r.sektor_veya_baglam));
+          tr.appendChild(tdP);
+          var tdR = el("td");
+          var docHref = "./s/" + r.kaynak_rapor.replace(/\.md$/, ".html");
+          tdR.appendChild(el("a", { href: docHref }, "Rapor →"));
+          tr.appendChild(tdR);
+          tb.appendChild(tr);
+        });
+      }
+      ["ic-q", "ic-merci", "ic-sonuc"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", applyIc);
+        document.getElementById(id).addEventListener("change", applyIc);
+      });
+      document.getElementById("ic-csv").addEventListener("click", function () {
+        downloadBlob("akademik-ayna-ictihat.csv", "text/csv;charset=utf-8", toCsv(icFiltered, ["karar_id", "merci_grubu", "merci", "esas_veya_basvuru_no", "karar_no", "karar_tarihi", "yil", "sektor_veya_baglam", "sonuc_kategorisi", "sonuc_ozeti", "temel_ilke", "ilgili_mevzuat"]));
+      });
+      document.getElementById("ic-json").addEventListener("click", function () {
+        downloadBlob("akademik-ayna-ictihat.json", "application/json;charset=utf-8", JSON.stringify(icFiltered, null, 2));
+      });
+
+      // Zaman Serisi
+      var zsFiltered = [];
+      function applyZs() {
+        var q = norm(document.getElementById("zs-q").value);
+        var kurum = document.getElementById("zs-kurum").value;
+        zsFiltered = (OBS.zaman_serisi || []).filter(function (r) {
+          if (kurum !== "all" && r.kurum !== kurum) return false;
+          if (q && norm(r.kurum + " " + r.metrik_kodu + " " + r.donem + " " + r.aciklama).indexOf(q) === -1) return false;
+          return true;
+        });
+        document.getElementById("zs-count").textContent = fmt(zsFiltered.length) + " zaman serisi satırı (toplam " + fmt((OBS.zaman_serisi || []).length) + ")";
+        var tb = document.getElementById("zs-tbody"); tb.innerHTML = "";
+        zsFiltered.forEach(function (r) {
+          var tr = el("tr");
+          tr.appendChild(el("td", { class: "mono" }, r.seri_id));
+          tr.appendChild(el("td", { style: "font-weight:700;color:var(--navy)" }, r.kurum));
+          tr.appendChild(el("td", { class: "mono" }, r.metrik_kodu));
+          tr.appendChild(el("td", null, r.donem));
+          tr.appendChild(el("td", { class: "mono", style: "font-weight:700" }, fmt(r.deger) + " " + r.birim));
+          tr.appendChild(el("td", null, r.aciklama));
+          tb.appendChild(tr);
+        });
+      }
+      ["zs-q", "zs-kurum"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", applyZs);
+        document.getElementById(id).addEventListener("change", applyZs);
+      });
+      document.getElementById("zs-csv").addEventListener("click", function () {
+        downloadBlob("akademik-ayna-zaman-serisi.csv", "text/csv;charset=utf-8", toCsv(zsFiltered, ["seri_id", "kurum", "metrik_kodu", "donem", "yil", "deger", "birim", "aciklama", "kaynak_rapor"]));
+      });
+      document.getElementById("zs-json").addEventListener("click", function () {
+        downloadBlob("akademik-ayna-zaman-serisi.json", "application/json;charset=utf-8", JSON.stringify(zsFiltered, null, 2));
+      });
+
+      renderAllCharts();
+      applyLit();
+      applyUni();
+      applyIc();
+      applyZs();
+    })();
+  </script>
+</body>
+</html>

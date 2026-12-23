@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Bu dizin, saha-istihbarati/ raporlarından derlenen doğrulanmış resmî şikâyet istatistiklerini, geniş örneklemli saha anketlerini ve akademik-ayna 30 örüntü kodlu risk/çözüm eşleştirme…">
+  <meta name="description" content="Bu dizin, akademik-ayna v5.0 Açık Veri Gözlemevi için hem canlı açık bilim API&#x27;lerinden (OpenAlex ve Europe PMC / PubMed) çekilen hem de depo içi doğrulanmış raporlardan yapılandırılan 8…">
   <meta name="color-scheme" content="light dark">
   <title>Doğrulanmış Açık Veri Setleri (veri-setleri/) — akademik-ayna</title>
   <script>(function(){try{var s=localStorage.getItem("akademik-ayna-theme");var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=(s==="dark"||s==="light")?s:(d?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(_e){}})();</script>
@@ -956,7 +956,7 @@ a:hover {
 </head>
 <body>
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
-  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../dilekce-araci.html">Dilekçe Stüdyosu</a><a href="../../iklim-analiz.html">İklim Lab</a><a href="../../sure-hesaplayici.html">Süre Hesaplayıcı</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Koyu temaya geç">☾ Koyu</button></nav></div></header>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../veri-gozlemevi.html">Veri Gözlemevi</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../dilekce-araci.html">Dilekçe Stüdyosu</a><a href="../../iklim-analiz.html">İklim Lab</a><a href="../../sure-hesaplayici.html">Süre Hesaplayıcı</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Koyu temaya geç">☾ Koyu</button></nav></div></header>
   <div class="page-shell">
     <nav class="breadcrumb" aria-label="Sayfa konumu">
       <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Veri Setleri</span><span aria-hidden="true">/</span><span>Doğrulanmış Açık Veri Setleri (veri-setleri/)</span>
@@ -969,76 +969,71 @@ a:hover {
             <span class="source-pill">veri-setleri/README.md</span>
           </div>
           <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
-<li class="toc-h2"><a href="#dosyalar">Dosyalar</a></li>
-<li class="toc-h2"><a href="#veri-sözlüğü">Veri Sözlüğü</a></li>
-<li class="toc-h3"><a href="#dogrulanmissahacalismalaricsv">dogrulanmissahacalismalari.csv</a></li>
-<li class="toc-h3"><a href="#oruntufrekansveriskharitasicsv">oruntufrekansveriskharitasi.csv</a></li>
+<li class="toc-h2"><a href="#dosyalar-ve-araçlar">Dosyalar ve Araçlar</a></li>
+<li class="toc-h2"><a href="#temel-veri-sözlüğü">Temel Veri Sözlüğü</a></li>
 <li class="toc-h2"><a href="#kullanım">Kullanım</a></li>
 </ul></details>
           <h1 id="doğrulanmış-açık-veri-setleri-veri-setleri">Doğrulanmış Açık Veri Setleri (<code>veri-setleri/</code>) <a class="heading-anchor" href="#doğrulanmış-açık-veri-setleri-veri-setleri" aria-label="Bu başlığa bağlantı">#</a></h1>
 
-<p>Bu dizin, <code>saha-istihbarati/</code> raporlarından derlenen <strong>doğrulanmış resmî şikâyet istatistiklerini</strong>, <strong>geniş örneklemli saha anketlerini</strong> ve <strong><code>akademik-ayna</code> 30 örüntü kodlu risk/çözüm eşleştirme haritasını</strong> makinece okunabilir CSV formatında ve sıfır bağımlılıklı bir Python özetleyici aracıyla sunar.</p>
+<p>Bu dizin, <code>akademik-ayna v5.0</code> <strong>Açık Veri Gözlemevi</strong> için hem <strong>canlı açık bilim API'lerinden</strong> (OpenAlex ve Europe PMC / PubMed) çekilen hem de depo içi doğrulanmış raporlardan yapılandırılan <strong>8 CSV veri seti (680 satır)</strong>, üstveri JSON dosyası ve sıfır bağımlılıklı iki Python CLI aracını barındırır.</p>
 
 <blockquote>
-<p><strong>Gizlilik ve Doğruluk Garantisi:</strong> Tüm satırlarda <strong>sıfır PII</strong> bulunur (kişi adı, e-posta, telefon, TCKN, kullanıcı adı yok). <code>dogrulanmis_saha_calismalari.csv</code> yalnızca <code>search_web</code> ile doğrudan teyit edilen resmî/akademik/sendika verilerini içerir; teyit edilmeyen hücreler boş veya <code>—</code> bırakılmıştır.</p>
+<p><strong>Gizlilik ve Doğruluk Garantisi:</strong> Tüm satırlarda <strong>sıfır PII</strong> bulunur (kişi adı, e-posta, telefon, TCKN, kullanıcı adı yok). Toplu CSV dosyalarında ham <code>https://</code> URL yerine normalize kimlikler (<code>openalex_id</code>, <code>doi</code>, <code>ror_id</code>, <code>pmid</code>, <code>alan_adi</code>) tutulur. Biyolojik/hayvan davranışı anlamındaki <em>"mobbing"</em> gürültüsü otomatik süzgeçle elenmiştir.</p>
 </blockquote>
 
-<h2 id="dosyalar">Dosyalar <a class="heading-anchor" href="#dosyalar" aria-label="Bu başlığa bağlantı">#</a></h2>
+<h2 id="dosyalar-ve-araçlar">Dosyalar ve Araçlar <a class="heading-anchor" href="#dosyalar-ve-araçlar" aria-label="Bu başlığa bağlantı">#</a></h2>
 
 <div class="table-wrap"><table>
-<thead><tr><th style="text-align:left">Dosya</th><th style="text-align:left">İçerik</th><th style="text-align:left">Lisans</th></tr></thead>
+<thead><tr><th style="text-align:left">Dosya</th><th style="text-align:center">Satır</th><th style="text-align:left">İçerik ve Kaynak</th><th style="text-align:left">Lisans</th></tr></thead>
 <tbody>
-<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/dogrulanmis_saha_calismalari.csv" target="_blank" rel="noopener noreferrer">dogrulanmis_saha_calismalari.csv</a></td><td style="text-align:left">Resmî başvuru istatistikleri (ALO 170, KDK, TİHEK, CİMER, TBMM) ve doğrulanmış nicel saha anketlerinin (2009–2026) yapılandırılmış derlemesi</td><td style="text-align:left">CC BY-SA 4.0</td></tr>
-<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/oruntu_frekans_ve_risk_haritasi.csv" target="_blank" rel="noopener noreferrer">oruntu_frekans_ve_risk_haritasi.csv</a></td><td style="text-align:left">Genişletilmiş tüm <strong>30 taksonomi kodunu</strong> (<code>OA-01..08</code>, <code>AA-01..08</code>, <code>AD-01..07</code>, <code>ID-01..07</code>) gerçek saha sinyal kaynakları, kök neden katmanları, risk düzeyleri ve ilgili çözüm/dilekçe belgeleriyle eşleştiren tablo</td><td style="text-align:left">CC BY-SA 4.0</td></tr>
-<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/veri_ozetleyici.py" target="_blank" rel="noopener noreferrer">veri_ozetleyici.py</a></td><td style="text-align:left">CSV veri setlerini okuyup şema/URL/eksik alan doğrulaması yapan ve konsola özet istatistik/kapsama tablosu basan sıfır bağımlılıklı Python 3.10+ CLI aracı</td><td style="text-align:left">MIT</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/akademik_literatur_openalex.csv" target="_blank" rel="noopener noreferrer">akademik_literatur_openalex.csv</a></td><td style="text-align:center"><strong>191</strong></td><td style="text-align:left">OpenAlex Works API'den çekilmiş, tekilleştirilmiş hakemli makaleler (<code>140</code> küresel, <code>31</code> Türkiye yükseköğretim, <code>20</code> tıp/sağlık asistan; <code>%80,6</code> açık erişim)</td><td style="text-align:left">CC BY-SA 4.0 / CC0 üstveri</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/literatur_yillik_trend_openalex.csv" target="_blank" rel="noopener noreferrer">literatur_yillik_trend_openalex.csv</a></td><td style="text-align:center"><strong>27</strong></td><td style="text-align:left">OpenAlex <code>group_by=publication_year</code> üzerinden <code>2000–2026</code> arası 4 yıllık yayın serisi</td><td style="text-align:left">CC BY-SA 4.0 / CC0 üstveri</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/pubmed_akademik_mobbing.csv" target="_blank" rel="noopener noreferrer">pubmed_akademik_mobbing.csv</a></td><td style="text-align:center"><strong>64</strong></td><td style="text-align:left">Europe PMC / PubMed REST API biyomedikal, tıp asistanlığı ve hemşirelik literatürü (<code>31</code> TR, <code>33</code> küresel)</td><td style="text-align:left">CC BY-SA 4.0 / CC0 üstveri</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/turkiye_universiteleri_acik_envanter.csv" target="_blank" rel="noopener noreferrer">turkiye_universiteleri_acik_envanter.csv</a></td><td style="text-align:center"><strong>242</strong></td><td style="text-align:left">OpenAlex Institutions API (ROR) Türkiye yükseköğretim envanteri + <strong>29 doğrulanmış <code>.edu.tr</code> politika profili</strong> (<code>1 S4</code>, <code>17 S3</code>, <code>11 S2</code>)</td><td style="text-align:left">CC BY-SA 4.0 / CC0 üstveri</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/yargi_ictihat_veritabani.csv" target="_blank" rel="noopener noreferrer">yargi_ictihat_veritabani.csv</a></td><td style="text-align:center"><strong>35</strong></td><td style="text-align:left">AYM (<code>5</code>), Danıştay/İDDK (<code>5</code>), Yargıtay (<code>8</code>), Uyuşmazlık (<code>4</code>), KDK (<code>5</code>) ve TİHEK (<code>8</code>) karar/dosya kaydı</td><td style="text-align:left">CC BY-SA 4.0</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/resmi_sikayet_zaman_serisi.csv" target="_blank" rel="noopener noreferrer">resmi_sikayet_zaman_serisi.csv</a></td><td style="text-align:center"><strong>47</strong></td><td style="text-align:left">ALO 170, KDK, TİHEK, CİMER, TBMM, YÖK (<code>2025–2026</code>) ve TÜİK beyin göçü zaman serileri</td><td style="text-align:left">CC BY-SA 4.0</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/dogrulanmis_saha_calismalari.csv" target="_blank" rel="noopener noreferrer">dogrulanmis_saha_calismalari.csv</a></td><td style="text-align:center"><strong>44</strong></td><td style="text-align:left">Resmî başvuru istatistikleri ve doğrulanmış nicel/nitel saha çalışmaları (<code>VS-001</code>–<code>VS-044</code>)</td><td style="text-align:left">CC BY-SA 4.0</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/oruntu_frekans_ve_risk_haritasi.csv" target="_blank" rel="noopener noreferrer">oruntu_frekans_ve_risk_haritasi.csv</a></td><td style="text-align:center"><strong>30</strong></td><td style="text-align:left">Tüm 30 taksonomi kodu (<code>OA-01..08</code>, <code>AA-01..08</code>, <code>AD-01..07</code>, <code>ID-01..07</code>) için risk/kök neden/çözüm eşleştirmesi</td><td style="text-align:left">CC BY-SA 4.0</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/veri_cekme_ozeti.json" target="_blank" rel="noopener noreferrer">veri_cekme_ozeti.json</a></td><td style="text-align:center">—</td><td style="text-align:left">Son canlı API çekim tarihi (<code>2026-12-23</code>), kaynak API'ler, satır sayıları ve filtre özeti</td><td style="text-align:left">CC BY-SA 4.0</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/acik_veri_cekici.py" target="_blank" rel="noopener noreferrer">acik_veri_cekici.py</a></td><td style="text-align:center">—</td><td style="text-align:left">Sıfır bağımlılıklı OpenAlex + Europe PMC canlı veri çekici CLI (PII maskeleme + biyolojik gürültü filtresi)</td><td style="text-align:left">MIT</td></tr>
+<tr><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/veri_ozetleyici.py" target="_blank" rel="noopener noreferrer">veri_ozetleyici.py</a></td><td style="text-align:center">—</td><td style="text-align:left">8 CSV + üstveri JSON şema/benzersizlik/referans doğrulayıcısı ve <code>--json</code> özetleyici CLI</td><td style="text-align:left">MIT</td></tr>
 </tbody>
 </table></div>
 
-<h2 id="veri-sözlüğü">Veri Sözlüğü <a class="heading-anchor" href="#veri-sözlüğü" aria-label="Bu başlığa bağlantı">#</a></h2>
-
-<h3 id="dogrulanmissahacalismalaricsv"><code>dogrulanmis_saha_calismalari.csv</code> <a class="heading-anchor" href="#dogrulanmissahacalismalaricsv" aria-label="Bu başlığa bağlantı">#</a></h3>
+<h2 id="temel-veri-sözlüğü">Temel Veri Sözlüğü <a class="heading-anchor" href="#temel-veri-sözlüğü" aria-label="Bu başlığa bağlantı">#</a></h2>
 
 <ul>
-<li><code>kayit_id</code>: Benzersiz kayıt kimliği (<code>VS-001</code>, ...)</li>
-<li><code>tur</code>: <code>resmi_istatistik</code> · <code>sendika_anketi</code> · <code>meslek_orgutu_anketi</code> · <code>dernek_anketi</code> · <code>hakemli_makale</code></li>
-<li><code>donem</code>: Yıl veya yıl aralığı (<code>2011-2025</code>, <code>2025</code>, ...)</li>
-<li><code>kurum_yazar</code>: Resmî kurum, sendika veya yazar künyesi</li>
-<li><code>kapsam_ve_hedef</code>: Kapsanan grup ve metrik başlığı</li>
-<li><code>orneklem_veya_hacim</code>: Örneklem <code>N</code> veya başvuru hacmi</li>
-<li><code>raporlanan_metrik</code>: Doğrulanmış oran/sayı/bulgu özeti</li>
-<li><code>kaynak_rapor</code>: Depo içi kaynak raporu göreli yolu</li>
-<li><code>url_durumu</code>: <code>dogrulandi</code> veya <code>ikincil_ozet_veya_eksik</code></li>
-</ul>
-
-<h3 id="oruntufrekansveriskharitasicsv"><code>oruntu_frekans_ve_risk_haritasi.csv</code> <a class="heading-anchor" href="#oruntufrekansveriskharitasicsv" aria-label="Bu başlığa bağlantı">#</a></h3>
-
-<ul>
-<li><code>kod</code>: Taksonomi örüntü kodu (<code>OA-01</code>..<code>ID-07</code>, toplam 30 kod)</li>
-<li><code>eksen</code>: <code>OA</code> · <code>AA</code> · <code>AD</code> · <code>ID</code></li>
-<li><code>baslik</code>: Örüntü başlığı</li>
-<li><code>saha_sinyal_kaynaklari</code>: Bu örüntünün gözlemlendiği doğrulanmış saha kanalları (ör. <code>ALO170</code>, <code>KDK</code>, <code>TIHEK</code>, <code>Basin/TBMM</code>, <code>Forum</code>, <code>Sendika/TTB</code>)</li>
-<li><code>risk_seviyesi</code>: <code>yuksek</code> · <code>kritik</code> · <code>orta_yuksek</code></li>
-<li><code>birincil_kok_neden</code>: <code>makro</code> / <code>mikro</code> ana eşleşmesi</li>
-<li><code>cozum_dokumani</code>: İlgili çözüm tasarımı veya rehber dosyası</li>
+<li><strong><code>akademik_literatur_openalex.csv</code>:</strong> <code>openalex_id, doi, yil, baslik, dergi_veya_kaynak, tur, dil, acik_erisim, atif_sayisi, ulke_kodlari, birincil_konu, kategori</code></li>
+<li><strong><code>literatur_yillik_trend_openalex.csv</code>:</strong> <code>yil, kuresel_akademik_mobbing, turkiye_mobbing_genel, turkiye_akademik_mobbing, tip_egitimi_zorbalik</code></li>
+<li><strong><code>pubmed_akademik_mobbing.csv</code>:</strong> <code>pmid, pmcid, doi, yil, baslik, dergi, acik_erisim, atif_sayisi, kapsam</code></li>
+<li><strong><code>turkiye_universiteleri_acik_envanter.csv</code>:</strong> <code>openalex_kurum_id, ror_id, kurum_adi, sehir, kurum_turu, alan_adi, yayin_sayisi, atif_sayisi, politika_duzeyi, politika_birim_adi, denetim_durumu</code></li>
+<li><strong><code>yargi_ictihat_veritabani.csv</code>:</strong> <code>karar_id, merci_grubu, merci, esas_veya_basvuru_no, karar_no, karar_tarihi, yil, sektor_veya_baglam, sonuc_kategorisi, sonuc_ozeti, temel_ilke, ilgili_mevzuat, kaynak_rapor</code></li>
+<li><strong><code>resmi_sikayet_zaman_serisi.csv</code>:</strong> <code>seri_id, kurum, metrik_kodu, donem, yil, deger, birim, aciklama, kaynak_rapor</code></li>
+<li><strong><code>dogrulanmis_saha_calismalari.csv</code>:</strong> <code>kayit_id, tur, donem, kurum_yazar, kapsam_ve_hedef, orneklem_veya_hacim, raporlanan_metrik, kaynak_rapor, url_durumu</code></li>
+<li><strong><code>oruntu_frekans_ve_risk_haritasi.csv</code>:</strong> <code>kod, eksen, baslik, saha_sinyal_kaynaklari, risk_seviyesi, birincil_kok_neden, cozum_dokumani</code></li>
 </ul>
 
 <h2 id="kullanım">Kullanım <a class="heading-anchor" href="#kullanım" aria-label="Bu başlığa bağlantı">#</a></h2>
 
 <p>Depo kök dizininden:</p>
 
-<pre class="code-block" data-lang="bash"><code class="language-bash">python veri-setleri/veri_ozetleyici.py</code></pre>
+<pre class="code-block" data-lang="bash"><code class="language-bash"># Tüm 8 CSV veri setini ve referansları doğrula (ağsız)
+python veri-setleri/veri_ozetleyici.py
+python veri-setleri/veri_ozetleyici.py --json
 
-<p>Çıkış kodu <code>0</code>, tüm CSV başlık/tutarlılık ve 30 kodluk eksen kapsamı kontrollerinin geçtiğini gösterir.</p>
+# Canlı API verilerini yeniden çek (ağ erişimi gerekir)
+python veri-setleri/acik_veri_cekici.py --target all
+python veri-setleri/acik_veri_cekici.py --target openalex_trends --dry-run</code></pre>
+
+<p>Çıkış kodu <code>0</code>, tüm şema/benzersizlik/referans ve sayı aralığı kontrollerinin <code>0</code> hatayla geçtiğini gösterir.</p>
         </article>
         <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
           <a class="pager-prev" href="../kaynakca/resmi-raporlar-ve-makaleler.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Resmî Kaynaklar, Mevzuat ve Araştırma Rehberi</span></a><span></span>
         </nav>
       </main>
       <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
-<li class="toc-h2"><a href="#dosyalar">Dosyalar</a></li>
-<li class="toc-h2"><a href="#veri-sözlüğü">Veri Sözlüğü</a></li>
-<li class="toc-h3"><a href="#dogrulanmissahacalismalaricsv">dogrulanmissahacalismalari.csv</a></li>
-<li class="toc-h3"><a href="#oruntufrekansveriskharitasicsv">oruntufrekansveriskharitasi.csv</a></li>
+<li class="toc-h2"><a href="#dosyalar-ve-araçlar">Dosyalar ve Araçlar</a></li>
+<li class="toc-h2"><a href="#temel-veri-sözlüğü">Temel Veri Sözlüğü</a></li>
 <li class="toc-h2"><a href="#kullanım">Kullanım</a></li>
 </ul></aside>
     </div>

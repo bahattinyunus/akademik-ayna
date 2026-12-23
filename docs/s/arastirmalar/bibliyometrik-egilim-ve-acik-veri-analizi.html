@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="akademik-ayna v5.0, nitel ve hukuki inceleme birikimini 8 makinece okunabilir CSV veri seti ve toplam 680 yapılandırılmış satırdan oluşan doğrulanmış bir açık veri gözlemevine…">
+  <meta name="color-scheme" content="light dark">
+  <title>Bibliyometrik Eğilim, Kurumsal Kapsama Boşluğu ve Açık Veri Analizi (2000–2026) — akademik-ayna</title>
+  <script>(function(){try{var s=localStorage.getItem("akademik-ayna-theme");var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=(s==="dark"||s==="light")?s:(d?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(_e){}})();</script>
+  <style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --navy-muted: #334155;
+  --teal: #0D9488;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --teal-tint: #F0FDFA;
+  --ivory: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --border: #CBD5E1;
+  --border-soft: #E2E8F0;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-tint: #FFFBEB;
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0F172A;
+  --code-fg: #E2E8F0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+[data-theme="dark"] {
+  --ivory: #0B1220;
+  --surface: #111A2E;
+  --surface-alt: #182338;
+  --border: #2C3B57;
+  --border-soft: #22304A;
+  --teal-soft: #134E4A;
+  --teal-tint: #0E2F31;
+  --teal-dark: #2DD4BF;
+  --amber-soft: #452907;
+  --amber-tint: #291B07;
+  --text: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --code-bg: #070C17;
+  --code-fg: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ivory: #0B1220;
+    --surface: #111A2E;
+    --surface-alt: #182338;
+    --border: #2C3B57;
+    --border-soft: #22304A;
+    --teal-soft: #134E4A;
+    --teal-tint: #0E2F31;
+    --teal-dark: #2DD4BF;
+    --amber-soft: #452907;
+    --amber-tint: #291B07;
+    --text: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --code-bg: #070C17;
+    --code-fg: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--ivory);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  z-index: 1000;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Üst gezinti çubuğu */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F8FAFC;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: #99F6E4;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.topnav a.active {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+/* Ana içerik ızgarası */
+.page-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 38px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cat-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.source-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mobil içindekiler */
+.toc-mobile {
+  display: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Masaüstü içindekiler */
+.toc-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toc-list a:hover {
+  color: var(--teal-dark);
+  background: var(--teal-tint);
+  border-left-color: var(--teal);
+}
+
+.toc-list .toc-h3 a {
+  padding-left: 20px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+/* Markdown tipografisi */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-weight: 800;
+}
+
+.prose > h1:first-child {
+  margin-top: 0;
+  font-size: 1.95rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.prose h2 {
+  font-size: 1.42rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose h3 { font-size: 1.16rem; }
+.prose h4 { font-size: 1.02rem; }
+
+.heading-anchor {
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 500;
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus {
+  opacity: 0.85;
+}
+
+.prose p {
+  margin: 0.85em 0;
+}
+
+.prose ul, .prose ol {
+  margin: 0.7em 0 0.9em;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li.task-item {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+.prose li.task-item input[type="checkbox"] {
+  accent-color: var(--teal);
+  margin-right: 0.45em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.8em 0;
+}
+
+.prose blockquote {
+  margin: 1.1em 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose details.md-details {
+  margin: 1.1em 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.prose details.md-details > summary {
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-alt);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prose details.md-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose details.md-details > summary::before {
+  content: "▸";
+  color: var(--teal-dark);
+  font-size: 0.9em;
+  transition: transform 0.15s ease;
+}
+
+.prose details.md-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.prose details.md-details[open] > summary {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose details.md-details > summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+
+.prose .md-details-body {
+  padding: 14px 16px;
+}
+
+.prose .md-details-body > :first-child { margin-top: 0; }
+.prose .md-details-body > :last-child { margin-bottom: 0; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.prose pre.code-block {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.86rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.prose pre.code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mermaid-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--amber);
+  background: var(--amber-tint);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mermaid-note {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.mermaid-kaynak {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.mermaid-kaynak code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1em 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.prose th, .prose td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  text-align: left;
+}
+
+.prose thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.content-figure {
+  margin: 1.3em 0;
+  text-align: center;
+}
+
+.md-badge {
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft);
+  text-decoration: none;
+}
+
+/* Önceki / Sonraki */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pager a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pager a:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.pager-dir {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--teal-dark);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+/* İndeks sayfası */
+.index-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F766E 100%);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.index-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.index-hero p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  max-width: 72ch;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--ivory);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.search-clear {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  border-color: var(--teal);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.search-status {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-section {
+  margin-bottom: 28px;
+}
+
+.cat-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 6px;
+}
+
+.cat-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.doc-tile-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc-tile-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.doc-tile-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.doc-tile-path {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.site-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+  }
+  .doc-card {
+    padding: 22px 18px;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    text-align: left;
+  }
+}
+
+.theme-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@media print {
+  .topbar, .toc-sidebar, .toc-mobile, .pager, .breadcrumb, .search-panel, .site-footer, .theme-btn {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .page-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .prose a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  .prose pre, .mermaid-block, .table-wrap, .prose blockquote, .content-figure {
+    break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AA</span><span>akademik-ayna</span></a><nav class="topnav" aria-label="Ana gezinti"><a href="../../index.html">Portal</a><a href="../index.html" class="active">Dokümanlar</a><a href="../../veri-gozlemevi.html">Veri Gözlemevi</a><a href="../../arac.html">Olay Günlüğü</a><a href="../../dilekce-araci.html">Dilekçe Stüdyosu</a><a href="../../iklim-analiz.html">İklim Lab</a><a href="../../sure-hesaplayici.html">Süre Hesaplayıcı</a><a href="../../karar-agaci.html">Karar Ağacı</a><a href="../../quiz.html">Öz-Test</a><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Koyu temaya geç">☾ Koyu</button></nav></div></header>
+  <div class="page-shell">
+    <nav class="breadcrumb" aria-label="Sayfa konumu">
+      <a href="../../index.html">Portal</a><span aria-hidden="true">/</span><a href="../index.html">Dokümanlar</a><span aria-hidden="true">/</span><span>Araştırmalar ve Analizler</span><span aria-hidden="true">/</span><span>Bibliyometrik Eğilim, Kurumsal Kapsama Boşluğu ve Açık Veri Analizi (2000–2026)</span>
+    </nav>
+    <div class="doc-layout">
+      <main id="main-content">
+        <article class="doc-card prose">
+          <div class="doc-meta-bar">
+            <span class="cat-pill">Araştırmalar ve Analizler</span>
+            <span class="source-pill">arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md</span>
+          </div>
+          <details class="toc-mobile"><summary>İçindekiler</summary><ul class="toc-list" style="margin-top:8px">
+<li class="toc-h2"><a href="#1-yönetici-özeti-ve-açık-veri-mimarisi-v50">1. Yönetici Özeti ve Açık Veri Mimarisi (v5.0)</a></li>
+<li class="toc-h2"><a href="#2-20002026-akademik-mobbing-literatür-eğilimi">2. 2000–2026 Akademik Mobbing Literatür Eğilimi</a></li>
+<li class="toc-h2"><a href="#3-openalex-literatür-dağılımı-ve-yüksek-atıflı-referanslar">3. OpenAlex Literatür Dağılımı ve Yüksek Atıflı Referanslar</a></li>
+<li class="toc-h2"><a href="#4-biyomedikal-ve-sağlık-bilimleri-bulguları-europe-pmc-pubmed">4. Biyomedikal ve Sağlık Bilimleri Bulguları (Europe PMC / PubMed)</a></li>
+<li class="toc-h2"><a href="#5-türkiye-yükseköğretim-ölçeği-ve-politika-kapsama-boşluğu">5. Türkiye Yükseköğretim Ölçeği ve Politika Kapsama Boşluğu</a></li>
+<li class="toc-h2"><a href="#6-yüksek-yargı-kdk-ve-tihek-içtihat-veri-seti-özeti">6. Yüksek Yargı, KDK ve TİHEK İçtihat Veri Seti Özeti</a></li>
+<li class="toc-h2"><a href="#7-yeniden-üretilebilirlik-ve-açık-bilim-protokolü">7. Yeniden Üretilebilirlik ve Açık Bilim Protokolü</a></li>
+</ul></details>
+          <h1 id="bibliyometrik-eğilim-kurumsal-kapsama-boşluğu-ve-açık-veri-analizi-20002026">Bibliyometrik Eğilim, Kurumsal Kapsama Boşluğu ve Açık Veri Analizi (2000–2026) <a class="heading-anchor" href="#bibliyometrik-eğilim-kurumsal-kapsama-boşluğu-ve-açık-veri-analizi-20002026" aria-label="Bu başlığa bağlantı">#</a></h1>
+
+<blockquote>
+<p><strong>Metodoloji ve Şeffaflık Notu:</strong> Bu rapor, <code>akademik-ayna</code> deposunun sıfır bağımlılıklı açık veri çekici aracı (<code>veri-setleri/acik_veri_cekici.py</code>) ile <strong>23 Aralık 2026</strong> tarihinde <strong>OpenAlex REST API</strong> ve <strong>Europe PMC / PubMed REST API</strong> birincil açık bilim kaynaklarından çekilen veriler ile depodaki doğrulanmış hukuk/ombudsmanlık/resmî istatistik veri setlerinin deterministik sentezidir. Tüm toplu CSV dosyalarında sıfır kişisel veri (PII) ilkesi ve URL hijyeni uygulanmış; biyolojik/hayvan davranışı anlamındaki <em>"mobbing"</em> kayıtları sıkı başlık/konu süzgeciyle dışlanmıştır.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-yönetici-özeti-ve-açık-veri-mimarisi-v50">1. Yönetici Özeti ve Açık Veri Mimarisi (<code>v5.0</code>) <a class="heading-anchor" href="#1-yönetici-özeti-ve-açık-veri-mimarisi-v50" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p><code>akademik-ayna v5.0</code>, nitel ve hukuki inceleme birikimini <strong>8 makinece okunabilir CSV veri seti</strong> ve toplam <strong>680 yapılandırılmış satırdan</strong> oluşan doğrulanmış bir açık veri gözlemevine dönüştürmüştür. Etkileşimli tarayıcı içi inceleme aracı için bkz. <code>docs/veri-gozlemevi.html</code>.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">#</th><th style="text-align:left">Veri Seti (<code>veri-setleri/</code>)</th><th style="text-align:center">Satır</th><th style="text-align:left">Kaynak / Yöntem</th><th style="text-align:left">Temel Kapsam</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center">1</td><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/akademik_literatur_openalex.csv" target="_blank" rel="noopener noreferrer">akademik_literatur_openalex.csv</a></td><td style="text-align:center"><strong>191</strong></td><td style="text-align:left">OpenAlex Works API (canlı)</td><td style="text-align:left"><code>140</code> küresel, <code>31</code> Türkiye yükseköğretim, <code>20</code> tıp/sağlık asistanlığı (<code>%80,6</code> açık erişim)</td></tr>
+<tr><td style="text-align:center">2</td><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/literatur_yillik_trend_openalex.csv" target="_blank" rel="noopener noreferrer">literatur_yillik_trend_openalex.csv</a></td><td style="text-align:center"><strong>27</strong></td><td style="text-align:left">OpenAlex Group-By API (canlı)</td><td style="text-align:left"><code>2000–2026</code> arası 4 yıllık yayın eğilimi serisi</td></tr>
+<tr><td style="text-align:center">3</td><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/pubmed_akademik_mobbing.csv" target="_blank" rel="noopener noreferrer">pubmed_akademik_mobbing.csv</a></td><td style="text-align:center"><strong>64</strong></td><td style="text-align:left">Europe PMC / PubMed API (canlı)</td><td style="text-align:left"><code>31</code> Türkiye sağlık/akademi, <code>33</code> küresel tıp/akademi (<code>36</code> açık erişim)</td></tr>
+<tr><td style="text-align:center">4</td><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/turkiye_universiteleri_acik_envanter.csv" target="_blank" rel="noopener noreferrer">turkiye_universiteleri_acik_envanter.csv</a></td><td style="text-align:center"><strong>242</strong></td><td style="text-align:left">OpenAlex Institutions (ROR) + <code>.edu.tr</code></td><td style="text-align:left"><code>29</code> politika denetimli kurum (<code>1 S4</code>, <code>17 S3</code>, <code>11 S2</code>) + <code>213</code> envanter kaydı</td></tr>
+<tr><td style="text-align:center">5</td><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/yargi_ictihat_veritabani.csv" target="_blank" rel="noopener noreferrer">yargi_ictihat_veritabani.csv</a></td><td style="text-align:center"><strong>35</strong></td><td style="text-align:left">Yüksek yargı + kurul raporları</td><td style="text-align:left"><code>5</code> AYM, <code>5</code> Danıştay/İDDK, <code>8</code> Yargıtay, <code>4</code> Uyuşmazlık, <code>5</code> KDK, <code>8</code> TİHEK</td></tr>
+<tr><td style="text-align:center">6</td><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/resmi_sikayet_zaman_serisi.csv" target="_blank" rel="noopener noreferrer">resmi_sikayet_zaman_serisi.csv</a></td><td style="text-align:center"><strong>47</strong></td><td style="text-align:left">Resmî kurum raporları</td><td style="text-align:left">ALO 170, KDK, TİHEK, CİMER, TBMM, YÖK (<code>2025–2026</code>) ve TÜİK beyin göçü</td></tr>
+<tr><td style="text-align:center">7</td><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/dogrulanmis_saha_calismalari.csv" target="_blank" rel="noopener noreferrer">dogrulanmis_saha_calismalari.csv</a></td><td style="text-align:center"><strong>44</strong></td><td style="text-align:left">Literatür ve saha raporları</td><td style="text-align:left">Resmî istatistik, sendika/TTB anketleri ve hakemli ampirik çalışmalar (<code>VS-001</code>–<code>VS-044</code>)</td></tr>
+<tr><td style="text-align:center">8</td><td style="text-align:left"><a href="https://github.com/bahattinyunus/akademik-ayna/blob/main/veri-setleri/oruntu_frekans_ve_risk_haritasi.csv" target="_blank" rel="noopener noreferrer">oruntu_frekans_ve_risk_haritasi.csv</a></td><td style="text-align:center"><strong>30</strong></td><td style="text-align:left">Vaka taksonomisi</td><td style="text-align:left"><code>OA</code> (<code>8</code>), <code>AA</code> (<code>8</code>), <code>AD</code> (<code>7</code>), <code>ID</code> (<code>7</code>) risk/kök neden/çözüm eşleştirmesi</td></tr>
+<tr><td style="text-align:center">—</td><td style="text-align:left"><strong>Toplam</strong></td><td style="text-align:center"><strong>680</strong></td><td style="text-align:left"><code>veri_ozetleyici.py</code> ile <code>0</code> hata</td><td style="text-align:left">Tamamı UTF-8, LF satır sonlu, sıfır PII</td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="2-20002026-akademik-mobbing-literatür-eğilimi">2. 2000–2026 Akademik Mobbing Literatür Eğilimi <a class="heading-anchor" href="#2-20002026-akademik-mobbing-literatür-eğilimi" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>OpenAlex <code>group_by=publication_year</code> uç noktasından alınan <strong>27 yıllık</strong> zaman serisi, yükseköğretim ve tıp eğitiminde mobbing/zorbalık yayın hacminin 2010 sonrasında üstel biçimde büyüdüğünü göstermektedir:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">Yıl</th><th style="text-align:center">Küresel Akademik Mobbing</th><th style="text-align:center">Türkiye Genel Mobbing</th><th style="text-align:center">Türkiye Akademik Mobbing</th><th style="text-align:center">Tıp Eğitimi / Asistan Zorbalığı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center"><strong>2000</strong></td><td style="text-align:center">0</td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center">4</td></tr>
+<tr><td style="text-align:center"><strong>2005</strong></td><td style="text-align:center">11</td><td style="text-align:center">15</td><td style="text-align:center">11</td><td style="text-align:center">9</td></tr>
+<tr><td style="text-align:center"><strong>2010</strong></td><td style="text-align:center">7</td><td style="text-align:center">92</td><td style="text-align:center">67</td><td style="text-align:center">13</td></tr>
+<tr><td style="text-align:center"><strong>2015</strong></td><td style="text-align:center">35</td><td style="text-align:center">325</td><td style="text-align:center">242</td><td style="text-align:center">67</td></tr>
+<tr><td style="text-align:center"><strong>2018</strong></td><td style="text-align:center">55</td><td style="text-align:center">506</td><td style="text-align:center">423</td><td style="text-align:center">146</td></tr>
+<tr><td style="text-align:center"><strong>2020</strong></td><td style="text-align:center">66</td><td style="text-align:center">776</td><td style="text-align:center">612</td><td style="text-align:center">210</td></tr>
+<tr><td style="text-align:center"><strong>2022</strong></td><td style="text-align:center"><strong>107</strong> <em>(zirve)</em></td><td style="text-align:center">1.084</td><td style="text-align:center">907</td><td style="text-align:center">271</td></tr>
+<tr><td style="text-align:center"><strong>2023</strong></td><td style="text-align:center">89</td><td style="text-align:center">1.239</td><td style="text-align:center">1.013</td><td style="text-align:center">335</td></tr>
+<tr><td style="text-align:center"><strong>2024</strong></td><td style="text-align:center">94</td><td style="text-align:center">1.431</td><td style="text-align:center">1.193</td><td style="text-align:center">409</td></tr>
+<tr><td style="text-align:center"><strong>2025</strong></td><td style="text-align:center">99</td><td style="text-align:center"><strong>1.537</strong> <em>(zirve)</em></td><td style="text-align:center"><strong>1.218</strong> <em>(zirve)</em></td><td style="text-align:center">471</td></tr>
+<tr><td style="text-align:center"><strong>2026</strong>*</td><td style="text-align:center">90</td><td style="text-align:center">1.154</td><td style="text-align:center">910</td><td style="text-align:center"><strong>488</strong> <em>(zirve)</em></td></tr>
+<tr><td style="text-align:center"><strong>2000–2026 Toplam</strong></td><td style="text-align:center"><strong>1.001</strong></td><td style="text-align:center"><strong>11.603</strong></td><td style="text-align:center"><strong>9.342</strong></td><td style="text-align:center"><strong>3.235</strong></td></tr>
+</tbody>
+</table></div>
+
+<p><em>\</em>Not: 2026 yılı indeksleme süreci devam ettiğinden yıl sonu toplamları artış gösterebilir. "Türkiye Genel" ve "Türkiye Akademik" serileri, OpenAlex arama dizininde <code>authorships.institutions.country_code:TR</code> filtresiyle eşleşen tüm yayınları yansıtır; dolayısıyla tekil derleme veya ikincil atıf içeren çalışmalar da hacme dahildir.*</p>
+
+<p><strong>Üç Temel Eğilim Bulgusu:</strong></p>
+
+<ol>
+<li><strong>2015 → 2025 Sıçraması:</strong> Türkiye kaynaklı akademik mobbing sorgusunda yıllık yayın hacmi <strong>242'den 1.218'e (~5 kat)</strong> yükselmiştir.</li>
+<li><strong>Tıp Eğitiminde Kesintisiz Yükseliş:</strong> Tıp eğitimi/asistanlık zorbalığı literatürü <strong>2015'te 67</strong> yayından <strong>2026'da 488</strong> yayına (~7,3 kat) ulaşarak dört seri içinde kesintisiz zirve üreten tek eksen olmuştur.</li>
+<li><strong>Nicelik–Müdahale Açığı:</strong> Yayın sayısındaki artışa rağmen, boylamsal kurumsal müdahale ve bağımsız ombudsmanlık etki değerlendirme çalışmaları literatürün küçük bir kesimini oluşturmaya devam etmektedir (bkz. <a href="turkiye-akademik-literatur-taramasi.html">Rapor #1</a>).</li>
+</ol>
+
+<hr>
+
+<h2 id="3-openalex-literatür-dağılımı-ve-yüksek-atıflı-referanslar">3. OpenAlex Literatür Dağılımı ve Yüksek Atıflı Referanslar <a class="heading-anchor" href="#3-openalex-literatür-dağılımı-ve-yüksek-atıflı-referanslar" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Çekilen <strong>191</strong> tekilleştirilmiş OpenAlex kaydının dağılımı:</p>
+
+<ul>
+<li><strong>Kategori:</strong> <code>140</code> küresel karşılaştırma (<code>%73,3</code>), <code>31</code> Türkiye yükseköğretim (<code>%16,2</code>), <code>20</code> tıp/sağlık asistanlığı (<code>%10,5</code>).</li>
+<li><strong>Açık Erişim (OA):</strong> <strong>154</strong> açık erişimli çalışma (<strong><code>%80,6</code></strong>).</li>
+<li><strong>Dil Dağılımı:</strong> <code>168</code> İngilizce (<code>en</code>), <code>19</code> Türkçe (<code>tr</code>), <code>2</code> İspanyolca (<code>es</code>), <code>1</code> Endonezce (<code>id</code>), <code>1</code> Fransızca (<code>fr</code>).</li>
+</ul>
+
+<p><strong>En Çok Atıf Alan 5 Kayıt (OpenAlex Doğrudan Sıralaması):</strong></p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:center">Yıl</th><th style="text-align:center">Atıf</th><th style="text-align:left">Kategori</th><th style="text-align:left">Başlık</th><th style="text-align:left">DOI</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center">2019</td><td style="text-align:center"><strong>1.005</strong></td><td style="text-align:left"><code>tip_saglik_asistan</code></td><td style="text-align:left"><em>Discrimination, Abuse, Harassment, and Burnout in Surgical Residency Training</em></td><td style="text-align:left"><code>10.1056/nejmsa1903759</code></td></tr>
+<tr><td style="text-align:center">2020</td><td style="text-align:center"><strong>729</strong></td><td style="text-align:left"><code>tip_saglik_asistan</code></td><td style="text-align:left"><em>Sexual harassment in higher education – a systematic review</em></td><td style="text-align:left"><code>10.1080/21568235.2020.1729833</code></td></tr>
+<tr><td style="text-align:center">2014</td><td style="text-align:center"><strong>616</strong></td><td style="text-align:left"><code>tip_saglik_asistan</code></td><td style="text-align:left"><em>Survey of Academic Field Experiences (SAFE): Trainees Report Harassment and Assault</em></td><td style="text-align:left"><code>10.1371/journal.pone.0102172</code></td></tr>
+<tr><td style="text-align:center">2010</td><td style="text-align:center"><strong>477</strong></td><td style="text-align:left"><code>kuresel_karsilastirma</code></td><td style="text-align:left"><em>Faculty Experiences with Bullying in Higher Education: Causes, Consequences, and Management</em></td><td style="text-align:left"><code>10.2753/atp1084-1806320103</code></td></tr>
+<tr><td style="text-align:center">2009</td><td style="text-align:center"><strong>363</strong></td><td style="text-align:left"><code>turkiye_yuksekogretim</code></td><td style="text-align:left"><em>Bullying among nurses and its effects</em></td><td style="text-align:left"><code>10.1111/j.1466-7657.2009.00745.x</code></td></tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="4-biyomedikal-ve-sağlık-bilimleri-bulguları-europe-pmc-pubmed">4. Biyomedikal ve Sağlık Bilimleri Bulguları (Europe PMC / PubMed) <a class="heading-anchor" href="#4-biyomedikal-ve-sağlık-bilimleri-bulguları-europe-pmc-pubmed" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Europe PMC REST API üzerinden çekilen ve sıkı ilgililik süzgecinden geçirilen <strong>64</strong> biyomedikal/sağlık makalesi (<code>31</code> Türkiye sağlık/akademi, <code>33</code> küresel tıp/akademi; <strong><code>36</code> açık erişim</strong>), hastane-üniversite kesişimindeki kritik riske dikkat çekmektedir. En yüksek atıflı seçki:</p>
+
+<ul>
+<li><em>Effectiveness of school-based programs to reduce bullying perpetration and victimization</em> (<code>2021</code>, <code>175</code> atıf)</li>
+<li><em>Workplace Bullying and Mental Health: A Meta-Analysis on Cross-Sectional and Longitudinal Data</em> (<code>2015</code>, <code>166</code> atıf)</li>
+<li><em>Bullying among nurses and its effects</em> (<code>2009</code>, <code>115</code> atıf)</li>
+<li><em>Workplace bullying in the nursing profession: A cross-cultural scoping review</em> (<code>2020</code>, <code>90</code> atıf)</li>
+<li><em>Workplace incivility, lateral violence and bullying among nurses</em> (<code>2018</code>, <code>90</code> atıf)</li>
+</ul>
+
+<p>Bu dağılım, depodaki <a href="staj-klinik-ve-saha-uygulamalari-mobbing-raporu.html">Staj, Klinik ve Saha Uygulamaları Raporu (#15)</a> ve <a href="../hizli-basvuru-kartlari/kart-11-tip-ve-saglik-asistani.html">Tıp/Sağlık Asistanı Hızlı Kartı (<code>kart-11</code>)</a> çıktılarıyla doğrudan örtüşmektedir.</p>
+
+<hr>
+
+<h2 id="5-türkiye-yükseköğretim-ölçeği-ve-politika-kapsama-boşluğu">5. Türkiye Yükseköğretim Ölçeği ve Politika Kapsama Boşluğu <a class="heading-anchor" href="#5-türkiye-yükseköğretim-ölçeği-ve-politika-kapsama-boşluğu" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>YÖK <strong>2025–2026 Yükseköğretim İstatistikleri Bülteni</strong> ile OpenAlex/ROR envanteri birlikte okunduğunda kurumsal ölçek ve politika boşluğu netleşmektedir:</p>
+
+<ul>
+<li><strong>Sistem Ölçeği (YÖK 2025–2026):</strong> <strong>208</strong> yükseköğretim kurumu (<code>128–129</code> devlet üniversitesi, <code>75</code> vakıf üniversitesi, <code>4</code> vakıf MYO), <strong>189.868</strong> öğretim elemanı ve açık öğretim hariç <strong>6.301.434</strong> öğrenci (<strong>330.464</strong> yüksek lisans, <strong>89.665</strong> doktora).</li>
+<li><strong>ROR Envanter Eşleştirmesi:</strong> OpenAlex Institutions API üzerinden <strong>242</strong> Türkiye eğitim/yükseköğretim kaydı alınmış; bunların içinden kamuya açık <code>.edu.tr</code> politika taramasıyla <strong>29 üniversite</strong> doğrulanmıştır (<a href="turkiye-universite-politika-ve-birimleri.html">Rapor #4</a>):
+<ul>
+<li><strong><code>S4</code> (Bütüncül destek ekosistemi):</strong> <code>1</code> kurum (vakıf)</li>
+<li><strong><code>S3</code> (Müstakil mobbing kurulu/birimi):</strong> <code>17</code> kurum (<code>15</code> devlet, <code>2</code> vakıf)</li>
+<li><strong><code>S2</code> (Komşu birim / İSG / İK dolaylı çerçeve):</strong> <code>11</code> kurum (<code>7</code> devlet, <code>4</code> vakıf)</li>
+<li><strong><code>taranmadi</code> (Envanterde açık kayıt taraması bekleyen):</strong> <code>213</code> kurum</li>
+</ul></li>
+<li><strong>Yayın Hacmi Liderleri (<code>turkiye_universiteleri_acik_envanter.csv</code>):</strong> Hacettepe Üni. (<code>93.681</code> yayın, <code>S2</code>), ODTÜ (<code>86.365</code>, <code>S2</code>), Ankara Üni. (<code>82.508</code>, <code>S3</code>), İstanbul Üni. (<code>82.492</code>, <code>S3</code>) ve İTÜ (<code>76.617</code>, <code>S3</code>).</li>
+</ul>
+
+<figure class="mermaid-block"><figcaption class="mermaid-note">Diyagram kaynağı (Mermaid) — çevrimdışı sürümde harici JavaScript yüklenmediği için kaynak biçiminde gösterilmektedir.</figcaption><pre class="mermaid-kaynak"><code>flowchart LR
+    A[&quot;OpenAlex + Europe PMC API&quot;] --&gt; B[&quot;acik_veri_cekici.py\n(PII + biyolojik gurultu filtresi)&quot;]
+    C[&quot;Yargi / KDK / TIHEK / YOK\nve .edu.tr politika taramasi&quot;] --&gt; D[&quot;8 CSV Veri Seti\n(680 satir, 0 PII)&quot;]
+    B --&gt; D
+    D --&gt; E[&quot;veri_ozetleyici.py\n(sema + referans + --json)&quot;]
+    D --&gt; F[&quot;site_senkronize.py\n(data.js + gozlemevi-verisi.js)&quot;]
+    F --&gt; G[&quot;docs/veri-gozlemevi.html\n(%100 cevrimdisi gozlemevi)&quot;]</code></pre></figure>
+
+<hr>
+
+<h2 id="6-yüksek-yargı-kdk-ve-tihek-içtihat-veri-seti-özeti">6. Yüksek Yargı, KDK ve TİHEK İçtihat Veri Seti Özeti <a class="heading-anchor" href="#6-yüksek-yargı-kdk-ve-tihek-içtihat-veri-seti-özeti" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Yapılandırılan <strong>35 doğrulanmış karar/dosya</strong> (<code>veri-setleri/yargi_ictihat_veritabani.csv</code>):</p>
+
+<ul>
+<li><strong>Merci dağılımı:</strong> Yargıtay (<code>8</code>), TİHEK (<code>8</code>), AYM (<code>5</code>), Danıştay/İDDK (<code>5</code>), KDK (<code>5</code>), Uyuşmazlık Mahkemesi (<code>4</code>).</li>
+<li><strong>Sonuç dağılımı:</strong> <code>14</code> ihlal/kabul/tavsiye, <code>9</code> ret/kabul edilemezlik, <code>6</code> inceleme dosyası (tam metin bekleyen TİHEK yükseköğretim dosyaları), <code>4</code> görev/usul kararı (tamamı vakıf üni. akademik personel → <strong>idari yargı</strong>), <code>2</code> kısmen tavsiye/kısmen kabul.</li>
+</ul>
+
+<hr>
+
+<h2 id="7-yeniden-üretilebilirlik-ve-açık-bilim-protokolü">7. Yeniden Üretilebilirlik ve Açık Bilim Protokolü <a class="heading-anchor" href="#7-yeniden-üretilebilirlik-ve-açık-bilim-protokolü" aria-label="Bu başlığa bağlantı">#</a></h2>
+
+<p>Depodaki tüm veri setleri tek komutla yeniden üretilebilir ve doğrulanabilir:</p>
+
+<pre class="code-block" data-lang="bash"><code class="language-bash"># Canli API verilerini yeniden cekmek icin (ag erisimi gerekir)
+python veri-setleri/acik_veri_cekici.py --target all
+
+# 8 CSV veri setinin sema, benzersizlik, sayi/yil ve referans dogrulamasi (agsiz)
+python veri-setleri/veri_ozetleyici.py
+python veri-setleri/veri_ozetleyici.py --json</code></pre>
+
+<p><em>Sınırlılıklar:</em> OpenAlex ve Europe PMC dizinleri bazı Türkçe dergilerin (özellikle DergiPark içindeki eski sayılar ve YÖK Ulusal Tez Merkezi) tam metin veya atıf kayıtlarını eksik kapsayabilir; bu nedenle ulusal nitel/tez literatürü için <a href="turkiye-akademik-literatur-taramasi.html">Rapor #1</a> ile birlikte okunmalıdır.</p>
+        </article>
+        <nav class="pager" aria-label="Önceki ve sonraki dokümanlar">
+          <a class="pager-prev" href="akran-ve-dijital-zorbalik-raporu.html"><span class="pager-dir">← Önceki</span><span class="pager-title">Üniversitelerde Akran Zorbalığı, Devrecilik ve Dijital/Siber Zorbalık Araştırma Raporu</span></a><a class="pager-next" href="disiplin-bazli-risk-analizleri.html"><span class="pager-dir">Sonraki →</span><span class="pager-title">Türkiye Yükseköğretiminde Disiplin Bazlı Akademik Mobbing Risk Analizleri</span></a>
+        </nav>
+      </main>
+      <aside class="toc-sidebar" aria-label="Sayfa içindekiler"><p class="toc-title">İçindekiler</p><ul class="toc-list">
+<li class="toc-h2"><a href="#1-yönetici-özeti-ve-açık-veri-mimarisi-v50">1. Yönetici Özeti ve Açık Veri Mimarisi (v5.0)</a></li>
+<li class="toc-h2"><a href="#2-20002026-akademik-mobbing-literatür-eğilimi">2. 2000–2026 Akademik Mobbing Literatür Eğilimi</a></li>
+<li class="toc-h2"><a href="#3-openalex-literatür-dağılımı-ve-yüksek-atıflı-referanslar">3. OpenAlex Literatür Dağılımı ve Yüksek Atıflı Referanslar</a></li>
+<li class="toc-h2"><a href="#4-biyomedikal-ve-sağlık-bilimleri-bulguları-europe-pmc-pubmed">4. Biyomedikal ve Sağlık Bilimleri Bulguları (Europe PMC / PubMed)</a></li>
+<li class="toc-h2"><a href="#5-türkiye-yükseköğretim-ölçeği-ve-politika-kapsama-boşluğu">5. Türkiye Yükseköğretim Ölçeği ve Politika Kapsama Boşluğu</a></li>
+<li class="toc-h2"><a href="#6-yüksek-yargı-kdk-ve-tihek-içtihat-veri-seti-özeti">6. Yüksek Yargı, KDK ve TİHEK İçtihat Veri Seti Özeti</a></li>
+<li class="toc-h2"><a href="#7-yeniden-üretilebilirlik-ve-açık-bilim-protokolü">7. Yeniden Üretilebilirlik ve Açık Bilim Protokolü</a></li>
+</ul></aside>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="site-footer-inner"><span>akademik-ayna · Çevrimdışı dokümantasyon arşivi · <a href="../index.html">Tüm Dokümanlar</a></span><span>İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</span></div></footer>
+  <script>(function(){var b=document.getElementById("theme-toggle");if(!b)return;function sync(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";b.setAttribute("aria-pressed",t==="dark"?"true":"false");b.setAttribute("aria-label",t==="dark"?"Açık temaya geç":"Koyu temaya geç");b.textContent=t==="dark"?"☀ Açık":"☾ Koyu";}sync();b.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";var next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("akademik-ayna-theme",next);}catch(_e){}sync();});})();</script>
+</body>
+</html>

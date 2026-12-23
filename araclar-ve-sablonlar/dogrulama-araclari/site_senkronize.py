@@ -43,6 +43,15 @@ TOOL_SRC = (
 TOOL_DST = DOCS_DIR / "arac.html"
 DATA_JS = DOCS_DIR / "data.js"
 SABLON_JS = DOCS_DIR / "sablon-verisi.js"
+GOZLEMEVI_JS = DOCS_DIR / "gozlemevi-verisi.js"
+
+OPENALEX_CSV = ROOT / "veri-setleri" / "akademik_literatur_openalex.csv"
+TREND_CSV = ROOT / "veri-setleri" / "literatur_yillik_trend_openalex.csv"
+PUBMED_CSV = ROOT / "veri-setleri" / "pubmed_akademik_mobbing.csv"
+INSTITUTIONS_CSV = ROOT / "veri-setleri" / "turkiye_universiteleri_acik_envanter.csv"
+ICTIHAT_CSV = ROOT / "veri-setleri" / "yargi_ictihat_veritabani.csv"
+ZAMAN_SERISI_CSV = ROOT / "veri-setleri" / "resmi_sikayet_zaman_serisi.csv"
+CEKIM_OZETI_JSON = ROOT / "veri-setleri" / "veri_cekme_ozeti.json"
 
 DILEKCE_PY = (
     ROOT
@@ -328,32 +337,53 @@ def build_payload() -> dict[str, Any]:
     iletisim_sayisi = _count_numbered_h2(
         ROOT / "araclar-ve-sablonlar" / "iletisim-ve-sinir-koyma-sablonlari.md"
     )
+    oa_count = len(_read_csv_rows(OPENALEX_CSV)) if OPENALEX_CSV.exists() else 0
+    pm_count = len(_read_csv_rows(PUBMED_CSV)) if PUBMED_CSV.exists() else 0
+    inst_rows = _read_csv_rows(INSTITUTIONS_CSV) if INSTITUTIONS_CSV.exists() else []
+    audited_inst_count = sum(
+        1 for r in inst_rows if r.get("denetim_durumu", "").strip() == "dogrulandi_edu_tr"
+    )
+    ictihat_count = len(_read_csv_rows(ICTIHAT_CSV)) if ICTIHAT_CSV.exists() else 0
+    zs_count = len(_read_csv_rows(ZAMAN_SERISI_CSV)) if ZAMAN_SERISI_CSV.exists() else 0
 
     return {
         "eksen_risk_matrisi": eksen_risk_matrisi,
         "meta": {
             "blob_base": BLOB_BASE,
             "depo_url": REPO_URL,
-            "derleme_tarihi": "2026-12-21",
+            "derleme_tarihi": "2026-12-23",
             "kaynaklar": [
                 "veri-setleri/dogrulanmis_saha_calismalari.csv",
                 "veri-setleri/oruntu_frekans_ve_risk_haritasi.csv",
+                "veri-setleri/akademik_literatur_openalex.csv",
+                "veri-setleri/literatur_yillik_trend_openalex.csv",
+                "veri-setleri/pubmed_akademik_mobbing.csv",
+                "veri-setleri/turkiye_universiteleri_acik_envanter.csv",
+                "veri-setleri/yargi_ictihat_veritabani.csv",
+                "veri-setleri/resmi_sikayet_zaman_serisi.csv",
                 "saha-istihbarati/resmi-sikayet-istatistikleri.md",
             ],
             "lisans_icerik": "CC BY-SA 4.0",
             "lisans_kod": "MIT",
-            "surum": "v4.1",
+            "surum": "v5.0",
         },
         "oruntuler": oruntuler,
         "ozet_kpi": {
             "alo170_kumulatif": 164355,
             "arastirma_rapor_sayisi": arastirma_sayisi,
             "dilekce_iskelet_sayisi": dilekce_sayisi,
+            "ictihat_sayisi": ictihat_count,
             "iletisim_sablon_sayisi": iletisim_sayisi,
+            "literatur_openalex_sayisi": oa_count,
+            "literatur_pubmed_sayisi": pm_count,
             "oruntu_sayisi": len(oruntuler),
+            "politika_taranan_universite_sayisi": audited_inst_count,
             "saha_kayit_sayisi": len(saha_calismalari),
             "saha_rapor_sayisi": saha_rapor_sayisi,
+            "universite_envanter_sayisi": len(inst_rows),
             "universite_kamu_payi": 6.85,
+            "veri_seti_sayisi": 8,
+            "zaman_serisi_sayisi": zs_count,
         },
         "resmi_seriler": resmi_seriler,
         "risk_ozeti": {k: risk_ozeti.get(k, 0) for k in RISK_ORDER},
@@ -486,11 +516,177 @@ def build_templates_payload() -> dict[str, Any]:
                 ORNEK_IKLIM_CSV.relative_to(ROOT).as_posix(),
                 ORNEK_SEFFAFLIK_JSON.relative_to(ROOT).as_posix(),
             ],
-            "surum": "v4.1",
+            "surum": "v5.0",
         },
         "ornek_iklim_csv": ornek_iklim_csv,
         "ornek_seffaflik_json": ornek_seffaflik_json,
     }
+
+
+def _to_int(raw: str, default: int = 0) -> int:
+    try:
+        return int(str(raw).strip())
+    except (TypeError, ValueError):
+        return default
+
+
+def _to_float(raw: str, default: float = 0.0) -> float:
+    try:
+        return float(str(raw).strip())
+    except (TypeError, ValueError):
+        return default
+
+
+def build_observatory_payload() -> dict[str, Any]:
+    cekim_meta: dict[str, Any] = {}
+    if CEKIM_OZETI_JSON.exists():
+        cekim_meta = json.loads(CEKIM_OZETI_JSON.read_text(encoding="utf-8"))
+
+    trend = [
+        {
+            "kuresel_akademik_mobbing": _to_int(r["kuresel_akademik_mobbing"]),
+            "tip_egitimi_zorbalik": _to_int(r["tip_egitimi_zorbalik"]),
+            "turkiye_akademik_mobbing": _to_int(r["turkiye_akademik_mobbing"]),
+            "turkiye_mobbing_genel": _to_int(r["turkiye_mobbing_genel"]),
+            "yil": _to_int(r["yil"]),
+        }
+        for r in _read_csv_rows(TREND_CSV)
+    ]
+
+    openalex = [
+        {
+            "acik_erisim": r["acik_erisim"].strip() == "evet",
+            "atif_sayisi": _to_int(r["atif_sayisi"]),
+            "baslik": r["baslik"].strip(),
+            "birincil_konu": r["birincil_konu"].strip(),
+            "dergi_veya_kaynak": r["dergi_veya_kaynak"].strip(),
+            "dil": r["dil"].strip(),
+            "doi": r["doi"].strip(),
+            "kategori": r["kategori"].strip(),
+            "openalex_id": r["openalex_id"].strip(),
+            "tur": r["tur"].strip(),
+            "ulke_kodlari": r["ulke_kodlari"].strip(),
+            "yil": _to_int(r["yil"]),
+        }
+        for r in _read_csv_rows(OPENALEX_CSV)
+    ]
+
+    pubmed = [
+        {
+            "acik_erisim": r["acik_erisim"].strip() == "evet",
+            "atif_sayisi": _to_int(r["atif_sayisi"]),
+            "baslik": r["baslik"].strip(),
+            "dergi": r["dergi"].strip(),
+            "doi": r["doi"].strip(),
+            "kapsam": r["kapsam"].strip(),
+            "pmcid": r["pmcid"].strip(),
+            "pmid": r["pmid"].strip(),
+            "yil": _to_int(r["yil"]),
+        }
+        for r in _read_csv_rows(PUBMED_CSV)
+    ]
+
+    universiteler = [
+        {
+            "alan_adi": r["alan_adi"].strip(),
+            "atif_sayisi": _to_int(r["atif_sayisi"]),
+            "denetim_durumu": r["denetim_durumu"].strip(),
+            "kurum_adi": r["kurum_adi"].strip(),
+            "kurum_turu": r["kurum_turu"].strip(),
+            "openalex_kurum_id": r["openalex_kurum_id"].strip(),
+            "politika_birim_adi": r["politika_birim_adi"].strip(),
+            "politika_duzeyi": r["politika_duzeyi"].strip(),
+            "ror_id": r["ror_id"].strip(),
+            "sehir": r["sehir"].strip(),
+            "yayin_sayisi": _to_int(r["yayin_sayisi"]),
+        }
+        for r in _read_csv_rows(INSTITUTIONS_CSV)
+    ]
+
+    ictihatlar = [
+        {
+            "esas_veya_basvuru_no": r["esas_veya_basvuru_no"].strip(),
+            "ilgili_mevzuat": r["ilgili_mevzuat"].strip(),
+            "karar_id": r["karar_id"].strip(),
+            "karar_no": r["karar_no"].strip(),
+            "karar_tarihi": r["karar_tarihi"].strip(),
+            "kaynak_rapor": r["kaynak_rapor"].strip(),
+            "merci": r["merci"].strip(),
+            "merci_grubu": r["merci_grubu"].strip(),
+            "sektor_veya_baglam": r["sektor_veya_baglam"].strip(),
+            "sonuc_kategorisi": r["sonuc_kategorisi"].strip(),
+            "sonuc_ozeti": r["sonuc_ozeti"].strip(),
+            "temel_ilke": r["temel_ilke"].strip(),
+            "yil": _to_int(r["yil"]),
+        }
+        for r in _read_csv_rows(ICTIHAT_CSV)
+    ]
+
+    zaman_serisi = [
+        {
+            "aciklama": r["aciklama"].strip(),
+            "birim": r["birim"].strip(),
+            "deger": _to_float(r["deger"]),
+            "donem": r["donem"].strip(),
+            "kaynak_rapor": r["kaynak_rapor"].strip(),
+            "kurum": r["kurum"].strip(),
+            "metrik_kodu": r["metrik_kodu"].strip(),
+            "seri_id": r["seri_id"].strip(),
+            "yil": _to_int(r["yil"]),
+        }
+        for r in _read_csv_rows(ZAMAN_SERISI_CSV)
+    ]
+
+    uni_seviye = Counter(u["politika_duzeyi"] for u in universiteler)
+    audited = [u for u in universiteler if u["denetim_durumu"] == "dogrulandi_edu_tr"]
+    audited_tur = Counter(u["kurum_turu"] for u in audited)
+    ictihat_merci = Counter(i["merci_grubu"] for i in ictihatlar)
+    ictihat_sonuc = Counter(i["sonuc_kategorisi"] for i in ictihatlar)
+    oa_kat = Counter(o["kategori"] for o in openalex)
+    oa_open_count = sum(1 for o in openalex if o["acik_erisim"])
+
+    return {
+        "ictihat_ozet": {
+            "merci_dagilimi": dict(sorted(ictihat_merci.items())),
+            "sonuc_dagilimi": dict(sorted(ictihat_sonuc.items())),
+        },
+        "ictihatlar": ictihatlar,
+        "meta": {
+            "cekim_tarihi": str(cekim_meta.get("cekim_tarihi", "2026-12-23")),
+            "derleme_tarihi": "2026-12-23",
+            "ictihat_sayisi": len(ictihatlar),
+            "kaynak_apiler": cekim_meta.get("kaynak_apiler", []),
+            "openalex_acik_erisim_sayisi": oa_open_count,
+            "openalex_kategori_dagilimi": dict(sorted(oa_kat.items())),
+            "openalex_sayisi": len(openalex),
+            "politika_dogrulanan_sayisi": len(audited),
+            "pubmed_sayisi": len(pubmed),
+            "surum": "v5.0",
+            "trend_satir_sayisi": len(trend),
+            "universite_sayisi": len(universiteler),
+            "zaman_serisi_sayisi": len(zaman_serisi),
+        },
+        "openalex": openalex,
+        "pubmed": pubmed,
+        "trend": trend,
+        "universite_ozet": {
+            "dogrulanan_kurum_turu": dict(sorted(audited_tur.items())),
+            "politika_duzeyi": dict(sorted(uni_seviye.items())),
+        },
+        "universiteler": universiteler,
+        "zaman_serisi": zaman_serisi,
+    }
+
+
+def render_gozlemevi_verisi_js(payload: dict[str, Any]) -> bytes:
+    json_str = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    content = (
+        "/* Otomatik uretilmis dosya - elle duzenlemeyin.\n"
+        " * Kaynak: araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py\n"
+        " */\n"
+        f"window.AKADEMIK_AYNA_GOZLEMEVI = {json_str};\n"
+    )
+    return content.replace("\r\n", "\n").encode("utf-8")
 
 
 def _normalize_lf_bytes(data: bytes) -> bytes:
@@ -547,6 +743,9 @@ def main() -> int:
     templates_payload = build_templates_payload()
     expected_sablon_js = render_sablon_verisi_js(templates_payload)
 
+    observatory_payload = build_observatory_payload()
+    expected_gozlemevi_js = render_gozlemevi_verisi_js(observatory_payload)
+
     copy_pairs: list[tuple[Path, Path]] = [(TOOL_SRC, TOOL_DST)]
     for name in ASSET_FILES:
         copy_pairs.append((ROOT / "gorseller" / name, ASSETS_DIR / name))
@@ -556,6 +755,7 @@ def main() -> int:
         generated_checks = (
             (DATA_JS, expected_data_js),
             (SABLON_JS, expected_sablon_js),
+            (GOZLEMEVI_JS, expected_gozlemevi_js),
         )
         for target_path, expected_bytes in generated_checks:
             rel_target = target_path.relative_to(ROOT).as_posix()
@@ -594,6 +794,9 @@ def main() -> int:
 
     SABLON_JS.write_bytes(expected_sablon_js)
     print(f"[YAZILDI] {SABLON_JS.relative_to(ROOT).as_posix()} ({len(expected_sablon_js)} bayt)")
+
+    GOZLEMEVI_JS.write_bytes(expected_gozlemevi_js)
+    print(f"[YAZILDI] {GOZLEMEVI_JS.relative_to(ROOT).as_posix()} ({len(expected_gozlemevi_js)} bayt)")
 
     for src, dst in copy_pairs:
         if not src.exists():

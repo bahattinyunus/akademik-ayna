@@ -31,15 +31,21 @@ window.AKADEMIK_AYNA_DATA = {
   "meta": {
     "blob_base": "https://github.com/bahattinyunus/akademik-ayna/blob/main/",
     "depo_url": "https://github.com/bahattinyunus/akademik-ayna",
-    "derleme_tarihi": "2026-12-21",
+    "derleme_tarihi": "2026-12-23",
     "kaynaklar": [
       "veri-setleri/dogrulanmis_saha_calismalari.csv",
       "veri-setleri/oruntu_frekans_ve_risk_haritasi.csv",
+      "veri-setleri/akademik_literatur_openalex.csv",
+      "veri-setleri/literatur_yillik_trend_openalex.csv",
+      "veri-setleri/pubmed_akademik_mobbing.csv",
+      "veri-setleri/turkiye_universiteleri_acik_envanter.csv",
+      "veri-setleri/yargi_ictihat_veritabani.csv",
+      "veri-setleri/resmi_sikayet_zaman_serisi.csv",
       "saha-istihbarati/resmi-sikayet-istatistikleri.md"
     ],
     "lisans_icerik": "CC BY-SA 4.0",
     "lisans_kod": "MIT",
-    "surum": "v4.1"
+    "surum": "v5.0"
   },
   "oruntuler": [
     {
@@ -459,13 +465,20 @@ window.AKADEMIK_AYNA_DATA = {
   ],
   "ozet_kpi": {
     "alo170_kumulatif": 164355,
-    "arastirma_rapor_sayisi": 15,
+    "arastirma_rapor_sayisi": 16,
     "dilekce_iskelet_sayisi": 11,
+    "ictihat_sayisi": 35,
     "iletisim_sablon_sayisi": 12,
+    "literatur_openalex_sayisi": 191,
+    "literatur_pubmed_sayisi": 64,
     "oruntu_sayisi": 30,
-    "saha_kayit_sayisi": 30,
+    "politika_taranan_universite_sayisi": 29,
+    "saha_kayit_sayisi": 44,
     "saha_rapor_sayisi": 8,
-    "universite_kamu_payi": 6.85
+    "universite_envanter_sayisi": 242,
+    "universite_kamu_payi": 6.85,
+    "veri_seti_sayisi": 8,
+    "zaman_serisi_sayisi": 47
   },
   "resmi_seriler": {
     "alo170_dagilim": {
@@ -991,6 +1004,160 @@ window.AKADEMIK_AYNA_DATA = {
       "orneklem_veya_hacim": "3253",
       "raporlanan_metrik": "Program memnuniyeti %71->%62; ~%68 is-yasam dengesi zorlugu; %57 ruh sagligi endisesi",
       "tur": "hakemli_makale",
+      "url_durumu": "dogrulandi"
+    },
+    {
+      "donem": "2007",
+      "kapsam_ve_hedef": "Hemsirelik okulu ogretim elemanlari",
+      "kayit_id": "VS-031",
+      "kaynak_rapor": "arastirmalar/turkiye-akademik-literatur-taramasi.md",
+      "kurum_yazar": "Yildirim vd. (Nursing Ethics)",
+      "orneklem_veya_hacim": "210",
+      "raporlanan_metrik": "%91 mobbing gozlemi, %17 dogrudan maruziyet, %9 intihar dusuncesi",
+      "tur": "hakemli_makale",
+      "url_durumu": "dogrulandi"
+    },
+    {
+      "donem": "2014",
+      "kapsam_ve_hedef": "Akademisyenler (AYMO olcek gelistirme)",
+      "kayit_id": "VS-032",
+      "kaynak_rapor": "arastirmalar/turkiye-akademik-literatur-taramasi.md",
+      "kurum_yazar": "Cogenli ve Asunakutlu (UUSBD)",
+      "orneklem_veya_hacim": "—",
+      "raporlanan_metrik": "Turkiye yuksekogretimine ozgu Akademisyenlere Yonelik Mobbing Olcegi (AYMO)",
+      "tur": "hakemli_makale",
+      "url_durumu": "dogrulandi"
+    },
+    {
+      "donem": "2017",
+      "kapsam_ve_hedef": "Devlet univ. arastirma gorevlileri",
+      "kayit_id": "VS-033",
+      "kaynak_rapor": "arastirmalar/turkiye-akademik-literatur-taramasi.md",
+      "kurum_yazar": "Ozturk ve Sahbudak (Sosyoloji Arastirmalari)",
+      "orneklem_veya_hacim": "147",
+      "raporlanan_metrik": "Mobbing ile is doyumu arasinda negatif anlamli iliski",
+      "tur": "hakemli_makale",
+      "url_durumu": "dogrulandi"
+    },
+    {
+      "donem": "2018",
+      "kapsam_ve_hedef": "Akademik ve idari personel kiyasi",
+      "kayit_id": "VS-034",
+      "kaynak_rapor": "arastirmalar/turkiye-akademik-literatur-taramasi.md",
+      "kurum_yazar": "Firat vd. (Researcher)",
+      "orneklem_veya_hacim": "305",
+      "raporlanan_metrik": "Idari personel akademik personele gore daha fazla mobbing bildirdi",
+      "tur": "hakemli_makale",
+      "url_durumu": "dogrulandi"
+    },
+    {
+      "donem": "2019",
+      "kapsam_ve_hedef": "Akademisyen mobbing tezleri icerik analizi",
+      "kayit_id": "VS-035",
+      "kaynak_rapor": "arastirmalar/turkiye-akademik-literatur-taramasi.md",
+      "kurum_yazar": "Erdemir (Yuksekogretim Dergisi)",
+      "orneklem_veya_hacim": "26 tez",
+      "raporlanan_metrik": "YOK Ulusal Tez Merkezi (2006-2016) magduriyet araligi %4-%100",
+      "tur": "hakemli_makale",
+      "url_durumu": "dogrulandi"
+    },
+    {
+      "donem": "2020",
+      "kapsam_ve_hedef": "Arastirma gorevlileri (NAQ + sinizm)",
+      "kayit_id": "VS-036",
+      "kaynak_rapor": "arastirmalar/turkiye-akademik-literatur-taramasi.md",
+      "kurum_yazar": "Koc ve Keklik (HUJE)",
+      "orneklem_veya_hacim": "293",
+      "raporlanan_metrik": "Psikolojik iyi olusun mobbing, orgutsel sinizm ve kadro turu ile iliskisi",
+      "tur": "hakemli_makale",
+      "url_durumu": "dogrulandi"
+    },
+    {
+      "donem": "2021",
+      "kapsam_ve_hedef": "Lisansustu ogrenciler (nitel durum)",
+      "kayit_id": "VS-037",
+      "kaynak_rapor": "arastirmalar/turkiye-akademik-literatur-taramasi.md",
+      "kurum_yazar": "Guler vd. (Education and Youth Research)",
+      "orneklem_veya_hacim": "10",
+      "raporlanan_metrik": "Danisman kaynakli etik disi davranislar: tutum, ihmal ve emekten yararlanma",
+      "tur": "hakemli_makale",
+      "url_durumu": "dogrulandi"
+    },
+    {
+      "donem": "2024",
+      "kapsam_ve_hedef": "Universite hastanesi asistan doktorlar",
+      "kayit_id": "VS-038",
+      "kaynak_rapor": "arastirmalar/turkiye-akademik-literatur-taramasi.md",
+      "kurum_yazar": "Kaygusuz ve Demirer (KSU Tip Fak. Derg.)",
+      "orneklem_veya_hacim": "—",
+      "raporlanan_metrik": "LIPT ve Maslach: mobbing ile tukenmislik arasinda anlamli iliski",
+      "tur": "hakemli_makale",
+      "url_durumu": "dogrulandi"
+    },
+    {
+      "donem": "2025",
+      "kapsam_ve_hedef": "Universite mobbing kurullari hukuki analizi",
+      "kayit_id": "VS-039",
+      "kaynak_rapor": "arastirmalar/turkiye-akademik-literatur-taramasi.md",
+      "kurum_yazar": "Capar (Yildirim Beyazit Hukuk Derg.)",
+      "orneklem_veya_hacim": "—",
+      "raporlanan_metrik": "Kurul kararlarinin istisari niteligi ve usul bosluklari etkin korumayi sinirliyor",
+      "tur": "hakemli_makale",
+      "url_durumu": "dogrulandi"
+    },
+    {
+      "donem": "2025",
+      "kapsam_ve_hedef": "Akademisyenler (AMS olcek gelistirme)",
+      "kayit_id": "VS-040",
+      "kaynak_rapor": "arastirmalar/turkiye-akademik-literatur-taramasi.md",
+      "kurum_yazar": "Onder ve Cemaloglu (IJCER)",
+      "orneklem_veya_hacim": "—",
+      "raporlanan_metrik": "32 madde 6 boyut (siber mobbing dahil), toplam Cronbach alfa 0.95",
+      "tur": "hakemli_makale",
+      "url_durumu": "dogrulandi"
+    },
+    {
+      "donem": "2025-2026",
+      "kapsam_ve_hedef": "Turkiye yuksekogretim kurumlari ve ogretim elemanlari",
+      "kayit_id": "VS-041",
+      "kaynak_rapor": "arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md",
+      "kurum_yazar": "YOK Yuksekogretim Istatistik Bulteni",
+      "orneklem_veya_hacim": "208 kurum",
+      "raporlanan_metrik": "189868 ogretim elemani; 75 vakif univ., 4 vakif MYO, 128-129 devlet univ.",
+      "tur": "resmi_istatistik",
+      "url_durumu": "dogrulandi"
+    },
+    {
+      "donem": "2025-2026",
+      "kapsam_ve_hedef": "Acik ogretim haric ogrenci ve lisansustu dagilimi",
+      "kayit_id": "VS-042",
+      "kaynak_rapor": "arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md",
+      "kurum_yazar": "YOK Yuksekogretim Istatistik Bulteni",
+      "orneklem_veya_hacim": "6301434",
+      "raporlanan_metrik": "On lisans 2532769, lisans 3348536, yuksek lisans 330464, doktora 89665",
+      "tur": "resmi_istatistik",
+      "url_durumu": "dogrulandi"
+    },
+    {
+      "donem": "2015-2025",
+      "kapsam_ve_hedef": "Lisans mezunlari (baglam verisi)",
+      "kayit_id": "VS-043",
+      "kaynak_rapor": "arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md",
+      "kurum_yazar": "TUIK Yuksekogretim Beyin Gocu",
+      "orneklem_veya_hacim": "—",
+      "raporlanan_metrik": "Genel oran %1.6 (2015) -> %2.2 (2025); BIT %7.0 (2025), MBG %15.0 (2024)",
+      "tur": "resmi_istatistik",
+      "url_durumu": "dogrulandi"
+    },
+    {
+      "donem": "2008-2026",
+      "kapsam_ve_hedef": "AYM/Danistay/Yargitay/Uyusmazlik/KDK/TIHEK",
+      "kayit_id": "VS-044",
+      "kaynak_rapor": "veri-setleri/yargi_ictihat_veritabani.csv",
+      "kurum_yazar": "akademik-ayna Ictihat Derlemesi",
+      "orneklem_veya_hacim": "35 karar",
+      "raporlanan_metrik": "22 yuksek yargi + 5 KDK + 8 TIHEK karari/dosyasi yapilandirilmis CSV'de",
+      "tur": "resmi_istatistik",
       "url_durumu": "dogrulandi"
     }
   ]

@@ -2,7 +2,31 @@
 
 Bu dosya, `akademik-ayna` deposundaki sürümlerin [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzeninde özet tarihçesini sunar. Proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) yaklaşımını takip eder.
 
-> **Not:** `0.1.0`–`0.3.0` fazları depo kurulumunda tek başlangıç commit'i altında birlikte oluşturulmuş; `0.4.0`, `1.0.0`, `1.1.0`, `2.0.0`, `3.0.0`, `4.0.0` ve `4.1.0` sürümleri sonraki genişleme commit'lerinde yayınlanmıştır.
+> **Not:** `0.1.0`–`0.3.0` fazları depo kurulumunda tek başlangıç commit'i altında birlikte oluşturulmuş; `0.4.0`, `1.0.0`, `1.1.0`, `2.0.0`, `3.0.0`, `4.0.0`, `4.1.0` ve `5.0.0` sürümleri sonraki genişleme commit'lerinde yayınlanmıştır.
+
+## [5.0.0] - 2026-12-23
+
+### Eklendi
+- **Açık Veri Gözlemevi ve canlı birincil API veri çekimi (`veri-setleri/`):**
+  - [`veri-setleri/acik_veri_cekici.py`](./veri-setleri/acik_veri_cekici.py): Sıfır bağımlılıklı, PII maskelemeli ve biyolojik *"mobbing"* gürültü süzgeçli **OpenAlex + Europe PMC / PubMed** canlı veri çekici CLI aracı.
+  - **6 yeni CSV veri seti + üstveri JSON (`veri-setleri/` toplam 8 CSV / 680 satır):**
+    - [`akademik_literatur_openalex.csv`](./veri-setleri/akademik_literatur_openalex.csv) (**191** tekilleştirilmiş hakemli makale, `%80,6` açık erişim)
+    - [`literatur_yillik_trend_openalex.csv`](./veri-setleri/literatur_yillik_trend_openalex.csv) (**27** yıllık satır, `2000–2026` arası 4 seri)
+    - [`pubmed_akademik_mobbing.csv`](./veri-setleri/pubmed_akademik_mobbing.csv) (**64** Europe PMC / PubMed biyomedikal ve tıp eğitimi makalesi)
+    - [`turkiye_universiteleri_acik_envanter.csv`](./veri-setleri/turkiye_universiteleri_acik_envanter.csv) (**242** ROR-doğrulanmış Türkiye yükseköğretim kurumu; **29** doğrulanmış `.edu.tr` politika profili)
+    - [`yargi_ictihat_veritabani.csv`](./veri-setleri/yargi_ictihat_veritabani.csv) (**35** yüksek yargı, KDK ve TİHEK kararı/dosyası)
+    - [`resmi_sikayet_zaman_serisi.csv`](./veri-setleri/resmi_sikayet_zaman_serisi.csv) (**47** ALO 170, KDK, TİHEK, CİMER, TBMM, YÖK `2025–2026` ve TÜİK satırı)
+    - [`veri_cekme_ozeti.json`](./veri-setleri/veri_cekme_ozeti.json) (çekim tarihi ve filtre üstverisi)
+- **%100 çevrimdışı interaktif web aracı (`docs/veri-gozlemevi.html` + `docs/gozlemevi-verisi.js`):** 4 inline SVG grafik (2000–2026 trend serisi, üniversite `S2–S4` olgunluk, içtihat merci dağılımı, OpenAlex kategorileri) ve 4 sekmeli arama/filtreleme/sıralama/CSV-JSON indirme gezgini.
+- **Yeni araştırma raporu (#16):** [`arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md`](./arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md).
+- **Yeni ağsız birim test paketi:** [`tests/test_acik_veri_cekici.py`](./tests/test_acik_veri_cekici.py) (**55/55** `unittest` testi).
+
+### Değiştirildi
+- [`arastirmalar/turkiye-universite-politika-ve-birimleri.md`](./arastirmalar/turkiye-universite-politika-ve-birimleri.md) **17 → 29** doğrulanmış `.edu.tr` üniversitesine (`1 S4`, `17 S3`, `11 S2`; `22` devlet, `7` vakıf) genişletildi.
+- [`veri-setleri/dogrulanmis_saha_calismalari.csv`](./veri-setleri/dogrulanmis_saha_calismalari.csv) **30 → 44** doğrulanmış kayda (`VS-001`–`VS-044`) çıkarıldı.
+- [`veri-setleri/veri_ozetleyici.py`](./veri-setleri/veri_ozetleyici.py) 8 CSV + üstveri JSON doğrulaması ve `--json` çıktısı ile güncellendi.
+- [`araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py`](./araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py) artık `docs/gozlemevi-verisi.js` dosyasını da deterministik üretiyor (`v5.0`).
+- [`docs/sw.js`](./docs/sw.js) (`v5`), [`docs/manifest.webmanifest`](./docs/manifest.webmanifest), [`docs/sitemap.xml`](./docs/sitemap.xml), tüm portal gezinme çubukları, [`site_uret.py`](./araclar-ve-sablonlar/dogrulama-araclari/site_uret.py) (**109 doküman sayfası**), `.github/workflows/kalite-ve-gizlilik-kontrol.yml`, `README.md`, `README.en.md`, `docs/README.md` ve `CITATION.cff` `v5.0.0` sürümüne güncellendi.
 
 ## [4.1.0] - 2026-12-21
 

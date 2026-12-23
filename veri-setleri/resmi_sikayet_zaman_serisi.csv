@@ -1,0 +1,48 @@
+seri_id,kurum,metrik_kodu,donem,yil,deger,birim,aciklama,kaynak_rapor
+ZS-001,ALO 170,yillik_mobbing_basvuru,2011,2011,2001,basvuru,"19 Mart-yil sonu (Trakya Univ. derlemesi)",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-002,ALO 170,yillik_mobbing_basvuru,2012,2012,2850,basvuru,"Trakya Univ. derlemesi",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-003,ALO 170,yillik_mobbing_basvuru,2013,2013,4870,basvuru,"Trakya Univ. derlemesi",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-004,ALO 170,yillik_mobbing_basvuru,2014,2014,6659,basvuru,"Trakya Univ. derlemesi",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-005,ALO 170,yillik_mobbing_basvuru,2015,2015,9005,basvuru,"Trakya Univ. derlemesi",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-006,ALO 170,yillik_mobbing_basvuru,2016,2016,12877,basvuru,"Trakya Univ. derlemesi",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-007,ALO 170,yillik_mobbing_basvuru,2017,2017,17418,basvuru,"Trakya Univ. derlemesi",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-008,ALO 170,yillik_mobbing_basvuru,2018,2018,18700,basvuru,"2011-2020 serisi zirvesi",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-009,ALO 170,yillik_mobbing_basvuru,2019,2019,16703,basvuru,"Trakya Univ. derlemesi",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-010,ALO 170,yillik_mobbing_basvuru,2020,2020,11346,basvuru,"Trakya Univ. derlemesi",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-011,ALO 170,yillik_mobbing_basvuru,2022,2022,12182,basvuru,"Tekil yillik veri (TIHEK/CSGB)",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-012,ALO 170,kumulatif_mobbing_basvuru,Kasim 2023,2023,133637,basvuru,"19 Mart 2011'den itibaren kumulatif",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-013,ALO 170,kumulatif_mobbing_basvuru,30 Kasim 2024,2024,144392,basvuru,"CSGB TBMM sunumu; kamu ici universite %6.85",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-014,ALO 170,kumulatif_mobbing_basvuru,2024 sonu,2024,145308,basvuru,"Resmi yil sonu toplami",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-015,ALO 170,kumulatif_mobbing_basvuru,Agustos 2025,2025,164355,basvuru,"Bilgi edinme/TBMM gundemi (gunde ort. 31 calisan)",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-016,ALO 170,kamu_ici_universite_payi,2011-2024,2024,6.85,yuzde,"Kamu ici siralamada 3. sira (hastane %16.64, MEB %12)",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-017,KDK,yillik_toplam_basvuru,2020,2020,90209,basvuru,"Devredenlerle 94.039 (olaganustu donem zirvesi)",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-018,KDK,yillik_toplam_basvuru,2021,2021,18843,basvuru,"Yillik yeni basvuru",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-019,KDK,yillik_toplam_basvuru,2022,2022,17816,basvuru,"Yillik yeni basvuru",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-020,KDK,universite_basvuru_sayisi,2022,2022,1185,basvuru,"Universite ve Fakulteler (%6.65 ile 3. idare grubu)",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-021,KDK,universite_basvuru_payi,2022,2022,6.65,yuzde,"Universite ve Fakulteler toplam payi",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-022,KDK,yillik_toplam_basvuru,2023,2023,19317,basvuru,"2013-2023 kumulatif toplam 226.728",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-023,KDK,yillik_toplam_basvuru,2024,2024,14762,basvuru,"Yillik yeni basvuru",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-024,KDK,universite_basvuru_sayisi,2024,2024,987,basvuru,"Universite ve Fakulteler (%6.69 ile 3. idare grubu)",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-025,KDK,universite_basvuru_payi,2024,2024,6.69,yuzde,"Universite ve Fakulteler toplam payi",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-026,KDK,yillik_toplam_basvuru,2025,2025,21034,basvuru,"Devredenlerle 21.837 (+%42.49 yillik artis)",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-027,TIHEK,yillik_toplam_basvuru,2021,2021,1185,basvuru,"Yillik toplam basvuru",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-028,TIHEK,yillik_toplam_basvuru,2022,2022,2020,basvuru,"Yillik toplam basvuru",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-029,TIHEK,yillik_toplam_basvuru,2023,2023,2830,basvuru,"Yillik toplam basvuru",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-030,TIHEK,yillik_toplam_basvuru,2024,2024,2837,basvuru,"Yillik toplam basvuru",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-031,TIHEK,yillik_toplam_basvuru,2025,2025,4191,basvuru,"Yillik +%48 artis",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-032,TIHEK,ayrimcilik_ihlal_karari,2025,2025,61,karar,"6701 kapsaminda 2025 yili ayrimcilik ihlal kararlari",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-033,TIHEK,idari_para_cezasi_toplam,2025,2025,9807830,TL,"2025 yili toplam idari para cezasi tutari",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-034,CIMER,yillik_toplam_basvuru,2023,2023,7650000,basvuru,"Universite mezunu payi %47.3 (genel havuz)",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-035,CIMER,yillik_toplam_basvuru,2025,2025,5525000,basvuru,"Alt kirilim kamuya acik degil",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-036,TBMM,dilekce_komisyonu_toplam,28. Donem 4. YY,2025,17489,dilekce,"Calisma ve Sosyal Guvenlik 3131; Egitim Hizmetleri 930",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-037,TBMM,dilekce_egitim_hizmetleri,28. Donem 4. YY,2025,930,dilekce,"Egitim Hizmetleri baslikli dilekceler",saha-istihbarati/resmi-sikayet-istatistikleri.md
+ZS-038,YOK,yuksekogretim_kurum_sayisi,2025-2026,2026,208,kurum,"Devlet 128-129, vakif 75, vakif MYO 4",arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md
+ZS-039,YOK,ogretim_elemani_sayisi,2025-2026,2026,189868,kisi,"Toplam akademik personel (kadin payi ~%47)",arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md
+ZS-040,YOK,orgun_ve_lisansustu_ogrenci,2025-2026,2026,6301434,kisi,"Acik ogretim haric (on lisans 2532769, lisans 3348536)",arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md
+ZS-041,YOK,yuksek_lisans_ogrenci,2025-2026,2026,330464,kisi,"2025-2026 yuksek lisans ogrenci sayisi",arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md
+ZS-042,YOK,doktora_ogrenci,2025-2026,2026,89665,kisi,"2025-2026 doktora ogrenci sayisi",arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md
+ZS-043,YOK,uluslararasi_ogrenci,2024-2025,2025,337119,kisi,"Toplam yuksekogretim ogrencisi icinde %7.7 pay",saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.md
+ZS-044,TUIK,yuksekogretim_beyin_gocu_genel,2015,2015,1.6,yuzde,"Lisans mezunu genel beyin gocu orani (baglam verisi)",arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md
+ZS-045,TUIK,yuksekogretim_beyin_gocu_genel,2025,2025,2.2,yuzde,"Lisans mezunu genel beyin gocu orani (baglam verisi)",arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md
+ZS-046,TUIK,yuksekogretim_beyin_gocu_bit,2025,2025,7.0,yuzde,"Bilisim ve Iletisim Teknolojileri mezunlari (baglam verisi)",arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md
+ZS-047,TUIK,yuksekogretim_beyin_gocu_mbg,2024,2024,15.0,yuzde,"Molekuler Biyoloji ve Genetik mezunlari (baglam verisi)",arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md

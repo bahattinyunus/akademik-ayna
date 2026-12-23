@@ -6,12 +6,12 @@
 
 [![İçerik Lisansı: CC BY-SA 4.0](https://img.shields.io/badge/Icerik-CC%20BY--SA%204.0-lightgrey.svg)](#lisans)
 [![Araç Lisansı: MIT](https://img.shields.io/badge/Araclar-MIT-blue.svg)](#lisans)
-[![Durum: v4.1](https://img.shields.io/badge/Durum-v4.1%20108%20Sayfa%20%26%20Web%20St%C3%BCdyolar%C4%B1-success.svg)](#yol-haritası)
+[![Durum: v5.0](https://img.shields.io/badge/Durum-v5.0%20A%C3%A7%C4%B1k%20Veri%20G%C3%B6zlemevi%20%26%20109%20Sayfa-success.svg)](#yol-haritası)
 [![Web Portalı: Canlı](https://img.shields.io/badge/Web%20Portali-GitHub%20Pages-0D9488.svg)](https://bahattinyunus.github.io/akademik-ayna/)
-[![Testler: 49/49 OK](https://img.shields.io/badge/Testler-49%2F49%20OK-047857.svg)](#komut-satırı-cli-kullanım-rehberi-ve-yerel-doğrulama)
+[![Testler: 55/55 OK](https://img.shields.io/badge/Testler-55%2F55%20OK-047857.svg)](#komut-satırı-cli-kullanım-rehberi-ve-yerel-doğrulama)
 [![Gizlilik: Sıfır Bağımlılık & Sıfır Takip](https://img.shields.io/badge/Gizlilik-S%C4%B1f%C4%B1r%20Takip%20%26%20%C3%87evrimd%C4%B1%C5%9F%C4%B1-0F172A.svg)](#interaktif-web-portalı-ve-100-çevrimdışı-stüdyolar)
 
-**Canlı Portal:** [Ana Portal (TR)](https://bahattinyunus.github.io/akademik-ayna/) · [English Portal](https://bahattinyunus.github.io/akademik-ayna/en.html) · [Doküman Arşivi (108 Sayfa)](https://bahattinyunus.github.io/akademik-ayna/s/index.html) · [Dilekçe Stüdyosu](https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html) · [İklim Lab](https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html) · [Süre Hesaplayıcı (`.ics`)](https://bahattinyunus.github.io/akademik-ayna/sure-hesaplayici.html) · [Karar Ağacı](https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html) · [Bilgi Sınavı](https://bahattinyunus.github.io/akademik-ayna/quiz.html) · [Çevrimdışı Günlük](https://bahattinyunus.github.io/akademik-ayna/arac.html)
+**Canlı Portal:** [Ana Portal (TR)](https://bahattinyunus.github.io/akademik-ayna/) · [Açık Veri Gözlemevi (`v5.0`)](https://bahattinyunus.github.io/akademik-ayna/veri-gozlemevi.html) · [English Portal](https://bahattinyunus.github.io/akademik-ayna/en.html) · [Doküman Arşivi (109 Sayfa)](https://bahattinyunus.github.io/akademik-ayna/s/index.html) · [Dilekçe Stüdyosu](https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html) · [İklim Lab](https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html) · [Süre Hesaplayıcı (`.ics`)](https://bahattinyunus.github.io/akademik-ayna/sure-hesaplayici.html) · [Karar Ağacı](https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html) · [Bilgi Sınavı](https://bahattinyunus.github.io/akademik-ayna/quiz.html) · [Çevrimdışı Günlük](https://bahattinyunus.github.io/akademik-ayna/arac.html)
 
 ![akademik-ayna hero illüstrasyonu](./gorseller/hero-akademik-ayna.jpg)
 
@@ -42,7 +42,7 @@
 - [Kök Neden Analizi (Makro, Mikro ve Sistem Döngüleri)](#kök-neden-analizi-makro-mikro-ve-sistem-döngüleri)
 - [Kök Nedenden Çözüme Dönüşüm Matrisi ve 7 Yapısal Çözüm Protokolü](#kök-nedenden-çözüme-dönüşüm-matrisi-ve-7-yapısal-çözüm-protokolü)
 - [İnteraktif Web Portalı ve %100 Çevrimdışı Stüdyolar](#interaktif-web-portalı-ve-100-çevrimdışı-stüdyolar)
-- [Kapsamlı Araştırma Raporları (15 Rapor)](#kapsamlı-araştırma-raporları-15-rapor)
+- [Kapsamlı Araştırma Raporları (16 Rapor)](#kapsamlı-araştırma-raporları-16-rapor)
 - [Saha İstihbaratı, Açık Veri Setleri ve Başvuru Otopsisi](#saha-istihbaratı-açık-veri-setleri-ve-başvuru-otopsisi)
 - [Saha Rehberleri, Örnek Vakalar, A4 Kartlar, Atölyeler ve Uygulama Kitleri](#saha-rehberleri-örnek-vakalar-a4-kartlar-atölyeler-ve-uygulama-kitleri)
 - [Hukuki ve İdari Başvuru Çerçevesi (Mevzuat, Yargı Yolu ve Kritik Süreler)](#hukuki-ve-idari-başvuru-çerçevesi-mevzuat-yargı-yolu-ve-kritik-süreler)
@@ -74,17 +74,18 @@
 
 *\*Metodolojik not: TÜİK beyin göçü serisi doğrudan mobbing nedenselliği ölçmez; nitelikli insan kaynağının çıkış eğilimi bağlamı olarak sunulmaktadır.*
 
-### Platform Envanteri (`v4.1`)
+### Platform Envanteri (`v5.0`)
 
 | Boyut | Kapsam ve Sayısal Özet |
 | :--- | :--- |
 | **Örüntü Taksonomisi** | **30** anonim kod — `OA` (`8`), `AA` (`8`), `AD` (`7`), `ID` (`7`); Risk dağılımı: `12` kritik, `14` yüksek, `4` orta-yüksek |
-| **Araştırma & Saha İstihbaratı** | **15** doğrulanmış araştırma raporu + **8** saha istihbaratı raporu + **30** makinece okunabilir CSV kaydı |
+| **Araştırma & Saha İstihbaratı** | **16** doğrulanmış araştırma raporu + **8** saha istihbaratı raporu + **8 CSV veri seti (680 satır)** |
+| **Açık Bilim & İçtihat Verisi** | **255** canlı bilimsel makale (`191` OpenAlex + `64` PubMed) · **27** yıllık trend (`2000–2026`) · **242** ROR üniversite (`29` `.edu.tr` denetimli) · **35** yargı/KDK/TİHEK içtihadı · **47** resmî zaman serisi · **44** saha/resmî kayıt |
 | **Rehber, Çözüm & Eğitim** | **7** rol rehberi + **7** yapısal çözüm protokolü + **5** kolaylaştırıcı atölye modülü + **5** kurumsal uygulama kiti |
 | **Şablon, Vaka & Hızlı Kart** | **11** dilekçe iskeleti + **12** yazılı teyit/sınır şablonu + **12** kurgusal vaka + **12** tek sayfalık A4 kart + **60** soruluk kaynak haritası |
 | **Başvuru & Sözlük** | **55** benzersiz kavramlık sözlük + **35** sık sorulan soru (`sozluk-ve-sss.md`) + `1981–2026` (**32** dönüm noktalı) zaman çizelgesi |
-| **Web Portalı & Stüdyolar** | **108** aranabilir statik sayfa (`docs/s/`, koyu/açık tema, PWA `v4`) + **8** özel web sayfası/stüdyo + **20** editoryal görsel (`17` `.jpg` + `3` `.svg`) |
-| **Kalite Güvencesi & CI** | **49/49** sıfır bağımlılıklı `unittest` testi + `kontroller.py` (6/6) + `seffaflik_raporu_dogrulayici.py` + haftalık harici URL sağlık denetimi |
+| **Web Portalı & Stüdyolar** | **109** aranabilir statik sayfa (`docs/s/`, koyu/açık tema, PWA `v5`) + **9** özel web sayfası/stüdyo ([Açık Veri Gözlemevi](./docs/veri-gozlemevi.html) dahil) + **20** editoryal görsel (`17` `.jpg` + `3` `.svg`) |
+| **Kalite Güvencesi & CI** | **55/55** sıfır bağımlılıklı `unittest` testi + `kontroller.py` (6/6) + `veri_ozetleyici.py` (8 CSV) + `seffaflik_raporu_dogrulayici.py` + haftalık harici URL sağlık denetimi |
 
 ---
 
@@ -202,13 +203,14 @@ Bu depodaki her çözüm önerisi, doğrudan bir veya birden fazla kök nedene b
 
 ![Yıllık şeffaflık ve saha verisi illüstrasyonu](./gorseller/yillik-seffaflik-ve-saha-verisi.jpg)
 
-`docs/` dizini altında GitHub Pages üzerinden canlı yayımlanan portal (**PWA `v4`**, manuel koyu/açık tema, `@media print`, `skip-link`, `0` harici CDN, `0` izleyici):
+`docs/` dizini altında GitHub Pages üzerinden canlı yayımlanan portal (**PWA `v5`**, manuel koyu/açık tema, `@media print`, `skip-link`, `0` harici CDN, `0` izleyici):
 
 | Sayfa / Stüdyo | Dosya | Öne Çıkan Özellikler |
 | :--- | :--- | :--- |
+| **Açık Veri Gözlemevi (`v5.0`)** | [docs/veri-gozlemevi.html](./docs/veri-gozlemevi.html) | **4 inline SVG grafik + 4 sekme:** OpenAlex (`191`) & PubMed (`64`), `2000–2026` trend, `242` ROR üniversite (`29` `.edu.tr`), `35` içtihat, `47` resmî zaman serisi; CSV/JSON dışa aktarım |
 | **Ana Portal (TR)** | [docs/index.html](./docs/index.html) | Doğrulanmış inline SVG istatistik panosu (ALO 170, KDK, TİHEK), 30 örüntü kodu gezgini, 12 soruluk `S1–S4` birim olgunluk ölçeri |
 | **English Portal** | [docs/en.html](./docs/en.html) | Uluslararası araştırmacılar ve IOA/ENOHE/ENRIO/ALLEA ağları için dinamik KPI kartlı, yargı kolu ve kıyas özetli İngilizce portal |
-| **Aranabilir Doküman Arşivi** | [docs/s/index.html](./docs/s/index.html) | `site_uret.py` ile üretilen **108 sayfa**, Türkçe karakter duyarsız tam metin arama (`arama-indeksi.js`), `<details>`/`<summary>`, koyu/açık tema |
+| **Aranabilir Doküman Arşivi** | [docs/s/index.html](./docs/s/index.html) | `site_uret.py` ile üretilen **109 sayfa**, Türkçe karakter duyarsız tam metin arama (`arama-indeksi.js`), `<details>`/`<summary>`, koyu/açık tema |
 | **Dilekçe & Teyit Stüdyosu** | [docs/dilekce-araci.html](./docs/dilekce-araci.html) | Yalnızca **RAM içinde** çalışan **11 kurumsal dilekçe + 12 yazılı teyit/sınır e-postası** üreticisi, canlı KVKK/PII ve EBYS ön kontrolü (`.txt`/`.md`/PDF) |
 | **İklim Anketi & k-Anonimlik Lab** | [docs/iklim-analiz.html](./docs/iklim-analiz.html) | `iklim_analiz.py` ile sayısal eşdeğer CSV analiz motoru (`k >= 10`, `SUPPRESSED_SECONDARY`, Cronbach α, R-7 IQR, SVG grafik) + JSON şeffaflık doğrulayıcısı |
 | **Süre & Zamanaşımı Hesaplayıcı** | [docs/sure-hesaplayici.html](./docs/sure-hesaplayici.html) | `2577 İYUK` (adli tatil `7 Eylül` / hafta sonu kaydırması), `6328 KDK`, `6701 TİHEK`, `4982`, `2547 m. 53/C` ve sınav/iş hukuku; **RFC 5545 `.ics`** indirme |
@@ -220,18 +222,18 @@ Bu depodaki her çözüm önerisi, doğrudan bir veya birden fazla kök nedene b
 
 ---
 
-## Kapsamlı Araştırma Raporları (15 Rapor)
+## Kapsamlı Araştırma Raporları (16 Rapor)
 
 ![Akademik etik ve adil yazarlık illüstrasyonu](./gorseller/akademik-etik-ve-adil-yazarlik.jpg)
 
-Projenin doğrulanmış kanıt tabanını oluşturan **15 araştırma raporunun** tamamına [arastirmalar/README.md](./arastirmalar/README.md) indeksinden erişebilirsiniz:
+Projenin doğrulanmış kanıt tabanını oluşturan **16 araştırma raporunun** tamamına [arastirmalar/README.md](./arastirmalar/README.md) indeksinden erişebilirsiniz:
 
 | # | Rapor | Kapsam ve Doğrulanmış Çıktılar |
 | :---: | :--- | :--- |
 | 1 | [Türkiye Akademik Literatür Taraması](./arastirmalar/turkiye-akademik-literatur-taramasi.md) | DergiPark, TR Dizin ve YÖK Ulusal Tez Merkezi'nden **20 çalışma** (17 makale + 3 tez) |
 | 2 | [Yargı Kararları ve İçtihat Analizi](./arastirmalar/yargi-kararlari-ve-ictihat-analizi.md) | **22 yüksek yargı kararı** (AYM, Danıştay/İDDK, Yargıtay, Uyuşmazlık Mahkemesi) |
 | 3 | [KDK ve TİHEK Emsal Kararları](./arastirmalar/kdk-ve-tihek-emsal-kararlari.md) | Kabul şartları, paylaştırılmış ispat yükü (`6701 m. 21/1`), 15 ayrımcılık temeli ve emsaller |
-| 4 | [Türkiye Üniversite Politika ve Birimleri](./arastirmalar/turkiye-universite-politika-ve-birimleri.md) | **17 devlet/vakıf üniversitesi** açık `.edu.tr` politika kıyaslaması ve `S1–S4` ölçeği |
+| 4 | [Türkiye Üniversite Politika ve Birimleri](./arastirmalar/turkiye-universite-politika-ve-birimleri.md) | **29 devlet/vakıf üniversitesi** (`1 S4`, `17 S3`, `11 S2`) açık `.edu.tr` politika kıyaslaması |
 | 5 | [Uluslararası Modeller ve Kıyaslama](./arastirmalar/uluslararasi-modeller-ve-kiyaslama.md) | IOA (2022), İngiltere OIA/OfS E6, ABD/AAMC, AB Horizon Europe GEP, ALLEA, ILO C190 |
 | 6 | [Lisansüstü ve Araştırma Görevlisi Raporu](./arastirmalar/lisansustu-ve-arastirma-gorevlisi-raporu.md) | *Nature* (2019/2022), `50/d`–`33/a`, EBSAM 2021, bursiyer (`5510 m. 5/b`), TÜİK beyin göçü |
 | 7 | [Akran ve Dijital Zorbalık Raporu](./arastirmalar/akran-ve-dijital-zorbalik-raporu.md) | `AD-01`–`AD-07`, *Stop Campus Hazing Act*, KVKK/TCK/`5651` ve seyirci müdahalesi |
@@ -243,6 +245,7 @@ Projenin doğrulanmış kanıt tabanını oluşturan **15 araştırma raporunun*
 | 13 | [Akademik Etik, Haksız Yazarlık ve Proje Şiddeti](./arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md) | `2547 m. 53/A`, YÖK/TÜBİTAK AYEK, `5846` FSEK, ICMJE, CRediT (14 rol), ALLEA 2023, COPE |
 | 14 | [Uzaktan Eğitim, Yapay Zekâ ve Dijital Gözetim](./arastirmalar/uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.md) | *Bağlantıyı Kesme Hakkı*, KVKK/TCK gözetim sınırları, *AI detector* itiraz protokolü |
 | 15 | [Staj, Klinik Rotasyon ve Saha Uygulamaları](./arastirmalar/staj-klinik-ve-saha-uygulamalari-mobbing-raporu.md) | Yetki boşluğu, `3308`/`5510`/`6331`, ikili başvuru kanalı ve misillemesiz rotasyon |
+| 16 | [Bibliyometrik Eğilim ve Açık Veri Analizi (`v5.0`)](./arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md) | OpenAlex (`191` + `2000–2026`), PubMed (`64`), `242` ROR üniversite, `35` içtihat, `47` zaman serisi (**8 CSV / 680 satır**) |
 
 ![Dijital sınırlar ve yapay zekâ şeffaflığı illüstrasyonu](./gorseller/dijital-sinirlar-ve-yapay-zeka-seffafligi.jpg)
 
@@ -263,7 +266,7 @@ Gerçek şikâyet istatistikleri, basına yansımış vakalar ve açık platform
 
 > **Başvuru Otopsisi Altın Özeti:** Dosyaların reddedilmesindeki en yaygın yapısal nedenler; *evrak kayıt/EBYS izi olmaması*, *yanlış yargı kolu/merci seçimi*, *hak düşürücü sürenin kaçırılması*, *soyut niyet beyanıyla yetinilip tarih–olgu zinciri kurulmaması* ve *hukuka aykırı/izinsiz kayıt kullanımıdır*. Başarılı başvurularda ise kronolojik olay günlüğü, yazılı teyit e-postaları, somut mevzuat/ayrımcılık temeli ve süreli takip ortak paydadır.
 
-**Açık Veri Dosyaları:** [dogrulanmis_saha_calismalari.csv](./veri-setleri/dogrulanmis_saha_calismalari.csv) (30 kayıt) · [oruntu_frekans_ve_risk_haritasi.csv](./veri-setleri/oruntu_frekans_ve_risk_haritasi.csv) (30 örüntü) · [seffaflik_raporu_sema.json](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_sema.json) (Draft 2020-12) · [ornek_seffaflik_raporu.json](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json) · [ornek_iklim_anketi_ozet.csv](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv) · [ornek_ombudsmanlik_ozet.csv](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_ombudsmanlik_ozet.csv)
+**Açık Veri Dosyaları (`8 CSV / 680 satır`):** [akademik_literatur_openalex.csv](./veri-setleri/akademik_literatur_openalex.csv) (191) · [literatur_yillik_trend_openalex.csv](./veri-setleri/literatur_yillik_trend_openalex.csv) (27) · [pubmed_akademik_mobbing.csv](./veri-setleri/pubmed_akademik_mobbing.csv) (64) · [turkiye_universiteleri_acik_envanter.csv](./veri-setleri/turkiye_universiteleri_acik_envanter.csv) (242) · [yargi_ictihat_veritabani.csv](./veri-setleri/yargi_ictihat_veritabani.csv) (35) · [resmi_sikayet_zaman_serisi.csv](./veri-setleri/resmi_sikayet_zaman_serisi.csv) (47) · [dogrulanmis_saha_calismalari.csv](./veri-setleri/dogrulanmis_saha_calismalari.csv) (44) · [oruntu_frekans_ve_risk_haritasi.csv](./veri-setleri/oruntu_frekans_ve_risk_haritasi.csv) (30) · [veri_cekme_ozeti.json](./veri-setleri/veri_cekme_ozeti.json) · [seffaflik_raporu_sema.json](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_sema.json) (Draft 2020-12)
 
 ---
 

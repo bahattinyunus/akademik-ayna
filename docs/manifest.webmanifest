@@ -39,6 +39,12 @@
       "url": "./sure-hesaplayici.html"
     },
     {
+      "name": "Açık Veri Gözlemevi",
+      "short_name": "Gözlemevi",
+      "description": "OpenAlex, PubMed, 200+ üniversite, 35 içtihat ve resmî zaman serisi gezgini",
+      "url": "./veri-gozlemevi.html"
+    },
+    {
       "name": "English Portal",
       "short_name": "EN Portal",
       "description": "International overview and jurisdiction guide in English",

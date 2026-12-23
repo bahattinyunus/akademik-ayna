@@ -27,7 +27,7 @@
 
 Türkiye'de kamuya açık `.edu.tr` belgeleri incelendiğinde dört temel yapısal yaklaşım görülmektedir:
 
-1. **Müstakil Psikolojik Taciz Kurulu / Destek Birimi Modeli (ağırlıkla devlet üniversitelerinde):** 2547 sayılı Kanun ve Cumhurbaşkanlığı genelgelerine dayanılarak Senato kararıyla kurulan kurullar/birimler (ör. Ankara Üniversitesi, İTÜ, İstanbul Üniversitesi, Marmara Üniversitesi, Gebze Teknik Üniversitesi, Pamukkale Üniversitesi, Dokuz Eylül Üniversitesi, Gümüşhane Üniversitesi).
+1. **Müstakil Psikolojik Taciz Kurulu / Destek Birimi Modeli (ağırlıkla devlet üniversitelerinde; vakıf örnekleriyle genişlemekte):** 2547 sayılı Kanun ve Cumhurbaşkanlığı genelgelerine dayanılarak Senato/YK kararıyla kurulan kurullar/birimler (ör. Ankara Üniversitesi, İTÜ, İstanbul Üniversitesi, Marmara Üniversitesi, Gebze Teknik Üniversitesi, Pamukkale Üniversitesi, Dokuz Eylül Üniversitesi, Gümüşhane Üniversitesi, Çukurova Üniversitesi, Ondokuz Mayıs Üniversitesi, Bilecik Şeyh Edebali Üniversitesi, Iğdır Üniversitesi, Mersin Üniversitesi, İnönü Üniversitesi, Galatasaray Üniversitesi, İstinye Üniversitesi, İbn Haldun Üniversitesi).
 2. **Bütüncül Esenlik, Eşitlik ve Önleme Ofisi Modeli:** Mobbing, zorbalık, ayrımcılık ve tacizi tek bir kapsayıcı destek çatısı altında birleştiren, gayriresmî/gizli ilk temas noktasını resmî disiplin sürecinden ayıran ve zorunlu eğitim/araştırma odağı taşıyan model (ör. Özyeğin Üniversitesi Esenlik ve Eşitlik Ofisi).
 3. **Cinsel Taciz ve Toplumsal Cinsiyet Odaklı Birim (CİTÖK / CİTÖB / SHARP) + Genel Mevzuat Modeli:** Birçok köklü devlet ve vakıf üniversitesinde taciz önleme mekanizmaları öncelikle cinsel taciz, cinsel saldırı ve toplumsal cinsiyet temelli şiddet ekseninde kurumsallaşmıştır (ör. ODTÜ, Boğaziçi, Hacettepe, Ege, Kadir Has, Bilkent, Sabancı). Bazı kurumlarda genel politika belgeleri veya TİS hükümleri mobbing ve misilleme yasağını dolaylı olarak tanımlar.
 4. **Kurumsal Etik Hattı Modeli:** Vakıf üniversitelerinde genel etik davranış ilkeleri kapsamında bağımsız üçüncü taraf hizmet sağlayıcılar üzerinden işletilen gizli bildirim kanalları (ör. Koç Topluluğu Etik Hattı yaklaşımı).
@@ -64,6 +64,18 @@ Aşağıdaki düzey kodları kurumların genel kalitesini veya kampüs iklimini 
 | **Hacettepe Üniversitesi** (Devlet) | Cinsel Tacize/Saldırıya Karşı Koruma ve Destek Komisyonu + PDB | İlgili komisyon yönergesi; PDB yönergesi; genel memur/iş mevzuatı | Komisyon cinsel taciz/ısrarlı takip/misilleme odağında; PDB öğrenci odaklı | Misillemeye karşı koruma ve psikolojik danışma; müstakil mobbing yönergesi kamuya açık değil | Israrlı takip ve misilleme kavramlarının komisyon yönergesinde yer alması | `S2` |
 | **Ege Üniversitesi** (Devlet) | Toplumsal Cinsiyet/Cinsel Tacizi Önleme Koordinatörlüğü + TİS hükümleri | İlgili yönerge, PDB eğitimleri ve İşletme Toplu İş Sözleşmesi | TİS tarafı çalışanlar ve ilgili koordinatörlük kapsamı | Sendikal ortak kurul/hüküm yaklaşımı; müstakil mobbing yönergesi kamuya açık değil | **Toplu iş sözleşmesine mobbing önleyici hüküm** eklenmesi (2025/3 Genelgesiyle uyumlu iyi uygulama) ve PDB eğitim/istatistik çalışmaları | `S2` |
 | **Sabancı Üniversitesi** (Vakıf) | Cinsel Tacize Karşı Önlem ve Destek Komitesi + BAGEM | İlkeler Belgesi (cinsel taciz odağında) | Tüm öğrenci ve çalışanlar (cinsel taciz odağında) | Güç asimetrisi ve hiyerarşi vurgusu; ayrı psikoterapi/sağlık desteği (BAGEM) | Hiyerarşik ilişkiler ve güç asimetrisinin politika metninde açıkça ele alınması | `S2` |
+| **Çukurova Üniversitesi** (Devlet) | Psikolojik Tacizle (Mobbing) Mücadele Kurulu | Senato onaylı *Psikolojik Tacizle (Mobbing) Mücadele Kurulu Yönergesi* | Üniversite bileşenleri (kamuya açık yönerge kapsamında) | Kurul ve yönerge temelli inceleme; gizlilik ve tarafsızlık vurgusu | Müstakil mobbing mücadele kurulu yapısının yönergeyle kodlanması | `S3` |
+| **Ondokuz Mayıs Üniversitesi** (Devlet) | Psikolojik Tacizle (Mobbing) Mücadele Kurulu | Senato onaylı *Psikolojik Tacizle (Mobbing) Mücadele Kurulu Yönergesi* | Üniversite personeli ve ilgili bileşenler | Kurul temelli değerlendirme ve gizlilik esası | Karadeniz bölgesinde müstakil yönergeye sahip öncü devlet üniversitesi örneği | `S3` |
+| **Bilecik Şeyh Edebali Üniversitesi** (Devlet) | Psikolojik Taciz (Mobbing) Birimi | *Psikolojik Taciz (Mobbing) Birimi İşleyiş Usul ve Esasları* | Üniversite personeli ve ilgili başvurucular | İşleyiş usul ve esaslarıyla tanımlı birim yapısı | Açık yayımlanmış birim işleyiş usul ve esasları dokümanı | `S3` |
+| **Iğdır Üniversitesi** (Devlet) | Psikolojik Tacizle Mücadele Kurulu | *Psikolojik Tacizle Mücadele Kurulu Yönergesi*; 2547 s.K. | Üniversite bileşenleri | Kurul inceleme ve raporlama düzeni | 2547 s.K. dayanaklı müstakil mücadele kurulu yönergesi | `S3` |
+| **Mersin Üniversitesi** (Devlet) | Psikolojik Tacizi (Mobbing) Önleme Kurulu ve İnceleme Birimi | Senato onaylı *Psikolojik Tacizi (Mobbing) Önleme Kurulu Yönergesi* | Üniversite bileşenleri | Önleme kurulu ve inceleme birimi ayrımı | Kurul + inceleme birimi şeklinde iki unsurlu yapı | `S3` |
+| **İnönü Üniversitesi** (Devlet) | Mobbing Komisyonu | İlgili süreç yönergeleri ve kurumsal stratejik hedefler | Üniversite personeli ve birimleri | Komisyon temelli inceleme ve psikososyal risk odağı | Stratejik plan hedefleriyle mobbing ve psikososyal risk azaltımının eşleştirilmesi | `S3` |
+| **Galatasaray Üniversitesi** (Devlet) | Psikolojik Taciz ve Tacize Karşı Destek Birimi | Kamuya açık birim çerçevesi | Üniversite bileşenleri | Destek birimi ve gizlilik odaklı başvuru alanı | Psikolojik taciz ile genel tacizi tek destek biriminde birleştiren model | `S3` |
+| **İstinye Üniversitesi** (Vakıf) | Psikolojik Tacize, Mobbinge, Cinsel Tacize ve Cinsel Saldırıya Karşı Destek Birimi | *Psikolojik Tacize, Mobbinge, Cinsel Tacize ve Cinsel Saldırıya Karşı Destek Birimi Yönergesi* | Öğrenci + Çalışan (geniş kapsamlı vakıf üni. modeli) | Tek çatı altında destek ve yönlendirme mekanizması | Vakıf üniversitelerinde mobbingi yönerge düzeyinde açıkça kapsayan bütüncül isimlendirme | `S3` |
+| **İbn Haldun Üniversitesi** (Vakıf) | Mobbing ve Tacizi Önleme Kurulu | Kurumsal yönerge ve yazılı başvuru süreci | **Öğrenci + Çalışan** | Yazılı başvuru ve kurul değerlendirme düzeni | Öğrenci ve çalışan başvurularını birlikte kabul eden vakıf üniversitesi kurulu | `S3` |
+| **Karadeniz Teknik Üniversitesi** (Devlet) | İnsan Kaynakları Yönergesi Hükümleri + Memur Akademisi | *İnsan Kaynakları Yönergesi* ve eğitim yönergeleri | İdari ve akademik personel | Müstakil kurul yerine İK politikası ve hizmet içi eğitim kanalı | Memur Akademisi üzerinden **Mobbingle Mücadele ve Psikolojik Güvenlik** eğitimleri | `S2` |
+| **Erciyes Üniversitesi** (Devlet) | İSG Uygulama Yönergesi Psikososyal Risk Çerçevesi | *İş Sağlığı ve Güvenliği Uygulama Yönergesi* | Çalışanlar (İSG kapsamı) | İSG risk değerlendirme hattı | Birim bazlı psikososyal risk faktörlerine mobbing, şiddet ve tacizin açıkça eklenmesi | `S2` |
+| **Atatürk Üniversitesi** (Devlet) | İSG Yönergesi Psikososyal Risk Çerçevesi | *İş Sağlığı ve Güvenliği Yönergeleri* | Çalışanlar (İSG kapsamı) | İSG risk değerlendirme hattı | Birim bazlı psikososyal risk değerlendirmelerinde mobbing/tacizle mücadele başlığı | `S2` |
 
 \* *Not: Yukarıdaki sınıflandırma yalnızca açık `.edu.tr` kaynaklarında doğrulanabilen mobbing odaklı yapısal unsurları yansıtır.*
 
@@ -71,7 +83,7 @@ Aşağıdaki düzey kodları kurumların genel kalitesini veya kampüs iklimini 
 
 ## 4. Karşılaştırmadan Çıkan Ortak Gelişim Alanları
 
-İncelenen 17 üniversite örneğinde Türkiye yükseköğretim ekosistemi açısından dört belirgin yapısal örüntü öne çıkmaktadır:
+İncelenen **29 üniversite** örneğinde (`1 S4`, `17 S3`, `11 S2`; devlet ve vakıf dağılımı: `22` devlet, `7` vakıf) Türkiye yükseköğretim ekosistemi açısından dört belirgin yapısal örüntü öne çıkmaktadır:
 
 1. **Parçalı Kapsam Sorunu:** Bazı yönergeler yalnızca kadrolu/sözleşmeli personeli kapsarken lisansüstü öğrencileri, proje bursiyerlerini veya laboratuvar/kulüp ekiplerini dışarıda bırakmaktadır. Öğrenci toplulukları düzeyindeki önleyici kurallar için bkz. [Öğrenci Toplulukları ve Proje Takımları için Davranış Kuralları](../cozum-tasarimlari/topluluk-davranis-kurallari.md).
 2. **Hiyerarşik Bağımsızlık Eksikliği:** Müstakil mobbing kurullarının büyük bölümü doğrudan Rektörlük tarafından atanmakta ve Rektörlüğe raporlamaktadır. Üst düzey yöneticiler hakkında yapılan başvurularda *otomatik çekilme*, *dış gözlemci* veya *Senato/karma denetim kurulu* mekanizması yönergelerde nadiren tanımlıdır.
@@ -139,3 +151,15 @@ Yeni bir yönerge hazırlamak veya mevcut yönergeyi **2025/3 sayılı Cumhurba�
   - Hacettepe Üniversitesi (`hacettepe.edu.tr`) — *Cinsel Tacize ve Cinsel Saldırıya Karşı Koruma ve Destek Komisyonu Yönergesi* ve *PDB*
   - Ege Üniversitesi (`ege.edu.tr`) — *Toplumsal Cinsiyet/Cinsel Tacizi Önleme Koordinatörlüğü*, *PDB* eğitimleri ve *İşletme Toplu İş Sözleşmesi*
   - Sabancı Üniversitesi (`sabanciuniv.edu`) — *Cinsel Tacize Karşı Önlem ve Destek İlkeleri Belgesi* ve *BAGEM*
+  - Çukurova Üniversitesi (`cu.edu.tr`) — *Psikolojik Tacizle (Mobbing) Mücadele Kurulu Yönergesi*
+  - Ondokuz Mayıs Üniversitesi (`omu.edu.tr`) — *Psikolojik Tacizle (Mobbing) Mücadele Kurulu Yönergesi*
+  - Bilecik Şeyh Edebali Üniversitesi (`bilecik.edu.tr`) — *Psikolojik Taciz (Mobbing) Birimi İşleyiş Usul ve Esasları*
+  - Iğdır Üniversitesi (`igdir.edu.tr`) — *Psikolojik Tacizle Mücadele Kurulu Yönergesi*
+  - Mersin Üniversitesi (`mersin.edu.tr`) — *Psikolojik Tacizi (Mobbing) Önleme Kurulu Yönergesi* ve *İnceleme Birimi*
+  - İnönü Üniversitesi (`inonu.edu.tr`) — *Mobbing Komisyonu* ve stratejik plan dokümanları
+  - Galatasaray Üniversitesi (`gsu.edu.tr`) — *Psikolojik Taciz ve Tacize Karşı Destek Birimi*
+  - İstinye Üniversitesi (`istinye.edu.tr`) — *Psikolojik Tacize, Mobbinge, Cinsel Tacize ve Cinsel Saldırıya Karşı Destek Birimi Yönergesi*
+  - İbn Haldun Üniversitesi (`ihu.edu.tr`) — *Mobbing ve Tacizi Önleme Kurulu*
+  - Karadeniz Teknik Üniversitesi (`ktu.edu.tr`) — *İnsan Kaynakları Yönergesi* ve *Memur Akademisi Eğitimleri*
+  - Erciyes Üniversitesi (`erciyes.edu.tr`) — *İş Sağlığı ve Güvenliği Uygulama Yönergesi* (psikososyal riskler)
+  - Atatürk Üniversitesi (`atauni.edu.tr`) — *İş Sağlığı ve Güvenliği Yönergeleri* (psikososyal riskler)

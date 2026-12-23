@@ -41,8 +41,13 @@ jobs:
           python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv --format markdown > /dev/null
           python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv --format json > /dev/null
 
-      - name: veri_ozetleyici.py CSV dogrulama smoke testi
-        run: python veri-setleri/veri_ozetleyici.py
+      - name: veri_ozetleyici.py CSV dogrulama smoke testi (metin ve json)
+        run: |
+          python veri-setleri/veri_ozetleyici.py
+          python veri-setleri/veri_ozetleyici.py --json > /dev/null
+
+      - name: acik_veri_cekici.py CLI yardim smoke testi (agsiz)
+        run: python veri-setleri/acik_veri_cekici.py --help > /dev/null
 
       - name: dilekce_uretici.py listeleme smoke testi
         run: python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --list > /dev/null

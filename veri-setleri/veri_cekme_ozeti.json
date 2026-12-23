@@ -1,0 +1,49 @@
+{
+  "cekim_tarihi": "2026-12-23",
+  "cekim_zamani_utc": "2026-12-23T09:58:00Z",
+  "arac": "veri-setleri/acik_veri_cekici.py",
+  "surum": "5.0.0",
+  "lisans": "CC BY-SA 4.0 (üstveri kaynakları CC0 / açık erişim)",
+  "kaynak_apiler": [
+    "OpenAlex REST API (api.openalex.org)",
+    "Europe PMC REST API (ebi.ac.uk/europepmc)"
+  ],
+  "veri_setleri": {
+    "akademik_literatur_openalex.csv": {
+      "satir_sayisi": 191,
+      "kaynak": "OpenAlex Works API",
+      "filtre": "ilgililik + biyolojik mobbing dislama + DOI/ID tekillestirme"
+    },
+    "literatur_yillik_trend_openalex.csv": {
+      "satir_sayisi": 27,
+      "kaynak": "OpenAlex Group-By API (publication_year)",
+      "aralik": "2000-2026"
+    },
+    "pubmed_akademik_mobbing.csv": {
+      "satir_sayisi": 64,
+      "kaynak": "Europe PMC REST API (PubMed/PMC)",
+      "filtre": "ilgililik + biyolojik mobbing dislama + PMID/DOI tekillestirme"
+    },
+    "turkiye_universiteleri_acik_envanter.csv": {
+      "satir_sayisi": 242,
+      "politika_dogrulanan_kurum": 29,
+      "kaynak": "OpenAlex Institutions API + dogrulanmis .edu.tr politika matrisi"
+    },
+    "yargi_ictihat_veritabani.csv": {
+      "satir_sayisi": 35,
+      "kaynak": "AYM/Danistay/Yargitay/Uyusmazlik/KDK/TIHEK raporlarindan yapilandirilmis"
+    },
+    "resmi_sikayet_zaman_serisi.csv": {
+      "satir_sayisi": 47,
+      "kaynak": "ALO 170, KDK, TIHEK, CIMER, TBMM, YOK, TUIK raporlari"
+    },
+    "dogrulanmis_saha_calismalari.csv": {
+      "satir_sayisi": 44,
+      "kaynak": "saha-istihbarati ve arastirmalar raporlari"
+    },
+    "oruntu_frekans_ve_risk_haritasi.csv": {
+      "satir_sayisi": 30,
+      "kaynak": "vaka-taksonomisi 30 kod"
+    }
+  }
+}

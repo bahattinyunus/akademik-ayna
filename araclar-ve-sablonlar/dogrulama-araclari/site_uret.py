@@ -2073,6 +2073,7 @@ def _render_topbar(current_s_dir: str, active: str) -> str:
     s_loc = f"s/{current_s_dir}" if current_s_dir else "s"
     portal_href = _rel_posix(s_loc, "index.html")
     docs_href = _rel_posix(s_loc, "s/index.html")
+    gozlemevi_href = _rel_posix(s_loc, "veri-gozlemevi.html")
     arac_href = _rel_posix(s_loc, "arac.html")
     dilekce_href = _rel_posix(s_loc, "dilekce-araci.html")
     iklim_href = _rel_posix(s_loc, "iklim-analiz.html")
@@ -2093,6 +2094,7 @@ def _render_topbar(current_s_dir: str, active: str) -> str:
         '<nav class="topnav" aria-label="Ana gezinti">'
         f'<a href="{html.escape(portal_href, quote=True)}"{cls("portal")}>Portal</a>'
         f'<a href="{html.escape(docs_href, quote=True)}"{cls("docs")}>Dokümanlar</a>'
+        f'<a href="{html.escape(gozlemevi_href, quote=True)}">Veri Gözlemevi</a>'
         f'<a href="{html.escape(arac_href, quote=True)}"{cls("arac")}>Olay Günlüğü</a>'
         f'<a href="{html.escape(dilekce_href, quote=True)}">Dilekçe Stüdyosu</a>'
         f'<a href="{html.escape(iklim_href, quote=True)}">İklim Lab</a>'

@@ -1,0 +1,243 @@
+openalex_kurum_id,ror_id,kurum_adi,sehir,kurum_turu,alan_adi,yayin_sayisi,atif_sayisi,politika_duzeyi,politika_birim_adi,denetim_durumu
+I44925452,01jjhfr75,Özyeğin Üniversitesi,İstanbul,vakif,ozyegin.edu.tr,5714,148688,S4,Esenlik ve Eşitlik Ofisi (EEO / WEO),dogrulandi_edu_tr
+I67581229,03a5qrr21,İstanbul Üniversitesi,İstanbul,devlet,istanbul.edu.tr,82492,1650355,S3,Psikolojik Taciz (Mobbing) İnceleme Kurulu,dogrulandi_edu_tr
+I149218525,01wntqw50,Ankara Üniversitesi,Ankara,devlet,ankara.edu.tr,82508,1541803,S3,Mobbinge Karşı Destek Birimi ve Birim Kurulu,dogrulandi_edu_tr
+I48912391,059636586,İstanbul Teknik Üniversitesi,İstanbul,devlet,itu.edu.tr,76617,1364565,S3,"Psikolojik Tacizle (Mobbing) Mücadele, Değerlendirme ve Önleme Kurulu",dogrulandi_edu_tr
+I74897591,02kswqa67,Marmara Üniversitesi,İstanbul,devlet,marmara.edu.tr,70510,927767,S3,Psikolojik Yıldırma (Mobbing) İnceleme ve Değerlendirme Komisyonu,dogrulandi_edu_tr
+I193615760,00dbd8b73,Dokuz Eylül Üniversitesi,İzmir,devlet,deu.edu.tr,51506,811543,S3,Mobbing Birimi (Hukuk Müşavirliği sekreteryası),dogrulandi_edu_tr
+I55931168,05wxkj555,Çukurova Üniversitesi,Adana,devlet,cu.edu.tr,42502,776819,S3,Psikolojik Tacizle (Mobbing) Mücadele Kurulu,dogrulandi_edu_tr
+I227306068,028k5qw24,Ondokuz Mayıs Üniversitesi,Samsun,devlet,omu.edu.tr,40070,488302,S3,Psikolojik Tacizle (Mobbing) Mücadele Kurulu,dogrulandi_edu_tr
+I20126385,04asck240,İnönü Üniversitesi,Malatya,devlet,inonu.edu.tr,32339,379769,S3,Mobbing Komisyonu,dogrulandi_edu_tr
+I48843708,01etz1309,Pamukkale Üniversitesi,Denizli,devlet,pau.edu.tr,27348,372118,S3,Psikolojik Tacize (Mobbinge) Karşı Destek Birimi,dogrulandi_edu_tr
+I51780484,04nqdwb39,Mersin Üniversitesi,Mersin,devlet,mersin.edu.tr,21294,353959,S3,Psikolojik Tacizi (Mobbing) Önleme Kurulu ve İnceleme Birimi,dogrulandi_edu_tr
+I109297418,01sdnnq10,Gebze Teknik Üniversitesi,Kocaeli,devlet,gtu.edu.tr,12876,281938,S3,Psikolojik Taciz ile Mücadele Birimi (Alt/Üst Kurul),dogrulandi_edu_tr
+I4210121333,03081nz23,İstinye Üniversitesi,İstanbul,vakif,istinye.edu.tr,10827,132084,S3,"Psikolojik Tacize, Mobbinge, Cinsel Tacize ve Cinsel Saldırıya Karşı Destek Birimi",dogrulandi_edu_tr
+I143914637,00r9t7n55,Gümüşhane Üniversitesi,Gümüşhane,devlet,gumushane.edu.tr,8231,87103,S3,Psikolojik Tacizle (Mobbing) Mücadele ve Önleme Kurulu,dogrulandi_edu_tr
+I169255954,00dzfx204,Bilecik Şeyh Edebali Üniversitesi,Bilecik,devlet,bilecik.edu.tr,9913,77488,S3,Psikolojik Taciz (Mobbing) Birimi,dogrulandi_edu_tr
+I94294566,00btgsb62,Galatasaray Üniversitesi,İstanbul,devlet,gsu.edu.tr,4472,63312,S3,Psikolojik Taciz ve Tacize Karşı Destek Birimi,dogrulandi_edu_tr
+I344703621,05jstgx72,Iğdır Üniversitesi,Iğdır,devlet,igdir.edu.tr,5995,60681,S3,Psikolojik Tacizle Mücadele Kurulu,dogrulandi_edu_tr
+I4210123170,02y5xdw18,İbn Haldun Üniversitesi,İstanbul,vakif,ihu.edu.tr,1888,18108,S3,Mobbing ve Tacizi Önleme Kurulu,dogrulandi_edu_tr
+I66514158,04kwvgz42,Hacettepe Üniversitesi,Ankara,devlet,hacettepe.edu.tr,93681,1948841,S2,Cinsel Tacize/Saldırıya Karşı Koruma ve Destek Komisyonu + PDB,dogrulandi_edu_tr
+I201799495,014weej12,Orta Doğu Teknik Üniversitesi,Ankara,devlet,metu.edu.tr,86365,1447472,S2,CİTÖB (Toplumsal Cinsiyet Eşitliği ve Cinsel Tacizi Önleme Birimi),dogrulandi_edu_tr
+I41641357,02eaafc18,Ege Üniversitesi,İzmir,devlet,ege.edu.tr,54196,1066497,S2,"Cinsel Tacizi Önleme Koordinatörlüğü, PDB Eğitim ve TİS Hükümleri",dogrulandi_edu_tr
+I64134780,03je5c526,Atatürk Üniversitesi,Erzurum,devlet,atauni.edu.tr,58888,865420,S2,"İSG Yönergesi Psikososyal Risk, Mobbing ve Tacizle Mücadele Hükümleri",dogrulandi_edu_tr
+I87673952,047g8vk19,Erciyes Üniversitesi,Kayseri,devlet,erciyes.edu.tr,49666,741231,S2,İSG Uygulama Yönergesi Psikososyal Risk ve Mobbing Önlemleri,dogrulandi_edu_tr
+I168864056,02vh8a032,Bilkent Üniversitesi,Ankara,vakif,bilkent.edu.tr,28210,708409,S2,"SHARP, Daimi Komiteler ve Araştırma Etik Kurulları",dogrulandi_edu_tr
+I1351752,00jzwgz36,Koç Üniversitesi,İstanbul,vakif,ku.edu.tr,24810,612014,S2,"Etik Davranış İlkeleri, Etik Hattı ve Cinsel Şiddet/Taciz Yönergesi",dogrulandi_edu_tr
+I162720556,03z8fyr40,Karadeniz Teknik Üniversitesi,Trabzon,devlet,ktu.edu.tr,34557,550581,S2,İnsan Kaynakları Yönergesi Hükümleri ve Memur Akademisi Eğitimleri,dogrulandi_edu_tr
+I134235054,049asqa32,Sabancı Üniversitesi,İstanbul,vakif,sabanciuniv.edu,15229,372973,S2,Cinsel Tacize Karşı Önlem ve Destek Komitesi + BAGEM,dogrulandi_edu_tr
+I132286405,03zzckc47,Kadir Has Üniversitesi,İstanbul,vakif,khas.edu.tr,4216,70798,S2,CİTÖB ve Taciz ve Ayrımcılığı Önleme Politikası,dogrulandi_edu_tr
+—,—,Boğaziçi Üniversitesi,İstanbul,devlet,boun.edu.tr,0,0,S2,CİTÖK (Cinsel Tacizi Önleme Koordinatörlüğü),dogrulandi_edu_tr
+I95634034,054xkpr46,Gazi University,Ankara,devlet_veya_belirtilmedi,gazi.edu.tr,71102,1219595,taranmadi,—,acik_kayit_taranmadi
+I4405392,03z9tma90,Boğaziçi University,Istanbul,devlet_veya_belirtilmedi,bogazici.edu.tr,30864,952608,taranmadi,—,acik_kayit_taranmadi
+I137996928,045hgzm75,Selçuk University,Konya,devlet_veya_belirtilmedi,selcuk.edu.tr,41902,660713,taranmadi,—,acik_kayit_taranmadi
+I143396566,05teb7b63,Fırat University,Elâzığ,devlet_veya_belirtilmedi,firat.edu.tr,43098,619741,taranmadi,—,acik_kayit_taranmadi
+I4101805,0547yzj13,Yıldız Technical University,Istanbul,devlet_veya_belirtilmedi,yildiz.edu.tr,43947,613169,taranmadi,—,acik_kayit_taranmadi
+I197907453,01m59r132,Akdeniz University,Antalya,devlet_veya_belirtilmedi,akdeniz.edu.tr,36878,564339,taranmadi,—,acik_kayit_taranmadi
+I59738393,020vvc407,Gaziantep University,Gaziantep,devlet_veya_belirtilmedi,gantep.edu.tr,23355,531637,taranmadi,—,acik_kayit_taranmadi
+I131835042,03tg3eb07,Bursa Uludağ Üni̇versi̇tesi̇,Bursa,devlet_veya_belirtilmedi,uludag.edu.tr,38107,491591,taranmadi,—,acik_kayit_taranmadi
+I175124709,04fjtte88,Süleyman Demirel Üniversitesi,Isparta,devlet_veya_belirtilmedi,w3.sdu.edu.tr,36009,464744,taranmadi,—,acik_kayit_taranmadi
+I133743585,05nz37n09,Anadolu University,Eskişehir,devlet_veya_belirtilmedi,anadolu.edu.tr,27944,449361,taranmadi,—,acik_kayit_taranmadi
+I103703290,04ttnw109,Sakarya University,Adapazarı,devlet_veya_belirtilmedi,sakarya.edu.tr,29940,418295,taranmadi,—,acik_kayit_taranmadi
+I51826884,0411seq30,Kocaeli Üniversitesi,İzmit,devlet_veya_belirtilmedi,kocaeli.edu.tr,31328,406707,taranmadi,—,acik_kayit_taranmadi
+I51209816,01dzjez04,Eskişehir Osmangazi University,Eskişehir,devlet_veya_belirtilmedi,ogu.edu.tr,30383,395103,taranmadi,—,acik_kayit_taranmadi
+I4210128276,03k7bde87,Sağlık Bilimleri Üniversitesi,Istanbul,devlet_veya_belirtilmedi,uhs.edu.tr,64380,386470,taranmadi,—,acik_kayit_taranmadi
+I12700597,04f81fm77,Sivas Cumhuriyet Üniversitesi,Sivas,devlet_veya_belirtilmedi,cumhuriyet.edu.tr,28892,344425,taranmadi,—,acik_kayit_taranmadi
+I4210112471,01dzn5f42,Istanbul University-Cerrahpaşa,Istanbul,devlet_veya_belirtilmedi,iuc.edu.tr,29002,337298,taranmadi,—,acik_kayit_taranmadi
+I188740104,02v9bqx10,Başkent University,Ankara,vakif,baskent.edu.tr,24041,329073,taranmadi,—,acik_kayit_taranmadi
+I16748637,053f2w588,Manisa Celal Bayar University,Manisa,devlet_veya_belirtilmedi,mcbu.edu.tr,24033,305387,taranmadi,—,acik_kayit_taranmadi
+I118567650,041jyzp61,Van Yüzüncü Yıl Üniversitesi,Van,devlet_veya_belirtilmedi,yyu.edu.tr,29478,303748,taranmadi,—,acik_kayit_taranmadi
+I238144855,01rpe9k96,Tokat Gaziosmanpaşa Üniversitesi,Tokat Province,devlet_veya_belirtilmedi,gop.edu.tr,17477,303582,taranmadi,—,acik_kayit_taranmadi
+I13236232,03ewx7v96,TOBB University of Economics and Technology,Ankara,vakif,etu.edu.tr,7609,300014,taranmadi,—,acik_kayit_taranmadi
+I115953327,05rsv8p09,Çanakkale Onsekiz Mart Üniversitesi,Çanakkale,devlet_veya_belirtilmedi,comu.edu.tr,29017,288826,taranmadi,—,acik_kayit_taranmadi
+I123466251,0257dtg16,Dicle University,Diyarbakır,devlet_veya_belirtilmedi,dicle.edu.tr,20838,279635,taranmadi,—,acik_kayit_taranmadi
+I76806599,03n7yzv56,Adnan Menderes University,Aydin,devlet_veya_belirtilmedi,adu.edu.tr,23470,272150,taranmadi,—,acik_kayit_taranmadi
+I76973811,01x1kqx83,Bolu Abant İzzet Baysal University,Bolu,devlet_veya_belirtilmedi,ibu.edu.tr,16826,259407,taranmadi,—,acik_kayit_taranmadi
+I128277893,00yze4d93,Bahçeşehir University,Istanbul,vakif,bau.edu.tr,12106,258792,taranmadi,—,acik_kayit_taranmadi
+I4210107659,013s3zh21,Necmettin Erbakan University,Konya,devlet_veya_belirtilmedi,erbakan.edu.tr,23409,253342,taranmadi,—,acik_kayit_taranmadi
+I12387023,00xa0xn82,Trakya University,Edirne,devlet_veya_belirtilmedi,trakya.edu.tr,24251,245760,taranmadi,—,acik_kayit_taranmadi
+I52407163,03a1crh56,Afyon Kocatepe University,Afyonkarahisar,devlet_veya_belirtilmedi,aku.edu.tr,21542,242719,taranmadi,—,acik_kayit_taranmadi
+I80538482,057qfs197,Harran University,Sanliurfa,devlet_veya_belirtilmedi,harran.edu.tr,16214,240960,taranmadi,—,acik_kayit_taranmadi
+I79946792,05n2cz176,Muğla University,Muğla,devlet_veya_belirtilmedi,mu.edu.tr,17837,237700,taranmadi,—,acik_kayit_taranmadi
+I45642913,01zhwwf82,Kırıkkale University,Kırıkkale,devlet_veya_belirtilmedi,kku.edu.tr,16412,229097,taranmadi,—,acik_kayit_taranmadi
+I46000314,056hcgc41,Mustafa Kemal University,Antakya,devlet_veya_belirtilmedi,mku.edu.tr,16441,227932,taranmadi,—,acik_kayit_taranmadi
+I100072489,025mx2575,Yeditepe University,Istanbul,vakif,yeditepe.edu.tr,11870,223529,taranmadi,—,acik_kayit_taranmadi
+I120217413,03stptj97,Izmir Institute of Technology,Izmir,devlet_veya_belirtilmedi,iyte.edu.tr,12079,223114,taranmadi,—,acik_kayit_taranmadi
+I54001450,04175wc52,Düzce Üniversitesi,Düzce,devlet_veya_belirtilmedi,duzce.edu.tr,18194,219406,taranmadi,—,acik_kayit_taranmadi
+I46017,03gn5cg19,Kahramanmaraş Sütçü İmam University,Kahramanmaraş,devlet_veya_belirtilmedi,ksu.edu.tr,16342,215926,taranmadi,—,acik_kayit_taranmadi
+I3017902709,01dvabv26,Zonguldak Bülent Ecevit University,Zonguldak,devlet_veya_belirtilmedi,w3.beun.edu.tr,14272,212891,taranmadi,—,acik_kayit_taranmadi
+I198265615,03ejnre35,Niğde Ömer Halisdemir Üniversitesi,Niğde,devlet_veya_belirtilmedi,ohu.edu.tr,15652,207807,taranmadi,—,acik_kayit_taranmadi
+I57913696,05j1qpr59,Istanbul Medeniyet University,Istanbul,devlet_veya_belirtilmedi,medeniyet.edu.tr,14049,200417,taranmadi,—,acik_kayit_taranmadi
+I179948855,00qsyw664,Istanbul Aydın University,Istanbul,vakif,aydin.edu.tr,11436,200171,taranmadi,—,acik_kayit_taranmadi
+I173761726,04wy7gp54,Karabük University,Karabük,devlet_veya_belirtilmedi,karabuk.edu.tr,14476,189011,taranmadi,—,acik_kayit_taranmadi
+I115600380,02tv7db43,Balıkesir University,Balıkesir,devlet_veya_belirtilmedi,balikesir.edu.tr,14189,185077,taranmadi,—,acik_kayit_taranmadi
+I161597582,0468j1635,Recep Tayyip Erdoğan University,Rize,devlet_veya_belirtilmedi,erdogan.edu.tr,17068,184963,taranmadi,—,acik_kayit_taranmadi
+I4210150808,05ryemn72,Ankara Yıldırım Beyazıt University,Ankara,devlet_veya_belirtilmedi,aybu.edu.tr,22748,182286,taranmadi,—,acik_kayit_taranmadi
+I198587356,02s4gkg68,Adıyaman University,Adıyaman,devlet_veya_belirtilmedi,adiyaman.edu.tr,10894,179974,taranmadi,—,acik_kayit_taranmadi
+I3125470973,037jwzz50,Istanbul Medipol University,Istanbul,vakif,medipol.edu.tr,18417,179401,taranmadi,—,acik_kayit_taranmadi
+I250383648,024nx4843,Izmir Kâtip Çelebi University,Izmir,devlet_veya_belirtilmedi,ikcu.edu.tr,15971,179302,taranmadi,—,acik_kayit_taranmadi
+I176037994,02h1e8605,Erzincan Binali Yıldırım University,Erzincan,devlet_veya_belirtilmedi,ebyu.edu.tr,13445,175750,taranmadi,—,acik_kayit_taranmadi
+I118036225,04pm4x478,Istanbul Bilgi University,Istanbul,vakif,bilgi.edu.tr,7270,172639,taranmadi,—,acik_kayit_taranmadi
+I3018710136,03jtrja12,Kütahya Dumlupınar Üniversitesi,Kütahya,devlet_veya_belirtilmedi,dpu.edu.tr,11018,172142,taranmadi,—,acik_kayit_taranmadi
+I129994210,0272rjm42,Doğuş University,Istanbul,vakif,dogus.edu.tr,5287,167832,taranmadi,—,acik_kayit_taranmadi
+I164120614,04e9czp26,Mimar Sinan Güzel Sanatlar Üniversitesi,Istanbul,devlet_veya_belirtilmedi,msgsu.edu.tr,7230,165352,taranmadi,—,acik_kayit_taranmadi
+I135987583,04v302n28,Kafkas University,Kars,devlet_veya_belirtilmedi,kafkas.edu.tr,10958,164520,taranmadi,—,acik_kayit_taranmadi
+I106245021,056wqre19,Çankaya University,Ankara,vakif,cankaya.edu.tr,6078,157922,taranmadi,—,acik_kayit_taranmadi
+I2799303410,04qvdf239,Yozgat Bozok Üniversitesi,Yozgat,devlet_veya_belirtilmedi,bozok.edu.tr,12957,149717,taranmadi,—,acik_kayit_taranmadi
+I121596126,026db3d50,Aksaray University,Aksaray,devlet_veya_belirtilmedi,aksaray.edu.tr,11164,144769,taranmadi,—,acik_kayit_taranmadi
+I254571519,03te4vd35,Bartin University,Bartın,devlet_veya_belirtilmedi,w3.bartin.edu.tr,10839,143978,taranmadi,—,acik_kayit_taranmadi
+I148202161,05szaq822,Giresun University,Giresun,devlet_veya_belirtilmedi,giresun.edu.tr,11865,140852,taranmadi,—,acik_kayit_taranmadi
+I125454184,01a0mk874,Tekirdağ Namık Kemal University,Tekirdağ,devlet_veya_belirtilmedi,nku.edu.tr,12036,135119,taranmadi,—,acik_kayit_taranmadi
+I322491407,01rp2a061,Acıbadem University,Istanbul,vakif,acibadem.edu.tr,12175,133885,taranmadi,—,acik_kayit_taranmadi
+I3125175737,04z60tq39,Bezmiâlem Vakıf Üniversitesi,Istanbul,vakif,bezmialem.edu.tr,9660,133686,taranmadi,—,acik_kayit_taranmadi
+I147699246,03hx84x94,Bingöl University,Bingöl,devlet_veya_belirtilmedi,bingol.edu.tr,8792,132450,taranmadi,—,acik_kayit_taranmadi
+I45542416,04pd3v454,Atilim University,Ankara,vakif,atilim.edu.tr,6789,128909,taranmadi,—,acik_kayit_taranmadi
+I46464968,037vvf096,Karamanoğlu Mehmetbey University,Karaman,devlet_veya_belirtilmedi,kmu.edu.tr,10311,128599,taranmadi,—,acik_kayit_taranmadi
+I98905743,015scty35,Kastamonu University,Kastamonu,devlet_veya_belirtilmedi,kastamonu.edu.tr,11473,124392,taranmadi,—,acik_kayit_taranmadi
+I54515432,04xk0dc21,Burdur Mehmet Akif Ersoy Üniversitesi,Burdur,devlet_veya_belirtilmedi,mehmetakif.edu.tr,11378,119788,taranmadi,—,acik_kayit_taranmadi
+I204483917,05rrfpt58,Ahi Evran University,Kırşehir,devlet_veya_belirtilmedi,ahievran.edu.tr,10683,118333,taranmadi,—,acik_kayit_taranmadi
+I204585392,05es91y67,Usak University,Uşak,devlet_veya_belirtilmedi,usak.edu.tr,11998,115885,taranmadi,—,acik_kayit_taranmadi
+I32462889,02wbrth70,Fatih University,Istanbul,devlet_veya_belirtilmedi,fatih.edu.tr,4018,105971,taranmadi,—,acik_kayit_taranmadi
+I1281109512,019jds967,Nevşehir Hacı Bektaş Veli University,Nevşehir,devlet_veya_belirtilmedi,nevsehir.edu.tr,8231,105723,taranmadi,—,acik_kayit_taranmadi
+I76257594,004ah3r71,Sinop University,Sinop,devlet_veya_belirtilmedi,sinop.edu.tr,7515,104674,taranmadi,—,acik_kayit_taranmadi
+I4210091267,0188hvh39,İstanbul Gelişim Üniversitesi,Istanbul,vakif,gelisim.edu.tr,10460,101067,taranmadi,—,acik_kayit_taranmadi
+I2799360972,01x8m3269,Hitit Üniversitesi,Çorum,devlet_veya_belirtilmedi,hitit.edu.tr,11383,100239,taranmadi,—,acik_kayit_taranmadi
+I149717392,05ptwtz25,Siirt Üniversitesi,Siirt,devlet_veya_belirtilmedi,siirt.edu.tr,8013,100233,taranmadi,—,acik_kayit_taranmadi
+I64957398,04r0hn449,Ordu University,Ordu,devlet_veya_belirtilmedi,odu.edu.tr,10128,99043,taranmadi,—,acik_kayit_taranmadi
+I15059493,04hjr4202,İzmir University of Economics,Izmir,vakif,ieu.edu.tr,5620,98333,taranmadi,—,acik_kayit_taranmadi
+I59944920,00dz1eb96,Yaşar University,Izmir,vakif,yasar.edu.tr,4093,88211,taranmadi,—,acik_kayit_taranmadi
+I224962290,011y7xt38,Çankırı Karatekin University,Çankırı,devlet_veya_belirtilmedi,karatekin.edu.tr,7931,84844,taranmadi,—,acik_kayit_taranmadi
+I137265801,03h8sa373,Osmaniye Korkut Ata University,Osmaniye,devlet_veya_belirtilmedi,osmaniye.edu.tr,5874,80577,taranmadi,—,acik_kayit_taranmadi
+I32172342,00nt6ka44,Çağ University,Yenice,vakif,cag.edu.tr,2249,78905,taranmadi,—,acik_kayit_taranmadi
+I70387731,00sbx0y13,Amasya Üniversitesi,Amasya,devlet_veya_belirtilmedi,amasya.edu.tr,7631,75013,taranmadi,—,acik_kayit_taranmadi
+I8666313,03dcvf827,Beykent University,Istanbul,vakif,beykent.edu.tr,9596,74244,taranmadi,—,acik_kayit_taranmadi
+I140912994,009axq942,Muş Alparslan University,Muş,devlet_veya_belirtilmedi,alparslan.edu.tr,7072,71879,taranmadi,—,acik_kayit_taranmadi
+I64925351,05v0p1f11,Munzur University,Tunceli,devlet_veya_belirtilmedi,munzur.edu.tr,4687,71810,taranmadi,—,acik_kayit_taranmadi
+I307617284,054y2mb78,Ağrı İbrahim Çeçen University,Ağrı,devlet_veya_belirtilmedi,agri.edu.tr,5853,70841,taranmadi,—,acik_kayit_taranmadi
+I4210104933,01nkhmn89,Biruni University,Zeytinburnu,devlet_veya_belirtilmedi,en.biruni.edu.tr,7193,70141,taranmadi,—,acik_kayit_taranmadi
+I96268669,054d5vq03,Okan University,Istanbul,vakif,okan.edu.tr,5629,69328,taranmadi,—,acik_kayit_taranmadi
+I53210213,02v3kkq53,Istanbul Commerce University,Istanbul,vakif,ticaret.edu.tr,8339,67161,taranmadi,—,acik_kayit_taranmadi
+I282159120,04tah3159,İstanbul Nişantaşı Üniversitesi,Istanbul,vakif,nisantasi.edu.tr,4838,66294,taranmadi,—,acik_kayit_taranmadi
+I192257213,03rdpn141,Bursa Technical University,Bursa,devlet_veya_belirtilmedi,btu.edu.tr,6435,65931,taranmadi,—,acik_kayit_taranmadi
+I32481161,051tsqh55,Batman University,Batman,devlet_veya_belirtilmedi,batman.edu.tr,5455,65763,taranmadi,—,acik_kayit_taranmadi
+I40790370,01x18ax09,Yalova University,Çınarcık,devlet_veya_belirtilmedi,yalova.edu.tr,5507,65751,taranmadi,—,acik_kayit_taranmadi
+I4210155859,052nzqz14,İskenderun Technical University,İskenderun,devlet_veya_belirtilmedi,iste.edu.tr,4435,65571,taranmadi,—,acik_kayit_taranmadi
+I95293974,00zdyy359,Abdullah Gül University,Kayseri,devlet_veya_belirtilmedi,agu.edu.tr,2797,64817,taranmadi,—,acik_kayit_taranmadi
+I4210091955,00gcgqv39,Eskisehir Technical University,Eskişehir,devlet_veya_belirtilmedi,eskisehir.edu.tr,6025,64097,taranmadi,—,acik_kayit_taranmadi
+I140940799,050ed7z50,Bayburt University,Bayburt,devlet_veya_belirtilmedi,bayburt.edu.tr,5919,62269,taranmadi,—,acik_kayit_taranmadi
+I116528569,00t7bpe49,European University of Lefke,Mersin,devlet_veya_belirtilmedi,eul.edu.tr,3108,61890,taranmadi,—,acik_kayit_taranmadi
+I44457188,004dg2369,Maltepe University,Istanbul,vakif,maltepe.edu.tr,7638,61408,taranmadi,—,acik_kayit_taranmadi
+I140106629,02wcpmn42,Artvin Coruh University,Artvin,devlet_veya_belirtilmedi,artvin.edu.tr,5412,60757,taranmadi,—,acik_kayit_taranmadi
+I197185219,05jvrwv37,Istanbul Kültür University,Istanbul,vakif,iku.edu.tr,4878,59821,taranmadi,—,acik_kayit_taranmadi
+I4210153056,054341q84,KTO Karatay University,Konya,vakif,karatay.edu.tr,3298,58767,taranmadi,—,acik_kayit_taranmadi
+I4210117254,02s82rs08,Konya Technical University,Karatay,devlet_veya_belirtilmedi,ktun.edu.tr,4490,58519,taranmadi,—,acik_kayit_taranmadi
+I3133171086,02mtr7g38,Bandırma Onyedi Eylül University,Bandırma,devlet_veya_belirtilmedi,bandirma.edu.tr,5997,58081,taranmadi,—,acik_kayit_taranmadi
+I264262938,00jb0e673,Kırklareli University,Kırklareli,devlet_veya_belirtilmedi,klu.edu.tr,6632,57379,taranmadi,—,acik_kayit_taranmadi
+I4210098942,010t24d82,Milli Savunma Üniversitesi,Istanbul,devlet_veya_belirtilmedi,msu.edu.tr,3623,57287,taranmadi,—,acik_kayit_taranmadi
+I4210154391,054g2pw49,Hasan Kalyoncu University,Gaziantep,vakif,hku.edu.tr,5712,56448,taranmadi,—,acik_kayit_taranmadi
+I50379099,013z3yn41,Adana Science and Technology University,Adana,devlet_veya_belirtilmedi,atu.edu.tr,4173,56447,taranmadi,—,acik_kayit_taranmadi
+I1281256770,02dzjmc73,Üsküdar University,Üsküdar,vakif,uskudar.edu.tr,5148,55826,taranmadi,—,acik_kayit_taranmadi
+I101840525,02eq60031,Piri Reis University,Istanbul,vakif,pirireis.edu.tr,1952,54264,taranmadi,—,acik_kayit_taranmadi
+I42317466,0145w8333,Altınbaş University,Istanbul,vakif,altinbas.edu.tr,4330,53111,taranmadi,—,acik_kayit_taranmadi
+I265519392,038pb1155,Erzurum Technical University,Erzurum,devlet_veya_belirtilmedi,erzurum.edu.tr,4544,52379,taranmadi,—,acik_kayit_taranmadi
+I4210151619,048b6qs33,Kilis 7 Aralık University,Kilis,devlet_veya_belirtilmedi,kilis.edu.tr,4077,51865,taranmadi,—,acik_kayit_taranmadi
+I4210118295,02hmy9x20,Isparta University of Applied Sciences,Isparta,devlet_veya_belirtilmedi,isparta.edu.tr,7825,50262,taranmadi,—,acik_kayit_taranmadi
+I123758333,00xvwpq40,İstanbul Sabahattin Zaim Üniversitesi,Istanbul,devlet_veya_belirtilmedi,izu.edu.tr,4266,47505,taranmadi,—,acik_kayit_taranmadi
+I41055640,00mm4ys28,Bitlis Eren University,Bitlis,devlet_veya_belirtilmedi,beu.edu.tr,5311,46768,taranmadi,—,acik_kayit_taranmadi
+I167138147,023m35461,Istanbul Bilim University,Istanbul,devlet_veya_belirtilmedi,istanbulbilim.edu.tr,2506,43411,taranmadi,—,acik_kayit_taranmadi
+I167234411,02j8k6t75,Işık University,Istanbul,vakif,isikun.edu.tr,3308,41991,taranmadi,—,acik_kayit_taranmadi
+I4387154643,01shwhq58,Sakarya Uygulamalı Bilimler Üniversitesi,Serdivan,devlet_veya_belirtilmedi,subu.edu.tr,5136,41875,taranmadi,—,acik_kayit_taranmadi
+I217764696,0396cd675,Mardin Artuklu University,Mardin,devlet_veya_belirtilmedi,artuklu.edu.tr,5653,41553,taranmadi,—,acik_kayit_taranmadi
+I3129222432,05mskc574,Ankara Hacı Bayram Veli University,Ankara,devlet_veya_belirtilmedi,hacibayram.edu.tr,11562,41434,taranmadi,—,acik_kayit_taranmadi
+I4387154021,01zxaph45,Alanya Alaaddin Keykubat Üniversitesi,Alanya,devlet_veya_belirtilmedi,alanya.edu.tr,5209,41426,taranmadi,—,acik_kayit_taranmadi
+I240986617,01fcvkv23,Şırnak University,Şırnak,devlet_veya_belirtilmedi,sirnak.edu.tr,2860,37281,taranmadi,—,acik_kayit_taranmadi
+I133229071,042ejbk14,Ardahan University,Ardahan,devlet_veya_belirtilmedi,ardahan.edu.tr,3055,37004,taranmadi,—,acik_kayit_taranmadi
+I4210098488,00yeyhb94,Antalya Bilim Üniversitesi,Döşemealtı,vakif,antalya.edu.tr,2491,36866,taranmadi,—,acik_kayit_taranmadi
+I4210115931,02brte405,Samsun University,Samsun,devlet_veya_belirtilmedi,samsun.edu.tr,4077,34991,taranmadi,—,acik_kayit_taranmadi
+I50627504,03natay60,Istanbul Arel University,Büyükçekmece,vakif,arel.edu.tr,3508,34344,taranmadi,—,acik_kayit_taranmadi
+I25010766,022xhck05,Haliç University,Istanbul,vakif,halic.edu.tr,3488,33823,taranmadi,—,acik_kayit_taranmadi
+I4210115299,0285rh439,TED University,Ankara,vakif,tedu.edu.tr,3407,33635,taranmadi,—,acik_kayit_taranmadi
+I4210132115,0397szj42,Tarsus University,Tarsus,devlet_veya_belirtilmedi,tarsus.edu.tr,3328,32183,taranmadi,—,acik_kayit_taranmadi
+I4387152504,017v96566,Bakırçay Üniversitesi,Izmir,devlet_veya_belirtilmedi,bakircay.edu.tr,4308,31566,taranmadi,—,acik_kayit_taranmadi
+I4210110665,01v2xem26,Malatya Turgut Özal Üniversitesi,Battalgazi,devlet_veya_belirtilmedi,ozal.edu.tr,4440,31532,taranmadi,—,acik_kayit_taranmadi
+I4387152860,04mmwq306,Trabzon University,Trabzon,devlet_veya_belirtilmedi,trabzon.edu.tr,3781,30819,taranmadi,—,acik_kayit_taranmadi
+I157637111,05syseh24,Naval Academy,Istanbul,devlet_veya_belirtilmedi,dho.msu.edu.tr,1254,29867,taranmadi,—,acik_kayit_taranmadi
+I165891364,04dj8ng22,Ufuk University,Ankara,devlet_veya_belirtilmedi,www2.ufuk.edu.tr,2759,29627,taranmadi,—,acik_kayit_taranmadi
+I160534799,00nddb461,Hakkari University,Hakkâri,devlet_veya_belirtilmedi,hakkari.edu.tr,2863,26547,taranmadi,—,acik_kayit_taranmadi
+I13419840,020ddy191,Istanbul Şehir University,Istanbul,devlet_veya_belirtilmedi,sehir.edu.tr,865,26027,taranmadi,—,acik_kayit_taranmadi
+I4387154896,04c152q53,İzmir Demokrasi Üniversitesi,Izmir,devlet_veya_belirtilmedi,idu.edu.tr,3969,25023,taranmadi,—,acik_kayit_taranmadi
+I311431067,04z33a802,Istanbul Yeni Yüzyıl University,Istanbul,devlet_veya_belirtilmedi,yeniyuzyil.edu.tr,3637,22695,taranmadi,—,acik_kayit_taranmadi
+I4210146544,04mma4681,Fatih Sultan Mehmet Waqf University,Istanbul,vakif,fsm.edu.tr,4180,22445,taranmadi,—,acik_kayit_taranmadi
+I4387154071,00sfg6g55,Afyonkarahisar Sağlık Bilimleri Üniversitesi,Afyonkarahisar,devlet_veya_belirtilmedi,afsu.edu.tr,3748,21519,taranmadi,—,acik_kayit_taranmadi
+I4387154747,005zfy155,Kayseri Üniversitesi,Kayseri,devlet_veya_belirtilmedi,kayseri.edu.tr,2524,20835,taranmadi,—,acik_kayit_taranmadi
+I4210101260,017bbc354,Türkisch-Deutsche Universität,Istanbul,devlet_veya_belirtilmedi,tau.edu.tr,1618,20571,taranmadi,—,acik_kayit_taranmadi
+I6573832,03r7b1f79,Turgut Özal University,Ankara,devlet_veya_belirtilmedi,turgutozal.edu.tr,1787,20553,taranmadi,—,acik_kayit_taranmadi
+I132257509,013h3xr51,Izmir University,Izmir,devlet_veya_belirtilmedi,izmir.edu.tr,1575,20511,taranmadi,—,acik_kayit_taranmadi
+I4387156457,01fxqs415,Kutahya Saglik Bilimleri Universitesi,Kütahya,devlet_veya_belirtilmedi,ksbu.edu.tr,3839,18804,taranmadi,—,acik_kayit_taranmadi
+I4210145505,055p14r26,University of Turkish Aeronautical Association,Ankara,devlet_veya_belirtilmedi,thk.edu.tr,1105,18388,taranmadi,—,acik_kayit_taranmadi
+I2801662971,025y36b60,Ankara Sosyal Bilimler Üniversitesi,Ankara,devlet_veya_belirtilmedi,asbu.edu.tr,2930,18270,taranmadi,—,acik_kayit_taranmadi
+I94871006,058ya6669,Turkish Military Academy,Ankara,devlet_veya_belirtilmedi,kho.edu.tr,875,17794,taranmadi,—,acik_kayit_taranmadi
+I4387152971,01c9cnw16,Ankara Medipol Üniversitesi,Ankara,devlet_veya_belirtilmedi,ankaramedipol.edu.tr,2357,17105,taranmadi,—,acik_kayit_taranmadi
+I4210138939,04fbjgg20,Yüksek İhtisas Üniversitesi,Ankara,devlet_veya_belirtilmedi,yuksekihtisas.edu.tr,1483,16636,taranmadi,—,acik_kayit_taranmadi
+I2799958217,02zcjqq51,Konya Food and Agriculture University,Konya,devlet_veya_belirtilmedi,gidatarim.edu.tr,816,16563,taranmadi,—,acik_kayit_taranmadi
+I99312532,01psaa030,Turkish Air Force Academy,Istanbul,devlet_veya_belirtilmedi,hho.edu.tr,1083,16457,taranmadi,—,acik_kayit_taranmadi
+I4210161067,05msvfx67,Gedik University,Istanbul,devlet_veya_belirtilmedi,ww3.gedik.edu.tr,2166,16258,taranmadi,—,acik_kayit_taranmadi
+I4210139404,04v8ap992,Lokman Hekim Üniversitesi,Ankara,vakif,lokmanhekim.edu.tr,2805,16114,taranmadi,—,acik_kayit_taranmadi
+I1301968116,05jz51y94,MEF University,Istanbul,vakif,mef.edu.tr,1389,15866,taranmadi,—,acik_kayit_taranmadi
+I264664839,052zrr036,Canik Başarı University,Samsun,devlet_veya_belirtilmedi,basari.edu.tr,220,15164,taranmadi,—,acik_kayit_taranmadi
+I4210155103,049xhb141,Ostim Technical University,Ankara,vakif,ostimteknik.edu.tr,1962,14168,taranmadi,—,acik_kayit_taranmadi
+I164633055,03nx1r778,Zirve University,Gaziantep,devlet_veya_belirtilmedi,zirve.edu.tr,628,13707,taranmadi,—,acik_kayit_taranmadi
+I4387154028,05s32j989,Sivas Bilim ve Teknoloji Üniversitesi,Sivas,devlet_veya_belirtilmedi,sivas.edu.tr,1536,13265,taranmadi,—,acik_kayit_taranmadi
+I334480368,03gdf8x58,Şifa University,Izmir,devlet_veya_belirtilmedi,en.sifa.edu.tr,749,12611,taranmadi,—,acik_kayit_taranmadi
+I4387152122,04nvpy675,Gaziantep İslam Bilim ve Teknoloji Üniversitesi,Gaziantep,devlet_veya_belirtilmedi,gibtu.edu.tr,1724,12272,taranmadi,—,acik_kayit_taranmadi
+I3129561438,00zv6rh96,Mevlana University,Selçuklu,devlet_veya_belirtilmedi,mevlana.edu.tr,671,11262,taranmadi,—,acik_kayit_taranmadi
+I12685407,040zce739,Toros University,Mersin,vakif,toros.edu.tr,1294,10685,taranmadi,—,acik_kayit_taranmadi
+I149028718,0251p9z15,Gediz University,Izmir,devlet_veya_belirtilmedi,—,396,10279,taranmadi,—,acik_kayit_taranmadi
+I2802529618,00g241p78,Istanbul Topkapi University,Istanbul,vakif,topkapi.edu.tr,1663,9323,taranmadi,—,acik_kayit_taranmadi
+I3132082138,05wasnw28,Meliksah University,Kayseri,devlet_veya_belirtilmedi,meliksah.edu.tr,265,9309,taranmadi,—,acik_kayit_taranmadi
+I4387153143,02jqzm779,Atlas Üniversitesi,Istanbul,vakif,atlas.edu.tr,2620,8790,taranmadi,—,acik_kayit_taranmadi
+I3132756774,00xf89h18,Fenerbahçe University,Istanbul,devlet_veya_belirtilmedi,fbu.edu.tr,1656,8166,taranmadi,—,acik_kayit_taranmadi
+I2801336597,030xrqd09,Nuh Naci Yazgan University,Kayseri,devlet_veya_belirtilmedi,nny.edu.tr,1065,8029,taranmadi,—,acik_kayit_taranmadi
+I4387153443,03q8sby79,İstanbul Esenyurt Üniversitesi,Istanbul,vakif,esenyurt.edu.tr,1483,7923,taranmadi,—,acik_kayit_taranmadi
+I4387156072,022ge7714,Istiklal University of Science and Technology,Kahramanmaraş,devlet_veya_belirtilmedi,istiklal.edu.tr,972,7769,taranmadi,—,acik_kayit_taranmadi
+I1329879541,00pv8s374,Avrasya University,Trabzon,vakif,avrasya.edu.tr,1092,7733,taranmadi,—,acik_kayit_taranmadi
+I4210135744,04a94ee43,Sanko University,Gaziantep,devlet_veya_belirtilmedi,english.sanko.edu.tr,1148,7687,taranmadi,—,acik_kayit_taranmadi
+I4210108073,01zx17h33,Cappadocia University,Ürgüp,vakif,kapadokya.edu.tr,1432,7639,taranmadi,—,acik_kayit_taranmadi
+I4210109286,01w9wgg77,Istanbul Kent University,Istanbul,vakif,kent.edu.tr,1747,7192,taranmadi,—,acik_kayit_taranmadi
+I4387153344,008rwr521,Istanbul Health and Technology University,Istanbul,devlet_veya_belirtilmedi,istun.edu.tr,1397,7070,taranmadi,—,acik_kayit_taranmadi
+I4210104389,014bh1q35,Istanbul 29 Mayis University,Istanbul,devlet_veya_belirtilmedi,29mayis.edu.tr,1338,5973,taranmadi,—,acik_kayit_taranmadi
+I181033969,03p6h3k49,Police Academy,Ankara,devlet_veya_belirtilmedi,pa.edu.tr,867,5556,taranmadi,—,acik_kayit_taranmadi
+I4387154963,05av6y173,TC İstanbul Rumeli Üniversitesi,Istanbul,vakif,rumeli.edu.tr,944,5532,taranmadi,—,acik_kayit_taranmadi
+I4210112365,01wmq0x68,Beykoz Üniversitesi,Istanbul,devlet_veya_belirtilmedi,beykoz.edu.tr,771,5216,taranmadi,—,acik_kayit_taranmadi
+I4210116999,02sbnnp08,Alanya University,Alanya,devlet_veya_belirtilmedi,alanyauniversity.edu.tr,588,4211,taranmadi,—,acik_kayit_taranmadi
+I4387152199,041vwqc20,Ankara Bilim Üniversitesi,Çankaya,devlet_veya_belirtilmedi,ankarabilim.edu.tr,464,4052,taranmadi,—,acik_kayit_taranmadi
+I4387156134,04tbgt398,Jandarma ve Sahil Güvenlik Akademisi,Ankara,devlet_veya_belirtilmedi,jsga.edu.tr,662,3378,taranmadi,—,acik_kayit_taranmadi
+I4387152873,04a7vn235,İzmir Tınaztepe Üniversitesi,Izmir,devlet_veya_belirtilmedi,tinaztepe.edu.tr,825,3340,taranmadi,—,acik_kayit_taranmadi
+I4210105856,01n3nvq33,Ipek University,Ankara,devlet_veya_belirtilmedi,ipek.edu.tr,115,3170,taranmadi,—,acik_kayit_taranmadi
+I4405260540,03xe1kn47,SBÜ Beyhekim Training and Research Hospital,Konya,devlet_veya_belirtilmedi,konyabeyhekimeah.saglik.gov.tr,566,2934,taranmadi,—,acik_kayit_taranmadi
+I4210160108,05hez5t42,Süleyman Şah University,Istanbul,devlet_veya_belirtilmedi,ssu.edu.tr,114,2907,taranmadi,—,acik_kayit_taranmadi
+I3003364,04zvnyb42,Bursa Orhangazi University,Bursa,devlet_veya_belirtilmedi,bou.edu.tr,208,2815,taranmadi,—,acik_kayit_taranmadi
+I4210151063,05g59tn70,İzmir Kavram Meslek Yüksekokulu,Izmir,devlet_veya_belirtilmedi,kavram.edu.tr,388,2552,taranmadi,—,acik_kayit_taranmadi
+I4387153358,05cv8rb65,Kıbrıs Sağlık ve Toplum Bilimleri Üniversitesi,Mersin,devlet_veya_belirtilmedi,kstu.edu.tr,433,2188,taranmadi,—,acik_kayit_taranmadi
+I4387155008,016dcc221,Kocaeli Sağlık ve Teknoloji Üniversitesi,Başiskele,devlet_veya_belirtilmedi,kocaelisaglik.edu.tr,533,1989,taranmadi,—,acik_kayit_taranmadi
+I4387154678,02260en58,Antalya Belek Üni̇versi̇tesi̇,Antalya,devlet_veya_belirtilmedi,belek.edu.tr,379,1954,taranmadi,—,acik_kayit_taranmadi
+I4387152615,01khqgw87,İstanbul Galata Üniversitesi,Istanbul,devlet_veya_belirtilmedi,galata.edu.tr,440,1880,taranmadi,—,acik_kayit_taranmadi
+I4210160827,0575w8109,British Institute at Ankara,Ankara,devlet_veya_belirtilmedi,biaa.ac.uk,128,1784,taranmadi,—,acik_kayit_taranmadi
+I4387154996,05khk0h97,Mudanya Üniversitesi,Mudanya,vakif,mudanya.edu.tr,395,1408,taranmadi,—,acik_kayit_taranmadi
+I4405255026,02h5t6n73,Istanbul Provincial Directorate of National Education,Istanbul,devlet_veya_belirtilmedi,istanbul.meb.gov.tr,120,1087,taranmadi,—,acik_kayit_taranmadi
+I4210097416,00sdn4d17,İstanbul Sisli Meslek Yüksekokulu,Şişli,devlet_veya_belirtilmedi,sisli.edu.tr,154,957,taranmadi,—,acik_kayit_taranmadi
+I4387154215,03470g923,Ankara Müzik ve Güzel Sanatlar Üniversitesi,Ankara,devlet_veya_belirtilmedi,mgu.edu.tr,341,691,taranmadi,—,acik_kayit_taranmadi
+I4405289034,01bbg2335,Türk-Japon Bilim ve Teknoloji Üniversitesi,Ankara,devlet_veya_belirtilmedi,tju.edu.tr,25,410,taranmadi,—,acik_kayit_taranmadi
+I4210140666,04m9ftx85,Istanbul Foundation for Research and Education,Istanbul,devlet_veya_belirtilmedi,isar.org.tr,18,322,taranmadi,—,acik_kayit_taranmadi
+I4405254076,01cqkb585,Ataşehir Adıgüzel Meslek Yüksekokulu,Istanbul,devlet_veya_belirtilmedi,adiguzel.edu.tr,50,287,taranmadi,—,acik_kayit_taranmadi
+I4405259135,01sv01k86,iFACE Academy,Istanbul,devlet_veya_belirtilmedi,ifaceacademy.org,81,242,taranmadi,—,acik_kayit_taranmadi
+I4387152459,04axc5d15,Yurtdışı Türkler ve Akraba Topluluklar Başkanlığı,Ankara,devlet_veya_belirtilmedi,ytb.gov.tr,34,139,taranmadi,—,acik_kayit_taranmadi
+I4405266025,04shwsh05,Ankara Üniversitesi Deniz Hukuku Ulusal Araştırma Merkezi,Ankara,devlet_veya_belirtilmedi,dehukam.org,14,132,taranmadi,—,acik_kayit_taranmadi
+I4387153811,02hx3mp62,Anka Teknoloji Üniversitesi,Ankara,devlet_veya_belirtilmedi,anka.edu.tr,8,110,taranmadi,—,acik_kayit_taranmadi
+I4210100448,012qd1w91,İstanbul Sağlık ve Sosyal Bilimler Meslek Yüksekokulu,Istanbul,devlet_veya_belirtilmedi,issb.edu.tr,11,105,taranmadi,—,acik_kayit_taranmadi
+I4405259384,025eawp88,İKSAD Institute,Ankara,devlet_veya_belirtilmedi,iksadinstitute.org,35,88,taranmadi,—,acik_kayit_taranmadi
+I4405254046,01bm50s04,Eskişehir Anadolu Lisesi,Eskişehir,devlet_veya_belirtilmedi,eskisehiranadolulisesi.meb.k12.tr,9,24,taranmadi,—,acik_kayit_taranmadi
+I4405283892,02fxn0h87,Kanuni University,Adana,devlet_veya_belirtilmedi,—,5,18,taranmadi,—,acik_kayit_taranmadi
+I4405283216,018jkav14,Kabataş Erkek Lisesi,Istanbul,devlet_veya_belirtilmedi,kabataserkeklisesi.meb.k12.tr,12,14,taranmadi,—,acik_kayit_taranmadi
+I4210101133,016kfbw71,MEF International School,Izmir,devlet_veya_belirtilmedi,mefizmir.ekspressweb.com,3,2,taranmadi,—,acik_kayit_taranmadi
+I4405282918,00p0afs59,Gazipaşa Fen Lisesi,Gazipaşa,devlet_veya_belirtilmedi,gazipasafenlisesi.meb.k12.tr,8,0,taranmadi,—,acik_kayit_taranmadi
