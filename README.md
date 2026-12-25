@@ -47,7 +47,8 @@
 - [Saha Rehberleri, Örnek Vakalar, A4 Kartlar, Atölyeler ve Uygulama Kitleri](#saha-rehberleri-örnek-vakalar-a4-kartlar-atölyeler-ve-uygulama-kitleri)
 - [Hukuki ve İdari Başvuru Çerçevesi (Mevzuat, Yargı Yolu ve Kritik Süreler)](#hukuki-ve-idari-başvuru-çerçevesi-mevzuat-yargı-yolu-ve-kritik-süreler)
 - [Uluslararası Standartlar ve Karşılaştırmalı Çerçeve](#uluslararası-standartlar-ve-karşılaştırmalı-çerçeve)
-- [Editoryal Görsel Galerisi (20 İllüstrasyon)](#editoryal-görsel-galerisi-20-illüstrasyon)
+- [Doğrulanmış Birincil Kaynaklardan Seçme Alıntılar ve Hukuki İlkeler](#doğrulanmış-birincil-kaynaklardan-seçme-alıntılar-ve-hukuki-ilkeler)
+- [Editoryal Görsel Galerisi (26 İllüstrasyon)](#editoryal-görsel-galerisi-26-illüstrasyon)
 - [Komut Satırı (CLI) Kullanım Rehberi ve Yerel Doğrulama](#komut-satırı-cli-kullanım-rehberi-ve-yerel-doğrulama)
 - [Depo Yapısı](#depo-yapısı)
 - [Yol Haritası](#yol-haritası)
@@ -84,7 +85,7 @@
 | **Rehber, Çözüm & Eğitim** | **7** rol rehberi + **7** yapısal çözüm protokolü + **5** kolaylaştırıcı atölye modülü + **6** kurumsal uygulama kiti |
 | **Şablon, Vaka & Hızlı Kart** | **14** dilekçe iskeleti + **12** yazılı teyit/sınır şablonu + **14** kurgusal vaka + **14** tek sayfalık A4 kart + **70** soruluk kaynak haritası |
 | **Başvuru & Sözlük** | **65** benzersiz kavramlık sözlük + **40** sık sorulan soru (`sozluk-ve-sss.md`) + `1981–2026` (**32** dönüm noktalı) zaman çizelgesi |
-| **Web Portalı & Stüdyolar** | **115** aranabilir statik sayfa (`docs/s/`, koyu/açık tema, okuma süresi, kod kopyalama, `/` arama kısayolu, PWA `v6`) + **11** özel web sayfası/stüdyo ([Protokol Stüdyosu](./docs/protokol-studyosu.html), [Kurum Kıyas](./docs/kurum-kiyas.html), [Açık Veri Gözlemevi](./docs/veri-gozlemevi.html) dahil) + **20** editoryal görsel (`17` `.jpg` + `3` `.svg`) |
+| **Web Portalı & Stüdyolar** | **116** aranabilir statik sayfa (`docs/s/`, koyu/açık tema, okuma süresi, kod kopyalama, `/` arama kısayolu, PWA `v7`) + **11** özel web sayfası/stüdyo ([Protokol Stüdyosu](./docs/protokol-studyosu.html), [Kurum Kıyas](./docs/kurum-kiyas.html), [Açık Veri Gözlemevi](./docs/veri-gozlemevi.html) dahil) + **26** editoryal görsel (`18` Nano Banana `.jpg` + `8` `.svg`) |
 | **Kalite Güvencesi & CI** | **69/69** sıfır bağımlılıklı `unittest` testi + `kontroller.py` (6/6) + `veri_ozetleyici.py` (8 CSV) + `protokol_uretici.py` + `dosya_hazirlik_denetleyici.py` + `seffaflik_raporu_dogrulayici.py` + haftalık harici URL sağlık denetimi |
 
 ---
@@ -357,12 +358,51 @@ Ayrıntılı rehberler: [Başvuru Yol Haritası](./hukuki-ve-idari-rehber/basvur
 
 ---
 
-## Editoryal Görsel Galerisi (20 İllüstrasyon)
+## Doğrulanmış Birincil Kaynaklardan Seçme Alıntılar ve Hukuki İlkeler
+
+![Yargı içtihatları ve hukuki ilkeler illüstrasyonu](./gorseller/yargi-ictihat-ve-hukuki-ilkeler.svg)
+
+> **"Bu Kanunda sayılan ayrımcılık temellerine dayanılarak kişiyi işinden soğutmak, dışlamak, bıktırmak amacıyla kasıtlı olarak yapılan eylemler."**
+> — *`6701` sayılı TİHEK Kanunu, m. 2/1-g*
+
+> **"Psikolojik tacizle mücadele öncelikle işveren ve yöneticilerin sorumluluğundadır; risklerin gözetilerek önleyici ve koruyucu politikalar geliştirilmesi ve gizlilik içinde ivedilikle inceleme yürütülmesi esastır."**
+> — *`2025/3` sayılı Cumhurbaşkanlığı Genelgesi (`6 Mart 2025`, RG `32833`)*
+
+> **"Psikolojik taciz iddialarında olayların tek tek değil bütüncül ve kümülatif biçimde değerlendirilmesi gerekir; kamusal makamlar sistematik yıldırma iddialarına karşı kayıtsız kalamaz."**
+> — *AYM, Zülküf Kılıç (`2018/27032`, `14/09/2022`, RG `31980` — Anayasa m. 17 oy birliğiyle ihlal)*
+
+> **"İşyerinde mobbing iddialarında işçiden şüpheden uzak, kesin deliller aranmaz; kuşku uyandıracak güçlü emarelerin sunulması hâlinde mobbingin gerçekleşmediğini ispat yükü işverene geçer."**
+> — *Yargıtay 22. HD, E. `2013/693`, K. `2013/30811` (`27.12.2013`)*
+
+> **"Olaylar tek tek ayrıştırılarak değil, bir bütün olarak mobbing ve ağır hizmet kusuru kapsamında tartışılmalıdır."**
+> — *Danıştay 8. Daire, E. `2012/5245`, K. `2018/3740` (`28.06.2018`)*
+
+> **"Vakıf üniversitesi akademik personelinin fesih ve buna bağlı tazminat/alacak uyuşmazlıklarında idari yargı (İdare Mahkemesi) görevlidir."**
+> — *Uyuşmazlık Mahkemesi, E. `2024/155`, K. `2024/413` (`07/10/2024`)*
+
+> **"Fairness, equity, and respect" (*adalet, hakkaniyet ve saygı*) — Bağımsızlık, Tarafsızlık, Resmî Olmama (*no notice*) ve Gizlilik.**
+> — *IOA (International Ombuds Association), Code of Ethics & Standards of Practice (`2022`)*
+
+> **"Reliability, Honesty, Respect, and Accountability — ayrımcılık, dışlama, güç dengesizlikleri ve toksik araştırma ortamları bilimsel güvenilirliği ve veri bütünlüğünü bizzat zedeler."**
+> — *ALLEA, European Code of Conduct for Research Integrity (`2023`, DOI: `10.26356/ECOC`)*
+
+> **"n = 6.320 doktora öğrencisinin %21'i zorbalık (*bullying*) bildirmiş (faili bildirenlerde %48 danışman/PI); %36'sı anksiyete veya depresyon için yardım aramıştır."**
+> — *Nature Global PhD Survey (`2019`)*
+
+**Tüm 28 doğrulanmış alıntı bloğu için:** [kaynakca/dogrulanmis-alintilar-ve-hukuki-ilkeler.md](./kaynakca/dogrulanmis-alintilar-ve-hukuki-ilkeler.md)
+
+---
+
+## Editoryal Görsel Galerisi (26 İllüstrasyon)
 
 Depodaki tüm görseller **derin lacivert (`#0F172A`), deniz yeşili/teal (`#0D9488`), sıcak fildişi (`#F8FAFC`) ve kehribar (`#D97706`)** paletiyle, `16:9` geniş ekran ve **metin/logo içermeyen** mimari editoryal vektör tarzında `CC BY-SA 4.0` lisansıyla sunulmaktadır:
 
-- **17 Nano Banana (`.jpg`):** Hero, kök neden buzdağı, dört ilişki ekseni, suskunluk sarmalı, ombudsman pavyonu, şeffaf değerlendirme & eş-danışmanlık, 4 teraslı hukuki yol haritası, açık arşiv & kampüs iklimi, danışmanlık mutabakat köprüsü, açık veri & `k`-anonimlik, mevzuat & reform mimarisi, akademik etik & adil yazarlık, dijital sınırlar & YZ şeffaflığı, staj/klinik/saha köprüsü, misilleme karşıtı koruma kalkanı, küresel kampüs & çok dilli erişim, yıllık şeffaflık & saha verisi.
-- **3 Özel Vektör (`.svg`):** Rol rehberleri pusulası, 5D seyirci müdahalesi & dayanışma, disiplinler arası kampüs kesiti.
+- **18 Nano Banana (`.jpg`):** Hero, kök neden buzdağı, dört ilişki ekseni, suskunluk sarmalı, ombudsman pavyonu, şeffaf değerlendirme & eş-danışmanlık, 4 teraslı hukuki yol haritası, açık arşiv & kampüs iklimi, danışmanlık mutabakat köprüsü, açık veri & `k`-anonimlik, mevzuat & reform mimarisi, akademik etik & adil yazarlık, dijital sınırlar & YZ şeffaflığı, staj/klinik/saha köprüsü, misilleme karşıtı koruma kalkanı, küresel kampüs & çok dilli erişim, yıllık şeffaflık & saha verisi, **kurumsal olgunluk radarı (`v6.1`)**.
+- **8 Özel Vektör (`.svg`):** Rol rehberleri pusulası, 5D seyirci müdahalesi & dayanışma, disiplinler arası kampüs kesiti, **açık veri gözlemevi**, **protokol & CRediT stüdyosu**, **güvencesiz emek & sözleşme dengesi**, **yargı içtihatları & hukuki ilkeler**, **başvuru otopsisi & kanıt zinciri**.
+
+| [Kurumsal Olgunluk Radarı (Nano Banana)](./gorseller/kurumsal-olgunluk-radari.jpg) | [Açık Veri Gözlemevi (SVG)](./gorseller/acik-veri-gozlemevi.svg) | [Protokol & CRediT Stüdyosu (SVG)](./gorseller/protokol-ve-credit-studyosu.svg) |
+| :---: | :---: | :---: |
+| ![Kurumsal olgunluk radarı](./gorseller/kurumsal-olgunluk-radari.jpg) | ![Açık veri gözlemevi](./gorseller/acik-veri-gozlemevi.svg) | ![Protokol ve CRediT stüdyosu](./gorseller/protokol-ve-credit-studyosu.svg) |
 
 Tam önizleme ve eşleşme tablosu: [gorseller/README.md](./gorseller/README.md)
 
@@ -381,9 +421,16 @@ python -m http.server -d docs 8000
 ### 2. Günlük Kullanım Araçları (Dilekçe, İklim Anketi, Şeffaflık Doğrulama, Veri)
 
 ```bash
-# 11 şablonu listele ve örnek yer tutucularla yerel dilekçe üret
+# 14 şablonu listele ve örnek yer tutucularla yerel dilekçe üret
 python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --list
-python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --template 1 --sample
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py --template 13 --sample
+
+# CRediT (14 rol) + ICMJE etik denetimi, AAMC mutabakat ve Devlet/Vakıf yönergesi
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/protokol_uretici.py --type credit --sample --check-ethics
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/protokol_uretici.py --type mutabakat --sample
+
+# Başvuru dosyası hazırlık ve otopsi ön denetimi (+ PII taraması)
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dosya_hazirlik_denetleyici.py --sample --anonymize-check
 
 # İklim anketi CSV analizi (k>=10 birincil + ikincil bastırma, Cronbach alpha, IQR)
 python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/iklim_analiz.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv --format markdown
@@ -415,21 +462,21 @@ python -m unittest discover -s tests -v
 
 | Dizin | Özet |
 | :--- | :--- |
-| [docs/](./docs/README.md) | PWA `v4` web portalı, EN portal, dilekçe/iklim/süre stüdyoları, aranabilir 108 sayfalık `docs/s/` sitesi, karar ağacı, sınav ve çevrimdışı araç |
-| [arastirmalar/](./arastirmalar/README.md) | 15 doğrulanmış araştırma raporu ve `1981–2026` zaman çizelgesi |
+| [docs/](./docs/README.md) | PWA `v7` web portalı, EN portal, Protokol Stüdyosu, Kurum Kıyas, Açık Veri Gözlemevi, dilekçe/iklim/süre stüdyoları, aranabilir **116** sayfalık `docs/s/` sitesi, karar ağacı, **32** soruluk sınav ve çevrimdışı araç |
+| [arastirmalar/](./arastirmalar/README.md) | **17** doğrulanmış araştırma raporu ve `1981–2026` zaman çizelgesi |
 | [saha-istihbarati/](./saha-istihbarati/README.md) | 8 saha istihbaratı, resmî istatistik ve başvuru otopsisi raporu |
-| [veri-setleri/](./veri-setleri/README.md) | 2 doğrulanmış CSV veri seti ve `veri_ozetleyici.py` |
+| [veri-setleri/](./veri-setleri/README.md) | **8 CSV veri seti (680 satır)**, `acik_veri_cekici.py` ve `veri_ozetleyici.py` |
 | [vaka-taksonomisi/](./vaka-taksonomisi/README.md) | 4 ilişki ekseninde 30 anonim örüntü kodu (`OA`, `AA`, `AD`, `ID`) |
 | [kok-neden-analizi/](./kok-neden-analizi/makro-yapisal-faktorler.md) | Makro/mikro analizler, Ishikawa ve `R1–R3`/`B1–B2` sistem döngüleri |
 | [hukuki-ve-idari-rehber/](./hukuki-ve-idari-rehber/basvuru-yol-haritasi.md) | Başvuru yol haritası, statü bazlı mevzuat özeti ve delil/KVKK rehberi |
 | [cozum-tasarimlari/](./cozum-tasarimlari/ombudsmanlik-modeli.md) | 7 çözüm tasarımı: ombudsmanlık, eş-danışmanlık, rubrik, açık arşiv, topluluk kuralları, misilleme izleme ve staj/lab protokolü |
-| [araclar-ve-sablonlar/](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.md) | Yönerge, mutabakatlar, 11 dilekçe, 12 şablon, CLI ve doğrulama araçları |
+| [araclar-ve-sablonlar/](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.md) | Yönerge, mutabakatlar, **14** dilekçe, 12 şablon, **protokol/otopsi** CLI ve doğrulama araçları |
 | [rol-rehberleri/](./rol-rehberleri/README.md) | 7 rol bazlı saha rehberi (uluslararası ve özel idari/destek dahil) ve ilk 48 saat matrisi |
-| [uygulama-rehberleri/](./uygulama-rehberleri/README.md) | 5 uygulama kiti: Senato sunumu, 14 haftalık pilot, kulüp kiti, 0–180 gün kriz SOP'u ve yıllık şeffaflık raporu kılavuzu |
+| [uygulama-rehberleri/](./uygulama-rehberleri/README.md) | **6** uygulama kiti: Senato sunumu, 14 haftalık pilot, kulüp kiti, kriz SOP'u, yıllık şeffaflık raporu ve **etik araştırma ekibi/lab kiti** |
 | [egitim-ve-atolye/](./egitim-ve-atolye/README.md) | 5 kolaylaştırıcı atölye modülü (oryantasyon, 5D, mentorluk, tarafsız inceleme, dijital güvenlik/KVKK) |
-| [ornek-vaka-calismalari/](./ornek-vaka-calismalari/README.md) | 12 kurgusal, anonim, uçtan uca örnek vaka çalışması |
-| [hizli-basvuru-kartlari/](./hizli-basvuru-kartlari/README.md) | 12 yazdırılabilir A4 hızlı kart ve 60 soruluk kaynak haritası |
-| [kaynakca/](./kaynakca/resmi-raporlar-ve-makaleler.md) · [gorseller/](./gorseller/README.md) | Birincil resmî/akademik kaynakça ve 20 editoryal görsel (`17` `.jpg` + `3` `.svg`) |
+| [ornek-vaka-calismalari/](./ornek-vaka-calismalari/README.md) | **14** kurgusal, anonim, uçtan uca örnek vaka çalışması |
+| [hizli-basvuru-kartlari/](./hizli-basvuru-kartlari/README.md) | **14** yazdırılabilir A4 hızlı kart ve **70** soruluk kaynak haritası |
+| [kaynakca/](./kaynakca/resmi-raporlar-ve-makaleler.md) · [gorseller/](./gorseller/README.md) | Birincil kaynakça, **doğrulanmış alıntılar antolojisi** ve **26** editoryal görsel (`18` Nano Banana `.jpg` + `8` `.svg`) |
 
 <details>
 <summary>Ayrıntılı Depo Ağacını Göster (tüm dizin ve dosyalar — v4.1)</summary>
@@ -652,7 +699,7 @@ Makinece okunabilir atıf metaverisi için [CITATION.cff](./CITATION.cff) dosyas
   author       = {Çetin, Bahattin Yunus},
   title        = {akademik-ayna: Root Cause Analysis, Field Intelligence, and Structural Solutions for Mobbing in Turkish Higher Education},
   year         = {2026},
-  version      = {6.0.0},
+  version      = {6.1.0},
   url          = {https://github.com/bahattinyunus/akademik-ayna},
   license      = {CC-BY-SA-4.0}
 }

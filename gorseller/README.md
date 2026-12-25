@@ -1,8 +1,8 @@
 # `akademik-ayna` Görsel Galerisi
 
-Bu dizindeki tüm **20 görsel**, `akademik-ayna` için tutarlı bir editoryal tasarım diliyle (**derin lacivert `#0F172A`, deniz yeşili/teal `#0D9488`, sıcak fildişi `#F8FAFC` ve kehribar `#D97706`**; `16:9` geniş ekran, **metin/logo içermeyen** mimari editoryal vektör stil) hazırlanmıştır:
-- **17 görsel (`.jpg`):** **Nano Banana** ile üretilmiştir.
-- **3 görsel (`.svg`):** Görsel üretim kotası geçici olarak dolduğunda aynı renk paleti ve tasarım dilinde ölçeklenebilir **özel vektör illüstrasyon** olarak üretilmiştir.
+Bu dizindeki tüm **26 görsel**, `akademik-ayna` için tutarlı bir editoryal tasarım diliyle (**derin lacivert `#0F172A`, deniz yeşili/teal `#0D9488`, sıcak fildişi `#F8FAFC` ve kehribar `#D97706`**; `16:9` geniş ekran, **metin/logo içermeyen** mimari editoryal vektör stil) hazırlanmıştır:
+- **18 görsel (`.jpg`):** **Nano Banana** ile üretilmiştir.
+- **8 görsel (`.svg`):** Görsel üretim kotası/kapasitesi geçici olarak dolduğunda (`HTTP 503`) aynı renk paleti ve tasarım dilinde ölçeklenebilir **özel vektör illüstrasyon** olarak üretilmiştir.
 
 Tüm görseller depo içeriğiyle aynı şekilde **CC BY-SA 4.0** lisansı altındadır (bkz. [LICENSE](../LICENSE)).
 
@@ -28,6 +28,12 @@ Tüm görseller depo içeriğiyle aynı şekilde **CC BY-SA 4.0** lisansı altı
 | 18 | [misilleme-karsiti-koruma-kalkani.jpg](./misilleme-karsiti-koruma-kalkani.jpg) | Nano Banana | Dalgalara karşı akademik yolu koruyan teal kubbe ve 3 kademeli (30/60/180 gün) kehribar kaideler | [misilleme-karsiti-izleme-ve-koruma-protokolu.md](../cozum-tasarimlari/misilleme-karsiti-izleme-ve-koruma-protokolu.md), [kriz-ve-basvuru-akisi-protokolu.md](../uygulama-rehberleri/kriz-ve-basvuru-akisi-protokolu.md) |
 | 19 | [kuresel-kampus-ve-cok-dilli-erisim.jpg](./kuresel-kampus-ve-cok-dilli-erisim.jpg) | Nano Banana | Farklı yönlerden gelen yolların merkezdeki cam bilgi pavyonu ve pusula avlusunda buluşması | [uluslararasi-ogrenci-ve-akademisyen-rehberi.md](../rol-rehberleri/uluslararasi-ogrenci-ve-akademisyen-rehberi.md), [ornek-vaka-calismalari/README.md](../ornek-vaka-calismalari/README.md) |
 | 20 | [yillik-seffaflik-ve-saha-verisi.jpg](./yillik-seffaflik-ve-saha-verisi.jpg) | Nano Banana | Gizlilik merceğinden geçerek yükselen anonim teal ve kehribar sütunlara dönüşen ışık noktaları | [yillik-seffaflik-raporu-hazirlama-kilavuzu.md](../uygulama-rehberleri/yillik-seffaflik-raporu-hazirlama-kilavuzu.md), [saha-istihbarati/README.md](../saha-istihbarati/README.md) |
+| 21 | [kurumsal-olgunluk-radari.jpg](./kurumsal-olgunluk-radari.jpg) | Nano Banana | Dört yükselen kampüs terası üzerinde 5 eksenli teal ve kehribar olgunluk radarı avlusu | [docs/kurum-kiyas.html](../docs/kurum-kiyas.html), [README.md](../README.md) |
+| 22 | [acik-veri-gozlemevi.svg](./acik-veri-gozlemevi.svg) | Vektör SVG | Cam gözlemevi kubbesi, prizmadan geçen veri düğümleri ve yükselen eğilim eğrileri | [docs/veri-gozlemevi.html](../docs/veri-gozlemevi.html), [bibliyometrik-egilim-ve-acik-veri-analizi.md](../arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md) |
+| 23 | [protokol-ve-credit-studyosu.svg](./protokol-ve-credit-studyosu.svg) | Vektör SVG | Yuvarlak araştırma masası çevresinde kenetlenen 14 CRediT rol karosu | [docs/protokol-studyosu.html](../docs/protokol-studyosu.html), [etik-arastirma-ekibi-ve-laboratuvar-kurulum-kiti.md](../uygulama-rehberleri/etik-arastirma-ekibi-ve-laboratuvar-kurulum-kiti.md) |
+| 24 | [guvencesiz-emek-ve-sozlesme-dengesi.svg](./guvencesiz-emek-ve-sozlesme-dengesi.svg) | Vektör SVG | Kırılgan cam geçitlerden sağlam taş/teal kemerlere dönüşen kurumsal denge köprüsü | [idari-personel-vakif-ve-sozlesmeli-guvencesizlik-raporu.md](../arastirmalar/idari-personel-vakif-ve-sozlesmeli-guvencesizlik-raporu.md) |
+| 25 | [yargi-ictihat-ve-hukuki-ilkeler.svg](./yargi-ictihat-ve-hukuki-ilkeler.svg) | Vektör SVG | Dört sütunlu yargı/kütüphane atriumunda ışık alan açık içtihat kitabı ve denge | [dogrulanmis-alintilar-ve-hukuki-ilkeler.md](../kaynakca/dogrulanmis-alintilar-ve-hukuki-ilkeler.md), [README.md](../README.md) |
+| 26 | [basvuru-otopsisi-ve-kanit-zinciri.svg](./basvuru-otopsisi-ve-kanit-zinciri.svg) | Vektör SVG | Çıkmaz merdivenleri aşarak cam arşive ulaşan ışıklı kanıt zinciri taşları | [basvuru-basari-ve-basarisizlik-otopsisi.md](../saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.md) |
 
 ## Önizleme
 
@@ -90,3 +96,21 @@ Tüm görseller depo içeriğiyle aynı şekilde **CC BY-SA 4.0** lisansı altı
 
 ### 20. Yıllık Şeffaflık ve Saha Verisi
 ![Yıllık şeffaflık ve saha verisi illüstrasyonu](./yillik-seffaflik-ve-saha-verisi.jpg)
+
+### 21. Kurumsal Olgunluk Radarı (Nano Banana)
+![Kurumsal olgunluk radarı illüstrasyonu](./kurumsal-olgunluk-radari.jpg)
+
+### 22. Açık Veri Gözlemevi (SVG)
+![Açık veri gözlemevi illüstrasyonu](./acik-veri-gozlemevi.svg)
+
+### 23. Protokol ve CRediT Stüdyosu (SVG)
+![Protokol ve CRediT stüdyosu illüstrasyonu](./protokol-ve-credit-studyosu.svg)
+
+### 24. Güvencesiz Emek ve Sözleşme Dengesi (SVG)
+![Güvencesiz emek ve sözleşme dengesi illüstrasyonu](./guvencesiz-emek-ve-sozlesme-dengesi.svg)
+
+### 25. Yargı İçtihatları ve Hukuki İlkeler (SVG)
+![Yargı içtihatları ve hukuki ilkeler illüstrasyonu](./yargi-ictihat-ve-hukuki-ilkeler.svg)
+
+### 26. Başvuru Otopsisi ve Kanıt Zinciri (SVG)
+![Başvuru otopsisi ve kanıt zinciri illüstrasyonu](./basvuru-otopsisi-ve-kanit-zinciri.svg)

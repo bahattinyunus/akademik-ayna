@@ -1,6 +1,14 @@
 # Bibliyometrik Eğilim, Kurumsal Kapsama Boşluğu ve Açık Veri Analizi (2000–2026)
 
+![Açık veri gözlemevi illüstrasyonu](../gorseller/acik-veri-gozlemevi.svg)
+
 > **Metodoloji ve Şeffaflık Notu:** Bu rapor, `akademik-ayna` deposunun sıfır bağımlılıklı açık veri çekici aracı (`veri-setleri/acik_veri_cekici.py`) ile **23 Aralık 2026** tarihinde **OpenAlex REST API** ve **Europe PMC / PubMed REST API** birincil açık bilim kaynaklarından çekilen veriler ile depodaki doğrulanmış hukuk/ombudsmanlık/resmî istatistik veri setlerinin deterministik sentezidir. Tüm toplu CSV dosyalarında sıfır kişisel veri (PII) ilkesi ve URL hijyeni uygulanmış; biyolojik/hayvan davranışı anlamındaki *"mobbing"* kayıtları sıkı başlık/konu süzgeciyle dışlanmıştır.
+
+> **"Reliability, Honesty, Respect, and Accountability — ayrımcılık, dışlama, güç dengesizlikleri ve toksik araştırma ortamları bilimsel güvenilirliği ve veri bütünlüğünü bizzat zedeler."**
+> — *ALLEA, European Code of Conduct for Research Integrity (Revised Edition 2023, DOI: 10.26356/ECOC)*
+
+> **"n = 6.320 doktora öğrencisinin %21'i zorbalık (bullying) bildirmiş (faili bildirenlerde %48 danışman/PI); %36'sı anksiyete veya depresyon için yardım aramıştır."**
+> — *Nature Global PhD Survey (2019)* · [Lisansüstü ve Araştırma Görevlisi Raporu](./lisansustu-ve-arastirma-gorevlisi-raporu.md)
 
 ---
 

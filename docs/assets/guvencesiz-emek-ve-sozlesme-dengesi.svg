@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Güvencesiz emek ve sözleşme dengesi illüstrasyonu">
+  <defs>
+    <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="60%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgSky)"/>
+  <!-- Deep navy water below -->
+  <rect x="0" y="610" width="1600" height="290" fill="url(#water)"/>
+  <g stroke="#5EEAD4" stroke-opacity="0.22" stroke-width="3">
+    <line x1="80" y1="670" x2="360" y2="670"/>
+    <line x1="480" y1="720" x2="900" y2="720"/>
+    <line x1="1020" y1="680" x2="1480" y2="680"/>
+    <line x1="220" y1="780" x2="720" y2="780"/>
+    <line x1="940" y1="810" x2="1360" y2="810"/>
+  </g>
+  <!-- Left pavilion (Administrative Hall) -->
+  <rect x="80" y="290" width="290" height="320" rx="8" fill="#0F172A"/>
+  <rect x="112" y="328" width="54" height="82" rx="4" fill="#F8FAFC" opacity="0.88"/>
+  <rect x="198" y="328" width="54" height="82" rx="4" fill="#0D9488"/>
+  <rect x="284" y="328" width="54" height="82" rx="4" fill="#F8FAFC" opacity="0.88"/>
+  <rect x="65" y="268" width="320" height="24" rx="5" fill="#0D9488"/>
+  <rect x="180" y="485" width="90" height="125" rx="6" fill="#D97706"/>
+  <!-- Center pavilion (Laboratory & Research) -->
+  <rect x="650" y="235" width="300" height="375" rx="8" fill="#F8FAFC" stroke="#0F172A" stroke-width="8"/>
+  <path d="M650 240 L800 148 L950 240 Z" fill="#0F172A"/>
+  <circle cx="800" cy="206" r="18" fill="#D97706"/>
+  <rect x="692" y="285" width="216" height="90" rx="6" fill="#0D9488" fill-opacity="0.28" stroke="#0D9488" stroke-width="3"/>
+  <rect x="692" y="405" width="95" height="120" rx="4" fill="#0F172A"/>
+  <rect x="813" y="405" width="95" height="120" rx="4" fill="#0D9488"/>
+  <!-- Right pavilion (Lecture & Justice Hall) -->
+  <rect x="1230" y="290" width="290" height="320" rx="8" fill="#0F172A"/>
+  <rect x="1262" y="328" width="54" height="82" rx="4" fill="#0D9488"/>
+  <rect x="1348" y="328" width="54" height="82" rx="4" fill="#F8FAFC" opacity="0.88"/>
+  <rect x="1434" y="328" width="54" height="82" rx="4" fill="#D97706"/>
+  <rect x="1215" y="268" width="320" height="24" rx="5" fill="#D97706"/>
+  <rect x="1330" y="485" width="90" height="125" rx="6" fill="#0D9488"/>
+  <!-- Left bridge: transitioning fragile dashed line to solid arch -->
+  <path d="M370 505 Q510 470 650 505" fill="none" stroke="#94A3B8" stroke-width="6" stroke-dasharray="14 10"/>
+  <path d="M370 538 Q510 438 650 538 L650 610 L370 610 Z" fill="#0D9488" fill-opacity="0.82"/>
+  <path d="M402 610 A108 82 0 0 1 618 610 Z" fill="#0F172A"/>
+  <!-- Right bridge: sturdy supported teal & stone arch -->
+  <path d="M950 538 Q1090 438 1230 538 L1230 610 L950 610 Z" fill="#0D9488"/>
+  <path d="M982 610 A108 82 0 0 1 1198 610 Z" fill="#0F172A"/>
+  <rect x="950" y="516" width="280" height="16" rx="4" fill="#D97706"/>
+  <!-- Balance keystone pillars on piers -->
+  <rect x="355" y="502" width="30" height="108" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+  <rect x="635" y="502" width="30" height="108" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+  <rect x="935" y="502" width="30" height="108" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+  <rect x="1215" y="502" width="30" height="108" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+  <!-- Radiant arch halo behind center -->
+  <circle cx="800" cy="360" r="245" fill="none" stroke="#D97706" stroke-opacity="0.22" stroke-width="4" stroke-dasharray="10 12"/>
+</svg>

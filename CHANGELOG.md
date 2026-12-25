@@ -4,6 +4,18 @@ Bu dosya, `akademik-ayna` deposundaki sürümlerin [Keep a Changelog](https://ke
 
 > **Not:** `0.1.0`–`0.3.0` fazları depo kurulumunda tek başlangıç commit'i altında birlikte oluşturulmuş; `0.4.0`, `1.0.0`, `1.1.0`, `2.0.0`, `3.0.0`, `4.0.0`, `4.1.0`, `5.0.0` ve `6.0.0` sürümleri sonraki genişleme commit'lerinde yayınlanmıştır.
 
+## [6.1.0] - 2026-12-25
+
+### Eklendi
+- **6 yeni editoryal illüstrasyon (`gorseller/` `20 → 26`; `18` Nano Banana `.jpg` + `8` `.svg`):**
+  - **Nano Banana (`.jpg`):** `kurumsal-olgunluk-radari.jpg`
+  - **Özel Vektör SVG (`16:9`, metin/logo içermeyen, aynı `#0F172A`/`#0D9488`/`#F8FAFC`/`#D97706` palet):** `acik-veri-gozlemevi.svg`, `protokol-ve-credit-studyosu.svg`, `guvencesiz-emek-ve-sozlesme-dengesi.svg`, `yargi-ictihat-ve-hukuki-ilkeler.svg`, `basvuru-otopsisi-ve-kanit-zinciri.svg` *(sunucudaki geçici `HTTP 503` kapasite sınırı nedeniyle deponun `#12–#14` SVG standardına göre üretilmiştir)*.
+- **Doğrulanmış birincil kaynak alıntıları antolojisi:** [`kaynakca/dogrulanmis-alintilar-ve-hukuki-ilkeler.md`](./kaynakca/dogrulanmis-alintilar-ve-hukuki-ilkeler.md) (6 tematik bölümde **26+** doğrulanmış alıntı bloğu: Anayasa/`6701`/`6328`/`2547`/`TBK m. 417`/`2025/3`, AYM, Danıştay/İDDK/Uyuşmazlık Mah., Yargıtay, IOA 2022, ALLEA 2023, ICMJE/CRediT, ILO C190/R206, AAMC, TBMM KEFEK, ALO 170, EBSAM, *Nature*).
+- **Portal ve çekirdek belge zenginleştirmesi:** `docs/index.html` (6 editoryal kart + doğrulanmış alıntılar bandı), `docs/veri-gozlemevi.html`, `docs/protokol-studyosu.html`, `docs/kurum-kiyas.html`, `README.md`, `README.en.md`, `kaynakca/resmi-raporlar-ve-makaleler.md`, Rapor #16–#17, Uygulama Kiti #6, Başvuru Otopsisi ve Vaka #13–#14 yeni görseller ve doğrulanmış alıntı bloklarıyla güçlendirildi.
+
+### Değiştirildi
+- `site_senkronize.py` (`ASSET_FILES` + yeni 6 görsel, `v6.1`), `docs/sw.js` (`v7`), `docs/README.md` (`116` doküman sayfası), `CITATION.cff` (`6.1.0`) ve `README.md` içindeki eski `v4.1` kalıntı satırları tamamen `v6.1` ile eşitlendi.
+
 ## [6.0.0] - 2026-12-25
 
 ### Eklendi

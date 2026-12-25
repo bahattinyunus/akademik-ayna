@@ -1,6 +1,14 @@
 # Vaka 14: Başvuru Sonrası Misilleme ve Koruyucu Dondurma (Standstill)
 
+![Misilleme karşıtı koruma kalkanı illüstrasyonu](../gorseller/misilleme-karsiti-koruma-kalkani.jpg)
+
 > **Kurgusal ve Anonimlik Uyarısı:** Bu vaka tamamen kurgusal ve anonimdir; hiçbir gerçek kişiyi, kurumu veya yargı dosyasını temsil etmez. Genel süreç farkındalığı amaçlıdır; hukuki danışmanlık yerine geçmez.
+
+> **"Şikâyetçiler, mağdurlar, tanıklar ve bilgi verenler (whistle-blowers) mağduriyet ve misillemeye karşı açıkça korunmalıdır."**
+> — *ILO Violence and Harassment Recommendation No. 206 (R206), Paragraf 7(g)*
+
+> **"Psikolojik tacizle mücadele öncelikle işveren ve yöneticilerin sorumluluğundadır; gizlilik içinde ivedilikle inceleme yürütülmesi esastır."**
+> — *2025/3 sayılı Cumhurbaşkanlığı Genelgesi (RG 32833)*
 
 ## 1. Hukuki Bilgilendirme Uyarısı
 

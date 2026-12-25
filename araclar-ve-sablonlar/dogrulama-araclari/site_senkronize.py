@@ -79,6 +79,12 @@ ASSET_FILES = (
     "hero-akademik-ayna.jpg",
     "kok-neden-buzdagi.jpg",
     "cozum-mimarisi-ombudsman.jpg",
+    "kurumsal-olgunluk-radari.jpg",
+    "acik-veri-gozlemevi.svg",
+    "protokol-ve-credit-studyosu.svg",
+    "guvencesiz-emek-ve-sozlesme-dengesi.svg",
+    "yargi-ictihat-ve-hukuki-ilkeler.svg",
+    "basvuru-otopsisi-ve-kanit-zinciri.svg",
 )
 
 REPO_URL = "https://github.com/bahattinyunus/akademik-ayna"
@@ -365,7 +371,7 @@ def build_payload() -> dict[str, Any]:
             ],
             "lisans_icerik": "CC BY-SA 4.0",
             "lisans_kod": "MIT",
-            "surum": "v6.0",
+            "surum": "v6.1",
         },
         "oruntuler": oruntuler,
         "ozet_kpi": {
@@ -516,7 +522,7 @@ def build_templates_payload() -> dict[str, Any]:
                 ORNEK_IKLIM_CSV.relative_to(ROOT).as_posix(),
                 ORNEK_SEFFAFLIK_JSON.relative_to(ROOT).as_posix(),
             ],
-            "surum": "v6.0",
+            "surum": "v6.1",
         },
         "ornek_iklim_csv": ornek_iklim_csv,
         "ornek_seffaflik_json": ornek_seffaflik_json,
@@ -661,7 +667,7 @@ def build_observatory_payload() -> dict[str, Any]:
             "openalex_sayisi": len(openalex),
             "politika_dogrulanan_sayisi": len(audited),
             "pubmed_sayisi": len(pubmed),
-            "surum": "v6.0",
+            "surum": "v6.1",
             "trend_satir_sayisi": len(trend),
             "universite_sayisi": len(universiteler),
             "zaman_serisi_sayisi": len(zaman_serisi),

@@ -1,6 +1,20 @@
 # İdari Personel, Vakıf Üniversitesi ve Sözleşmeli Güvencesizlik Raporu
 
+![Güvencesiz emek ve sözleşme dengesi illüstrasyonu](../gorseller/guvencesiz-emek-ve-sozlesme-dengesi.svg)
+
 > **Kapsam ve Metodolojik Not:** Bu rapor (`#17`), `akademik-ayna` deposundaki doğrulanmış resmî istatistikler (`ALO 170`, `KDK`, `TİHEK`), yüksek yargı içtihatları ve yürürlükteki mevzuat hükümleri temel alınarak hazırlanmıştır. Hukuki mütalaa yerine geçmez; somut uyuşmazlıklarda güncel mevzuatı [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [resmigazete.gov.tr](https://www.resmigazete.gov.tr) üzerinden kontrol edin.
+
+> **"Vakıf üniversitesi akademik personelinin fesih ve buna bağlı tazminat/alacak uyuşmazlıklarında idari yargı (İdare Mahkemesi) görevlidir."**
+> — *Uyuşmazlık Mahkemesi, E. 2024/155, K. 2024/413 (07/10/2024) ve yerleşik içtihat hattı (2012–2026)*
+
+> **"İşveren, hizmet ilişkisinde işçinin kişiliğini korumak ve saygı göstermek, özellikle işçilerin psikolojik ve cinsel tacize uğramamaları için gerekli önlemleri almakla yükümlüdür."**
+> — *6098 sayılı Türk Borçlar Kanunu, m. 417*
+
+> **"Vakıf yükseköğretim kurumlarında çalışan öğretim elemanlarına unvanlarına göre devlet yükseköğretim kurumlarında ödenen emsal ücret tutarından az ücret verilemez."**
+> — *2547 sayılı Kanun, Ek Madde 8 (7243 s.K. m. 11, RG 31102)*
+
+> **"n = 1.122 araştırma görevlisinin %91,8'i doktora sonrası işsizlik kaygısı, %86,1'i odaklanma güçlüğü ve %81,3'ü özlük haklarından memnuniyetsizlik bildirmiştir."**
+> — *EBSAM 50/d Araştırması (2021)*
 
 İlgili belgeler: [İdari Personel ve Kırılgan Gruplar Saha Raporu](../saha-istihbarati/idari-personel-ve-kirilgan-gruplar-raporu.md) · [İdari ve Destek Personeli Özel Rehberi](../rol-rehberleri/idari-ve-destek-personeli-ozel-rehberi.md) · [Yargı Kararları ve İçtihat Analizi](./yargi-kararlari-ve-ictihat-analizi.md) · [Lisansüstü ve Araştırma Görevlisi Raporu](./lisansustu-ve-arastirma-gorevlisi-raporu.md)
 

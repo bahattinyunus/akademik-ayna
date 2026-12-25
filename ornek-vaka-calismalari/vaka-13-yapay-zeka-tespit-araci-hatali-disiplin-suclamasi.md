@@ -1,6 +1,11 @@
 # Vaka 13: Yapay Zekâ Tespit Aracı (AI Detector) Kaynaklı Hatalı Disiplin Suçlaması
 
+![Dijital sınırlar ve yapay zekâ şeffaflığı illüstrasyonu](../gorseller/dijital-sinirlar-ve-yapay-zeka-seffafligi.jpg)
+
 > **Kurgusal ve Anonimlik Uyarısı:** Bu vaka tamamen kurgusal ve anonimdir; hiçbir gerçek öğrenciyi, öğretim elemanını veya üniversiteyi temsil etmez. Yalnızca süreç farkındalığı amacı taşır, hukuki danışmanlık yerine geçmez.
+
+> **"Olasılıksal yapay zekâ tespit skorları tek başına kesin disiplin veya intihal kanıtı sayılmamalıdır; sürüm geçmişi, taslak notlar ve canlı doğrulama hakkı savunma güvencesinin (`2547 m. 54`) parçasıdır."**
+> — *[Uzaktan Eğitim, Yapay Zekâ ve Dijital Gözetim Raporu](../arastirmalar/uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.md)*
 
 ## 1. Hukuki Bilgilendirme Uyarısı
 

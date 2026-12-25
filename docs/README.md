@@ -18,7 +18,7 @@ Bu klasör, **akademik-ayna** projesinin GitHub Pages üzerinden yayınlanan PWA
 
 ## İçerik
 
-- `docs/index.html` — PWA destekli (koyu/açık tema, `manifest.webmanifest`, `sw.js` `v6`, `offline.html`) ana portal: doğrulanmış SVG istatistik panosu, 30 örüntü kodu gezgini ve `S1–S4` birim olgunluk ölçeri.
+- `docs/index.html` — PWA destekli (koyu/açık tema, `manifest.webmanifest`, `sw.js` `v7`, `offline.html`) ana portal: doğrulanmış SVG istatistik panosu, 6 editoryal görsel, doğrulanmış alıntılar bandı, 30 örüntü kodu gezgini ve `S1–S4` birim olgunluk ölçeri.
 - `docs/protokol-studyosu.html` — %100 çevrimdışı CRediT (14 rol) + ICMJE yazarlık matrisi, AAMC danışman–öğrenci mutabakatı ve Devlet/Vakıf Ombudsmanlık yönerge uyarlayıcısı.
 - `docs/kurum-kiyas.html` — 20 göstergeli `S1–S4` kurumsal olgunluk tanılama, canlı inline SVG radar grafiği, 29 `.edu.tr` benchmark ve 30/60/90 günlük eylem planlayıcısı.
 - `docs/veri-gozlemevi.html` — `docs/gozlemevi-verisi.js` tabanlı, %100 çevrimdışı **Açık Veri Gözlemevi**: 4 etkileşimli SVG grafik ve 4 sekmede OpenAlex (`191`), PubMed (`64`), `2000–2026` trend (`27`), ROR üniversite envanteri (`242`, `29` `.edu.tr` denetimli), `35` içtihat ve `47` resmî zaman serisi gezgini (CSV/JSON indirme destekli).
@@ -27,7 +27,7 @@ Bu klasör, **akademik-ayna** projesinin GitHub Pages üzerinden yayınlanan PWA
 - `docs/dilekce-araci.html` — `docs/sablon-verisi.js` tabanlı, %100 yerel (RAM içi) **14** kurumsal dilekçe + 12 yazılı teyit e-postası üretici ve KVKK/EBYS ön kontrol stüdyosu.
 - `docs/iklim-analiz.html` — Tarayıcı içi CSV kampüs iklim anketi analiz aracı (`k >= 10` birincil/ikincil bastırma, Cronbach α, R-7 IQR, SVG grafik) ve yıllık şeffaflık raporu JSON şema/sızıntı doğrulayıcısı.
 - `docs/sure-hesaplayici.html` — İYUK, KDK, TİHEK, 4982 ve 2547 m. 53/C için süre/zamanaşımı hesaplayıcısı ve RFC 5545 `.ics` takvim hatırlatıcısı üreticisi.
-- `docs/s/` — `site_uret.py` ile üretilen **115 doküman sayfası** (koyu/açık tema anahtarı, okuma süresi rozeti ve kod kopyalama butonu dahil) ve Türkçe karakter duyarsız tam metin arama (`/` kısayolu).
+- `docs/s/` — `site_uret.py` ile üretilen **116 doküman sayfası** (koyu/açık tema anahtarı, okuma süresi rozeti ve kod kopyalama butonu dahil) ve Türkçe karakter duyarsız tam metin arama (`/` kısayolu).
 - `docs/sablon-verisi.js` — `site_senkronize.py` ile deterministik üretilen **14** dilekçe, 12 iletişim şablonu, örnek iklim CSV'si ve örnek şeffaflık raporu JSON paketi.
 - `docs/karar-agaci.html` — 7 statü × 9 olay = **63 benzersiz sonuç** içeren çevrimdışı karar ağacı (`.md` indirme ve yazdırma destekli).
 - `docs/quiz.html` — 4 bölüm × 8 soru = **32 soruluk** çevrimdışı bilgi sınavı.

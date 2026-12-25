@@ -1,6 +1,20 @@
 # Mobbing Başvurularında Başarı ve Başarısızlık Otopsisi: Üniversite Kurulları, KDK, TİHEK ve Yargı Mercileri
 
+![Başvuru otopsisi ve kanıt zinciri illüstrasyonu](../gorseller/basvuru-otopsisi-ve-kanit-zinciri.svg)
+
 > **Hukuki Sorumluluk Reddi:** Bu rapor yalnızca genel bilgilendirme, araştırma ve süreç farkındalığı amacıyla hazırlanmıştır; **hukuki danışmanlık, avukatlık hizmeti veya bağlayıcı hukuki mütalaa yerine geçmez**. Mevzuat hükümleri, başvuru/itiraz süreleri ve yüksek mahkeme içtihatları zaman içinde değişebilir; her somut uyuşmazlık kendi delil yapısına, kişi statüsüne ve görevli yargı koluna göre farklı sonuç doğurabilir. Herhangi bir resmî başvuru veya dava öncesinde güncel mevzuatın ve emsal kararların resmî kaynaklardan (`mevzuat.gov.tr`, `anayasa.gov.tr`, `kararlar.ombudsman.gov.tr`, `tihek.gov.tr`) teyit edilmesi ve bir avukattan destek alınması önerilir. Bu belgede kişi veya kurum hedef gösterilmemekte; hiçbir gerçek ad, soyad, baş harf, e-posta, telefon numarası veya kimlik numarasına (PII) yer verilmemektedir. Yalnızca kamuya açık resmî karar künyeleri üzerinden analiz yapılmıştır.
+
+> **"Psikolojik taciz iddialarında olayların tek tek değil bütüncül ve kümülatif biçimde değerlendirilmesi gerekir; kamusal makamlar sistematik yıldırma iddialarına karşı kayıtsız kalamaz."**
+> — *AYM, Zülküf Kılıç (B. No: 2018/27032, T. 14/09/2022, RG 31980)*
+
+> **"İşyerinde mobbing iddialarında işçiden şüpheden uzak, kesin deliller aranmaz; kuşku uyandıracak güçlü emarelerin sunulması hâlinde mobbingin gerçekleşmediğini ispat yükü işverene geçer."**
+> — *Yargıtay 22. HD, E. 2013/693, K. 2013/30811 (27.12.2013)*
+
+> **"Daha önce açılan davaları reddedilen, süre aşımına uğrayan veya süresinde dava edilmeyen işlemler üzerinden ve salt soyut iddialarla mobbing kanıtlanamaz."**
+> — *Danıştay 2. Daire, E. 2018/708, K. 2020/3225 (04.11.2020)*
+
+> **"Ön incelemenin yetersiz yürütüldüğü tespit edilerek iddiaların ve dosyanın bütüncül biçimde yeniden değerlendirilmesi tavsiye edilmiştir."**
+> — *KDK Başvuru No: 2026/18490 (16.09.2026)*
 
 ---
 

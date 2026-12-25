@@ -47,6 +47,17 @@ Doğrulanmış akademik makaleler, yüksek yargı kararları, KDK/TİHEK emsalle
 - [Psikolojik Etki ve Kurumsal Maliyet](../arastirmalar/psikolojik-etki-ve-kurumsal-maliyet.md)
 - [Politika ve Mevzuat Reform Önerileri](../arastirmalar/politika-ve-mevzuat-reform-onerileri.md)
 - [Ölçüm Metodolojisi ve Açık Veri Standardı](../arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md)
+- [Disiplin Bazlı Risk Analizleri](../arastirmalar/disiplin-bazli-risk-analizleri.md)
+- [Zaman Çizelgesi ve Dönüm Noktaları (1981–2026)](../arastirmalar/zaman-cizelgesi-ve-donum-noktalari.md)
+- [Akademik Etik, Haksız Yazarlık ve Proje Şiddeti](../arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md)
+- [Uzaktan Eğitim, Yapay Zekâ ve Dijital Gözetim](../arastirmalar/uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.md)
+- [Staj, Klinik Rotasyon ve Saha Uygulamaları](../arastirmalar/staj-klinik-ve-saha-uygulamalari-mobbing-raporu.md)
+- [Bibliyometrik Eğilim ve Açık Veri Analizi](../arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md)
+- [İdari Personel, Vakıf ve Sözleşmeli Güvencesizlik](../arastirmalar/idari-personel-vakif-ve-sozlesmeli-guvencesizlik-raporu.md)
+
+### Doğrulanmış Alıntılar Antolojisi
+
+- [Doğrulanmış Birincil Kaynak Alıntıları ve Hukuki İlkeler](./dogrulanmis-alintilar-ve-hukuki-ilkeler.md) — Anayasa, kanunlar, `2025/3` Genelgesi, AYM, Danıştay/İDDK, Uyuşmazlık Mah., Yargıtay, KDK/TİHEK, IOA, ALLEA, ICMJE, ILO ve ampirik saha bulgularından derlenmiş seçki.
 
 ## 5. Yeni Kaynak Ekleme Şablonu
 

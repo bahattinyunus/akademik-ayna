@@ -1,8 +1,16 @@
 # Etik Araştırma Ekibi ve Laboratuvar Kurulum Kiti
 
+![Protokol ve CRediT stüdyosu illüstrasyonu](../gorseller/protokol-ve-credit-studyosu.svg)
+
 > **Hedef Kitle:** Laboratuvar yürütücüleri (PI), proje koordinatörleri, araştırma grubu liderleri, yüksek lisans/doktora öğrencileri ve proje bursiyerleri.
 > **Süre:** **1. Gün / Dönem Başı Kurulumu** (yaklaşık 2–3 saatlik ortak oturum).
 > **Not:** Bu kit önleyici iyi uygulama paketidir; yürürlükteki üniversite yönetmelikleri, etik kurul kararları ve fon sözleşmeleri (TÜBİTAK/BAP/Horizon Europe) saklıdır.
+
+> **"Yazarlık için dört koşulun tamamı birlikte karşılanmalıdır; tek başına fon sağlama veya laboratuvar kaynağı sunma yazarlık hakkı doğurmaz."**
+> — *ICMJE & CRediT (ANSI/NISO Z39.104-2022, 14 standart rol)*
+
+> **"Güvenli ve destekleyici araştırma ortamı, düzenli geri bildirim ve sürdürülemez ilişki hâlinde yapılandırılmış danışman/lab değişikliği üçlü taahhüt yapısının (mentor–mentee–kurum) parçasıdır."**
+> — *AAMC Compact Between Biomedical Graduate Students and Their Research Advisors (2008; 2016–2017 güncellemesi)*
 
 İlgili araçlar: [Protokol Stüdyosu (`docs/protokol-studyosu.html`)](../docs/protokol-studyosu.html) · [`protokol_uretici.py`](../araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/protokol_uretici.py) · [CRediT/ICMJE Protokolü](../araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md) · [Danışman–Öğrenci Mutabakatı](../araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.md) · [Staj ve Laboratuvar Güvenli Çalışma Protokolü](../cozum-tasarimlari/staj-ve-laboratuvar-guvenli-calisma-protokolu.md)
 

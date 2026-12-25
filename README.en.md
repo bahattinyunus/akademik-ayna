@@ -14,6 +14,27 @@
 
 ![akademik-ayna hero illustration](./gorseller/hero-akademik-ayna.jpg)
 
+### Key Verified Legal & International Quotations
+
+> *"Actions committed intentionally to alienate, exclude, or wear down a person from their work based on discrimination grounds enumerated in this Law."*
+> — **Law No. 6701 (TİHEK), Art. 2/1-g** *(paraphrased translation)*
+
+> *"In psychological harassment claims, incidents must be evaluated holistically and cumulatively rather than in isolation; public authorities cannot remain indifferent to systematic harassment."*
+> — **Constitutional Court (AYM), *Zülküf Kılıç* (`2018/27032`, 14 Sep 2022, Art. 17 violation — unanimous)**
+
+> *"Fairness, equity, and respect" — Independence, Neutrality & Impartiality, Informality (no notice), and Confidentiality.*
+> — **IOA (International Ombuds Association), Code of Ethics & Standards of Practice (2022)**
+
+> *"Reliability, Honesty, Respect, and Accountability — discrimination, exclusion, power imbalances, and toxic research cultures directly undermine scientific integrity."*
+> — **ALLEA, *European Code of Conduct for Research Integrity* (Revised 2023, DOI: `10.26356/ECOC`)**
+
+> *21% of doctoral respondents reported bullying (48% involving a supervisor/PI among those identifying perpetrators); 36% sought help for anxiety or depression.*
+> — **Nature Global PhD Survey (`2019`, `n = 6,320`)**
+
+Full Turkish anthology (**28 verified blocks**): [kaynakca/dogrulanmis-alintilar-ve-hukuki-ilkeler.md](./kaynakca/dogrulanmis-alintilar-ve-hukuki-ilkeler.md) · **26 editorial visuals (`18` Nano Banana `.jpg` + `8` `.svg`):** [gorseller/README.md](./gorseller/README.md)
+
+![Institutional maturity radar courtyard](./gorseller/kurumsal-olgunluk-radari.jpg)
+
 *Audience note: This English overview is maintained for international researchers, ombuds and research-integrity networks (**IOA**, **ENOHE**, **ENRIO**, **ALLEA**), and international students or early-career scholars studying and working in Türkiye. Detailed working documents, templates, and primary Turkish legal analyses are currently authored in Turkish.*
 
 ---

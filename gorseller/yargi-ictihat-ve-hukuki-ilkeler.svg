@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Yargı içtihatları ve hukuki ilkeler illüstrasyonu">
+  <defs>
+    <linearGradient id="atriumBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="58%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="shaftAmber" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="shaftTeal" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#atriumBg)"/>
+  <!-- Light beams from atrium skylight -->
+  <polygon points="640,0 960,0 1120,760 480,760" fill="url(#shaftAmber)"/>
+  <polygon points="710,0 890,0 1000,760 600,760" fill="url(#shaftTeal)"/>
+  <!-- Grand pediment and entablature -->
+  <polygon points="180,175 800,52 1420,175" fill="#F8FAFC"/>
+  <rect x="210" y="175" width="1180" height="32" fill="#0D9488"/>
+  <rect x="235" y="207" width="1130" height="16" fill="#D97706"/>
+  <!-- Four balanced colonnade pillars -->
+  <g>
+    <rect x="275" y="223" width="108" height="472" rx="4" fill="#F8FAFC"/>
+    <rect x="305" y="245" width="16" height="428" fill="#CBD5E1"/>
+    <rect x="340" y="245" width="16" height="428" fill="#CBD5E1"/>
+    <rect x="520" y="223" width="108" height="472" rx="4" fill="#F8FAFC"/>
+    <rect x="550" y="245" width="16" height="428" fill="#CBD5E1"/>
+    <rect x="585" y="245" width="16" height="428" fill="#CBD5E1"/>
+    <rect x="972" y="223" width="108" height="472" rx="4" fill="#F8FAFC"/>
+    <rect x="1002" y="245" width="16" height="428" fill="#CBD5E1"/>
+    <rect x="1037" y="245" width="16" height="428" fill="#CBD5E1"/>
+    <rect x="1217" y="223" width="108" height="472" rx="4" fill="#F8FAFC"/>
+    <rect x="1247" y="245" width="16" height="428" fill="#CBD5E1"/>
+    <rect x="1282" y="245" width="16" height="428" fill="#CBD5E1"/>
+  </g>
+  <!-- Stepped atrium floor -->
+  <rect x="0" y="695" width="1600" height="40" fill="#F8FAFC"/>
+  <rect x="0" y="735" width="1600" height="45" fill="#CBD5E1"/>
+  <rect x="0" y="780" width="1600" height="120" fill="#0F172A"/>
+  <!-- Minimalist central pedestal & open illuminated codex -->
+  <rect x="700" y="545" width="200" height="150" rx="8" fill="#0D9488"/>
+  <rect x="676" y="525" width="248" height="24" rx="5" fill="#D97706"/>
+  <g transform="translate(800,485)">
+    <path d="M-128,-22 Q-64,-52 0,-18 Q64,-52 128,-22 L128,36 Q64,8 0,40 Q-64,8 -128,36 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="5"/>
+    <line x1="0" y1="-18" x2="0" y2="40" stroke="#D97706" stroke-width="5"/>
+    <line x1="-102" y1="-2" x2="-24" y2="-2" stroke="#0D9488" stroke-width="4" stroke-linecap="round"/>
+    <line x1="-102" y1="14" x2="-24" y2="14" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+    <line x1="24" y1="-2" x2="102" y2="-2" stroke="#0D9488" stroke-width="4" stroke-linecap="round"/>
+    <line x1="24" y1="14" x2="102" y2="14" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Abstract floating scales halo above codex -->
+  <line x1="720" y1="322" x2="880" y2="322" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+  <line x1="800" y1="278" x2="800" y2="366" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="800" cy="278" r="10" fill="#F8FAFC"/>
+  <path d="M720 322 L690 385 Q720 402 750 385 Z" fill="#0D9488" fill-opacity="0.88"/>
+  <path d="M880 322 L850 385 Q880 402 910 385 Z" fill="#0D9488" fill-opacity="0.88"/>
+</svg>

@@ -182,5 +182,31 @@ class TestV6WebStudiosAndQuiz(unittest.TestCase):
         self.assertIn("Kopyala", text)
 
 
+class TestV61VisualsAndCitations(unittest.TestCase):
+    def test_new_visuals_exist_in_gorseller_and_docs_assets(self) -> None:
+        assets = (
+            "kurumsal-olgunluk-radari.jpg",
+            "acik-veri-gozlemevi.svg",
+            "protokol-ve-credit-studyosu.svg",
+            "guvencesiz-emek-ve-sozlesme-dengesi.svg",
+            "yargi-ictihat-ve-hukuki-ilkeler.svg",
+            "basvuru-otopsisi-ve-kanit-zinciri.svg",
+        )
+        for name in assets:
+            src = ROOT / "gorseller" / name
+            dst = ROOT / "docs" / "assets" / name
+            self.assertTrue(src.is_file() and src.stat().st_size > 0, f"Eksik/bos gorsel: {src}")
+            self.assertTrue(dst.is_file() and dst.stat().st_size > 0, f"Eksik/bos kopya: {dst}")
+
+    def test_verified_quotes_anthology_and_generated_html(self) -> None:
+        md_path = ROOT / "kaynakca" / "dogrulanmis-alintilar-ve-hukuki-ilkeler.md"
+        html_path = ROOT / "docs" / "s" / "kaynakca" / "dogrulanmis-alintilar-ve-hukuki-ilkeler.html"
+        self.assertTrue(md_path.is_file(), "Alinti antolojisi eksik")
+        md_text = md_path.read_text(encoding="utf-8")
+        quote_count = sum(1 for line in md_text.splitlines() if line.startswith('> **"'))
+        self.assertGreaterEqual(quote_count, 20, f"Beklenen >=20 alinti blogu, bulunan: {quote_count}")
+        self.assertTrue(html_path.is_file(), "Uretilen HTML alinti sayfasi eksik")
+
+
 if __name__ == "__main__":
     unittest.main()
