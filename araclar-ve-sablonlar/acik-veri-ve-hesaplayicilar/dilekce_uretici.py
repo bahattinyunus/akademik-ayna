@@ -733,6 +733,188 @@ Ekler:
 1. {ek_1}
 2. {ek_2}""",
     ),
+    TemplateSpec(
+        id=12,
+        title="Staj, Klinik Rotasyon ve Güvenli Rotasyon Değişikliği Talebi",
+        legislation="3308 s. Kanun, 5510 m. 5/b, 6331 s. İSG Kanunu, 6098 TBK m. 417",
+        deadline_note="Acil güvenlik/İSG riskinde beklemeksizin aynı gün yazılı bildirim yapın; olağan değişiklikte rotasyon takviminden önce başvurun.",
+        specific_note="İkili başvuru kanalı (üniversite + ev sahibi kurum) kullanın; klinik vaka notlarında hasta verisi/PII bulundurmayın.",
+        fields=(
+            FieldSpec("universite_adi", "Üniversite Adı", "[Üniversite Adı]"),
+            FieldSpec("muhatap_birim", "Muhatap Birim", "[Fakülte / Dekanlık / Staj ve Uygulama Koordinatörlüğü]"),
+            FieldSpec("tarih", "Tarih", "[Tarih: GG.AA.YYYY]"),
+            FieldSpec("birim_adi", "Bölüm / Program / Anabilim Dalı", "[Bölüm / Program / Anabilim Dalı]"),
+            FieldSpec("statu", "Statü", "[Öğrenci / Uzmanlık Öğrencisi / Stajyer]"),
+            FieldSpec("rotasyon_donemi", "Staj / Rotasyon Dönemi", "[Başlangıç - Bitiş Tarihi]"),
+            FieldSpec("ev_sahibi_kurum", "Ev Sahibi Kurum / Birim", "[Ev Sahibi Kurum / Klinik / İşletme]"),
+            FieldSpec("olay_ozeti", "Tarihli Olay Özeti (PII/Hasta Verisi Yok)", "[GG.AA.YYYY]: [Kapsam dışı yük, nöbet/dinlenme ihlali veya güvenlik riski]"),
+            FieldSpec("ad_soyad", "Ad Soyad", "[Ad Soyad]"),
+            FieldSpec("ogrenci_no", "Öğrenci No", "[Öğrenci No]"),
+            FieldSpec("eposta", "Kurumsal E-posta", "ad.soyad@ornek.edu.tr"),
+            FieldSpec("ek_1", "Ek 1", "[Staj / klinik rotasyon görev planı veya protokol kopyası]"),
+            FieldSpec("ek_2", "Ek 2", "[Tarihli olay günlüğü özeti (hasta/üçüncü kişi verisi arındırılmış)]"),
+        ),
+        body="""T.C.
+{universite_adi}
+{muhatap_birim}'ne
+
+Konu: Staj / Klinik Rotasyon Yetki Boşluğu Bildirimi ve Güvenli Rotasyon
+      Değişikliği Talebi
+
+{tarih}
+
+Kurumunuz {birim_adi} bünyesinde {statu} olarak öğrenim görmekteyim.
+{rotasyon_donemi} döneminde {ev_sahibi_kurum} nezdinde yürütülen staj / klinik
+rotasyon / saha uygulaması sırasında aşağıdaki sorunlar yaşanmıştır:
+- {olay_ozeti}
+
+3308 sayılı Kanun, 5510 sayılı Kanun m. 5/b, 6331 sayılı İSG Kanunu, 6098
+sayılı TBK m. 417 ve 2025/3 sayılı Cumhurbaşkanlığı Genelgesi kapsamında;
+
+1. Staj/rotasyon kapsamı ve yetki sınırlarının ev sahibi kurumla yazılı olarak
+   netleştirilmesini (ikili kanal bildirimi),
+2. Dönem veya kredi kaybı oluşmaksızın misillemesiz rotasyon/staj yeri
+   değişikliği veya güvenli uygulama planı oluşturulmasını,
+3. Başvurumun gizlilik ilkesi gözetilerek değerlendirilmesini ve sonucun
+   tarafıma yazılı olarak bildirilmesini
+
+arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: {ad_soyad}
+Öğrenci No: {ogrenci_no}
+Kurumsal E-posta: {eposta}
+İmza:
+
+Ekler:
+1. {ek_1}
+2. {ek_2}""",
+    ),
+    TemplateSpec(
+        id=13,
+        title="Yapay Zekâ Tespit Aracı (AI Detector) Usuli İtiraz Dilekçesi",
+        legislation="2547 sayılı Kanun m. 54 ve İlgili Sınav/Değerlendirme Yönetmeliği",
+        deadline_note="İtiraz/savunma süresi bildirimden itibaren yönetmelikte belirtilen sürede (genellikle 3–7 iş günü) kullanılmalıdır.",
+        specific_note="Olasılıksal tespit skoru tek başına kesin delil değildir; sürüm geçmişi, literatür notları ve canlı doğrulama görüşmesi talep edin.",
+        fields=(
+            FieldSpec("universite_adi", "Üniversite Adı", "[Üniversite Adı]"),
+            FieldSpec("muhatap_birim", "Muhatap Birim", "[Fakülte / Enstitü / Bölüm Başkanlığı / Disiplin Komisyonu]"),
+            FieldSpec("tarih", "Tarih", "[Tarih: GG.AA.YYYY]"),
+            FieldSpec("program_adi", "Bölüm / Program Adı", "[Bölüm / Program Adı]"),
+            FieldSpec("ogrenci_no", "Öğrenci No", "[Öğrenci No]"),
+            FieldSpec("donem", "Akademik Yıl / Dönem", "[Akademik Yıl / Dönem]"),
+            FieldSpec("calisma_adi", "Ders / Ödev / Tez Taslağı", "[Ders Kodu / Çalışma Adı]"),
+            FieldSpec("bildirim_tarihi", "Bildirim Tarihi", "[GG.AA.YYYY]"),
+            FieldSpec("arac_adi", "Tespit Aracı Adı", "[Yapay zekâ tespit aracı adı]"),
+            FieldSpec("islem_turu", "İtiraz Edilen İşlem", "[not sıfırlama / intihal şüphesi / disiplin işlemi]"),
+            FieldSpec("ad_soyad", "Ad Soyad", "[Ad Soyad]"),
+            FieldSpec("eposta", "Kurumsal E-posta", "ad.soyad@ornek.edu.tr"),
+            FieldSpec("ek_1", "Ek 1", "[Zaman damgalı taslak/sürüm geçmişi özeti]"),
+            FieldSpec("ek_2", "Ek 2", "[Okuma notları, kaynakça ve ham çalışma çıktıları]"),
+        ),
+        body="""T.C.
+{universite_adi}
+{muhatap_birim}'na
+
+Konu: Yapay Zekâ Tespit Aracı Skoruna Dayalı İşleme İtiraz ve
+      Gerekçeli / Canlı Değerlendirme Talebi
+
+{tarih}
+
+{program_adi} programı {ogrenci_no} numaralı öğrencisiyim. {donem} döneminde
+teslim ettiğim {calisma_adi} çalışmasına ilişkin olarak {bildirim_tarihi}
+tarihinde {arac_adi} çıktısına dayanılarak {islem_turu} bildirimi tarafıma
+iletilmiştir.
+
+Olasılıksal yapay zekâ tespit araçları kesin kanıt niteliği taşımamakta olup
+özellikle akademik kalıp ifadelerde yanlış pozitif sonuçlar üretebilmektedir.
+Söz konusu çalışma özgün olarak hazırlanmış olup yazım sürecine ait sürüm
+geçmişi ve araştırma notları ekte sunulmaktadır.
+
+2547 sayılı Kanun m. 54 uyarınca savunma ve adil inceleme hakkım kapsamında;
+1. Kullanılan tespit aracının raporunun, sürüm bilgisinin ve esas alınan
+   yönetmelik/rubrik hükmünün tarafıma yazılı olarak bildirilmesini,
+2. Ekteki zaman damgalı sürüm geçmişi, literatür notları ve kaynakçanın
+   değerlendirmeye alınmasını,
+3. Gerekirse tarafsız ikinci okuyucu huzurunda canlı/sözlü akademik doğrulama
+   görüşmesi yapılmasını,
+4. Sonucun gerekçeli ve yazılı olarak bildirilmesini
+
+arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: {ad_soyad}
+Öğrenci No: {ogrenci_no}
+Kurumsal E-posta: {eposta}
+İmza:
+
+Ekler:
+1. {ek_1}
+2. {ek_2}""",
+    ),
+    TemplateSpec(
+        id=14,
+        title="Başvuru Sonrası Misilleme Bildirimi ve Koruyucu Dondurma (Standstill)",
+        legislation="2025/3 s. Cumhurbaşkanlığı Genelgesi, 657 m. 21, 6701, 6098 TBK m. 417",
+        deadline_note="Misilleme göstergesi ortaya çıktıktan sonra gecikmeksizin başvurun; 30/60/180 gün izleme takvimi talep edin.",
+        specific_note="Önceki başvurunun EBYS numarası ile başvuru öncesi/sonrası değişimi gösteren tarihli belgeleri mutlaka ekleyin.",
+        fields=(
+            FieldSpec("universite_adi", "Üniversite Adı", "[Üniversite Adı]"),
+            FieldSpec("muhatap_birim", "Muhatap Birim", "[Rektörlük / Kampüs Ombudsmanlık / Psikolojik Tacizle Mücadele Birimi]"),
+            FieldSpec("tarih", "Tarih", "[Tarih: GG.AA.YYYY]"),
+            FieldSpec("birim_adi", "Birim / Fakülte / Enstitü", "[Birim / Fakülte / Enstitü / Bölüm]"),
+            FieldSpec("statu", "Statü", "[Öğrenci / Araştırma Görevlisi / Öğretim Elemanı / İdari Personel]"),
+            FieldSpec("onceki_tarih", "Önceki Başvuru Tarihi", "[GG.AA.YYYY]"),
+            FieldSpec("onceki_ebys", "Önceki EBYS / Kayıt No", "[EBYS / Kayıt No]"),
+            FieldSpec("misilleme_ozeti", "Misilleme İşlemi Özeti", "[Tarihli görev/jüri/not/oda/erişim veya sözleşme değişikliği]"),
+            FieldSpec("dondurulacak_islem", "Dondurulması İstenen İşlem", "[not / jüri / görevlendirme / sözleşme / erişim değişikliği]"),
+            FieldSpec("statu_mevzuat", "Statüye Göre İlgili Kanun", "[657 m. 21 / 2547 / 4857 ve TBK m. 417]"),
+            FieldSpec("ad_soyad", "Ad Soyad", "[Ad Soyad]"),
+            FieldSpec("sicil_ogrenci_no", "Öğrenci / Sicil No", "[Öğrenci veya Sicil No]"),
+            FieldSpec("eposta", "Kurumsal E-posta", "ad.soyad@ornek.edu.tr"),
+            FieldSpec("ek_1", "Ek 1", "[Önceki başvuru/tanıklık belgesi ve EBYS kayıt numarası]"),
+            FieldSpec("ek_2", "Ek 2", "[Başvuru öncesi ve sonrası durumu gösteren tarihli belgeler]"),
+        ),
+        body="""T.C.
+{universite_adi}
+{muhatap_birim}'ne
+
+Konu: Başvuru Sonrası Misilleme Bildirimi ve Koruyucu Dondurma
+      (Standstill) Tedbiri Talebi
+
+{tarih}
+
+Kurumunuz {birim_adi} bünyesinde {statu} olarak görev yapmaktayım / öğrenim
+görmekteyim. {onceki_tarih} tarihli ve {onceki_ebys} sayılı iyi niyetli
+başvurumun / tanıklığımın ardından aşağıdaki olumsuz işlem ortaya çıkmıştır:
+- {misilleme_ozeti}
+
+6 Mart 2025 tarihli 2025/3 sayılı Cumhurbaşkanlığı Genelgesi, {statu_mevzuat}
+ve 6701 sayılı Kanun hükümleri uyarınca başvuru veya tanıklık nedeniyle
+cezalandırıcı/dışlayıcı işlem tesis edilemez. Bu kapsamda;
+
+1. İnceleme sonuçlanıncaya kadar hakkımdaki {dondurulacak_islem} işleminin
+   geçici olarak dondurulmasını (standstill),
+2. İnceleme ve karar süreçlerinde çıkar çatışması bulunan kişilerin
+   görevlendirilmemesini,
+3. Başvurumun 30., 60. ve 180. gün misilleme izleme takvimine alınmasını ve
+   yapılan işlemin gerekçeli olarak tarafıma yazılı bildirilmesini
+
+arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: {ad_soyad}
+Öğrenci / Sicil No: {sicil_ogrenci_no}
+Kurumsal E-posta: {eposta}
+İmza:
+
+Ekler:
+1. {ek_1}
+2. {ek_2}""",
+    ),
 )
 
 TEMPLATES_BY_ID: dict[int, TemplateSpec] = {t.id: t for t in TEMPLATES}
@@ -826,14 +1008,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--list",
         action="store_true",
-        help="Tüm 11 şablonu ID, başlık, mevzuat ve kritik süre hatırlatmasıyla listeler.",
+        help="Tüm 14 şablonu ID, başlık, mevzuat ve kritik süre hatırlatmasıyla listeler.",
     )
     parser.add_argument(
         "--template",
         type=int,
-        choices=range(1, 12),
-        metavar="1..11",
-        help="Kullanılacak dilekçe şablonu numarası (1..11).",
+        choices=range(1, 15),
+        metavar="1..14",
+        help="Kullanılacak dilekçe şablonu numarası (1..14).",
     )
     mode_group = parser.add_mutually_exclusive_group()
     mode_group.add_argument(
@@ -877,7 +1059,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.template is None:
         print(
-            "Hata: --list veya --template <1..11> argümanlarından birini belirtmelisiniz.",
+            "Hata: --list veya --template <1..14> argümanlarından birini belirtmelisiniz.",
             file=sys.stderr,
         )
         return 2

@@ -3,6 +3,8 @@
 **Canlı Adresler:**
 - Ana Portal (TR): [https://bahattinyunus.github.io/akademik-ayna/](https://bahattinyunus.github.io/akademik-ayna/)
 - Açık Veri Gözlemevi: [https://bahattinyunus.github.io/akademik-ayna/veri-gozlemevi.html](https://bahattinyunus.github.io/akademik-ayna/veri-gozlemevi.html)
+- Protokol & Mutabakat Stüdyosu (`v6.0`): [https://bahattinyunus.github.io/akademik-ayna/protokol-studyosu.html](https://bahattinyunus.github.io/akademik-ayna/protokol-studyosu.html)
+- Kurumsal Olgunluk & Kıyas (`v6.0`): [https://bahattinyunus.github.io/akademik-ayna/kurum-kiyas.html](https://bahattinyunus.github.io/akademik-ayna/kurum-kiyas.html)
 - International Overview (EN): [https://bahattinyunus.github.io/akademik-ayna/en.html](https://bahattinyunus.github.io/akademik-ayna/en.html)
 - Tüm Dokümanlar & Türkçe Tam Metin Arama: [https://bahattinyunus.github.io/akademik-ayna/s/index.html](https://bahattinyunus.github.io/akademik-ayna/s/index.html)
 - Dilekçe & Teyit Stüdyosu: [https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html](https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html)
@@ -16,17 +18,19 @@ Bu klasör, **akademik-ayna** projesinin GitHub Pages üzerinden yayınlanan PWA
 
 ## İçerik
 
-- `docs/index.html` — PWA destekli (koyu/açık tema, `manifest.webmanifest`, `sw.js` `v5`, `offline.html`) ana portal: doğrulanmış SVG istatistik panosu, 30 örüntü kodu gezgini ve `S1–S4` birim olgunluk ölçeri.
+- `docs/index.html` — PWA destekli (koyu/açık tema, `manifest.webmanifest`, `sw.js` `v6`, `offline.html`) ana portal: doğrulanmış SVG istatistik panosu, 30 örüntü kodu gezgini ve `S1–S4` birim olgunluk ölçeri.
+- `docs/protokol-studyosu.html` — %100 çevrimdışı CRediT (14 rol) + ICMJE yazarlık matrisi, AAMC danışman–öğrenci mutabakatı ve Devlet/Vakıf Ombudsmanlık yönerge uyarlayıcısı.
+- `docs/kurum-kiyas.html` — 20 göstergeli `S1–S4` kurumsal olgunluk tanılama, canlı inline SVG radar grafiği, 29 `.edu.tr` benchmark ve 30/60/90 günlük eylem planlayıcısı.
 - `docs/veri-gozlemevi.html` — `docs/gozlemevi-verisi.js` tabanlı, %100 çevrimdışı **Açık Veri Gözlemevi**: 4 etkileşimli SVG grafik ve 4 sekmede OpenAlex (`191`), PubMed (`64`), `2000–2026` trend (`27`), ROR üniversite envanteri (`242`, `29` `.edu.tr` denetimli), `35` içtihat ve `47` resmî zaman serisi gezgini (CSV/JSON indirme destekli).
 - `docs/gozlemevi-verisi.js` — `site_senkronize.py` ile deterministik üretilen sıkıştırılmış gözlemevi veri paketi.
 - `docs/en.html` — Uluslararası araştırmacılar, ombudsman ağları ve yabancı öğrenci/akademisyenler için %100 çevrimdışı İngilizce portal.
-- `docs/dilekce-araci.html` — `docs/sablon-verisi.js` tabanlı, %100 yerel (RAM içi) 11 kurumsal dilekçe + 12 yazılı teyit e-postası üretici ve KVKK/EBYS ön kontrol stüdyosu.
+- `docs/dilekce-araci.html` — `docs/sablon-verisi.js` tabanlı, %100 yerel (RAM içi) **14** kurumsal dilekçe + 12 yazılı teyit e-postası üretici ve KVKK/EBYS ön kontrol stüdyosu.
 - `docs/iklim-analiz.html` — Tarayıcı içi CSV kampüs iklim anketi analiz aracı (`k >= 10` birincil/ikincil bastırma, Cronbach α, R-7 IQR, SVG grafik) ve yıllık şeffaflık raporu JSON şema/sızıntı doğrulayıcısı.
 - `docs/sure-hesaplayici.html` — İYUK, KDK, TİHEK, 4982 ve 2547 m. 53/C için süre/zamanaşımı hesaplayıcısı ve RFC 5545 `.ics` takvim hatırlatıcısı üreticisi.
-- `docs/s/` — `site_uret.py` ile üretilen **109 doküman sayfası** (koyu/açık tema anahtarı dahil) ve Türkçe karakter duyarsız tam metin arama (`docs/s/arama-indeksi.js`).
-- `docs/sablon-verisi.js` — `site_senkronize.py` ile deterministik üretilen 11 dilekçe, 12 iletişim şablonu, örnek iklim CSV'si ve örnek şeffaflık raporu JSON paketi.
+- `docs/s/` — `site_uret.py` ile üretilen **115 doküman sayfası** (koyu/açık tema anahtarı, okuma süresi rozeti ve kod kopyalama butonu dahil) ve Türkçe karakter duyarsız tam metin arama (`/` kısayolu).
+- `docs/sablon-verisi.js` — `site_senkronize.py` ile deterministik üretilen **14** dilekçe, 12 iletişim şablonu, örnek iklim CSV'si ve örnek şeffaflık raporu JSON paketi.
 - `docs/karar-agaci.html` — 7 statü × 9 olay = **63 benzersiz sonuç** içeren çevrimdışı karar ağacı (`.md` indirme ve yazdırma destekli).
-- `docs/quiz.html` — 3 bölüm × 8 soru = **24 soruluk** çevrimdışı bilgi sınavı.
+- `docs/quiz.html` — 4 bölüm × 8 soru = **32 soruluk** çevrimdışı bilgi sınavı.
 - `docs/arac.html` — `araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/cevrimdisi-olay-gunlugu-ve-tani-araci.html` dosyasının yayın için senkronize edilmiş kopyasıdır. %100 çevrimdışı çalışan olay günlüğü oluşturucu, statü bazlı başvuru yolu yönlendirici ve anonimleştirme / PII ön kontrol aracıdır.
 
 ## Yerelde Önizleme

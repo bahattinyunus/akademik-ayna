@@ -158,6 +158,7 @@ class PageMeta:
     title: str
     summary: str
     search_text: str
+    reading_minutes: int = 1
 
 
 def turkish_search_norm(text: str) -> str:
@@ -2095,6 +2096,8 @@ def _render_topbar(current_s_dir: str, active: str) -> str:
         f'<a href="{html.escape(portal_href, quote=True)}"{cls("portal")}>Portal</a>'
         f'<a href="{html.escape(docs_href, quote=True)}"{cls("docs")}>Dokümanlar</a>'
         f'<a href="{html.escape(gozlemevi_href, quote=True)}">Veri Gözlemevi</a>'
+        f'<a href="{html.escape(_rel_posix(s_loc, "protokol-studyosu.html"), quote=True)}">Protokoller</a>'
+        f'<a href="{html.escape(_rel_posix(s_loc, "kurum-kiyas.html"), quote=True)}">Kurum Kıyas</a>'
         f'<a href="{html.escape(arac_href, quote=True)}"{cls("arac")}>Olay Günlüğü</a>'
         f'<a href="{html.escape(dilekce_href, quote=True)}">Dilekçe Stüdyosu</a>'
         f'<a href="{html.escape(iklim_href, quote=True)}">İklim Lab</a>'
@@ -2214,6 +2217,7 @@ def _render_doc_page(
         '        <article class="doc-card prose">\n'
         '          <div class="doc-meta-bar">\n'
         f'            <span class="cat-pill">{html.escape(meta.category_label)}</span>\n'
+        f'            <span class="source-pill">~{meta.reading_minutes} dk okuma</span>\n'
         f'            <span class="source-pill">{html.escape(meta.source_rel)}</span>\n'
         "          </div>\n"
         f"          {toc_mobile}\n"
@@ -2228,6 +2232,7 @@ def _render_doc_page(
         "  </div>\n"
         f"  {footer}\n"
         f"  {_THEME_BODY_JS}\n"
+        '  <script>(function(){document.querySelectorAll("pre").forEach(function(p){var c=p.querySelector("code");if(!c)return;var b=document.createElement("button");b.type="button";b.textContent="Kopyala";b.style.cssText="float:right;font-size:0.72rem;padding:2px 8px;border-radius:6px;border:1px solid #94a3b8;background:transparent;color:inherit;cursor:pointer;margin:-2px 0 4px 8px;";b.addEventListener("click",function(){if(navigator.clipboard){navigator.clipboard.writeText(c.innerText).then(function(){b.textContent="Kopyalandı";setTimeout(function(){b.textContent="Kopyala";},1400);});}});p.insertBefore(b,p.firstChild);});})();</script>\n'
         "</body>\n"
         "</html>\n"
     )
@@ -2395,7 +2400,18 @@ def _render_index_page(pages: list[PageMeta], image_count: int) -> str:
     chips.forEach(function (c) {
       c.classList.toggle('active', c.getAttribute('data-cat') === '');
     });
-    render();
+    document.addEventListener('keydown', function (ev) {
+    if (ev.key === '/' && document.activeElement !== input && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || '')) {
+      ev.preventDefault();
+      input.focus();
+    } else if (ev.key === 'Escape' && document.activeElement === input) {
+      input.value = '';
+      render();
+      input.blur();
+    }
+  });
+
+  render();
     input.focus();
   });
   chips.forEach(function (chip) {
@@ -2404,8 +2420,30 @@ def _render_index_page(pages: list[PageMeta], image_count: int) -> str:
       chips.forEach(function (c) {
         c.classList.toggle('active', c === chip);
       });
+      document.addEventListener('keydown', function (ev) {
+    if (ev.key === '/' && document.activeElement !== input && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || '')) {
+      ev.preventDefault();
+      input.focus();
+    } else if (ev.key === 'Escape' && document.activeElement === input) {
+      input.value = '';
       render();
+      input.blur();
+    }
+  });
+
+  render();
     });
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === '/' && document.activeElement !== input && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || '')) {
+      ev.preventDefault();
+      input.focus();
+    } else if (ev.key === 'Escape' && document.activeElement === input) {
+      input.value = '';
+      render();
+      input.blur();
+    }
   });
 
   render();
@@ -2560,6 +2598,8 @@ def build_site_outputs(root: Path = ROOT) -> tuple[dict[Path, bytes], int]:
             search_norm = search_norm[:MAX_SEARCH_TEXT_LEN].rsplit(" ", 1)[0]
 
         out_rel = source_rel[:-3] + ".html"
+        word_count = len(plain.split())
+        reading_min = max(1, round(word_count / 200))
         meta = PageMeta(
             source_rel=source_rel,
             out_rel=out_rel,
@@ -2568,6 +2608,7 @@ def build_site_outputs(root: Path = ROOT) -> tuple[dict[Path, bytes], int]:
             title=title,
             summary=summary,
             search_text=search_norm,
+            reading_minutes=reading_min,
         )
         rendered_docs.append((meta, body_html, headings))
 

@@ -1,6 +1,6 @@
 # Kapsamlı Araştırma Raporları (`arastirmalar/`)
 
-Bu dizin, `akademik-ayna` projesinin kanıt temelini oluşturan **16 derinlemesine araştırma raporunu** içerir. Tüm raporlar birincil resmî portallar, hakemli yayınlar, açık bilim API'leri (OpenAlex, Europe PMC), yüksek yargı kararları ve uluslararası standartlar taranarak hazırlanmış; doğrulanmamış istatistik, hayali karar numarası, sahte DOI ve kişisel veri (PII) içermeden derlenmiştir.
+Bu dizin, `akademik-ayna` projesinin kanıt temelini oluşturan **17 derinlemesine araştırma raporunu** içerir. Tüm raporlar birincil resmî portallar, hakemli yayınlar, açık bilim API'leri (OpenAlex, Europe PMC), yüksek yargı kararları ve uluslararası standartlar taranarak hazırlanmış; doğrulanmamış istatistik, hayali karar numarası, sahte DOI ve kişisel veri (PII) içermeden derlenmiştir.
 
 ## Araştırma Raporları İndeksi
 
@@ -22,6 +22,7 @@ Bu dizin, `akademik-ayna` projesinin kanıt temelini oluşturan **16 derinlemesi
 | 14 | [uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.md](./uzaktan-egitim-yapay-zeka-ve-dijital-gozetim-mobbingi.md) | `OA-01`, `OA-03`, `OA-04`, `AD-04`, `AD-05`, `ID-01`, `ID-04` eksenlerinde Bağlantıyı Kesme Hakkı (Fransa *Loi El Khomri*, Avustralya *Closing Loopholes No. 2*, AB/ILO), KVKK/TCK çevrim içi gözetim sınırları, yapay zekâ tespit araçlarının kanıt sınırı, `2547 m. 54` ve itiraz protokolü. |
 | 15 | [staj-klinik-ve-saha-uygulamalari-mobbing-raporu.md](./staj-klinik-ve-saha-uygulamalari-mobbing-raporu.md) | `OA-03`, `OA-04`, `OA-05`, `ID-01`, `ID-07` eksenlerinde klinik rotasyon, öğretmenlik uygulaması ve işletme/şantiye stajları yetki boşluğu analizi; `3308`, `5510 m. 5/b`, `6331`, `TBK m. 417`, `6701`/`6328` çerçevesi; ikili başvuru kanalı ve misillemesiz rotasyon değişikliği mimarisi. |
 | 16 | [bibliyometrik-egilim-ve-acik-veri-analizi.md](./bibliyometrik-egilim-ve-acik-veri-analizi.md) | OpenAlex (`191` makale + `2000–2026` trend), Europe PMC/PubMed (`64` makale), `242` ROR-doğrulanmış Türkiye üniversitesi (`29` `.edu.tr` denetimli), `35` içtihat ve `47` resmî zaman serisi satırının sentez raporu (**8 CSV / 680 satır**). |
+| 17 | [idari-personel-vakif-ve-sozlesmeli-guvencesizlik-raporu.md](./idari-personel-vakif-ve-sozlesmeli-guvencesizlik-raporu.md) | Devlet üni. `4/A`, `4/B`, `4/D`, vakıf üni. akademik (`İdare Mah.`) vs idari (`İş Mah.`/`7036`), `50/d` ve `5510 m. 5/b` bursiyer güvencesizliği ve yapısal reform önerileri. |
 
 ## Görsel ve Uygulama Bağlantıları
 

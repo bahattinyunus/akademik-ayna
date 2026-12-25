@@ -2,7 +2,31 @@
 
 Bu dosya, `akademik-ayna` deposundaki sürümlerin [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzeninde özet tarihçesini sunar. Proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) yaklaşımını takip eder.
 
-> **Not:** `0.1.0`–`0.3.0` fazları depo kurulumunda tek başlangıç commit'i altında birlikte oluşturulmuş; `0.4.0`, `1.0.0`, `1.1.0`, `2.0.0`, `3.0.0`, `4.0.0`, `4.1.0` ve `5.0.0` sürümleri sonraki genişleme commit'lerinde yayınlanmıştır.
+> **Not:** `0.1.0`–`0.3.0` fazları depo kurulumunda tek başlangıç commit'i altında birlikte oluşturulmuş; `0.4.0`, `1.0.0`, `1.1.0`, `2.0.0`, `3.0.0`, `4.0.0`, `4.1.0`, `5.0.0` ve `6.0.0` sürümleri sonraki genişleme commit'lerinde yayınlanmıştır.
+
+## [6.0.0] - 2026-12-25
+
+### Eklendi
+- **2 yeni sıfır bağımlılıklı Python 3.10+ CLI aracı (`araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/`):**
+  - [`protokol_uretici.py`](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/protokol_uretici.py): CRediT (14 rol) + ICMJE 4/4 yazarlık matrisi, otomatik hediye/hayalet yazarlık etik denetimi (`--check-ethics`), AAMC danışman–öğrenci mutabakatı (`0–100` güvenlik skoru) ve Devlet/Vakıf Ombudsmanlık yönerge uyarlayıcısı.
+  - [`dosya_hazirlik_denetleyici.py`](./araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dosya_hazirlik_denetleyici.py): Olay günlüğü JSON/CSV dosyalarında kronoloji, yazılı kanıt, EBYS, izinsiz kayıt riski, `4982`/`6701`/`İYUK`/`KDK` süreleri ve `--anonymize-check` PII taraması.
+- **2 yeni %100 çevrimdışı web stüdyosu (`docs/`):**
+  - [`docs/protokol-studyosu.html`](./docs/protokol-studyosu.html): Dinamik CRediT/ICMJE matrisi (inline SVG grafik, TR/EN beyan kopyalama, JSON/MD), AAMC mutabakat üreticisi ve Senato/Mütevelli yönerge uyarlayıcısı.
+  - [`docs/kurum-kiyas.html`](./docs/kurum-kiyas.html): 5 boyut × 4 gösterge = 20 soruluk `S1–S4` tanılama, canlı inline SVG radar grafiği, 29 doğrulanmış `.edu.tr` üniversite benchmarkı ve otomatik 30/60/90 günlük eylem planlayıcısı.
+- **3 yeni kurumsal dilekçe şablonu (`11 → 14`):** Staj/Klinik İkili Kanal ve Güvenli Rotasyon (#12), Yapay Zekâ Tespit Aracı (*AI detector*) Usuli İtiraz (#13) ve Başvuru Sonrası Misilleme / Koruyucu Dondurma *standstill* (#14).
+- **Yeni içerik ve rehber genişletmesi (+6 doküman):**
+  - Araştırma Raporu **#17**: [`arastirmalar/idari-personel-vakif-ve-sozlesmeli-guvencesizlik-raporu.md`](./arastirmalar/idari-personel-vakif-ve-sozlesmeli-guvencesizlik-raporu.md).
+  - Uygulama Kiti **#6**: [`uygulama-rehberleri/etik-arastirma-ekibi-ve-laboratuvar-kurulum-kiti.md`](./uygulama-rehberleri/etik-arastirma-ekibi-ve-laboratuvar-kurulum-kiti.md).
+  - Örnek Vakalar **#13–#14**: `vaka-13` (*AI detector* hatalı disiplin suçlaması) ve `vaka-14` (başvuru sonrası misilleme / *standstill*).
+  - A4 Hızlı Başvuru Kartları **#13–#14**: `kart-13` (yapay zekâ/dijital gözetim) ve `kart-14` (misilleme acil koruma).
+- **Yeni birim test paketi:** [`tests/test_v6_araclar.py`](./tests/test_v6_araclar.py) (**69/69** `unittest` testi).
+
+### Değiştirildi
+- [`sozluk-ve-sss.md`](./sozluk-ve-sss.md) **55 → 65 benzersiz kavram** ve **35 → 40 SSS** olarak genişletildi.
+- [`hizli-basvuru-kartlari/kaynak-haritasi.md`](./hizli-basvuru-kartlari/kaynak-haritasi.md) **60 → 70 soruya** çıkarıldı (`1–14` dilekçe matrisi).
+- [`docs/quiz.html`](./docs/quiz.html) **3 bölüm / 24 soru → 4 bölüm / 32 soru** (Bölüm 4: Önleyici Protokoller, CRediT/ICMJE, Dijital Haklar ve Misilleme Koruması).
+- [`site_uret.py`](./araclar-ve-sablonlar/dogrulama-araclari/site_uret.py): `~X dk okuma` rozeti, kod bloklarına tek tıkla çevrimdışı `Kopyala` butonu, arama kutusu için `/` ve `Escape` klavye kısayolları ve üst gezintiye yeni stüdyo bağlantıları (**115 doküman sayfası**).
+- [`site_senkronize.py`](./araclar-ve-sablonlar/dogrulama-araclari/site_senkronize.py), [`docs/sw.js`](./docs/sw.js) (`v6`), [`docs/manifest.webmanifest`](./docs/manifest.webmanifest), [`docs/sitemap.xml`](./docs/sitemap.xml), tüm portal sayfaları, `.github/workflows/`, `README.md`, `README.en.md`, `docs/README.md` ve `CITATION.cff` `v6.0.0` sürümüne yükseltildi.
 
 ## [5.0.0] - 2026-12-23
 

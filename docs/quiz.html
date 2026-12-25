@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="akademik-ayna Bilgi Sınavı: %100 çevrimdışı, 3 bölüm × 8 soru = 24 soruluk hak, prosedür, 5D seyirci müdahalesi, KVKK ve anonimleştirme testi.">
+  <meta name="description" content="akademik-ayna Bilgi Sınavı: %100 çevrimdışı, 4 bölüm × 8 soru = 32 soruluk hak, prosedür, 5D seyirci müdahalesi, KVKK/anonimleştirme ve önleyici protokol testi.">
   <meta name="color-scheme" content="light dark">
   <title>Bilgi Sınavı — akademik-ayna</title>
   <style>
@@ -863,6 +863,8 @@
         <a href="./index.html">← Ana Portal</a>
         <a href="./karar-agaci.html">Karar Ağacı</a>
         <a href="./veri-gozlemevi.html">Veri Gözlemevi</a>
+        <a href="./protokol-studyosu.html">Protokoller</a>
+        <a href="./kurum-kiyas.html">Kurum Kıyas</a>
         <a href="./quiz.html" class="active" aria-current="page">Bilgi Sınavı</a>
         <a href="./arac.html">Olay Günlüğü</a>
       </nav>
@@ -871,7 +873,7 @@
 
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>%100 Çevrimdışı · 3 Bölüm × 8 Soru = 24 Soru</span>
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>%100 Çevrimdışı · 4 Bölüm × 8 Soru = 32 Soru</span>
       <h1>akademik-ayna Bilgi Sınavı</h1>
       <p>
         Yükseköğretimde hak arama süreleri, 5D seyirci müdahalesi ve KVKK / k-anonimlik / hukuka uygun delil konularındaki bilginizi test edin.
@@ -933,10 +935,16 @@
           title: "Bölüm 3: Anonimleştirme, KVKK ve Delil",
           shortTitle: "KVKK & Delil",
           desc: "TCK m. 132–134 gizli kayıt riski, ekran görüntüsü/ifşa, k >= 10, ikincil bastırma, homojenlik ve PII yer tutucuları."
+        },
+        {
+          id: "protokol",
+          title: "Bölüm 4: Önleyici Protokoller, CRediT/ICMJE ve Misilleme Koruması",
+          shortTitle: "Protokoller & Koruma",
+          desc: "CRediT 14 rol, ICMJE 4/4, AI detector itirazı, standstill dondurma kalkanı, staj ikili kanal ve olgunluk kıyaslama."
         }
       ];
 
-      /* 3 sections × 8 questions = 24 verified questions */
+      /* 4 sections × 8 questions = 32 verified questions */
       var QUESTIONS = [
         /* === BÖLÜM 1: HAK, PROSEDÜR VE SÜRELER (8 Soru) === */
         {
@@ -1302,6 +1310,127 @@
           explanation: "Sürekliliği belgeleyen kronoloji, yazılı/EBYS izleri, zaman damgaları ve seri işlemlerin yoğunlaştığı dönemle örtüşen klinik/sağlık kayıtları (AYM 2018/27032; Yargıtay HGK 2017/3017) en güçlü hukuka uygun delil yapısını kurar.",
           sourceLabel: "Başarı / Başarısızlık Otopsisi",
           sourcePath: "saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.md"
+        },
+        /* === BÖLÜM 4: ÖNLEYİCİ PROTOKOLLER, CRediT/ICMJE, DİJİTAL HAKLAR VE MİSİLLEME (8 Soru) === */
+        {
+          id: "P1",
+          section: "protokol",
+          question: "CRediT (ANSI/NISO Z39.104-2022) ve ICMJE ölçütlerine göre hangi roller tek başına yazarlık hakkı doğurmaz?",
+          options: [
+            "R03 (Formal analysis) ve R13 (Writing – original draft)",
+            "R04 (Funding acquisition) ve R08 (Resources)",
+            "R05 (Investigation) ve R06 (Methodology)",
+            "R09 (Software) ve R11 (Validation)"
+          ],
+          correct: 1,
+          explanation: "Tek başına fon sağlama (R04), laboratuvar alanı veya kaynak sunma (R08) yazarlık hakkı doğurmaz; bu katkılar Teşekkür (Acknowledgements) bölümünde belirtilir.",
+          sourceLabel: "Proje Yazarlık ve Katkı Protokolü",
+          sourcePath: "araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md"
+        },
+        {
+          id: "P2",
+          section: "protokol",
+          question: "Bir çalışmada analiz, yazılım ve ilk taslağı (L/E) hazırlayan bursiyerin yazar listesinden çıkarılması hangi etik ihlal türüdür?",
+          options: [
+            "Hediye / onursal yazarlık",
+            "Hayalet yazarlık (ghost authorship)",
+            "Meşru eş-yazarlık",
+            "Açık erişim lisansı"
+          ],
+          correct: 1,
+          explanation: "Önemli bilimsel katkı sunan bir araştırmacının yazar dışı bırakılması veya yalnızca Teşekkür bölümüne indirgenmesi hayalet yazarlıktır (OA-06 / AA-03).",
+          sourceLabel: "Akademik Etik, Yazarlık ve Proje Şiddeti Raporu",
+          sourcePath: "arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md"
+        },
+        {
+          id: "P3",
+          section: "protokol",
+          question: "Yalnızca olasılıksal bir yapay zekâ tespit aracı (AI detector) skoruna dayanarak not sıfırlama veya disiplin tehdidi yapıldığında en doğru adım hangisidir?",
+          options: [
+            "Taslakları silip sözlü özür dilemek",
+            "Sosyal medyada ekran görüntüsü paylaşmak",
+            "Sürüm geçmişi, kaynakça ve okuma notlarını koruyarak Dilekçe #13 ile yazılı gerekçe ve canlı doğrulama talep etmek",
+            "Herhangi bir süreye bakmadan beklemek"
+          ],
+          correct: 2,
+          explanation: "Olasılıksal skorlar kesin kanıt değildir; 2547 m. 54 savunma güvencesi kapsamında zaman damgalı taslak geçmişi ve canlı değerlendirme talebiyle yazılı itiraz kurulmalıdır.",
+          sourceLabel: "Dilekçe İskeletleri (#13)",
+          sourcePath: "araclar-ve-sablonlar/dilekce-iskeletleri.md"
+        },
+        {
+          id: "P4",
+          section: "protokol",
+          question: "Başvuru sonrası misilleme riskine karşı 'koruyucu dondurma kalkanı (standstill)' ne anlama gelir?",
+          options: [
+            "Başvuru sahibinin tüm akademik haklarını süresiz askıya almak",
+            "İnceleme sonuçlanana dek not, jüri, görevlendirme, sözleşme veya erişim değişikliklerini geçici olarak durdurmak",
+            "Soruşturmayı gizlice kapatmak",
+            "Yalnızca sözlü uyarı vermek"
+          ],
+          correct: 1,
+          explanation: "Standstill tedbiri, iyi niyetli başvuru veya tanıklık sonrasında aleyhe tek taraflı işlem yapılmasını önler ve 30/60/180 günlük misilleme izlemesiyle birlikte uygulanır.",
+          sourceLabel: "Misilleme Karşıtı İzleme ve Koruma Protokolü",
+          sourcePath: "cozum-tasarimlari/misilleme-karsiti-izleme-ve-koruma-protokolu.md"
+        },
+        {
+          id: "P5",
+          section: "protokol",
+          question: "Üniversite dışı klinik rotasyon veya işletme stajında yetki boşluğunu kapatmak için önerilen temel model hangisidir?",
+          options: [
+            "Sadece ev sahibi kurumla sözlü görüşmek",
+            "Sadece dönem sonunda anket doldurmak",
+            "İkili başvuru kanalı (hem üniversiteye hem ev sahibi kuruma yazılı bildirim) ve misillemesiz rotasyon değişikliği",
+            "İzin almadan stajı bırakmak"
+          ],
+          correct: 2,
+          explanation: "3308, 5510 m. 5/b ve 6331 kapsamında sorumluluğun iki kurum arasında devredilmesini önlemek için eş zamanlı yazılı ikili kanal bildirimi önerilir.",
+          sourceLabel: "Staj ve Laboratuvar Güvenli Çalışma Protokolü",
+          sourcePath: "cozum-tasarimlari/staj-ve-laboratuvar-guvenli-calisma-protokolu.md"
+        },
+        {
+          id: "P6",
+          section: "protokol",
+          question: "AAMC uyarlamalı danışman–öğrenci çalışma mutabakatında tekelci bağımlılığı azaltan en kritik yapısal önlem hangisidir?",
+          options: [
+            "Tüm kararları tek danışmanın sözlü onayına bırakmak",
+            "Eş-danışman veya bağımsız ikinci okuyucu tanımlamak ve yazılı SLA/tutanak düzeni kurmak",
+            "Mesai dışı her mesaja anında yanıt zorunluluğu koymak",
+            "Yazarlık sıralamasını yayın sonrası belirlemek"
+          ],
+          correct: 1,
+          explanation: "Eş-danışmanlık/ikinci okuyucu ile yazılı toplantı tutanağı ve taslak geri dönüş SLA'ları tez kilidi (OA-02) ve çıkış maliyetini azaltır.",
+          sourceLabel: "Danışman–Öğrenci Mutabakat Metni",
+          sourcePath: "araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.md"
+        },
+        {
+          id: "P7",
+          section: "protokol",
+          question: "Vakıf üniversitesi akademik personelinin görev kaynaklı uyuşmazlıklarında görevli yargı kolu ve KDK kapsamı nedir?",
+          options: [
+            "İş Mahkemesi görevlidir ve KDK'ya başvurulabilir",
+            "İdare Mahkemesi görevlidir; vakıf üniversiteleri KDK kapsamı dışındadır",
+            "Sadece Tüketici Mahkemesi görevlidir",
+            "Hiçbir dış denetim yolu yoktur"
+          ],
+          correct: 1,
+          explanation: "Uyuşmazlık Mahkemesi içtihadına göre vakıf üniversitesi akademik personelinin görev uyuşmazlıkları İdare Mahkemesinde görülür; vakıf kurumları KDK kapsamı dışındadır, ancak ayrımcılık temeli varsa TİHEK (6701) açıktır.",
+          sourceLabel: "İdari Personel, Vakıf ve Sözleşmeli Güvencesizlik Raporu",
+          sourcePath: "arastirmalar/idari-personel-vakif-ve-sozlesmeli-guvencesizlik-raporu.md"
+        },
+        {
+          id: "P8",
+          section: "protokol",
+          question: "IOA (2022) standartlarına göre kampüs ombudsmanlığının dört temel ilkesi hangileridir?",
+          options: [
+            "Cezalandırma, Hiyerarşi, Açık İfşa, Zorunluluk",
+            "Bağımsızlık, Tarafsızlık, Resmî Olmama (Informality), Gizlilik",
+            "Kıdem, Onay, Ücretlendirme, Yayımlama",
+            "Yalnızca yazılı dilekçe kabulü"
+          ],
+          correct: 1,
+          explanation: "IOA'nın dört temel standardı Bağımsızlık, Tarafsızlık, Resmî Olmama (hukuki notice oluşturmama) ve Gizliliktir.",
+          sourceLabel: "Uluslararası Modeller ve Kıyaslama",
+          sourcePath: "arastirmalar/uluslararasi-modeller-ve-kiyaslama.md"
         }
       ];
 
@@ -1422,13 +1551,13 @@
 
         var body = el("div", { className: "card-body" });
         body.appendChild(el("h2", { style: "margin:0 0 8px;font-size:1.35rem;" }, "Nasıl başlamak istersiniz?"));
-        body.appendChild(el("p", { style: "margin:0;color:var(--text-muted);font-size:0.94rem;" }, "Tam sınavda 3 bölüm art arda gelir (toplam 24 soru). Dilerseniz tek bir bölümü seçerek odaklanmış pratik yapabilirsiniz."));
+        body.appendChild(el("p", { style: "margin:0;color:var(--text-muted);font-size:0.94rem;" }, "Tam sınavda 4 bölüm art arda gelir (toplam 32 soru). Dilerseniz tek bir bölümü seçerek odaklanmış pratik yapabilirsiniz."));
 
         var grid = el("div", { className: "mode-grid" });
 
         var allBtn = el("button", { type: "button", className: "mode-card featured" });
         allBtn.appendChild(el("span", { className: "mode-badge" }, "24 SORU · TÜMÜ"));
-        allBtn.appendChild(el("span", { className: "mode-title" }, "Tam Bilgi Sınavı (3 Bölüm)"));
+        allBtn.appendChild(el("span", { className: "mode-title" }, "Tam Bilgi Sınavı (4 Bölüm)"));
         allBtn.appendChild(el("span", { className: "mode-desc" }, "Hak/Prosedür/Süreler + 5D Seyirci Müdahalesi + KVKK/Anonimleştirme & Delil."));
         allBtn.addEventListener("click", function () { startQuiz("ALL"); });
         grid.appendChild(allBtn);

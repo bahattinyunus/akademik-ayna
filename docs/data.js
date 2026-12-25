@@ -31,7 +31,7 @@ window.AKADEMIK_AYNA_DATA = {
   "meta": {
     "blob_base": "https://github.com/bahattinyunus/akademik-ayna/blob/main/",
     "depo_url": "https://github.com/bahattinyunus/akademik-ayna",
-    "derleme_tarihi": "2026-12-23",
+    "derleme_tarihi": "2026-12-25",
     "kaynaklar": [
       "veri-setleri/dogrulanmis_saha_calismalari.csv",
       "veri-setleri/oruntu_frekans_ve_risk_haritasi.csv",
@@ -45,7 +45,7 @@ window.AKADEMIK_AYNA_DATA = {
     ],
     "lisans_icerik": "CC BY-SA 4.0",
     "lisans_kod": "MIT",
-    "surum": "v5.0"
+    "surum": "v6.0"
   },
   "oruntuler": [
     {
@@ -465,8 +465,8 @@ window.AKADEMIK_AYNA_DATA = {
   ],
   "ozet_kpi": {
     "alo170_kumulatif": 164355,
-    "arastirma_rapor_sayisi": 16,
-    "dilekce_iskelet_sayisi": 11,
+    "arastirma_rapor_sayisi": 17,
+    "dilekce_iskelet_sayisi": 14,
     "ictihat_sayisi": 35,
     "iletisim_sablon_sayisi": 12,
     "literatur_openalex_sayisi": 191,

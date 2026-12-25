@@ -83,7 +83,7 @@ Bu dosya, `akademik-ayna` deposundaki rehber, şablon, mevzuat, içtihat, araşt
 
 | # | Aradığın Soru / İhtiyaç | Doğrudan Kaynak |
 | :---: | :--- | :--- |
-| 47 | Dilekçe taslağını tarayıcıda çevrimdışı nasıl üretirim? | [Tarayıcı İçi Dilekçe Aracı](../docs/dilekce-araci.html) · [Dilekçe İskeletleri (`1–11`)](../araclar-ve-sablonlar/dilekce-iskeletleri.md) |
+| 47 | Dilekçe taslağını tarayıcıda çevrimdışı nasıl üretirim? | [Tarayıcı İçi Dilekçe Aracı](../docs/dilekce-araci.html) · [Dilekçe İskeletleri (`1–14`)](../araclar-ve-sablonlar/dilekce-iskeletleri.md) |
 | 48 | İklim anketi CSV çıktısını `k >= 10` kontrolüyle tarayıcıda nasıl analiz ederim? | [Tarayıcı İçi İklim Analiz Aracı](../docs/iklim-analiz.html) · [Kampüs İklim Anketi](../araclar-ve-sablonlar/kampus-iklim-anketi.md) |
 | 49 | İtiraz, KDK, TİHEK (`30 gün`), idari yargı (`60 gün`) ve zamanaşımı tarihlerini nasıl hesaplarım? | [Süre Hesaplayıcı](../docs/sure-hesaplayici.html) · [Başvuru Yol Haritası](../hukuki-ve-idari-rehber/basvuru-yol-haritasi.md) |
 | 50 | Uluslararası ziyaretçiler için İngilizce portal ve özet nerede? | [İngilizce Portal (`docs/en.html`)](../docs/en.html) · [README.en.md](../README.en.md) · [Uluslararası Rehber (EN blok)](../rol-rehberleri/uluslararasi-ogrenci-ve-akademisyen-rehberi.md) |
@@ -98,11 +98,26 @@ Bu dosya, `akademik-ayna` deposundaki rehber, şablon, mevzuat, içtihat, araşt
 | 59 | Örnek vaka çalışmaları (`vaka-01`–`08` ve yeni `vaka-09`–`12`) nerede? | [Örnek Vaka Çalışmaları İndeksi (`vaka-01`–`12`)](../ornek-vaka-calismalari/README.md) |
 | 60 | Tıp asistanı (`TUEY` m. 11/5), uluslararası TR+EN ve dijital ifşa acil kartları nerede? | [Kart 10 (Uluslararası)](./kart-10-uluslararasi-ogrenci-ve-akademisyen.md) · [Kart 11 (Tıp/Sağlık)](./kart-11-tip-ve-saglik-asistani.md) · [Kart 12 (Dijital İfşa)](./kart-12-dijital-zorbalik-ve-ifsa-acil-eylem.md) |
 
+### G. `v5.0`–`v6.0` Açık Veri, Protokol Stüdyosu ve Yeni Koruma Araçları
+
+| # | Aradığın Soru / İhtiyaç | Doğrudan Kaynak |
+| :---: | :--- | :--- |
+| 61 | OpenAlex, PubMed, 242 üniversite ve 35 içtihat verisini çevrimdışı nasıl incelerim? | [Açık Veri Gözlemevi (`veri-gozlemevi.html`)](../docs/veri-gozlemevi.html) · [Rapor #16](../arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md) |
+| 62 | CRediT (14 rol) + ICMJE 4/4 yazarlık matrisini ve etik denetimini nasıl üretirim? | [Protokol Stüdyosu](../docs/protokol-studyosu.html) · [`protokol_uretici.py`](../araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/protokol_uretici.py) |
+| 63 | Birim veya üniversitemin `S1–S4` olgunluğunu 29 `.edu.tr` üniversiteyle nasıl kıyaslarım? | [Kurumsal Olgunluk & Kıyas (`kurum-kiyas.html`)](../docs/kurum-kiyas.html) |
+| 64 | Olay günlüğümün başvuru otopsisi açısından eksik/risklerini nasıl denetlerim? | [`dosya_hazirlik_denetleyici.py`](../araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dosya_hazirlik_denetleyici.py) |
+| 65 | Laboratuvar veya araştırma ekibini 1. gün etik kurallarla nasıl kurarım? | [Etik Araştırma Ekibi Kurulum Kiti](../uygulama-rehberleri/etik-arastirma-ekibi-ve-laboratuvar-kurulum-kiti.md) |
+| 66 | Staj/klinik rotasyonda yetki boşluğu ve güvenli rotasyon dilekçesi nerede? | [Dilekçe #12](../araclar-ve-sablonlar/dilekce-iskeletleri.md) · [Kart 11](./kart-11-tip-ve-saglik-asistani.md) |
+| 67 | *AI detector* skoruyla haksız disiplin tehdidine nasıl itiraz edilir? | [Dilekçe #13](../araclar-ve-sablonlar/dilekce-iskeletleri.md) · [Vaka 13](../ornek-vaka-calismalari/vaka-13-yapay-zeka-tespit-araci-hatali-disiplin-suclamasi.md) · [Kart 13](./kart-13-yapay-zeka-ve-dijital-gozetim-haklari.md) |
+| 68 | Başvuru sonrası misillemede *standstill* dondurma dilekçesi nerede? | [Dilekçe #14](../araclar-ve-sablonlar/dilekce-iskeletleri.md) · [Vaka 14](../ornek-vaka-calismalari/vaka-14-basvuru-sonrasi-misilleme-ve-koruyucu-dondurma.md) · [Kart 14](./kart-14-misilleme-karsiti-acil-koruma-karti.md) |
+| 69 | İdari personel, `4/B`, `4/D`, vakıf ve `50/d` güvencesizlik analizi nerede? | [Rapor #17](../arastirmalar/idari-personel-vakif-ve-sozlesmeli-guvencesizlik-raporu.md) |
+| 70 | 4 bölüm × 8 soru = **32 soruluk** etkileşimli farkındalık sınavı nerede? | [Bilgi Sınavı (`quiz.html`)](../docs/quiz.html) |
+
 ---
 
 ## 2. Rol × Statü × Araç Çapraz Matrisi
 
-| Rol / Statü | Hızlı Kart | Öncelikli Mevzuat / Yargı Kolu | KDK | TİHEK (`6701`) | İlgili Dilekçe No (`1–11`) | Öne Çıkan İletişim Şablonu (`1–12`) |
+| Rol / Statü | Hızlı Kart | Öncelikli Mevzuat / Yargı Kolu | KDK | TİHEK (`6701`) | İlgili Dilekçe No (`1–14`) | Öne Çıkan İletişim Şablonu (`1–12`) |
 | :--- | :---: | :--- | :---: | :---: | :--- | :--- |
 | **Lisans öğrencisi** (devlet) | [Kart 01](./kart-01-lisans-ogrencisi.md) | `2547` m. 54, `4982`, İdare Mah. | Evet | Ayrımcılık varsa | `1, 3, 4, 5, 6, 8, 10, 11` | `1, 2, 3, 5, 11` |
 | **Lisans öğrencisi** (vakıf) | [Kart 01](./kart-01-lisans-ogrencisi.md) | `2547` m. 54, yönetmelik, İdare Mah.* | Hayır | Ayrımcılık varsa | `1, 3, 6, 8, 10, 11` | `1, 2, 3, 5, 11` |

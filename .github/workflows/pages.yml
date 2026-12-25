@@ -10,6 +10,8 @@ on:
       - gorseller/**
       - araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/cevrimdisi-olay-gunlugu-ve-tani-araci.html
       - araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py
+      - araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/protokol_uretici.py
+      - araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dosya_hazirlik_denetleyici.py
       - araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv
       - araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json
       - araclar-ve-sablonlar/iletisim-ve-sinir-koyma-sablonlari.md
@@ -19,6 +21,9 @@ on:
       - uygulama-rehberleri/**
       - ornek-vaka-calismalari/**
       - hizli-basvuru-kartlari/**
+      - sozluk-ve-sss.md
+      - README.md
+      - README.en.md
       - SECURITY.md
       - SUPPORT.md
       - CHANGELOG.md

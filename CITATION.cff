@@ -4,8 +4,8 @@ title: "akademik-ayna: Root Cause Analysis, Field Intelligence, and Structural S
 authors:
   - family-names: "Çetin"
     given-names: "Bahattin Yunus"
-version: "5.0.0"
-date-released: "2026-12-23"
+version: "6.0.0"
+date-released: "2026-12-25"
 license: CC-BY-SA-4.0
 repository-code: "https://github.com/bahattinyunus/akademik-ayna"
 url: "https://github.com/bahattinyunus/akademik-ayna"
@@ -21,4 +21,4 @@ keywords:
   - "open data"
   - "anonymization"
   - "kvkk"
-abstract: "akademik-ayna is an open-source research archive, anonymized 30-code case taxonomy, field-intelligence synthesis, OpenAlex/Europe PMC open-data observatory (8 CSV datasets, 680 rows), and prevention toolkit examining psychological harassment (mobbing), bullying, and abuse of power in Turkish higher education. It pairs macro-structural and micro-behavioral root cause analyses with adaptable institutional protocols, legal process guides, role-based handbooks, training modules, and zero-dependency Python/HTML verification, open-data, and k-anonymity tools. Content is licensed under CC BY-SA 4.0 and technical scripts under MIT."
+abstract: "akademik-ayna is an open-source research archive (17 reports), anonymized 30-code case taxonomy, field-intelligence synthesis, OpenAlex/Europe PMC open-data observatory (8 CSV datasets, 680 rows), preventive Protocol & Compact Studio (CRediT/ICMJE, AAMC, bylaws), Institutional Maturity & Benchmark planner (29 verified .edu.tr universities), 14 petition templates, and zero-dependency Python/HTML verification and k-anonymity tools examining psychological harassment (mobbing) in Turkish higher education. Content is licensed under CC BY-SA 4.0 and technical scripts under MIT."

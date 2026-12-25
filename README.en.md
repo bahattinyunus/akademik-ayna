@@ -6,11 +6,11 @@
 
 [![Content License: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC%20BY--SA%204.0-lightgrey.svg)](#dual-license)
 [![Tools License: MIT](https://img.shields.io/badge/Tools-MIT-blue.svg)](#dual-license)
-[![Status: v5.0](https://img.shields.io/badge/Status-v5.0%20Open%20Data%20Observatory%20%26%20109%20Pages-success.svg)](#repository-map)
+[![Status: v6.0](https://img.shields.io/badge/Status-v6.0%20Protocol%20Studio%20%26%20115%20Pages-success.svg)](#repository-map)
 [![Live Portal: GitHub Pages](https://img.shields.io/badge/Web%20Portal-GitHub%20Pages-0D9488.svg)](https://bahattinyunus.github.io/akademik-ayna/)
 [![Focus: Root Causes & Solutions](https://img.shields.io/badge/Focus-Root%20Causes%20%26%20Solutions-0e8a16.svg)](#conceptual-framework-and-4-relationship-axes)
 
-**Live Portal:** [English Portal](https://bahattinyunus.github.io/akademik-ayna/en.html) · [Turkish Portal](https://bahattinyunus.github.io/akademik-ayna/) · [Open Data Observatory (`v5.0`)](https://bahattinyunus.github.io/akademik-ayna/veri-gozlemevi.html) · [Searchable Docs (109 pages)](https://bahattinyunus.github.io/akademik-ayna/s/index.html) · [Petition Studio](https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html) · [Climate Lab](https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html) · [Deadline Calculator](https://bahattinyunus.github.io/akademik-ayna/sure-hesaplayici.html) · [Decision Tree](https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html) · [Quiz](https://bahattinyunus.github.io/akademik-ayna/quiz.html) · [Offline Log Tool](https://bahattinyunus.github.io/akademik-ayna/arac.html)
+**Live Portal:** [English Portal](https://bahattinyunus.github.io/akademik-ayna/en.html) · [Turkish Portal](https://bahattinyunus.github.io/akademik-ayna/) · [Protocol Studio (`v6.0`)](https://bahattinyunus.github.io/akademik-ayna/protokol-studyosu.html) · [Institutional Benchmark (`v6.0`)](https://bahattinyunus.github.io/akademik-ayna/kurum-kiyas.html) · [Open Data Observatory (`v5.0`)](https://bahattinyunus.github.io/akademik-ayna/veri-gozlemevi.html) · [Searchable Docs (115 pages)](https://bahattinyunus.github.io/akademik-ayna/s/index.html) · [Petition Studio (14)](https://bahattinyunus.github.io/akademik-ayna/dilekce-araci.html) · [Climate Lab](https://bahattinyunus.github.io/akademik-ayna/iklim-analiz.html) · [Deadline Calculator](https://bahattinyunus.github.io/akademik-ayna/sure-hesaplayici.html) · [Decision Tree](https://bahattinyunus.github.io/akademik-ayna/karar-agaci.html) · [Quiz (32)](https://bahattinyunus.github.io/akademik-ayna/quiz.html) · [Offline Log Tool](https://bahattinyunus.github.io/akademik-ayna/arac.html)
 
 ![akademik-ayna hero illustration](./gorseller/hero-akademik-ayna.jpg)
 

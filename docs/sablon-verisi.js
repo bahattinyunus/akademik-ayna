@@ -1042,6 +1042,288 @@ window.AKADEMIK_AYNA_SABLONLAR = {
       "legislation": "657 s. Kanun m. 104, 108 / 4857 s. Kanun m. 74, 2547 ve 6701 s. Kanun",
       "specific_note": "Nöbet/ders yükü, hazırlık ödeneği gibi mali hak kesintileri ve önceki oda/görev koşullarının iadesini ayrı ayrı listeleyin.",
       "title": "Doğum / Süt / Bakım İzni Sonrası Hak ve Görev İadesi"
+    },
+    {
+      "body": "T.C.\n{universite_adi}\n{muhatap_birim}'ne\n\nKonu: Staj / Klinik Rotasyon Yetki Boşluğu Bildirimi ve Güvenli Rotasyon\n      Değişikliği Talebi\n\n{tarih}\n\nKurumunuz {birim_adi} bünyesinde {statu} olarak öğrenim görmekteyim.\n{rotasyon_donemi} döneminde {ev_sahibi_kurum} nezdinde yürütülen staj / klinik\nrotasyon / saha uygulaması sırasında aşağıdaki sorunlar yaşanmıştır:\n- {olay_ozeti}\n\n3308 sayılı Kanun, 5510 sayılı Kanun m. 5/b, 6331 sayılı İSG Kanunu, 6098\nsayılı TBK m. 417 ve 2025/3 sayılı Cumhurbaşkanlığı Genelgesi kapsamında;\n\n1. Staj/rotasyon kapsamı ve yetki sınırlarının ev sahibi kurumla yazılı olarak\n   netleştirilmesini (ikili kanal bildirimi),\n2. Dönem veya kredi kaybı oluşmaksızın misillemesiz rotasyon/staj yeri\n   değişikliği veya güvenli uygulama planı oluşturulmasını,\n3. Başvurumun gizlilik ilkesi gözetilerek değerlendirilmesini ve sonucun\n   tarafıma yazılı olarak bildirilmesini\n\narz ederim.\n\nSaygılarımla.\n\nAd Soyad: {ad_soyad}\nÖğrenci No: {ogrenci_no}\nKurumsal E-posta: {eposta}\nİmza:\n\nEkler:\n1. {ek_1}\n2. {ek_2}",
+      "deadline_note": "Acil güvenlik/İSG riskinde beklemeksizin aynı gün yazılı bildirim yapın; olağan değişiklikte rotasyon takviminden önce başvurun.",
+      "fields": [
+        {
+          "hint": "",
+          "key": "universite_adi",
+          "label": "Üniversite Adı",
+          "sample": "[Üniversite Adı]"
+        },
+        {
+          "hint": "",
+          "key": "muhatap_birim",
+          "label": "Muhatap Birim",
+          "sample": "[Fakülte / Dekanlık / Staj ve Uygulama Koordinatörlüğü]"
+        },
+        {
+          "hint": "",
+          "key": "tarih",
+          "label": "Tarih",
+          "sample": "[Tarih: GG.AA.YYYY]"
+        },
+        {
+          "hint": "",
+          "key": "birim_adi",
+          "label": "Bölüm / Program / Anabilim Dalı",
+          "sample": "[Bölüm / Program / Anabilim Dalı]"
+        },
+        {
+          "hint": "",
+          "key": "statu",
+          "label": "Statü",
+          "sample": "[Öğrenci / Uzmanlık Öğrencisi / Stajyer]"
+        },
+        {
+          "hint": "",
+          "key": "rotasyon_donemi",
+          "label": "Staj / Rotasyon Dönemi",
+          "sample": "[Başlangıç - Bitiş Tarihi]"
+        },
+        {
+          "hint": "",
+          "key": "ev_sahibi_kurum",
+          "label": "Ev Sahibi Kurum / Birim",
+          "sample": "[Ev Sahibi Kurum / Klinik / İşletme]"
+        },
+        {
+          "hint": "",
+          "key": "olay_ozeti",
+          "label": "Tarihli Olay Özeti (PII/Hasta Verisi Yok)",
+          "sample": "[GG.AA.YYYY]: [Kapsam dışı yük, nöbet/dinlenme ihlali veya güvenlik riski]"
+        },
+        {
+          "hint": "",
+          "key": "ad_soyad",
+          "label": "Ad Soyad",
+          "sample": "[Ad Soyad]"
+        },
+        {
+          "hint": "",
+          "key": "ogrenci_no",
+          "label": "Öğrenci No",
+          "sample": "[Öğrenci No]"
+        },
+        {
+          "hint": "",
+          "key": "eposta",
+          "label": "Kurumsal E-posta",
+          "sample": "ad.soyad@ornek.edu.tr"
+        },
+        {
+          "hint": "",
+          "key": "ek_1",
+          "label": "Ek 1",
+          "sample": "[Staj / klinik rotasyon görev planı veya protokol kopyası]"
+        },
+        {
+          "hint": "",
+          "key": "ek_2",
+          "label": "Ek 2",
+          "sample": "[Tarihli olay günlüğü özeti (hasta/üçüncü kişi verisi arındırılmış)]"
+        }
+      ],
+      "id": 12,
+      "legislation": "3308 s. Kanun, 5510 m. 5/b, 6331 s. İSG Kanunu, 6098 TBK m. 417",
+      "specific_note": "İkili başvuru kanalı (üniversite + ev sahibi kurum) kullanın; klinik vaka notlarında hasta verisi/PII bulundurmayın.",
+      "title": "Staj, Klinik Rotasyon ve Güvenli Rotasyon Değişikliği Talebi"
+    },
+    {
+      "body": "T.C.\n{universite_adi}\n{muhatap_birim}'na\n\nKonu: Yapay Zekâ Tespit Aracı Skoruna Dayalı İşleme İtiraz ve\n      Gerekçeli / Canlı Değerlendirme Talebi\n\n{tarih}\n\n{program_adi} programı {ogrenci_no} numaralı öğrencisiyim. {donem} döneminde\nteslim ettiğim {calisma_adi} çalışmasına ilişkin olarak {bildirim_tarihi}\ntarihinde {arac_adi} çıktısına dayanılarak {islem_turu} bildirimi tarafıma\niletilmiştir.\n\nOlasılıksal yapay zekâ tespit araçları kesin kanıt niteliği taşımamakta olup\nözellikle akademik kalıp ifadelerde yanlış pozitif sonuçlar üretebilmektedir.\nSöz konusu çalışma özgün olarak hazırlanmış olup yazım sürecine ait sürüm\ngeçmişi ve araştırma notları ekte sunulmaktadır.\n\n2547 sayılı Kanun m. 54 uyarınca savunma ve adil inceleme hakkım kapsamında;\n1. Kullanılan tespit aracının raporunun, sürüm bilgisinin ve esas alınan\n   yönetmelik/rubrik hükmünün tarafıma yazılı olarak bildirilmesini,\n2. Ekteki zaman damgalı sürüm geçmişi, literatür notları ve kaynakçanın\n   değerlendirmeye alınmasını,\n3. Gerekirse tarafsız ikinci okuyucu huzurunda canlı/sözlü akademik doğrulama\n   görüşmesi yapılmasını,\n4. Sonucun gerekçeli ve yazılı olarak bildirilmesini\n\narz ederim.\n\nSaygılarımla.\n\nAd Soyad: {ad_soyad}\nÖğrenci No: {ogrenci_no}\nKurumsal E-posta: {eposta}\nİmza:\n\nEkler:\n1. {ek_1}\n2. {ek_2}",
+      "deadline_note": "İtiraz/savunma süresi bildirimden itibaren yönetmelikte belirtilen sürede (genellikle 3–7 iş günü) kullanılmalıdır.",
+      "fields": [
+        {
+          "hint": "",
+          "key": "universite_adi",
+          "label": "Üniversite Adı",
+          "sample": "[Üniversite Adı]"
+        },
+        {
+          "hint": "",
+          "key": "muhatap_birim",
+          "label": "Muhatap Birim",
+          "sample": "[Fakülte / Enstitü / Bölüm Başkanlığı / Disiplin Komisyonu]"
+        },
+        {
+          "hint": "",
+          "key": "tarih",
+          "label": "Tarih",
+          "sample": "[Tarih: GG.AA.YYYY]"
+        },
+        {
+          "hint": "",
+          "key": "program_adi",
+          "label": "Bölüm / Program Adı",
+          "sample": "[Bölüm / Program Adı]"
+        },
+        {
+          "hint": "",
+          "key": "ogrenci_no",
+          "label": "Öğrenci No",
+          "sample": "[Öğrenci No]"
+        },
+        {
+          "hint": "",
+          "key": "donem",
+          "label": "Akademik Yıl / Dönem",
+          "sample": "[Akademik Yıl / Dönem]"
+        },
+        {
+          "hint": "",
+          "key": "calisma_adi",
+          "label": "Ders / Ödev / Tez Taslağı",
+          "sample": "[Ders Kodu / Çalışma Adı]"
+        },
+        {
+          "hint": "",
+          "key": "bildirim_tarihi",
+          "label": "Bildirim Tarihi",
+          "sample": "[GG.AA.YYYY]"
+        },
+        {
+          "hint": "",
+          "key": "arac_adi",
+          "label": "Tespit Aracı Adı",
+          "sample": "[Yapay zekâ tespit aracı adı]"
+        },
+        {
+          "hint": "",
+          "key": "islem_turu",
+          "label": "İtiraz Edilen İşlem",
+          "sample": "[not sıfırlama / intihal şüphesi / disiplin işlemi]"
+        },
+        {
+          "hint": "",
+          "key": "ad_soyad",
+          "label": "Ad Soyad",
+          "sample": "[Ad Soyad]"
+        },
+        {
+          "hint": "",
+          "key": "eposta",
+          "label": "Kurumsal E-posta",
+          "sample": "ad.soyad@ornek.edu.tr"
+        },
+        {
+          "hint": "",
+          "key": "ek_1",
+          "label": "Ek 1",
+          "sample": "[Zaman damgalı taslak/sürüm geçmişi özeti]"
+        },
+        {
+          "hint": "",
+          "key": "ek_2",
+          "label": "Ek 2",
+          "sample": "[Okuma notları, kaynakça ve ham çalışma çıktıları]"
+        }
+      ],
+      "id": 13,
+      "legislation": "2547 sayılı Kanun m. 54 ve İlgili Sınav/Değerlendirme Yönetmeliği",
+      "specific_note": "Olasılıksal tespit skoru tek başına kesin delil değildir; sürüm geçmişi, literatür notları ve canlı doğrulama görüşmesi talep edin.",
+      "title": "Yapay Zekâ Tespit Aracı (AI Detector) Usuli İtiraz Dilekçesi"
+    },
+    {
+      "body": "T.C.\n{universite_adi}\n{muhatap_birim}'ne\n\nKonu: Başvuru Sonrası Misilleme Bildirimi ve Koruyucu Dondurma\n      (Standstill) Tedbiri Talebi\n\n{tarih}\n\nKurumunuz {birim_adi} bünyesinde {statu} olarak görev yapmaktayım / öğrenim\ngörmekteyim. {onceki_tarih} tarihli ve {onceki_ebys} sayılı iyi niyetli\nbaşvurumun / tanıklığımın ardından aşağıdaki olumsuz işlem ortaya çıkmıştır:\n- {misilleme_ozeti}\n\n6 Mart 2025 tarihli 2025/3 sayılı Cumhurbaşkanlığı Genelgesi, {statu_mevzuat}\nve 6701 sayılı Kanun hükümleri uyarınca başvuru veya tanıklık nedeniyle\ncezalandırıcı/dışlayıcı işlem tesis edilemez. Bu kapsamda;\n\n1. İnceleme sonuçlanıncaya kadar hakkımdaki {dondurulacak_islem} işleminin\n   geçici olarak dondurulmasını (standstill),\n2. İnceleme ve karar süreçlerinde çıkar çatışması bulunan kişilerin\n   görevlendirilmemesini,\n3. Başvurumun 30., 60. ve 180. gün misilleme izleme takvimine alınmasını ve\n   yapılan işlemin gerekçeli olarak tarafıma yazılı bildirilmesini\n\narz ederim.\n\nSaygılarımla.\n\nAd Soyad: {ad_soyad}\nÖğrenci / Sicil No: {sicil_ogrenci_no}\nKurumsal E-posta: {eposta}\nİmza:\n\nEkler:\n1. {ek_1}\n2. {ek_2}",
+      "deadline_note": "Misilleme göstergesi ortaya çıktıktan sonra gecikmeksizin başvurun; 30/60/180 gün izleme takvimi talep edin.",
+      "fields": [
+        {
+          "hint": "",
+          "key": "universite_adi",
+          "label": "Üniversite Adı",
+          "sample": "[Üniversite Adı]"
+        },
+        {
+          "hint": "",
+          "key": "muhatap_birim",
+          "label": "Muhatap Birim",
+          "sample": "[Rektörlük / Kampüs Ombudsmanlık / Psikolojik Tacizle Mücadele Birimi]"
+        },
+        {
+          "hint": "",
+          "key": "tarih",
+          "label": "Tarih",
+          "sample": "[Tarih: GG.AA.YYYY]"
+        },
+        {
+          "hint": "",
+          "key": "birim_adi",
+          "label": "Birim / Fakülte / Enstitü",
+          "sample": "[Birim / Fakülte / Enstitü / Bölüm]"
+        },
+        {
+          "hint": "",
+          "key": "statu",
+          "label": "Statü",
+          "sample": "[Öğrenci / Araştırma Görevlisi / Öğretim Elemanı / İdari Personel]"
+        },
+        {
+          "hint": "",
+          "key": "onceki_tarih",
+          "label": "Önceki Başvuru Tarihi",
+          "sample": "[GG.AA.YYYY]"
+        },
+        {
+          "hint": "",
+          "key": "onceki_ebys",
+          "label": "Önceki EBYS / Kayıt No",
+          "sample": "[EBYS / Kayıt No]"
+        },
+        {
+          "hint": "",
+          "key": "misilleme_ozeti",
+          "label": "Misilleme İşlemi Özeti",
+          "sample": "[Tarihli görev/jüri/not/oda/erişim veya sözleşme değişikliği]"
+        },
+        {
+          "hint": "",
+          "key": "dondurulacak_islem",
+          "label": "Dondurulması İstenen İşlem",
+          "sample": "[not / jüri / görevlendirme / sözleşme / erişim değişikliği]"
+        },
+        {
+          "hint": "",
+          "key": "statu_mevzuat",
+          "label": "Statüye Göre İlgili Kanun",
+          "sample": "[657 m. 21 / 2547 / 4857 ve TBK m. 417]"
+        },
+        {
+          "hint": "",
+          "key": "ad_soyad",
+          "label": "Ad Soyad",
+          "sample": "[Ad Soyad]"
+        },
+        {
+          "hint": "",
+          "key": "sicil_ogrenci_no",
+          "label": "Öğrenci / Sicil No",
+          "sample": "[Öğrenci veya Sicil No]"
+        },
+        {
+          "hint": "",
+          "key": "eposta",
+          "label": "Kurumsal E-posta",
+          "sample": "ad.soyad@ornek.edu.tr"
+        },
+        {
+          "hint": "",
+          "key": "ek_1",
+          "label": "Ek 1",
+          "sample": "[Önceki başvuru/tanıklık belgesi ve EBYS kayıt numarası]"
+        },
+        {
+          "hint": "",
+          "key": "ek_2",
+          "label": "Ek 2",
+          "sample": "[Başvuru öncesi ve sonrası durumu gösteren tarihli belgeler]"
+        }
+      ],
+      "id": 14,
+      "legislation": "2025/3 s. Cumhurbaşkanlığı Genelgesi, 657 m. 21, 6701, 6098 TBK m. 417",
+      "specific_note": "Önceki başvurunun EBYS numarası ile başvuru öncesi/sonrası değişimi gösteren tarihli belgeleri mutlaka ekleyin.",
+      "title": "Başvuru Sonrası Misilleme Bildirimi ve Koruyucu Dondurma (Standstill)"
     }
   ],
   "disclaimer_header": "================================================================================\nHUKUKİ SORUMLULUK REDDİ VE EBYS KAYIT HATIRLATMASI\n--------------------------------------------------------------------------------\n1. Bu metin yalnızca genel yapısal bir taslaktır; hukuki danışmanlık yerine\n   geçmez. Başvuru öncesinde üniversitenizin ilgili yönetmeliğini, yetkili\n   birimini ve güncel mevzuat/dava açma sürelerini mutlaka kontrol edin.\n2. Dilekçenizi mutlaka tarih ve EVRAK KAYIT / EBYS NUMARASI alarak teslim edin\n   ve imzalı/onaylı bir kopyasını saklayın.\n3. Gizlilik Notu: Bu araç %100 yerel çalışır; ağ bağlantısı veya telemetri\n   kullanmaz. Gerçek kişisel verilerinizi doldurduğunuz dosyaları herkese açık\n   depo veya platformlara yüklemeyin.\n================================================================================",
@@ -1196,7 +1478,7 @@ window.AKADEMIK_AYNA_SABLONLAR = {
     }
   ],
   "meta": {
-    "dilekce_sayisi": 11,
+    "dilekce_sayisi": 14,
     "iletisim_sayisi": 12,
     "kaynaklar": [
       "araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dilekce_uretici.py",
@@ -1204,7 +1486,7 @@ window.AKADEMIK_AYNA_SABLONLAR = {
       "araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_iklim_anketi_ozet.csv",
       "araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json"
     ],
-    "surum": "v5.0"
+    "surum": "v6.0"
   },
   "ornek_iklim_csv": "yanit_id,donem,birim_kodu,q01,q02,q03,q04,q05,q06,q07,q08,q09,q10,q11,q12,q13,q14,q15,q16,q17,q18,q19,q20,q21,q22,q23,q24,q25\nK001,2025-2026-BAHAR,BIRIM_A,5,5,4,5,4,5,4,4,5,4,4,4,3,4,4,4,3,4,3,4,5,4,4,5,5\nK002,2025-2026-BAHAR,BIRIM_A,4,4,4,4,4,4,4,4,4,3,3,4,3,3,3,3,3,3,3,3,4,4,4,4,4\nK003,2025-2026-BAHAR,BIRIM_A,5,4,5,4,5,5,5,4,5,4,4,5,4,4,4,4,4,3,4,4,5,5,5,4,5\nK004,2025-2026-BAHAR,BIRIM_A,4,4,3,4,4,4,4,3,4,4,3,3,3,4,3,3,2,3,3,3,4,3,4,4,4\nK005,2025-2026-BAHAR,BIRIM_A,5,5,5,4,4,4,5,5,4,4,4,4,4,5,4,4,4,4,4,5,5,4,5,5,4\nK006,2025-2026-BAHAR,BIRIM_A,3,4,3,4,3,3,4,3,4,3,3,3,2,3,3,3,3,2,3,3,3,4,4,4,3\nK007,2025-2026-BAHAR,BIRIM_A,4,5,4,4,4,4,4,4,5,4,4,3,4,4,3,3,3,3,3,4,4,4,4,5,4\nK008,2025-2026-BAHAR,BIRIM_A,5,4,4,5,5,5,4,4,4,5,4,4,4,4,4,4,4,4,4,4,5,5,4,5,5\nK009,2025-2026-BAHAR,BIRIM_A,4,3,4,3,4,3,3,4,4,3,3,3,3,3,2,3,2,2,3,3,4,3,3,4,4\nK010,2025-2026-BAHAR,BIRIM_A,4,4,5,4,4,4,5,4,4,4,4,4,3,4,4,4,3,4,3,4,4,4,5,4,4\nK011,2025-2026-BAHAR,BIRIM_A,5,5,4,5,5,5,4,5,5,5,5,4,4,5,4,4,4,4,5,4,5,5,5,5,5\nK012,2025-2026-BAHAR,BIRIM_A,3,3,3,3,3,3,3,2,3,3,2,3,2,3,2,2,2,2,2,3,3,3,3,3,3\nK013,2025-2026-BAHAR,BIRIM_A,4,4,4,5,4,4,4,4,4,4,4,4,3,4,4,4,3,3,4,4,4,4,4,5,4\nK014,2025-2026-BAHAR,BIRIM_A,4,5,4,4,4,5,4,4,4,4,4,3,4,3,3,3,3,3,3,3,5,4,4,4,4\nK015,2025-2026-BAHAR,BIRIM_B,2,2,1,2,2,2,1,2,2,1,2,2,1,2,1,1,1,1,1,2,2,2,1,2,2\nK016,2025-2026-BAHAR,BIRIM_B,3,2,2,3,2,2,2,2,3,2,2,3,2,2,2,2,1,2,2,2,3,3,2,3,2\nK017,2025-2026-BAHAR,BIRIM_B,2,1,2,2,1,1,1,1,2,1,1,2,1,1,1,1,1,1,1,1,2,2,2,2,1\nK018,2025-2026-BAHAR,BIRIM_B,3,3,2,2,3,3,2,3,2,2,3,2,2,3,2,2,2,2,2,2,3,3,3,3,3\nK019,2025-2026-BAHAR,BIRIM_B,2,2,2,1,2,2,2,1,2,2,2,1,2,2,2,2,1,1,1,2,2,3,2,2,2\nK020,2025-2026-BAHAR,BIRIM_B,1,2,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,2,1\nK021,2025-2026-BAHAR,BIRIM_B,3,2,3,3,2,2,2,2,3,2,3,2,2,2,3,2,2,1,2,2,3,3,2,3,3\nK022,2025-2026-BAHAR,BIRIM_B,2,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,2,1,2,2,2,3,2\nK023,2025-2026-BAHAR,BIRIM_B,4,3,3,3,3,3,3,2,3,3,3,3,2,3,2,2,2,2,2,3,4,3,3,3,3\nK024,2025-2026-BAHAR,BIRIM_B,2,2,2,2,1,2,1,2,2,2,2,2,1,2,2,1,1,1,1,1,2,2,2,2,2\nK025,2025-2026-BAHAR,BIRIM_B,3,2,2,2,2,2,2,1,2,2,2,2,2,1,2,2,1,1,2,2,3,2,2,2,2\nK026,2025-2026-BAHAR,BIRIM_B,2,2,2,2,2,2,2,2,1,2,2,2,2,2,1,1,1,1,1,2,3,2,2,2,2\nK027,2025-2026-BAHAR,BIRIM_C,4,4,3,4,4,4,3,4,4,3,3,4,3,3,3,3,3,2,3,3,4,4,3,4,4\nK028,2025-2026-BAHAR,BIRIM_C,3,3,3,3,3,3,3,3,3,3,3,3,2,3,2,2,2,2,2,3,3,3,3,3,3\nK029,2025-2026-BAHAR,BIRIM_C,4,5,4,4,4,4,4,4,4,4,4,4,4,4,3,4,3,3,4,4,4,4,4,5,4\nK030,2025-2026-BAHAR,BIRIM_C,3,3,2,3,3,3,2,3,3,2,2,3,2,2,2,2,2,1,2,2,3,3,3,3,2\nK031,2025-2026-BAHAR,BIRIM_C,4,4,4,3,4,4,4,3,4,4,3,4,3,3,4,3,3,3,3,3,4,4,4,4,4\nK032,2025-2026-BAHAR,BIRIM_C,3,4,3,3,3,3,3,3,4,3,3,3,3,3,3,3,2,3,2,3,4,3,3,4,3\nK033,2025-2026-BAHAR,BIRIM_C,4,3,4,4,3,4,3,3,3,3,3,3,3,3,3,3,3,2,3,3,4,3,4,4,3\n",
   "ornek_seffaflik_json": {

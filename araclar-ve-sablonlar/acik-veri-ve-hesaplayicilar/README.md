@@ -15,10 +15,14 @@ Bu dizin, [Anonim Kampüs İklim Anketi](../kampus-iklim-anketi.md) ile [Bağım
 | [ornek_ombudsmanlik_ozet.csv](./ornek_ombudsmanlik_ozet.csv) | Örnek CSV | `OA`, `AA`, `AD`, `ID` eksen bazlı ve `TOPLAM` satırlı kurgusal ombudsmanlık özeti (`n = 128`). |
 | [ornek_iklim_anketi_ozet.csv](./ornek_iklim_anketi_ozet.csv) | Örnek CSV | 25 kapalı uçlu madde (`q01`–`q25`, 1–5 Likert) ve 3 kurgusal birim içeren örnek anket verisi (`BIRIM_A`: 14, `BIRIM_B`: 12, `BIRIM_C`: 7 yanıt). |
 | [iklim_analiz.py](./iklim_analiz.py) | Python 3.10+ CLI | Sıfır dış bağımlılıklı analiz aracı. k-anonimlik birincil/ikincil bastırma, dağılım ölçüleri, Bottom-2-Box, Cronbach α ve risk sınıflandırması üretir. |
-| [dilekce_uretici.py](./dilekce_uretici.py) | Python 3.10+ CLI | %100 yerel, sıfır dış bağımlılıklı dilekçe taslağı üretici. `1`–`11` numaralı tüm şablonları (`--list`, `--sample`, `--json-input`, `--interactive`, `--output`) hukuki uyarı ve EBYS hatırlatmasıyla üretir. |
+| [dilekce_uretici.py](./dilekce_uretici.py) | Python 3.10+ CLI | %100 yerel, sıfır dış bağımlılıklı dilekçe taslağı üretici. `1`–`14` numaralı tüm şablonları (`--list`, `--sample`, `--json-input`, `--interactive`, `--output`) hukuki uyarı ve EBYS hatırlatmasıyla üretir. |
+| [protokol_uretici.py](./protokol_uretici.py) | Python 3.10+ CLI | CRediT (14 rol) + ICMJE 4/4 etik denetimli yazarlık matrisi, AAMC danışman–öğrenci mutabakatı (`0–100` güvenlik skoru) ve Devlet/Vakıf Ombudsmanlık yönerge taslağı üreticisi. |
+| [dosya_hazirlik_denetleyici.py](./dosya_hazirlik_denetleyici.py) | Python 3.10+ CLI | Olay günlüğü JSON/CSV dosyalarını başvuru otopsisi ölçütlerine göre denetler (kronoloji, yazılı kanıt, EBYS, `4982`/`6701`/`İYUK`/`KDK` süreleri ve `--anonymize-check` PII taraması). |
 | `seffaflik_raporu_dogrulayici.py` | Python 3.10+ CLI *(tarayıcı dışı)* | `seffaflik_raporu_sema.json` şemasına göre yıllık şeffaflık raporu JSON dosyalarının yapısal uyumunu, toplam tutarlılığını ve `SUPPRESSED_K10` / `SUPPRESSED_SECONDARY` bastırma kurallarını doğrulayan yerel CLI aracı (çıkış kodu `0` = geçerli). |
 | `docs/iklim-analiz.html` | Çevrimdışı Web Arayüzü | `iklim_analiz.py` hesaplamalarının sunucuya veri göndermeden tarayıcıda çalışan etkileşimli web karşılığı. |
-| `docs/dilekce-araci.html` | Çevrimdışı Web Arayüzü | `dilekce_uretici.py` şablonlarının tarayıcıda %100 yerel çalışan dilekçe taslağı üretme arayüzü. |
+| `docs/dilekce-araci.html` | Çevrimdışı Web Arayüzü | `dilekce_uretici.py` şablonlarının (`1`–`14`) tarayıcıda %100 yerel çalışan dilekçe taslağı üretme arayüzü. |
+| `docs/protokol-studyosu.html` | Çevrimdışı Web Arayüzü | `protokol_uretici.py` aracının tarayıcı karşılığı: CRediT/ICMJE matrisi, danışman mutabakatı ve yönerge uyarlayıcı. |
+| `docs/kurum-kiyas.html` | Çevrimdışı Web Arayüzü | 20 soruluk kurumsal olgunluk tanılama, SVG radar grafiği, 29 `.edu.tr` üniversite benchmarkı ve 30/60/90 gün eylem planlayıcı. |
 
 ## `iklim_analiz.py` Kullanımı
 
@@ -80,7 +84,7 @@ Her boyut için:
 
 ## `dilekce_uretici.py` Kullanımı
 
-%100 yerel çalışan ve ağ bağlantısı gerektirmeyen dilekçe taslağı üreticisi `1`–`11` numaralı kurumsal başvuru şablonlarını (bkz. [dilekce-iskeletleri.md](../dilekce-iskeletleri.md)) tek bir CLI altında toplar. Üretilen her taslağın üstünde **hukuki sorumluluk reddi** ve **EBYS kayıt numarası hatırlatması** otomatik olarak yer alır.
+%100 yerel çalışan ve ağ bağlantısı gerektirmeyen dilekçe taslağı üreticisi `1`–`14` numaralı kurumsal başvuru şablonlarını (bkz. [dilekce-iskeletleri.md](../dilekce-iskeletleri.md)) tek bir CLI altında toplar. Üretilen her taslağın üstünde **hukuki sorumluluk reddi** ve **EBYS kayıt numarası hatırlatması** otomatik olarak yer alır.
 
 Tüm şablonları mevzuat ve kritik süre notlarıyla listeleme:
 
@@ -124,12 +128,34 @@ python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_dogrula
 
 Yayımlama öncesinde `seffaflik_raporu_dogrulayici.py` ile birlikte PII ve bağlantı taraması yapan [kontroller.py](../dogrulama-araclari/kontroller.py) aracının da **`exit code = 0`** ile tamamlanması beklenir.
 
+## `protokol_uretici.py` Kullanımı
+
+Üç önleyici protokolü (CRediT/ICMJE yazarlık matrisi, AAMC danışman–öğrenci mutabakatı ve Devlet/Vakıf Ombudsmanlık yönergesi) %100 yerel üretir:
+
+```bash
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/protokol_uretici.py --list
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/protokol_uretici.py --type credit --sample --check-ethics
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/protokol_uretici.py --type mutabakat --sample --format json
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/protokol_uretici.py --type yonerge --sample
+```
+
+## `dosya_hazirlik_denetleyici.py` Kullanımı
+
+Yerel olay günlüğü (`.json` veya `.csv`) dosyasını [basvuru-basari-ve-basarisizlik-otopsisi.md](../../saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.md) ölçütlerine göre denetler (`0–100` hazırlık skoru, EBYS/kanıt/kronoloji kontrolü, yasal süre hatırlatmaları ve `--anonymize-check` PII taraması):
+
+```bash
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dosya_hazirlik_denetleyici.py --sample
+python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dosya_hazirlik_denetleyici.py --input gunluk.json --anonymize-check --format json
+```
+
 ## Çevrimdışı Web Karşılıkları (`docs/`)
 
-CLI araçlarını terminal kurmadan, %100 yerel ve ağ bağlantısı gerektirmeden tarayıcıda kullanmak için iki web karşılığı planlanmıştır:
+CLI araçlarını terminal kurmadan, %100 yerel ve ağ bağlantısı gerektirmeden tarayıcıda kullanmak için dört web stüdyosu sunulmaktadır:
 
 - **`docs/iklim-analiz.html`:** `iklim_analiz.py` aracının tarayıcı tabanlı karşılığı (`k >= 10` birincil ve ikincil bastırma, boyut skorları, Bottom-2-Box ve Cronbach α çıktıları).
-- **`docs/dilekce-araci.html`:** `dilekce_uretici.py` aracının tarayıcı tabanlı karşılığı (`1`–`11` numaralı dilekçe iskeletlerinin yer tutucularla yerel olarak doldurulması ve dışa aktarılması).
+- **`docs/dilekce-araci.html`:** `dilekce_uretici.py` aracının tarayıcı tabanlı karşılığı (`1`–`14` numaralı dilekçe iskeletlerinin yer tutucularla yerel olarak doldurulması ve dışa aktarılması).
+- **`docs/protokol-studyosu.html`:** `protokol_uretici.py` aracının tarayıcı karşılığı (CRediT/ICMJE matrisi + SVG grafik, AAMC mutabakatı ve `32+1` maddelik yönerge uyarlayıcı).
+- **`docs/kurum-kiyas.html`:** 20 soruluk kurumsal olgunluk tanılama, canlı SVG radar grafiği, 29 `.edu.tr` benchmark ve 30/60/90 günlük eylem planlayıcısı.
 
 ## Güvenlik ve k-Anonimlik İlkeleri
 
@@ -143,5 +169,5 @@ CLI araçlarını terminal kurmadan, %100 yerel ve ağ bağlantısı gerektirmed
 
 Bu depodaki [çift lisans yapısı](../../LICENSE) uyarınca:
 
-- **`iklim_analiz.py`**, **`dilekce_uretici.py`** ve **`seffaflik_raporu_dogrulayici.py`** kaynak kodları **MIT Lisansı** ile lisanslanmıştır.
+- **`iklim_analiz.py`**, **`dilekce_uretici.py`**, **`protokol_uretici.py`**, **`dosya_hazirlik_denetleyici.py`** ve **`seffaflik_raporu_dogrulayici.py`** kaynak kodları **MIT Lisansı** ile lisanslanmıştır.
 - Bu `README.md`, şema açıklamaları ve örnek şablon/veri belgeleri **CC BY-SA 4.0** ile sunulmaktadır.

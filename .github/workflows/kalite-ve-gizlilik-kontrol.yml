@@ -55,5 +55,15 @@ jobs:
       - name: seffaflik_raporu_dogrulayici.py smoke testi
         run: python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_dogrulayici.py araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/ornek_seffaflik_raporu.json
 
+      - name: protokol_uretici.py smoke testleri
+        run: |
+          python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/protokol_uretici.py --list > /dev/null
+          python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/protokol_uretici.py --type credit --sample --format json > /dev/null
+          python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/protokol_uretici.py --type mutabakat --sample > /dev/null
+          python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/protokol_uretici.py --type yonerge --sample > /dev/null
+
+      - name: dosya_hazirlik_denetleyici.py smoke testi
+        run: python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dosya_hazirlik_denetleyici.py --sample --format json > /dev/null
+
       - name: Python unittest test paketi
         run: python -m unittest discover -s tests -v

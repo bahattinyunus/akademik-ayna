@@ -9,7 +9,7 @@ Bu dizin, `akademik-ayna` kapsamındaki analizleri, çözüm tasarımlarını ve
 
 ---
 
-## 1. Uygulama Rehberleri İndeksi (5 Uygulama Kiti)
+## 1. Uygulama Rehberleri İndeksi (6 Uygulama Kiti)
 
 | # | Rehber | Odak ve Kapsam | Başlıca Hedef Kitle | Doğrudan İlgili Temel Modeller |
 | :---: | :--- | :--- | :--- | :--- |
@@ -18,6 +18,7 @@ Bu dizin, `akademik-ayna` kapsamındaki analizleri, çözüm tasarımlarını ve
 | 3 | [Öğrenci Kulübü Kurulum Kiti](./ogrenci-kulubu-kurulum-kiti.md) | Akran dayanışması, eşit erişimli açık arşiv, kapsayıcı davranış kuralları ve güvenli devir-teslim odaklı öğrenci topluluğu/kulübü kurulum ve işletim rehberi | Öğrenci Kulüpleri, Proje Takımları, Bölüm Temsilcileri | [acik-kaynak-arsiv-protokolu.md](../cozum-tasarimlari/acik-kaynak-arsiv-protokolu.md), [kampus-iklim-anketi.md](../araclar-ve-sablonlar/kampus-iklim-anketi.md) |
 | 4 | [Kriz ve Başvuru Akışı Protokolü](./kriz-ve-basvuru-akisi-protokolu.md) | İlk temastan resmî yönlendirme, geçici koruma tedbirleri ve 60./180. gün misilleme kontrol takibine kadar kriz yönetimi ve başvuru yönlendirme akışı | Ombudsmanlık/Destek Birimleri, İlk Temas Noktaları, Rehberlik ve Hukuk Ekipleri | [ombudsmanlik-modeli.md](../cozum-tasarimlari/ombudsmanlik-modeli.md), [ornek-universite-yonergesi.md](../araclar-ve-sablonlar/ornek-universite-yonergesi.md) |
 | 5 | [Yıllık Şeffaflık Raporu Hazırlama Kılavuzu](./yillik-seffaflik-raporu-hazirlama-kilavuzu.md) | PII arındırma, `k >= 10` ve ikincil bastırma (`SUPPRESSED_K10` / `SUPPRESSED_SECONDARY`), `seffaflik_raporu_sema.json` üretimi, otomatik doğrulama (`exit code = 0`), Senato onay rubriği/RACI ve kamuoyu duyuru şablonunu içeren 6 aşamalı SOP | Ombudsmanlık Ofisleri, Eşitlik Birimleri, Kurumsal Kalite Komisyonları | [acik-veri-ve-hesaplayicilar/README.md](../araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/README.md), [olcum-metodolojisi-ve-acik-veri-standardi.md](../arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md), [ombudsmanlik-modeli.md](../cozum-tasarimlari/ombudsmanlik-modeli.md) |
+| 6 | [Etik Araştırma Ekibi ve Laboratuvar Kurulum Kiti](./etik-arastirma-ekibi-ve-laboratuvar-kurulum-kiti.md) | Araştırma ekipleri ve laboratuvarlar için 1. gün uyum paketi: CRediT/ICMJE başlangıç matrisi, AAMC mutabakatı, ortak Git/OSF erişim sözleşmesi, bağlantıyı kesme sınırı ve misillemesiz rotasyon kontrol listesi | Lab Yürütücüleri (PI), Proje Koordinatörleri, Lisansüstü Öğrenciler ve Bursiyerler | [protokol_uretici.py](../araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/protokol_uretici.py), [docs/protokol-studyosu.html](../docs/protokol-studyosu.html), [proje-yazarlik-ve-katki-protokolu.md](../araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md) |
 
 ---
 

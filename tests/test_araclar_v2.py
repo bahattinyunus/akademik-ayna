@@ -22,11 +22,11 @@ class TestV2Tools(unittest.TestCase):
             check=False,
         )
         self.assertEqual(res.returncode, 0, res.stderr)
-        for num in range(1, 12):
+        for num in range(1, 15):
             self.assertIn(f"{num}", res.stdout)
 
     def test_dilekce_all_samples_succeed(self) -> None:
-        for num in range(1, 12):
+        for num in range(1, 15):
             res = subprocess.run(
                 [sys.executable, str(DILEKCE_CLI), "--template", str(num), "--sample"],
                 capture_output=True,
@@ -58,7 +58,7 @@ class TestV2Tools(unittest.TestCase):
         self.assertNotEqual(idx, -1, "Global degisken tanimi bulunamadi")
         json_text = raw[idx + len(marker) :].strip().rstrip(";")
         data = json.loads(json_text)
-        self.assertEqual(len(data["dilekceler"]), 11)
+        self.assertEqual(len(data["dilekceler"]), 14)
         self.assertEqual(len(data["iletisim"]), 12)
         self.assertIn("birim", data["ornek_iklim_csv"])
         self.assertEqual(data["ornek_seffaflik_json"]["sema_surumu"], "1.0.0")

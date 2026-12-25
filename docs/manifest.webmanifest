@@ -45,6 +45,18 @@
       "url": "./veri-gozlemevi.html"
     },
     {
+      "name": "Protokol Stüdyosu",
+      "short_name": "Protokoller",
+      "description": "CRediT (14 rol), AAMC mutabakat ve Ombudsmanlık yönerge uyarlayıcısı",
+      "url": "./protokol-studyosu.html"
+    },
+    {
+      "name": "Kurumsal Olgunluk & Kıyas",
+      "short_name": "Kurum Kıyas",
+      "description": "20 göstergeli S1–S4 radar tanılama ve 29 .edu.tr benchmark",
+      "url": "./kurum-kiyas.html"
+    },
+    {
       "name": "English Portal",
       "short_name": "EN Portal",
       "description": "International overview and jurisdiction guide in English",

@@ -351,7 +351,7 @@ def build_payload() -> dict[str, Any]:
         "meta": {
             "blob_base": BLOB_BASE,
             "depo_url": REPO_URL,
-            "derleme_tarihi": "2026-12-23",
+            "derleme_tarihi": "2026-12-25",
             "kaynaklar": [
                 "veri-setleri/dogrulanmis_saha_calismalari.csv",
                 "veri-setleri/oruntu_frekans_ve_risk_haritasi.csv",
@@ -365,7 +365,7 @@ def build_payload() -> dict[str, Any]:
             ],
             "lisans_icerik": "CC BY-SA 4.0",
             "lisans_kod": "MIT",
-            "surum": "v5.0",
+            "surum": "v6.0",
         },
         "oruntuler": oruntuler,
         "ozet_kpi": {
@@ -493,8 +493,8 @@ def build_templates_payload() -> dict[str, Any]:
 
     iletisim = _parse_iletisim_templates(ILETISIM_MD)
 
-    if len(dilekceler) != 11:
-        raise ValueError(f"Beklenen 11 dilekce sablonu, bulunan: {len(dilekceler)}")
+    if len(dilekceler) != 14:
+        raise ValueError(f"Beklenen 14 dilekce sablonu, bulunan: {len(dilekceler)}")
     if len(iletisim) != 12:
         raise ValueError(f"Beklenen 12 iletisim sablonu, bulunan: {len(iletisim)}")
 
@@ -516,7 +516,7 @@ def build_templates_payload() -> dict[str, Any]:
                 ORNEK_IKLIM_CSV.relative_to(ROOT).as_posix(),
                 ORNEK_SEFFAFLIK_JSON.relative_to(ROOT).as_posix(),
             ],
-            "surum": "v5.0",
+            "surum": "v6.0",
         },
         "ornek_iklim_csv": ornek_iklim_csv,
         "ornek_seffaflik_json": ornek_seffaflik_json,
@@ -653,7 +653,7 @@ def build_observatory_payload() -> dict[str, Any]:
         "ictihatlar": ictihatlar,
         "meta": {
             "cekim_tarihi": str(cekim_meta.get("cekim_tarihi", "2026-12-23")),
-            "derleme_tarihi": "2026-12-23",
+            "derleme_tarihi": "2026-12-25",
             "ictihat_sayisi": len(ictihatlar),
             "kaynak_apiler": cekim_meta.get("kaynak_apiler", []),
             "openalex_acik_erisim_sayisi": oa_open_count,
@@ -661,7 +661,7 @@ def build_observatory_payload() -> dict[str, Any]:
             "openalex_sayisi": len(openalex),
             "politika_dogrulanan_sayisi": len(audited),
             "pubmed_sayisi": len(pubmed),
-            "surum": "v5.0",
+            "surum": "v6.0",
             "trend_satir_sayisi": len(trend),
             "universite_sayisi": len(universiteler),
             "zaman_serisi_sayisi": len(zaman_serisi),

@@ -2,7 +2,7 @@
 
 ![Küresel kampüs ve çok dilli erişim illüstrasyonu](../gorseller/kuresel-kampus-ve-cok-dilli-erisim.jpg)
 
-> **Açık Kurgusal ve Anonimlik Uyarısı:** Bu dizindeki **12 vaka çalışmasının tamamı tamamen kurgusal ve anonimdir.** Hiçbir gerçek öğrenciyi, akademisyeni, idari personeli, topluluğu, üniversiteyi, mahkeme dosyasını veya olayı temsil etmez. Kullanılan tarihler, roller ve e-posta adresleri (`ad.soyad@ornek.edu.tr` vb.) yalnızca depodaki araçların, dilekçe iskeletlerinin ve çözüm tasarımlarının **gerçek bir süreçte birlikte nasıl kullanılabileceğini** göstermek için oluşturulmuş yer tutuculardır.
+> **Açık Kurgusal ve Anonimlik Uyarısı:** Bu dizindeki **14 vaka çalışmasının tamamı tamamen kurgusal ve anonimdir.** Hiçbir gerçek öğrenciyi, akademisyeni, idari personeli, topluluğu, üniversiteyi, mahkeme dosyasını veya olayı temsil etmez. Kullanılan tarihler, roller ve e-posta adresleri (`ad.soyad@ornek.edu.tr` vb.) yalnızca depodaki araçların, dilekçe iskeletlerinin ve çözüm tasarımlarının **gerçek bir süreçte birlikte nasıl kullanılabileceğini** göstermek için oluşturulmuş yer tutuculardır.
 >
 > **Hukuki Bilgilendirme:** Bu metinler yalnızca eğitim, araştırma ve süreç farkındalığı amacı taşır; **hukuki danışmanlık veya avukatlık hizmeti yerine geçmez.** Herhangi bir resmî başvuru veya dava öncesinde yürürlükteki mevzuatı [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [resmigazete.gov.tr](https://www.resmigazete.gov.tr) üzerinden teyit edin ve gerekiyorsa bir avukattan destek alın.
 
@@ -24,6 +24,8 @@
 | **10** | [vaka-10-bursiyer-proje-angaryasi-ve-erisim-kesintisi.md](./vaka-10-bursiyer-proje-angaryasi-ve-erisim-kesintisi.md) | TÜBİTAK/BAP proje bursiyeri *(Devlet üni.)* | `OA-03`, `OA-05`, `ID-01`, `OA-06` | CRediT/ICMJE, Git/sürüm kaydı, **Dilekçe 3/4/7**, `5510` m. 5/b, `2547` m. `53/A` | Kapsam dışı proje angaryası ve erişim/veri kilitlemeye karşı zaman damgalı katkı kanıtı ve etik ön inceleme yürütmek |
 | **11** | [vaka-11-uluslararasi-ogrenci-dil-ve-idari-dislama.md](./vaka-11-uluslararasi-ogrenci-dil-ve-idari-dislama.md) | Uluslararası lisansüstü öğrenci *(Devlet üni.)* | `ID-07`, `OA-04`, `ID-04` | TR/EN özet, **Dilekçe 3/4/5/6**, `6701` (dil/etnik köken), `6458`/`6735`, `4982`, KDK | Dil bariyeri ve idari oyalamada ikamet riskini gözeterek 30 günlük TİHEK ön başvurusu ve KDK süreci kurmak |
 | **12** | [vaka-12-akran-grup-projesi-somurusu-ve-itiraf-sayfasi.md](./vaka-12-akran-grup-projesi-somurusu-ve-itiraf-sayfasi.md) | Lisans öğrencisi *(grup projesi)* | `AD-04`, `AD-05`, `AD-06` | Rubrik/bireysel katkı beyanı, 5D modeli, `KVKK`, `TCK` m. `132–136`, `5651` güncel yollar | Akran emeği sömürüsü ve itiraf sayfası ifşasında karşı-ifşa yapmadan delil koruyup bireysel değerlendirme istemek |
+| **13** | [vaka-13-yapay-zeka-tespit-araci-hatali-disiplin-suclamasi.md](./vaka-13-yapay-zeka-tespit-araci-hatali-disiplin-suclamasi.md) | Lisans öğrencisi *(Devlet üni.)* | `OA-01`, `ID-04` | Sürüm geçmişi, **Dilekçe 13**, `2547 m. 54`, canlı doğrulama görüşmesi | Olasılıksal *AI detector* skoruna karşı kanıt paketi ve usuli itiraz kurmak |
+| **14** | [vaka-14-basvuru-sonrasi-misilleme-ve-koruyucu-dondurma.md](./vaka-14-basvuru-sonrasi-misilleme-ve-koruyucu-dondurma.md) | Araştırma görevlisi *(Devlet üni.)* | `AA-07`, `ID-04` | **Dilekçe 14**, **Dilekçe 9**, *standstill*, 30/60/180 gün izleme, `İYUK` 60 gün | Başvuru sonrası cezalandırıcı görevlendirmede koruyucu dondurma ve süre takibi işletmek |
 
 ---
 

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="akademik-ayna Kurumsal Olgunluk &amp; Dönüşüm Planlayıcı: 5 boyut × 4 gösterge = 20 soruluk S1–S4 tanılama, canlı SVG radar grafiği, 29 .edu.tr üniversite benchmarkı ve 30/60/90 gün eylem planı.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0F172A" id="meta-theme-color">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <title>Kurumsal Olgunluk &amp; Kıyas — akademik-ayna</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("akademik-ayna-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0B1220" : "#0F172A");
+      } catch (_e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --navy: #0F172A; --teal: #0D9488; --teal-dark: #0F766E; --teal-soft: #CCFBF1; --teal-tint: #F0FDFA;
+      --ivory: #F8FAFC; --surface: #FFFFFF; --surface-alt: #F1F5F9; --border: #CBD5E1; --border-soft: #E2E8F0;
+      --amber: #D97706; --amber-soft: #FEF3C7; --danger: #B91C1C; --danger-soft: #FEE2E2;
+      --success: #047857; --success-soft: #D1FAE5;
+      --text: #0F172A; --text-secondary: #334155; --text-muted: #475569; --topbar-bg: rgba(15, 23, 42, 0.96);
+      --radius: 14px; --radius-sm: 9px; --shadow-sm: 0 1px 3px rgba(15,23,42,0.06);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    }
+    [data-theme="dark"] {
+      --navy: #F1F5F9; --teal: #14B8A6; --teal-dark: #5EEAD4; --teal-soft: rgba(20,184,166,0.22); --teal-tint: rgba(20,184,166,0.12);
+      --ivory: #0B1220; --surface: #131E32; --surface-alt: #0F192B; --border: #334155; --border-soft: #1E293B;
+      --amber: #F59E0B; --amber-soft: rgba(245,158,11,0.22); --danger: #F87171; --danger-soft: rgba(239,68,68,0.22);
+      --success: #34D399; --success-soft: rgba(16,185,129,0.22);
+      --text: #E2E8F0; --text-secondary: #CBD5E1; --text-muted: #94A3B8; --topbar-bg: rgba(11,18,32,0.94);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--ivory); color: var(--text); line-height: 1.55; }
+    .skip-link { position: absolute; left: -9999px; top: 8px; background: var(--teal-dark); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 200; font-weight: 700; text-decoration: none; }
+    .skip-link:focus { left: 12px; }
+    .topbar { position: sticky; top: 0; z-index: 100; background: var(--topbar-bg); border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .topbar-inner { max-width: 1280px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: #F8FAFC; text-decoration: none; font-weight: 800; }
+    .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--teal); display: grid; place-items: center; color: #fff; font-size: 0.78rem; font-weight: 800; }
+    .nav-links { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .nav-links a { color: #CBD5E1; text-decoration: none; font-size: 0.8rem; font-weight: 600; padding: 5px 9px; border-radius: 7px; }
+    .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255,255,255,0.12); }
+    .theme-btn { background: rgba(255,255,255,0.1); color: #F8FAFC; border: 1px solid rgba(255,255,255,0.2); border-radius: 7px; padding: 5px 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .hero { padding: 32px 0 24px; background: linear-gradient(135deg, #0F172A 0%, #134E4A 100%); color: #F8FAFC; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+    .hero-eyebrow { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(20,184,166,0.2); border: 1px solid rgba(94,234,212,0.4); color: #99F6E4; font-size: 0.76rem; font-weight: 700; margin-bottom: 10px; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.15rem); }
+    .hero p { margin: 0; color: #CBD5E1; max-width: 72ch; font-size: 0.95rem; }
+    .layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; margin: 20px 0; align-items: start; }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
+    .panel h2 { margin: 0 0 10px; font-size: 1.08rem; color: var(--navy); }
+    .q-item { padding: 10px 0; border-bottom: 1px solid var(--border-soft); }
+    .q-item:last-child { border-bottom: none; }
+    .q-text { font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: var(--navy); }
+    .opt-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .opt-btn { border: 1px solid var(--border); background: var(--surface-alt); color: var(--text-secondary); border-radius: 7px; padding: 5px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .opt-btn.active[data-v="0"] { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .opt-btn.active[data-v="1"] { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+    .opt-btn.active[data-v="2"] { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .kpi-box { text-align: center; padding: 14px; border-radius: var(--radius-sm); background: var(--teal-tint); border: 1px solid var(--teal); margin-bottom: 14px; }
+    .kpi-level { font-size: 2rem; font-weight: 800; color: var(--teal-dark); }
+    .kpi-score { font-size: 1rem; font-weight: 700; color: var(--navy); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .btn { border: 1px solid var(--border); background: var(--surface); color: var(--navy); border-radius: 8px; padding: 8px 13px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: var(--teal-dark); border-color: var(--teal-dark); color: #fff; }
+    .action-item { padding: 9px 11px; border-left: 4px solid var(--teal); background: var(--surface-alt); border-radius: 0 8px 8px 0; margin-bottom: 8px; font-size: 0.83rem; }
+    .action-item.p1 { border-left-color: var(--danger); }
+    .action-item.p2 { border-left-color: var(--amber); }
+    .site-footer { padding: 26px 0; text-align: center; font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid var(--border-soft); margin-top: 24px; }
+    @media print { .topbar, .btn-row { display: none !important; } body { background: #fff; color: #000; } .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark">AA</span><span>akademik-ayna</span></a>
+      <nav class="nav-links" aria-label="Ana gezinme">
+        <a href="./index.html">Portal</a>
+        <a href="./s/index.html">Dokümanlar</a>
+        <a href="./veri-gozlemevi.html">Gözlemevi</a>
+        <a href="./dilekce-araci.html">Dilekçe</a>
+        <a href="./protokol-studyosu.html">Protokoller</a>
+        <a href="./kurum-kiyas.html" class="active">Kurum Kıyas</a>
+        <a href="./iklim-analiz.html">İklim Lab</a>
+        <a href="./sure-hesaplayici.html">Süreler</a>
+        <a href="./karar-agaci.html">Karar Ağacı</a>
+        <a href="./quiz.html">Sınav</a>
+        <a href="./arac.html">Günlük</a>
+        <button type="button" class="theme-btn" id="theme-toggle">☾ Tema</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-eyebrow">%100 Çevrimdışı · 20 Gösterge · 29 .edu.tr Benchmark · v6.0</span>
+      <h1>Kurumsal Olgunluk &amp; Dönüşüm Planlayıcı</h1>
+      <p>Birim veya üniversite düzeyinde 5 boyutlu öz-değerlendirme yapın; canlı SVG radar grafiğiyle boşlukları görün, doğrulanmış Türkiye .edu.tr envanteriyle kıyaslayın ve otomatik 30/60/90 günlük eylem planı indirin.</p>
+    </div>
+  </section>
+
+  <main id="main" class="container">
+    <div class="layout">
+      <div id="questions-col"></div>
+
+      <aside>
+        <div class="panel">
+          <div class="kpi-box">
+            <div class="kpi-level" id="kk-level">S2</div>
+            <div class="kpi-score" id="kk-score">20 / 40 Puan</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px" id="kk-desc">Temel yazılı politika aşaması</div>
+          </div>
+          <h2>5-Eksen Olgunluk Radar Grafiği</h2>
+          <div id="kk-radar"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="kk-dl-md">Senato Özeti (.md)</button>
+            <button type="button" class="btn" id="kk-dl-json">JSON Kaydet</button>
+            <button type="button" class="btn" id="kk-load-btn">JSON Yükle</button>
+            <input type="file" id="kk-load-file" accept=".json" hidden>
+            <button type="button" class="btn" onclick="window.print()">Yazdır</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Türkiye .edu.tr Benchmark (n = <span id="bm-n">29</span>)</h2>
+          <div id="kk-bench"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Otomatik 30 / 60 / 90 Günlük Eylem Planı</h2>
+          <div id="kk-actions"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">akademik-ayna v6.0 · %100 Çevrimdışı · Veriler yalnızca tarayıcı belleğinde (RAM) işlenir · CC BY-SA 4.0 &amp; MIT</div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./gozlemevi-verisi.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var root = document.documentElement;
+      var tBtn = document.getElementById("theme-toggle");
+      function syncTheme() {
+        var dark = root.getAttribute("data-theme") === "dark";
+        tBtn.textContent = dark ? "☀ Açık" : "☾ Koyu";
+        var m = document.getElementById("meta-theme-color");
+        if (m) m.setAttribute("content", dark ? "#0B1220" : "#0F172A");
+      }
+      tBtn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("akademik-ayna-theme", next); } catch (_e) {}
+        syncTheme();
+        update();
+      });
+      syncTheme();
+
+      var DIMS = [
+        {
+          id: "yonetisim", title: "1. Bağımsız Yönetişim & IOA", short: "Yönetişim",
+          items: [
+            { id: "q1", text: "Hiyerarşiden bağımsız bir ombudsmanlık / destek birimi tanımlı mı?", ref: "cozum-tasarimlari/ombudsmanlik-modeli.md", phase: "30 Gün" },
+            { id: "q2", text: "İnceleme kurullarında çıkar çatışması (COI) geri çekilme kuralı uygulanıyor mu?", ref: "egitim-ve-atolye/yonetici-ve-kurul-uyesi-tarafsiz-inceleme-modulu.md", phase: "30 Gün" },
+            { id: "q3", text: "Yönerge 2025/3 Cumhurbaşkanlığı Genelgesi ve statü mevzuatıyla uyumlu mu?", ref: "araclar-ve-sablonlar/ornek-universite-yonergesi.md", phase: "60 Gün" },
+            { id: "q4", text: "Yıllık bağımsız bütçe ve/veya güvenceli görev süresi mevcut mu?", ref: "uygulama-rehberleri/senato-sunum-ve-ikna-paketi.md", phase: "90 Gün" }
+          ]
+        },
+        {
+          id: "seffaflik", title: "2. Önleyici Şeffaflık & Mutabakat", short: "Şeffaflık",
+          items: [
+            { id: "q5", text: "Ders/sınavlarda yazılı rubrik ve itiraz yolu dönem başında ilan ediliyor mu?", ref: "cozum-tasarimlari/seffaf-degerlendirme-rubrigi.md", phase: "30 Gün" },
+            { id: "q6", text: "Lisansüstü gruplarda yazılı danışman–öğrenci mutabakatı kullanılıyor mu?", ref: "araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.md", phase: "60 Gün" },
+            { id: "q7", text: "Araştırma projelerinde CRediT/ICMJE yazarlık protokolü uygulanıyor mu?", ref: "araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md", phase: "60 Gün" },
+            { id: "q8", text: "Sürtünmesiz danışman değişikliği veya eş-danışmanlık mekanizması var mı?", ref: "cozum-tasarimlari/es-danismanlik-ve-degisiklik-protokolu.md", phase: "90 Gün" }
+          ]
+        },
+        {
+          id: "basvuru", title: "3. Çift Kanallı Başvuru & SLA", short: "Başvuru/SLA",
+          items: [
+            { id: "q9", text: "Önleyici (gayriresmî) kanal ile resmî disiplin kanalı açıkça ayrılmış mı?", ref: "uygulama-rehberleri/kriz-ve-basvuru-akisi-protokolu.md", phase: "30 Gün" },
+            { id: "q10", text: "Başvurular için ilk yanıt ve inceleme SLA süreleri kamuya açık mı?", ref: "cozum-tasarimlari/ombudsmanlik-modeli.md", phase: "30 Gün" },
+            { id: "q11", text: "EBYS/yazılı alındı belgesi ve yasal süre bilgilendirmesi yapılıyor mu?", ref: "hukuki-ve-idari-rehber/basvuru-yol-haritasi.md", phase: "60 Gün" },
+            { id: "q12", text: "Olay kaydı, dilekçe ve KVKK rehberlerine tek tıkla erişilebiliyor mu?", ref: "hizli-basvuru-kartlari/README.md", phase: "30 Gün" }
+          ]
+        },
+        {
+          id: "koruma", title: "4. Misilleme Karşıtı Koruma & Kırılgan Gruplar", short: "Koruma",
+          items: [
+            { id: "q13", text: "Başvuru sonrası koruyucu dondurma (standstill) tedbiri tanımlı mı?", ref: "cozum-tasarimlari/misilleme-karsiti-izleme-ve-koruma-protokolu.md", phase: "30 Gün" },
+            { id: "q14", text: "Dosya kapanışı sonrası 30/60/180. gün misilleme izlemesi yapılıyor mu?", ref: "cozum-tasarimlari/misilleme-karsiti-izleme-ve-koruma-protokolu.md", phase: "60 Gün" },
+            { id: "q15", text: "Staj, klinik ve laboratuvarlarda ikili başvuru kanalı işliyor mu?", ref: "cozum-tasarimlari/staj-ve-laboratuvar-guvenli-calisma-protokolu.md", phase: "60 Gün" },
+            { id: "q16", text: "Engelli ve uluslararası öğrenci/personel için erişilebilir çok dilli destek var mı?", ref: "rol-rehberleri/uluslararasi-ogrenci-ve-akademisyen-rehberi.md", phase: "90 Gün" }
+          ]
+        },
+        {
+          id: "veri", title: "5. Açık Veri, k>=10 & Şeffaflık Raporu", short: "Açık Veri",
+          items: [
+            { id: "q17", text: "Düzenli anonim kampüs iklim anketi (k >= 10) uygulanıyor mu?", ref: "araclar-ve-sablonlar/kampus-iklim-anketi.md", phase: "60 Gün" },
+            { id: "q18", text: "İkincil hücre bastırma (SUPPRESSED_SECONDARY) kuralı kullanılıyor mu?", ref: "arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md", phase: "90 Gün" },
+            { id: "q19", text: "Yıllık anonim şeffaflık raporu kamuoyuna açık yayımlanıyor mu?", ref: "uygulama-rehberleri/yillik-seffaflik-raporu-hazirlama-kilavuzu.md", phase: "90 Gün" },
+            { id: "q20", text: "Süre dağılımları medyan/IQR/P90 olarak raporlanıp aksiyon izleniyor mu?", ref: "araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/seffaflik_raporu_sema.json", phase: "90 Gün" }
+          ]
+        }
+      ];
+
+      var answers = {};
+      DIMS.forEach(function (d) { d.items.forEach(function (it) { answers[it.id] = 1; }); });
+
+      function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+      function renderQuestions() {
+        var col = document.getElementById("questions-col");
+        col.innerHTML = DIMS.map(function (d) {
+          return '<section class="panel"><h2>' + esc(d.title) + '</h2>' + d.items.map(function (it) {
+            var v = answers[it.id];
+            return '<div class="q-item"><div class="q-text">' + esc(it.text) + '</div>' +
+              '<div class="opt-group">' +
+              [0,1,2].map(function (val) {
+                var lbl = val === 0 ? "0 · Yok" : (val === 1 ? "1 · Kısmen" : "2 · Tam / İşler");
+                return '<button type="button" class="opt-btn' + (v === val ? " active" : "") + '" data-q="' + it.id + '" data-v="' + val + '">' + lbl + '</button>';
+              }).join("") +
+              '</div></div>';
+          }).join("") + '</section>';
+        }).join("");
+
+        Array.prototype.forEach.call(col.querySelectorAll(".opt-btn"), function (b) {
+          b.addEventListener("click", function () {
+            answers[b.getAttribute("data-q")] = Number(b.getAttribute("data-v"));
+            renderQuestions();
+            update();
+          });
+        });
+      }
+
+      function computeLevel(total) {
+        if (total >= 34) return { lvl: "S4", desc: "Örnek / Şeffaf ve Veri Odaklı Kurumsal Yapı" };
+        if (total >= 24) return { lvl: "S3", desc: "İşlevsel Birim / Çift Kanallı Yapı" };
+        if (total >= 12) return { lvl: "S2", desc: "Temel Yazılı Politika / Kısmi Uygulama" };
+        return { lvl: "S1", desc: "Başlangıç / Ad-hoc Yapı" };
+      }
+
+      function renderRadar(dimScores) {
+        var cx = 160, cy = 140, R = 95, n = dimScores.length;
+        var dark = root.getAttribute("data-theme") === "dark";
+        var gridCol = dark ? "#334155" : "#CBD5E1";
+        var textCol = dark ? "#E2E8F0" : "#0F172A";
+        var svg = '<svg viewBox="0 0 320 280" style="width:100%;height:auto" role="img" aria-label="5 eksen olgunluk radar grafiği">';
+        [0.25, 0.5, 0.75, 1].forEach(function (f) {
+          var pts = [];
+          for (var i = 0; i < n; i++) {
+            var a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+            pts.push((cx + R * f * Math.cos(a)).toFixed(1) + "," + (cy + R * f * Math.sin(a)).toFixed(1));
+          }
+          svg += '<polygon points="' + pts.join(" ") + '" fill="none" stroke="' + gridCol + '" stroke-width="1"/>';
+        });
+        var poly = [];
+        for (var j = 0; j < n; j++) {
+          var ang = -Math.PI / 2 + (2 * Math.PI * j) / n;
+          var ex = cx + R * Math.cos(ang), ey = cy + R * Math.sin(ang);
+          svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="' + gridCol + '" stroke-width="1"/>';
+          var frac = dimScores[j].score / 8;
+          poly.push((cx + R * frac * Math.cos(ang)).toFixed(1) + "," + (cy + R * frac * Math.sin(ang)).toFixed(1));
+          var lx = cx + (R + 24) * Math.cos(ang), ly = cy + (R + 20) * Math.sin(ang);
+          svg += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" font-size="11" font-weight="700" text-anchor="middle" fill="' + textCol + '">' + esc(dimScores[j].short) + " (" + dimScores[j].score + "/8)</text>";
+        }
+        svg += '<polygon points="' + poly.join(" ") + '" fill="rgba(13,148,136,0.32)" stroke="#0D9488" stroke-width="2.5"/>';
+        svg += '</svg>';
+        document.getElementById("kk-radar").innerHTML = svg;
+      }
+
+      function renderBenchmark(myLevel) {
+        var obs = window.AKADEMIK_AYNA_GOZLEMEVI;
+        var counts = { S4: 1, S3: 17, S2: 11 };
+        var total = 29;
+        if (obs && obs.universite_ozet && obs.universite_ozet.politika_duzeyi) {
+          var pd = obs.universite_ozet.politika_duzeyi;
+          counts = { S4: pd.S4 || 0, S3: pd.S3 || 0, S2: pd.S2 || 0 };
+          total = (counts.S4 + counts.S3 + counts.S2) || 29;
+        }
+        document.getElementById("bm-n").textContent = String(total);
+        var html = "";
+        [["S4", "#0D9488"], ["S3", "#0284C7"], ["S2", "#D97706"]].forEach(function (pair) {
+          var k = pair[0], col = pair[1], c = counts[k] || 0, pct = Math.round((c / total) * 100);
+          var badge = myLevel === k ? " ← <strong>Biriminiz</strong>" : "";
+          html += '<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:3px"><span><strong>' + k + '</strong>' + badge + '</span><span>' + c + ' üni. (%' + pct + ')</span></div>' +
+            '<div style="height:10px;background:var(--surface-alt);border-radius:99px;overflow:hidden"><div style="height:100%;width:' + pct + '%;background:' + col + '"></div></div></div>';
+        });
+        document.getElementById("kk-bench").innerHTML = html;
+      }
+
+      function buildReportMd(total, info, dimScores, gaps) {
+        var lines = [
+          "# Kurumsal Olgunluk Öz-Değerlendirme ve Senato Özeti",
+          "",
+          "- **Seviye:** `" + info.lvl + "` — " + info.desc,
+          "- **Toplam Puan:** `" + total + " / 40`",
+          "",
+          "## Boyut Bazlı Puanlar",
+          ""
+        ];
+        dimScores.forEach(function (d) { lines.push("- **" + d.title + ":** `" + d.score + " / 8`"); });
+        lines.push("", "## Öncelikli 30 / 60 / 90 Günlük Eylem Planı", "");
+        if (!gaps.length) lines.push("- Kritik boşluk tespit edilmedi; yıllık şeffaflık ve izleme döngüsünü sürdürün.");
+        else gaps.forEach(function (g) { lines.push("- **[" + g.phase + " | Puan " + g.val + "]** " + g.text + " → `" + g.ref + "`"); });
+        return lines.join("\n") + "\n";
+      }
+
+      function update() {
+        var total = 0, gaps = [];
+        var dimScores = DIMS.map(function (d) {
+          var s = 0;
+          d.items.forEach(function (it) {
+            var v = answers[it.id];
+            s += v;
+            if (v < 2) gaps.push({ val: v, phase: it.phase, text: it.text, ref: it.ref });
+          });
+          total += s;
+          return { title: d.title, short: d.short, score: s };
+        });
+        gaps.sort(function (a, b) { return a.val - b.val || a.phase.localeCompare(b.phase); });
+        var info = computeLevel(total);
+        document.getElementById("kk-level").textContent = info.lvl;
+        document.getElementById("kk-score").textContent = total + " / 40 Puan";
+        document.getElementById("kk-desc").textContent = info.desc;
+        renderRadar(dimScores);
+        renderBenchmark(info.lvl);
+        document.getElementById("kk-actions").innerHTML = gaps.length
+          ? gaps.slice(0, 8).map(function (g) {
+              return '<div class="action-item ' + (g.val === 0 ? "p1" : "p2") + '"><strong>[' + g.phase + ']</strong> ' + esc(g.text) + '<div style="font-size:0.75rem;color:var(--text-muted);margin-top:2px">Önerilen kaynak: <code>' + esc(g.ref) + '</code></div></div>';
+            }).join("")
+          : '<div style="font-size:0.86rem;color:var(--success);font-weight:700">Tüm 20 gösterge tam puan (40/40 · S4).</div>';
+        return { total: total, info: info, dimScores: dimScores, gaps: gaps };
+      }
+
+      function dl(name, content, type) {
+        var blob = new Blob([content], { type: type });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = name;
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 250);
+      }
+
+      document.getElementById("kk-dl-md").addEventListener("click", function () {
+        var r = update();
+        dl("kurumsal-olgunluk-ozeti.md", buildReportMd(r.total, r.info, r.dimScores, r.gaps), "text/markdown");
+      });
+      document.getElementById("kk-dl-json").addEventListener("click", function () {
+        var r = update();
+        dl("kurumsal-olgunluk-verisi.json", JSON.stringify({ surum: "v6.0", seviye: r.info.lvl, puan: r.total, yanitlar: answers }, null, 2), "application/json");
+      });
+      document.getElementById("kk-load-btn").addEventListener("click", function () { document.getElementById("kk-load-file").click(); });
+      document.getElementById("kk-load-file").addEventListener("change", function (ev) {
+        var f = ev.target.files[0]; if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var d = JSON.parse(reader.result);
+            if (d && d.yanitlar) {
+              Object.keys(d.yanitlar).forEach(function (k) {
+                if (k in answers && [0,1,2].indexOf(d.yanitlar[k]) !== -1) answers[k] = d.yanitlar[k];
+              });
+              renderQuestions(); update();
+            }
+          } catch (_e) { alert("Geçersiz JSON dosyası."); }
+        };
+        reader.readAsText(f);
+      });
+
+      renderQuestions();
+      update();
+    })();
+  </script>
+</body>
+</html>

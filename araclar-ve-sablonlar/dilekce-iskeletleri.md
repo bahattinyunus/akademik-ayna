@@ -548,6 +548,165 @@ Ekler:
 
 ---
 
+## 12. Staj, Klinik Rotasyon veya Saha Uygulaması Yetki Boşluğu ve Güvenli Rotasyon Değişikliği Talebi
+
+> **Önemli Not:** Üniversite dışı saha, işletme stajı veya klinik rotasyonlarda yaşanan yıldırma, kapsam dışı angarya veya güvenlik riskinde **`3308` sayılı Mesleki Eğitim Kanunu**, **`5510` sayılı Kanun `m. 5/b`**, **`6331` sayılı İş Sağlığı ve Güvenliği Kanunu** ve **`6098` TBK `m. 417`** çerçevesinde ikili başvuru kanalı (hem üniversiteye hem ev sahibi kuruma) kullanılmalıdır.
+
+```text
+T.C.
+[Üniversite Adı]
+[İlgili Fakülte / Dekanlık / Staj ve Uygulama Koordinatörlüğü]'ne
+
+Konu: Staj / Klinik Rotasyon / Saha Uygulaması Yetki Boşluğu Bildirimi ve
+      Güvenli Rotasyon Değişikliği Talebi
+
+[Tarih: GG.AA.YYYY]
+
+Kurumunuz [Bölüm / Program / Anabilim Dalı] bünyesinde [Öğrenci / Uzmanlık Öğrencisi /
+Stajyer] olarak öğrenim görmekteyim. [Başlangıç – Bitiş Tarihleri] döneminde
+[Ev Sahibi Kurum / Klinik / İşletme — Anonim Kod veya Resmî Birim] nezdinde
+yürütülen [staj / klinik rotasyon / öğretmenlik uygulaması / saha çalışması]
+sırasında aşağıdaki görev dışı uygulama ve güvenlik sorunları yaşanmıştır:
+
+1. Somut Olay Özeti (Tarihli, Yorumsuz ve Hasta/Kişi Verisi İçermeyen):
+- [GG.AA.YYYY]: [Örn. Yazılı staj/rotasyon planı dışı iş yükü, nöbet/dinlenme sınırı
+  ihlali veya aşağılayıcı tutum]
+- [GG.AA.YYYY]: [Örn. İSG/6331 kapsamında risk oluşturabilecek gözetimsiz görev
+  veya uygunsuz çalışma koşulu]
+
+2. Hukuki Çerçeve ve Talep:
+3308 sayılı Kanun, 5510 sayılı Kanun m. 5/b, 6331 sayılı İSG Kanunu, 6098 sayılı
+TBK m. 417 ve 2025/3 sayılı Cumhurbaşkanlığı Genelgesi kapsamında;
+1. Staj/rotasyon kapsamı ve yetki sınırlarının ev sahibi kurumla yazılı olarak
+   netleştirilmesini (*ikili kanal bildirimi*),
+2. Eğitim/uzmanlık takvimimde dönem veya kredi kaybı oluşmaksızın **misillemesiz
+   rotasyon/staj yeri değişikliği** veya alternatif güvenli uygulama planı
+   oluşturulmasını,
+3. Başvurumun gizlilik ilkesi çerçevesinde değerlendirilerek sonucun tarafıma
+   yazılı olarak bildirilmesini
+
+arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: [Ad Soyad]
+Öğrenci No: [Öğrenci No]
+Kurumsal E-posta: ad.soyad@ornek.edu.tr
+İmza:
+
+Ekler:
+1. [Staj / klinik rotasyon görev planı veya protokol kopyası]
+2. [Tarihli olay günlüğü özeti (hasta/üçüncü kişi verisi arındırılmış)]
+```
+
+---
+
+## 13. Yapay Zekâ Tespit Aracı (AI Detector) Gerekçeli Değerlendirme ve Usuli İtiraz Dilekçesi
+
+> **Önemli Not:** Olasılıksal yapay zekâ tespit yazılımlarının (*AI detector*) ürettiği yüzde skorları yüksek yanlış pozitif riski taşır ve tek başına intihal veya disiplin suçu kanıtı sayılmaz. **`2547` sayılı Kanun `m. 54`** savunma güvencesi kapsamında sürüm geçmişi, kaynakça ve canlı değerlendirme talebiyle yazılı itiraz kurulmalıdır.
+
+```text
+T.C.
+[Üniversite Adı]
+[Fakülte / Enstitü / Bölüm Başkanlığı / Disiplin Komisyonu]'na
+
+Konu: Yapay Zekâ Tespit Aracı Skoruna Dayalı İşleme İtiraz ve
+      Gerekçeli / Canlı Değerlendirme Talebi
+
+[Tarih: GG.AA.YYYY]
+
+[Bölüm / Program Adı] programı [Öğrenci No] numaralı öğrencisiyim.
+[Akademik Yıl / Dönem] döneminde teslim ettiğim [Ders Kodu / Ödev / Tez Taslağı]
+çalışmasına ilişkin olarak [GG.AA.YYYY] tarihinde [yapay zekâ tespit aracı adı]
+çıktısına dayanılarak [not sıfırlama / intihal şüphesi / disiplin işlemi]
+bildirimi tarafıma iletilmiştir.
+
+Olasılıksal yapay zekâ tespit araçları teknik olarak kesin kanıt üretmez ve
+özellikle akademik kalıp ifadeler ile ikinci dilde yazılan metinlerde yanlış
+pozitif sonuçlar verebilir. Söz konusu çalışma tarafımca özgün olarak üretilmiş
+olup yazım ve araştırma sürecime ilişkin sürüm geçmişi ve kaynakça kayıtları
+ekte sunulmaktadır.
+
+2547 sayılı Kanun m. 54 uyarınca savunma ve adil inceleme hakkım ile ilan
+edilmiş ders değerlendirme ölçütleri (rubrik) kapsamında;
+1. Kullanılan tespit aracının raporunun, sürüm bilgisinin ve esas alınan
+   yönetmelik/rubrik hükmünün tarafıma yazılı olarak bildirilmesini,
+2. Ekteki zaman damgalı taslak/sürüm geçmişi, literatür notları ve kaynakçanın
+   değerlendirmeye alınmasını,
+3. Gerekli görülmesi hâlinde tarafsız ikinci bir okuyucu huzurunda kısa bir
+   **canlı / sözlü akademik doğrulama görüşmesi** yapılmasını,
+4. Kesin kanıt niteliği taşımayan tekil araç skoru üzerinden tesis edilen
+   işlemin gözden geçirilerek sonucun yazılı bildirilmesini
+
+arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: [Ad Soyad]
+Öğrenci No: [Öğrenci No]
+Kurumsal E-posta: ad.soyad@ornek.edu.tr
+İmza:
+
+Ekler:
+1. [Zaman damgalı taslak/sürüm geçmişi özeti (Google Docs/Word/Git/LaTeX)]
+2. [Okuma notları, kaynakça ve ham veri/araştırma çıktıları]
+3. [Bildirim e-postası veya karar yazısı kopyası]
+```
+
+---
+
+## 14. Başvuru Sonrası Misilleme Bildirimi ve Koruyucu Dondurma (Standstill) Talebi
+
+> **Önemli Not:** İyi niyetle başvuru yapan, bildirimde bulunan veya tanıklık eden kişiye karşı gerçekleştirilen olumsuz işlem/dışlama **misilleme** teşkil eder. Bu dilekçe, **`2025/3` Cumhurbaşkanlığı Genelgesi**, **`657` m. 21**, **`6701` sayılı Kanun** ve **`6098` TBK `m. 417`** çerçevesinde **geçici koruyucu dondurma (*standstill*)** ve **30/60/180 günlük izleme** talebi oluşturmak için kullanılır.
+
+```text
+T.C.
+[Üniversite Adı]
+[Rektörlük / Kampüs Ombudsmanlık / Psikolojik Tacizle Mücadele Birimi]'ne
+
+Konu: Başvuru Sonrası Misilleme Bildirimi ve Koruyucu Dondurma
+      (Standstill) Tedbiri Talebi
+
+[Tarih: GG.AA.YYYY]
+
+Kurumunuz [Birim / Fakülte / Enstitü / Bölüm] bünyesinde [Statü] olarak
+[görev yapmaktayım / öğrenim görmekteyim]. [Önceki Başvuru Tarihi] tarihli ve
+[Önceki EBYS / Kayıt No] sayılı iyi niyetli başvurumun / tanıklığımın ardından
+aşağıdaki olumsuz işlem ve uygulamalar ortaya çıkmıştır:
+
+1. Önceki Başvuru ve Sonrasında Yaşananlar (Kronolojik):
+- [GG.AA.YYYY]: [Örn. İlk başvuru / bildirim / tanıklık kaydı — EBYS no]
+- [GG.AA.YYYY]: [Örn. Gerekçesiz ders/görev/oda/jüri değişikliği, laboratuvar
+  erişim kısıtı, not/değerlendirme sapması veya sözleşme uyarısı]
+
+2. Hukuki Çerçeve ve Geçici Koruma Talebi:
+6 Mart 2025 tarihli 2025/3 sayılı Cumhurbaşkanlığı Genelgesi, [statüye göre:
+657 sayılı Kanun m. 21 / 2547 sayılı Kanun / 4857 ve TBK m. 417] ve 6701 sayılı
+Kanun hükümleri uyarınca başvuru veya tanıklık nedeniyle cezalandırıcı ya da
+dışlayıcı işlem tesis edilemez. Bu kapsamda;
+1. İlgili inceleme sonuçlanıncaya kadar hakkımdaki [not/jüri/görevlendirme/
+   sözleşme/erişim] değişikliklerinin **geçici olarak dondurulmasını (standstill)**,
+2. Karar veya inceleme süreçlerinde çıkar çatışması bulunan kişilerin
+   görevlendirilmemesini,
+3. Başvurumun **30., 60. ve 180. gün misilleme izleme** takvimine alınmasını ve
+   yapılan işlemin gerekçeli olarak tarafıma yazılı bildirilmesini
+
+arz ederim.
+
+Saygılarımla.
+
+Ad Soyad: [Ad Soyad]
+Öğrenci / Sicil No: [Öğrenci veya Sicil No]
+Kurumsal E-posta: ad.soyad@ornek.edu.tr
+İmza:
+
+Ekler:
+1. [Önceki başvuru/tanıklık belgesi ve EBYS kayıt numarası]
+2. [Başvuru öncesi ve sonrası durumu gösteren tarihli yazışma/görevlendirme belgeleri]
+```
+
+---
+
 ## İlgili Belgeler
 
 - [Pratik İletişim, Yazılı Teyit ve Sınır Koyma Şablonları](./iletisim-ve-sinir-koyma-sablonlari.md)

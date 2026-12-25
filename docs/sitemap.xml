@@ -51,6 +51,16 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://bahattinyunus.github.io/akademik-ayna/protokol-studyosu.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://bahattinyunus.github.io/akademik-ayna/kurum-kiyas.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://bahattinyunus.github.io/akademik-ayna/en.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

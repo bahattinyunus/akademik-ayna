@@ -1,6 +1,6 @@
 # Hızlı Başvuru Kartları ve Kaynak Haritası
 
-Her biri **tek A4 sayfasına sığacak yoğunlukta**, yazdırılabilir ve doğrudan uygulanabilir **12 rol/statü/acil eylem kartı** ile depo içi arama hızını artıran **Kaynak Haritası** bu dizinde toplanmıştır.
+Her biri **tek A4 sayfasına sığacak yoğunlukta**, yazdırılabilir ve doğrudan uygulanabilir **14 rol/statü/acil eylem kartı** ile depo içi arama hızını artıran **Kaynak Haritası** bu dizinde toplanmıştır.
 
 > **Hukuki Sorumluluk Reddi:** Bu dizindeki kartlar ve harita yalnızca genel bilgilendirme ve süreç farkındalığı amacı taşır; **hukuki danışmanlık, avukatlık hizmeti veya bağlayıcı mütalaa yerine geçmez**. Mevzuat, yargı görev sınırları ve hak düşürücü süreler zaman içinde değişebilir; resmî başvuru veya dava öncesinde yürürlükteki metinleri [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [resmigazete.gov.tr](https://www.resmigazete.gov.tr) üzerinden kontrol etmeniz ve gerektiğinde bir avukattan, baro adli yardım biriminden ya da sendika hukuk biriminden destek almanız önerilir.
 >
@@ -24,10 +24,12 @@ Her biri **tek A4 sayfasına sığacak yoğunlukta**, yazdırılabilir ve doğru
 | **10** | [kart-10-uluslararasi-ogrenci-ve-akademisyen.md](./kart-10-uluslararasi-ogrenci-ve-akademisyen.md) | Uluslararası öğrenci ve akademisyen (TR+EN temel kavramlar) | `6458` m. 41, `6735` m. 19, `6701`, KDK (devlet), IOA/ENOHE/ENRIO |
 | **11** | [kart-11-tip-ve-saglik-asistani.md](./kart-11-tip-ve-saglik-asistani.md) | Tıp, diş, eczacılık ve veterinerlik uzmanlık öğrencisi | `TUEY` m. 11/5 (8 nöbet / 3 günde 1 / ertesi izin), `TUKMOS`, `7437` |
 | **12** | [kart-12-dijital-zorbalik-ve-ifsa-acil-eylem.md](./kart-12-dijital-zorbalik-ve-ifsa-acil-eylem.md) | İtiraf sayfası, kapalı grup, doxxing ve ifşa mağdurları | `5651` m. 9 iptali sonrası `9/A`–`8`, `TMK m. 24–25`, `KVKK`, `TCK m. 132–136` |
+| **13** | [kart-13-yapay-zeka-ve-dijital-gozetim-haklari.md](./kart-13-yapay-zeka-ve-dijital-gozetim-haklari.md) | *AI detector* itirazı ve dijital gözetim mağdurları | `2547 m. 54`, **Dilekçe 13**, `KVKK`, *Bağlantıyı Kesme Hakkı* |
+| **14** | [kart-14-misilleme-karsiti-acil-koruma-karti.md](./kart-14-misilleme-karsiti-acil-koruma-karti.md) | Başvuru/tanıklık sonrası misilleme yaşayanlar | `2025/3`, `657 m. 21`, `6701`, **Dilekçe 14**, *standstill* + 30/60/180 gün |
 
 ## 2. Kaynak Haritası
 
-- **[kaynak-haritasi.md](./kaynak-haritasi.md)** — *"Ne arıyorsan oraya git"*: **60 somut soru ve ihtiyaç** için doğrudan depo bağlantıları ve **Rol × Statü × Araç** çapraz matrisi.
+- **[kaynak-haritasi.md](./kaynak-haritasi.md)** — *"Ne arıyorsan oraya git"*: **70 somut soru ve ihtiyaç** için doğrudan depo bağlantıları ve **Rol × Statü × Araç** çapraz matrisi.
 
 ---
 
@@ -53,6 +55,6 @@ Her kart tek A4 sayfasına sığacak yoğunlukta tasarlanmıştır:
 - [Rol Bazlı Saha Rehberleri](../rol-rehberleri/README.md)
 - [Kademeli Başvuru Yol Haritası](../hukuki-ve-idari-rehber/basvuru-yol-haritasi.md)
 - [Statüye Göre Güncel Mevzuat Özeti](../hukuki-ve-idari-rehber/mevzuat-ozeti.md)
-- [Kurumsal Başvuru ve Dilekçe İskeletleri (`1–11`)](../araclar-ve-sablonlar/dilekce-iskeletleri.md)
+- [Kurumsal Başvuru ve Dilekçe İskeletleri (`1–14`)](../araclar-ve-sablonlar/dilekce-iskeletleri.md)
 - [Başvuru Başarı ve Başarısızlık Otopsisi](../saha-istihbarati/basvuru-basari-ve-basarisizlik-otopsisi.md)
 - [Kavramlar Sözlüğü ve SSS](../sozluk-ve-sss.md)

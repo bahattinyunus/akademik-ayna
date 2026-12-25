@@ -6,8 +6,8 @@
 
 ## İçindekiler
 
-- [Bölüm 1: Kavramlar Sözlüğü (55 Kavram)](#bölüm-1-kavramlar-sözlüğü-55-kavram)
-- [Bölüm 2: Sıkça Sorulan Sorular (35 SSS)](#bölüm-2-sıkça-sorulan-sorular-35-sss)
+- [Bölüm 1: Kavramlar Sözlüğü (65 Kavram)](#bölüm-1-kavramlar-sözlüğü-65-kavram)
+- [Bölüm 2: Sıkça Sorulan Sorular (40 SSS)](#bölüm-2-sıkça-sorulan-sorular-40-sss)
   - [Kategori 1: Genel ve Kavramsal](#kategori-1-genel-ve-kavramsal)
   - [Kategori 2: Öğrenci ve Lisansüstü](#kategori-2-öğrenci-ve-lisansüstü)
   - [Kategori 3: Akademik/İdari Personel ve Hukuk](#kategori-3-akademikidari-personel-ve-hukuk)
@@ -16,11 +16,15 @@
 
 ---
 
-## Bölüm 1: Kavramlar Sözlüğü (55 Kavram)
+## Bölüm 1: Kavramlar Sözlüğü (65 Kavram)
 
 Kavramlar Türk alfabesi sırasına göre dizilmiştir; sayı ile başlayan mevzuat ve kadro terimleri listenin sonunda (**0–9**) yer almaktadır.
 
 ### A
+
+**Açık Veri Gözlemevi (`docs/veri-gozlemevi.html`)**
+OpenAlex (`191` hakemli makale + `2000–2026` trend), Europe PMC/PubMed (`64` makale), `242` ROR-doğrulanmış Türkiye üniversitesi, `35` yüksek yargı/KDK/TİHEK içtihadı ve `47` resmî zaman serisi satırını `%100` çevrimdışı incelemeyi ve CSV/JSON olarak dışa aktarmayı sağlayan etkileşimli modüldür.
+→ *İlgili araç:* [Açık Veri Gözlemevi](./docs/veri-gozlemevi.html) · [Rapor #16](./arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md)
 
 **Adli Tatil Uzaması (`İYUK m. 8/3`)**
 `2577` sayılı İdari Yargılama Usulü Kanunu (`İYUK`) m. 8/3 uyarınca, idari yargıda dava açma veya başvuru süresinin son günü **20 Temmuz – 31 Ağustos** arasındaki adli tatile (çalışmaya ara verme dönemine) rastlarsa sürenin **7 Eylül**'e (bu tarihin hafta sonuna denk gelmesi hâlinde izleyen ilk iş gününe) kadar uzaması kuralıdır. Süre planlaması için [Süre ve Zamanaşımı Hesaplayıcı](./docs/sure-hesaplayici.html) kullanılabilir; adli tatilde görülen ivedi işler açısından her somut dosya avukatla teyit edilmelidir.
@@ -56,6 +60,10 @@ Yükseköğrenim görmüş nitelikli bireylerin eğitim veya kariyer amacıyla y
 `2547` sayılı Yükseköğretim Kanunu m. 53/A ve ilgili YÖK/ÜAK yönergeleri çerçevesinde, bilimsel araştırma ve yayın etiği ihlali (ör. haksız yazarlık, intihal, uydurma, çarpıtma) iddialarını disiplin soruşturması öncesinde bilimsel/etik açıdan incelemekle görevli kuruldur.
 → *İlgili belgeler:* [Statüye Göre Mevzuat Özeti](./hukuki-ve-idari-rehber/mevzuat-ozeti.md) · [Akademik Etik, Haksız Yazarlık ve Proje Şiddeti Raporu](./arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md)
 
+**Bütüncül Değerlendirme İlkesi**
+Anayasa Mahkemesi (*Zülküf Kılıç*, `2018/27032`) ve Yargıtay içtihadında yerleşik olan; mobbing iddialarındaki olayları tekil ve kopuk biçimde değil, zaman içindeki tekrarları ve kümülatif yıpratıcı etkileriyle birlikte bir bütün hâlinde inceleme ilkesidir.
+→ *İlgili belge:* [Yargı Kararları ve İçtihat Analizi](./arastirmalar/yargi-kararlari-ve-ictihat-analizi.md)
+
 **Bystander Effect (*Seyirci Etkisi*)**
 Bir olayın veya zorbalığın tanık sayısının arttıkça bireylerin müdahale etme sorumluluğunu birbirine bırakması ve sessiz kalması eğilimidir. Akademide buna misilleme kaygısı, kariyer/not bağımlılığı ve "kurum nasıl olsa ilgilenmez" algısı eşlik eder. Beceri temelli seyirci müdahale eğitimleri ve anonim erken uyarı kanalları bu döngüyü kırmak için tasarlanır.
 → *İlgili belgeler:* [Mikro ve Davranışsal Faktörler](./kok-neden-analizi/mikro-davranissal-faktorler.md) · [Sistem Geri Bildirim Döngüleri](./kok-neden-analizi/nedensellik-diyagramlari/geri-bildirim-donguleri.md)
@@ -74,6 +82,10 @@ Yayın etiği ihlallerinde dergi editörlerinin izleyeceği uluslararası akış
 Akademik yayınlardaki bireysel katkıları **14 standart rolde** (*Conceptualization*, *Data curation*, *Formal analysis*, *Funding acquisition*, *Investigation*, *Methodology*, *Project administration*, *Resources*, *Software*, *Supervision*, *Validation*, *Visualization*, *Writing – original draft*, *Writing – review & editing*) açık ve makinece okunabilir biçimde sınıflandıran **ANSI/NISO Z39.104-2022** standardıdır. Kıdem temelli belirsizliği azaltarak haksız yazarlık riskini önlemeye yardımcı olur; `Funding acquisition` ve `Resources` rolleri tek başına yazarlık sağlamaz.
 → *İlgili belgeler:* [Akademik Etik, Haksız Yazarlık ve Proje Şiddeti Raporu](./arastirmalar/akademik-etik-yazarlik-ve-proje-siddeti-raporu.md) · [Proje Yazarlık ve Katkı Protokolü](./araclar-ve-sablonlar/proje-yazarlik-ve-katki-protokolu.md)
 
+**Cronbach Alfa (`α`)**
+Bir anket veya alt boyuttaki maddelerin kendi içindeki tutarlılığını ölçen istatistiksel güvenirlik katsayısıdır. `akademik-ayna` iklim analiz araçlarında (`iklim_analiz.py` ve `docs/iklim-analiz.html`) her boyut için `0` varyans/yetersiz örneklem kontrolüyle birlikte hesaplanır.
+→ *İlgili araçlar:* [İklim Lab](./docs/iklim-analiz.html) · [Ölçüm Metodolojisi ve Açık Veri Standardı](./arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md)
+
 **Çıkar Çatışması**
 Bir inceleme, değerlendirme, jüri, atama veya şikâyet sürecinde karar vericinin ya da kurul üyesinin kişisel, mesleki, mali veya hiyerarşik bağları nedeniyle tarafsızlığının zedelenmesi (ya da zedelenmiş görünmesi) durumudur. Şikâyet edilen yöneticinin kendi birimi içinde soruşturma sürecini kontrol etmesi en tipik kurumsal çıkar çatışması örneğidir.
 → *İlgili belgeler:* [Makro ve Yapısal Faktörler](./kok-neden-analizi/makro-yapisal-faktorler.md) · [Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli](./cozum-tasarimlari/ombudsmanlik-modeli.md)
@@ -91,6 +103,10 @@ Bir öğrenci topluluğuna, kulübe, proje takımına, laboratuvara veya bölüm
 **EBYS (Elektronik Belge Yönetim Sistemi)**
 Türkiye'deki kamu kurumlarında ve devlet üniversitelerinde resmî dilekçe, yazı, tutanak ve kararların tarih-sayı numarası alarak elektronik ortamda kaydedildiği ve izlenebildiği sistemdir. Başvurunun yapıldığını ve kurumca ne kadar süre yanıtlanmadığını ispatlamak açısından temel belgeleme aracıdır (`ID-03`, `ID-04`).
 → *İlgili belgeler:* [Delil ve KVKK Rehberi](./hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.md) · [Dilekçe İskeletleri](./araclar-ve-sablonlar/dilekce-iskeletleri.md) · [Dilekçe Stüdyosu](./docs/dilekce-araci.html)
+
+**Europe PMC / PubMed**
+Biyomedikal, sağlık bilimleri ve tıp eğitimi alanındaki hakemli makaleleri açık REST API üzerinden sunan uluslararası literatür veritabanıdır. Depoda `acik_veri_cekici.py` ile biyolojik *"mobbing"* gürültüsü elenerek `pubmed_akademik_mobbing.csv` (`64` makale) üretilmiştir.
+→ *İlgili belge:* [Bibliyometrik Eğilim ve Açık Veri Analizi](./arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md)
 
 **Eş-Danışmanlık**
 Lisansüstü tez ve araştırma süreçlerinde öğrencinin tek bir öğretim üyesinin onay ve değerlendirme tekeline sıkışmasını önlemek amacıyla ikinci bir danışmanın veya izleme komitesinin sürece yapısal olarak dâhil edilmesidir. Güç asimetrisini ve danışman değişikliğindeki çıkış maliyetini azaltır.
@@ -131,6 +147,10 @@ Devlet üniversiteleri gibi kamu idarelerinin (ve Uyuşmazlık Mahkemesi'nin ist
 **İkincil Hücre Bastırma (`SUPPRESSED_SECONDARY`)**
 Toplulaştırılmış anket veya yıllık şeffaflık raporlarında küçük grupları (`k < 10`) gizlemek (birincil bastırma) tek başına yeterli olmadığında, genel/satır/sütun toplamlarından geriye doğru çıkarma yapılarak gizlenen sayının bulunmasını önlemek amacıyla **en az bir ek hücrenin daha** `SUPPRESSED_SECONDARY` koduyla gizlenmesi tekniğidir. Depodaki `iklim_analiz.py`, `seffaflik_raporu_dogrulayici.py` ve [İklim Lab](./docs/iklim-analiz.html) bu sızıntıyı otomatik denetler.
 → *İlgili belgeler:* [Ölçüm Metodolojisi ve Açık Veri Standardı](./arastirmalar/olcum-metodolojisi-ve-acik-veri-standardi.md) · [İklim Lab](./docs/iklim-analiz.html)
+
+**İkili Başvuru Kanalı**
+Üniversite dışı staj, klinik rotasyon, öğretmenlik uygulaması ve saha çalışmalarında yaşanan ihlallerde yetki boşluğunu önlemek amacıyla hem **ev sahibi kuruma** hem de **üniversite koordinatörlüğüne** eş zamanlı ve tarihli yazılı bildirim yapılması esasıdır.
+→ *İlgili belgeler:* [Staj ve Laboratuvar Güvenli Çalışma Protokolü](./cozum-tasarimlari/staj-ve-laboratuvar-guvenli-calisma-protokolu.md) · [Dilekçe #12](./araclar-ve-sablonlar/dilekce-iskeletleri.md)
 
 ### K
 
@@ -202,7 +222,27 @@ Birleşik Krallık'ta (İngiltere ve Galler) *Higher Education Act 2004* uyarın
 Bir kurum veya kamu idaresinde hiyerarşiden bağımsız, tarafsız, gizlilik esaslı ve resmî disiplin sürecinden ayrı çalışan erken çözüm, yönlendirme ve sistemik geri bildirim mekanizmasıdır. Ulusal düzeyde [KDK (`6328`)](./arastirmalar/kdk-ve-tihek-emsal-kararlari.md) bu işlevi kamu idareleri için üstlenirken, üniversite içi bağımsız kampüs ombudsmanlık ofisleri Türkiye'de hâlen gelişim alanındadır.
 → *İlgili belge:* [Bağımsız Kampüs Ombudsmanlığı Tasarım Modeli](./cozum-tasarimlari/ombudsmanlik-modeli.md)
 
+**Olay Günlüğü**
+Tekrarlayan olumsuz davranışları yorumsuz, tarih–saat–yer–kanal–somut olay–belge referansı düzeninde kayıt altına alan ve süreklilik ispatını destekleyen kişisel belgelendirme aracıdır. Çevrimdışı oluşturmak için [Olay Günlüğü Aracı](./docs/arac.html), başvuru öncesi denetim için `dosya_hazirlik_denetleyici.py` kullanılabilir.
+→ *İlgili belgeler:* [Olay Günlüğü Şablonu](./araclar-ve-sablonlar/olay-gunlugu-sablonu.md) · [Delil ve KVKK Rehberi](./hukuki-ve-idari-rehber/delil-ve-kvkk-rehberi.md)
+
+**OpenAlex**
+Küresel bilimsel yayın, yazar, kurum ve atıf üstverilerini açık lisanslı API ile sunan bilimsel katalogdur. Depodaki `akademik_literatur_openalex.csv` (`191` makale) ve `literatur_yillik_trend_openalex.csv` (`2000–2026`) veri setlerinin birincil kaynağıdır.
+→ *İlgili belge:* [Bibliyometrik Eğilim ve Açık Veri Analizi](./arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md)
+
 ### R – S
+
+**ROR (*Research Organization Registry*)**
+Yükseköğretim kurumları ve araştırma kuruluşları için kalıcı, açık ve tekilleştirilmiş kimlik sağlayıcı küresel dizindir. Depodaki `turkiye_universiteleri_acik_envanter.csv` (`242` Türkiye kurumu) bu kimliklerle eşleştirilmiştir.
+→ *İlgili belge:* [Bibliyometrik Eğilim ve Açık Veri Analizi](./arastirmalar/bibliyometrik-egilim-ve-acik-veri-analizi.md)
+
+**SLA (Hizmet Düzeyi Hedefi)**
+Ombudsmanlık ofisi, enstitü veya danışman–öğrenci mutabakatında ilk yanıt, yazılı tutanak, taslak inceleme ve arabuluculuk sonuçlandırma gibi süreçler için önceden ilan edilen ölçülebilir süre hedefidir. Yıllık raporlamada ortalama yerine aykırı değerlerden etkilenmeyen `medyan / IQR / P90` dağılımları önerilir.
+→ *İlgili belgeler:* [Danışman–Öğrenci Mutabakatı](./araclar-ve-sablonlar/danisman-ogrenci-mutabakat-metni.md) · [Protokol Stüdyosu](./docs/protokol-studyosu.html)
+
+**Sözleşme Yenilememe Asimetrisi**
+Belirli süreli sözleşmeye tabi akademik/idari personel (`4/B`, vakıf çalışanı, `50/d`) veya bursiyerlerin hak arama ve itiraz maliyetinin, sözleşme yenilememe riski üzerinden doğrudan geçim güvencesine bağlanmasıdır (`ID-01`, `AA-06`).
+→ *İlgili belge:* [İdari Personel, Vakıf ve Sözleşmeli Güvencesizlik Raporu](./arastirmalar/idari-personel-vakif-ve-sozlesmeli-guvencesizlik-raporu.md)
 
 **Rubrik**
 Bir sınavın, ödevin, proje tesliminin veya jüri değerlendirmesinin hangi ölçütlere göre ve hangi puan ağırlıklarıyla değerlendirileceğini önceden ilan eden yazılı puanlama kılavuzudur. Keyfî notlandırmayı azaltarak gerekçeli geri bildirim ve itiraz süreçlerini somutlaştırır.
@@ -268,7 +308,7 @@ Rektöre gerekli hâllerde üniversite içindeki birimlerde personel görevlendi
 
 ---
 
-## Bölüm 2: Sıkça Sorulan Sorular (35 SSS)
+## Bölüm 2: Sıkça Sorulan Sorular (40 SSS)
 
 ### Kategori 1: Genel ve Kavramsal
 
@@ -398,3 +438,18 @@ Karşı-ifşa veya misilleme amaçlı paylaşım yapmak sizi de `TCK`/`KVKK` ris
 
 **35. Resmî başvuru yaptıktan sonra misillemeden korunmak için hangi kurumsal mekanizma (dondurma kalkanı / 30–60–180 gün izleme) talep edilmelidir?**
 Başvuru dilekçenizde inceleme sonuçlanıncaya dek **koruyucu dondurma kalkanı (*standstill*)** uygulanmasını (not, tez danışmanı, birim/görev yeri, jüri, burs/sözleşme yenileme süreçlerinde aleyhe tek taraflı işlem yapılmaması), **gizlilik ve çıkar çatışmasız inceleme** güvencesini ve karar sonrası **30., 60. ve 180. günlerde** bağımsız birimce (ör. ombudsmanlık/etik ofis) **misilleme kontrolü** yapılmasını yazılı olarak talep edebilirsiniz. Örnek kurumsal tasarım için bkz. [Misilleme Karşıtı İzleme ve Koruma Protokolü](./cozum-tasarimlari/misilleme-karsiti-izleme-ve-koruma-protokolu.md).
+
+**36. CRediT (14 rol) ve ICMJE yazarlık matrisi hediye/hayalet yazarlığı nasıl önler?**
+Proje başında her katılımcının üstlendiği bilimsel roller (`R01`–`R14`) ve `L`/`E`/`S` yoğunluğu yazılı olarak kaydedildiğinde, yalnızca fon/kaynak sağlayan (`R04`/`R08`) kişilerin yazar eklenmesi (*hediye yazarlık*) veya çekirdek analiz/yazım yapanların liste dışı bırakılması (*hayalet yazarlık*) kolayca görünür hâle gelir. Tarayıcıda [Protokol Stüdyosu](./docs/protokol-studyosu.html) veya terminalde `protokol_uretici.py --type credit --check-ethics` ile otomatik etik denetim yapılabilir.
+
+**37. Kurumsal Olgunluk & Kıyas Aracı (`docs/kurum-kiyas.html`) nasıl çalışır?**
+5 boyut × 4 gösterge = **20 soru** (`0–40` puan) ile biriminizin `S1–S4` seviyesini hesaplar, canlı inline SVG radar grafiği çizer, depodaki **29 doğrulanmış `.edu.tr` üniversite** profiliyle karşılaştırır ve eksik maddeler için otomatik **30/60/90 günlük eylem planı** ile Senato özet raporu (`.md`) üretir.
+
+**38. Başvuru öncesi olay günlüğümü otopsi ölçütlerine göre nasıl kontrol ederim?**
+Yerel `.json` veya `.csv` olay günlüğünüzü `%100` çevrimdışı çalışan `dosya_hazirlik_denetleyici.py --input gunluk.json --anonymize-check` komutuyla denetleyerek kronoloji, yazılı kanıt oranı, EBYS numarası varlığı, `4982`/`6701`/`İYUK`/`KDK` süreleri ve olası PII sızıntıları için `0–100` hazırlık skoru alabilirsiniz.
+
+**39. Staj, klinik rotasyon veya *AI detector* itirazı için hazır dilekçe şablonları var mı?**
+Evet. [Dilekçe İskeletleri](./araclar-ve-sablonlar/dilekce-iskeletleri.md), `dilekce_uretici.py` ve [Dilekçe Stüdyosu](./docs/dilekce-araci.html) artık **14 şablon** içerir: **#12** Staj/Klinik İkili Kanal ve Güvenli Rotasyon, **#13** Yapay Zekâ Tespit Aracı Usuli İtiraz ve **#14** Başvuru Sonrası Misilleme / Koruyucu Dondurma (*standstill*).
+
+**40. `protokol-studyosu.html` ve `kurum-kiyas.html` araçları verilerimi kaydeder mi?**
+Hayır. Diğer tüm `akademik-ayna` web stüdyoları gibi bu iki araç da `%100` tarayıcı belleğinde (RAM) çalışır; hiçbir veri sunucuya gönderilmez, `localStorage` yalnızca koyu/açık tema tercihini saklar. Çalışmanızı saklamak için **JSON/Markdown indirme** düğmelerini kullanabilirsiniz.

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="akademik-ayna Önleyici Protokol ve Mutabakat Stüdyosu: %100 çevrimdışı CRediT (14 rol) + ICMJE yazarlık matrisi, AAMC danışman–öğrenci mutabakatı ve Devlet/Vakıf Ombudsmanlık yönerge uyarlayıcısı.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0F172A" id="meta-theme-color">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <title>Protokol Stüdyosu — akademik-ayna</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("akademik-ayna-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0B1220" : "#0F172A");
+      } catch (_e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --navy: #0F172A; --teal: #0D9488; --teal-dark: #0F766E; --teal-soft: #CCFBF1; --teal-tint: #F0FDFA;
+      --ivory: #F8FAFC; --surface: #FFFFFF; --surface-alt: #F1F5F9; --border: #CBD5E1; --border-soft: #E2E8F0;
+      --amber: #D97706; --amber-soft: #FEF3C7; --danger: #B91C1C; --danger-soft: #FEE2E2;
+      --success: #047857; --success-soft: #D1FAE5;
+      --text: #0F172A; --text-secondary: #334155; --text-muted: #475569; --topbar-bg: rgba(15, 23, 42, 0.96);
+      --radius: 14px; --radius-sm: 9px; --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+    }
+    [data-theme="dark"] {
+      --navy: #F1F5F9; --teal: #14B8A6; --teal-dark: #5EEAD4; --teal-soft: rgba(20, 184, 166, 0.22); --teal-tint: rgba(20, 184, 166, 0.12);
+      --ivory: #0B1220; --surface: #131E32; --surface-alt: #0F192B; --border: #334155; --border-soft: #1E293B;
+      --amber: #F59E0B; --amber-soft: rgba(245, 158, 11, 0.22); --danger: #F87171; --danger-soft: rgba(239, 68, 68, 0.22);
+      --success: #34D399; --success-soft: rgba(16, 185, 129, 0.22);
+      --text: #E2E8F0; --text-secondary: #CBD5E1; --text-muted: #94A3B8; --topbar-bg: rgba(11, 18, 32, 0.94);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--ivory); color: var(--text); line-height: 1.55; }
+    .skip-link { position: absolute; left: -9999px; top: 8px; background: var(--teal-dark); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 200; font-weight: 700; text-decoration: none; }
+    .skip-link:focus { left: 12px; }
+    .topbar { position: sticky; top: 0; z-index: 100; background: var(--topbar-bg); border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .topbar-inner { max-width: 1280px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: #F8FAFC; text-decoration: none; font-weight: 800; }
+    .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--teal); display: grid; place-items: center; color: #fff; font-size: 0.78rem; font-weight: 800; }
+    .nav-links { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .nav-links a { color: #CBD5E1; text-decoration: none; font-size: 0.8rem; font-weight: 600; padding: 5px 9px; border-radius: 7px; }
+    .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255,255,255,0.12); }
+    .theme-btn { background: rgba(255,255,255,0.1); color: #F8FAFC; border: 1px solid rgba(255,255,255,0.2); border-radius: 7px; padding: 5px 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .hero { padding: 32px 0 24px; background: linear-gradient(135deg, #0F172A 0%, #134E4A 100%); color: #F8FAFC; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+    .hero-eyebrow { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(20,184,166,0.2); border: 1px solid rgba(94,234,212,0.4); color: #99F6E4; font-size: 0.76rem; font-weight: 700; margin-bottom: 10px; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.15rem); }
+    .hero p { margin: 0; color: #CBD5E1; max-width: 72ch; font-size: 0.95rem; }
+    .privacy-bar { margin: 18px 0; padding: 11px 15px; background: var(--teal-tint); border: 1px solid var(--teal); border-radius: var(--radius-sm); font-size: 0.85rem; color: var(--text-secondary); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 16px; border-bottom: 2px solid var(--border-soft); padding-bottom: 10px; }
+    .tab-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); border-radius: var(--radius-sm); padding: 9px 14px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .panel { background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); margin-bottom: 18px; }
+    .panel h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--navy); }
+    .panel h3 { margin: 14px 0 8px; font-size: 0.98rem; color: var(--navy); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); }
+    .field input[type="text"], .field input[type="number"], .field select, .field textarea {
+      background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-family: inherit; font-size: 0.88rem;
+    }
+    .field textarea { min-height: 82px; resize: vertical; }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; margin-bottom: 8px; cursor: pointer; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; align-items: center; }
+    .btn { border: 1px solid var(--border); background: var(--surface); color: var(--navy); border-radius: 8px; padding: 8px 13px; font-size: 0.83rem; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: var(--teal-dark); border-color: var(--teal-dark); color: #fff; }
+    .btn-danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: var(--radius-sm); }
+    table.credit-tbl { width: 100%; border-collapse: collapse; font-size: 0.78rem; min-width: 920px; }
+    table.credit-tbl th, table.credit-tbl td { border: 1px solid var(--border-soft); padding: 6px 5px; text-align: center; }
+    table.credit-tbl th { background: var(--surface-alt); color: var(--navy); font-weight: 700; }
+    table.credit-tbl td.name-cell { text-align: left; min-width: 150px; }
+    .role-btn { width: 28px; height: 26px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text-muted); font-weight: 800; font-size: 0.75rem; cursor: pointer; }
+    .role-btn[data-val="S"] { background: var(--teal-tint); color: var(--teal-dark); border-color: var(--teal); }
+    .role-btn[data-val="E"] { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+    .role-btn[data-val="L"] { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .alert { padding: 10px 13px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 8px; }
+    .alert-ok { background: var(--success-soft); color: var(--success); border: 1px solid var(--success); }
+    .alert-crit { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+    .alert-warn { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
+    .preview-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-family: var(--font-mono); font-size: 0.8rem; white-space: pre-wrap; max-height: 360px; overflow-y: auto; }
+    .score-pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-weight: 800; font-size: 0.9rem; background: var(--teal-soft); color: var(--teal-dark); }
+    .site-footer { padding: 26px 0; text-align: center; font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid var(--border-soft); margin-top: 30px; }
+    @media print { .topbar, .tabs, .btn-row, .privacy-bar { display: none !important; } body { background: #fff; color: #000; } .panel { box-shadow: none; border-color: #999; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark">AA</span><span>akademik-ayna</span></a>
+      <nav class="nav-links" aria-label="Ana gezinme">
+        <a href="./index.html">Portal</a>
+        <a href="./s/index.html">Dokümanlar</a>
+        <a href="./veri-gozlemevi.html">Gözlemevi</a>
+        <a href="./dilekce-araci.html">Dilekçe</a>
+        <a href="./protokol-studyosu.html" class="active">Protokoller</a>
+        <a href="./kurum-kiyas.html">Kurum Kıyas</a>
+        <a href="./iklim-analiz.html">İklim Lab</a>
+        <a href="./sure-hesaplayici.html">Süreler</a>
+        <a href="./karar-agaci.html">Karar Ağacı</a>
+        <a href="./quiz.html">Sınav</a>
+        <a href="./arac.html">Günlük</a>
+        <button type="button" class="theme-btn" id="theme-toggle">☾ Tema</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-eyebrow">%100 Çevrimdışı · RAM İçi İşleme · v6.0</span>
+      <h1>Önleyici Protokol &amp; Mutabakat Stüdyosu</h1>
+      <p>Araştırma ekipleri için CRediT (14 rol) + ICMJE yazarlık matrisi, lisansüstü AAMC danışman–öğrenci mutabakatı ve Devlet/Vakıf Ombudsmanlık yönerge uyarlayıcısı.</p>
+    </div>
+  </section>
+
+  <main id="main" class="container">
+    <div class="privacy-bar">
+      <strong>Gizlilik ve Hukuk Notu:</strong> Tüm girdiler yalnızca tarayıcı belleğinde (RAM) işlenir; sunucuya gönderilmez. Örnek alanlar anonim yer tutucudur. Üretilen metinler önleyici iyi uygulama taslağıdır; hukuki danışmanlık yerine geçmez.
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="credit" role="tab" aria-selected="true">1. CRediT (14 Rol) &amp; ICMJE Matrisi</button>
+      <button type="button" class="tab-btn" data-tab="mutabakat" role="tab" aria-selected="false">2. Danışman–Öğrenci Mutabakatı</button>
+      <button type="button" class="tab-btn" data-tab="yonerge" role="tab" aria-selected="false">3. Senato / Mütevelli Yönerge Uyarlayıcı</button>
+    </div>
+
+    <!-- SEKME 1: CRediT -->
+    <section id="tab-credit" class="panel">
+      <h2>CRediT (ANSI/NISO Z39.104-2022) &amp; ICMJE 4/4 Yazarlık Matrisi</h2>
+      <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0">Hücrelere tıklayarak rol yoğunluğunu değiştirin: <strong>–</strong> (yok) → <strong>S</strong> (Destekleyici) → <strong>E</strong> (Eşit) → <strong>L</strong> (Birincil).</p>
+      <div class="grid-2">
+        <div class="field"><label for="cr-project">Proje / Makale Adı</label><input id="cr-project" type="text" value="[Örnek Araştırma Projesi]"></div>
+        <div class="field"><label for="cr-fund">Fon / Kod</label><input id="cr-fund" type="text" value="[TÜBİTAK / BAP / Öz Kaynak]"></div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="cr-add">+ Katılımcı Ekle</button>
+        <button type="button" class="btn" id="cr-export-json">JSON İndir</button>
+        <button type="button" class="btn" id="cr-import-btn">JSON Yükle</button>
+        <input type="file" id="cr-import-file" accept=".json" hidden>
+        <button type="button" class="btn" id="cr-export-md">Markdown İndir</button>
+        <button type="button" class="btn" onclick="window.print()">A4 Yazdır</button>
+      </div>
+      <div class="table-wrap"><table class="credit-tbl" id="cr-table"></table></div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div>
+          <h3>Canlı Etik Denetim Paneli (OA-06 / AA-03)</h3>
+          <div id="cr-ethics"></div>
+          <h3>Katkı Yoğunluğu Dağılımı (SVG)</h3>
+          <div id="cr-chart"></div>
+        </div>
+        <div>
+          <h3>Otomatik TR &amp; EN Katkı Beyanı</h3>
+          <div class="btn-row">
+            <button type="button" class="btn" id="cr-copy-tr">TR Beyanı Kopyala</button>
+            <button type="button" class="btn" id="cr-copy-en">EN Beyanı Kopyala</button>
+          </div>
+          <div class="preview-box" id="cr-statement"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 2: MUTABAKAT -->
+    <section id="tab-mutabakat" class="panel" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <h2 style="margin:0">Danışman–Öğrenci Çalışma Mutabakatı (AAMC Uyarlaması)</h2>
+        <span class="score-pill" id="mt-score">Güvenlik Skoru: 100/100</span>
+      </div>
+      <div class="grid-2" style="margin-top:12px">
+        <div>
+          <div class="field"><label for="mt-uni">Üniversite / Kurum</label><input id="mt-uni" type="text" value="[Üniversite Adı]"></div>
+          <div class="field"><label for="mt-prog">Enstitü / Program</label><input id="mt-prog" type="text" value="[Enstitü / Anabilim Dalı]"></div>
+          <div class="field"><label for="mt-freq">Görüşme Sıklığı</label><input id="mt-freq" type="text" value="İki haftada 1 (45 dk)"></div>
+          <div class="grid-2">
+            <div class="field"><label for="mt-tutanak">Tutanak SLA (iş günü)</label><input id="mt-tutanak" type="number" min="1" max="15" value="2"></div>
+            <div class="field"><label for="mt-eposta">E-posta SLA (iş günü)</label><input id="mt-eposta" type="number" min="1" max="15" value="3"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="mt-taslak">Taslak SLA (iş günü)</label><input id="mt-taslak" type="number" min="1" max="45" value="12"></div>
+            <div class="field"><label for="mt-saat">Haftalık Saat Sınırı</label><input id="mt-saat" type="number" min="10" max="80" value="40"></div>
+          </div>
+          <div class="field"><label for="mt-izin">Planlı Yıllık İzin (iş günü)</label><input id="mt-izin" type="number" min="0" max="40" value="20"></div>
+          <label class="check-row"><input type="checkbox" id="mt-es" checked> Eş-danışman / bağımsız ikinci okuyucu tanımlı (+20)</label>
+          <label class="check-row"><input type="checkbox" id="mt-disc" checked> Mesai dışı bağlantıyı kesme sınırı tanımlı (+15)</label>
+          <label class="check-row"><input type="checkbox" id="mt-rev" checked> Yıllık gözden geçirme ve CRediT bağı tanımlı (+10)</label>
+          <div class="field"><label for="mt-miles">4 Dönemlik Kilometre Taşları (her satıra bir madde)</label>
+            <textarea id="mt-miles">1. Dönem: Literatür sentezi ve tez önerisi taslağı
+2. Dönem: Pilot veri/deney altyapısı ve etik kurul onayı
+3. Dönem: Ana analiz ve tekrarlanabilir kod/taslak v1
+4. Dönem: İkinci okuyucu ön incelemesi ve savunma hazırlığı</textarea>
+          </div>
+        </div>
+        <div>
+          <h3>Canlı Mutabakat Önizleme &amp; Uyarılar</h3>
+          <div id="mt-alerts"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="mt-dl-md">.md İndir</button>
+            <button type="button" class="btn" id="mt-dl-txt">.txt İndir</button>
+            <button type="button" class="btn" onclick="window.print()">A4 Yazdır</button>
+          </div>
+          <div class="preview-box" id="mt-preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 3: YÖNERGE -->
+    <section id="tab-yonerge" class="panel" hidden>
+      <h2>Senato / Mütevelli Heyeti Ombudsmanlık Yönerge Uyarlayıcısı (32+1 Madde Çerçevesi)</h2>
+      <div class="grid-2" style="margin-top:12px">
+        <div>
+          <div class="field"><label for="yn-type">Kurum Türü</label>
+            <select id="yn-type">
+              <option value="devlet">Devlet Üniversitesi (2547 / 657 / KDK / Senato)</option>
+              <option value="vakif">Vakıf Üniversitesi (2547 / 4857 / TBK m. 417 / Mütevelli &amp; Senato)</option>
+            </select>
+          </div>
+          <div class="field"><label for="yn-uni">Üniversite Adı</label><input id="yn-uni" type="text" value="[Üniversite Adı]"></div>
+          <div class="field"><label for="yn-ofis">Ofis / Birim Adı</label><input id="yn-ofis" type="text" value="Kampüs Ombudsmanlık ve Psikolojik Taciz Önleme Ofisi"></div>
+          <div class="grid-2">
+            <div class="field"><label for="yn-sla">İlk Yanıt SLA (iş günü)</label><input id="yn-sla" type="number" min="1" max="15" value="3"></div>
+            <div class="field"><label for="yn-k">k-Anonimlik Eşiği (min 10)</label><input id="yn-k" type="number" min="10" max="50" value="10"></div>
+          </div>
+          <h3>Seçilebilir Koruyucu Modüller</h3>
+          <label class="check-row"><input type="checkbox" class="yn-mod" value="misilleme" checked> Misilleme Karşıtı Standstill &amp; 30/60/180 Gün İzleme</label>
+          <label class="check-row"><input type="checkbox" class="yn-mod" value="staj" checked> Staj / Klinik Rotasyon İkili Başvuru Kanalı (3308/5510/6331)</label>
+          <label class="check-row"><input type="checkbox" class="yn-mod" value="dijital" checked> Bağlantıyı Kesme Hakkı &amp; AI Detector İtiraz Güvencesi</label>
+          <label class="check-row"><input type="checkbox" class="yn-mod" value="esdanisman" checked> Eş-Danışmanlık &amp; Sürtünmesiz Danışman Değişikliği</label>
+        </div>
+        <div>
+          <h3>Uyarlanmış Yönerge Özeti &amp; Ek Maddeler</h3>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="yn-dl-md">Yönerge Taslağını İndir (.md)</button>
+            <button type="button" class="btn" onclick="window.print()">A4 Yazdır</button>
+          </div>
+          <div class="preview-box" id="yn-preview"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">akademik-ayna v6.0 · %100 Çevrimdışı Protokol Stüdyosu · İçerik: CC BY-SA 4.0 · Araçlar: MIT Lisansı</div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var root = document.documentElement;
+      var tBtn = document.getElementById("theme-toggle");
+      function syncTheme() {
+        var dark = root.getAttribute("data-theme") === "dark";
+        tBtn.textContent = dark ? "☀ Açık" : "☾ Koyu";
+        var m = document.getElementById("meta-theme-color");
+        if (m) m.setAttribute("content", dark ? "#0B1220" : "#0F172A");
+      }
+      tBtn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("akademik-ayna-theme", next); } catch (_e) {}
+        syncTheme();
+      });
+      syncTheme();
+
+      // Sekme geçişleri
+      var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-tab");
+          tabBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          ["credit", "mutabakat", "yonerge"].forEach(function (k) {
+            document.getElementById("tab-" + k).hidden = k !== target;
+          });
+        });
+      });
+
+      function dl(filename, content, type) {
+        var blob = new Blob([content], { type: type || "text/plain;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 250);
+      }
+      function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+      /* === SEKME 1: CRediT === */
+      var ROLES = [
+        ["R01","Conceptualization","Kavramsallaştırma"],
+        ["R02","Data curation","Veri Derleme"],
+        ["R03","Formal analysis","Biçimsel Analiz"],
+        ["R04","Funding acquisition","Fon Sağlama"],
+        ["R05","Investigation","Araştırma"],
+        ["R06","Methodology","Metodoloji"],
+        ["R07","Project administration","Proje Yönetimi"],
+        ["R08","Resources","Kaynaklar"],
+        ["R09","Software","Yazılım"],
+        ["R10","Supervision","Danışmanlık"],
+        ["R11","Validation","Doğrulama"],
+        ["R12","Visualization","Görselleştirme"],
+        ["R13","Writing – original draft","İlk Taslak"],
+        ["R14","Writing – review & editing","Gözden Geçirme"]
+      ];
+      var CORE = { R03:1, R05:1, R06:1, R09:1, R13:1 };
+      var CYCLE = ["", "S", "E", "L"];
+      var LBL_TR = { L:"Birincil", E:"Eşit", S:"Destekleyici" };
+      var LBL_EN = { L:"lead", E:"equal", S:"supporting" };
+
+      var participants = [
+        { ad: "[Araştırmacı A]", statu: "Doktora / Bursiyer", yazar: true, icmje: true, roller: { R01:"S", R02:"L", R03:"L", R05:"L", R06:"E", R09:"L", R11:"E", R12:"L", R13:"L", R14:"E" } },
+        { ad: "[Araştırmacı B]", statu: "Danışman / Yürütücü", yazar: true, icmje: true, roller: { R01:"L", R04:"L", R06:"E", R07:"L", R08:"L", R10:"L", R11:"S", R13:"S", R14:"L" } },
+        { ad: "[Teknik Destek C]", statu: "Destek Personeli", yazar: false, icmje: false, roller: { R08:"S" } }
+      ];
+
+      function analyzeCredit() {
+        var warnings = [];
+        var trParts = [], enParts = [], acks = [];
+        participants.forEach(function (p) {
+          var keys = Object.keys(p.roller).filter(function (k) { return !!p.roller[k]; });
+          var coreLE = keys.filter(function (k) { return CORE[k] && (p.roller[k] === "L" || p.roller[k] === "E"); });
+          if (p.yazar && !p.icmje) {
+            warnings.push({ lvl:"crit", msg: p.ad + ": Yazar işaretli ancak ICMJE 4/4 eksik (hediye/onursal yazarlık riski)." });
+          }
+          if (p.yazar && keys.length > 0 && keys.every(function (k) { return k === "R04" || k === "R08"; })) {
+            warnings.push({ lvl:"crit", msg: p.ad + ": Yalnızca R04/R08 rolüne sahip; tek başına yazarlık hakkı doğurmaz." });
+          }
+          if (!p.yazar && coreLE.length >= 2) {
+            warnings.push({ lvl:"crit", msg: p.ad + ": Yazar dışı bırakılmış ancak " + coreLE.join(", ") + " rollerinde L/E katkısı var (hayalet yazarlık riski)." });
+          }
+          if (p.yazar && keys.length === 0) {
+            warnings.push({ lvl:"warn", msg: p.ad + ": Yazar işaretli ancak atanmış CRediT rolü yok." });
+          }
+          var tList = [], eList = [];
+          ROLES.forEach(function (r) {
+            var v = p.roller[r[0]];
+            if (v) { tList.push(r[2] + " (" + LBL_TR[v] + ")"); eList.push(r[1] + " (" + LBL_EN[v] + ")"); }
+          });
+          if (p.yazar && tList.length) {
+            trParts.push(p.ad + ": " + tList.join(", ") + ".");
+            enParts.push(p.ad + ": " + eList.join(", ") + ".");
+          } else if (!p.yazar) {
+            acks.push(p.ad + (tList.length ? " (" + tList.join(", ") + ")" : ""));
+          }
+        });
+        return { warnings: warnings, tr: trParts.join(" "), en: enParts.join(" "), ack: acks.join("; ") };
+      }
+
+      function renderCreditChart() {
+        var box = document.getElementById("cr-chart");
+        var h = Math.max(90, participants.length * 36 + 24);
+        var maxScore = 1;
+        var rows = participants.map(function (p) {
+          var l=0,e=0,s=0;
+          Object.keys(p.roller).forEach(function (k) {
+            if (p.roller[k] === "L") l++; else if (p.roller[k] === "E") e++; else if (p.roller[k] === "S") s++;
+          });
+          var tot = l + e + s;
+          if (tot > maxScore) maxScore = tot;
+          return { ad: p.ad, l: l, e: e, s: s, tot: tot };
+        });
+        var svg = '<svg viewBox="0 0 460 ' + h + '" style="width:100%;height:auto" role="img" aria-label="CRediT katkı dağılımı">';
+        rows.forEach(function (r, idx) {
+          var y = 12 + idx * 36;
+          var x = 135, bw = 270;
+          var wl = (r.l / maxScore) * bw, we = (r.e / maxScore) * bw, ws = (r.s / maxScore) * bw;
+          svg += '<text x="4" y="' + (y + 15) + '" font-size="11" fill="currentColor">' + esc(r.ad.slice(0, 18)) + '</text>';
+          svg += '<rect x="' + x + '" y="' + y + '" width="' + wl.toFixed(1) + '" height="20" fill="#0D9488" rx="2"/>';
+          svg += '<rect x="' + (x + wl).toFixed(1) + '" y="' + y + '" width="' + we.toFixed(1) + '" height="20" fill="#D97706" rx="2"/>';
+          svg += '<rect x="' + (x + wl + we).toFixed(1) + '" y="' + y + '" width="' + ws.toFixed(1) + '" height="20" fill="#64748B" rx="2"/>';
+          svg += '<text x="' + (x + wl + we + ws + 6).toFixed(1) + '" y="' + (y + 15) + '" font-size="10" fill="currentColor">' + r.tot + ' rol</text>';
+        });
+        svg += '<text x="135" y="' + (h - 3) + '" font-size="10" fill="currentColor">■ Birincil (L)  ■ Eşit (E)  ■ Destekleyici (S)</text></svg>';
+        box.innerHTML = svg;
+      }
+
+      function renderCredit() {
+        var tbl = document.getElementById("cr-table");
+        var html = '<thead><tr><th>Katılımcı</th>' + ROLES.map(function (r) {
+          return '<th title="' + esc(r[1] + " / " + r[2]) + '">' + r[0] + '</th>';
+        }).join("") + '<th>ICMJE</th><th>Yazar</th><th>Sil</th></tr></thead><tbody>';
+
+        participants.forEach(function (p, i) {
+          html += '<tr><td class="name-cell"><input type="text" data-name="' + i + '" value="' + esc(p.ad) + '" style="width:100%;font-size:0.78rem;padding:4px 6px;border-radius:5px;border:1px solid var(--border);background:var(--surface);color:var(--text)"></td>';
+          ROLES.forEach(function (r) {
+            var v = p.roller[r[0]] || "";
+            html += '<td><button type="button" class="role-btn" data-p="' + i + '" data-r="' + r[0] + '" data-val="' + v + '">' + (v || "–") + '</button></td>';
+          });
+          html += '<td><input type="checkbox" data-icmje="' + i + '"' + (p.icmje ? " checked" : "") + ' aria-label="ICMJE 4/4"></td>';
+          html += '<td><input type="checkbox" data-yazar="' + i + '"' + (p.yazar ? " checked" : "") + ' aria-label="Yazar"></td>';
+          html += '<td><button type="button" class="btn btn-danger" style="padding:3px 7px;font-size:0.72rem" data-del="' + i + '">×</button></td></tr>';
+        });
+        html += '</tbody>';
+        tbl.innerHTML = html;
+
+        Array.prototype.forEach.call(tbl.querySelectorAll(".role-btn"), function (b) {
+          b.addEventListener("click", function () {
+            var pi = Number(b.getAttribute("data-p")), rc = b.getAttribute("data-r");
+            var cur = participants[pi].roller[rc] || "";
+            var next = CYCLE[(CYCLE.indexOf(cur) + 1) % CYCLE.length];
+            if (next) participants[pi].roller[rc] = next; else delete participants[pi].roller[rc];
+            renderCredit();
+          });
+        });
+        Array.prototype.forEach.call(tbl.querySelectorAll("[data-name]"), function (inp) {
+          inp.addEventListener("input", function () { participants[Number(inp.getAttribute("data-name"))].ad = inp.value; updateCreditPanels(); });
+        });
+        Array.prototype.forEach.call(tbl.querySelectorAll("[data-icmje]"), function (chk) {
+          chk.addEventListener("change", function () { participants[Number(chk.getAttribute("data-icmje"))].icmje = chk.checked; updateCreditPanels(); });
+        });
+        Array.prototype.forEach.call(tbl.querySelectorAll("[data-yazar]"), function (chk) {
+          chk.addEventListener("change", function () { participants[Number(chk.getAttribute("data-yazar"))].yazar = chk.checked; updateCreditPanels(); });
+        });
+        Array.prototype.forEach.call(tbl.querySelectorAll("[data-del]"), function (b) {
+          b.addEventListener("click", function () { if (participants.length > 1) { participants.splice(Number(b.getAttribute("data-del")), 1); renderCredit(); } });
+        });
+        updateCreditPanels();
+      }
+
+      function updateCreditPanels() {
+        var res = analyzeCredit();
+        var ethBox = document.getElementById("cr-ethics");
+        if (!res.warnings.length) {
+          ethBox.innerHTML = '<div class="alert alert-ok">Kritik etik uyarı yok: Hediye veya hayalet yazarlık riski tespit edilmedi.</div>';
+        } else {
+          ethBox.innerHTML = res.warnings.map(function (w) {
+            return '<div class="alert ' + (w.lvl === "crit" ? "alert-crit" : "alert-warn") + '">' + esc(w.msg) + '</div>';
+          }).join("");
+        }
+        document.getElementById("cr-statement").textContent =
+          "=== TR Katkı Beyanı ===\n" + (res.tr || "-") +
+          "\n\n=== EN CRediT Author Statement ===\n" + (res.en || "-") +
+          (res.ack ? "\n\nTeşekkür (Acknowledgements): " + res.ack + "." : "");
+        renderCreditChart();
+      }
+
+      document.getElementById("cr-add").addEventListener("click", function () {
+        participants.push({ ad: "[Katılımcı " + (participants.length + 1) + "]", statu: "Araştırmacı", yazar: true, icmje: false, roller: {} });
+        renderCredit();
+      });
+      document.getElementById("cr-copy-tr").addEventListener("click", function () {
+        navigator.clipboard && navigator.clipboard.writeText(analyzeCredit().tr);
+      });
+      document.getElementById("cr-copy-en").addEventListener("click", function () {
+        navigator.clipboard && navigator.clipboard.writeText(analyzeCredit().en);
+      });
+      document.getElementById("cr-export-json").addEventListener("click", function () {
+        dl("credit-matrisi.json", JSON.stringify({
+          proje_adi: document.getElementById("cr-project").value,
+          fon_kodu: document.getElementById("cr-fund").value,
+          katilimcilar: participants.map(function (p) { return { ad: p.ad, statu: p.statu, yazar: p.yazar, icmje_4_4: p.icmje, roller: p.roller }; })
+        }, null, 2), "application/json");
+      });
+      document.getElementById("cr-import-btn").addEventListener("click", function () { document.getElementById("cr-import-file").click(); });
+      document.getElementById("cr-import-file").addEventListener("change", function (ev) {
+        var f = ev.target.files[0]; if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var d = JSON.parse(reader.result);
+            if (Array.isArray(d.katilimcilar)) {
+              document.getElementById("cr-project").value = d.proje_adi || "";
+              document.getElementById("cr-fund").value = d.fon_kodu || "";
+              participants = d.katilimcilar.map(function (p) {
+                return { ad: p.ad || "[Katılımcı]", statu: p.statu || "", yazar: !!p.yazar, icmje: !!(p.icmje_4_4 || p.icmje), roller: p.roller || {} };
+              });
+              renderCredit();
+            }
+          } catch (_e) { alert("Geçersiz JSON dosyası."); }
+        };
+        reader.readAsText(f);
+      });
+      document.getElementById("cr-export-md").addEventListener("click", function () {
+        var res = analyzeCredit();
+        var head = "| Katılımcı | " + ROLES.map(function (r) { return r[0]; }).join(" | ") + " | ICMJE | Rol |\n";
+        var sep = "| :--- | " + ROLES.map(function () { return ":-:"; }).join(" | ") + " | :-: | :--- |\n";
+        var body = participants.map(function (p) {
+          return "| " + p.ad + " | " + ROLES.map(function (r) { return p.roller[r[0]] || "–"; }).join(" | ") + " | " + (p.icmje ? "4/4" : "Hayır") + " | " + (p.yazar ? "Yazar" : "Teşekkür") + " |";
+        }).join("\n");
+        var md = "# CRediT & ICMJE Yazarlık Matrisi — " + document.getElementById("cr-project").value + "\n\n" +
+          head + sep + body + "\n\n## TR Beyan\n" + res.tr + "\n\n## EN CRediT Statement\n" + res.en + "\n";
+        dl("credit-matrisi.md", md, "text/markdown");
+      });
+
+      /* === SEKME 2: MUTABAKAT === */
+      function renderMutabakat() {
+        var tutanak = Number(document.getElementById("mt-tutanak").value) || 0;
+        var eposta = Number(document.getElementById("mt-eposta").value) || 0;
+        var taslak = Number(document.getElementById("mt-taslak").value) || 0;
+        var saat = Number(document.getElementById("mt-saat").value) || 0;
+        var izin = Number(document.getElementById("mt-izin").value) || 0;
+        var es = document.getElementById("mt-es").checked;
+        var disc = document.getElementById("mt-disc").checked;
+        var rev = document.getElementById("mt-rev").checked;
+        var score = 0, warns = [];
+        if (es) score += 20; else warns.push("Eş-danışman/ikinci okuyucu eklenmesi tekelci bağımlılığı azaltır.");
+        if (tutanak <= 3) score += 15; else warns.push("Yazılı tutanak süresi 3 iş gününü aşmamalıdır.");
+        if (eposta <= 5) score += 10; else warns.push("E-posta SLA hedefi 2–5 iş günü önerilir.");
+        if (taslak <= 15) score += 15; else warns.push("Taslak geri dönüş süresi 10–15 iş günü bandında tutulmalıdır.");
+        if (disc) score += 15; else warns.push("Mesai dışı bağlantıyı kesme sınırı tanımlanmalıdır.");
+        if (saat <= 45) score += 10; else warns.push("Haftalık çalışma sınırı ≤ 45 saat önerilir.");
+        if (izin >= 10) score += 5; else warns.push("Yıllık dinlenme izni planı (≥ 10 iş günü) eklenmelidir.");
+        if (rev) score += 10; else warns.push("Yıllık gözden geçirme ve CRediT bağı eklenmelidir.");
+
+        document.getElementById("mt-score").textContent = "Güvenlik Skoru: " + score + "/100";
+        document.getElementById("mt-alerts").innerHTML = warns.length
+          ? warns.map(function (w) { return '<div class="alert alert-warn">' + esc(w) + '</div>'; }).join("")
+          : '<div class="alert alert-ok">Tüm yapısal güvenlik ölçütleri karşılanıyor.</div>';
+
+        var md = "# Danışman–Öğrenci Çalışma Mutabakatı\n\n" +
+          "Üniversite: " + document.getElementById("mt-uni").value + "\n" +
+          "Program: " + document.getElementById("mt-prog").value + "\n" +
+          "Yapısal Güvenlik Skoru: " + score + "/100\n\n" +
+          "## SLA ve Çalışma Sınırları\n" +
+          "- Görüşme sıklığı: " + document.getElementById("mt-freq").value + "\n" +
+          "- Yazılı tutanak: en geç " + tutanak + " iş günü\n" +
+          "- Olağan e-posta SLA: en geç " + eposta + " iş günü\n" +
+          "- Taslak/bölüm SLA: en geç " + taslak + " iş günü\n" +
+          "- Haftalık çalışma sınırı: " + saat + " saat\n" +
+          "- Planlı yıllık dinlenme izni: " + izin + " iş günü\n" +
+          "- Eş-danışman / ikinci okuyucu: " + (es ? "Tanımlı" : "Tanımlı değil") + "\n" +
+          "- Mesai dışı bağlantıyı kesme sınırı: " + (disc ? "Evet" : "Hayır") + "\n\n" +
+          "## Dönemlik Kilometre Taşları\n" + document.getElementById("mt-miles").value + "\n";
+        document.getElementById("mt-preview").textContent = md;
+        return md;
+      }
+      ["mt-uni","mt-prog","mt-freq","mt-tutanak","mt-eposta","mt-taslak","mt-saat","mt-izin","mt-es","mt-disc","mt-rev","mt-miles"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", renderMutabakat);
+        document.getElementById(id).addEventListener("change", renderMutabakat);
+      });
+      document.getElementById("mt-dl-md").addEventListener("click", function () { dl("danisman-ogrenci-mutabakat.md", renderMutabakat(), "text/markdown"); });
+      document.getElementById("mt-dl-txt").addEventListener("click", function () { dl("danisman-ogrenci-mutabakat.txt", renderMutabakat(), "text/plain"); });
+
+      /* === SEKME 3: YÖNERGE === */
+      var MOD_TEXT = {
+        misilleme: "### Ek Madde — Misilleme Karşıtı Koruyucu Dondurma (Standstill) ve 30/60/180 Gün İzleme\nİyi niyetli başvuru/tanıklık sonrasında not, jüri, görevlendirme, sözleşme veya erişim değişiklikleri inceleme sonuçlanana kadar dondurulur; 30/60/180. günlerde yapılandırılmış misilleme kontrolü yapılır.",
+        staj: "### Ek Madde — Staj, Klinik Rotasyon ve Saha İkili Başvuru Kanalı\n3308, 5510 m. 5/b ve 6331 kapsamında öğrenci hem ev sahibi kuruma hem üniversiteye eş zamanlı bildirim yapabilir; dönem/kredi kaybı olmadan misillemesiz rotasyon değişikliği hakkı tanınır.",
+        dijital: "### Ek Madde — Bağlantıyı Kesme Hakkı ve AI Detector İtiraz Güvencesi\nAcil nöbet ve yazılı onaylı kritik tarihler dışında mesai dışı anlık dijital yanıt zorunlu tutulamaz. Olasılıksal AI tespit skoru tek başına disiplin/not sıfırlama gerekçesi yapılamaz.",
+        esdanisman: "### Ek Madde — Eş-Danışmanlık ve Sürtünmesiz Değişiklik\nTekelci bağımlılığı azaltmak için eş-danışmanlık/ikinci okuyucu teşvik edilir. Danışman değişikliği talepleri en geç 15 iş günü içinde veri/yazarlık hakları korunarak sonuçlandırılır."
+      };
+      function renderYonerge() {
+        var tur = document.getElementById("yn-type").value;
+        var uni = document.getElementById("yn-uni").value;
+        var ofis = document.getElementById("yn-ofis").value;
+        var sla = Number(document.getElementById("yn-sla").value) || 3;
+        var k = Math.max(10, Number(document.getElementById("yn-k").value) || 10);
+        var dayanak = tur === "devlet"
+          ? "2547 s.K. (m. 14, 53, 54), 657 s. DMK (m. 21, 125), 2025/3 Genelgesi, 6328 KDK, 6701 TİHEK, 6698 KVKK"
+          : "2547 s.K. (m. 14, 53, 54), 4857 s. İş Kanunu, 6098 TBK m. 417, 2025/3 Genelgesi, 6701 TİHEK, 6698 KVKK (KDK kapsamı dışındadır)";
+        var onay = tur === "devlet" ? "Üniversite Senatosu" : "Mütevelli Heyeti (Senato ile eş güdümlü)";
+        var mods = Array.prototype.slice.call(document.querySelectorAll(".yn-mod:checked")).map(function (c) { return MOD_TEXT[c.value]; });
+        var md = "# " + uni + " — " + ofis + " Yönerge Taslağı\n\n" +
+          "> Hukuki Uyarı: Örnek taslaktır; yürürlük öncesi Hukuk Müşavirliği onayı gerekir.\n\n" +
+          "- **Kurum Türü:** " + (tur === "devlet" ? "Devlet Üniversitesi" : "Vakıf Üniversitesi") + "\n" +
+          "- **Onay Mercii:** " + onay + "\n" +
+          "- **Mevzuat Dayanağı:** " + dayanak + "\n" +
+          "- **İlk Yanıt SLA:** En geç " + sla + " iş günü\n" +
+          "- **k-Anonimlik Eşiği:** k >= " + k + " (birincil ve ikincil bastırma)\n\n" +
+          "## Seçilen Koruyucu Ek Maddeler\n\n" + (mods.length ? mods.join("\n\n") : "Ek modül seçilmedi.") + "\n";
+        document.getElementById("yn-preview").textContent = md;
+        return md;
+      }
+      ["yn-type","yn-uni","yn-ofis","yn-sla","yn-k"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", renderYonerge);
+        document.getElementById(id).addEventListener("change", renderYonerge);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".yn-mod"), function (c) { c.addEventListener("change", renderYonerge); });
+      document.getElementById("yn-dl-md").addEventListener("click", function () { dl("ombudsmanlik-yonerge-taslagi.md", renderYonerge(), "text/markdown"); });
+
+      renderCredit();
+      renderMutabakat();
+      renderYonerge();
+    })();
+  </script>
+</body>
+</html>
