@@ -1,8 +1,5 @@
 # akademik-ayna
 
-> *“İnsan bu dünyaya ilim ve dua vasıtasıyla tekemmül etmek için gelmiştir.”*  
-> — **Bediüzzaman Said Nursî**
-
 **Dil:** [Türkçe](./README.md) | [English](./README.en.md)
 
 > **Kurumların kendi yapısal boşluklarına bakabilmesi için:** Türkiye'deki yükseköğretim kurumlarında görülen psikolojik taciz (mobbing), yıldırma ve güç kötüye kullanımını kişi odaklı tartışmalardan çıkarıp **yapısal, kurumsal ve davranışsal kök nedenlerine** indirgemeyi; doğrulanmış kanıt tabanını **uygulanabilir çözüm protokolleri, %100 çevrimdışı web stüdyoları ve açık veri araçlarıyla** birleştirmeyi amaçlayan açık kaynak platform.
