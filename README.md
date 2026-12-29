@@ -716,3 +716,10 @@ Bu depo çift lisanslıdır. Ayrıntılı metinler için [LICENSE](./LICENSE) do
 ---
 
 *Sorun bireysel öfkeden çok yapısal boşluklarda büyür. Önce mekanizmayı doğru çizelim, sonra onu onaran araçları birlikte kuralım.*
+
+---
+
+<p align="center">
+  <em>“İnsan bu dünyaya ilim ve dua vasıtasıyla tekemmül etmek için gelmiştir.”</em><br>
+  <sub>— Bediüzzaman Said Nursî</sub>
+</p>
