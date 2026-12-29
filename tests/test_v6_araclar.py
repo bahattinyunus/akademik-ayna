@@ -15,6 +15,7 @@ PROTOKOL_CLI = ROOT / "araclar-ve-sablonlar" / "acik-veri-ve-hesaplayicilar" / "
 DENETLEYICI_CLI = ROOT / "araclar-ve-sablonlar" / "acik-veri-ve-hesaplayicilar" / "dosya_hazirlik_denetleyici.py"
 PROTOKOL_HTML = ROOT / "docs" / "protokol-studyosu.html"
 KIYAS_HTML = ROOT / "docs" / "kurum-kiyas.html"
+DENETLEYICI_HTML = ROOT / "docs" / "dosya-denetleyici.html"
 QUIZ_HTML = ROOT / "docs" / "quiz.html"
 DOC_SAMPLE_HTML = ROOT / "docs" / "s" / "README.html"
 
@@ -150,6 +151,60 @@ class TestDosyaHazirlikDenetleyici(unittest.TestCase):
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertEqual(json.loads(res.stdout)["ozet"]["olay_sayisi"], 1)
 
+    def test_export_anonymized_and_ics_and_adli_tatil(self) -> None:
+        tckn = _make_synthetic_tckn("100000001")
+        # 2026-06-05 + 60 gun = 2026-08-04 (adli tatil -> 2026-09-07 Pazartesi)
+        events = [
+            {
+                "tarih": "2026-06-05",
+                "kanal": "E-posta",
+                "ozet": f"kisi@kurum.com ve ad.soyad@ornek.edu.tr ile {tckn}",
+                "kanit": "mail",
+                "ebys_no": "EBYS-2026-01",
+                "tanik": "var",
+            }
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            in_p = Path(tmp) / "in.json"
+            clean_p = Path(tmp) / "clean.json"
+            ics_p = Path(tmp) / "deadlines.ics"
+            in_p.write_text(json.dumps(events), encoding="utf-8")
+            res = _run(
+                [
+                    sys.executable,
+                    str(DENETLEYICI_CLI),
+                    "--input",
+                    str(in_p),
+                    "--anonymize-check",
+                    "--export-anonymized",
+                    str(clean_p),
+                    "--ics",
+                    str(ics_p),
+                    "--format",
+                    "json",
+                ]
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["sure_hatirlatmalari"]["iyuk_dava_suresi_60_gun"], "2026-09-07")
+            self.assertIn("Adli tatil", data["sure_hatirlatmalari"].get("iyuk_adli_tatil_veya_hafta_sonu_notu", ""))
+
+            cleaned = json.loads(clean_p.read_text(encoding="utf-8"))
+            self.assertEqual(cleaned["maskelenen_alan_sayisi"], 2)
+            ozet = cleaned["olaylar"][0]["ozet"]
+            self.assertIn("[MASKELENDI-EPOSTA]", ozet)
+            self.assertIn("[MASKELENDI-TCKN]", ozet)
+            self.assertIn("ad.soyad@ornek.edu.tr", ozet)
+            self.assertNotIn("kisi@kurum.com", ozet)
+            self.assertNotIn(tckn, ozet)
+
+            ics_bytes = ics_p.read_bytes()
+            self.assertIn(b"\r\n", ics_bytes)
+            ics_text = ics_bytes.decode("utf-8")
+            self.assertIn("BEGIN:VCALENDAR", ics_text)
+            self.assertEqual(ics_text.count("BEGIN:VEVENT"), 4)
+            self.assertIn("DTSTART;VALUE=DATE:20260907", ics_text)
+
 
 class TestV6WebStudiosAndQuiz(unittest.TestCase):
     def test_protokol_studyosu_offline_and_themed(self) -> None:
@@ -168,6 +223,16 @@ class TestV6WebStudiosAndQuiz(unittest.TestCase):
         self.assertIn("akademik-ayna-theme", text)
         self.assertIsNone(EXT_REF_RE.search(text))
         for dom_id in ("kk-radar", "kk-bench", "kk-actions"):
+            self.assertIn(dom_id, text)
+
+    def test_dosya_denetleyici_offline_and_themed(self) -> None:
+        self.assertTrue(DENETLEYICI_HTML.is_file())
+        text = DENETLEYICI_HTML.read_text(encoding="utf-8")
+        self.assertIn("data-theme", text)
+        self.assertIn("akademik-ayna-theme", text)
+        self.assertIn("basvuru-otopsisi-ve-kanit-zinciri.svg", text)
+        self.assertIsNone(EXT_REF_RE.search(text))
+        for dom_id in ("score-gauge", "events-tbody", "btn-redact", "btn-dl-ics"):
             self.assertIn(dom_id, text)
 
     def test_quiz_has_4_sections_and_32_questions(self) -> None:

@@ -98,6 +98,133 @@ def add_business_days(start: date, n: int) -> date:
     return cur
 
 
+def _roll_weekend(d: date) -> date:
+    while d.weekday() >= 5:
+        d += timedelta(days=1)
+    return d
+
+
+def adjust_iyuk_deadline(raw_deadline: date) -> tuple[date, str | None]:
+    """2577 İYUK m. 8/3: Son gün 20 Temmuz–31 Ağustos adli tatiline denk gelirse 7 Eylül'e uzar."""
+    adli_start = date(raw_deadline.year, 7, 20)
+    adli_end = date(raw_deadline.year, 8, 31)
+    if adli_start <= raw_deadline <= adli_end:
+        extended = _roll_weekend(date(raw_deadline.year, 9, 7))
+        return extended, f"Adli tatil uzatması (2577 m. 8/3): {raw_deadline.isoformat()} -> {extended.isoformat()}"
+    rolled = _roll_weekend(raw_deadline)
+    if rolled != raw_deadline:
+        return rolled, f"Hafta sonu kaydırması: {raw_deadline.isoformat()} -> {rolled.isoformat()}"
+    return raw_deadline, None
+
+
+def redact_text(text: str) -> tuple[str, int]:
+    """İzin dışı e-posta, telefon ve geçerli 11 haneli TCKN desenlerini maskeler."""
+    count = 0
+
+    def _mask_email(m: re.Match[str]) -> str:
+        nonlocal count
+        if m.group(1).lower() in ALLOWED_EMAIL_DOMAINS:
+            return m.group(0)
+        count += 1
+        return "[MASKELENDI-EPOSTA]"
+
+    def _mask_phone(_m: re.Match[str]) -> str:
+        nonlocal count
+        count += 1
+        return "[MASKELENDI-TELEFON]"
+
+    def _mask_landline(_m: re.Match[str]) -> str:
+        nonlocal count
+        count += 1
+        return "[MASKELENDI-SABIT-TEL]"
+
+    def _mask_tckn(m: re.Match[str]) -> str:
+        nonlocal count
+        if is_valid_tckn(m.group(1)):
+            count += 1
+            return "[MASKELENDI-TCKN]"
+        return m.group(0)
+
+    out = EMAIL_RE.sub(_mask_email, text)
+    out = PHONE_RE.sub(_mask_phone, out)
+    out = LANDLINE_RE.sub(_mask_landline, out)
+    out = TCKN_RE.sub(_mask_tckn, out)
+    return out, count
+
+
+def redact_events(events: list[dict[str, str]]) -> tuple[list[dict[str, str]], int]:
+    cleaned: list[dict[str, str]] = []
+    total_masked = 0
+    for ev in events:
+        row: dict[str, str] = {}
+        for k, v in ev.items():
+            masked, c = redact_text(str(v))
+            row[k] = masked
+            total_masked += c
+        cleaned.append(row)
+    return cleaned, total_masked
+
+
+def build_ics_calendar(deadlines: dict[str, str]) -> str:
+    """RFC 5545 uyumlu takvim hatırlatıcıları (.ics) üretir."""
+    if not deadlines:
+        raise ValueError("Takvim (.ics) üretimi için geçerli son tarih gereklidir.")
+
+    ref = deadlines.get("referans_tarih", "")
+    items = [
+        (
+            "4982-bilgi-edinme",
+            deadlines["bilgi_edinme_4982_15_is_gunu"],
+            "4982 Bilgi Edinme Yanit Suresi (15 is gunu)",
+            f"Referans tarih: {ref}. 4982 sayili Kanun kapsaminda 15 is gunu yanit suresi takibi.",
+        ),
+        (
+            "tihek-zimni-ret-30",
+            deadlines["tihek_on_basvuru_ve_zimni_ret_30_gun"],
+            "TIHEK On Basvuru / IYUK Zimni Ret (30 gun)",
+            f"Referans tarih: {ref}. 2577 IYUK m. 10/11 veya 6701 TIHEK m. 17/2 30 gunluk yanit suresi.",
+        ),
+        (
+            "iyuk-dava-60",
+            deadlines["iyuk_dava_suresi_60_gun"],
+            "IYUK Idari Yargi Dava Suresi (60 gun)",
+            f"Referans tarih: {ref}. 2577 IYUK m. 7 ve 8/3 kapsaminda 60 gunluk dava penceresi. Resmi tatilleri ayrica teyit edin.",
+        ),
+        (
+            "kdk-6-ay",
+            deadlines["kdk_6_ay_yaklasik_180_gun"],
+            "KDK Ombudsmanlik Basvuru Suresi (6 ay / ~180 gun)",
+            f"Referans tarih: {ref}. 6328 sayili Kanun kapsaminda 6 aylik basvuru suresi takibi.",
+        ),
+    ]
+
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//akademik-ayna//Dosya Hazirlik Denetleyici v6.2//TR",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+    ]
+    stamp = ref.replace("-", "") + "T090000Z" if len(ref) == 10 else "20260101T090000Z"
+    for uid_key, iso_day, summary, desc in items:
+        d_start = date.fromisoformat(iso_day)
+        d_end = d_start + timedelta(days=1)
+        lines.extend(
+            [
+                "BEGIN:VEVENT",
+                f"UID:{uid_key}-{iso_day}@akademik-ayna.local",
+                f"DTSTAMP:{stamp}",
+                f"DTSTART;VALUE=DATE:{d_start.strftime('%Y%m%d')}",
+                f"DTEND;VALUE=DATE:{d_end.strftime('%Y%m%d')}",
+                f"SUMMARY:{summary}",
+                f"DESCRIPTION:{desc}",
+                "END:VEVENT",
+            ]
+        )
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(lines) + "\r\n"
+
+
 def load_events(path: Path) -> list[dict[str, str]]:
     if not path.exists():
         raise FileNotFoundError(f"Giriş dosyası bulunamadı: {path}")
@@ -234,13 +361,17 @@ def audit_events(events: list[dict[str, str]], anonymize_check: bool = False) ->
 
     deadlines: dict[str, str] = {}
     if latest_date is not None:
+        raw_iyuk = latest_date + timedelta(days=60)
+        adj_iyuk, iyuk_note = adjust_iyuk_deadline(raw_iyuk)
         deadlines = {
             "referans_tarih": latest_date.isoformat(),
             "bilgi_edinme_4982_15_is_gunu": add_business_days(latest_date, 15).isoformat(),
             "tihek_on_basvuru_ve_zimni_ret_30_gun": (latest_date + timedelta(days=30)).isoformat(),
-            "iyuk_dava_suresi_60_gun": (latest_date + timedelta(days=60)).isoformat(),
+            "iyuk_dava_suresi_60_gun": adj_iyuk.isoformat(),
             "kdk_6_ay_yaklasik_180_gun": (latest_date + timedelta(days=180)).isoformat(),
         }
+        if iyuk_note:
+            deadlines["iyuk_adli_tatil_veya_hafta_sonu_notu"] = iyuk_note
 
     status = "HAZIR" if score >= 80 else ("GELISTIRILMELI" if score >= 50 else "YUKSEK_RET_RISKI")
     return {
@@ -296,10 +427,12 @@ def render_markdown(res: dict[str, Any]) -> str:
                 "",
                 f"- **4982 Bilgi Edinme (15 iş günü):** `{d['bilgi_edinme_4982_15_is_gunu']}`",
                 f"- **Zımni Ret / TİHEK Ön Başvuru (30 gün):** `{d['tihek_on_basvuru_ve_zimni_ret_30_gun']}`",
-                f"- **İYUK İdari Yargı (60 gün — adli tatil hariç):** `{d['iyuk_dava_suresi_60_gun']}`",
+                f"- **İYUK İdari Yargı (60 gün — adli tatil ve hafta sonu kontrollü):** `{d['iyuk_dava_suresi_60_gun']}`",
                 f"- **KDK (6 ay / ~180 gün):** `{d['kdk_6_ay_yaklasik_180_gun']}`",
             ]
         )
+        if d.get("iyuk_adli_tatil_veya_hafta_sonu_notu"):
+            lines.append(f"- **İYUK Süre Notu:** {d['iyuk_adli_tatil_veya_hafta_sonu_notu']}")
 
     if res["pii_bulgulari"]:
         lines.extend(["", "## PII / Anonimleştirme Uyarıları", ""])
@@ -317,6 +450,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     src.add_argument("--input", type=Path, metavar="DOSYA", help="Yerel olay günlüğü (.json veya .csv).")
     parser.add_argument("--format", choices=("markdown", "json"), default="markdown", help="Çıktı biçimi.")
     parser.add_argument("--anonymize-check", action="store_true", help="Olası TCKN/telefon/e-posta PII taraması yapar.")
+    parser.add_argument("--export-anonymized", type=Path, metavar="DOSYA", help="PII maskelenmiş olay günlüğünü JSON olarak kaydeder.")
+    parser.add_argument("--ics", type=Path, metavar="DOSYA", help="Hesaplanan süre hatırlatmalarını RFC 5545 .ics takvim dosyası olarak kaydeder.")
     parser.add_argument("--output", type=Path, metavar="DOSYA", help="Raporu belirtilen UTF-8 dosyaya yazar.")
     return parser.parse_args(argv)
 
@@ -331,6 +466,25 @@ def main(argv: list[str] | None = None) -> int:
     except (FileNotFoundError, json.JSONDecodeError, ValueError) as exc:
         print(f"Hata: {exc}", file=sys.stderr)
         return 1
+
+    if args.export_anonymized is not None:
+        cleaned, masked_count = redact_events(events)
+        args.export_anonymized.parent.mkdir(parents=True, exist_ok=True)
+        args.export_anonymized.write_text(
+            json.dumps({"olaylar": cleaned, "maskelenen_alan_sayisi": masked_count}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        print(f"Anonimleştirilmiş günlük kaydedildi ({masked_count} alan maskelendi): {args.export_anonymized}", file=sys.stderr)
+
+    if args.ics is not None:
+        try:
+            ics_text = build_ics_calendar(result["sure_hatirlatmalari"])
+        except ValueError as exc:
+            print(f"Hata: {exc}", file=sys.stderr)
+            return 1
+        args.ics.parent.mkdir(parents=True, exist_ok=True)
+        args.ics.write_bytes(ics_text.encode("utf-8"))
+        print(f"Takvim hatırlatıcıları kaydedildi: {args.ics}", file=sys.stderr)
 
     output_text = (
         json.dumps(result, ensure_ascii=False, indent=2) + "\n"

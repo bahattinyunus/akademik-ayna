@@ -2099,6 +2099,7 @@ def _render_topbar(current_s_dir: str, active: str) -> str:
         f'<a href="{html.escape(_rel_posix(s_loc, "protokol-studyosu.html"), quote=True)}">Protokoller</a>'
         f'<a href="{html.escape(_rel_posix(s_loc, "kurum-kiyas.html"), quote=True)}">Kurum Kıyas</a>'
         f'<a href="{html.escape(arac_href, quote=True)}"{cls("arac")}>Olay Günlüğü</a>'
+        f'<a href="{html.escape(_rel_posix(s_loc, "dosya-denetleyici.html"), quote=True)}">Dosya Denetleyici</a>'
         f'<a href="{html.escape(dilekce_href, quote=True)}">Dilekçe Stüdyosu</a>'
         f'<a href="{html.escape(iklim_href, quote=True)}">İklim Lab</a>'
         f'<a href="{html.escape(sure_href, quote=True)}">Süre Hesaplayıcı</a>'

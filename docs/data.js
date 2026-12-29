@@ -45,7 +45,7 @@ window.AKADEMIK_AYNA_DATA = {
     ],
     "lisans_icerik": "CC BY-SA 4.0",
     "lisans_kod": "MIT",
-    "surum": "v6.1"
+    "surum": "v6.2"
   },
   "oruntuler": [
     {

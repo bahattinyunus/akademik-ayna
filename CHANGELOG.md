@@ -4,6 +4,20 @@ Bu dosya, `akademik-ayna` deposundaki sürümlerin [Keep a Changelog](https://ke
 
 > **Not:** `0.1.0`–`0.3.0` fazları depo kurulumunda tek başlangıç commit'i altında birlikte oluşturulmuş; `0.4.0`, `1.0.0`, `1.1.0`, `2.0.0`, `3.0.0`, `4.0.0`, `4.1.0`, `5.0.0` ve `6.0.0` sürümleri sonraki genişleme commit'lerinde yayınlanmıştır.
 
+## [6.2.0] - 2026-12-29
+
+### Eklendi
+- **Yeni %100 çevrimdışı web stüdyosu ([`docs/dosya-denetleyici.html`](./docs/dosya-denetleyici.html)):** `dosya_hazirlik_denetleyici.py` aracının tarayıcı belleğinde (RAM) çalışan interaktif karşılığı — `.json`/`.csv` olay günlüğü yükleme veya canlı satır düzenleyici, `0–100` SVG hazırlık göstergesi, 7 ölçütlü puan dağılımı, 8 maddelik usul kontrol listesi, tek tıkla KVKK/PII otomatik maskeleme ve İYUK adli tatil kontrollü RFC 5545 `.ics` / `.md` / `.json` dışa aktarımı.
+- **`dosya_hazirlik_denetleyici.py` CLI yetenek yükseltmesi:**
+  - `--export-anonymized DOSYA` ile izin dışı e-posta, cep/sabit telefon ve geçerli 11 haneli TCKN desenlerini otomatik maskeleyen `redact_events()` desteği.
+  - `--ics DOSYA` ile `4982` (15 iş günü), `TİHEK / Zımni Ret` (30 gün), `İYUK` (60 gün) ve `KDK` (6 ay) sürelerini RFC 5545 takvim hatırlatıcısı olarak dışa aktaran `build_ics_calendar()` desteği.
+  - `2577 İYUK m. 8/3` adli tatil (`20 Temmuz–31 Ağustos` → `7 Eylül`) ve hafta sonu kaydırması (`adjust_iyuk_deadline()`).
+- **Yeni birim testleri (`tests/test_v6_araclar.py` → 73/73 `unittest`):** `--export-anonymized`, `--ics`, İYUK adli tatil uzatması ve `docs/dosya-denetleyici.html` çevrimdışı/tema bütünlüğü testleri.
+
+### İyileştirildi / Değiştirildi
+- **`kontroller.py` performans iyileştirmesi:** `iter_repo_paths()` içinde tüm `.git/` ağacını tarayan `ROOT.rglob("*")` yerine `IGNORED_PARTS` dizinlerini yerinde budayan `os.walk(ROOT)` mimarisine geçilerek doğrulama süresi büyük ölçüde hızlandırıldı.
+- **Portal & PWA entegrasyonu:** `docs/index.html`, `docs/en.html`, `docs/kurum-kiyas.html`, `docs/manifest.webmanifest` (`11` → `14` dilekçe düzeltmesi + Dosya Denetleyici kısayolu), `docs/sitemap.xml`, `docs/sw.js` (`v8`), `site_uret.py`, `site_senkronize.py` (`v6.2`), `README.md`, `README.en.md`, `docs/README.md`, `CITATION.cff` (`6.2.0`) ve `.github/workflows/kalite-ve-gizlilik-kontrol.yml` güncellendi.
+
 ## [6.1.0] - 2026-12-25
 
 ### Eklendi

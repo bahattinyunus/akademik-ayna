@@ -23,8 +23,14 @@
     {
       "name": "Dilekçe & Teyit Stüdyosu",
       "short_name": "Dilekçe",
-      "description": "11 dilekçe iskeleti ve 12 yazılı teyit şablonu üretici",
+      "description": "14 dilekçe iskeleti ve 12 yazılı teyit şablonu üretici",
       "url": "./dilekce-araci.html"
+    },
+    {
+      "name": "Dosya Hazırlık & Otopsi Stüdyosu",
+      "short_name": "Dosya Denetleyici",
+      "description": "RAM içi olay günlüğü denetimi, 0–100 hazırlık skoru, PII maskeleme ve .ics süreler",
+      "url": "./dosya-denetleyici.html"
     },
     {
       "name": "İklim Anketi & k-Anonimlik Lab",

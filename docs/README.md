@@ -2,6 +2,7 @@
 
 **Canlı Adresler:**
 - Ana Portal (TR): [https://bahattinyunus.github.io/akademik-ayna/](https://bahattinyunus.github.io/akademik-ayna/)
+- Dosya Hazırlık & Otopsi Stüdyosu (`v6.2`): [https://bahattinyunus.github.io/akademik-ayna/dosya-denetleyici.html](https://bahattinyunus.github.io/akademik-ayna/dosya-denetleyici.html)
 - Açık Veri Gözlemevi: [https://bahattinyunus.github.io/akademik-ayna/veri-gozlemevi.html](https://bahattinyunus.github.io/akademik-ayna/veri-gozlemevi.html)
 - Protokol & Mutabakat Stüdyosu (`v6.0`): [https://bahattinyunus.github.io/akademik-ayna/protokol-studyosu.html](https://bahattinyunus.github.io/akademik-ayna/protokol-studyosu.html)
 - Kurumsal Olgunluk & Kıyas (`v6.0`): [https://bahattinyunus.github.io/akademik-ayna/kurum-kiyas.html](https://bahattinyunus.github.io/akademik-ayna/kurum-kiyas.html)
@@ -18,7 +19,8 @@ Bu klasör, **akademik-ayna** projesinin GitHub Pages üzerinden yayınlanan PWA
 
 ## İçerik
 
-- `docs/index.html` — PWA destekli (koyu/açık tema, `manifest.webmanifest`, `sw.js` `v7`, `offline.html`) ana portal: doğrulanmış SVG istatistik panosu, 6 editoryal görsel, doğrulanmış alıntılar bandı, 30 örüntü kodu gezgini ve `S1–S4` birim olgunluk ölçeri.
+- `docs/index.html` — PWA destekli (koyu/açık tema, `manifest.webmanifest`, `sw.js` `v8`, `offline.html`) ana portal: doğrulanmış SVG istatistik panosu, 7 editoryal görsel, doğrulanmış alıntılar bandı, 30 örüntü kodu gezgini ve `S1–S4` birim olgunluk ölçeri.
+- `docs/dosya-denetleyici.html` — `dosya_hazirlik_denetleyici.py` aracının %100 çevrimdışı, RAM içi web stüdyosu: `.json`/`.csv` olay günlüğü yükleme veya canlı tablo düzenleme, `0–100` SVG hazırlık göstergesi, 7 ölçütlü puanlama, tek tıkla KVKK/PII maskeleme ve İYUK adli tatil kontrollü RFC 5545 `.ics` dışa aktarımı.
 - `docs/protokol-studyosu.html` — %100 çevrimdışı CRediT (14 rol) + ICMJE yazarlık matrisi, AAMC danışman–öğrenci mutabakatı ve Devlet/Vakıf Ombudsmanlık yönerge uyarlayıcısı.
 - `docs/kurum-kiyas.html` — 20 göstergeli `S1–S4` kurumsal olgunluk tanılama, canlı inline SVG radar grafiği, 29 `.edu.tr` benchmark ve 30/60/90 günlük eylem planlayıcısı.
 - `docs/veri-gozlemevi.html` — `docs/gozlemevi-verisi.js` tabanlı, %100 çevrimdışı **Açık Veri Gözlemevi**: 4 etkileşimli SVG grafik ve 4 sekmede OpenAlex (`191`), PubMed (`64`), `2000–2026` trend (`27`), ROR üniversite envanteri (`242`, `29` `.edu.tr` denetimli), `35` içtihat ve `47` resmî zaman serisi gezgini (CSV/JSON indirme destekli).

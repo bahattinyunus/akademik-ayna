@@ -63,7 +63,7 @@ jobs:
           python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/protokol_uretici.py --type yonerge --sample > /dev/null
 
       - name: dosya_hazirlik_denetleyici.py smoke testi
-        run: python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dosya_hazirlik_denetleyici.py --sample --format json > /dev/null
+        run: python araclar-ve-sablonlar/acik-veri-ve-hesaplayicilar/dosya_hazirlik_denetleyici.py --sample --anonymize-check --format json > /dev/null
 
       - name: Python unittest test paketi
         run: python -m unittest discover -s tests -v

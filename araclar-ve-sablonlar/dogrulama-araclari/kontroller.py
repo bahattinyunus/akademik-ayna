@@ -13,6 +13,7 @@ kontrolleri gerçekleştirir:
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -43,10 +44,14 @@ def is_ignored(path: Path) -> bool:
 
 def iter_repo_paths() -> list[Path]:
     paths: list[Path] = []
-    for p in sorted(ROOT.rglob("*")):
-        if is_ignored(p):
-            continue
-        paths.append(p)
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = sorted(d for d in dirnames if d not in IGNORED_PARTS)
+        base = Path(dirpath)
+        for d in dirnames:
+            paths.append(base / d)
+        for fname in sorted(filenames):
+            paths.append(base / fname)
+    paths.sort()
     return paths
 
 
